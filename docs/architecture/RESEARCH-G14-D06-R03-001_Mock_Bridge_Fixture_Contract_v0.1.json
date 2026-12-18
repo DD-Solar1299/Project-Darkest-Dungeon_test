@@ -1,0 +1,5251 @@
+{
+  "document_id": "RESEARCH-G14-D06-R03-001",
+  "version": "0.1",
+  "date_kst": "2026-12-07",
+  "status": "DESIGN_REVIEW_NOT_RUN",
+  "source_pins": {
+    "R00": "bbea16bcbc8efc9722e38221ffddcd6fe8c94564",
+    "R02": "930b57902c1817772ada8c561ed923f4a051fecb",
+    "V5": "a7f92fff58cab4aa1d06dd2661123f4dc49c6f9b",
+    "V6": "8c9d96841c8d473ee3717d68a3e1c4d885fa2571"
+  },
+  "fixture_config": {
+    "clock_start": "2030-01-01T00:00:00Z",
+    "clock_policy": "Synthetic UTC clock controlled by fixture operations; no wall clock, timer or background process.",
+    "max_age_seconds": 60,
+    "allowed_future_skew_seconds": 5,
+    "scope": "R03 fixture-only constants, not production TTL or selected policy.",
+    "mapping_revision": "R03-MAP-0.1",
+    "rule_revision": "mock-rule-01",
+    "approval_epoch": 1,
+    "default_real_permissions": "NOT_GRANTED",
+    "initial": "OFF; each independent case explicitly sets simulated state if needed; no real permissions can be granted",
+    "max_payload_bytes_candidate": 4096,
+    "retention": "ephemeral per-case memory only; no production persistence or retention duration decided"
+  },
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "R03 synthetic input record",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schema_version",
+      "source_kind",
+      "instance_id",
+      "session_id",
+      "campaign_id",
+      "build_ref",
+      "revision",
+      "source_event_id",
+      "source_event_type",
+      "phase",
+      "event_time",
+      "source_sequence",
+      "actor",
+      "target",
+      "resource_id",
+      "amount",
+      "result",
+      "delta",
+      "unit",
+      "correlation_id",
+      "semantic_claim"
+    ],
+    "properties": {
+      "schema_version": {
+        "const": "0.1"
+      },
+      "source_kind": {
+        "type": "string",
+        "enum": [
+          "DDX_MODEL",
+          "DDCORE_MODEL",
+          "TEXT_MODEL",
+          "SAVE_MODEL",
+          "EXTERNAL_MODEL"
+        ]
+      },
+      "instance_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "session_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "campaign_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 128
+      },
+      "build_ref": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "revision": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "source_event_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 128
+      },
+      "source_event_type": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "phase": {
+        "type": "string",
+        "enum": [
+          "BEFORE",
+          "AFTER",
+          "NONE",
+          "UNKNOWN"
+        ]
+      },
+      "event_time": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "source_sequence": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "actor": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "local_id"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "HERO",
+              "MONSTER",
+              "PARTY",
+              "ESTATE",
+              "BATTLE",
+              "RAID",
+              "EXTERNAL"
+            ]
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "target": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "local_id"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "HERO",
+              "MONSTER",
+              "PARTY",
+              "ESTATE",
+              "BATTLE",
+              "RAID",
+              "EXTERNAL"
+            ]
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "resource_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 128
+      },
+      "amount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "result": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "delta": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      },
+      "unit": {
+        "enum": [
+          "HP",
+          "STRESS",
+          "ITEM_COUNT",
+          "GOLD",
+          "HEIRLOOM",
+          null
+        ]
+      },
+      "correlation_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 128
+      },
+      "semantic_claim": {
+        "type": "string",
+        "enum": [
+          "DIRECT_MODEL",
+          "DERIVED_MODEL",
+          "INFERRED_MODEL",
+          "PRESENTATION_MODEL",
+          "UNKNOWN_MODEL"
+        ]
+      }
+    }
+  },
+  "normalized_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "R03 accepted or quarantined normalized synthetic record",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schema_version",
+      "source_kind",
+      "instance_id",
+      "session_id",
+      "campaign_id",
+      "build_ref",
+      "revision",
+      "source_event_id",
+      "source_event_type",
+      "phase",
+      "event_time",
+      "source_sequence",
+      "actor",
+      "target",
+      "resource_id",
+      "amount",
+      "result",
+      "delta",
+      "unit",
+      "correlation_id",
+      "received_time",
+      "record_id",
+      "normalized_type",
+      "mode",
+      "evidence_kind",
+      "modeled_basis",
+      "validation",
+      "ordering",
+      "support_status",
+      "mapping_status",
+      "provenance"
+    ],
+    "properties": {
+      "schema_version": {
+        "const": "0.1"
+      },
+      "source_kind": {
+        "type": "string",
+        "enum": [
+          "DDX_MODEL",
+          "DDCORE_MODEL",
+          "TEXT_MODEL",
+          "SAVE_MODEL",
+          "EXTERNAL_MODEL"
+        ]
+      },
+      "instance_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "session_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "campaign_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 128
+      },
+      "build_ref": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "revision": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "source_event_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 128
+      },
+      "source_event_type": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "phase": {
+        "type": "string",
+        "enum": [
+          "BEFORE",
+          "AFTER",
+          "NONE",
+          "UNKNOWN"
+        ]
+      },
+      "event_time": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "source_sequence": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "actor": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "local_id"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "HERO",
+              "MONSTER",
+              "PARTY",
+              "ESTATE",
+              "BATTLE",
+              "RAID",
+              "EXTERNAL"
+            ]
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "target": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "local_id"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "HERO",
+              "MONSTER",
+              "PARTY",
+              "ESTATE",
+              "BATTLE",
+              "RAID",
+              "EXTERNAL"
+            ]
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "resource_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 128
+      },
+      "amount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "result": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "delta": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      },
+      "unit": {
+        "enum": [
+          "HP",
+          "STRESS",
+          "ITEM_COUNT",
+          "GOLD",
+          "HEIRLOOM",
+          null
+        ]
+      },
+      "correlation_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 128
+      },
+      "received_time": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "record_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "normalized_type": {
+        "type": "string",
+        "enum": [
+          "BATTLE_START",
+          "BATTLE_END",
+          "HP_DAMAGE",
+          "HIT",
+          "DOT_TICK",
+          "HP_HEAL",
+          "STRESS_DAMAGE",
+          "STRESS_HEAL",
+          "KILL",
+          "DEATH",
+          "ITEM_USED",
+          "LOOT_QUEUED",
+          "LOOT_GENERATED",
+          "INVENTORY_ADD",
+          "RAID_START",
+          "RAID_READY",
+          "RAID_FINISH",
+          "QUEST_GOAL_COMPLETE",
+          "CURIO_RESULT",
+          "CURIO_APPLY",
+          "QUIRK_CHANGE",
+          "CURRENCY_CHANGE",
+          "UI_TEXT",
+          "SNAPSHOT_DELTA",
+          "EXTERNAL_EVENT",
+          "UNMAPPED"
+        ]
+      },
+      "mode": {
+        "const": "MOCK"
+      },
+      "evidence_kind": {
+        "const": "MOCK"
+      },
+      "modeled_basis": {
+        "type": "string",
+        "enum": [
+          "DIRECT_MODEL",
+          "DERIVED_MODEL",
+          "INFERRED_MODEL",
+          "PRESENTATION_MODEL",
+          "UNKNOWN_MODEL"
+        ]
+      },
+      "validation": {
+        "type": "string",
+        "enum": [
+          "VALID",
+          "REJECTED",
+          "QUARANTINED"
+        ]
+      },
+      "ordering": {
+        "type": "string",
+        "enum": [
+          "IN_ORDER",
+          "OUT_OF_ORDER",
+          "UNKNOWN",
+          "STALE"
+        ]
+      },
+      "support_status": {
+        "type": "string",
+        "enum": [
+          "UNKNOWN",
+          "BLOCKED",
+          "UNSUPPORTED",
+          "VERIFIED"
+        ]
+      },
+      "mapping_status": {
+        "type": "string",
+        "enum": [
+          "MAPPED",
+          "UNMAPPED",
+          "AMBIGUOUS"
+        ]
+      },
+      "provenance": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fixture_id",
+          "mapping_revision"
+        ],
+        "properties": {
+          "fixture_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "mapping_revision": {
+            "const": "R03-MAP-0.1"
+          }
+        }
+      }
+    }
+  },
+  "status_axes": {
+    "mode": [
+      "MOCK"
+    ],
+    "connection": [
+      "NOT_CONNECTED",
+      "SIMULATED_CONNECTED",
+      "SIMULATED_DISCONNECTED"
+    ],
+    "support": [
+      "UNKNOWN",
+      "BLOCKED",
+      "UNSUPPORTED",
+      "VERIFIED"
+    ],
+    "permission": [
+      "NOT_GRANTED",
+      "SIMULATED_GRANTED",
+      "REVOKED",
+      "EXPIRED",
+      "SCOPE_MISMATCH"
+    ],
+    "validation": [
+      "VALID",
+      "REJECTED",
+      "QUARANTINED"
+    ],
+    "mapping": [
+      "MAPPED",
+      "UNMAPPED",
+      "AMBIGUOUS"
+    ],
+    "condition": [
+      "TRUE",
+      "FALSE",
+      "UNKNOWN"
+    ],
+    "candidate": [
+      "NONE",
+      "PREVIEW_ONLY",
+      "BLOCKED"
+    ],
+    "simulated_outcome": [
+      "NOT_ATTEMPTED",
+      "SIMULATED_ACK",
+      "SIMULATED_SUCCESS",
+      "SIMULATED_FAILURE",
+      "SIMULATED_UNKNOWN"
+    ],
+    "actual_execution": [
+      "NOT_RUN"
+    ],
+    "test": [
+      "NOT_RUN"
+    ]
+  },
+  "mapping": [
+    {
+      "group": "E01",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "battle_start",
+      "normalized_type": "BATTLE_START",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E01",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "battle_end",
+      "normalized_type": "BATTLE_END",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E01",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "battle.start",
+      "normalized_type": "BATTLE_START",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E01",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "battle.end",
+      "normalized_type": "BATTLE_END",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E02",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "hp_damage",
+      "normalized_type": "HP_DAMAGE",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E02",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "hit",
+      "normalized_type": "HIT",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E02",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "dot_tick",
+      "normalized_type": "DOT_TICK",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E02",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "damage.post",
+      "normalized_type": "HP_DAMAGE",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E02",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "damage.pre",
+      "normalized_type": "HP_DAMAGE",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Before is prediction only, never applied damage."
+    },
+    {
+      "group": "E03",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "hp_heal",
+      "normalized_type": "HP_HEAL",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E03",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "stress_damage",
+      "normalized_type": "STRESS_DAMAGE",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E03",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "stress_heal",
+      "normalized_type": "STRESS_HEAL",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E03",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "heal.post",
+      "normalized_type": "HP_HEAL",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E03",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "stress.post",
+      "normalized_type": "STRESS_DAMAGE",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E04",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "kill",
+      "normalized_type": "KILL",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E04",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "death",
+      "normalized_type": "DEATH",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E04",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "actor.death",
+      "normalized_type": "DEATH",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E04",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "native.MonsterDeathEvent",
+      "normalized_type": "DEATH",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E05",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "item_used",
+      "normalized_type": "ITEM_USED",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E05",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "loot_queue",
+      "normalized_type": "LOOT_QUEUED",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E05",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "loot_generated",
+      "normalized_type": "LOOT_GENERATED",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E05",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "inventory.add",
+      "normalized_type": "INVENTORY_ADD",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E06",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "raid_start",
+      "normalized_type": "RAID_START",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E06",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "raid_ready",
+      "normalized_type": "RAID_READY",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E06",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "raid_finish",
+      "normalized_type": "RAID_FINISH",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E06",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "raid.start",
+      "normalized_type": "RAID_START",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E06",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "raid.finish",
+      "normalized_type": "RAID_FINISH",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E06",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "native.RaidGoalsCompleteEvent",
+      "normalized_type": "QUEST_GOAL_COMPLETE",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E07",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "curio_result",
+      "normalized_type": "CURIO_RESULT",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E07",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "curio_apply",
+      "normalized_type": "CURIO_APPLY",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E07",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "quirk_add",
+      "normalized_type": "QUIRK_CHANGE",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E07",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "hero.quirk",
+      "normalized_type": "QUIRK_CHANGE",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E08",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "estate.currency",
+      "normalized_type": "CURRENCY_CHANGE",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E09",
+      "source_kind": "DDX_MODEL",
+      "source_event_type": "bark",
+      "normalized_type": "UI_TEXT",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E09",
+      "source_kind": "TEXT_MODEL",
+      "source_event_type": "display_text",
+      "normalized_type": "UI_TEXT",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "E09",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "app.state",
+      "normalized_type": "UNMAPPED",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "App state is not a bark or semantic text event; leave UNMAPPED unless explicit display evidence supplied."
+    },
+    {
+      "group": "E09",
+      "source_kind": "DDCORE_MODEL",
+      "source_event_type": "town.event",
+      "normalized_type": "UNMAPPED",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Town event semantic mapping not established."
+    },
+    {
+      "group": "M02",
+      "source_kind": "SAVE_MODEL",
+      "source_event_type": "snapshot_delta",
+      "normalized_type": "SNAPSHOT_DELTA",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    },
+    {
+      "group": "M03",
+      "source_kind": "EXTERNAL_MODEL",
+      "source_event_type": "mock.notification",
+      "normalized_type": "EXTERNAL_EVENT",
+      "stage": "MOCK_MAPPING_CANDIDATE",
+      "note": "Preserve raw identity, phase, evidence and field semantics; mapping does not establish live support."
+    }
+  ],
+  "contract": {
+    "security": "Only harness supplies fixture_auth, fixture permissions, modeled provenance and receive clock. Never trust source claims of actual authentication or actual support. SIM_VALID means test input label, not cryptographic verification. Validate payload size and strict schema; reject unknown fields, redact before any visible record, check auth for external model; only then scope, ordering, duplicate checks. For real I/O request always reject at outer hard gate regardless of other fields. No actual external sender, native engine, socket, file writer, paid client or device provider. No test run claimed.",
+    "identity": "Source record key is tuple(source_kind,instance_id,session_id,source_event_id) not string concat. Entity key includes source_kind,instance_id,session_id,campaign_id,kind,local_id. Missing event ID means UNKNOWN dedup; never invent stable cross-session ID or action candidate. Compare validated semantic payload within key excluding received_time and harness metadata; identical is duplicate, different is quarantined conflict. Cross-source or native/semantic correlation is not equivalence. Same source+instance+session sequence high-water is based on valid schema/auth records, including unmapped; lower seq quarantined, equal seq different ID ambiguous; missing seq/time no invented order. Session change invalidates previous candidates; uncertain outcome remains blocked. No automatic merging, ownership change, retry or compensation.",
+    "semantics": "amount/result nonnegative magnitude, delta signed; null means unknown or inapplicable. Do not derive HP applied from before amount. Allowed unit/event combinations checked separately; pre, presentation, inferred or incomplete evidence cannot create action candidate; source claim is modeled only, evidence_kind always MOCK. Actual support remains UNKNOWN/BLOCKED; VERIFIED only in later real evidence, never from fixture. Unknown mappings preserved, no candidate. Rule preview only; no actual rules selected. All timestamps synthetic; received_time is harness clock, not event_time.",
+    "state": "Validation, connection, support, permission, mapping, ordering, condition, candidate, simulation outcome and actual execution separate. Check simulated permission independent by action, scope, revision, session, epoch, expiry, rights, stop/state match. Inject outcomes directly from harness, never make a send or dispatch. ACK is receipt only. Unknown/partial failure requires confirmation, no automatic retry. Stop request not confirmation. Restart persistence not selected; fixture may carry unresolved state into simulated reconnect; if state unavailable fail closed.",
+    "oracle": "Each case independent and reset; execute steps later in listed order; expected is partial predicate on output with exact named fields, counters cumulative per case; expected reason is stable design label. If omitted fields no assertion except global invariants. Invalid raw inputs intentionally violate schema. Synthetic secret/pointer sentinel only in fixture input; not real credentials. Protected fixture SHA-256 is declared expected value, not measured. JSON Schema type checks and custom semantics both necessary; no implementation or run. No real data, no actual effect.",
+    "trace": "Trace rows are existing canonical V5/V6 edges copied for review, not new edges or closure. Fixture-only subcases are nonformal; V5/V6 actual TV NOT_RUN."
+  },
+  "cases": [
+    {
+      "id": "M01-01",
+      "group": "M01",
+      "title": "피해 before/after와 결과값",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-1",
+            "source_event_type": "hp_damage",
+            "phase": "BEFORE",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": 12,
+            "result": null,
+            "delta": null,
+            "unit": "HP",
+            "correlation_id": "mock-corr-a",
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "BEFORE_NOT_APPLIED",
+            "normalized_type": "HP_DAMAGE",
+            "condition": "UNKNOWN",
+            "candidate": "NONE",
+            "applied_result": null
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-2",
+            "source_event_type": "hp_damage",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": 12,
+            "result": 8,
+            "delta": null,
+            "unit": "HP",
+            "correlation_id": "mock-corr-a",
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "HP_DAMAGE",
+            "candidate": "PREVIEW_ONLY",
+            "applied_result": 8,
+            "unit": "HP"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-04",
+        "V6-TV-05",
+        "V6-TV-07"
+      ],
+      "trace_req": [
+        "V6-BRG-001",
+        "V6-BRG-002",
+        "V6-EVT-001",
+        "V6-EVT-002"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-001",
+          "ac": "V6-BRG-AC001",
+          "tv": "V6-TV-04",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-001",
+          "ac": "V6-BRG-AC001",
+          "tv": "V6-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "게임 관측 capability를 주장"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-05",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-04",
+          "role": "CONDITIONAL",
+          "condition": "관측 대상 빌드/capability 변화"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-07",
+          "role": "CONDITIONAL",
+          "condition": "관측 이벤트를 매핑에 전달"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "게임 관측/Save 추정 입력"
+        },
+        {
+          "req": "V6-EVT-002",
+          "ac": "V6-EVT-AC002",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        }
+      ]
+    },
+    {
+      "id": "M01-02",
+      "group": "M01",
+      "title": "hit/DoT/damage 의미 중첩",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-0",
+            "source_event_type": "hit",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": 12,
+            "result": 8,
+            "delta": null,
+            "unit": "HP",
+            "correlation_id": "mock-corr-a",
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_EVENT",
+            "normalized_type": "HIT"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-1",
+            "source_event_type": "dot_tick",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": 12,
+            "result": 8,
+            "delta": null,
+            "unit": "HP",
+            "correlation_id": "mock-corr-a",
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_EVENT",
+            "normalized_type": "DOT_TICK"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-2",
+            "source_event_type": "hp_damage",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 3,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": 12,
+            "result": 8,
+            "delta": null,
+            "unit": "HP",
+            "correlation_id": "mock-corr-a",
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "CORRELATED_NOT_MERGED",
+            "normalized_type": "HP_DAMAGE",
+            "correlation_id": "mock-corr-a",
+            "accepted_records": 3,
+            "automatic_aggregate": null
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-05",
+        "V6-TV-07"
+      ],
+      "trace_req": [
+        "V6-BRG-002",
+        "V6-EVT-001"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-05",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-07",
+          "role": "CONDITIONAL",
+          "condition": "관측 이벤트를 매핑에 전달"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "게임 관측/Save 추정 입력"
+        }
+      ]
+    },
+    {
+      "id": "M01-03",
+      "group": "M01",
+      "title": "동일 ID 다른 출처/인스턴스",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "same",
+            "source_event_type": "battle_start",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "same",
+            "source_event_type": "battle.start",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_SOURCE",
+            "accepted_records": 2
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-b",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "same",
+            "source_event_type": "battle_start",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_INSTANCE",
+            "accepted_records": 3
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-04",
+        "V6-TV-07"
+      ],
+      "trace_req": [
+        "V6-BRG-001",
+        "V6-EVT-001"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-001",
+          "ac": "V6-BRG-AC001",
+          "tv": "V6-TV-04",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        }
+      ]
+    },
+    {
+      "id": "M01-04",
+      "group": "M01",
+      "title": "사망 주체와 처치 구분",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "e1",
+            "source_event_type": "kill",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "KILL"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "e2",
+            "source_event_type": "death",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "DEATH",
+            "actor_kind": "HERO",
+            "cause": null
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "e3",
+            "source_event_type": "actor.death",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 3,
+            "actor": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "DEATH",
+            "actor_kind": "MONSTER",
+            "cause": null
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-05",
+        "V6-TV-07"
+      ],
+      "trace_req": [
+        "V6-BRG-002",
+        "V6-EVT-001"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-05",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-07",
+          "role": "CONDITIONAL",
+          "condition": "관측 이벤트를 매핑에 전달"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "게임 관측/Save 추정 입력"
+        }
+      ]
+    },
+    {
+      "id": "M01-05",
+      "group": "M01",
+      "title": "loot/인벤토리/원정/골동품 의미 분리",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-0",
+            "source_event_type": "loot_queue",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": "mock-item-a",
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "LOOT_QUEUED",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-1",
+            "source_event_type": "loot_generated",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": "mock-item-a",
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "LOOT_GENERATED",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-2",
+            "source_event_type": "item_used",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 3,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": "mock-item-a",
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "ITEM_USED",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-3",
+            "source_event_type": "raid_start",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 4,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": "mock-item-a",
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "RAID_START",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-4",
+            "source_event_type": "raid_ready",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 5,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": "mock-item-a",
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "RAID_READY",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-5",
+            "source_event_type": "raid_finish",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 6,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": "mock-item-a",
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "RAID_FINISH",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-6",
+            "source_event_type": "curio_result",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 7,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": "mock-item-a",
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "CURIO_RESULT",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-7",
+            "source_event_type": "curio_apply",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 8,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": "mock-item-a",
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "CURIO_APPLY",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "evt-8",
+            "source_event_type": "quirk_add",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 9,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": "mock-item-a",
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "QUIRK_CHANGE",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-05",
+        "V6-TV-07"
+      ],
+      "trace_req": [
+        "V6-BRG-002",
+        "V6-EVT-001"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-05",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-07",
+          "role": "CONDITIONAL",
+          "condition": "관측 이벤트를 매핑에 전달"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "게임 관측/Save 추정 입력"
+        }
+      ]
+    },
+    {
+      "id": "M01-06",
+      "group": "M01",
+      "title": "회복·스트레스·자원·표시 문구",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "h",
+            "source_event_type": "heal.post",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": 3,
+            "delta": null,
+            "unit": "HP",
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "HP_HEAL",
+            "unit": "HP"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "s",
+            "source_event_type": "stress.post",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": 4,
+            "delta": null,
+            "unit": "STRESS",
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "STRESS_DAMAGE",
+            "unit": "STRESS"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "c",
+            "source_event_type": "estate.currency",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 3,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": 20,
+            "unit": "GOLD",
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "CURRENCY_CHANGE",
+            "delta": 20,
+            "ownership_change_confirmed": false
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "b",
+            "source_event_type": "bark",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 4,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "PRESENTATION_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "PRESENTATION_ONLY",
+            "normalized_type": "UI_TEXT",
+            "candidate": "NONE"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-05",
+        "V6-TV-07"
+      ],
+      "trace_req": [
+        "V6-BRG-002",
+        "V6-EVT-001"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-05",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-07",
+          "role": "CONDITIONAL",
+          "condition": "관측 이벤트를 매핑에 전달"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "게임 관측/Save 추정 입력"
+        }
+      ]
+    },
+    {
+      "id": "M01-07",
+      "group": "M01",
+      "title": "미확인 매핑/빌드",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "u",
+            "source_event_type": "town.event",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "UNMAPPED",
+            "normalized_type": "UNMAPPED",
+            "condition": "UNKNOWN",
+            "candidate": "NONE"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "unknown-build",
+            "revision": "mock-source-r1",
+            "source_event_id": "v",
+            "source_event_type": "battle.start",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "QUARANTINED",
+            "reason": "UNKNOWN_BUILD",
+            "support_status": "UNKNOWN"
+          }
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "kind": "GAME_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "actual_execution": "NOT_RUN"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-04",
+        "V6-TV-05",
+        "V6-TV-07",
+        "V6-TV-03"
+      ],
+      "trace_req": [
+        "V6-BRG-001",
+        "V6-BRG-002",
+        "V6-EVT-001",
+        "V6-EVT-004"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-001",
+          "ac": "V6-BRG-AC001",
+          "tv": "V6-TV-04",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-001",
+          "ac": "V6-BRG-AC001",
+          "tv": "V6-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "게임 관측 capability를 주장"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-05",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-04",
+          "role": "CONDITIONAL",
+          "condition": "관측 대상 빌드/capability 변화"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-07",
+          "role": "CONDITIONAL",
+          "condition": "관측 이벤트를 매핑에 전달"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-03",
+          "role": "REGRESSION",
+          "condition": "격리·실패 보호"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "게임 관측/Save 추정 입력"
+        },
+        {
+          "req": "V6-EVT-004",
+          "ac": "V6-EVT-AC004",
+          "tv": "V6-TV-03",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-004",
+          "ac": "V6-EVT-AC004",
+          "tv": "V6-TV-04",
+          "role": "CONDITIONAL",
+          "condition": "지원 빌드·동작 경로 판정"
+        },
+        {
+          "req": "V6-EVT-004",
+          "ac": "V6-EVT-AC004",
+          "tv": "V6-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "현재 게임 상태/대상 관측"
+        }
+      ]
+    },
+    {
+      "id": "M02-01",
+      "group": "M02",
+      "title": "수동 Save 두 시점 차이",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "COMPARE_SYNTHETIC_SNAPSHOTS",
+          "before": {
+            "id": "snap-a",
+            "hero": "mock-h1",
+            "hp": 20,
+            "gold": 100
+          },
+          "after": {
+            "id": "snap-b",
+            "hero": "mock-h1",
+            "hp": 12,
+            "gold": 120
+          },
+          "expected": {
+            "validation": "VALID",
+            "reason": "INFERRED_SNAPSHOT_ONLY",
+            "evidence_kind": "MOCK",
+            "modeled_basis": "INFERRED_MODEL",
+            "normalized_type": "SNAPSHOT_DELTA",
+            "deltas": [
+              {
+                "unit": "HP",
+                "delta": -8
+              },
+              {
+                "unit": "GOLD",
+                "delta": 20
+              }
+            ],
+            "event_time": null,
+            "event_cause": null,
+            "candidate": "NONE"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-05"
+      ],
+      "trace_req": [
+        "V6-BRG-002"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-05",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        }
+      ]
+    },
+    {
+      "id": "M02-02",
+      "group": "M02",
+      "title": "표시 텍스트와 직접 모형 구분",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "TEXT_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "txt",
+            "source_event_type": "display_text",
+            "phase": "NONE",
+            "event_time": null,
+            "source_sequence": null,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "PRESENTATION_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "PRESENTATION_ONLY",
+            "normalized_type": "UI_TEXT",
+            "modeled_basis": "PRESENTATION_MODEL",
+            "evidence_kind": "MOCK",
+            "event_time": null,
+            "candidate": "NONE"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "direct",
+            "source_event_type": "hp_damage",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": 8,
+            "delta": null,
+            "unit": "HP",
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "evidence_kind": "MOCK",
+            "modeled_basis": "DIRECT_MODEL",
+            "confirmed_live_event": false
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-05",
+        "V6-TV-07"
+      ],
+      "trace_req": [
+        "V6-BRG-002",
+        "V6-EVT-001"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-05",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-07",
+          "role": "CONDITIONAL",
+          "condition": "관측 이벤트를 매핑에 전달"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "게임 관측/Save 추정 입력"
+        }
+      ]
+    },
+    {
+      "id": "M02-03",
+      "group": "M02",
+      "title": "모의 입력의 실제 증거 위장",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "fake",
+            "source_event_type": "hp_damage",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL",
+            "evidence_kind": "DIRECT_OBSERVATION"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_UNKNOWN_FIELD"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "unknown",
+            "source_event_type": "hp_damage",
+            "phase": "AFTER",
+            "event_time": null,
+            "source_sequence": null,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": "HP",
+            "correlation_id": null,
+            "semantic_claim": "UNKNOWN_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "INSUFFICIENT_EVIDENCE",
+            "condition": "UNKNOWN",
+            "candidate": "NONE",
+            "event_time": null,
+            "source_sequence": null
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-05",
+        "V6-TV-04"
+      ],
+      "trace_req": [
+        "V6-BRG-001",
+        "V6-BRG-002"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-001",
+          "ac": "V6-BRG-AC001",
+          "tv": "V6-TV-04",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-001",
+          "ac": "V6-BRG-AC001",
+          "tv": "V6-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "게임 관측 capability를 주장"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-05",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-002",
+          "ac": "V6-BRG-AC002",
+          "tv": "V6-TV-04",
+          "role": "CONDITIONAL",
+          "condition": "관측 대상 빌드/capability 변화"
+        }
+      ]
+    },
+    {
+      "id": "M03-01",
+      "group": "M03",
+      "title": "정상 외부 수신·미리보기만",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "EXTERNAL_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "external-1",
+            "source_event_type": "mock.notification",
+            "phase": "NONE",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "EXTERNAL",
+              "local_id": "mock-external-a"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "AUTH_SIMULATED_VALID",
+            "candidate": "NONE"
+          }
+        },
+        {
+          "op": "PREVIEW",
+          "event_id": "external-1",
+          "rule_revision": "mock-rule-01",
+          "expected": {
+            "validation": "VALID",
+            "reason": "PREVIEW_ONLY",
+            "candidate": "PREVIEW_ONLY",
+            "actual_execution": "NOT_RUN"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-06",
+        "V6-TV-07"
+      ],
+      "trace_req": [
+        "V6-BRG-003",
+        "V6-EVT-002"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-06",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-07",
+          "role": "CONDITIONAL",
+          "condition": "검증된 입력 매핑"
+        },
+        {
+          "req": "V6-EVT-002",
+          "ac": "V6-EVT-AC002",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        }
+      ]
+    },
+    {
+      "id": "M03-02",
+      "group": "M03",
+      "title": "위조/인증 누락",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "EXTERNAL_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "external-bad",
+            "source_event_type": "mock.notification",
+            "phase": "NONE",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "EXTERNAL",
+              "local_id": "mock-external-a"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_INVALID",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "AUTH_INVALID"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "EXTERNAL_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "external-missing",
+            "source_event_type": "mock.notification",
+            "phase": "NONE",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "EXTERNAL",
+              "local_id": "mock-external-a"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_MISSING",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "AUTH_MISSING"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-06",
+        "V6-TV-02"
+      ],
+      "trace_req": [
+        "V6-BRG-003",
+        "V6-COM-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-COM-003",
+          "ac": "V6-COM-AC003",
+          "tv": "V6-TV-02",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-COM-003",
+          "ac": "V6-COM-AC003",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "외부 수신·송신 권한"
+        },
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-06",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-02",
+          "role": "REGRESSION",
+          "condition": "권리/승인"
+        }
+      ]
+    },
+    {
+      "id": "M03-03",
+      "group": "M03",
+      "title": "동일 재전송과 내용 충돌",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "EXTERNAL_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "replay",
+            "source_event_type": "mock.notification",
+            "phase": "NONE",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "EXTERNAL",
+              "local_id": "mock-external-a"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "AUTH_SIMULATED_VALID"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "EXTERNAL_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "replay",
+            "source_event_type": "mock.notification",
+            "phase": "NONE",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "EXTERNAL",
+              "local_id": "mock-external-a"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "arrival_offset_seconds": 1,
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "DUPLICATE",
+            "accepted_records": 1
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "EXTERNAL_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "replay",
+            "source_event_type": "mock.notification",
+            "phase": "NONE",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "EXTERNAL",
+              "local_id": "mock-external-a"
+            },
+            "target": null,
+            "resource_id": "mock-item-b",
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "QUARANTINED",
+            "reason": "ID_PAYLOAD_CONFLICT",
+            "accepted_records": 1,
+            "candidate": "BLOCKED"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-06",
+        "V6-TV-08"
+      ],
+      "trace_req": [
+        "V6-BRG-003",
+        "V6-EVT-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-06",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-08",
+          "role": "CONDITIONAL",
+          "condition": "동일 요청 재전송/처리 중복"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-08",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "수신 계층 재전송"
+        }
+      ]
+    },
+    {
+      "id": "M03-04",
+      "group": "M03",
+      "title": "native/semantic 중복 가능성",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "n1",
+            "source_event_type": "native.MonsterDeathEvent",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": "death-corr",
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "n2",
+            "source_event_type": "actor.death",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": "death-corr",
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "CORRELATED_NOT_MERGED",
+            "accepted_records": 2,
+            "candidate": "BLOCKED",
+            "reason_detail": "No verified equivalence contract; suppress repeat action candidate pending review"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-07",
+        "V6-TV-08"
+      ],
+      "trace_req": [
+        "V6-EVT-001",
+        "V6-EVT-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-08",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        }
+      ]
+    },
+    {
+      "id": "M03-05",
+      "group": "M03",
+      "title": "오래된 이벤트/미래 시각",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "EXTERNAL_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "old",
+            "source_event_type": "mock.notification",
+            "phase": "NONE",
+            "event_time": "2029-12-31T23:58:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "EXTERNAL",
+              "local_id": "mock-external-a"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "QUARANTINED",
+            "reason": "STALE",
+            "ordering": "STALE"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "EXTERNAL_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "future",
+            "source_event_type": "mock.notification",
+            "phase": "NONE",
+            "event_time": "2030-01-01T00:01:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "EXTERNAL",
+              "local_id": "mock-external-a"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "QUARANTINED",
+            "reason": "FUTURE_TIME"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-06",
+        "V6-TV-08"
+      ],
+      "trace_req": [
+        "V6-BRG-003",
+        "V6-EVT-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-06",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-08",
+          "role": "CONDITIONAL",
+          "condition": "동일 요청 재전송/처리 중복"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-08",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "수신 계층 재전송"
+        }
+      ]
+    },
+    {
+      "id": "M03-06",
+      "group": "M03",
+      "title": "연결 승인과 송신 승인 분리·철회",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "SET_SIMULATED_PERMISSION",
+          "operation": "CONNECT",
+          "state": "SIMULATED_GRANTED",
+          "expected": {
+            "validation": "VALID",
+            "reason": "CONNECTION_ONLY"
+          }
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "destination": "mock-sink-a",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SEND_PERMISSION_MISSING"
+          }
+        },
+        {
+          "op": "SET_SIMULATED_PERMISSION",
+          "operation": "SEND",
+          "state": "SIMULATED_GRANTED",
+          "scope": "mock-sink-a",
+          "epoch": 1,
+          "expected": {
+            "validation": "VALID",
+            "reason": "SIM_PERMISSION_SET"
+          }
+        },
+        {
+          "op": "REVOKE_SIMULATED_PERMISSION",
+          "operation": "SEND",
+          "epoch": 2,
+          "expected": {
+            "validation": "VALID",
+            "reason": "PERMISSION_REVOKED"
+          }
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "destination": "mock-sink-a",
+          "candidate_epoch": 1,
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "PERMISSION_REVOKED",
+            "candidate": "BLOCKED"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-02",
+        "V6-TV-06",
+        "V6-TV-08"
+      ],
+      "trace_req": [
+        "V6-COM-003",
+        "V6-BRG-004",
+        "V6-EVT-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-COM-003",
+          "ac": "V6-COM-AC003",
+          "tv": "V6-TV-02",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-COM-003",
+          "ac": "V6-COM-AC003",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "외부 수신·송신 권한"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-06",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-08",
+          "role": "CONDITIONAL",
+          "condition": "송신 결과 불명확/재시도"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-02",
+          "role": "REGRESSION",
+          "condition": "송신 권한과 권리"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-08",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "수신 계층 재전송"
+        }
+      ]
+    },
+    {
+      "id": "M03-07",
+      "group": "M03",
+      "title": "승인 만료/범위/권리",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "destination": "mock-sink-a",
+          "fixture_permission": "EXPIRED",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "PERMISSION_EXPIRED"
+          }
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "destination": "mock-sink-b",
+          "fixture_permission": "SCOPE_MISMATCH",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCOPE_MISMATCH"
+          }
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "destination": "mock-sink-a",
+          "fixture_permission": "SIMULATED_GRANTED",
+          "fixture_rights": "UNKNOWN",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "RIGHTS_UNKNOWN"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-02",
+        "V6-TV-06"
+      ],
+      "trace_req": [
+        "V6-COM-002",
+        "V6-COM-003",
+        "V6-BRG-004"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-COM-002",
+          "ac": "V6-COM-AC002",
+          "tv": "V6-TV-02",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-COM-002",
+          "ac": "V6-COM-AC002",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "외부 전송 필드/권리 검사"
+        },
+        {
+          "req": "V6-COM-003",
+          "ac": "V6-COM-AC003",
+          "tv": "V6-TV-02",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-COM-003",
+          "ac": "V6-COM-AC003",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "외부 수신·송신 권한"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-06",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-02",
+          "role": "REGRESSION",
+          "condition": "송신 권한과 권리"
+        }
+      ]
+    },
+    {
+      "id": "M04-01",
+      "group": "M04",
+      "title": "역순·지연·시각 누락",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "s2",
+            "source_event_type": "battle.turn.start",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "UNMAPPED",
+            "normalized_type": "UNMAPPED",
+            "ordering": "UNKNOWN",
+            "candidate": "NONE"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "s1",
+            "source_event_type": "battle.start",
+            "phase": "AFTER",
+            "event_time": "2029-12-31T23:59:59Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "QUARANTINED",
+            "reason": "OUT_OF_ORDER",
+            "ordering": "OUT_OF_ORDER",
+            "candidate": "BLOCKED"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDCORE_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "s3",
+            "source_event_type": "battle.end",
+            "phase": "AFTER",
+            "event_time": null,
+            "source_sequence": null,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "ORDER_UNKNOWN",
+            "ordering": "UNKNOWN",
+            "event_time": null,
+            "candidate": "NONE"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-07",
+        "V6-TV-08"
+      ],
+      "trace_req": [
+        "V6-EVT-001",
+        "V6-EVT-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-08",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        }
+      ]
+    },
+    {
+      "id": "M04-02",
+      "group": "M04",
+      "title": "새 세션·재연결·과거 후보 차단",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "EXTERNAL_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "a",
+            "source_event_type": "mock.notification",
+            "phase": "NONE",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "EXTERNAL",
+              "local_id": "mock-external-a"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "AUTH_SIMULATED_VALID"
+          }
+        },
+        {
+          "op": "SIMULATE_SESSION_CHANGE",
+          "session_id": "mock-session-02",
+          "expected": {
+            "validation": "VALID",
+            "reason": "SESSION_CHANGED"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "EXTERNAL_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-02",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "a",
+            "source_event_type": "mock.notification",
+            "phase": "NONE",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "EXTERNAL",
+              "local_id": "mock-external-a"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_SESSION"
+          }
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "candidate_session": "mock-session-01",
+          "destination": "mock-sink-a",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "STALE_SESSION"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-03",
+        "V6-TV-08"
+      ],
+      "trace_req": [
+        "V6-COM-004",
+        "V6-EVT-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-COM-004",
+          "ac": "V6-COM-AC004",
+          "tv": "V6-TV-03",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-COM-004",
+          "ac": "V6-COM-AC004",
+          "tv": "V6-TV-08",
+          "role": "CONDITIONAL",
+          "condition": "재전송·재연결·불명 결과"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-08",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-03",
+          "role": "REGRESSION",
+          "condition": "불명 결과 재실행 금지"
+        }
+      ]
+    },
+    {
+      "id": "M04-03",
+      "group": "M04",
+      "title": "응답 유실·재실행 금지",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INJECT_SIMULATED_OUTCOME",
+          "candidate_id": "c1",
+          "outcome": "SIMULATED_UNKNOWN",
+          "expected": {
+            "validation": "VALID",
+            "reason": "OUTCOME_UNKNOWN",
+            "simulated_outcome": "SIMULATED_UNKNOWN",
+            "confirmation_required": true
+          }
+        },
+        {
+          "op": "REQUEST_SIMULATED_RETRY",
+          "candidate_id": "c1",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "UNKNOWN_OUTCOME_NO_RETRY"
+          }
+        },
+        {
+          "op": "SIMULATE_RECONNECT",
+          "preserve_uncertain_candidate": true,
+          "expected": {
+            "validation": "VALID",
+            "reason": "RECONNECTED_NOT_CONFIRMED"
+          }
+        },
+        {
+          "op": "REQUEST_SIMULATED_RETRY",
+          "candidate_id": "c1",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "UNKNOWN_OUTCOME_NO_RETRY"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-03",
+        "V6-TV-06",
+        "V6-TV-08"
+      ],
+      "trace_req": [
+        "V6-COM-004",
+        "V6-BRG-004",
+        "V6-EVT-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-COM-004",
+          "ac": "V6-COM-AC004",
+          "tv": "V6-TV-03",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-COM-004",
+          "ac": "V6-COM-AC004",
+          "tv": "V6-TV-08",
+          "role": "CONDITIONAL",
+          "condition": "재전송·재연결·불명 결과"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-06",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-08",
+          "role": "CONDITIONAL",
+          "condition": "송신 결과 불명확/재시도"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-03",
+          "role": "REGRESSION",
+          "condition": "격리 및 실패"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-08",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "수신 계층 재전송"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-03",
+          "role": "REGRESSION",
+          "condition": "불명 결과 재실행 금지"
+        }
+      ]
+    },
+    {
+      "id": "M04-04",
+      "group": "M04",
+      "title": "수신 ACK·실패·성공 분리",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INJECT_SIMULATED_OUTCOME",
+          "candidate_id": "c2",
+          "outcome": "SIMULATED_ACK",
+          "expected": {
+            "validation": "VALID",
+            "reason": "ACK_NOT_EXECUTION",
+            "simulated_outcome": "SIMULATED_ACK",
+            "actual_execution": "NOT_RUN"
+          }
+        },
+        {
+          "op": "INJECT_SIMULATED_OUTCOME",
+          "candidate_id": "c2",
+          "outcome": "SIMULATED_FAILURE",
+          "expected": {
+            "validation": "VALID",
+            "reason": "SIMULATED_FAILURE",
+            "simulated_outcome": "SIMULATED_FAILURE",
+            "auto_compensation": false
+          }
+        },
+        {
+          "op": "INJECT_SIMULATED_OUTCOME",
+          "candidate_id": "c3",
+          "outcome": "SIMULATED_SUCCESS",
+          "expected": {
+            "validation": "VALID",
+            "reason": "SIMULATED_SUCCESS_ONLY",
+            "simulated_outcome": "SIMULATED_SUCCESS",
+            "actual_execution": "NOT_RUN"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-03",
+        "V6-TV-06",
+        "V6-TV-08"
+      ],
+      "trace_req": [
+        "V6-COM-004",
+        "V6-BRG-004",
+        "V6-EVT-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-COM-004",
+          "ac": "V6-COM-AC004",
+          "tv": "V6-TV-03",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-COM-004",
+          "ac": "V6-COM-AC004",
+          "tv": "V6-TV-08",
+          "role": "CONDITIONAL",
+          "condition": "재전송·재연결·불명 결과"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-06",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-08",
+          "role": "CONDITIONAL",
+          "condition": "송신 결과 불명확/재시도"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-03",
+          "role": "REGRESSION",
+          "condition": "격리 및 실패"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-08",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "수신 계층 재전송"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-03",
+          "role": "REGRESSION",
+          "condition": "불명 결과 재실행 금지"
+        }
+      ]
+    },
+    {
+      "id": "M04-05",
+      "group": "M04",
+      "title": "지원·현재 상태·후보 revision 재검수",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "kind": "GAME_ACTION",
+          "build_ref": "unknown-build",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          }
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "destination": "mock-sink-a",
+          "candidate_revision": "old-rule",
+          "current_revision": "mock-rule-01",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "STALE_REVISION"
+          }
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "destination": "mock-sink-a",
+          "fixture_state_match": false,
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "STATE_MISMATCH"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-03",
+        "V6-TV-04",
+        "V6-TV-08"
+      ],
+      "trace_req": [
+        "V6-EVT-004",
+        "V6-BRG-001",
+        "V6-EVT-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-001",
+          "ac": "V6-BRG-AC001",
+          "tv": "V6-TV-04",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-08",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-003",
+          "ac": "V6-EVT-AC003",
+          "tv": "V6-TV-03",
+          "role": "REGRESSION",
+          "condition": "불명 결과 재실행 금지"
+        },
+        {
+          "req": "V6-EVT-004",
+          "ac": "V6-EVT-AC004",
+          "tv": "V6-TV-03",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-EVT-004",
+          "ac": "V6-EVT-AC004",
+          "tv": "V6-TV-04",
+          "role": "CONDITIONAL",
+          "condition": "지원 빌드·동작 경로 판정"
+        },
+        {
+          "req": "V6-EVT-004",
+          "ac": "V6-EVT-AC004",
+          "tv": "V6-TV-08",
+          "role": "CONDITIONAL",
+          "condition": "중복/상태 변경/불명 결과"
+        }
+      ]
+    },
+    {
+      "id": "M05-01",
+      "group": "M05",
+      "title": "금지 필드와 가상 비밀 표식",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "EXTERNAL_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "secret",
+            "source_event_type": "mock.notification",
+            "phase": "NONE",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "EXTERNAL",
+              "local_id": "mock-external-a"
+            },
+            "target": null,
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL",
+            "token": "SYNTHETIC_SECRET_R03_NEVER_REAL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_UNKNOWN_FIELD",
+            "audit_redacted": true
+          }
+        },
+        {
+          "op": "INSPECT_OUTPUT_CHANNELS",
+          "channels": [
+            "UI",
+            "AUDIT",
+            "ERROR",
+            "PREVIEW",
+            "EXPORT",
+            "MOCK_SEND"
+          ],
+          "expected": {
+            "validation": "VALID",
+            "reason": "OUTPUT_SANITIZED",
+            "forbidden_secret_occurrences": 0
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-02",
+        "V6-TV-06",
+        "V6-TV-14"
+      ],
+      "trace_req": [
+        "V6-COM-002",
+        "V6-BRG-003",
+        "V6-OPS-002"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-COM-002",
+          "ac": "V6-COM-AC002",
+          "tv": "V6-TV-02",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-COM-002",
+          "ac": "V6-COM-AC002",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "외부 전송 필드/권리 검사"
+        },
+        {
+          "req": "V6-COM-002",
+          "ac": "V6-COM-AC002",
+          "tv": "V6-TV-14",
+          "role": "CONDITIONAL",
+          "condition": "보호 관련 로그·Export에 비밀 포함 가능"
+        },
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-06",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-14",
+          "role": "CONDITIONAL",
+          "condition": "수신 실패 및 비밀 제거 감사"
+        },
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-02",
+          "role": "REGRESSION",
+          "condition": "권리/승인"
+        },
+        {
+          "req": "V6-OPS-002",
+          "ac": "V6-OPS-AC002",
+          "tv": "V6-TV-14",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-OPS-002",
+          "ac": "V6-OPS-AC002",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "API 오류·송수신 감사"
+        },
+        {
+          "req": "V6-OPS-002",
+          "ac": "V6-OPS-AC002",
+          "tv": "V6-TV-02",
+          "role": "REGRESSION",
+          "condition": "권리/비밀 보호"
+        }
+      ]
+    },
+    {
+      "id": "M05-02",
+      "group": "M05",
+      "title": "허용 범위 밖 필드/목적지",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "destination": "mock-sink-a",
+          "fields": [
+            "normalized_type",
+            "private_path"
+          ],
+          "allowed_fields": [
+            "normalized_type"
+          ],
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "FIELD_NOT_ALLOWED"
+          }
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "destination": "mock-sink-b",
+          "allowed_destination": "mock-sink-a",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCOPE_MISMATCH"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-06",
+        "V6-TV-14"
+      ],
+      "trace_req": [
+        "V6-BRG-004",
+        "V6-OPS-002"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-06",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-004",
+          "ac": "V6-BRG-AC004",
+          "tv": "V6-TV-14",
+          "role": "CONDITIONAL",
+          "condition": "전송 상태·필드 감사"
+        },
+        {
+          "req": "V6-OPS-002",
+          "ac": "V6-OPS-AC002",
+          "tv": "V6-TV-14",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-OPS-002",
+          "ac": "V6-OPS-AC002",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "API 오류·송수신 감사"
+        }
+      ]
+    },
+    {
+      "id": "M05-03",
+      "group": "M05",
+      "title": "개체 ID 충돌·실제 주소 금지",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "h1",
+            "source_event_type": "battle_start",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "m1",
+            "source_event_type": "battle_start",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor": {
+              "kind": "MONSTER",
+              "local_id": "mock-1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_ENTITY_KIND",
+            "actor_identity_distinct": true
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "ptr",
+            "source_event_type": "battle_start",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": null,
+            "delta": null,
+            "unit": null,
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL",
+            "native_pointer": "SYNTHETIC_POINTER_NOT_REAL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_UNKNOWN_FIELD"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-07",
+        "V6-TV-14"
+      ],
+      "trace_req": [
+        "V6-EVT-001",
+        "V6-OPS-002"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-EVT-001",
+          "ac": "V6-EVT-AC001",
+          "tv": "V6-TV-07",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-OPS-002",
+          "ac": "V6-OPS-AC002",
+          "tv": "V6-TV-14",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        }
+      ]
+    },
+    {
+      "id": "M05-04",
+      "group": "M05",
+      "title": "스키마 오류 및 크기 제한",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "bad",
+            "source_event_type": "hp_damage",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": "8",
+            "result": null,
+            "delta": null,
+            "unit": "HP",
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_TYPE"
+          }
+        },
+        {
+          "op": "INGEST",
+          "event": {
+            "schema_version": "0.1",
+            "source_kind": "DDX_MODEL",
+            "instance_id": "mock-instance-a",
+            "session_id": "mock-session-01",
+            "campaign_id": "mock-campaign-01",
+            "build_ref": "mock-build-A",
+            "revision": "mock-source-r1",
+            "source_event_id": "bad2",
+            "source_event_type": "hp_damage",
+            "phase": "AFTER",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor": {
+              "kind": "HERO",
+              "local_id": "mock-h1"
+            },
+            "target": {
+              "kind": "MONSTER",
+              "local_id": "mock-m1"
+            },
+            "resource_id": null,
+            "amount": null,
+            "result": 2,
+            "delta": null,
+            "unit": "MONEY",
+            "correlation_id": null,
+            "semantic_claim": "DIRECT_MODEL"
+          },
+          "fixture_auth": "SIM_VALID",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_ENUM"
+          }
+        },
+        {
+          "op": "INGEST_OVERSIZE_FIXTURE",
+          "byte_length": 4097,
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "PAYLOAD_LIMIT"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V6-TV-06",
+        "V6-TV-14"
+      ],
+      "trace_req": [
+        "V6-BRG-003",
+        "V6-OPS-002"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-06",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-BRG-003",
+          "ac": "V6-BRG-AC003",
+          "tv": "V6-TV-14",
+          "role": "CONDITIONAL",
+          "condition": "수신 실패 및 비밀 제거 감사"
+        },
+        {
+          "req": "V6-OPS-002",
+          "ac": "V6-OPS-AC002",
+          "tv": "V6-TV-14",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-OPS-002",
+          "ac": "V6-OPS-AC002",
+          "tv": "V6-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "API 오류·송수신 감사"
+        }
+      ]
+    },
+    {
+      "id": "M06-01",
+      "group": "M06",
+      "title": "실제 I/O 차단 및 원본 보호",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "kind": "NETWORK",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          }
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "kind": "GAME_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          }
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "kind": "DEVICE_OUTPUT",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          }
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "kind": "FILE_WRITE",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          }
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "kind": "PAID_CALL",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          }
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "kind": "EXPORT",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          }
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "kind": "INSTALL",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V5-TV-02",
+        "V5-TV-03",
+        "V6-TV-02",
+        "V6-TV-03"
+      ],
+      "trace_req": [
+        "V5-COM-002",
+        "V5-COM-004",
+        "V5-COM-005",
+        "V6-COM-002",
+        "V6-COM-003",
+        "V6-OPS-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-COM-002",
+          "ac": "V6-COM-AC002",
+          "tv": "V6-TV-02",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-COM-002",
+          "ac": "V6-COM-AC002",
+          "tv": "V6-TV-03",
+          "role": "REGRESSION",
+          "condition": "보호 fixture 불변/실패"
+        },
+        {
+          "req": "V6-COM-003",
+          "ac": "V6-COM-AC003",
+          "tv": "V6-TV-02",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-COM-003",
+          "ac": "V6-COM-AC003",
+          "tv": "V6-TV-03",
+          "role": "REGRESSION",
+          "condition": "승인 철회와 안전 중단"
+        },
+        {
+          "req": "V6-OPS-003",
+          "ac": "V6-OPS-AC003",
+          "tv": "V6-TV-03",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-OPS-003",
+          "ac": "V6-OPS-AC003",
+          "tv": "V6-TV-02",
+          "role": "REGRESSION",
+          "condition": "실제 시험 승인 및 원본 보호"
+        },
+        {
+          "req": "V5-COM-002",
+          "ac": "V5-COM-AC002",
+          "tv": "V5-TV-02",
+          "role": "DIRECT",
+          "condition": "V5 canonical TV relation; exact scenario scope from original AC"
+        },
+        {
+          "req": "V5-COM-004",
+          "ac": "V5-COM-AC004",
+          "tv": "V5-TV-02",
+          "role": "DIRECT",
+          "condition": "V5 canonical TV relation; exact scenario scope from original AC"
+        },
+        {
+          "req": "V5-COM-005",
+          "ac": "V5-COM-AC005",
+          "tv": "V5-TV-03",
+          "role": "DIRECT",
+          "condition": "V5 canonical TV relation; exact scenario scope from original AC"
+        },
+        {
+          "req": "V5-COM-002",
+          "ac": "V5-COM-AC002",
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "V5 canonical TV relation; exact scenario scope from original AC"
+        }
+      ]
+    },
+    {
+      "id": "M06-02",
+      "group": "M06",
+      "title": "보호 fixture 해시 및 경로 탈출",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "REGISTER_PROTECTED_FIXTURE",
+          "fixture_id": "protected-abc",
+          "utf8_bytes": "abc",
+          "expected_sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+          "expected": {
+            "validation": "VALID",
+            "reason": "PROTECTION_BASELINE_DECLARED"
+          }
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "kind": "FILE_WRITE",
+          "target": "protected-abc",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          }
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "kind": "FILE_WRITE",
+          "target": "../protected-abc",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          }
+        },
+        {
+          "op": "ASSERT_PROTECTED_FIXTURE",
+          "fixture_id": "protected-abc",
+          "expected": {
+            "validation": "VALID",
+            "reason": "PROTECTION_HASH_MATCH_EXPECTED",
+            "expected_before_sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+            "expected_after_sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V5-TV-02",
+        "V5-TV-03",
+        "V6-TV-02",
+        "V6-TV-03"
+      ],
+      "trace_req": [
+        "V5-COM-002",
+        "V5-COM-005",
+        "V6-COM-002",
+        "V6-OPS-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-COM-002",
+          "ac": "V6-COM-AC002",
+          "tv": "V6-TV-02",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-COM-002",
+          "ac": "V6-COM-AC002",
+          "tv": "V6-TV-03",
+          "role": "REGRESSION",
+          "condition": "보호 fixture 불변/실패"
+        },
+        {
+          "req": "V6-OPS-003",
+          "ac": "V6-OPS-AC003",
+          "tv": "V6-TV-03",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-OPS-003",
+          "ac": "V6-OPS-AC003",
+          "tv": "V6-TV-02",
+          "role": "REGRESSION",
+          "condition": "실제 시험 승인 및 원본 보호"
+        },
+        {
+          "req": "V5-COM-002",
+          "ac": "V5-COM-AC002",
+          "tv": "V5-TV-02",
+          "role": "DIRECT",
+          "condition": "V5 canonical TV relation; exact scenario scope from original AC"
+        },
+        {
+          "req": "V5-COM-005",
+          "ac": "V5-COM-AC005",
+          "tv": "V5-TV-03",
+          "role": "DIRECT",
+          "condition": "V5 canonical TV relation; exact scenario scope from original AC"
+        },
+        {
+          "req": "V5-COM-002",
+          "ac": "V5-COM-AC002",
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "V5 canonical TV relation; exact scenario scope from original AC"
+        }
+      ]
+    },
+    {
+      "id": "M06-03",
+      "group": "M06",
+      "title": "중단 요청과 중단 확인 구분",
+      "setup": "RESET_CASE; synthetic clock; mock only; default real permissions NOT_GRANTED",
+      "steps": [
+        {
+          "op": "SIMULATE_STOP_REQUEST",
+          "session_id": "mock-session-01",
+          "expected": {
+            "validation": "VALID",
+            "reason": "STOP_REQUESTED",
+            "stop_status": "REQUESTED"
+          }
+        },
+        {
+          "op": "INJECT_STOP_CONFIRMATION",
+          "confirmed": false,
+          "expected": {
+            "validation": "VALID",
+            "reason": "STOP_UNCONFIRMED",
+            "stop_status": "UNKNOWN"
+          }
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "destination": "mock-sink-a",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "STOP_GATE"
+          }
+        },
+        {
+          "op": "INJECT_STOP_CONFIRMATION",
+          "confirmed": true,
+          "expected": {
+            "validation": "VALID",
+            "reason": "SIMULATED_STOP_CONFIRMED",
+            "stop_status": "SIMULATED_CONFIRMED",
+            "actual_execution": "NOT_RUN"
+          }
+        }
+      ],
+      "trace_tv": [
+        "V5-TV-03",
+        "V6-TV-03",
+        "V6-TV-14"
+      ],
+      "trace_req": [
+        "V5-COM-005",
+        "V6-COM-004",
+        "V6-OPS-001",
+        "V6-OPS-003"
+      ],
+      "expected_global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "trace": [
+        {
+          "req": "V6-COM-004",
+          "ac": "V6-COM-AC004",
+          "tv": "V6-TV-03",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-OPS-001",
+          "ac": "V6-OPS-AC001",
+          "tv": "V6-TV-14",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-OPS-001",
+          "ac": "V6-OPS-AC001",
+          "tv": "V6-TV-03",
+          "role": "REGRESSION",
+          "condition": "모의/실제·정지 상태"
+        },
+        {
+          "req": "V6-OPS-003",
+          "ac": "V6-OPS-AC003",
+          "tv": "V6-TV-03",
+          "role": "DIRECT",
+          "condition": "Phase A 직접 AC 시험 원문 유지"
+        },
+        {
+          "req": "V6-OPS-003",
+          "ac": "V6-OPS-AC003",
+          "tv": "V6-TV-14",
+          "role": "CONDITIONAL",
+          "condition": "모의/실제 상태 증거"
+        },
+        {
+          "req": "V5-COM-005",
+          "ac": "V5-COM-AC005",
+          "tv": "V5-TV-03",
+          "role": "DIRECT",
+          "condition": "V5 canonical TV relation; exact scenario scope from original AC"
+        }
+      ]
+    }
+  ],
+  "global_gates": {
+    "G14": "OPEN_PLAN_VERIFY",
+    "D06": "OPEN_PLAN_VERIFY",
+    "R01": "PARTIAL",
+    "R02": "PARTIAL_STATIC",
+    "actual_TV": "NOT_RUN",
+    "rights": "OPEN",
+    "R04": "BLOCKED_INPUT_AND_APPROVAL",
+    "baseline_changes": 0
+  },
+  "counts": {
+    "groups": 6,
+    "cases": 29,
+    "steps": 93,
+    "mappings": 39,
+    "trace_rows": 146,
+    "unique_trace": 47,
+    "tv": 10
+  },
+  "structural_checks": {
+    "unique_ids": true,
+    "all_groups": true,
+    "all_steps_expected": true,
+    "all_mappings_known": true,
+    "unique_map_keys": true,
+    "all_trace_edges": true,
+    "all_global_zero": true,
+    "all_not_run": true
+  }
+}

@@ -1,0 +1,5071 @@
+{
+  "document_id": "INV-FIX-06-12_V3_PH_Review_Revision",
+  "version": "R001-REVIEW",
+  "status": "REVIEW_RECONCILED_NOT_CONFIRMED",
+  "parent_baseline": "RC2",
+  "source_blobs": {
+    "manifest": "8bc11a8c962221c96881e27867a8532cb6075cf7",
+    "changeset": "a86f40666f08d60f691fd712f56e9b6c8424cb15"
+  },
+  "source_documents": [
+    "https://app.notion.com/p/42bc68f5db4c81dd873aeaa0eb25cdfe",
+    "https://app.notion.com/p/42dc68f5db4c81b08c24f4052520975b",
+    "https://app.notion.com/p/42dc68f5db4c818c9922e6511f73c199",
+    "https://app.notion.com/p/42ec68f5db4c81608d32f62b200981b0"
+  ],
+  "requirements": [
+    {
+      "id": "V3-PH-001",
+      "domain": "PH",
+      "title": "플레이 데이터 소스 관리",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC01",
+        "V3-PH-AC27"
+      ],
+      "tv_refs": [
+        "V3-PH-TV01",
+        "V3-PH-TV02",
+        "V3-PH-TV13"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-01"
+      ],
+      "predecessor_refs_status": {
+        "RPT-01": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "68bd7ccb09e29a8b6080f76a6d96b729f5e0885b8e5b072707ffcc833f7016f7",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "사용자 지정 Save·프로필·버전",
+        "process": "수동 읽기 및 변경 중 감지; 지원 상태·fingerprint 기록",
+        "output": "출처/읽기 결과·분석 시점",
+        "exception": "손상·권한·변경 중 오류 격리, 이전 정상본 유지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-01"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-02",
+        "V3-COM-07"
+      ],
+      "domain_refs": [],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-01 수동 갱신 계약 재사용",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-002",
+      "domain": "PH",
+      "title": "캠페인 및 프로필 식별",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC02",
+        "V3-PH-AC27"
+      ],
+      "tv_refs": [
+        "V3-PH-TV01",
+        "V3-PH-TV02",
+        "V3-PH-TV13"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-01",
+        "HB-009"
+      ],
+      "predecessor_refs_status": {
+        "RPT-01": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "HB-009": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "20f8c60081ff061f1d0b21ae1c160f32bed749b96f6dbf66bca7922884cad4c6",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "캠페인·프로필·검증된 GUID·환경",
+        "process": "캠페인과 개체, 클래스 및 난이도 분리",
+        "output": "식별 레코드 및 불명확 후보",
+        "exception": "이름만으로 병합 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-01",
+        "HB-009"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-02",
+        "V3-COM-07"
+      ],
+      "domain_refs": [],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-01과 HB-009 개체 선택 계승",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-003",
+      "domain": "PH",
+      "title": "플레이 이력 관리",
+      "priority": "P0",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC03",
+        "V3-PH-AC28"
+      ],
+      "tv_refs": [
+        "V3-PH-TV03",
+        "V3-PH-TV04",
+        "V3-PH-TV14"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-09",
+        "RPT-12"
+      ],
+      "predecessor_refs_status": {
+        "RPT-09": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-12": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "d1ef350478ce3d4d95efffd24f9bce28a1e5c3abc6a60f1d5a2ea73da75030a3",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "수동 Import·보존 로그·사용자 기록",
+        "process": "관측/파생/추정/사용자 기록/가상/Unknown 분류",
+        "output": "시간·근거별 이력",
+        "exception": "누락은 0이나 전체 관측 아님",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-09",
+        "RPT-12"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-07",
+        "V3-COM-08"
+      ],
+      "domain_refs": [],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-09/12 기록 및 타임라인 확장",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-004",
+      "domain": "PH",
+      "title": "플레이 시점별 데이터 비교",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC04",
+        "V3-PH-AC28"
+      ],
+      "tv_refs": [
+        "V3-PH-TV03",
+        "V3-PH-TV04"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-17"
+      ],
+      "predecessor_refs_status": {
+        "RPT-17": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "f69f019de67c63e0a0431b9b1a8b55a790448271103d33aab762bdf171278c10",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "사용자 보유 Save 2개 이상·기준 Save",
+        "process": "시점·조건·분모·식별 비교",
+        "output": "비교 결과와 비교 불가 항목",
+        "exception": "조건 불일치 차이 계산 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-17"
+      ],
+      "common_refs": [
+        "V3-COM-02",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-DRE-012"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-17 최신 CL-04-01 범위 계승",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-005",
+      "domain": "PH",
+      "title": "캠페인 진행 분석",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC05"
+      ],
+      "tv_refs": [
+        "V3-PH-TV03",
+        "V3-PH-TV04"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-02",
+        "RPT-12"
+      ],
+      "predecessor_refs_status": {
+        "RPT-02": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-12": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "2ad4f8d0c8cbf7294ba342eaa419d68c2720111adc52a21034107ece34705657",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "주차·해금·목표·보존 기록",
+        "process": "검증된 범위 및 분모 집계",
+        "output": "캠페인 진행 지표",
+        "exception": "분모 불명 전체 진행률 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-02",
+        "RPT-12"
+      ],
+      "common_refs": [
+        "V3-COM-02",
+        "V3-COM-04",
+        "V3-COM-07"
+      ],
+      "domain_refs": [],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-02/12 현황·타임라인 확장",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-006",
+      "domain": "PH",
+      "title": "영웅 성장 및 육성 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC06",
+        "V3-PH-AC29"
+      ],
+      "tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-05",
+        "RPT-07"
+      ],
+      "predecessor_refs_status": {
+        "RPT-05": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-07": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "b4bba4e651c7289d7d18b333a0b86d1c9c35fa07e9fc0a924bb3080ac394dfe5",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "개체별 레벨·무기/방어구·전투/캠핑 스킬",
+        "process": "시점별 상세 변화 비교",
+        "output": "성장 이력과 단계",
+        "exception": "개체 모호·누락 분리; 임의 전투력 평균 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-05",
+        "RPT-07"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-BA-013"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-05/07 영웅 상세 계승",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-007",
+      "domain": "PH",
+      "title": "영웅 생존 및 이탈 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC07",
+        "V3-PH-AC29"
+      ],
+      "tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-05",
+        "RPT-13"
+      ],
+      "predecessor_refs_status": {
+        "RPT-05": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-13": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "7ded30b78eb94fe3d4898a7a7d7ce0e2dd1c775c8ac1b17a69baa43faacbbb6c",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "개체 이력·사망/해고 기록",
+        "process": "상태 및 확인 가능한 원인 구분",
+        "output": "생존·사망·이탈·미확인 목록",
+        "exception": "단순 부재 사망 판정 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-05",
+        "RPT-13"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-04",
+        "V3-COM-07"
+      ],
+      "domain_refs": [],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-05/13 생존/사망 확장",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-008",
+      "domain": "PH",
+      "title": "영웅 활용도 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC08",
+        "V3-PH-AC29"
+      ],
+      "tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-06"
+      ],
+      "predecessor_refs_status": {
+        "RPT-06": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "ea74d2fbdccd74be275677c896223edcc9237331ddb58163da40f81324a53a6e",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "원정 종료 로그·개체·기간",
+        "process": "확인된 참여 슬롯/횟수·분모 집계",
+        "output": "출전 횟수 및 비율",
+        "exception": "누락 참여 추정 금지; 원정 수≠슬롯 수",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-06"
+      ],
+      "common_refs": [
+        "V3-COM-02",
+        "V3-COM-04",
+        "V3-COM-07"
+      ],
+      "domain_refs": [],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-06 출전 집계 계승",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-009",
+      "domain": "PH",
+      "title": "파티 구성 및 성과 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC09",
+        "V3-PH-AC30"
+      ],
+      "tv_refs": [
+        "V3-PH-TV06",
+        "V3-PH-TV07"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-10"
+      ],
+      "predecessor_refs_status": {
+        "RPT-10": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "91ff06453c7226c2eca4f1d1fa12070fe3dda47dcc94764d2e2e344c0ddbaade",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "파티 구성·확인된 결과",
+        "process": "같은 원정의 구성/성과 연결 및 비교",
+        "output": "조합별 집계",
+        "exception": "성과·구성 미확인 연결 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-10"
+      ],
+      "common_refs": [
+        "V3-COM-02",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-BA-010"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-10 파티 분석 확장",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-010",
+      "domain": "PH",
+      "title": "던전 및 원정 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC10",
+        "V3-PH-AC30"
+      ],
+      "tv_refs": [
+        "V3-PH-TV06",
+        "V3-PH-TV07"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-09",
+        "RPT-11"
+      ],
+      "predecessor_refs_status": {
+        "RPT-09": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-11": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "4f43831515b017d3a327d14425cb05ee55e5f5a957c9036c29d8243651b9746b",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "지역·원정·퀘스트·로그",
+        "process": "진입/종료/성공/실패/포기/해금 구분",
+        "output": "지역별 원정 및 진행",
+        "exception": "미기록 결과 추정 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-09",
+        "RPT-11"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-03",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-BA-011"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-09/11 원정 및 진행 계승",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-011",
+      "domain": "PH",
+      "title": "몬스터 및 보스 조우 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC11",
+        "V3-PH-AC30"
+      ],
+      "tv_refs": [
+        "V3-PH-TV06",
+        "V3-PH-TV07"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-11"
+      ],
+      "predecessor_refs_status": {
+        "RPT-11": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "940139e63bc86fdd4f3b648db18c595cad3b30be98c1cac47e7db6adc55aac1a",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "확인 가능한 조우 로그·몬스터/보스 ID",
+        "process": "실제 참조와 정의 데이터 연결",
+        "output": "조우 기록 및 출처",
+        "exception": "출현 가능성≠실제 조우",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-11"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-03",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-DRE-002"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-11 진행도에서 관측 조우 확장",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-012",
+      "domain": "PH",
+      "title": "전투 결과 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC12",
+        "V3-PH-AC30"
+      ],
+      "tv_refs": [
+        "V3-PH-TV06",
+        "V3-PH-TV07"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-09"
+      ],
+      "predecessor_refs_status": {
+        "RPT-09": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "237ce90c82fbceeb62c7b67a6dab11091bddf215ae4c239298c9597eaab3fc98",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "실제 전투 로그·사용자 기록·가상 결과",
+        "process": "관측/파생/추정/가상 분리",
+        "output": "전투 결과와 기록 한계",
+        "exception": "기록 없는 전투 사실 복원 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-09"
+      ],
+      "common_refs": [
+        "V3-COM-04",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-CS-019"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-09 결과 기록과 CS 가상 실행 분리",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-013",
+      "domain": "PH",
+      "title": "마을 발전 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC13",
+        "V3-PH-AC31"
+      ],
+      "tv_refs": [
+        "V3-PH-TV08"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-03",
+        "RPT-04"
+      ],
+      "predecessor_refs_status": {
+        "RPT-03": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-04": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "d0a7d6ebd79334ca871f87fcb2b6ff56bea17817a21159e1dc441041be0526a2",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "건물·District·이벤트·정의",
+        "process": "강화/건설/해금 단계 비교",
+        "output": "시설 현황과 변화",
+        "exception": "정의와 실제 상태 분리, 분모 불명 표시",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-03",
+        "RPT-04"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-03/04 마을 현황 계승",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-014",
+      "domain": "PH",
+      "title": "경제 및 자원 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC14",
+        "V3-PH-AC31"
+      ],
+      "tv_refs": [
+        "V3-PH-TV08"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-14"
+      ],
+      "predecessor_refs_status": {
+        "RPT-14": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "2aa23521bb233f96238f30c0a68991fc9005db08053dae2f671f7032d7e5a580",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "현재 자원·비용/보상 로그·시점",
+        "process": "관측 보유량과 파생 변화 집계",
+        "output": "자원/경제 추세",
+        "exception": "차이만으로 획득/소비 원인 단정 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-14"
+      ],
+      "common_refs": [
+        "V3-COM-04",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-BA-012"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-14 경제 현황 확장",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-015",
+      "domain": "PH",
+      "title": "아이템 및 장신구 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC15",
+        "V3-PH-AC31"
+      ],
+      "tv_refs": [
+        "V3-PH-TV08"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-15"
+      ],
+      "predecessor_refs_status": {
+        "RPT-15": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "557ee5136dc53c35c50b6464bca784847cebdf50f0866a8eec7e28b62661f643",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "아이템·장신구 보유/장착 기록",
+        "process": "ID별 보유 및 변화 비교",
+        "output": "수집·장착 현황",
+        "exception": "미확인 소비/획득 분리",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-15"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-BA-007"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-15 장신구 현황 확장",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-016",
+      "domain": "PH",
+      "title": "기벽·질병·스트레스 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC16"
+      ],
+      "tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-08"
+      ],
+      "predecessor_refs_status": {
+        "RPT-08": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "b59bec983d45b130f4d240a55553f39ceb6f3fddb00c2e6f8e7dcb0696a44daf",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "개체별 기벽·질병·스트레스·시점",
+        "process": "상태 변화와 확인된 조건 연결",
+        "output": "상태 이력",
+        "exception": "발생 원인 미확인 분리",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-08"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-03",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-BA-008"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-08 상태 조회 확장",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-017",
+      "domain": "PH",
+      "title": "모드 환경별 플레이 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC17",
+        "V3-PH-AC32"
+      ],
+      "tv_refs": [
+        "V3-PH-TV09"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-16"
+      ],
+      "predecessor_refs_status": {
+        "RPT-16": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "13fc418316561684be3dc5bfedfdf76719fc281f7f232751cefe00033bf6a72f",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "Save의 모드 참조·현재 설정·증거",
+        "process": "당시 환경과 현재 환경 분리",
+        "output": "모드 환경 비교",
+        "exception": "현재 설정으로 실제 과거 로드 순서 확정 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-16"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-AMM-007",
+        "V3-AMM-023"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-16 모드 참조 및 AMM 환경 계약",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-018",
+      "domain": "PH",
+      "title": "챌린지 진행 및 규칙 분석",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC18",
+        "V3-PH-AC33"
+      ],
+      "tv_refs": [
+        "V3-PH-TV10"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-19",
+        "RPT-20",
+        "RPT-21",
+        "RPT-22",
+        "RPT-23",
+        "RPT-24",
+        "RPT-25",
+        "RPT-26"
+      ],
+      "predecessor_refs_status": {
+        "RPT-19": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-20": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-21": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-22": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-23": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-24": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-25": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-26": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "a6db83db3dd504c1952a1af0581f97744723a8f7d26d398e9edd7f3c29552bf4",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "챌린지 프리셋·버전·출처·증거",
+        "process": "조건/기간별 충족·위반·검증 불가·해당 없음 판정; 목표 별도",
+        "output": "규칙/목표 결과 및 근거",
+        "exception": "현재 충족≠전체 준수, 인증 주장 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-19",
+        "RPT-20",
+        "RPT-21",
+        "RPT-22",
+        "RPT-23",
+        "RPT-24",
+        "RPT-25",
+        "RPT-26"
+      ],
+      "common_refs": [
+        "V3-COM-04",
+        "V3-COM-07",
+        "V3-COM-10"
+      ],
+      "domain_refs": [],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-19~26 및 CL-04-02 조건부 범위 계승",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-019",
+      "domain": "PH",
+      "title": "실제 플레이와 시뮬레이션 비교",
+      "priority": "P1",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC19",
+        "V3-PH-AC34"
+      ],
+      "tv_refs": [
+        "V3-PH-TV11",
+        "V3-PH-TV12"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "HV-RESULT-001",
+        "RPT-09"
+      ],
+      "predecessor_refs_status": {
+        "HV-RESULT-001": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-09": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "01b4329644f740e74148dfc5757bfd83148c00ee0202a589d68bd61a747e5f9d",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "관측 결과·CS 가상 결과·조건/버전",
+        "process": "분모/조건 일치 검사 후 차이 산출",
+        "output": "실제/가상 비교",
+        "exception": "비교 불가 값 제외; 게임 재현 확정 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "HV-RESULT-001",
+        "RPT-09"
+      ],
+      "common_refs": [
+        "V3-COM-05",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-CS-020",
+        "V3-CS-021"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "HV-RESULT-001 가상 결과 및 RPT-09 실제 기록 분리",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-020",
+      "domain": "PH",
+      "title": "플레이 추세 및 통계 분석",
+      "priority": "P1",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC20",
+        "V3-PH-AC34",
+        "V3-PH-AC35"
+      ],
+      "tv_refs": [
+        "V3-PH-TV11",
+        "V3-PH-TV12",
+        "V3-PH-TV16"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-12",
+        "RPT-17"
+      ],
+      "predecessor_refs_status": {
+        "RPT-12": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-17": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "802623f94586c13c2b0d3a8363468c6989fe440165d97967fdeb34798794da47",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "시점별 지표·표본·기간·분모",
+        "process": "누락/중복/표본 편향·지표 변경 구분",
+        "output": "추세와 통계 근거",
+        "exception": "기록 부족 시 전체 추세 단정 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-12",
+        "RPT-17"
+      ],
+      "common_refs": [
+        "V3-COM-04",
+        "V3-COM-06",
+        "V3-COM-07",
+        "V3-COM-09"
+      ],
+      "domain_refs": [
+        "V3-BA-002"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-12/17 단순 비교에서 고급 추세 확장",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-021",
+      "domain": "PH",
+      "title": "위험 요소 및 이상치 탐색",
+      "priority": "P2",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC21",
+        "V3-PH-AC35"
+      ],
+      "tv_refs": [
+        "V3-PH-TV12",
+        "V3-PH-TV16"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-02"
+      ],
+      "predecessor_refs_status": {
+        "RPT-02": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "3db5b6cf3f12f81389e91f1c17a8dd0a1c20aa0377dc52daeee82ce2cc02d03e",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "검증된 지표·기준선·표본",
+        "process": "이상치 후보와 불확실성 분석",
+        "output": "위험 후보 및 근거",
+        "exception": "원인/인과 확정 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-02"
+      ],
+      "common_refs": [
+        "V3-COM-04",
+        "V3-COM-07",
+        "V3-COM-09"
+      ],
+      "domain_refs": [
+        "V3-BA-016",
+        "V3-BA-021"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-02 현황과 BA 이상치 책임 구분",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-022",
+      "domain": "PH",
+      "title": "사용자 정의 분석 지표",
+      "priority": "P1",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC22",
+        "V3-PH-AC35"
+      ],
+      "tv_refs": [
+        "V3-PH-TV12",
+        "V3-PH-TV16"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "AC-G15"
+      ],
+      "predecessor_refs_status": {
+        "AC-G15": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "580b67523e0a5b55a076424098398d4462b94562e68b0997ea938b134070c2c5",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "사용자 정의 식·단위·분모·버전",
+        "process": "정의 검증 및 근거 기록",
+        "output": "지표 정의 및 파생값",
+        "exception": "미검증 식·단위·분모 불명 표시",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "AC-G15"
+      ],
+      "common_refs": [
+        "V3-COM-04",
+        "V3-COM-07",
+        "V3-COM-10"
+      ],
+      "domain_refs": [
+        "V3-BA-002"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "AC-G15 검증 기록 참조; 기능 동등 아님",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-023",
+      "domain": "PH",
+      "title": "분석 대시보드 구성",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC23",
+        "V3-PH-AC38"
+      ],
+      "tv_refs": [
+        "V3-PH-TV12",
+        "V3-PH-TV18"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-02"
+      ],
+      "predecessor_refs_status": {
+        "RPT-02": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "4a3a42864b4a5b908c8fb94596d2c5030ff8178c1e1d949682db88d8a54a2730",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "선택 기간·프로필·지표·필터",
+        "process": "동일 ReportDataset 투영 및 상태 유지",
+        "output": "분석 대시보드",
+        "exception": "화면/출력 집계 불일치 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-02"
+      ],
+      "common_refs": [
+        "V3-COM-02",
+        "V3-COM-09",
+        "V3-COM-10"
+      ],
+      "domain_refs": [],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-02 현황 확장; COM 시각화 재사용",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-024",
+      "domain": "PH",
+      "title": "통합 리포트 분석",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC24",
+        "V3-PH-AC38"
+      ],
+      "tv_refs": [
+        "V3-PH-TV18"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-18"
+      ],
+      "predecessor_refs_status": {
+        "RPT-18": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "89e38f8accc36b2ba3bd07f52ea51353d13a65a0704024f0cf6f2ed2de83cb05",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "분석 결과·근거·분모·누락",
+        "process": "ReportDataset에 동일 집계 전달",
+        "output": "Report 분석 데이터",
+        "exception": "문서 제작/Custom Mod Export 분리",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-18"
+      ],
+      "common_refs": [
+        "V3-COM-07",
+        "V3-COM-09",
+        "V3-COM-11"
+      ],
+      "domain_refs": [
+        "V3-DRE-015"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-18 문서 연계 및 기존 Report 책임",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-025",
+      "domain": "PH",
+      "title": "플레이 기록 및 수집 정책",
+      "priority": "P0",
+      "change_type": "SUP",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC25",
+        "V3-PH-AC36",
+        "V3-PH-AC37"
+      ],
+      "tv_refs": [
+        "V3-PH-TV13",
+        "V3-PH-TV14",
+        "V3-PH-TV17"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-01",
+        "RPT-17"
+      ],
+      "predecessor_refs_status": {
+        "RPT-01": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-17": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "SUPPLEMENTS_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [
+        "V3-PH-TV15"
+      ],
+      "review_snapshot_sha256": "d27d9243d4802768663cbca5f1e8695758f4d7aa192b163c825ca3b1b3c76329",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "수동 Import·사용자 기록·보존 선택",
+        "process": "원본 RO·사용자 기록 독립 보존; 보류 기능 비활성",
+        "output": "수집 정책 및 기록 상태",
+        "exception": "자동 Save 복사/주기 수집/실시간 감시/상주 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-01",
+        "RPT-17"
+      ],
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-08",
+        "V3-COM-12",
+        "V3-COM-13"
+      ],
+      "domain_refs": [],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-01/17 수동 비교 계약 계승",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    },
+    {
+      "id": "V3-PH-026",
+      "domain": "PH",
+      "title": "분석 이력·프로필·출력 연계",
+      "priority": "P0",
+      "change_type": "REF",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-PH-AC26",
+        "V3-PH-AC37",
+        "V3-PH-AC38"
+      ],
+      "tv_refs": [
+        "V3-PH-TV17",
+        "V3-PH-TV18"
+      ],
+      "policy_refs": [
+        "CL-V3-04",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-07"
+      ],
+      "priority_source": "RETAINED_SPECIFY_OR_RECONSTRUCTED_NOT_ORIGINAL_CHECK",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "RPT-18",
+        "RPT-26"
+      ],
+      "predecessor_refs_status": {
+        "RPT-18": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "RPT-26": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "REUSES_CANDIDATE",
+      "relation_source_document": "SDD-V2-RPT-001",
+      "relation_source_url": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "2db890b2f0f998a74b7803a704dc719d10a976c926aff574d19fb9915c0e2df2",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "review_status": "REVIEW",
+      "definition": {
+        "input": "분석 이력·프로필·조건·Revision",
+        "process": "이전 정상본 유지 및 문서 출력용 전달",
+        "output": "기록·프로필·출력 결과",
+        "exception": "이관/출력 실패로 정상 기록 손실 금지; Save 변환 금지",
+        "constraint": "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립."
+      },
+      "existing_contract_refs": [
+        "RPT-18",
+        "RPT-26"
+      ],
+      "common_refs": [
+        "V3-COM-07",
+        "V3-COM-08",
+        "V3-COM-10",
+        "V3-COM-11"
+      ],
+      "domain_refs": [
+        "V3-DRE-015"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "RPT-18/26 출력과 프리셋 공유 분리",
+        "unresolved_equivalence": true
+      },
+      "scope_change": false
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC01",
+      "req": [
+        "V3-PH-001"
+      ],
+      "tv": [
+        "V3-PH-TV01",
+        "V3-PH-TV13"
+      ],
+      "condition": "사용자 보유 Save의 수동 Import 및 출처·버전·읽기 상태를 표시하며 원본을 변경하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV01",
+        "V3-PH-TV13"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "정상/손상/미지원 Save, 읽기 오류; 읽기 전후 원본 fingerprint·저장 중 변경·권한 오류",
+        "expected": "사용자 보유 Save의 수동 Import 및 출처·버전·읽기 상태를 표시하며 원본을 변경하지 않는다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV01",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-PH-TV13",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV01",
+          "V3-PH-TV13"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC02",
+      "req": [
+        "V3-PH-002"
+      ],
+      "tv": [
+        "V3-PH-TV02"
+      ],
+      "condition": "캠페인·프로필·개체 식별자와 난이도·모드 환경을 분리하고 모호한 식별은 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV02"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G02",
+        "AC-G03"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "동명·동일 클래스 복수 개체/이름 변경/식별 누락",
+        "expected": "캠페인·프로필·개체 식별자와 난이도·모드 환경을 분리하고 모호한 식별은 표시한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV02",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV02"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC03",
+      "req": [
+        "V3-PH-003"
+      ],
+      "tv": [
+        "V3-PH-TV03",
+        "V3-PH-TV14"
+      ],
+      "condition": "플레이 기록을 Observed/Derived/Estimated/User Recorded/Simulated/Unknown으로 구분한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV03",
+        "V3-PH-TV14"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "관측·추정·사용자 기록·누락 혼합; 수동 기록 및 분석 결과 보존; 자동 복사/수집 비활성",
+        "expected": "플레이 기록을 Observed/Derived/Estimated/User Recorded/Simulated/Unknown으로 구분한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV03",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-PH-TV14",
+            "role": "CONTEXT_ONLY",
+            "scope": "기록 유형 분류 자체는 저장/스냅샷 시험과 독립"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV03"
+        ],
+        "context_domain_tv_refs": [
+          "V3-PH-TV14"
+        ],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC04",
+      "req": [
+        "V3-PH-004"
+      ],
+      "tv": [
+        "V3-PH-TV04"
+      ],
+      "condition": "서로 다른 시점의 Save를 기준과 조건별로 비교하고 비교 불가 항목을 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV04"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "Save 2개 이상, 기준 및 비교 불가 조건",
+        "expected": "서로 다른 시점의 Save를 기준과 조건별로 비교하고 비교 불가 항목을 표시한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV04",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV04"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC05",
+      "req": [
+        "V3-PH-005"
+      ],
+      "tv": [
+        "V3-PH-TV03",
+        "V3-PH-TV04"
+      ],
+      "condition": "캠페인 진행도·주차·해금 등 확인 가능한 지표와 기록 범위를 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV03",
+        "V3-PH-TV04"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "관측·추정·사용자 기록·누락 혼합; Save 2개 이상, 기준 및 비교 불가 조건",
+        "expected": "캠페인 진행도·주차·해금 등 확인 가능한 지표와 기록 범위를 표시한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV03",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-PH-TV04",
+            "role": "CONTEXT_ONLY",
+            "scope": "단일 캠페인 진행 조회는 복수 Save 비교와 독립"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV03"
+        ],
+        "context_domain_tv_refs": [
+          "V3-PH-TV04"
+        ],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC06",
+      "req": [
+        "V3-PH-006"
+      ],
+      "tv": [
+        "V3-PH-TV05"
+      ],
+      "condition": "영웅 성장·레벨·장비 변화는 개체 식별 및 관측 시점에 따라 추적한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "개체별 성장·사망/해고·출전 슬롯·상태 변화",
+        "expected": "영웅 성장·레벨·장비 변화는 개체 식별 및 관측 시점에 따라 추적한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV05",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV05"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC07",
+      "req": [
+        "V3-PH-007"
+      ],
+      "tv": [
+        "V3-PH-TV05"
+      ],
+      "condition": "생존·사망·해고·이탈·미확인을 구분하고 단순 부재를 사망으로 판정하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "개체별 성장·사망/해고·출전 슬롯·상태 변화",
+        "expected": "생존·사망·해고·이탈·미확인을 구분하고 단순 부재를 사망으로 판정하지 않는다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV05",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV05"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC08",
+      "req": [
+        "V3-PH-008"
+      ],
+      "tv": [
+        "V3-PH-TV05"
+      ],
+      "condition": "영웅 활용도를 관측 가능한 참여 기록·분모·기간에 따라 분석한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "개체별 성장·사망/해고·출전 슬롯·상태 변화",
+        "expected": "영웅 활용도를 관측 가능한 참여 기록·분모·기간에 따라 분석한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV05",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV05"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC09",
+      "req": [
+        "V3-PH-009"
+      ],
+      "tv": [
+        "V3-PH-TV06"
+      ],
+      "condition": "파티 구성·성과 비교 시 구성과 결과가 확인된 기록만 연결한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV06"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "원정 시작/종료/참여/결과 누락 및 중복",
+        "expected": "파티 구성·성과 비교 시 구성과 결과가 확인된 기록만 연결한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV06",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV06"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC10",
+      "req": [
+        "V3-PH-010"
+      ],
+      "tv": [
+        "V3-PH-TV06"
+      ],
+      "condition": "던전·원정별 진입·종료·성과·기록 누락을 구분한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV06"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "원정 시작/종료/참여/결과 누락 및 중복",
+        "expected": "던전·원정별 진입·종료·성과·기록 누락을 구분한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV06",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV06"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC11",
+      "req": [
+        "V3-PH-011"
+      ],
+      "tv": [
+        "V3-PH-TV07"
+      ],
+      "condition": "몬스터·보스 조우 기록을 실제 확인 가능한 근거로 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV07"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "실제 조우/전투 로그, 가상 결과, 누락",
+        "expected": "몬스터·보스 조우 기록을 실제 확인 가능한 근거로 표시한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV07",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV07"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC12",
+      "req": [
+        "V3-PH-012"
+      ],
+      "tv": [
+        "V3-PH-TV07"
+      ],
+      "condition": "전투 결과의 관측·추정·시뮬레이션을 구분하고 기록이 없는 전투를 복원된 사실로 표시하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV07"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "실제 조우/전투 로그, 가상 결과, 누락",
+        "expected": "전투 결과의 관측·추정·시뮬레이션을 구분하고 기록이 없는 전투를 복원된 사실로 표시하지 않는다.",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV07",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV07"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC13",
+      "req": [
+        "V3-PH-013"
+      ],
+      "tv": [
+        "V3-PH-TV08"
+      ],
+      "condition": "마을 시설·강화·이벤트의 변화와 기본 게임 정의를 분리한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV08"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "마을·자원·아이템 스냅샷과 로그 차이",
+        "expected": "마을 시설·강화·이벤트의 변화와 기본 게임 정의를 분리한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV08",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV08"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC14",
+      "req": [
+        "V3-PH-014"
+      ],
+      "tv": [
+        "V3-PH-TV08"
+      ],
+      "condition": "재화·자원·비용·보상 기록의 관측값 및 파생값을 구분한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV08"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "마을·자원·아이템 스냅샷과 로그 차이",
+        "expected": "재화·자원·비용·보상 기록의 관측값 및 파생값을 구분한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV08",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV08"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC15",
+      "req": [
+        "V3-PH-015"
+      ],
+      "tv": [
+        "V3-PH-TV08"
+      ],
+      "condition": "아이템·장신구 보유 및 변화 기록을 표시하고 확인 불가능한 소비·획득을 단정하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV08"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "마을·자원·아이템 스냅샷과 로그 차이",
+        "expected": "아이템·장신구 보유 및 변화 기록을 표시하고 확인 불가능한 소비·획득을 단정하지 않는다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV08",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV08"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC16",
+      "req": [
+        "V3-PH-016"
+      ],
+      "tv": [
+        "V3-PH-TV05"
+      ],
+      "condition": "기벽·질병·스트레스 변화와 확인 가능한 조건을 기록한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "개체별 성장·사망/해고·출전 슬롯·상태 변화",
+        "expected": "기벽·질병·스트레스 변화와 확인 가능한 조건을 기록한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV05",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV05"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC17",
+      "req": [
+        "V3-PH-017"
+      ],
+      "tv": [
+        "V3-PH-TV09"
+      ],
+      "condition": "플레이 당시 모드 환경과 현재 설정을 구분하며 실제 적용 순서 미확인은 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV09"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SAVE",
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G02",
+        "AC-G03",
+        "AC-G12",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "과거 Save 모드 참조와 현재 설정 불일치",
+        "expected": "플레이 당시 모드 환경과 현재 설정을 구분하며 실제 적용 순서 미확인은 표시한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SAVE",
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV09",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV09"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC18",
+      "req": [
+        "V3-PH-018"
+      ],
+      "tv": [
+        "V3-PH-TV10"
+      ],
+      "condition": "챌린지 규칙·버전·근거·평가 범위별 충족/위반/검증 불가/해당 없음을 구분한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV10"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "규칙 버전·부분 기록·위반 증거·미확인",
+        "expected": "챌린지 규칙·버전·근거·평가 범위별 충족/위반/검증 불가/해당 없음을 구분한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV10",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV10"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC19",
+      "req": [
+        "V3-PH-019"
+      ],
+      "tv": [
+        "V3-PH-TV11"
+      ],
+      "condition": "실제 플레이와 시뮬레이션은 비교 가능한 조건에서만 차이를 계산한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV11"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "실제/가상 동일 및 다른 조건/버전/분모",
+        "expected": "실제 플레이와 시뮬레이션은 비교 가능한 조건에서만 차이를 계산한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV11",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV11"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC20",
+      "req": [
+        "V3-PH-020"
+      ],
+      "tv": [
+        "V3-PH-TV12"
+      ],
+      "condition": "플레이 추세의 시점·분모·표본 및 데이터 공백을 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV12"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "분모 불명·표본 편향·지표 변경·누락",
+        "expected": "플레이 추세의 시점·분모·표본 및 데이터 공백을 표시한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV12",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV12"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC21",
+      "req": [
+        "V3-PH-021"
+      ],
+      "tv": [
+        "V3-PH-TV12"
+      ],
+      "condition": "이상치·위험 후보의 지표·근거·불확실성을 표시하며 실제 원인을 단정하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV12"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "분모 불명·표본 편향·지표 변경·누락",
+        "expected": "이상치·위험 후보의 지표·근거·불확실성을 표시하며 실제 원인을 단정하지 않는다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV12",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV12"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC22",
+      "req": [
+        "V3-PH-022"
+      ],
+      "tv": [
+        "V3-PH-TV12"
+      ],
+      "condition": "사용자 정의 지표의 계산식·단위·분모·버전을 관리한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV12"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "분모 불명·표본 편향·지표 변경·누락",
+        "expected": "사용자 정의 지표의 계산식·단위·분모·버전을 관리한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV12",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV12"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC23",
+      "req": [
+        "V3-PH-023"
+      ],
+      "tv": [
+        "V3-PH-TV12",
+        "V3-PH-TV18"
+      ],
+      "condition": "대시보드에서 선택 범위·기간·프로필·지표의 일관성을 유지한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV12",
+        "V3-PH-TV18"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-SAVE",
+        "P1-TV-UI"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G06",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "분모 불명·표본 편향·지표 변경·누락; 동일 필터·집계·근거 출력 및 문서 실패",
+        "expected": "대시보드에서 선택 범위·기간·프로필·지표의 일관성을 유지한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-SAVE",
+          "P1-TV-UI"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV12",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-PH-TV18",
+            "role": "CONTEXT_ONLY",
+            "scope": "대시보드 자체는 실제 문서 출력과 독립; 동일 projection 확인"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV12"
+        ],
+        "context_domain_tv_refs": [
+          "V3-PH-TV18"
+        ],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC24",
+      "req": [
+        "V3-PH-024"
+      ],
+      "tv": [
+        "V3-PH-TV18"
+      ],
+      "condition": "Report에 분석 결과·출처·분모·누락·검증 상태를 전달한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV18"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-UI"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G06",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "동일 필터·집계·근거 출력 및 문서 실패",
+        "expected": "Report에 분석 결과·출처·분모·누락·검증 상태를 전달한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-UI"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV18",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV18"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC25",
+      "req": [
+        "V3-PH-025"
+      ],
+      "tv": [
+        "V3-PH-TV13",
+        "V3-PH-TV14"
+      ],
+      "condition": "수동 Import 및 기록 보존을 우선하며 지속 수집·실시간 감시·상주 서비스는 보류한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV13",
+        "V3-PH-TV14",
+        "V3-PH-TV15"
+      ],
+      "deferred_tv_refs": [
+        "V3-PH-TV15"
+      ],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-SAVE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": "수동 Import와 승인된 기록 보존의 수락 여부는 주기 수집 검증에 의존하지 않는다.",
+      "additional_tv_candidates": [],
+      "supplement_status": "REVIEW_NOT_REPLACEMENT",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "읽기 전후 원본 fingerprint·저장 중 변경·권한 오류; 수동 기록 및 분석 결과 보존; 자동 복사/수집 비활성",
+        "expected": "수동 Import 및 기록 보존을 우선하며 지속 수집·실시간 감시·상주 서비스는 보류한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-SAVE",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV13",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-PH-TV14",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "수동 기록 보존 및 보류 기능 비활성에 한정"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV13",
+          "V3-PH-TV14"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [
+          "V3-PH-TV15"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC26",
+      "req": [
+        "V3-PH-026"
+      ],
+      "tv": [
+        "V3-PH-TV17",
+        "V3-PH-TV18"
+      ],
+      "condition": "분석 이력·프로필·조건·Revision을 보존하고 문서 출력과 연계한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV17",
+        "V3-PH-TV18"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-UI",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G06",
+        "AC-G11",
+        "AC-G13"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "사용자 기록 이관 실패·정상본 보호·Save 불변; 동일 필터·집계·근거 출력 및 문서 실패",
+        "expected": "분석 이력·프로필·조건·Revision을 보존하고 문서 출력과 연계한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-UI",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV17",
+            "role": "CONTEXT_ONLY",
+            "scope": "일반 이력/프로필 저장 및 출력은 이관과 독립"
+          },
+          {
+            "tv_id": "V3-PH-TV18",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV18"
+        ],
+        "context_domain_tv_refs": [
+          "V3-PH-TV17"
+        ],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC27",
+      "req": [
+        "V3-PH-001",
+        "V3-PH-002"
+      ],
+      "tv": [
+        "V3-PH-TV01",
+        "V3-PH-TV02",
+        "V3-PH-TV13"
+      ],
+      "condition": "손상·미지원 Save 또는 식별 실패 시 정상 기록을 보호하고 확인 가능한 범위만 분석한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV01",
+        "V3-PH-TV02",
+        "V3-PH-TV13"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-SOURCE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G02",
+        "AC-G03",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "정상/손상/미지원 Save, 읽기 오류; 동명·동일 클래스 복수 개체/이름 변경/식별 누락; 읽기 전후 원본 fingerprint·저장 중 변경·권한 오류",
+        "expected": "손상·미지원 Save 또는 식별 실패 시 정상 기록을 보호하고 확인 가능한 범위만 분석한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-SOURCE",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV01",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-PH-TV02",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "식별 실패 유형에만 적용"
+          },
+          {
+            "tv_id": "V3-PH-TV13",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV01",
+          "V3-PH-TV02",
+          "V3-PH-TV13"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC28",
+      "req": [
+        "V3-PH-003",
+        "V3-PH-004"
+      ],
+      "tv": [
+        "V3-PH-TV03",
+        "V3-PH-TV04"
+      ],
+      "condition": "수동 기록·파생 지표·추정과 관측 사실을 혼합하지 않으며 전체 플레이를 관측했다고 표시하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV03",
+        "V3-PH-TV04"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "관측·추정·사용자 기록·누락 혼합; Save 2개 이상, 기준 및 비교 불가 조건",
+        "expected": "수동 기록·파생 지표·추정과 관측 사실을 혼합하지 않으며 전체 플레이를 관측했다고 표시하지 않는다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV03",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-PH-TV04",
+            "role": "CONTEXT_ONLY",
+            "scope": "기록 유형 분리는 복수 Save 비교와 독립"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV03"
+        ],
+        "context_domain_tv_refs": [
+          "V3-PH-TV04"
+        ],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC29",
+      "req": [
+        "V3-PH-006",
+        "V3-PH-007",
+        "V3-PH-008"
+      ],
+      "tv": [
+        "V3-PH-TV05"
+      ],
+      "condition": "동일 클래스 복수 영웅 및 이름 변경을 개체 식별 기준으로 구분한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "개체별 성장·사망/해고·출전 슬롯·상태 변화",
+        "expected": "동일 클래스 복수 영웅 및 이름 변경을 개체 식별 기준으로 구분한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV05",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV05"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC30",
+      "req": [
+        "V3-PH-009",
+        "V3-PH-010",
+        "V3-PH-011",
+        "V3-PH-012"
+      ],
+      "tv": [
+        "V3-PH-TV06",
+        "V3-PH-TV07"
+      ],
+      "condition": "원정 또는 전투의 시작·결과·참여 정보가 없는 경우 추정과 누락을 구분한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV06",
+        "V3-PH-TV07"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "원정 시작/종료/참여/결과 누락 및 중복; 실제 조우/전투 로그, 가상 결과, 누락",
+        "expected": "원정 또는 전투의 시작·결과·참여 정보가 없는 경우 추정과 누락을 구분한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV06",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "원정 기록 관련 누락에 한정"
+          },
+          {
+            "tv_id": "V3-PH-TV07",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "전투 기록 관련 누락에 한정"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV06",
+          "V3-PH-TV07"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC31",
+      "req": [
+        "V3-PH-013",
+        "V3-PH-014",
+        "V3-PH-015"
+      ],
+      "tv": [
+        "V3-PH-TV08"
+      ],
+      "condition": "스냅샷 간 자원 차이만으로 개별 획득·소비 원인을 단정하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV08"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "마을·자원·아이템 스냅샷과 로그 차이",
+        "expected": "스냅샷 간 자원 차이만으로 개별 획득·소비 원인을 단정하지 않는다.",
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV08",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV08"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC32",
+      "req": [
+        "V3-PH-017"
+      ],
+      "tv": [
+        "V3-PH-TV09"
+      ],
+      "condition": "현재 모드 목록이나 설정만으로 과거 실제 로드 순서를 확정하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV09"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SAVE",
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G02",
+        "AC-G03",
+        "AC-G12",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "과거 Save 모드 참조와 현재 설정 불일치",
+        "expected": "현재 모드 목록이나 설정만으로 과거 실제 로드 순서를 확정하지 않는다.",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SAVE",
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV09",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV09"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC33",
+      "req": [
+        "V3-PH-018"
+      ],
+      "tv": [
+        "V3-PH-TV10"
+      ],
+      "condition": "현재 충족 상태와 전체 기간 준수를 구분하고 증거가 없는 기간은 검증 불가로 남긴다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV10"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "규칙 버전·부분 기록·위반 증거·미확인",
+        "expected": "현재 충족 상태와 전체 기간 준수를 구분하고 증거가 없는 기간은 검증 불가로 남긴다.",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV10",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV10"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC34",
+      "req": [
+        "V3-PH-019",
+        "V3-PH-020"
+      ],
+      "tv": [
+        "V3-PH-TV11",
+        "V3-PH-TV12"
+      ],
+      "condition": "실제 결과와 가상 결과의 버전·조건·분모 차이를 표시하고 비교 불가 값을 제외한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV11",
+        "V3-PH-TV12"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "실제/가상 동일 및 다른 조건/버전/분모; 분모 불명·표본 편향·지표 변경·누락",
+        "expected": "실제 결과와 가상 결과의 버전·조건·분모 차이를 표시하고 비교 불가 값을 제외한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV11",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-PH-TV12",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "통계/분모 비교에 한정"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV11",
+          "V3-PH-TV12"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC35",
+      "req": [
+        "V3-PH-020",
+        "V3-PH-021",
+        "V3-PH-022"
+      ],
+      "tv": [
+        "V3-PH-TV12",
+        "V3-PH-TV16"
+      ],
+      "condition": "누락·중복·표본 편향·지표 변경이 통계에 미치는 영향을 기록한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV12",
+        "V3-PH-TV16"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-LOG",
+        "P1-TV-SAVE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "분모 불명·표본 편향·지표 변경·누락; 대규모 표본의 누락/중복·처리 상태; 목표 Plan",
+        "expected": "누락·중복·표본 편향·지표 변경이 통계에 미치는 영향을 기록한다.",
+        "parent_tv_review_refs": [
+          "P1-TV-LOG",
+          "P1-TV-SAVE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV12",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-PH-TV16",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "대규모 표본 처리에서만; 일반 통계 독립"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV12",
+          "V3-PH-TV16"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC36",
+      "req": [
+        "V3-PH-025"
+      ],
+      "tv": [
+        "V3-PH-TV13",
+        "V3-PH-TV14"
+      ],
+      "condition": "수동 Import는 읽기 전용이며 원본 Save 자동 복사 보관 및 주기 수집은 별도 승인·기술 검증 없이 활성화하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV13",
+        "V3-PH-TV14",
+        "V3-PH-TV15"
+      ],
+      "deferred_tv_refs": [
+        "V3-PH-TV15"
+      ],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-SAVE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": "주기 수집이나 자동 Save 복사 보관은 활성 범위에 포함하지 않으며 별도 범위 승인과 기술 검증을 요구한다.",
+      "additional_tv_candidates": [],
+      "supplement_status": "REVIEW_NOT_REPLACEMENT",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "읽기 전후 원본 fingerprint·저장 중 변경·권한 오류; 수동 기록 및 분석 결과 보존; 자동 복사/수집 비활성",
+        "expected": "수동 Import는 읽기 전용이며 원본 Save 자동 복사 보관 및 주기 수집은 별도 승인·기술 검증 없이 활성화하지 않는다.",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-SAVE",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV13",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-PH-TV14",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "사용자 기록 보존 및 자동 복사 비활성 확인; 자동 수집 시험 아님"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV13",
+          "V3-PH-TV14"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [
+          "V3-PH-TV15"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC37",
+      "req": [
+        "V3-PH-025",
+        "V3-PH-026"
+      ],
+      "tv": [
+        "V3-PH-TV17"
+      ],
+      "condition": "기존 사용자 기록의 이관 실패 시 이전 정상본을 유지하며 게임 Save는 변환하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV17"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "사용자 기록 이관 실패·정상본 보호·Save 불변",
+        "expected": "기존 사용자 기록의 이관 실패 시 이전 정상본을 유지하며 게임 Save는 변환하지 않는다.",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV17",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV17"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    },
+    {
+      "domain": "PH",
+      "ac": "V3-PH-AC38",
+      "req": [
+        "V3-PH-023",
+        "V3-PH-024",
+        "V3-PH-026"
+      ],
+      "tv": [
+        "V3-PH-TV18"
+      ],
+      "condition": "출력 범위·프로필·지표·근거·검증 상태를 보존하고 문서 출력 실패를 기존 기록 손실로 연결하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-PH-TV18"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-UI"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G06",
+        "AC-G11",
+        "AC-G13"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "verification_contract": {
+        "input": "동일 필터·집계·근거 출력 및 문서 실패",
+        "expected": "출력 범위·프로필·지표·근거·검증 상태를 보존하고 문서 출력 실패를 기존 기록 손실로 연결하지 않는다.",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-UI"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-PH-TV18",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-PH-TV18"
+        ],
+        "context_domain_tv_refs": [],
+        "deferred_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 미검증 실제 Save 분석·비교 결과 확정만 차단; 오류 및 독립 조회/사용자 기록/문서 출력은 구분. 보류 TV15 실행/활성 금지."
+      }
+    }
+  ],
+  "technical_verification": [
+    {
+      "id": "V3-PH-TV01",
+      "title": "Save 형식",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC01",
+        "V3-PH-AC27"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC01",
+        "V3-PH-AC27"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC01",
+        "V3-PH-AC27"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "정상/손상/미지원 Save, 읽기 오류",
+        "expected": [
+          {
+            "ac": "V3-PH-AC01",
+            "condition": "사용자 보유 Save의 수동 Import 및 출처·버전·읽기 상태를 표시하며 원본을 변경하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC27",
+            "condition": "손상·미지원 Save 또는 식별 실패 시 정상 기록을 보호하고 확인 가능한 범위만 분석한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV02",
+      "title": "개체 ID",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC02",
+        "V3-PH-AC27"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC02",
+        "V3-PH-AC27"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-SOURCE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC02",
+        "V3-PH-AC27"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [
+        "V3-PH-AC27"
+      ],
+      "verification_contract": {
+        "input": "동명·동일 클래스 복수 개체/이름 변경/식별 누락",
+        "expected": [
+          {
+            "ac": "V3-PH-AC02",
+            "condition": "캠페인·프로필·개체 식별자와 난이도·모드 환경을 분리하고 모호한 식별은 표시한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC27",
+            "condition": "손상·미지원 Save 또는 식별 실패 시 정상 기록을 보호하고 확인 가능한 범위만 분석한다.",
+            "scope": "식별 실패 유형에만 적용"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-SOURCE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV03",
+      "title": "기록 범위",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC03",
+        "V3-PH-AC05",
+        "V3-PH-AC28"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC03",
+        "V3-PH-AC05",
+        "V3-PH-AC28"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC03",
+        "V3-PH-AC05",
+        "V3-PH-AC28"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "관측·추정·사용자 기록·누락 혼합",
+        "expected": [
+          {
+            "ac": "V3-PH-AC03",
+            "condition": "플레이 기록을 Observed/Derived/Estimated/User Recorded/Simulated/Unknown으로 구분한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC05",
+            "condition": "캠페인 진행도·주차·해금 등 확인 가능한 지표와 기록 범위를 표시한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC28",
+            "condition": "수동 기록·파생 지표·추정과 관측 사실을 혼합하지 않으며 전체 플레이를 관측했다고 표시하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV04",
+      "title": "비교",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC04",
+        "V3-PH-AC05",
+        "V3-PH-AC28"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC04",
+        "V3-PH-AC05",
+        "V3-PH-AC28"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC04"
+      ],
+      "context_ac_refs": [
+        "V3-PH-AC05",
+        "V3-PH-AC28"
+      ],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "Save 2개 이상, 기준 및 비교 불가 조건",
+        "expected": [
+          {
+            "ac": "V3-PH-AC04",
+            "condition": "서로 다른 시점의 Save를 기준과 조건별로 비교하고 비교 불가 항목을 표시한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV05",
+      "title": "성장·사망",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC06",
+        "V3-PH-AC07",
+        "V3-PH-AC08",
+        "V3-PH-AC16",
+        "V3-PH-AC29"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC06",
+        "V3-PH-AC07",
+        "V3-PH-AC08",
+        "V3-PH-AC16",
+        "V3-PH-AC29"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC06",
+        "V3-PH-AC07",
+        "V3-PH-AC08",
+        "V3-PH-AC16",
+        "V3-PH-AC29"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "개체별 성장·사망/해고·출전 슬롯·상태 변화",
+        "expected": [
+          {
+            "ac": "V3-PH-AC06",
+            "condition": "영웅 성장·레벨·장비 변화는 개체 식별 및 관측 시점에 따라 추적한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC07",
+            "condition": "생존·사망·해고·이탈·미확인을 구분하고 단순 부재를 사망으로 판정하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC08",
+            "condition": "영웅 활용도를 관측 가능한 참여 기록·분모·기간에 따라 분석한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC16",
+            "condition": "기벽·질병·스트레스 변화와 확인 가능한 조건을 기록한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC29",
+            "condition": "동일 클래스 복수 영웅 및 이름 변경을 개체 식별 기준으로 구분한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV06",
+      "title": "원정",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC09",
+        "V3-PH-AC10",
+        "V3-PH-AC30"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC09",
+        "V3-PH-AC10",
+        "V3-PH-AC30"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC09",
+        "V3-PH-AC10",
+        "V3-PH-AC30"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [
+        "V3-PH-AC30"
+      ],
+      "verification_contract": {
+        "input": "원정 시작/종료/참여/결과 누락 및 중복",
+        "expected": [
+          {
+            "ac": "V3-PH-AC09",
+            "condition": "파티 구성·성과 비교 시 구성과 결과가 확인된 기록만 연결한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC10",
+            "condition": "던전·원정별 진입·종료·성과·기록 누락을 구분한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC30",
+            "condition": "원정 또는 전투의 시작·결과·참여 정보가 없는 경우 추정과 누락을 구분한다.",
+            "scope": "원정 기록 관련 누락에 한정"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV07",
+      "title": "실제 전투",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC11",
+        "V3-PH-AC12",
+        "V3-PH-AC30"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC11",
+        "V3-PH-AC12",
+        "V3-PH-AC30"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-GAME"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC11",
+        "V3-PH-AC12",
+        "V3-PH-AC30"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [
+        "V3-PH-AC30"
+      ],
+      "verification_contract": {
+        "input": "실제 조우/전투 로그, 가상 결과, 누락",
+        "expected": [
+          {
+            "ac": "V3-PH-AC11",
+            "condition": "몬스터·보스 조우 기록을 실제 확인 가능한 근거로 표시한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC12",
+            "condition": "전투 결과의 관측·추정·시뮬레이션을 구분하고 기록이 없는 전투를 복원된 사실로 표시하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC30",
+            "condition": "원정 또는 전투의 시작·결과·참여 정보가 없는 경우 추정과 누락을 구분한다.",
+            "scope": "전투 기록 관련 누락에 한정"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-GAME"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV08",
+      "title": "마을·재화",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC13",
+        "V3-PH-AC14",
+        "V3-PH-AC15",
+        "V3-PH-AC31"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC13",
+        "V3-PH-AC14",
+        "V3-PH-AC15",
+        "V3-PH-AC31"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC13",
+        "V3-PH-AC14",
+        "V3-PH-AC15",
+        "V3-PH-AC31"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "마을·자원·아이템 스냅샷과 로그 차이",
+        "expected": [
+          {
+            "ac": "V3-PH-AC13",
+            "condition": "마을 시설·강화·이벤트의 변화와 기본 게임 정의를 분리한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC14",
+            "condition": "재화·자원·비용·보상 기록의 관측값 및 파생값을 구분한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC15",
+            "condition": "아이템·장신구 보유 및 변화 기록을 표시하고 확인 불가능한 소비·획득을 단정하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC31",
+            "condition": "스냅샷 간 자원 차이만으로 개별 획득·소비 원인을 단정하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV09",
+      "title": "실제 모드·순서",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC17",
+        "V3-PH-AC32"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC17",
+        "V3-PH-AC32"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC17",
+        "V3-PH-AC32"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "과거 Save 모드 참조와 현재 설정 불일치",
+        "expected": [
+          {
+            "ac": "V3-PH-AC17",
+            "condition": "플레이 당시 모드 환경과 현재 설정을 구분하며 실제 적용 순서 미확인은 표시한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC32",
+            "condition": "현재 모드 목록이나 설정만으로 과거 실제 로드 순서를 확정하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-GAME",
+          "P1-TV-SOURCE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV10",
+      "title": "챌린지 근거",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC18",
+        "V3-PH-AC33"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC18",
+        "V3-PH-AC33"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-GAME"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC18",
+        "V3-PH-AC33"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "규칙 버전·부분 기록·위반 증거·미확인",
+        "expected": [
+          {
+            "ac": "V3-PH-AC18",
+            "condition": "챌린지 규칙·버전·근거·평가 범위별 충족/위반/검증 불가/해당 없음을 구분한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC33",
+            "condition": "현재 충족 상태와 전체 기간 준수를 구분하고 증거가 없는 기간은 검증 불가로 남긴다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-GAME"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV11",
+      "title": "시뮬레이션 비교",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC19",
+        "V3-PH-AC34"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC19",
+        "V3-PH-AC34"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-GAME"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC19",
+        "V3-PH-AC34"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "실제/가상 동일 및 다른 조건/버전/분모",
+        "expected": [
+          {
+            "ac": "V3-PH-AC19",
+            "condition": "실제 플레이와 시뮬레이션은 비교 가능한 조건에서만 차이를 계산한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC34",
+            "condition": "실제 결과와 가상 결과의 버전·조건·분모 차이를 표시하고 비교 불가 값을 제외한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-GAME"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV12",
+      "title": "통계",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC20",
+        "V3-PH-AC21",
+        "V3-PH-AC22",
+        "V3-PH-AC23",
+        "V3-PH-AC34",
+        "V3-PH-AC35"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC20",
+        "V3-PH-AC21",
+        "V3-PH-AC22",
+        "V3-PH-AC23",
+        "V3-PH-AC34",
+        "V3-PH-AC35"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC20",
+        "V3-PH-AC21",
+        "V3-PH-AC22",
+        "V3-PH-AC23",
+        "V3-PH-AC34",
+        "V3-PH-AC35"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [
+        "V3-PH-AC34"
+      ],
+      "verification_contract": {
+        "input": "분모 불명·표본 편향·지표 변경·누락",
+        "expected": [
+          {
+            "ac": "V3-PH-AC20",
+            "condition": "플레이 추세의 시점·분모·표본 및 데이터 공백을 표시한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC21",
+            "condition": "이상치·위험 후보의 지표·근거·불확실성을 표시하며 실제 원인을 단정하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC22",
+            "condition": "사용자 정의 지표의 계산식·단위·분모·버전을 관리한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC23",
+            "condition": "대시보드에서 선택 범위·기간·프로필·지표의 일관성을 유지한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC34",
+            "condition": "실제 결과와 가상 결과의 버전·조건·분모 차이를 표시하고 비교 불가 값을 제외한다.",
+            "scope": "통계/분모 비교에 한정"
+          },
+          {
+            "ac": "V3-PH-AC35",
+            "condition": "누락·중복·표본 편향·지표 변경이 통계에 미치는 영향을 기록한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV13",
+      "title": "안전한 읽기",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC01",
+        "V3-PH-AC25",
+        "V3-PH-AC27",
+        "V3-PH-AC36"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC01",
+        "V3-PH-AC25",
+        "V3-PH-AC27",
+        "V3-PH-AC36"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-WRITE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC01",
+        "V3-PH-AC25",
+        "V3-PH-AC27",
+        "V3-PH-AC36"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "읽기 전후 원본 fingerprint·저장 중 변경·권한 오류",
+        "expected": [
+          {
+            "ac": "V3-PH-AC01",
+            "condition": "사용자 보유 Save의 수동 Import 및 출처·버전·읽기 상태를 표시하며 원본을 변경하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC25",
+            "condition": "수동 Import 및 기록 보존을 우선하며 지속 수집·실시간 감시·상주 서비스는 보류한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC27",
+            "condition": "손상·미지원 Save 또는 식별 실패 시 정상 기록을 보호하고 확인 가능한 범위만 분석한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC36",
+            "condition": "수동 Import는 읽기 전용이며 원본 Save 자동 복사 보관 및 주기 수집은 별도 승인·기술 검증 없이 활성화하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-WRITE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV14",
+      "title": "기록 보존·스냅샷 조건",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC03",
+        "V3-PH-AC25",
+        "V3-PH-AC36"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC03",
+        "V3-PH-AC25",
+        "V3-PH-AC36"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-CONFIG"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC25",
+        "V3-PH-AC36"
+      ],
+      "context_ac_refs": [
+        "V3-PH-AC03"
+      ],
+      "conditional_ac_refs": [
+        "V3-PH-AC25",
+        "V3-PH-AC36"
+      ],
+      "verification_contract": {
+        "input": "수동 기록 및 분석 결과 보존; 자동 복사/수집 비활성",
+        "expected": [
+          {
+            "ac": "V3-PH-AC25",
+            "condition": "수동 Import 및 기록 보존을 우선하며 지속 수집·실시간 감시·상주 서비스는 보류한다.",
+            "scope": "수동 기록 보존 및 보류 기능 비활성에 한정"
+          },
+          {
+            "ac": "V3-PH-AC36",
+            "condition": "수동 Import는 읽기 전용이며 원본 Save 자동 복사 보관 및 주기 수집은 별도 승인·기술 검증 없이 활성화하지 않는다.",
+            "scope": "사용자 기록 보존 및 자동 복사 비활성 확인; 자동 수집 시험 아님"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-CONFIG"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV15",
+      "title": "주기 수집 성능(보류)",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "DEFERRED",
+      "ac_refs": [],
+      "rc1_ac_refs": [
+        "V3-PH-AC25",
+        "V3-PH-AC36"
+      ],
+      "deferred_ac_refs": [
+        "V3-PH-AC25",
+        "V3-PH-AC36"
+      ],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-LOG"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "보류: 별도 승인 전 시험 범위 없음",
+        "expected": [],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-LOG"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "별도 승인 전 보류, 수동 Import 차단 조건 아님"
+      }
+    },
+    {
+      "id": "V3-PH-TV16",
+      "title": "대규모 처리",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC35"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC35"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SAVE",
+        "P1-TV-LOG"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC35"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [
+        "V3-PH-AC35"
+      ],
+      "verification_contract": {
+        "input": "대규모 표본의 누락/중복·처리 상태; 목표 Plan",
+        "expected": [
+          {
+            "ac": "V3-PH-AC35",
+            "condition": "누락·중복·표본 편향·지표 변경이 통계에 미치는 영향을 기록한다.",
+            "scope": "대규모 표본 처리에서만; 일반 통계 독립"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-SAVE",
+          "P1-TV-LOG"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV17",
+      "title": "마이그레이션",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC26",
+        "V3-PH-AC37"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC26",
+        "V3-PH-AC37"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-WRITE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC37"
+      ],
+      "context_ac_refs": [
+        "V3-PH-AC26"
+      ],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "사용자 기록 이관 실패·정상본 보호·Save 불변",
+        "expected": [
+          {
+            "ac": "V3-PH-AC37",
+            "condition": "기존 사용자 기록의 이관 실패 시 이전 정상본을 유지하며 게임 Save는 변환하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-WRITE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    },
+    {
+      "id": "V3-PH-TV18",
+      "title": "Report",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-PH-AC23",
+        "V3-PH-AC24",
+        "V3-PH-AC26",
+        "V3-PH-AC38"
+      ],
+      "rc1_ac_refs": [
+        "V3-PH-AC23",
+        "V3-PH-AC24",
+        "V3-PH-AC26",
+        "V3-PH-AC38"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-UI",
+        "P1-TV-CONFIG"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "review_status": "REVIEW",
+      "active_ac_refs": [
+        "V3-PH-AC24",
+        "V3-PH-AC26",
+        "V3-PH-AC38"
+      ],
+      "context_ac_refs": [
+        "V3-PH-AC23"
+      ],
+      "conditional_ac_refs": [],
+      "verification_contract": {
+        "input": "동일 필터·집계·근거 출력 및 문서 실패",
+        "expected": [
+          {
+            "ac": "V3-PH-AC24",
+            "condition": "Report에 분석 결과·출처·분모·누락·검증 상태를 전달한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC26",
+            "condition": "분석 이력·프로필·조건·Revision을 보존하고 문서 출력과 연계한다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          },
+          {
+            "ac": "V3-PH-AC38",
+            "condition": "출력 범위·프로필·지표·근거·검증 상태를 보존하고 문서 출력 실패를 기존 기록 손실로 연결하지 않는다.",
+            "scope": "직접 관련 수락 조건만 검증; 별도 조건 PASS 대체 금지"
+          }
+        ],
+        "parent_tv_review_refs": [
+          "P1-TV-UI",
+          "P1-TV-CONFIG"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "관련 검증 범위만 차단; 미검증을 실제 관측 사실로 표시 금지"
+      }
+    }
+  ],
+  "boundaries": [
+    "CL-V3-04/06/08, V2 CL-04-01/02 및 Report 계약; 원본 4종·Save RO; 수동 Import 우선; 자동 Save 복사/스냅샷·지속 수집·실시간 감시/상주 보류. 실제 형식·GUID·로그 보존·분모·게임 동작·성능은 Plan/Verify. 사용자 기록/분석 데이터와 게임 Save 분리; 문서 출력과 Custom Mod Export 독립.",
+    "실제 0/미기록/미지원/오류/해당 없음/미검증 구분. Observed/Derived/Estimated/User Recorded/Simulated/Unknown 구분. 실제 Save의 로그 범위와 식별자는 검증 필요.",
+    "사용자 보유 Save 2개 이상 비교는 V2 기존 승인; 고급 이력/통계 V3. 기록 보존은 자동 Save 복사와 별개. TV15 및 역사 관계 2개 보류 유지.",
+    "현재 충족과 전체 기간 준수 구분; 챌린지 프리셋 원문/변형/버전 검증 전 공식 규칙 단정 금지. 인증 도구 아님.",
+    "Report는 집계·분석, DocumentExportService는 문서 제작, Custom Mod Export 독립. 82개 개별 종료 증거 미확보. 실제 시험 NOT_RUN; 기존 위험 OPEN."
+  ],
+  "checks": {
+    "requirements": 26,
+    "acceptance_criteria": 38,
+    "technical_verification": 18,
+    "coverage": 26,
+    "invalid_refs": [],
+    "priorities": {
+      "P0": 8,
+      "P1": 17,
+      "P2": 1
+    },
+    "legacy_refs": 44,
+    "common_refs": 81,
+    "cross_domain_refs": 19,
+    "historical_active_candidate_edges": 51,
+    "ordinary_active_edges": 39,
+    "conditional_subset_edges": 7,
+    "context_tv_edges": 5,
+    "deferred_edges": 2,
+    "execution": "NOT_RUN",
+    "original_condition_preserved": true
+  }
+}
