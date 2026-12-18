@@ -1,0 +1,294 @@
+{
+  "document_id": "MP-08",
+  "version": "v0.1",
+  "status": "LOGICAL_DESIGN_COMPLETE_REAL_SCHEMA_AND_VERIFY_OPEN",
+  "source_pins": [
+    {
+      "path": "MP-CR-01-INTEGRATED-CHANGE-OVERLAY_v0.1.json",
+      "commit": "5cc1f4ab30862957136b149156d32ce6f38fca2a",
+      "blob": "53f509df2b44c591e96d5baa6755e79cc75eaa4a"
+    },
+    {
+      "path": "NAV-MATRIX-001_NM-A06_R002_NM-A07_R001.json",
+      "commit": "7636e6f17b83a75ea671eaf2348e8ab83b08eb45",
+      "blob": "96e19af7471733e84f19bd2c03f20b810d85dce7"
+    },
+    {
+      "path": "MP-07-WORKSPACE-CONTRACT-MAP_v0.1.json",
+      "commit": "e10caa6765821b7c8e41b0ca5b9acad5a1c8dbf1",
+      "blob": "0ae88112ddc1d4377c7e67016c4860768e97dd0e"
+    }
+  ],
+  "notion_sources": [
+    "42dc68f5db4c81968fb5f738ad1b320a",
+    "42ec68f5db4c815d99cdcc2f99529ccb",
+    "42dc68f5db4c81fcb477fa95c7da9738",
+    "42dc68f5db4c819faeb7fe5f4df77b01"
+  ],
+  "menu_checks": [
+    {
+      "version": "V1",
+      "major": 9,
+      "minor": 51,
+      "matches": true,
+      "duplicate_category": 0,
+      "duplicate_scoped_label": 0
+    },
+    {
+      "version": "V2",
+      "major": 9,
+      "minor": 49,
+      "matches": true,
+      "duplicate_category": 0,
+      "duplicate_scoped_label": 0
+    },
+    {
+      "version": "V3",
+      "major": 10,
+      "minor": 55,
+      "matches": true,
+      "duplicate_category": 0,
+      "duplicate_scoped_label": 0
+    }
+  ],
+  "nav_v3_same": true,
+  "migration_candidates": [
+    {
+      "version": "V2+",
+      "from": "도구 > 번역 도구",
+      "to": "도구 > 자원 관리자 > 번역 및 폰트",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V2+",
+      "from": "리소스 관리자",
+      "to": "자원 관리자",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V3+",
+      "from": "분석 및 연구 > 모드 분석기",
+      "to": "모드 관리 or 모드 생성; use exact historical intent, unresolved prompt if ambiguous",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V3+",
+      "from": "분석 및 연구 > 모딩 기법 도감",
+      "to": "도구 > 모드 생성 > 모딩 기법 도감",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V3+",
+      "from": "도구 > 리포트",
+      "to": "분석 및 연구 > 리포트",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V3+",
+      "from": "영웅 뷰어 > 전투 확장",
+      "to": "분석 및 연구 > 전투 시뮬레이션; retain input context",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V3+",
+      "from": "성능 분석 및 최적화 / mod metrics",
+      "to": "모드 관리; program metrics stay analysis",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V2+",
+      "from": "도감 > 기벽 / 도감 > 질병 (각각)",
+      "to": "도감 > 기벽 / 질병; preserve original entity type/subview",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V2+",
+      "from": "도감 > 아이템",
+      "to": "도감 > 아이템 / 자원; preserve item type",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V2+",
+      "from": "도감 > 효과",
+      "to": "도감 > 효과 / 효과검색기; preserve lookup intent",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V2+",
+      "from": "도감 > 스킬 / 나레이션 / 사운드·영상",
+      "to": "도감 > 원본 데이터 조회; preserve actual internal type; resource-edit intent separate",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    }
+  ],
+  "data_families": [
+    {
+      "id": "M01",
+      "family": "Source/path identity",
+      "owner": "A01/A11",
+      "guard": "canonical path, source_id, exact target, fingerprint; no auto merge or ID-only relink",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M02",
+      "family": "Settings/UI/shortcuts",
+      "owner": "A11/I11",
+      "guard": "preserve actual values, new-only defaults, unsupported retained, reset not data delete",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M03",
+      "family": "Route/Favorite/Pin",
+      "owner": "A09/A10/I11",
+      "guard": "verified old/new route IDs + intent + RecordRef; separate favorite and pin; ambiguous unresolved",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M04",
+      "family": "Saved searches/filter/profile",
+      "owner": "A11/I11 (logical)",
+      "guard": "preserve old scope and query; unsupported filters reported",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M05",
+      "family": "HeroBuild/roles/tags/app collections",
+      "owner": "A11/I11",
+      "guard": "build revision independent, unresolved exact refs; no registry entry",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M06",
+      "family": "Mod order/internal plans",
+      "owner": "A11/I11; A15 read analysis",
+      "guard": "actual order vs internal plan distinct, no apply on migration",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M07",
+      "family": "Workspace",
+      "owner": "A13/I08",
+      "guard": "committed ID/revision/manifest/history, drafts/backups/journal/tombstone/leases preserved",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M08",
+      "family": "Localization resources and approved translation",
+      "owner": "existing localization + app resource contract",
+      "guard": "IDs/hash/token/occurrence/source/approval preserved; changed original re-review",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M09",
+      "family": "Template/report/output",
+      "owner": "existing app/template and A17/A18 contracts",
+      "guard": "preserve supported templates; existing Export files untouched",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M10",
+      "family": "Index/cache",
+      "owner": "A04 derived",
+      "guard": "rebuild with identity map preserved; no authority conversion",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M11",
+      "family": "External AI permissions",
+      "owner": "existing MCP policy",
+      "guard": "no permission expansion, default OFF preserved; no external transfer during migration",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M12",
+      "family": "EXT settings",
+      "owner": "A11/I11",
+      "guard": "external links default ON, others OFF only on new keys, existing hidden/order/data kept; no launch",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    },
+    {
+      "id": "M13",
+      "family": "ERR unresolved/error history",
+      "owner": "A19/I12 logical",
+      "guard": "same identity/scope, history vs current unresolved separate; unknown no false resolution; no duplicate store",
+      "status": "LOGICAL_COMPATIBILITY_CANDIDATE"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "MX01",
+      "scope": "old actual values + new keys",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX02",
+      "scope": "moved/missing source and duplicate ID",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX03",
+      "scope": "legacy menu route and ambiguous MA split",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX04",
+      "scope": "Favorite and Pin independent; no unsupported activation",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX05",
+      "scope": "dirty/recovery and revision continuity",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX06",
+      "scope": "backup failure or disk/ACL error",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX07",
+      "scope": "interrupted conversion before/after activation",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX08",
+      "scope": "index rebuild preserves IDs",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX09",
+      "scope": "localization occurrence/protected tokens/approval conflict",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX10",
+      "scope": "EXT enable/disable and hidden order restart",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX11",
+      "scope": "ERR unresolved/history/log retention",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX12",
+      "scope": "external permissions unchanged, no launch or outbound transfer",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX13",
+      "scope": "rollback restores old app data, no reverse conversion of new data",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "MX14",
+      "scope": "existing Export and originals/Save hash unchanged",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    }
+  ],
+  "guards": [
+    "No actual persisted Route ID or data schema proven; no invented mapping",
+    "Only confirmed actual persisted data, backup and separate copy, explicit approval and activation verification",
+    "No game data/Save/previous Export modification or automatic reverse conversion",
+    "No new permission, module, service or edge; no product execution"
+  ]
+}

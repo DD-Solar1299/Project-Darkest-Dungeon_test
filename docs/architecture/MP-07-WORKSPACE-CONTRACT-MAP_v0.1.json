@@ -1,0 +1,239 @@
+{
+  "document_id": "MP-07",
+  "version": "v0.1",
+  "status": "LOGICAL_DESIGN_COMPLETE_DETAIL_AND_VERIFY_OPEN",
+  "sources": {
+    "model": "42dc68f5db4c8197920dcfe5dfddaf4f",
+    "import": "42dc68f5db4c8133aa06c46d18e5ddaf",
+    "revision": "42dc68f5db4c8162b119de38eba2f23e",
+    "transaction": "42dc68f5db4c8193bcb3f8959e19db4d",
+    "recovery": "42dc68f5db4c81a892d0e47ca5abbb89",
+    "validation": "42dc68f5db4c8124b8abe4c6ca6ebc09",
+    "ui": "42dc68f5db4c8174abdbfc3258c90e7b",
+    "work": "42cc68f5db4c811286f6c37d74365ece",
+    "plan06": "42dc68f5db4c8130ac1ce37734e80dc6",
+    "edit": "418c68f5db4c811cae07d792f293d8c2",
+    "cl02": "42dc68f5db4c8100b0dbd22691ae831b",
+    "err": "42cc68f5db4c818cb5b9d8f476fc5a58",
+    "compat": "42dc68f5db4c81968fb5f738ad1b320a"
+  },
+  "source_blobs": [
+    {
+      "name": "MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    },
+    {
+      "name": "MP-05-SERVICE-CONTRACT-MAP_v0.1.json",
+      "blob": "daad63c3a2dc3d2ee9df60e2911cd2ed49d3c915"
+    },
+    {
+      "name": "MP-CR-03-NAV-EXT-ERR-INTEGRATION_v0.1.json",
+      "blob": "4c0859d0900acfc76c0792b145c754347f20e3fe"
+    }
+  ],
+  "flows": [
+    {
+      "id": "W01",
+      "scope": "직접 편집/commit",
+      "edges": [
+        "P02→A13",
+        "A13→I08",
+        "A13→A14",
+        "A14→I08",
+        "A14→I05",
+        "A13→A04"
+      ],
+      "invalid": []
+    },
+    {
+      "id": "W02",
+      "scope": "번역 편집",
+      "edges": [
+        "P02→A07",
+        "A07→A13",
+        "A13→I08",
+        "A13→A14"
+      ],
+      "invalid": []
+    },
+    {
+      "id": "W03",
+      "scope": "구성/병합/분리",
+      "edges": [
+        "P02→A16",
+        "A16→A13",
+        "A16→A14",
+        "A16→A08",
+        "A13→I08"
+      ],
+      "invalid": []
+    },
+    {
+      "id": "W04",
+      "scope": "오류 분석 및 재검사",
+      "edges": [
+        "P02→A15",
+        "A15→A04",
+        "A15→A08",
+        "P02→A14",
+        "A14→I05",
+        "A14→I08",
+        "P02→A13",
+        "P01→A19",
+        "A19→I12"
+      ],
+      "invalid": []
+    },
+    {
+      "id": "W05",
+      "scope": "앱 소유 구성/설정",
+      "edges": [
+        "P02→A11",
+        "A11→I11"
+      ],
+      "invalid": []
+    },
+    {
+      "id": "W06",
+      "scope": "Custom Mod Export",
+      "edges": [
+        "P02→A17",
+        "A17→A14",
+        "A17→I08",
+        "A17→I09"
+      ],
+      "invalid": []
+    },
+    {
+      "id": "W07",
+      "scope": "문서 Export",
+      "edges": [
+        "P02→A18",
+        "A18→A06",
+        "A18→I10"
+      ],
+      "invalid": []
+    },
+    {
+      "id": "W08",
+      "scope": "MCP 허용 요청 후보",
+      "edges": [
+        "I13→A13",
+        "I13→A14",
+        "I13→A17"
+      ],
+      "invalid": []
+    },
+    {
+      "id": "W09",
+      "scope": "Import 등록/refresh 분리",
+      "edges": [
+        "P01→A01",
+        "P01→A02",
+        "P02→A13",
+        "A13→I08",
+        "A13→A04"
+      ],
+      "invalid": []
+    }
+  ],
+  "checks": {
+    "registered_edges": 97,
+    "flow_count": 9,
+    "edge_occurrences": 41,
+    "unique_flow_edges": 32,
+    "invalid": [],
+    "forbidden_present": []
+  },
+  "fixtures": [
+    {
+      "id": "WSX01",
+      "scope": "동일 ID·다중 출처·원본/Save 보호",
+      "refs": "WM01, CHG01/05, COM-AC01/05",
+      "expected": "기존 원본 hash 유지, 정확 참조, 복사본 ID 별도",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "WSX02",
+      "scope": "최초 명시 commit·자동저장·재시작",
+      "refs": "WM03, CHG04, REC01/02, WUI01/06",
+      "expected": "초안 미등록, commit 1회 등록, dirty 유지",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "WSX03",
+      "scope": "stale/중복 승인·저장 중 편집",
+      "refs": "CHG02/03, COM-AC07, TX01–07",
+      "expected": "실행 재사용 거부; frozen generation만 commit",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "WSX04",
+      "scope": "다중 Drop/복사 부분 실패",
+      "refs": "IMP001–007, GAP-03/04",
+      "expected": "기존 보관본 보존, 실패 범위 표시; 독립 retry",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "WSX05",
+      "scope": "공용 정의 복제와 선택 참조 변경",
+      "refs": "CL-02-02/03, CSET-002/003/009/010/015/017",
+      "expected": "동일 승인 그룹, 부분 적용 정상완료 금지",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "WSX06",
+      "scope": "안전 저장 vs 게임용 Export",
+      "refs": "W08, GAP-05, COM-AC08, MB15/16",
+      "expected": "안전 불완전 저장 가능; 필수 실패/UNKNOWN 차단",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "WSX07",
+      "scope": "단계별 종료·복구·Index 실패",
+      "refs": "TX01–07, REC04–07, TV-W01–16",
+      "expected": "pointer 기준, ambiguity RO; INDEX_PENDING 별도",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "WSX08",
+      "scope": "Undo/Redo·삭제·복구",
+      "refs": "GAP-01/02, WM04/06, CHG/REC/WUI",
+      "expected": "100그룹 또는 32MiB, 저장본 Undo 금지, 자동 purge 금지",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "WSX09",
+      "scope": "오류 추천/선택·일괄 재검사",
+      "refs": "LG-09–12/22, V3 AMM/BAA, X08",
+      "expected": "원인 해소 확인만 해결; 실패/부분/취소 구분",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "WSX10",
+      "scope": "AI 및 애드온 경계",
+      "refs": "V4-AIC-007/009/012, V3-NAV-020, X07/09",
+      "expected": "검증/명시 승인 없으면 쓰기 차단; 외부 권한 별도",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "WSX11",
+      "scope": "가상 구성·내부 모드 계획",
+      "refs": "HB-U03, D08-A, CHG06",
+      "expected": "A11/I11만, registry 및 game/Save/Workspace 불변",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    },
+    {
+      "id": "WSX12",
+      "scope": "Export/보고서 및 권리",
+      "refs": "MB15/16, COM-AC08/11, X10",
+      "expected": "별도 승인, 기존 출력 보호, 게임 인식 독립",
+      "status": "CANDIDATE_NOT_RUN_NOT_FORMAL_AC_TV"
+    }
+  ],
+  "guards": [
+    "V1 frozen; no product write activation or physical contract approval",
+    "No new IDs/edges; actual DI/dispatch not verified",
+    "All fixtures NOT_RUN; inherited gate and rights states unchanged"
+  ]
+}

@@ -1,0 +1,3879 @@
+{
+  "document_id": "INV-FIX-18_V1_E03-1_Hero_Skin_Approved_Clause_Pins",
+  "date_kst": "2026-12-06",
+  "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+  "source_page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+  "source_version": "v1.0",
+  "source_status": "Confirmed",
+  "approval_evidence": [
+    "## 2026-12-03 — Clarify 최종 승인 및 Plan 전환",
+    "",
+    "사용자 확정: 기존 프로그램은 기능·동작 참고 후 독립 구현(직접 코드 복사 금지), 실제 게임 데이터는 Verify 단계에서 제공, Windows 테스트는 구현 이후 진행. CL-01\\~07 검토 종료 승인. HS-TV-01\\~61의 미검증 및 부분 검증 상태 유지, 신규 AC 77개 미실행. 기존 테스트 결과는 참고 증거이며 신규 구현의 검증 완료를 의미하지 않는다. 실제 게임 규칙 미확인 시 출력 차단 유지. Plan은 [PLAN-HERO-SKIN-001](https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf)에서 진행한다. 기능 요구사항 Confirmed/v1.0 유지.",
+    "",
+    "## 2026-12-03 — Specify 최종 승인 및 Clarify 착수 (최신 적용)",
+    "",
+    "사용자 최종 승인: SPEC-01\\~15 및 SPEC-06-01\\~10 기능 요구사항과 추천안을 승인한다. 아래 결정은 이전 추천·승인 대기 표기보다 우선한다. 기능 범위 확정과 기술 검증은 독립 관리한다.",
+    "",
+    "| 결정 | 확정 정책 |",
+    "| --- | --- |",
+    "| HS-13-C01 | Spine 구조 비교 뷰어 — P2 후속 확장 승인 |",
+    "| HS-13-C02 | 공용 Spine 제공자 직접 선택 — P2 후속 확장 승인 |",
+    "| HS-13-C03 | 커스텀 Spine 전용 팩 제작 — P2 후속 확장 승인 |",
+    "| HS-13-C04 | 호환성 비교 보고서 내보내기 — P2 후속 확장 승인 |",
+    "| HS-15 | 낮은 숫자 FX 우선, 동순위 충돌은 사용자 해결. 게임 로드 순서와 별개 |",
+    "| HS-20 | Workspace 검증 후 사용자 지정 경로 Export. 기존 생성 팩 교체 확인 및 백업 필수 |",
+    "| HS-12\\~16 | 필수 병합 호환성 미확인 시 출력 차단. 재생 상태와 병합 상태 독립. 강제 포함으로 안전 검사 우회 금지 |",
+    "",
+    "Specify 완료: 15/15 단계, 10/10 상세 기능군 승인. 기존 집계 상세 요구사항 270개, AC 77개, TV 61개 및 별도 후속 확장 4개. AC는 미실행, TV는 검증 필요. 기존 ID와 v1.0 유지. 문서 상태 Confirmed는 기능 요구사항 승인만 의미하며 기술 설계·구현 완료를 의미하지 않는다. 이전 미승인 미리보기 후보는 유지한다.",
+    "",
+    "## SPEC-13 우선순위",
+    "",
+    "P0: 원본 보호, 탐색·선택, 슬롯 배정, 공통 미리보기, 필수 호환성·FX·무결성 검사, 병합, 구성 저장·복원, 팩 및 안전 Export. P1: 상세 비교 정보, 수동 강제 포함(안전 제한), 편의 조작, 변경 보고. P2 후보: HS-13-C01 구조 비교 뷰어, C02 공용 Spine 제공자 선택, C03 커스텀 Spine 전용 팩, C04 비교 보고서. 화면 선택 상태는 관찰되었으나 별도 제출 승인 기록이 없으므로 최종 선택 대기. 이전 HS-03-C01\\~03 미승인 유지.",
+    "",
+    "## SPEC-14 기술 검증 및 미결 사항",
+    "## 2026-12-04 — PLAN-01 승인 방향 정합화",
+    "",
+    "RES-05: HS-12-27의 4개 호환 분류는 유지. HS-12-32 UNKNOWN은 비교 불가/정보 부족의 별도 상태로 취급하며 호환 판정으로 간주하지 않는다. 자동 병합 제외 및 재검사, Runtime/Merge/Verification 독립 유지. 실제 기술 검증 미완료.<br />기존 원문 및 승인 이력 보존. 구현/검증 완료 아님.",
+    ""
+  ],
+  "approved_scope": "V1 Hero Skin approved SPEC-06-01~10; management revision only. Existing source group P0/P1 policy preserved; no individual priority invented.",
+  "pins": [
+    {
+      "id": "HS-01-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/0"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-01-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/1"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-01-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/2"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-01-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/3"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-01-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/4"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-01-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/5"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-01-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/6"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-01-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/7"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-01-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/8"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-01-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/9"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/10"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/11"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/12"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/13"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/14"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/15"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/16"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/17"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/18"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/19"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/20"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-12",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/21"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-13",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/22"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-14",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/23"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-15",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/24"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-16",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/25"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-17",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/26"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-18",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/27"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-19",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/28"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-20",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/29"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-21",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/30"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-22",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/31"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-23",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/32"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-24",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/33"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-25",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/34"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-26",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/35"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-27",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/36"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-28",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/37"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-29",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/38"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-30",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/39"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-31",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/40"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-32",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/41"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-33",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/42"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-34",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/43"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-35",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/44"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-36",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/45"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-37",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/46"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-38",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/47"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-39",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/48"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-40",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/49"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-41",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/50"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-42",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/51"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-43",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/52"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-44",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/53"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-45",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/54"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-46",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/55"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-47",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/56"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-48",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/57"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03-49",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/58"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-06-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/59"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-06-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/60"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-06-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/61"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-06-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/62"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-06-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/63"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-06-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/64"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-06-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/65"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-06-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/66"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-06-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/67"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-06-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/68"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/69"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/70"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/71"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/72"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/73"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/74"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/75"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/76"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/77"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/78"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/79"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07-12",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/80"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/81"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/82"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/83"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/84"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/85"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/86"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/87"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/88"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/89"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/90"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/91"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-08-12",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/92"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-09-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/93"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-09-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/94"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-09-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/95"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-09-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/96"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-09-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/97"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-09-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/98"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-09-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/99"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-09-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/100"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-09-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/101"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-09-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/102"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-09-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/103"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/104"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/105"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/106"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/107"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/108"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/109"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/110"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/111"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/112"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/113"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/114"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-10-12",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/115"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/116"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/117"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/118"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/119"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/120"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/121"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/122"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/123"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/124"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/125"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/126"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-12",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/127"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-13",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/128"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-14",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/129"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-15",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/130"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-16",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/131"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11-17",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/132"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/133"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/134"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/135"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/136"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/137"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/138"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/139"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/140"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/141"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/142"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/143"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-12",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/144"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-13",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/145"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-14",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/146"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-15",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/147"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-16",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/148"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-17",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/149"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-18",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/150"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-19",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/151"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-20",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/152"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-21",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/153"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-22",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/154"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-23",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/155"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-24",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/156"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-25",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/157"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-26",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/158"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-27",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/159"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-28",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/160"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-29",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/161"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-30",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/162"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-31",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/163"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-32",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/164"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-33",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/165"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-34",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/166"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-35",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/167"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-12-36",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/168"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/169"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/170"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/171"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/172"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/173"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/174"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/175"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/176"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/177"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/178"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/179"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-12",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/180"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-13",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/181"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-14",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/182"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-15",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/183"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-16",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/184"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-17",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/185"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-18",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/186"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-19",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/187"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-20",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/188"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-21",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/189"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-22",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/190"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-23",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/191"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-24",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/192"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-25",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/193"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-14-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/194"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-14-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/195"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-14-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/196"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-14-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/197"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-14-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/198"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-14-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/199"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-14-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/200"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-14-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/201"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-14-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/202"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-15-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/203"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-15-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/204"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-15-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/205"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-15-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/206"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-15-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/207"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-15-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/208"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-15-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/209"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-15-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/210"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-15-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/211"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-15-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/212"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/213"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/214"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/215"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/216"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/217"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/218"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/219"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/220"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/221"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/222"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/223"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-12",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/224"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16-13",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/225"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-17-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/226"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-17-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/227"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-17-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/228"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-17-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/229"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-17-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/230"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-17-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/231"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-17-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/232"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-17-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/233"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-17-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/234"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/235"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/236"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/237"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/238"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/239"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/240"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/241"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/242"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/243"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/244"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/245"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18-12",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/246"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/247"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/248"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/249"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/250"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/251"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/252"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/253"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/254"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/255"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/256"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/257"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/258"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/259"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/260"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/261"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/262"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/263"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/264"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/265"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/266"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/267"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/268"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20-12",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/1/records/269"
+      },
+      "priority": "SOURCE_GROUP_POLICY_RETAINED_NO_INDIVIDUAL_PRIORITY_INFERRED",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "followup_pins": [
+    {
+      "id": "HS-13-C01",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source_row": "| HS-13-C01 | Spine 구조 비교 뷰어 — P2 후속 확장 승인 |",
+      "priority": "P2",
+      "product_scope": "APPROVED_FOLLOWUP_NOT_V1_MANDATORY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-C02",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source_row": "| HS-13-C02 | 공용 Spine 제공자 직접 선택 — P2 후속 확장 승인 |",
+      "priority": "P2",
+      "product_scope": "APPROVED_FOLLOWUP_NOT_V1_MANDATORY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-C03",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source_row": "| HS-13-C03 | 커스텀 Spine 전용 팩 제작 — P2 후속 확장 승인 |",
+      "priority": "P2",
+      "product_scope": "APPROVED_FOLLOWUP_NOT_V1_MANDATORY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-13-C04",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source_row": "| HS-13-C04 | 호환성 비교 보고서 내보내기 — P2 후속 확장 승인 |",
+      "priority": "P2",
+      "product_scope": "APPROVED_FOLLOWUP_NOT_V1_MANDATORY",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "guards": [
+    "HS-03-C01~03 unapproved preview candidates remain excluded from approval",
+    "HS-13-C01~04 approved P2 follow-up separate from V1 implementation requirement",
+    "RES-05 UNKNOWN separate from four compatibility classes; no auto merge",
+    "Invalid locked slot preserved with error; equal FX priority blocks until user resolution",
+    "Independent implementation; external source direct reuse prohibited; rights and actual verification remain open",
+    "77 AC and 61 TV preserved, no product test passed"
+  ],
+  "counts": {
+    "new_v1": 270,
+    "new_followup": 4,
+    "prior_formal": 97,
+    "cumulative_formal": 371,
+    "V1": 343,
+    "V2": 24,
+    "followup": 4
+  },
+  "execution": "NOT_RUN",
+  "remaining": "BL-R04 PARTIAL, remaining Hero Settings/List/Viewer/common and other domains."
+}

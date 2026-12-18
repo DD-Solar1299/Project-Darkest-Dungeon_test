@@ -1,0 +1,5045 @@
+{
+  "document_id": "MP-01-CROSS-VERSION-AUDIT",
+  "date_kst": "2026-12-06",
+  "status": "SCOPED_STRUCTURAL_AUDIT_REVIEW_WITH_OPEN_SEMANTIC_AND_TECHNICAL_GATES",
+  "source_pins": [
+    {
+      "key": "master",
+      "path": "PLAN-01-INTEGRATED-REQUIREMENT-INVENTORY.md",
+      "ref": "docs/plan-01-traceability",
+      "blob": "2b0ea991fae5dc50f83b2c9fe27216d3e383c417"
+    },
+    {
+      "key": "v3",
+      "path": "INV-FIX-30_V3_Final_Requirements_Baseline_v1.0.json",
+      "ref": "878498e61c8598ddeaf5533e02a68b434d3272f9",
+      "blob": "535fcba5b3465257e40e6d1f83ebd8531e075d26"
+    },
+    {
+      "key": "v4",
+      "path": "INV-V4-FINAL_Requirements_Baseline_v1.0.json",
+      "ref": "e30d3aa3274569713a2521044056cb7f5d86404f",
+      "blob": "d17c0ff665539015ca71050b4f289cb85ea30928"
+    },
+    {
+      "key": "v5",
+      "path": "INV-V5-FINAL_Requirements_Baseline_v1.0.json",
+      "ref": "a7f92fff58cab4aa1d06dd2661123f4dc49c6f9b",
+      "blob": "4c33de77077ecb8383b3c7e21cbdc984ba0fcdf4"
+    },
+    {
+      "key": "v6",
+      "path": "INV-V6-FINAL_Requirements_Baseline_v1.0.json",
+      "ref": "8c9d96841c8d473ee3717d68a3e1c4d885fa2571",
+      "blob": "aee5b0a567be5eb572e466c08b346c5be5eb656f"
+    },
+    {
+      "key": "v2audit",
+      "path": "MP-01-V2-TRACE-AUDIT_2026-12-06.json",
+      "ref": "e71adee8b129cda915f9f83db652f01e46c7bf5b",
+      "blob": "407e649a8e3a11fe9078ad5ec5f68eb39b2d3eb6"
+    },
+    {
+      "key": "v4thm",
+      "path": "INV-V4-CR-THM-001_R002_Change_Set.json",
+      "ref": "5a0b2a7bd1738f742d06624e5b0e5aacbba83f0b",
+      "blob": "ddefe8413a51c04d23fe8a7409605408eb9c1641"
+    },
+    {
+      "key": "v4cm",
+      "path": "INV-V4-CR-CM-001_R002_Change_Set.json",
+      "ref": "f552be02ec220241600b85695e4d52f125885fd3",
+      "blob": "168f3882989b6d4d3e7158d3e8245e15457f3794"
+    },
+    {
+      "key": "fix29",
+      "path": "INV-FIX-29_V1_V2_V3_E03_E05_Cross_Audit.json",
+      "ref": "f2a0655aef9449d60541ac93c49898c1c3745bf7",
+      "blob": "7e96cefba205fbc6d6053cda7f51fcbf2292ec7d"
+    }
+  ],
+  "v1_allowlist_notion": "42cc68f5db4c81caa96ae875a181ecb7",
+  "formal_counts": {
+    "V1": 757,
+    "V2": 93
+  },
+  "formal_current_count": 850,
+  "prior_full_register_count": 854,
+  "formal_current_plus_v3v6": 1985,
+  "duplicate_current_ids": [],
+  "req_ac_reciprocal": {
+    "v3": {
+      "left": 462,
+      "left_unique": 462,
+      "right": 462,
+      "right_unique": 462,
+      "left_only": [],
+      "right_only": []
+    },
+    "v4": {
+      "left": 96,
+      "left_unique": 96,
+      "right": 96,
+      "right_unique": 96,
+      "left_only": [],
+      "right_only": []
+    },
+    "v5": {
+      "req": 35,
+      "ac": 35,
+      "missing": []
+    },
+    "v6": {
+      "left": 24,
+      "left_unique": 24,
+      "right": 24,
+      "right_unique": 24,
+      "left_only": [],
+      "right_only": []
+    }
+  },
+  "ac_tv_reciprocal": {
+    "v3": {
+      "left": 508,
+      "left_unique": 508,
+      "right": 508,
+      "right_unique": 508,
+      "left_only": [],
+      "right_only": []
+    },
+    "v4": {
+      "left": 277,
+      "left_unique": 277,
+      "right": 277,
+      "right_unique": 277,
+      "left_only": [],
+      "right_only": []
+    },
+    "v5": {
+      "left": 115,
+      "left_unique": 115,
+      "right": 115,
+      "right_unique": 115,
+      "left_only": [],
+      "right_only": []
+    },
+    "v6": {
+      "left": 133,
+      "left_unique": 133,
+      "right": 133,
+      "right_unique": 133,
+      "left_only": [],
+      "right_only": []
+    },
+    "v6canonical": {
+      "left": 133,
+      "left_unique": 133,
+      "right": 133,
+      "right_unique": 133,
+      "left_only": [],
+      "right_only": []
+    }
+  },
+  "graphs": {
+    "v1_allowlist": {
+      "nodes": 40,
+      "edges": 97,
+      "unknown_endpoints": [],
+      "visited": 40,
+      "cycle_or_blocked_nodes": []
+    },
+    "v5_logical_candidates": {
+      "nodes": 35,
+      "edges": 37,
+      "unknown_endpoints": [],
+      "visited": 35,
+      "cycle_or_blocked_nodes": []
+    },
+    "v6_logical_candidates": {
+      "nodes": 24,
+      "edges": 28,
+      "unknown_endpoints": [],
+      "visited": 24,
+      "cycle_or_blocked_nodes": []
+    }
+  },
+  "reference_summary": {
+    "v3": {
+      "occurrences": 433,
+      "unique_targets": 142,
+      "formal_current_occurrences": 385,
+      "other_literal_occurrences": 48,
+      "not_literal_occurrences": 0,
+      "not_literal_targets": []
+    },
+    "v4": {
+      "occurrences": 407,
+      "unique_targets": 158,
+      "formal_current_occurrences": 364,
+      "other_literal_occurrences": 43,
+      "not_literal_occurrences": 0,
+      "not_literal_targets": []
+    },
+    "v6": {
+      "occurrences": 123,
+      "unique_targets": 58,
+      "formal_current_occurrences": 123,
+      "other_literal_occurrences": 0,
+      "not_literal_occurrences": 0,
+      "not_literal_targets": []
+    }
+  },
+  "reference_records": {
+    "v3": [
+      {
+        "from": "V3-COM-01",
+        "to": "COM-X01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-01",
+        "to": "COM-X02",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-01",
+        "to": "COM-X03",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-01",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-02",
+        "to": "COM-X06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-02",
+        "to": "VIEW-COM-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-02",
+        "to": "VIEW-COM-003",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-03",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-03",
+        "to": "MB-06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-04",
+        "to": "COM-X08",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-04",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-05",
+        "to": "HB-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-05",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-06",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-06",
+        "to": "MOD-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-07",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-07",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-08",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-08",
+        "to": "MB-13",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-09",
+        "to": "MB-14",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-10",
+        "to": "CFG-01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-11",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-11",
+        "to": "COM-X09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-12",
+        "to": "CSET-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-12",
+        "to": "LOC-023",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-12",
+        "to": "W-08",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-13",
+        "to": "COM-X11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-COM-13",
+        "to": "AC-G06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-001",
+        "to": "MOD-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-001",
+        "to": "MOD-002",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-001",
+        "to": "MB-17",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-002",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-002",
+        "to": "MB-10",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-003",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-004",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-004",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-005",
+        "to": "COM-X02",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-005",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-006",
+        "to": "CSET-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-006",
+        "to": "CSET-008",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-007",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-008",
+        "to": "MB-07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-009",
+        "to": "MOD-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-009",
+        "to": "MB-10",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-010",
+        "to": "COM-X02",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-010",
+        "to": "CSET-023",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-011",
+        "to": "COM-X08",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-011",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-012",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-012",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-013",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MA-013",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-001",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-002",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-002",
+        "to": "MB-06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-003",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-003",
+        "to": "MB-06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-004",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-004",
+        "to": "MB-07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-005",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-005",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-006",
+        "to": "COM-X03",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-006",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-007",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-007",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-008",
+        "to": "MB-20",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-008",
+        "to": "CSET-010",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-009",
+        "to": "MB-07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-009",
+        "to": "CSET-010",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-010",
+        "to": "MB-14",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-011",
+        "to": "COM-X06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-011",
+        "to": "VIEW-COM-003",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-012",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-013",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-013",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-014",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-015",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-DRE-015",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-001",
+        "to": "CSET-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-001",
+        "to": "CV-01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-002",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-002",
+        "to": "CSET-010",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-003",
+        "to": "HB-002",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-003",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-004",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-005",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-006",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-006",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-007",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-007",
+        "to": "HV-RESULT-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-008",
+        "to": "AC-G07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-009",
+        "to": "HB-002",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-009",
+        "to": "HV-RANGE-003",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-010",
+        "to": "HB-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-010",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-011",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-012",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-013",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-014",
+        "to": "CSET-023",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-014",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-015",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-015",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-016",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-GSE-016",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-001",
+        "to": "COM-X03",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-002",
+        "to": "CSET-008",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-003",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-003",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-004",
+        "to": "COM-X01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-004",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-005",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-006",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-007",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-008",
+        "to": "MB-07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-008",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-009",
+        "to": "CSET-023",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-010",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-011",
+        "to": "HB-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-011",
+        "to": "MB-10",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-012",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-013",
+        "to": "COM-X06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-013",
+        "to": "VIEW-COM-002",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-014",
+        "to": "MB-13",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-015",
+        "to": "AC-G13",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-015",
+        "to": "IMP-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-016",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-MTL-016",
+        "to": "MB-19",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-001",
+        "to": "HB-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-001",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-002",
+        "to": "HV-PARTY-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-002",
+        "to": "HB-009",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-003",
+        "to": "MON-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-003",
+        "to": "MON-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-004",
+        "to": "HV-RANGE-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-004",
+        "to": "HV-RANGE-002",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-004",
+        "to": "HV-RANGE-003",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-005",
+        "to": "HB-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-005",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-006",
+        "to": "HB-002",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-006",
+        "to": "HV-RANGE-003",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-007",
+        "to": "HV-RESULT-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-007",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-008",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-009",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-009",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-010",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-011",
+        "to": "AC-G07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-012",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-013",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-014",
+        "to": "MON-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-015",
+        "to": "HB-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-015",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-016",
+        "to": "AC-G07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-017",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-017",
+        "to": "HV-RESULT-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-018",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-019",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-020",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-021",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-022",
+        "to": "HV-RESULT-002",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-CS-022",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-001",
+        "to": "COM-X06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-002",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-003",
+        "to": "HB-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-003",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-004",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-005",
+        "to": "HB-002",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-005",
+        "to": "HV-RESULT-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-006",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-007",
+        "to": "HB-003",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-007",
+        "to": "HB-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-008",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-009",
+        "to": "MON-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-010",
+        "to": "HV-PARTY-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-010",
+        "to": "HB-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-011",
+        "to": "MON-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-011",
+        "to": "DUN-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-012",
+        "to": "CUR-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-012",
+        "to": "CV-01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-013",
+        "to": "HB-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-014",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-015",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-016",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-017",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-018",
+        "to": "HB-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-019",
+        "to": "CSET-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-020",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-021",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-021",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-022",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BA-022",
+        "to": "RPT-18",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-001",
+        "to": "MOD-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-002",
+        "to": "MOD-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-003",
+        "to": "MB-07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-004",
+        "to": "MOD-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-004",
+        "to": "MB-10",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-005",
+        "to": "MOD-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-006",
+        "to": "MB-10",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-007",
+        "to": "MOD-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-007",
+        "to": "MINT-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-008",
+        "to": "MB-11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-008",
+        "to": "MINT-009",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-009",
+        "to": "MOD-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-009",
+        "to": "MB-11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-010",
+        "to": "MOD-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-010",
+        "to": "MB-11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-011",
+        "to": "MB-09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-011",
+        "to": "MB-10",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-012",
+        "to": "MB-09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-013",
+        "to": "MB-09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-014",
+        "to": "MINT-007",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-014",
+        "to": "MINT-009",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-015",
+        "to": "MINT-007",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-015",
+        "to": "MB-11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-016",
+        "to": "W-17",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-016",
+        "to": "MB-20",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-017",
+        "to": "MINT-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-017",
+        "to": "MINT-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-017",
+        "to": "MINT-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-018",
+        "to": "MINT-008",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-018",
+        "to": "MINT-009",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-018",
+        "to": "W-10",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-019",
+        "to": "MB-02",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-019",
+        "to": "MB-18",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-020",
+        "to": "MB-09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-020",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-021",
+        "to": "MB-15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-022",
+        "to": "W-17",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-022",
+        "to": "COM-X11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-023",
+        "to": "MB-13",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-023",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-024",
+        "to": "MB-19",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AMM-024",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-001",
+        "to": "CSET-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-001",
+        "to": "COM-X06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-002",
+        "to": "COM-X06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-002",
+        "to": "CSET-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-003",
+        "to": "CSET-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-004",
+        "to": "CSET-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-005",
+        "to": "CSET-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-006",
+        "to": "HB-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-006",
+        "to": "CSET-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-007",
+        "to": "CSET-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-007",
+        "to": "CSET-013",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-008",
+        "to": "CSET-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-008",
+        "to": "HB-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-009",
+        "to": "CSET-009",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-009",
+        "to": "CSET-010",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-010",
+        "to": "LOC-023",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-011",
+        "to": "CSET-012",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-012",
+        "to": "CSET-002",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-012",
+        "to": "CSET-003",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-012",
+        "to": "CSET-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-013",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-014",
+        "to": "MB-02",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-014",
+        "to": "MB-17",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-015",
+        "to": "MB-07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-015",
+        "to": "W-08",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-016",
+        "to": "CSET-017",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-017",
+        "to": "CSET-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-018",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-019",
+        "to": "MB-10",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-019",
+        "to": "MB-20",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-020",
+        "to": "W-08",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-020",
+        "to": "W-11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-020",
+        "to": "COM-X09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-021",
+        "to": "AC-G06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-022",
+        "to": "W-09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-022",
+        "to": "W-10",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-022",
+        "to": "W-12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-022",
+        "to": "W-14",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-022",
+        "to": "W-16",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-023",
+        "to": "MB-13",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-023",
+        "to": "W-14",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-023",
+        "to": "W-16",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-024",
+        "to": "W-08",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-025",
+        "to": "COM-X09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-025",
+        "to": "COM-X10",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-026",
+        "to": "MB-01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-BAA-026",
+        "to": "MB-19",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-001",
+        "to": "LOC-025",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-002",
+        "to": "LOC-025",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-002",
+        "to": "LOC-026",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-003",
+        "to": "LOC-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-004",
+        "to": "LOC-007",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-005",
+        "to": "LOC-025",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-006",
+        "to": "LOC-007",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-007",
+        "to": "LOC-007",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-008",
+        "to": "LOC-012",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-009",
+        "to": "LOC-007",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-009",
+        "to": "LOC-012",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-010",
+        "to": "LOC-007",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-010",
+        "to": "LOC-021",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-011",
+        "to": "LOC-024",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-011",
+        "to": "LOC-025",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-012",
+        "to": "LOC-011",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-013",
+        "to": "LOC-011",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-013",
+        "to": "LOC-016",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-014",
+        "to": "LOC-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-014",
+        "to": "LOC-012",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-015",
+        "to": "LOC-008",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-015",
+        "to": "LOC-027",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-016",
+        "to": "LOC-008",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-017",
+        "to": "LOC-008",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-017",
+        "to": "LOC-013",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-018",
+        "to": "LOC-009",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-018",
+        "to": "LOC-022",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-019",
+        "to": "LOC-022",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-019",
+        "to": "LOC-023",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-020",
+        "to": "LOC-009",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-020",
+        "to": "LOC-019",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-020",
+        "to": "LOC-020",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-021",
+        "to": "LOC-009",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-021",
+        "to": "LOC-013",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-022",
+        "to": "LOC-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-022",
+        "to": "LOC-011",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-023",
+        "to": "LOC-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-023",
+        "to": "LOC-016",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-023",
+        "to": "LOC-017",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-024",
+        "to": "LOC-007",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-024",
+        "to": "LOC-013",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-025",
+        "to": "MB-14",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-025",
+        "to": "LOC-025",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-026",
+        "to": "LOC-013",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-AL-026",
+        "to": "LOC-026",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-001",
+        "to": "RPT-01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-002",
+        "to": "RPT-01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-002",
+        "to": "HB-009",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-003",
+        "to": "RPT-09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-003",
+        "to": "RPT-12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-004",
+        "to": "RPT-17",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-005",
+        "to": "RPT-02",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-005",
+        "to": "RPT-12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-006",
+        "to": "RPT-05",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-006",
+        "to": "RPT-07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-007",
+        "to": "RPT-05",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-007",
+        "to": "RPT-13",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-008",
+        "to": "RPT-06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-009",
+        "to": "RPT-10",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-010",
+        "to": "RPT-09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-010",
+        "to": "RPT-11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-011",
+        "to": "RPT-11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-012",
+        "to": "RPT-09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-013",
+        "to": "RPT-03",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-013",
+        "to": "RPT-04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-014",
+        "to": "RPT-14",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-015",
+        "to": "RPT-15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-016",
+        "to": "RPT-08",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-017",
+        "to": "RPT-16",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-018",
+        "to": "RPT-19",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-018",
+        "to": "RPT-20",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-018",
+        "to": "RPT-21",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-018",
+        "to": "RPT-22",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-018",
+        "to": "RPT-23",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-018",
+        "to": "RPT-24",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-018",
+        "to": "RPT-25",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-018",
+        "to": "RPT-26",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-019",
+        "to": "HV-RESULT-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-019",
+        "to": "RPT-09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-020",
+        "to": "RPT-12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-020",
+        "to": "RPT-17",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-021",
+        "to": "RPT-02",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-022",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-023",
+        "to": "RPT-02",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-024",
+        "to": "RPT-18",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-025",
+        "to": "RPT-01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-025",
+        "to": "RPT-17",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-026",
+        "to": "RPT-18",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PH-026",
+        "to": "RPT-26",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-001",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-002",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-003",
+        "to": "AC-G06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-004",
+        "to": "COM-X01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-005",
+        "to": "COM-X02",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-006",
+        "to": "COM-X11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-007",
+        "to": "COM-X06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-007",
+        "to": "VIEW-COM-003",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-008",
+        "to": "COM-X11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-009",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-010",
+        "to": "AC-G06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-011",
+        "to": "SM-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-011",
+        "to": "AC-G07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-012",
+        "to": "COM-X02",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-012",
+        "to": "COM-X11",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-013",
+        "to": "AC-G06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-014",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-015",
+        "to": "MOD-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-015",
+        "to": "CSET-012",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-016",
+        "to": "MOD-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-016",
+        "to": "CSET-012",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-017",
+        "to": "COM-X04",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-018",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-019",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-020",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-020",
+        "to": "MB-20",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-021",
+        "to": "CSET-015",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-021",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-022",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-022",
+        "to": "MB-20",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-023",
+        "to": "CFG-01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-024",
+        "to": "RPT-18",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-PERF-024",
+        "to": "AC-G13",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-001",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-001",
+        "to": "FAV-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-002",
+        "to": "S-01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-003",
+        "to": "S-01",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-004",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-005",
+        "to": "NAV-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-005",
+        "to": "COM-X06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-006",
+        "to": "CSET-024",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-006",
+        "to": "MB-19",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-007",
+        "to": "NAV-005",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-007",
+        "to": "CSET-024",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-008",
+        "to": "NAV-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-008",
+        "to": "NAV-002",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-008",
+        "to": "NAV-006",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-009",
+        "to": "NAV-004",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-009",
+        "to": "W-19",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-009",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-010",
+        "to": "NAV-002",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-010",
+        "to": "COM-X03",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-010",
+        "to": "COM-X12",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-011",
+        "to": "W-02",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-011",
+        "to": "COM-X09",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-012",
+        "to": "AC-G06",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-013",
+        "to": "FAV-001",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-013",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-013",
+        "to": "W-26",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-014",
+        "to": "NAV-003",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-014",
+        "to": "COM-X08",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-015",
+        "to": "NAV-003",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-015",
+        "to": "COM-X07",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V3-NAV-016",
+        "to": "AC-G15",
+        "role": "PREDECESSOR_REFERENCE_NOT_HARD_EDGE"
+      }
+    ],
+    "v4": [
+      {
+        "from": "V4-COM-001",
+        "to": "MB-02",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-001",
+        "to": "MB-19",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-001",
+        "to": "AC-G01",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-001",
+        "to": "AC-G03",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-001",
+        "to": "AC-G05",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-002",
+        "to": "V3-MTL-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-002",
+        "to": "V3-MTL-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-002",
+        "to": "V3-MTL-016",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-002",
+        "to": "V3-MTL-TV07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-002",
+        "to": "V3-MTL-TV09",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-002",
+        "to": "AC-G03",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-003",
+        "to": "V3-MTL-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-003",
+        "to": "V3-MTL-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-003",
+        "to": "V3-MTL-TV04",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-003",
+        "to": "V3-MTL-TV05",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-003",
+        "to": "V3-MTL-TV06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-003",
+        "to": "V3-GSE-010",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-003",
+        "to": "V3-GSE-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-003",
+        "to": "AC-G15",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-004",
+        "to": "MB-02",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-004",
+        "to": "MB-19",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-004",
+        "to": "CREATE-01",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-004",
+        "to": "CREATE-02",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-004",
+        "to": "CREATE-03",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-004",
+        "to": "CREATE-04",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-004",
+        "to": "CREATE-05",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-004",
+        "to": "CREATE-06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-004",
+        "to": "CREATE-07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-004",
+        "to": "AC-G03",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-004",
+        "to": "AC-G09",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-005",
+        "to": "MB-05",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-005",
+        "to": "MB-06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-005",
+        "to": "MB-07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-005",
+        "to": "MB-10",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-005",
+        "to": "MB-15",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-005",
+        "to": "MB-20",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-005",
+        "to": "AC-G09",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-005",
+        "to": "AC-G15",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-006",
+        "to": "MCP-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-006",
+        "to": "MCP-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-006",
+        "to": "MCP-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-006",
+        "to": "MCP-012",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-006",
+        "to": "MCP-014",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-006",
+        "to": "AC-G10",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-006",
+        "to": "AC-G14",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-006",
+        "to": "V3-AL-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-006",
+        "to": "V3-AL-021",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "AC-G01",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "AC-G11",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "AC-G14",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "MB-01",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "MB-15",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "MB-16",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "MB-20",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "V3-BAA-020",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "V3-BAA-022",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "V3-BAA-025",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "MCP-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-007",
+        "to": "MCP-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-008",
+        "to": "V3-GSE-014",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-008",
+        "to": "V3-GSE-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-008",
+        "to": "V3-MTL-TV06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-COM-008",
+        "to": "V3-MTL-TV07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-001",
+        "to": "V4-COM-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-002",
+        "to": "V3-AL-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-002",
+        "to": "V3-AL-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-002",
+        "to": "V3-AL-006",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-002",
+        "to": "V3-AL-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-003",
+        "to": "CREATE-01",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-003",
+        "to": "CREATE-02",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-003",
+        "to": "CREATE-03",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-003",
+        "to": "CREATE-04",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-003",
+        "to": "CREATE-05",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-003",
+        "to": "CREATE-06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-003",
+        "to": "CREATE-07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-003",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-01",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-02",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-03",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-04",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-05",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-08",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-09",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-10",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-11",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-12",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-13",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-14",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-15",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-16",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-17",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-18",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-19",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "MB-20",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "CREATE-01",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "CREATE-02",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "CREATE-03",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "CREATE-04",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "CREATE-05",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "CREATE-06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "CREATE-07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-004",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-005",
+        "to": "V3-AL-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-005",
+        "to": "V3-AL-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-005",
+        "to": "V3-AL-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-005",
+        "to": "V3-AL-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-005",
+        "to": "V3-AL-019",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-006",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-006",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-007",
+        "to": "V4-COM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-008",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-009",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-010",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-011",
+        "to": "V4-COM-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-011",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-011",
+        "to": "V3-AL-023",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-012",
+        "to": "V4-COM-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-012",
+        "to": "MB-15",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-012",
+        "to": "MB-16",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-THM-012",
+        "to": "MB-20",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-001",
+        "to": "V4-COM-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-001",
+        "to": "V4-COM-006",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-001",
+        "to": "MCP-C01",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-001",
+        "to": "V3-AL-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-002",
+        "to": "V3-AL-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-002",
+        "to": "V3-AL-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-002",
+        "to": "V3-AL-006",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-002",
+        "to": "V3-AL-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-002",
+        "to": "V3-AL-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-002",
+        "to": "MCP-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-002",
+        "to": "MCP-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-002",
+        "to": "MCP-006",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-002",
+        "to": "MCP-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-003",
+        "to": "MCP-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-003",
+        "to": "MCP-012",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-003",
+        "to": "MCP-013",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-003",
+        "to": "V3-AL-AC34",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-003",
+        "to": "V3-AL-AC41",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-004",
+        "to": "V3-AL-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-004",
+        "to": "V3-AL-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-004",
+        "to": "V3-AL-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-004",
+        "to": "V3-AL-019",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-005",
+        "to": "V3-AL-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-006",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-006",
+        "to": "V4-COM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-007",
+        "to": "MCP-014",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-007",
+        "to": "V3-AL-016",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-007",
+        "to": "V3-AL-AC35",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-008",
+        "to": "V3-AL-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-008",
+        "to": "V3-AL-019",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-008",
+        "to": "V3-AL-021",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-008",
+        "to": "V3-AL-AC38",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-009",
+        "to": "MCP-006",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-009",
+        "to": "MCP-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-009",
+        "to": "MCP-010",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-009",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-010",
+        "to": "V3-AL-021",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-010",
+        "to": "V3-AL-023",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-010",
+        "to": "MCP-013",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-011",
+        "to": "MCP-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-011",
+        "to": "MCP-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-011",
+        "to": "MCP-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-011",
+        "to": "V4-COM-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-012",
+        "to": "MCP-014",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-012",
+        "to": "V3-AL-016",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-AIC-012",
+        "to": "V3-AL-017",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-001",
+        "to": "V4-COM-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-001",
+        "to": "V4-THM-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-001",
+        "to": "V4-THM-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-002",
+        "to": "V4-THM-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-002",
+        "to": "V4-THM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-003",
+        "to": "V3-GSE-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-003",
+        "to": "V3-GSE-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-003",
+        "to": "V3-MTL-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-004",
+        "to": "V3-GSE-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-004",
+        "to": "V3-GSE-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-004",
+        "to": "V3-GSE-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-004",
+        "to": "V4-SYS-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-004",
+        "to": "V4-SYS-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-005",
+        "to": "V4-COM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-005",
+        "to": "V4-SYS-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-006",
+        "to": "V4-THM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-007",
+        "to": "V4-SYS-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-007",
+        "to": "V4-SYS-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-007",
+        "to": "V4-COM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-008",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-008",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-009",
+        "to": "V4-THM-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-009",
+        "to": "V4-THM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-009",
+        "to": "V4-AIC-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-009",
+        "to": "V4-AIC-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-009",
+        "to": "V4-AIC-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-010",
+        "to": "V3-GSE-010",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-010",
+        "to": "V3-GSE-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-010",
+        "to": "V3-GSE-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-010",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-011",
+        "to": "V4-THM-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-011",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-011",
+        "to": "V4-COM-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-012",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-012",
+        "to": "V4-COM-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-012",
+        "to": "V4-COM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-012",
+        "to": "MB-15",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-012",
+        "to": "MB-16",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-STY-012",
+        "to": "MB-20",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-001",
+        "to": "V4-COM-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-001",
+        "to": "V4-COM-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-001",
+        "to": "V3-MTL-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-001",
+        "to": "V3-MTL-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-001",
+        "to": "V3-MTL-016",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-002",
+        "to": "V3-GSE-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-002",
+        "to": "V3-GSE-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-002",
+        "to": "V3-GSE-006",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-002",
+        "to": "V4-COM-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-003",
+        "to": "V3-GSE-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-003",
+        "to": "V3-GSE-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-003",
+        "to": "V3-GSE-014",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-003",
+        "to": "V3-MTL-TV03",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-004",
+        "to": "V4-COM-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-004",
+        "to": "V3-MTL-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-004",
+        "to": "V3-MTL-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-005",
+        "to": "V3-MTL-TV02",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-005",
+        "to": "V3-MTL-TV04",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-006",
+        "to": "V3-MTL-TV03",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-007",
+        "to": "V3-GSE-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-007",
+        "to": "V3-GSE-014",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-007",
+        "to": "V4-STY-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-008",
+        "to": "V4-COM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-009",
+        "to": "V3-GSE-006",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-009",
+        "to": "V3-MTL-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-010",
+        "to": "V3-GSE-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-010",
+        "to": "V3-GSE-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-010",
+        "to": "V3-MTL-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-010",
+        "to": "V3-MTL-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-011",
+        "to": "V4-COM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-011",
+        "to": "V3-GSE-014",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-011",
+        "to": "V3-MTL-TV06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-011",
+        "to": "V3-MTL-TV07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-012",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-012",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-012",
+        "to": "V4-COM-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-012",
+        "to": "MB-15",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-012",
+        "to": "MB-16",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-SYS-012",
+        "to": "MB-20",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-001",
+        "to": "V4-COM-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-001",
+        "to": "V4-COM-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-002",
+        "to": "V3-GSE-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-002",
+        "to": "V3-GSE-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-002",
+        "to": "V4-SYS-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-002",
+        "to": "V4-SYS-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-003",
+        "to": "V3-BA-012",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-003",
+        "to": "V3-BA-017",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-003",
+        "to": "V4-SYS-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-003",
+        "to": "V4-SYS-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-004",
+        "to": "V4-SYS-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-004",
+        "to": "V4-SYS-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-005",
+        "to": "V4-SYS-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-005",
+        "to": "V4-SYS-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-005",
+        "to": "V4-COM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-006",
+        "to": "V4-SYS-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-006",
+        "to": "V4-SYS-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-007",
+        "to": "V3-GSE-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-007",
+        "to": "V3-GSE-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-007",
+        "to": "V3-GSE-014",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-007",
+        "to": "V4-SYS-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-007",
+        "to": "V4-SYS-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-008",
+        "to": "V4-THM-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-008",
+        "to": "V4-THM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-008",
+        "to": "V4-SYS-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-009",
+        "to": "V4-STY-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-009",
+        "to": "V4-STY-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-009",
+        "to": "V4-SYS-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-009",
+        "to": "V4-SYS-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-010",
+        "to": "V3-GSE-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-010",
+        "to": "V3-GSE-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-010",
+        "to": "V3-GSE-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-010",
+        "to": "V3-BA-012",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-010",
+        "to": "V3-BA-013",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-010",
+        "to": "V3-BA-017",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-010",
+        "to": "V3-BA-018",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-010",
+        "to": "V3-BA-021",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-011",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-011",
+        "to": "V4-COM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-011",
+        "to": "V4-SYS-010",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-011",
+        "to": "V4-SYS-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-011",
+        "to": "V3-MTL-TV04",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-011",
+        "to": "V3-MTL-TV06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-011",
+        "to": "V3-MTL-TV07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-012",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-ECO-012",
+        "to": "V4-COM-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-001",
+        "to": "V4-COM-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-001",
+        "to": "V4-COM-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-002",
+        "to": "V4-STY-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-002",
+        "to": "V4-STY-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-002",
+        "to": "V4-SYS-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-003",
+        "to": "V3-GSE-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-003",
+        "to": "V3-GSE-014",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-003",
+        "to": "V4-SYS-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-004",
+        "to": "V3-GSE-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-004",
+        "to": "V3-GSE-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-004",
+        "to": "V4-SYS-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-005",
+        "to": "V4-STY-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-005",
+        "to": "V4-STY-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-005",
+        "to": "V4-STY-010",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-006",
+        "to": "V4-STY-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-006",
+        "to": "V4-SYS-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-006",
+        "to": "V4-SYS-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-006",
+        "to": "V3-MTL-TV03",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-006",
+        "to": "V3-MTL-TV06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-007",
+        "to": "V4-SYS-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-007",
+        "to": "V4-SYS-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-007",
+        "to": "V4-STY-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-008",
+        "to": "V3-BA-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-008",
+        "to": "V3-BA-012",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-008",
+        "to": "V3-BA-013",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-008",
+        "to": "V3-BA-018",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-008",
+        "to": "V3-BA-021",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-009",
+        "to": "V4-SYS-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-010",
+        "to": "V3-GSE-010",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-010",
+        "to": "V3-GSE-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-010",
+        "to": "V3-GSE-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-010",
+        "to": "V3-MTL-TV04",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-010",
+        "to": "V3-MTL-TV05",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-010",
+        "to": "V4-STY-010",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-011",
+        "to": "V4-COM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-011",
+        "to": "V4-SYS-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-011",
+        "to": "V3-MTL-TV06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-011",
+        "to": "V3-MTL-TV07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-012",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-DUN-012",
+        "to": "V4-COM-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-001",
+        "to": "V3-BAA-017",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-001",
+        "to": "V4-COM-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-002",
+        "to": "V3-BAA-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-002",
+        "to": "V3-BAA-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-002",
+        "to": "V3-BAA-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-002",
+        "to": "V3-BAA-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-003",
+        "to": "V3-MTL-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-003",
+        "to": "V3-MTL-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-003",
+        "to": "V3-MTL-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-003",
+        "to": "V3-MTL-016",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-003",
+        "to": "V4-COM-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-003",
+        "to": "V4-COM-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-004",
+        "to": "CREATE-01",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-004",
+        "to": "CREATE-02",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-004",
+        "to": "CREATE-03",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-004",
+        "to": "CREATE-04",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-004",
+        "to": "CREATE-05",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-004",
+        "to": "CREATE-06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-004",
+        "to": "CREATE-07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-004",
+        "to": "V3-BAA-017",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-004",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-005",
+        "to": "V3-BAA-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-005",
+        "to": "V3-BAA-016",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-005",
+        "to": "V4-SYS-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-005",
+        "to": "V4-SYS-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-006",
+        "to": "V3-BAA-025",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-006",
+        "to": "MCP-012",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-006",
+        "to": "V4-COM-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-007",
+        "to": "V3-BAA-018",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-007",
+        "to": "V3-BAA-019",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-007",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-008",
+        "to": "V3-MTL-TV04",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-008",
+        "to": "V3-MTL-TV05",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-008",
+        "to": "V3-MTL-TV06",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-008",
+        "to": "V3-MTL-TV07",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-008",
+        "to": "V3-BAA-025",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-009",
+        "to": "V3-BAA-017",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-009",
+        "to": "V3-BAA-023",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-009",
+        "to": "V3-BAA-024",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-009",
+        "to": "V3-MTL-014",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-010",
+        "to": "V3-MTL-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-010",
+        "to": "V3-BAA-017",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-010",
+        "to": "V3-BAA-025",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-011",
+        "to": "V3-NAV-006",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-011",
+        "to": "V3-NAV-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-011",
+        "to": "V3-NAV-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-011",
+        "to": "V3-NAV-010",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-011",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-012",
+        "to": "V3-BAA-020",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-012",
+        "to": "V3-BAA-022",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-012",
+        "to": "V3-BAA-025",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-UCT-012",
+        "to": "V4-COM-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-001",
+        "to": "V3-NAV-001",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-001",
+        "to": "V3-NAV-002",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-001",
+        "to": "V3-NAV-003",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-001",
+        "to": "V3-NAV-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-001",
+        "to": "V3-NAV-013",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-001",
+        "to": "V3-NAV-015",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-001",
+        "to": "V3-NAV-016",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-002",
+        "to": "V3-NAV-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-002",
+        "to": "V3-NAV-009",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-002",
+        "to": "V3-NAV-010",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-002",
+        "to": "V3-NAV-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-003",
+        "to": "V3-NAV-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-003",
+        "to": "V3-NAV-006",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-003",
+        "to": "V3-NAV-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-003",
+        "to": "V3-NAV-012",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-003",
+        "to": "V3-NAV-014",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-003",
+        "to": "V4-COM-004",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-003",
+        "to": "V4-COM-005",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-003",
+        "to": "V4-COM-008",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-004",
+        "to": "V3-NAV-010",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-004",
+        "to": "V3-NAV-011",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-004",
+        "to": "V3-NAV-012",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V4-NAV-004",
+        "to": "V4-COM-007",
+        "role": "REFERENCE_CANDIDATE_NOT_HARD_EDGE"
+      }
+    ],
+    "v6": [
+      {
+        "from": "V6-COM-001",
+        "to": "V3-GSE-014",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-001",
+        "to": "V4-COM-008",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-001",
+        "to": "V4-SYS-011",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-001",
+        "to": "V5-COM-001",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-001",
+        "to": "V5-COM-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-001",
+        "to": "V5-AI-001",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-002",
+        "to": "V3-BAA-025",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-002",
+        "to": "V4-COM-007",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-002",
+        "to": "V5-COM-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-002",
+        "to": "V5-COM-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-003",
+        "to": "V3-BAA-025",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-003",
+        "to": "V4-UCT-006",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-003",
+        "to": "V5-COM-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-003",
+        "to": "V5-AI-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-004",
+        "to": "V3-COM-13",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-004",
+        "to": "V3-AMM-018",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-004",
+        "to": "V3-BAA-025",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-004",
+        "to": "V4-UCT-012",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-004",
+        "to": "V5-COM-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-COM-004",
+        "to": "V5-ENG-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-001",
+        "to": "V3-GSE-014",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-001",
+        "to": "V4-COM-008",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-001",
+        "to": "V5-ENG-001",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-001",
+        "to": "V5-ENG-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-001",
+        "to": "V5-ENG-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-002",
+        "to": "V3-PH-001",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-002",
+        "to": "V3-PH-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-002",
+        "to": "V3-PH-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-002",
+        "to": "V3-PH-025",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-002",
+        "to": "V3-PERF-018",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-002",
+        "to": "V5-ENG-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-002",
+        "to": "V5-ENG-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-003",
+        "to": "V3-COM-01",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-003",
+        "to": "V4-AIC-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-003",
+        "to": "V4-AIC-007",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-003",
+        "to": "V5-COM-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-003",
+        "to": "V5-AI-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-004",
+        "to": "V4-AIC-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-004",
+        "to": "V5-COM-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-004",
+        "to": "V5-COM-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-BRG-004",
+        "to": "V5-AI-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-001",
+        "to": "V3-COM-01",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-001",
+        "to": "V3-COM-04",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-001",
+        "to": "V3-COM-07",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-001",
+        "to": "V3-PH-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-001",
+        "to": "V3-PH-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-001",
+        "to": "V5-ENG-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-001",
+        "to": "V5-SYS-001",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-002",
+        "to": "V3-COM-12",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-002",
+        "to": "V3-BAA-025",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-002",
+        "to": "V4-SYS-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-002",
+        "to": "V4-UCT-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-002",
+        "to": "V4-UCT-007",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-002",
+        "to": "V5-SYS-001",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-003",
+        "to": "V3-COM-12",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-003",
+        "to": "V3-COM-13",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-003",
+        "to": "V3-AMM-018",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-003",
+        "to": "V5-COM-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-003",
+        "to": "V5-SYS-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-003",
+        "to": "V5-ECO-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-004",
+        "to": "V3-BAA-025",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-004",
+        "to": "V4-COM-007",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-004",
+        "to": "V5-COM-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-004",
+        "to": "V5-COM-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-004",
+        "to": "V5-ENG-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-004",
+        "to": "V5-ENG-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-EVT-004",
+        "to": "V5-AI-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-001",
+        "to": "V3-COM-01",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-001",
+        "to": "V3-AMM-017",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-001",
+        "to": "V5-ENG-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-001",
+        "to": "V5-ENG-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-002",
+        "to": "V3-AMM-018",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-002",
+        "to": "V3-PH-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-002",
+        "to": "V3-COM-06",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-002",
+        "to": "V4-SYS-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-002",
+        "to": "V5-SYS-001",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-002",
+        "to": "V5-SYS-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-003",
+        "to": "V4-ECO-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-003",
+        "to": "V4-ECO-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-003",
+        "to": "V4-ECO-011",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-003",
+        "to": "V5-ECO-001",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-003",
+        "to": "V5-ECO-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-003",
+        "to": "V5-ECO-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-G2G-003",
+        "to": "V5-SYS-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-001",
+        "to": "V4-AIC-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-001",
+        "to": "V5-COM-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-001",
+        "to": "V5-AI-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-002",
+        "to": "V4-SYS-009",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-002",
+        "to": "V5-COM-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-002",
+        "to": "V5-ENG-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-002",
+        "to": "V5-ECO-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-002",
+        "to": "V5-SYS-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-003",
+        "to": "V3-COM-09",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-003",
+        "to": "V5-ENG-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-003",
+        "to": "V5-GFX-008",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-STR-003",
+        "to": "V5-COM-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-DEV-001",
+        "to": "V3-GSE-014",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-DEV-001",
+        "to": "V5-ENG-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-DEV-001",
+        "to": "V5-ENG-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-DEV-002",
+        "to": "V3-COM-12",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-DEV-002",
+        "to": "V5-COM-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-DEV-002",
+        "to": "V5-COM-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-DEV-002",
+        "to": "V5-ENG-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-DEV-003",
+        "to": "V3-COM-01",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-DEV-003",
+        "to": "V3-BAA-025",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-DEV-003",
+        "to": "V5-COM-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-DEV-003",
+        "to": "V5-AI-003",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-001",
+        "to": "V3-COM-10",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-001",
+        "to": "V3-COM-13",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-001",
+        "to": "V4-UCT-008",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-001",
+        "to": "V5-COM-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-001",
+        "to": "V5-ENG-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-002",
+        "to": "V3-COM-07",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-002",
+        "to": "V3-COM-08",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-002",
+        "to": "V5-COM-002",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-002",
+        "to": "V5-COM-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-002",
+        "to": "V5-AI-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-003",
+        "to": "V3-COM-05",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-003",
+        "to": "V3-GSE-015",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-003",
+        "to": "V4-SYS-010",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-003",
+        "to": "V5-ENG-004",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-003",
+        "to": "V5-ENG-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      },
+      {
+        "from": "V6-OPS-003",
+        "to": "V5-COM-005",
+        "role": "PRIOR_REFERENCE_NOT_HARD_EDGE"
+      }
+    ]
+  },
+  "overlays": {
+    "v4_revised": 8,
+    "v4_unique": 8,
+    "missing_v4_req": [],
+    "missing_v4_ac": [],
+    "v2_r002": [
+      "CSET-012"
+    ]
+  },
+  "execution": {
+    "v3": [
+      "NOT_RUN"
+    ],
+    "v4": [
+      "NOT_RUN"
+    ],
+    "v5": [
+      "NOT_RUN"
+    ],
+    "v6": [
+      "NOT_RUN"
+    ]
+  },
+  "limitations": [
+    "V1 design allowlist only; no actual code import graph; later version selected logical candidate graphs not unconditional dependency graphs",
+    "V3 predecessor/V4 related/V6 prior references not mandatory dependencies; unregistered literal names are review candidates only. No global hard dependency cycle conclusion",
+    "V1/V2 full semantic equivalence and unnumbered AC gaps remain; historical 82/16 not reopened; BL-R04 PARTIAL, 7 risks and RIGHTS OPEN",
+    "V2 G13 49×16 matrix draft candidates, G14 93/93 registered source/reuse rows, G15 per-ID evidence disposition; individual AC and whole V2 group mapping V2 Detail Plan",
+    "No new formal IDs, revision/priority changes, implementation, product tests or main changes"
+  ]
+}

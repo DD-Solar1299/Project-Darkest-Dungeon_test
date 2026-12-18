@@ -1,0 +1,4204 @@
+{
+  "document_id": "MP-05-SERVICE-CONTRACT-MAP",
+  "version": "v0.1",
+  "date_kst": "2026-12-07",
+  "status": "LOGICAL_DESIGN_REVIEW",
+  "source_pins": [
+    {
+      "key": "mp02",
+      "path": "MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "commit": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    },
+    {
+      "key": "mp03",
+      "path": "MP-03-DATA-CONTRACT-MAP_v0.1.json",
+      "commit": "aa76e9f2ca02767734d6a9fd62a76f09e46d79a2",
+      "blob": "fa6f0db1b628c846a4bf8a4e48578f0207b21911"
+    },
+    {
+      "key": "mp04",
+      "path": "MP-04-RELATION-GRAPH-CONTRACT-MAP_v0.1.json",
+      "commit": "f48f4134ee254df50fe4e7487ff388bccd828ff8",
+      "blob": "ae98047dba0097b3b0e34f8f326ac5866f55e87e"
+    }
+  ],
+  "notion_sources": {
+    "plan04_final": "42dc68f5db4c8196aff7f4a655dc9f92",
+    "dto": "42cc68f5db4c81e484fed9653ab85362",
+    "data": "42cc68f5db4c8116b9adde7c747d3264",
+    "search": "42cc68f5db4c81848e9cc4655c2f9c70",
+    "viewer": "42cc68f5db4c81b98845e839ed564291",
+    "nav": "42cc68f5db4c8135a13bdb214eefc8a8",
+    "prefs": "42cc68f5db4c816fa577fb4250f6af23",
+    "task": "42cc68f5db4c811286f6c37d74365ece",
+    "error": "42cc68f5db4c81779e6bc5b9481cbc72",
+    "dep": "42cc68f5db4c81caa96ae875a181ecb7",
+    "v2_resp": "42dc68f5db4c8128af90d744cd2f5d91",
+    "resource_manager_cr": "42ec68f5db4c81fd8f4ad90fe4165673"
+  },
+  "services": [
+    {
+      "id": "A01",
+      "name": "SourceService",
+      "operations": "logical candidates: discover/register/validate/list/unregister",
+      "dtos": "SourceRef, RevisionContext, Result",
+      "guard": "registration settings only; caller submits RefreshSource explicitly",
+      "data_families": [
+        "SOURCE"
+      ],
+      "approved_direct_targets": [
+        "I01",
+        "A11"
+      ]
+    },
+    {
+      "id": "A02",
+      "name": "ScannerService",
+      "operations": "logical candidates: scan/rescan",
+      "dtos": "TaskRef, ScanReport",
+      "guard": "registered RO scope; no index publish",
+      "data_families": [
+        "SCAN"
+      ],
+      "approved_direct_targets": [
+        "I02",
+        "I12"
+      ]
+    },
+    {
+      "id": "A03",
+      "name": "ParserService",
+      "operations": "logical candidates: parse",
+      "dtos": "FileRef, ParseResult",
+      "guard": "internal read; I03 only",
+      "data_families": [
+        "RAW"
+      ],
+      "approved_direct_targets": [
+        "I03"
+      ]
+    },
+    {
+      "id": "A04",
+      "name": "IndexService",
+      "operations": "logical candidates: refresh/get/resolve/query",
+      "dtos": "RecordRef, Resolution, Query, Page, IndexSnapshot",
+      "guard": "derived index publish only",
+      "data_families": [
+        "INDEX",
+        "IDENTITY",
+        "RECORD",
+        "EVIDENCE"
+      ],
+      "approved_direct_targets": [
+        "A02",
+        "A03",
+        "I04",
+        "I05",
+        "I06",
+        "I07",
+        "I12"
+      ]
+    },
+    {
+      "id": "A05",
+      "name": "SearchService",
+      "operations": "logical candidates: search/suggest",
+      "dtos": "Query, Page<SearchHit>",
+      "guard": "actual A04-only; history A11 separately via UI",
+      "data_families": [
+        "INDEX",
+        "RECORD"
+      ],
+      "approved_direct_targets": [
+        "A04",
+        "A07"
+      ]
+    },
+    {
+      "id": "A06",
+      "name": "ViewerService",
+      "operations": "logical candidates: list/detail and supported typed projections",
+      "dtos": "RecordRef, Query, Page, typed projection",
+      "guard": "RO; A07 read-only; existing Hero wrapper compatibility",
+      "data_families": [
+        "RECORD",
+        "RESOURCE",
+        "RELATION",
+        "LOC"
+      ],
+      "approved_direct_targets": [
+        "A04",
+        "A08",
+        "A12",
+        "A07",
+        "D03"
+      ]
+    },
+    {
+      "id": "A07",
+      "name": "LocalizationService",
+      "operations": "logical candidates: resolve/getLocalization/preview_changes",
+      "dtos": "LocalizedValue, TranslationCandidate, ChangePreview",
+      "guard": "read I05/I06; edit preview via A13, no independent writes",
+      "data_families": [
+        "LOC",
+        "WORK"
+      ],
+      "approved_direct_targets": [
+        "I06",
+        "A13",
+        "I05"
+      ]
+    },
+    {
+      "id": "A08",
+      "name": "RelationService",
+      "operations": "logical candidates: getRelations",
+      "dtos": "RecordRef, Page<RelationRef>",
+      "guard": "I05/D02 read; reverse same edge; graph expansion candidate",
+      "data_families": [
+        "RELATION",
+        "EVIDENCE"
+      ],
+      "approved_direct_targets": [
+        "I05",
+        "D02"
+      ]
+    },
+    {
+      "id": "A09",
+      "name": "NavigationService",
+      "operations": "logical candidates: resolve supported route / return context",
+      "dtos": "NavigationContext, capability / route result",
+      "guard": "no save/discard on navigation; UI performs route",
+      "data_families": [
+        "IDENTITY"
+      ],
+      "approved_direct_targets": []
+    },
+    {
+      "id": "A10",
+      "name": "FavoriteService / Pin",
+      "operations": "logical candidates: list/toggle/pin/unpin",
+      "dtos": "RecordRef, preference result",
+      "guard": "app preferences, no original modifications",
+      "data_families": [
+        "USER"
+      ],
+      "approved_direct_targets": [
+        "I11"
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "SettingsService",
+      "operations": "logical candidates: get/validate/apply settings and approved collections",
+      "dtos": "settings revision, BuildRef, registered relation / reference collection, internal mod plan",
+      "guard": "approved app-owned data only; D08-A/HB-U03/HD-U01/U02; no MCP exposure",
+      "data_families": [
+        "USER"
+      ],
+      "approved_direct_targets": [
+        "I11"
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "ResourceService",
+      "operations": "logical candidates: resolve/getSpineResources",
+      "dtos": "FileRef, ResourceRef, ResourceSet",
+      "guard": "RO metadata; P03 plays/disposes",
+      "data_families": [
+        "RESOURCE"
+      ],
+      "approved_direct_targets": [
+        "I07",
+        "D03"
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "WorkspaceService",
+      "operations": "logical candidates: preview/apply/save/list committed/restore",
+      "dtos": "WorkspaceRef, ChangePreview, ApprovalRef, receipt",
+      "guard": "sole game-data edit; I08 committed authority; draft excluded",
+      "data_families": [
+        "WORK"
+      ],
+      "approved_direct_targets": [
+        "I08",
+        "A14",
+        "A04"
+      ]
+    },
+    {
+      "id": "A14",
+      "name": "ValidationService",
+      "operations": "logical candidates: validate",
+      "dtos": "exact snapshot, ValidationReport",
+      "guard": "rules and evidence; no implicit approval; I08 read",
+      "data_families": [
+        "WORK",
+        "RULE",
+        "EVIDENCE"
+      ],
+      "approved_direct_targets": [
+        "D03",
+        "I05",
+        "I08"
+      ]
+    },
+    {
+      "id": "A15",
+      "name": "ModManagementService",
+      "operations": "logical candidates: compare/list/conflict/order plan",
+      "dtos": "SourceRef, comparison / load context",
+      "guard": "internal plan vs game actual; approved external apply separate; no A16 direct call",
+      "data_families": [
+        "EFFECTIVE",
+        "ANALYSIS"
+      ],
+      "approved_direct_targets": [
+        "A04",
+        "A08"
+      ]
+    },
+    {
+      "id": "A16",
+      "name": "ModCreationService",
+      "operations": "logical candidates: list_workspaces/get_composition/preview_merge/preview_split/stage",
+      "dtos": "committed WorkspaceRef, composition, plan",
+      "guard": "A13 committed registry; approved staging through A13; ModBuilder alias",
+      "data_families": [
+        "WORK",
+        "RELATION"
+      ],
+      "approved_direct_targets": [
+        "A13",
+        "A14",
+        "A08"
+      ]
+    },
+    {
+      "id": "A17",
+      "name": "ModExportService",
+      "operations": "logical candidates: preview/export",
+      "dtos": "PackagePlan, ApprovalRef, ExportReceipt",
+      "guard": "A14/I08/I09; explicit destination; no install; no A13 call",
+      "data_families": [
+        "OUTPUT",
+        "WORK"
+      ],
+      "approved_direct_targets": [
+        "A14",
+        "I08",
+        "I09"
+      ]
+    },
+    {
+      "id": "A18",
+      "name": "DocumentExportService",
+      "operations": "logical candidates: preview/export",
+      "dtos": "DocumentDataset, RenderPlan, DocumentReceipt",
+      "guard": "A06/I10; non-A06 projection trust open; no direct A15/A16/A07/A11",
+      "data_families": [
+        "OUTPUT",
+        "REPORT"
+      ],
+      "approved_direct_targets": [
+        "A06",
+        "I10"
+      ]
+    },
+    {
+      "id": "A19",
+      "name": "DiagnosticsService",
+      "operations": "logical candidates: list_errors/log",
+      "dtos": "ErrorInfo, Result",
+      "guard": "I12 redacted diagnostics; no secret/absolute path",
+      "data_families": [
+        "EVIDENCE"
+      ],
+      "approved_direct_targets": [
+        "I12"
+      ]
+    },
+    {
+      "id": "I13",
+      "name": "MCP Adapter",
+      "operations": "logical candidates: list_tools/invoke",
+      "dtos": "RequestContext, Result, TaskRef",
+      "guard": "OFF default; subset of implemented authorized capabilities; no arbitrary files/settings",
+      "data_families": [
+        "EVIDENCE"
+      ],
+      "approved_direct_targets": [
+        "A01",
+        "A02",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19"
+      ]
+    }
+  ],
+  "runtime_adapter": {
+    "id": "P03",
+    "scope": "display/play/dispose, no new engine",
+    "not_in_20": true
+  },
+  "dto": [
+    {
+      "name": "RecordRef",
+      "fields": "entity_type, record_id, data_id, source, source_id, source_mod_id?, record_revision?",
+      "guard": "exact identity; no DataID-only selection",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "SourceRef",
+      "fields": "source_id, source_type, root_ref, mod_id?, source_revision, status",
+      "guard": "Save separate; no arbitrary path",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "FileRef",
+      "fields": "source_id, path, absolute_path?, file_type, source, exists?, read_status, fingerprint?",
+      "guard": "external redaction; unknown distinct",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "Evidence",
+      "fields": "source_id, file_ref, span, raw_value, evidence_type, verification, parser_version?, confidence?",
+      "guard": "direct vs inferred; not approval",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "Query",
+      "fields": "scope, source_filter?, text?, filters, sort, page_request, language",
+      "guard": "unspecified != empty; scope check",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "Page",
+      "fields": "items, total?, next_cursor?, index_revision",
+      "guard": "stable sort and stale cursor",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "Result<T>",
+      "fields": "status, data?, warnings, errors, evidence, verification, revision?, operation_id?",
+      "guard": "OK/PARTIAL/ERROR/CANCELLED; verification independent",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "RevisionContext",
+      "fields": "source_revision?, index_revision?, record_revision?, workspace_revision?",
+      "guard": "do not substitute revisions",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "ChangePreview",
+      "fields": "preview_id, workspace_id, base_revision, changes, conflicts, validation, approval_scope",
+      "guard": "preview is not approval",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "NavigationContext",
+      "fields": "origin_route, selected_ref?, query/filter/sort/scroll, workspace/build_ref?",
+      "guard": "UI context only",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "TaskRef",
+      "fields": "operation_id, state, generation, revision_context",
+      "guard": "task state != result status",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "RequestContext",
+      "fields": "caller, capability, scope, operation_id",
+      "guard": "trusted adapter/bootstrap; no caller authority",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "TaskEvent",
+      "fields": "sequence, state, progress?, message_key, result_ref?",
+      "guard": "result delivery, not reverse business call",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "ErrorInfo",
+      "fields": "code, category, severity, message_key, safe_context, source_ref?, file_ref?, record_ref?, revision?, operation_id?, retryable, cause_ref?",
+      "guard": "redacted diagnostics",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    },
+    {
+      "name": "ApprovalRef",
+      "fields": "purpose, caller/session, target, expected revision, plan hash, destination where applicable, operation",
+      "guard": "candidate binding; final recheck/replay prevention",
+      "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+    }
+  ],
+  "capability_policy_groups": [
+    {
+      "id": "READ",
+      "owner": "A04 A05 A06 A07 A08 A12",
+      "condition": "exact scope; support and evidence; A07 read only",
+      "boundary": "none; no original write",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    },
+    {
+      "id": "REGISTER_SCAN",
+      "owner": "A01 A02 A04",
+      "condition": "validated registration/scan scope; explicit handler",
+      "boundary": "settings/derived index only",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    },
+    {
+      "id": "APP_DATA",
+      "owner": "A10 A11",
+      "condition": "approved collection + revision + explicit user operation",
+      "boundary": "never I13; separate app store",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    },
+    {
+      "id": "PREVIEW",
+      "owner": "A07 A13 A15 A16 A17 A18",
+      "condition": "exact inputs and snapshot; no effect",
+      "boundary": "no commit or implicit approval",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    },
+    {
+      "id": "VALIDATE",
+      "owner": "A14",
+      "condition": "exact scope/ruleset/input revision; mandatory evidence",
+      "boundary": "validation != approval",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    },
+    {
+      "id": "WORKSPACE_CHANGE",
+      "owner": "A13",
+      "condition": "trusted local approval + target/plan/revision + final safety check",
+      "boundary": "I08 only; Windows gate",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    },
+    {
+      "id": "MOD_EXPORT",
+      "owner": "A17",
+      "condition": "independent approval destination/overwrite + validation",
+      "boundary": "I09; no auto install",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    },
+    {
+      "id": "DOCUMENT_EXPORT",
+      "owner": "A18",
+      "condition": "validated dataset + destination confirmation + rights",
+      "boundary": "I10; no mod export history",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    },
+    {
+      "id": "EXTERNAL_MANAGER",
+      "owner": "A15",
+      "condition": "V2 separate approved verified actual apply capability",
+      "boundary": "not internal plan; LOADORDER gate",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    },
+    {
+      "id": "MCP",
+      "owner": "I13",
+      "condition": "OFF; enabled/implemented/authorized intersection; session/capability checks",
+      "boundary": "same services; no self approval",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    },
+    {
+      "id": "ENGINE_RESEARCH",
+      "owner": "V5",
+      "condition": "isolated session/build/rights/explicit approval",
+      "boundary": "not runtime product activation",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    },
+    {
+      "id": "EXTERNAL_IO_RESEARCH",
+      "owner": "V6",
+      "condition": "mock first; authority/auth/permission/cost/retention independent",
+      "boundary": "no automatic action/replay",
+      "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+    }
+  ],
+  "group_map": [
+    {
+      "version": "V2",
+      "domain": "CSET",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A12",
+        "A13",
+        "A14",
+        "A16",
+        "A17"
+      ],
+      "service_reference_candidates": [
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A12",
+        "A13",
+        "A14",
+        "A16",
+        "A17"
+      ],
+      "data_families": [
+        "RECORD",
+        "RESOURCE",
+        "WORK",
+        "RELATION",
+        "LOC",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "CSET-001",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-002",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-003",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-004",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-005",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-006",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-007",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-008",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-009",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-010",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-011",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-012",
+          "revision": "R002"
+        },
+        {
+          "id": "CSET-013",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-014",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-015",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-016",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-017",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-018",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-019",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-020",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-021",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-022",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-023",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-024",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "공용 정의 편집/전문 소유 정의·참조 분리, 지원 필드만; A13 단일 쓰기",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "RPT",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A08",
+        "A14",
+        "A18",
+        "D01",
+        "D03",
+        "S01"
+      ],
+      "service_reference_candidates": [
+        "A06",
+        "A08",
+        "A14",
+        "A18"
+      ],
+      "data_families": [
+        "SAVE",
+        "REPORT",
+        "OUTPUT"
+      ],
+      "requirement_refs": [
+        {
+          "id": "RPT-01",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-02",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-03",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-04",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-05",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-06",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-07",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-08",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-09",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-10",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-11",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-12",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-13",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-14",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-15",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-16",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-17",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-18",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-19",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-20",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-21",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-22",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-23",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-24",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-25",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-26",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "Report/Save 독립 논리 책임 후보; Save 수동 RO, DocumentExport 별개",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "EXP-CUR",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A18",
+        "I10"
+      ],
+      "service_reference_candidates": [
+        "A06",
+        "A18"
+      ],
+      "data_families": [
+        "REPORT",
+        "OUTPUT",
+        "RESOURCE",
+        "LOC"
+      ],
+      "requirement_refs": [
+        {
+          "id": "EXP-CUR-001",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-002",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-003",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-004",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-005",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-006",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-007",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-008",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-009",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-010",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-011",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-012",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-013",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-014",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "공통 출력 projection/템플릿 재사용, Custom Mod Export와 분리",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "CUR",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "D02"
+      ],
+      "service_reference_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12"
+      ],
+      "data_families": [
+        "RECORD",
+        "RELATION",
+        "LOC",
+        "RESOURCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "CUR-001",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-002",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-003",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-004",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-005",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-006",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-007",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "실제 정의·출처·관계 및 대사 근거 유지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "QUIRK",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A06",
+        "A08",
+        "D02",
+        "D03"
+      ],
+      "service_reference_candidates": [
+        "A04",
+        "A06",
+        "A08"
+      ],
+      "data_families": [
+        "RECORD",
+        "RELATION",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "QUIRK-001",
+          "revision": "R001"
+        },
+        {
+          "id": "QUIRK-002",
+          "revision": "R001"
+        },
+        {
+          "id": "QUIRK-003",
+          "revision": "R001"
+        },
+        {
+          "id": "QUIRK-004",
+          "revision": "R001"
+        },
+        {
+          "id": "QUIRK-005",
+          "revision": "R001"
+        },
+        {
+          "id": "QUIRK-006",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "도감/전문 참조, 확인된 발동만",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "MON",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "D02"
+      ],
+      "service_reference_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12"
+      ],
+      "data_families": [
+        "RECORD",
+        "RELATION",
+        "RESOURCE",
+        "LOC"
+      ],
+      "requirement_refs": [
+        {
+          "id": "MON-001",
+          "revision": "R001"
+        },
+        {
+          "id": "MON-002",
+          "revision": "R001"
+        },
+        {
+          "id": "MON-003",
+          "revision": "R001"
+        },
+        {
+          "id": "MON-004",
+          "revision": "R001"
+        },
+        {
+          "id": "MON-005",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "Encounter 정의/참조 근거 구분",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "CV",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "A09"
+      ],
+      "service_reference_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "A09"
+      ],
+      "data_families": [
+        "RECORD",
+        "RELATION",
+        "LOC",
+        "RESOURCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "CV-01",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-02",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-03",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-04",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-05",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-06",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-07",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-08",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-09",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-10",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-11",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "RO 도감, CV-11 개별 원문 미확보; 공용 설정 별도",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "COM",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A14",
+        "A19",
+        "D01",
+        "D02",
+        "I12",
+        "X01"
+      ],
+      "service_reference_candidates": [
+        "A04",
+        "A14",
+        "A19"
+      ],
+      "data_families": [
+        "ANALYSIS",
+        "SOURCE",
+        "RECORD",
+        "EVIDENCE",
+        "RULE",
+        "INDEX"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-COM-01",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-02",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-03",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-04",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-05",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-06",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-07",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-08",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-09",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-10",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-11",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-12",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-13",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "분석 입력 고정/출처/revision, 가상값과 실제값 분리",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "MA",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A08",
+        "A15",
+        "D01",
+        "D02"
+      ],
+      "service_reference_candidates": [
+        "A04",
+        "A08",
+        "A15"
+      ],
+      "data_families": [
+        "ANALYSIS",
+        "EFFECTIVE",
+        "SCAN",
+        "RECORD"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-MA-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-013",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "파일·데이터 비교와 근거; 자동 병합/설치 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "DRE",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A08",
+        "D02"
+      ],
+      "service_reference_candidates": [
+        "A04",
+        "A08"
+      ],
+      "data_families": [
+        "RELATION",
+        "EVIDENCE",
+        "ANALYSIS"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-DRE-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-015",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "추론과 입증된 관계 분리; 참조 존재≠필수 선행",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "GSE",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A08",
+        "D02",
+        "D03"
+      ],
+      "service_reference_candidates": [
+        "A04",
+        "A08"
+      ],
+      "data_families": [
+        "RULE",
+        "EVIDENCE",
+        "ANALYSIS"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-GSE-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-016",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "실증 없는 규칙 확정 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "MTL",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A08",
+        "A11",
+        "A19",
+        "D02"
+      ],
+      "service_reference_candidates": [
+        "A06",
+        "A08",
+        "A11",
+        "A19"
+      ],
+      "data_families": [
+        "RULE",
+        "EVIDENCE",
+        "ANALYSIS"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-MTL-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-016",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "기법·근거·revision·권리; 저장 위치 및 스키마 미확정",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "CS",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A08",
+        "D01",
+        "D03"
+      ],
+      "service_reference_candidates": [
+        "A06",
+        "A08"
+      ],
+      "data_families": [
+        "ANALYSIS",
+        "RULE",
+        "RECORD"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-CS-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-022",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "실제 게임/Save 변경 금지; 공식 계산식 실증",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "BA",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A06",
+        "D01",
+        "D03",
+        "A18"
+      ],
+      "service_reference_candidates": [
+        "A04",
+        "A06",
+        "A18"
+      ],
+      "data_families": [
+        "ANALYSIS",
+        "REPORT",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-BA-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-022",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "분모·조건·계산 근거; 가상 비교 결과",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "AMM",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "A15",
+        "A04",
+        "A08",
+        "A14",
+        "A19"
+      ],
+      "service_reference_candidates": [
+        "A15",
+        "A04",
+        "A08",
+        "A14",
+        "A19"
+      ],
+      "data_families": [
+        "EFFECTIVE",
+        "ANALYSIS",
+        "WORK"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-AMM-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-022",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-023",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-024",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "프로필/순서/동기화 계획과 실제 적용 분리; A05 기술 게이트와 혼동 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "BAA",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "I12",
+        "D03"
+      ],
+      "service_reference_candidates": [
+        "A13",
+        "A14",
+        "A15",
+        "A16"
+      ],
+      "data_families": [
+        "BATCH",
+        "WORK",
+        "INDEX"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-BAA-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-022",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-023",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-024",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-025",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-026",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "A0~A5 승인 경계, Dry-run→재검증→명시 승인; 예약/상주/무인 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "AL",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "A07",
+        "A11",
+        "A13",
+        "A14",
+        "I06",
+        "I13"
+      ],
+      "service_reference_candidates": [
+        "A07",
+        "A11",
+        "A13",
+        "A14",
+        "I13"
+      ],
+      "data_families": [
+        "LOC",
+        "BATCH",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-AL-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-022",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-023",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-024",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-025",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-026",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "후보 자동 적용 금지, 보호 토큰/권한/외부 전송 분리",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "PH",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A18",
+        "D01",
+        "D03",
+        "S01"
+      ],
+      "service_reference_candidates": [
+        "A06",
+        "A18"
+      ],
+      "data_families": [
+        "SAVE",
+        "REPORT",
+        "ANALYSIS"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-PH-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-022",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-023",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-024",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-025",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-026",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "V2 Report/Save 계약 소비; PH-TV15 보류, 지속 수집 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "PERF",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A19",
+        "I12",
+        "D03"
+      ],
+      "service_reference_candidates": [
+        "A19"
+      ],
+      "data_families": [
+        "ANALYSIS",
+        "EVIDENCE",
+        "INDEX"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-PERF-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-022",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-023",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-024",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "측정/제품 기능 수락 분리, 게임 프로세스 계측 미승인",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "NAV",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "P01",
+        "P02",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "service_reference_candidates": [
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "data_families": [
+        "IDENTITY",
+        "USER",
+        "INDEX"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-NAV-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-016",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "기존 승인 메뉴 10/57, route/구체 상태 상세 별도",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "COM",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A13",
+        "A14",
+        "A08",
+        "D01",
+        "D03"
+      ],
+      "service_reference_candidates": [
+        "A16",
+        "A13",
+        "A14",
+        "A08"
+      ],
+      "data_families": [
+        "CREATIVE",
+        "WORK",
+        "EVIDENCE",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-COM-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-008",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "공통 창작 계획 유형, 기획≠실제 변경; 기존 Workspace",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "THM",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A12",
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "service_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A12",
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "data_families": [
+        "CREATIVE",
+        "RECORD",
+        "RESOURCE",
+        "LOC",
+        "RELATION",
+        "WORK"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-THM-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-003",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-THM-004",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-THM-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-008",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-THM-009",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-THM-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-011",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-THM-012",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "THM R002, 기존 형식 및 단일 승인 Workspace 출력; 새 DB/엔진 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "AIC",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "I13",
+        "A07",
+        "A16",
+        "A13",
+        "A14"
+      ],
+      "service_reference_candidates": [
+        "I13",
+        "A07",
+        "A16",
+        "A13",
+        "A14"
+      ],
+      "data_families": [
+        "CREATIVE",
+        "LOC",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-AIC-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-012",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "외부 MCP만 선택, 텍스트/구조 초안; 자체 Provider/Orchestrator/자동 비용 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "STY",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A07",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "service_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A07",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "data_families": [
+        "CREATIVE",
+        "RULE",
+        "RESOURCE",
+        "LOC"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-STY-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-002",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-STY-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-005",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-STY-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-012",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "CM R002 완료 영상/내장 오디오, 기존 등록; 편집/인코딩/별도 동기화 제외",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "SYS",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A08",
+        "A13",
+        "A14",
+        "D02",
+        "D03"
+      ],
+      "service_reference_candidates": [
+        "A16",
+        "A08",
+        "A13",
+        "A14"
+      ],
+      "data_families": [
+        "CREATIVE",
+        "RULE",
+        "WORK"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-SYS-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-012",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "SYS 조건·상태 표현 공통 소비; 신규 Save 필드/런타임 변수 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "ECO",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A13",
+        "A14",
+        "D03"
+      ],
+      "service_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A13",
+        "A14"
+      ],
+      "data_families": [
+        "CREATIVE",
+        "RULE",
+        "ANALYSIS"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-ECO-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-012",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "기존 시설/이벤트/자원 표현만; 신규 통화/엔진/정기 처리 V5 연구",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "DUN",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A13",
+        "A14",
+        "D03"
+      ],
+      "service_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A13",
+        "A14"
+      ],
+      "data_families": [
+        "CREATIVE",
+        "RULE",
+        "RELATION"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-DUN-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-008",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-DUN-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-012",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "기존 Quest/Encounter/검증 기법, 임의 실시간 재구성 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "UCT",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A11",
+        "A13",
+        "A14",
+        "I12"
+      ],
+      "service_reference_candidates": [
+        "A16",
+        "A11",
+        "A13",
+        "A14"
+      ],
+      "data_families": [
+        "CREATIVE",
+        "BATCH",
+        "USER"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-UCT-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-012",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "V3 BAA/템플릿 재사용, 정의 Import≠실행 권한, SDK/임의 코드 보류",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "NAV",
+      "classification": "REUSE_AND_EXTEND",
+      "existing_module_reference_candidates": [
+        "P01",
+        "P02",
+        "A09",
+        "A11"
+      ],
+      "service_reference_candidates": [
+        "A09",
+        "A11"
+      ],
+      "data_families": [
+        "CREATIVE",
+        "IDENTITY",
+        "USER"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-NAV-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-NAV-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-NAV-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-NAV-004",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "도구>모드 생성 내부 우선; 실제 Route/메뉴 수 미확정",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "COM",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "A14",
+        "A19",
+        "D01",
+        "D03"
+      ],
+      "service_reference_candidates": [
+        "A14",
+        "A19"
+      ],
+      "data_families": [
+        "OBSERVE",
+        "EVIDENCE",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-COM-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-COM-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-COM-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-COM-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-COM-005",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "정적/가상 우선, 권리·독립 승인, G14 OPEN",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "ENG",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "A12",
+        "A19",
+        "D01",
+        "D02"
+      ],
+      "service_reference_candidates": [
+        "A12",
+        "A19"
+      ],
+      "data_families": [
+        "OBSERVE",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-ENG-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ENG-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ENG-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ENG-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ENG-005",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "허가 API/기존 형식 우선; DLL/ABI/로드 방식 미선정, 격리본만 별도 승인",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "AI",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "A07",
+        "A11",
+        "I13",
+        "A19"
+      ],
+      "service_reference_candidates": [
+        "A07",
+        "A11",
+        "I13",
+        "A19"
+      ],
+      "data_families": [
+        "OBSERVE",
+        "LOC",
+        "RECORD",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-AI-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-AI-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-AI-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-AI-004",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "기존 MCP와 구별; 대사만, OFF/수동, 비용·전송·실행 승인 별도",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "SYS",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "D01",
+        "D02",
+        "D03",
+        "A14"
+      ],
+      "service_reference_candidates": [
+        "A14"
+      ],
+      "data_families": [
+        "OBSERVE",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-SYS-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-SYS-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-SYS-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-SYS-004",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "임시 상태 우선, 실제 Save RO, 별도 저장/엔진 미승인",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "ECO",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "D01",
+        "D03",
+        "A14"
+      ],
+      "service_reference_candidates": [
+        "A14"
+      ],
+      "data_families": [
+        "OBSERVE",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-ECO-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ECO-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ECO-003",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "신규 통화/주기 처리 지원 미확정; V4 기존 형식과 분리",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "DUN",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "D01",
+        "D02",
+        "D03",
+        "A14"
+      ],
+      "service_reference_candidates": [
+        "A14"
+      ],
+      "data_families": [
+        "OBSERVE",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-DUN-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-DUN-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-DUN-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-DUN-004",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "기존 V4 기획과 런타임 변화 구분, 재로드/복구 증거",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "GFX",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "P03",
+        "A12",
+        "I07",
+        "A14"
+      ],
+      "service_reference_candidates": [
+        "A12",
+        "A14"
+      ],
+      "data_families": [
+        "OBSERVE",
+        "RESOURCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-GFX-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-010",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "V1 프리뷰와 실제 게임 렌더 분리; G11 대체 우선, 신규 재생 엔진 미승인",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "COM",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "A14",
+        "A19",
+        "D01",
+        "D03"
+      ],
+      "service_reference_candidates": [
+        "A14",
+        "A19"
+      ],
+      "data_families": [
+        "EXTERNAL",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-COM-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-COM-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-COM-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-COM-004",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "기본 OFF; 연결/실행/전송/비용/보존/배포 별도",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "BRG",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "A19",
+        "D01",
+        "D02",
+        "I12"
+      ],
+      "service_reference_candidates": [
+        "A19"
+      ],
+      "data_families": [
+        "EXTERNAL",
+        "OBSERVE",
+        "SAVE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-BRG-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-BRG-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-BRG-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-BRG-004",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "모의/허가 API 우선, V5 실제 관측 의존 시 기술 검증; MCP adapter와 동일시 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "EVT",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "D02",
+        "D03",
+        "A14",
+        "A19"
+      ],
+      "service_reference_candidates": [
+        "A14",
+        "A19"
+      ],
+      "data_families": [
+        "EXTERNAL",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-EVT-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-EVT-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-EVT-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-EVT-004",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "인증/재전송 검사→후보→미리보기→독립 승인→실행 연구; 자동 재실행 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "G2G",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "D01",
+        "D02",
+        "D03",
+        "A14"
+      ],
+      "service_reference_candidates": [
+        "A14"
+      ],
+      "data_families": [
+        "EXTERNAL",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-G2G-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-G2G-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-G2G-003",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "권위/방향/단위/revision; 단방향 모의 우선, 자동 덮어쓰기/지급 금지",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "STR",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "D02",
+        "A14",
+        "A19"
+      ],
+      "service_reference_candidates": [
+        "A14",
+        "A19"
+      ],
+      "data_families": [
+        "EXTERNAL",
+        "OBSERVE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-STR-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-STR-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-STR-003",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "입력 후보와 실제 동작·출력 분리; 별도 승인",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "DEV",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "D03",
+        "A14",
+        "A19"
+      ],
+      "service_reference_candidates": [
+        "A14",
+        "A19"
+      ],
+      "data_families": [
+        "EXTERNAL",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-DEV-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-DEV-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-DEV-003",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "안전 범위/사용자 한도/긴급 정지 검증; 위해 기기 제외, 실제 출력 OFF",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "OPS",
+      "classification": "ISOLATED_RESEARCH",
+      "existing_module_reference_candidates": [
+        "A11",
+        "A14",
+        "A19",
+        "I12"
+      ],
+      "service_reference_candidates": [
+        "A11",
+        "A14",
+        "A19"
+      ],
+      "data_families": [
+        "EXTERNAL",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-OPS-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-OPS-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-OPS-003",
+          "revision": "R001"
+        }
+      ],
+      "boundary": "비밀 최소화; 보존·권한·비용 별도, 실제 저장 위치 미확정",
+      "status": "DOMAIN_LEVEL_REUSE_CANDIDATE_NO_DIRECT_CALL_OR_PHYSICAL_OWNER_APPROVAL"
+    }
+  ],
+  "v2_group_scope": [
+    {
+      "scope": "SCOPE/COM/DATA/REL",
+      "existing_module_reference_candidates": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A08",
+        "A14",
+        "D01",
+        "D02"
+      ],
+      "responsibility": "출처/모델/공통 기능/특수 관계; 기존 서비스/검증 재사용",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "HERO",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A11",
+        "A12",
+        "A13"
+      ],
+      "responsibility": "V1 영웅 6기능 유지 및 V2 적용 범위 확장",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "MON/CUR/DUN/HAM",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A08",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "responsibility": "전문 정의/참조·스킨·배치; 공용 정의는 CSET, 보상 예외",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "CDX/CDX-SETTING",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A08",
+        "A09",
+        "A13",
+        "A14"
+      ],
+      "responsibility": "도감 RO 및 도감 설정, 공용 Loot 독립 편집기 보류",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "MM/MINT",
+      "existing_module_reference_candidates": [
+        "A15",
+        "A14",
+        "A19"
+      ],
+      "responsibility": "공식 매니저 연동 논리 경계 별도, 실제 적용 지원 미확정",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "MC",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "responsibility": "committed registry/구성·병합·분리·수동 패치",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "LOC",
+      "existing_module_reference_candidates": [
+        "A07",
+        "A11",
+        "A13",
+        "I06",
+        "I13"
+      ],
+      "responsibility": "자료·번역·검수, LOC-014 보류",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "RPT/EXP",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A18",
+        "I10",
+        "S01"
+      ],
+      "responsibility": "Report/Save 논리 후보 및 5 문서 계약, 수동 Save",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "MENU/RESP/TRACE/GATE",
+      "existing_module_reference_candidates": [
+        "P01",
+        "P02",
+        "A09",
+        "A14",
+        "A19"
+      ],
+      "responsibility": "49 메뉴/책임표/추적성/기술 게이트; G13~15 OPEN",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    }
+  ],
+  "flows": [
+    {
+      "id": "search",
+      "pairs": [
+        [
+          "P01",
+          "A05"
+        ],
+        [
+          "A05",
+          "A04"
+        ]
+      ],
+      "notes": [],
+      "unregistered": []
+    },
+    {
+      "id": "viewer",
+      "pairs": [
+        [
+          "P02",
+          "A06"
+        ],
+        [
+          "A06",
+          "A04"
+        ],
+        [
+          "A06",
+          "A07"
+        ],
+        [
+          "A06",
+          "A08"
+        ],
+        [
+          "A06",
+          "A12"
+        ]
+      ],
+      "notes": [
+        "A07 read-only"
+      ],
+      "unregistered": []
+    },
+    {
+      "id": "refresh",
+      "pairs": [
+        [
+          "A01",
+          "I01"
+        ],
+        [
+          "A01",
+          "A11"
+        ],
+        [
+          "A04",
+          "A02"
+        ],
+        [
+          "A04",
+          "A03"
+        ],
+        [
+          "A04",
+          "I04"
+        ],
+        [
+          "A04",
+          "I05"
+        ],
+        [
+          "A04",
+          "I06"
+        ],
+        [
+          "A04",
+          "I07"
+        ]
+      ],
+      "notes": [
+        "caller explicit job -> I12 fixed handler -> A04; composition/dispatch exception not new direct edge"
+      ],
+      "unregistered": []
+    },
+    {
+      "id": "workspace",
+      "pairs": [
+        [
+          "P02",
+          "A13"
+        ],
+        [
+          "A13",
+          "I08"
+        ],
+        [
+          "A13",
+          "A14"
+        ],
+        [
+          "A14",
+          "I08"
+        ],
+        [
+          "A13",
+          "A04"
+        ]
+      ],
+      "notes": [
+        "A14 snapshot read only"
+      ],
+      "unregistered": []
+    },
+    {
+      "id": "creation",
+      "pairs": [
+        [
+          "P02",
+          "A16"
+        ],
+        [
+          "A16",
+          "A13"
+        ],
+        [
+          "A16",
+          "A14"
+        ],
+        [
+          "A16",
+          "A08"
+        ]
+      ],
+      "notes": [
+        "committed registry only"
+      ],
+      "unregistered": []
+    },
+    {
+      "id": "export",
+      "pairs": [
+        [
+          "P02",
+          "A17"
+        ],
+        [
+          "A17",
+          "A14"
+        ],
+        [
+          "A17",
+          "I08"
+        ],
+        [
+          "A17",
+          "I09"
+        ]
+      ],
+      "notes": [
+        "no A17→A13"
+      ],
+      "unregistered": []
+    },
+    {
+      "id": "document",
+      "pairs": [
+        [
+          "P02",
+          "A18"
+        ],
+        [
+          "A18",
+          "A06"
+        ],
+        [
+          "A18",
+          "I10"
+        ]
+      ],
+      "notes": [
+        "tool snapshot trust open"
+      ],
+      "unregistered": []
+    },
+    {
+      "id": "user_data",
+      "pairs": [
+        [
+          "P02",
+          "A11"
+        ],
+        [
+          "P02",
+          "A06"
+        ],
+        [
+          "P02",
+          "A08"
+        ],
+        [
+          "P02",
+          "A07"
+        ],
+        [
+          "P02",
+          "A15"
+        ],
+        [
+          "A11",
+          "I11"
+        ]
+      ],
+      "notes": [
+        "independent UI calls, no cross-service hidden edge"
+      ],
+      "unregistered": []
+    },
+    {
+      "id": "mcp",
+      "pairs": [
+        [
+          "I13",
+          "A05"
+        ],
+        [
+          "I13",
+          "A06"
+        ],
+        [
+          "I13",
+          "A07"
+        ],
+        [
+          "I13",
+          "A08"
+        ],
+        [
+          "I13",
+          "A13"
+        ],
+        [
+          "I13",
+          "A14"
+        ],
+        [
+          "I13",
+          "A17"
+        ],
+        [
+          "I13",
+          "A19"
+        ]
+      ],
+      "notes": [
+        "max allowlist subset examples only; capability approval separately"
+      ],
+      "unregistered": []
+    }
+  ],
+  "forbidden": [
+    {
+      "from": "A05",
+      "to": "A07",
+      "status": "MAX_ALLOWLIST_ONLY_NOT_ACTIVE",
+      "allowlist_present": true
+    },
+    {
+      "from": "A05",
+      "to": "A11",
+      "status": "DENIED",
+      "allowlist_present": false
+    },
+    {
+      "from": "A13",
+      "to": "A16",
+      "status": "DENIED",
+      "allowlist_present": false
+    },
+    {
+      "from": "A14",
+      "to": "A13",
+      "status": "DENIED",
+      "allowlist_present": false
+    },
+    {
+      "from": "A04",
+      "to": "A13",
+      "status": "DENIED",
+      "allowlist_present": false
+    },
+    {
+      "from": "A17",
+      "to": "A13",
+      "status": "DENIED",
+      "allowlist_present": false
+    },
+    {
+      "from": "A18",
+      "to": "A15",
+      "status": "DENIED",
+      "allowlist_present": false
+    },
+    {
+      "from": "A07",
+      "to": "A11",
+      "status": "DENIED",
+      "allowlist_present": false
+    },
+    {
+      "from": "A15",
+      "to": "A16",
+      "status": "DENIED",
+      "allowlist_present": false
+    },
+    {
+      "from": "I13",
+      "to": "A11",
+      "status": "DENIED",
+      "allowlist_present": false
+    },
+    {
+      "from": "I13",
+      "to": "A09",
+      "status": "DENIED",
+      "allowlist_present": false
+    },
+    {
+      "from": "I13",
+      "to": "A10",
+      "status": "DENIED",
+      "allowlist_present": false
+    }
+  ],
+  "checks": {
+    "services": 20,
+    "modules": 40,
+    "edges": 97,
+    "dto_contracts": 15,
+    "capability_groups": 12,
+    "groups": 43,
+    "registered_refs": 507,
+    "flow_examples": 9,
+    "flow_edge_occurrences": 45,
+    "unregistered_flow_edges": [],
+    "invalid_service_ids": [],
+    "invalid_family_refs": [],
+    "denied_edge_in_allowlist": [],
+    "new_approved_modules": 0,
+    "new_approved_edges": 0
+  },
+  "limitations": [
+    "20 logical services existing; 15 selected shared DTO contracts and 12 policy groups not exhaustive or physical enums",
+    "43 groups/507 references are domain-level allocations inherited from MP-02/03, not per-ID API completion",
+    "9 flow examples checked as listed pair membership, not actual import/DI/dispatch or full runtime execution",
+    "Report/Save and V3–V6 physical service placement open; no new server/SDK/provider/call permissions",
+    "P04-I01 document closed only; P04-I02–08 open; 56 PLAN04 AC NOT_RUN; all other gates retained"
+  ],
+  "approved_change_overlay": {
+    "id": "CR-V2-RES-001",
+    "status": "MENU_APPROVED_FEATURE_CANDIDATES_SEPARATE",
+    "version": "V2+ inherited",
+    "menu": {
+      "v1": "9/51 unchanged",
+      "v2": "9/50",
+      "v3": "10/58",
+      "v4_v6": "inherit; exact totals open"
+    },
+    "resource_types_candidate_count": 27,
+    "internal_category_candidates": [
+      "Graphics",
+      "Skin",
+      "Animation",
+      "Audio",
+      "Video",
+      "Typography",
+      "Game UI",
+      "Environment",
+      "Localization"
+    ],
+    "existing_service_reference_candidates": [
+      "A12",
+      "P03",
+      "A08",
+      "A14",
+      "A09",
+      "A07",
+      "A13",
+      "A17"
+    ],
+    "boundary": "P02 independently invokes existing public contracts. ResourceManager is a UI entry point, not new service/DB/engine. Domain-specific skin/settings/layout/Localization and V4 creation keep ownership; only verified existing formats and approved Workspace changes; no new binary editor/encoder/FM0D bank builder/font creation; menu approval does not approve all edit candidates.",
+    "trace": "separate change overlay, no new formal REQ/AC/TV IDs; 507 frozen registered refs unchanged; MP06 route and applicability matrix follow-up"
+  }
+}

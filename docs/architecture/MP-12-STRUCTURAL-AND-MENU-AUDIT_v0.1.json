@@ -1,0 +1,3520 @@
+{
+  "document_id": "MP-12-STRUCTURAL",
+  "revision": "v0.1",
+  "sources": [
+    {
+      "key": "arch",
+      "path": "MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "commit": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    },
+    {
+      "key": "data",
+      "path": "MP-03-DATA-CONTRACT-MAP_v0.1.json",
+      "commit": "aa76e9f2ca02767734d6a9fd62a76f09e46d79a2",
+      "blob": "fa6f0db1b628c846a4bf8a4e48578f0207b21911"
+    },
+    {
+      "key": "rel",
+      "path": "MP-04-RELATION-GRAPH-CONTRACT-MAP_v0.1.json",
+      "commit": "f48f4134ee254df50fe4e7487ff388bccd828ff8",
+      "blob": "ae98047dba0097b3b0e34f8f326ac5866f55e87e"
+    },
+    {
+      "key": "svc",
+      "path": "MP-05-SERVICE-CONTRACT-MAP_v0.1.json",
+      "commit": "eb78b92d491a95f6dfc147995c6a4b8412172e2c",
+      "blob": "daad63c3a2dc3d2ee9df60e2911cd2ed49d3c915"
+    },
+    {
+      "key": "ui",
+      "path": "MP-06-UI-CONTRACT-MAP_v0.1.json",
+      "commit": "219366f354bfa6d20c5d85db70c099f13b30a1cb",
+      "blob": "7d720eb75ad7b2a45903fd4a915f6648ad01e18d"
+    },
+    {
+      "key": "ws",
+      "path": "MP-07-WORKSPACE-CONTRACT-MAP_v0.1.json",
+      "commit": "e10caa6765821b7c8e41b0ca5b9acad5a1c8dbf1",
+      "blob": "0ae88112ddc1d4377c7e67016c4860768e97dd0e"
+    },
+    {
+      "key": "road",
+      "path": "MP-10-VERSION-ROADMAP-DEPENDENCY-MAP_v0.1.json",
+      "commit": "4e4a808c647d8acf8ae17b0cfaa4579a6cec0105",
+      "blob": "fc0023bf04596cddd6d2a13114d7f7d448a290aa"
+    },
+    {
+      "key": "ext11",
+      "path": "MP-11-EXTENSION-BOUNDARY-CONTRACT-MAP_v0.1.json",
+      "commit": "0043328eff9dd436a68dd513be3932436cc78881",
+      "blob": "a1a0deaeddea2f3a1465e04a3470fc75fff5cabe"
+    },
+    {
+      "key": "nav",
+      "path": "NAV-MATRIX-001_NM-A06_R002_NM-A07_R001.json",
+      "commit": "7636e6f17b83a75ea671eaf2348e8ab83b08eb45",
+      "blob": "96e19af7471733e84f19bd2c03f20b810d85dce7"
+    },
+    {
+      "key": "naverr",
+      "path": "MP-09-V2-NAV-ERR-AC-REUSE-REVIEW_v0.2.json",
+      "commit": "e2c0f656be0bb4cc07db3c927bdb022ce4526c6d",
+      "blob": "c0e198aed64e315d2f7cfbf47f950108fc95f03b"
+    },
+    {
+      "key": "g13",
+      "path": "MP-09-G13-SCREEN-APPLICABILITY-APPROVED_v0.3.json",
+      "commit": "604eb8808d76e4a5e6876a490daf22fe5099696b",
+      "blob": "439c8156834780dc1d8f046035cff39442d0fd5a"
+    },
+    {
+      "key": "cr",
+      "path": "MP-CR-03-NAV-EXT-ERR-INTEGRATION_v0.1.json",
+      "commit": "082888c650f9a20ae1a937e4bfd51a60e53176bb",
+      "blob": "4c0859d0900acfc76c0792b145c754347f20e3fe"
+    },
+    {
+      "key": "baseline",
+      "path": "MP-12-BASELINE-TRACE-AUDIT_v0.1.json",
+      "commit": "ea457da60f742d94c17bd69c8dbc937e59f262da",
+      "blob": "c3bf61809f9988cf3c516ef902424992becfb0d1"
+    }
+  ],
+  "checks": {
+    "group_review": {
+      "arch": {
+        "V2": {
+          "left": [],
+          "right": []
+        },
+        "V3": {
+          "left": [
+            "V3-NAV-017",
+            "V3-NAV-018",
+            "V3-NAV-019",
+            "V3-NAV-020",
+            "V3-NAV-021",
+            "V3-NAV-022"
+          ],
+          "right": []
+        },
+        "V4": {
+          "left": [],
+          "right": []
+        },
+        "V5": {
+          "left": [],
+          "right": []
+        },
+        "V6": {
+          "left": [],
+          "right": []
+        }
+      },
+      "data": {
+        "V2": {
+          "left": [],
+          "right": []
+        },
+        "V3": {
+          "left": [
+            "V3-NAV-017",
+            "V3-NAV-018",
+            "V3-NAV-019",
+            "V3-NAV-020",
+            "V3-NAV-021",
+            "V3-NAV-022"
+          ],
+          "right": []
+        },
+        "V4": {
+          "left": [],
+          "right": []
+        },
+        "V5": {
+          "left": [],
+          "right": []
+        },
+        "V6": {
+          "left": [],
+          "right": []
+        }
+      },
+      "service": {
+        "V2": {
+          "left": [],
+          "right": []
+        },
+        "V3": {
+          "left": [
+            "V3-NAV-017",
+            "V3-NAV-018",
+            "V3-NAV-019",
+            "V3-NAV-020",
+            "V3-NAV-021",
+            "V3-NAV-022"
+          ],
+          "right": []
+        },
+        "V4": {
+          "left": [],
+          "right": []
+        },
+        "V5": {
+          "left": [],
+          "right": []
+        },
+        "V6": {
+          "left": [],
+          "right": []
+        }
+      },
+      "road": {
+        "V2": {
+          "left": [],
+          "right": []
+        },
+        "V3": {
+          "left": [],
+          "right": []
+        },
+        "V4": {
+          "left": [],
+          "right": []
+        },
+        "V5": {
+          "left": [],
+          "right": []
+        },
+        "V6": {
+          "left": [],
+          "right": []
+        }
+      }
+    },
+    "group_count": 43,
+    "group_refs": 513,
+    "nodes": 40,
+    "edges": 97,
+    "unique_edges": 97,
+    "visited": 40,
+    "invalid_edges": [],
+    "cycle": false,
+    "invalid_module_refs": [],
+    "invalid_family_refs": [],
+    "flow_pair_occurrences": 231,
+    "unique_flow_pairs": 61,
+    "invalid_flow_pairs": [],
+    "menu_counts": [
+      [
+        "V1",
+        9,
+        51
+      ],
+      [
+        "V2",
+        9,
+        49
+      ],
+      [
+        "V3",
+        10,
+        55
+      ]
+    ],
+    "menu_unmapped": [],
+    "g13_cells": 784,
+    "g13_unique": 784,
+    "g13_counts": {
+      "O": 342,
+      "M": 397,
+      "N": 17,
+      "E": 28
+    },
+    "g13_menu_diff": {
+      "left": [],
+      "right": []
+    },
+    "nav_direction_mismatches": [],
+    "nav_count": 19,
+    "errors": 8,
+    "product_tests": 0
+  },
+  "current_group_map": [
+    {
+      "version": "V2",
+      "domain": "CSET",
+      "refs": [
+        "CSET-001",
+        "CSET-002",
+        "CSET-003",
+        "CSET-004",
+        "CSET-005",
+        "CSET-006",
+        "CSET-007",
+        "CSET-008",
+        "CSET-009",
+        "CSET-010",
+        "CSET-011",
+        "CSET-012",
+        "CSET-013",
+        "CSET-014",
+        "CSET-015",
+        "CSET-016",
+        "CSET-017",
+        "CSET-018",
+        "CSET-019",
+        "CSET-020",
+        "CSET-021",
+        "CSET-022",
+        "CSET-023",
+        "CSET-024"
+      ],
+      "module_candidates": [
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A12",
+        "A13",
+        "A14",
+        "A16",
+        "A17"
+      ],
+      "data_family_candidates": [
+        "RECORD",
+        "RESOURCE",
+        "WORK",
+        "RELATION",
+        "LOC",
+        "EVIDENCE"
+      ],
+      "service_candidates": [
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A12",
+        "A13",
+        "A14",
+        "A16",
+        "A17"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V2",
+      "domain": "RPT",
+      "refs": [
+        "RPT-01",
+        "RPT-02",
+        "RPT-03",
+        "RPT-04",
+        "RPT-05",
+        "RPT-06",
+        "RPT-07",
+        "RPT-08",
+        "RPT-09",
+        "RPT-10",
+        "RPT-11",
+        "RPT-12",
+        "RPT-13",
+        "RPT-14",
+        "RPT-15",
+        "RPT-16",
+        "RPT-17",
+        "RPT-18",
+        "RPT-19",
+        "RPT-20",
+        "RPT-21",
+        "RPT-22",
+        "RPT-23",
+        "RPT-24",
+        "RPT-25",
+        "RPT-26"
+      ],
+      "module_candidates": [
+        "A06",
+        "A08",
+        "A14",
+        "A18",
+        "D01",
+        "D03",
+        "S01"
+      ],
+      "data_family_candidates": [
+        "SAVE",
+        "REPORT",
+        "OUTPUT"
+      ],
+      "service_candidates": [
+        "A06",
+        "A08",
+        "A14",
+        "A18"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V2",
+      "domain": "EXP-CUR",
+      "refs": [
+        "EXP-CUR-001",
+        "EXP-CUR-002",
+        "EXP-CUR-003",
+        "EXP-CUR-004",
+        "EXP-CUR-005",
+        "EXP-CUR-006",
+        "EXP-CUR-007",
+        "EXP-CUR-008",
+        "EXP-CUR-009",
+        "EXP-CUR-010",
+        "EXP-CUR-011",
+        "EXP-CUR-012",
+        "EXP-CUR-013",
+        "EXP-CUR-014"
+      ],
+      "module_candidates": [
+        "A06",
+        "A18",
+        "I10"
+      ],
+      "data_family_candidates": [
+        "REPORT",
+        "OUTPUT",
+        "RESOURCE",
+        "LOC"
+      ],
+      "service_candidates": [
+        "A06",
+        "A18"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V2",
+      "domain": "CUR",
+      "refs": [
+        "CUR-001",
+        "CUR-002",
+        "CUR-003",
+        "CUR-004",
+        "CUR-005",
+        "CUR-006",
+        "CUR-007"
+      ],
+      "module_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "D02"
+      ],
+      "data_family_candidates": [
+        "RECORD",
+        "RELATION",
+        "LOC",
+        "RESOURCE"
+      ],
+      "service_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V2",
+      "domain": "QUIRK",
+      "refs": [
+        "QUIRK-001",
+        "QUIRK-002",
+        "QUIRK-003",
+        "QUIRK-004",
+        "QUIRK-005",
+        "QUIRK-006"
+      ],
+      "module_candidates": [
+        "A04",
+        "A06",
+        "A08",
+        "D02",
+        "D03"
+      ],
+      "data_family_candidates": [
+        "RECORD",
+        "RELATION",
+        "RULE"
+      ],
+      "service_candidates": [
+        "A04",
+        "A06",
+        "A08"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V2",
+      "domain": "MON",
+      "refs": [
+        "MON-001",
+        "MON-002",
+        "MON-003",
+        "MON-004",
+        "MON-005"
+      ],
+      "module_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "D02"
+      ],
+      "data_family_candidates": [
+        "RECORD",
+        "RELATION",
+        "RESOURCE",
+        "LOC"
+      ],
+      "service_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V2",
+      "domain": "CV",
+      "refs": [
+        "CV-01",
+        "CV-02",
+        "CV-03",
+        "CV-04",
+        "CV-05",
+        "CV-06",
+        "CV-07",
+        "CV-08",
+        "CV-09",
+        "CV-10",
+        "CV-11"
+      ],
+      "module_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "A09"
+      ],
+      "data_family_candidates": [
+        "RECORD",
+        "RELATION",
+        "LOC",
+        "RESOURCE"
+      ],
+      "service_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "A09"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "COM",
+      "refs": [
+        "V3-COM-01",
+        "V3-COM-02",
+        "V3-COM-03",
+        "V3-COM-04",
+        "V3-COM-05",
+        "V3-COM-06",
+        "V3-COM-07",
+        "V3-COM-08",
+        "V3-COM-09",
+        "V3-COM-10",
+        "V3-COM-11",
+        "V3-COM-12",
+        "V3-COM-13"
+      ],
+      "module_candidates": [
+        "A04",
+        "A14",
+        "A19",
+        "D01",
+        "D02",
+        "I12",
+        "X01"
+      ],
+      "data_family_candidates": [
+        "ANALYSIS",
+        "SOURCE",
+        "RECORD",
+        "EVIDENCE",
+        "RULE",
+        "INDEX"
+      ],
+      "service_candidates": [
+        "A04",
+        "A14",
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "MA",
+      "refs": [
+        "V3-MA-001",
+        "V3-MA-002",
+        "V3-MA-003",
+        "V3-MA-004",
+        "V3-MA-005",
+        "V3-MA-006",
+        "V3-MA-007",
+        "V3-MA-008",
+        "V3-MA-009",
+        "V3-MA-010",
+        "V3-MA-011",
+        "V3-MA-012",
+        "V3-MA-013"
+      ],
+      "module_candidates": [
+        "A04",
+        "A08",
+        "A15",
+        "D01",
+        "D02"
+      ],
+      "data_family_candidates": [
+        "ANALYSIS",
+        "EFFECTIVE",
+        "SCAN",
+        "RECORD"
+      ],
+      "service_candidates": [
+        "A04",
+        "A08",
+        "A15"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "DRE",
+      "refs": [
+        "V3-DRE-001",
+        "V3-DRE-002",
+        "V3-DRE-003",
+        "V3-DRE-004",
+        "V3-DRE-005",
+        "V3-DRE-006",
+        "V3-DRE-007",
+        "V3-DRE-008",
+        "V3-DRE-009",
+        "V3-DRE-010",
+        "V3-DRE-011",
+        "V3-DRE-012",
+        "V3-DRE-013",
+        "V3-DRE-014",
+        "V3-DRE-015"
+      ],
+      "module_candidates": [
+        "A04",
+        "A08",
+        "D02"
+      ],
+      "data_family_candidates": [
+        "RELATION",
+        "EVIDENCE",
+        "ANALYSIS"
+      ],
+      "service_candidates": [
+        "A04",
+        "A08"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "GSE",
+      "refs": [
+        "V3-GSE-001",
+        "V3-GSE-002",
+        "V3-GSE-003",
+        "V3-GSE-004",
+        "V3-GSE-005",
+        "V3-GSE-006",
+        "V3-GSE-007",
+        "V3-GSE-008",
+        "V3-GSE-009",
+        "V3-GSE-010",
+        "V3-GSE-011",
+        "V3-GSE-012",
+        "V3-GSE-013",
+        "V3-GSE-014",
+        "V3-GSE-015",
+        "V3-GSE-016"
+      ],
+      "module_candidates": [
+        "A04",
+        "A08",
+        "D02",
+        "D03"
+      ],
+      "data_family_candidates": [
+        "RULE",
+        "EVIDENCE",
+        "ANALYSIS"
+      ],
+      "service_candidates": [
+        "A04",
+        "A08"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "MTL",
+      "refs": [
+        "V3-MTL-001",
+        "V3-MTL-002",
+        "V3-MTL-003",
+        "V3-MTL-004",
+        "V3-MTL-005",
+        "V3-MTL-006",
+        "V3-MTL-007",
+        "V3-MTL-008",
+        "V3-MTL-009",
+        "V3-MTL-010",
+        "V3-MTL-011",
+        "V3-MTL-012",
+        "V3-MTL-013",
+        "V3-MTL-014",
+        "V3-MTL-015",
+        "V3-MTL-016"
+      ],
+      "module_candidates": [
+        "A06",
+        "A08",
+        "A11",
+        "A19",
+        "D02"
+      ],
+      "data_family_candidates": [
+        "RULE",
+        "EVIDENCE",
+        "ANALYSIS"
+      ],
+      "service_candidates": [
+        "A06",
+        "A08",
+        "A11",
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "CS",
+      "refs": [
+        "V3-CS-001",
+        "V3-CS-002",
+        "V3-CS-003",
+        "V3-CS-004",
+        "V3-CS-005",
+        "V3-CS-006",
+        "V3-CS-007",
+        "V3-CS-008",
+        "V3-CS-009",
+        "V3-CS-010",
+        "V3-CS-011",
+        "V3-CS-012",
+        "V3-CS-013",
+        "V3-CS-014",
+        "V3-CS-015",
+        "V3-CS-016",
+        "V3-CS-017",
+        "V3-CS-018",
+        "V3-CS-019",
+        "V3-CS-020",
+        "V3-CS-021",
+        "V3-CS-022"
+      ],
+      "module_candidates": [
+        "A06",
+        "A08",
+        "D01",
+        "D03"
+      ],
+      "data_family_candidates": [
+        "ANALYSIS",
+        "RULE",
+        "RECORD"
+      ],
+      "service_candidates": [
+        "A06",
+        "A08"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "BA",
+      "refs": [
+        "V3-BA-001",
+        "V3-BA-002",
+        "V3-BA-003",
+        "V3-BA-004",
+        "V3-BA-005",
+        "V3-BA-006",
+        "V3-BA-007",
+        "V3-BA-008",
+        "V3-BA-009",
+        "V3-BA-010",
+        "V3-BA-011",
+        "V3-BA-012",
+        "V3-BA-013",
+        "V3-BA-014",
+        "V3-BA-015",
+        "V3-BA-016",
+        "V3-BA-017",
+        "V3-BA-018",
+        "V3-BA-019",
+        "V3-BA-020",
+        "V3-BA-021",
+        "V3-BA-022"
+      ],
+      "module_candidates": [
+        "A04",
+        "A06",
+        "D01",
+        "D03",
+        "A18"
+      ],
+      "data_family_candidates": [
+        "ANALYSIS",
+        "REPORT",
+        "RULE"
+      ],
+      "service_candidates": [
+        "A04",
+        "A06",
+        "A18"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "AMM",
+      "refs": [
+        "V3-AMM-001",
+        "V3-AMM-002",
+        "V3-AMM-003",
+        "V3-AMM-004",
+        "V3-AMM-005",
+        "V3-AMM-006",
+        "V3-AMM-007",
+        "V3-AMM-008",
+        "V3-AMM-009",
+        "V3-AMM-010",
+        "V3-AMM-011",
+        "V3-AMM-012",
+        "V3-AMM-013",
+        "V3-AMM-014",
+        "V3-AMM-015",
+        "V3-AMM-016",
+        "V3-AMM-017",
+        "V3-AMM-018",
+        "V3-AMM-019",
+        "V3-AMM-020",
+        "V3-AMM-021",
+        "V3-AMM-022",
+        "V3-AMM-023",
+        "V3-AMM-024"
+      ],
+      "module_candidates": [
+        "A15",
+        "A04",
+        "A08",
+        "A14",
+        "A19"
+      ],
+      "data_family_candidates": [
+        "EFFECTIVE",
+        "ANALYSIS",
+        "WORK"
+      ],
+      "service_candidates": [
+        "A15",
+        "A04",
+        "A08",
+        "A14",
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "BAA",
+      "refs": [
+        "V3-BAA-001",
+        "V3-BAA-002",
+        "V3-BAA-003",
+        "V3-BAA-004",
+        "V3-BAA-005",
+        "V3-BAA-006",
+        "V3-BAA-007",
+        "V3-BAA-008",
+        "V3-BAA-009",
+        "V3-BAA-010",
+        "V3-BAA-011",
+        "V3-BAA-012",
+        "V3-BAA-013",
+        "V3-BAA-014",
+        "V3-BAA-015",
+        "V3-BAA-016",
+        "V3-BAA-017",
+        "V3-BAA-018",
+        "V3-BAA-019",
+        "V3-BAA-020",
+        "V3-BAA-021",
+        "V3-BAA-022",
+        "V3-BAA-023",
+        "V3-BAA-024",
+        "V3-BAA-025",
+        "V3-BAA-026"
+      ],
+      "module_candidates": [
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "I12",
+        "D03"
+      ],
+      "data_family_candidates": [
+        "BATCH",
+        "WORK",
+        "INDEX"
+      ],
+      "service_candidates": [
+        "A13",
+        "A14",
+        "A15",
+        "A16"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "AL",
+      "refs": [
+        "V3-AL-001",
+        "V3-AL-002",
+        "V3-AL-003",
+        "V3-AL-004",
+        "V3-AL-005",
+        "V3-AL-006",
+        "V3-AL-007",
+        "V3-AL-008",
+        "V3-AL-009",
+        "V3-AL-010",
+        "V3-AL-011",
+        "V3-AL-012",
+        "V3-AL-013",
+        "V3-AL-014",
+        "V3-AL-015",
+        "V3-AL-016",
+        "V3-AL-017",
+        "V3-AL-018",
+        "V3-AL-019",
+        "V3-AL-020",
+        "V3-AL-021",
+        "V3-AL-022",
+        "V3-AL-023",
+        "V3-AL-024",
+        "V3-AL-025",
+        "V3-AL-026"
+      ],
+      "module_candidates": [
+        "A07",
+        "A11",
+        "A13",
+        "A14",
+        "I06",
+        "I13"
+      ],
+      "data_family_candidates": [
+        "LOC",
+        "BATCH",
+        "EVIDENCE"
+      ],
+      "service_candidates": [
+        "A07",
+        "A11",
+        "A13",
+        "A14",
+        "I13"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "PH",
+      "refs": [
+        "V3-PH-001",
+        "V3-PH-002",
+        "V3-PH-003",
+        "V3-PH-004",
+        "V3-PH-005",
+        "V3-PH-006",
+        "V3-PH-007",
+        "V3-PH-008",
+        "V3-PH-009",
+        "V3-PH-010",
+        "V3-PH-011",
+        "V3-PH-012",
+        "V3-PH-013",
+        "V3-PH-014",
+        "V3-PH-015",
+        "V3-PH-016",
+        "V3-PH-017",
+        "V3-PH-018",
+        "V3-PH-019",
+        "V3-PH-020",
+        "V3-PH-021",
+        "V3-PH-022",
+        "V3-PH-023",
+        "V3-PH-024",
+        "V3-PH-025",
+        "V3-PH-026"
+      ],
+      "module_candidates": [
+        "A06",
+        "A18",
+        "D01",
+        "D03",
+        "S01"
+      ],
+      "data_family_candidates": [
+        "SAVE",
+        "REPORT",
+        "ANALYSIS"
+      ],
+      "service_candidates": [
+        "A06",
+        "A18"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "PERF",
+      "refs": [
+        "V3-PERF-001",
+        "V3-PERF-002",
+        "V3-PERF-003",
+        "V3-PERF-004",
+        "V3-PERF-005",
+        "V3-PERF-006",
+        "V3-PERF-007",
+        "V3-PERF-008",
+        "V3-PERF-009",
+        "V3-PERF-010",
+        "V3-PERF-011",
+        "V3-PERF-012",
+        "V3-PERF-013",
+        "V3-PERF-014",
+        "V3-PERF-015",
+        "V3-PERF-016",
+        "V3-PERF-017",
+        "V3-PERF-018",
+        "V3-PERF-019",
+        "V3-PERF-020",
+        "V3-PERF-021",
+        "V3-PERF-022",
+        "V3-PERF-023",
+        "V3-PERF-024"
+      ],
+      "module_candidates": [
+        "A19",
+        "I12",
+        "D03"
+      ],
+      "data_family_candidates": [
+        "ANALYSIS",
+        "EVIDENCE",
+        "INDEX"
+      ],
+      "service_candidates": [
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V3",
+      "domain": "NAV",
+      "refs": [
+        "V3-NAV-001",
+        "V3-NAV-002",
+        "V3-NAV-003",
+        "V3-NAV-004",
+        "V3-NAV-005",
+        "V3-NAV-006",
+        "V3-NAV-007",
+        "V3-NAV-008",
+        "V3-NAV-009",
+        "V3-NAV-010",
+        "V3-NAV-011",
+        "V3-NAV-012",
+        "V3-NAV-013",
+        "V3-NAV-014",
+        "V3-NAV-015",
+        "V3-NAV-016",
+        "V3-NAV-017",
+        "V3-NAV-018",
+        "V3-NAV-019",
+        "V3-NAV-020",
+        "V3-NAV-021",
+        "V3-NAV-022"
+      ],
+      "module_candidates": [
+        "P01",
+        "P02",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "data_family_candidates": [
+        "IDENTITY",
+        "USER",
+        "INDEX"
+      ],
+      "service_candidates": [
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY",
+      "overlay": "EXT R002 six refs; physical owner and broker unresolved",
+      "menu": [
+        10,
+        55
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "COM",
+      "refs": [
+        "V4-COM-001",
+        "V4-COM-002",
+        "V4-COM-003",
+        "V4-COM-004",
+        "V4-COM-005",
+        "V4-COM-006",
+        "V4-COM-007",
+        "V4-COM-008"
+      ],
+      "module_candidates": [
+        "A16",
+        "A13",
+        "A14",
+        "A08",
+        "D01",
+        "D03"
+      ],
+      "data_family_candidates": [
+        "CREATIVE",
+        "WORK",
+        "EVIDENCE",
+        "RULE"
+      ],
+      "service_candidates": [
+        "A16",
+        "A13",
+        "A14",
+        "A08"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V4",
+      "domain": "THM",
+      "refs": [
+        "V4-THM-001",
+        "V4-THM-002",
+        "V4-THM-003",
+        "V4-THM-004",
+        "V4-THM-005",
+        "V4-THM-006",
+        "V4-THM-007",
+        "V4-THM-008",
+        "V4-THM-009",
+        "V4-THM-010",
+        "V4-THM-011",
+        "V4-THM-012"
+      ],
+      "module_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A12",
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "data_family_candidates": [
+        "CREATIVE",
+        "RECORD",
+        "RESOURCE",
+        "LOC",
+        "RELATION",
+        "WORK"
+      ],
+      "service_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A12",
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V4",
+      "domain": "AIC",
+      "refs": [
+        "V4-AIC-001",
+        "V4-AIC-002",
+        "V4-AIC-003",
+        "V4-AIC-004",
+        "V4-AIC-005",
+        "V4-AIC-006",
+        "V4-AIC-007",
+        "V4-AIC-008",
+        "V4-AIC-009",
+        "V4-AIC-010",
+        "V4-AIC-011",
+        "V4-AIC-012"
+      ],
+      "module_candidates": [
+        "I13",
+        "A07",
+        "A16",
+        "A13",
+        "A14"
+      ],
+      "data_family_candidates": [
+        "CREATIVE",
+        "LOC",
+        "EVIDENCE"
+      ],
+      "service_candidates": [
+        "I13",
+        "A07",
+        "A16",
+        "A13",
+        "A14"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V4",
+      "domain": "STY",
+      "refs": [
+        "V4-STY-001",
+        "V4-STY-002",
+        "V4-STY-003",
+        "V4-STY-004",
+        "V4-STY-005",
+        "V4-STY-006",
+        "V4-STY-007",
+        "V4-STY-008",
+        "V4-STY-009",
+        "V4-STY-010",
+        "V4-STY-011",
+        "V4-STY-012"
+      ],
+      "module_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A07",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "data_family_candidates": [
+        "CREATIVE",
+        "RULE",
+        "RESOURCE",
+        "LOC"
+      ],
+      "service_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A07",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V4",
+      "domain": "SYS",
+      "refs": [
+        "V4-SYS-001",
+        "V4-SYS-002",
+        "V4-SYS-003",
+        "V4-SYS-004",
+        "V4-SYS-005",
+        "V4-SYS-006",
+        "V4-SYS-007",
+        "V4-SYS-008",
+        "V4-SYS-009",
+        "V4-SYS-010",
+        "V4-SYS-011",
+        "V4-SYS-012"
+      ],
+      "module_candidates": [
+        "A16",
+        "A08",
+        "A13",
+        "A14",
+        "D02",
+        "D03"
+      ],
+      "data_family_candidates": [
+        "CREATIVE",
+        "RULE",
+        "WORK"
+      ],
+      "service_candidates": [
+        "A16",
+        "A08",
+        "A13",
+        "A14"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V4",
+      "domain": "ECO",
+      "refs": [
+        "V4-ECO-001",
+        "V4-ECO-002",
+        "V4-ECO-003",
+        "V4-ECO-004",
+        "V4-ECO-005",
+        "V4-ECO-006",
+        "V4-ECO-007",
+        "V4-ECO-008",
+        "V4-ECO-009",
+        "V4-ECO-010",
+        "V4-ECO-011",
+        "V4-ECO-012"
+      ],
+      "module_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A13",
+        "A14",
+        "D03"
+      ],
+      "data_family_candidates": [
+        "CREATIVE",
+        "RULE",
+        "ANALYSIS"
+      ],
+      "service_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A13",
+        "A14"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V4",
+      "domain": "DUN",
+      "refs": [
+        "V4-DUN-001",
+        "V4-DUN-002",
+        "V4-DUN-003",
+        "V4-DUN-004",
+        "V4-DUN-005",
+        "V4-DUN-006",
+        "V4-DUN-007",
+        "V4-DUN-008",
+        "V4-DUN-009",
+        "V4-DUN-010",
+        "V4-DUN-011",
+        "V4-DUN-012"
+      ],
+      "module_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A13",
+        "A14",
+        "D03"
+      ],
+      "data_family_candidates": [
+        "CREATIVE",
+        "RULE",
+        "RELATION"
+      ],
+      "service_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A13",
+        "A14"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V4",
+      "domain": "UCT",
+      "refs": [
+        "V4-UCT-001",
+        "V4-UCT-002",
+        "V4-UCT-003",
+        "V4-UCT-004",
+        "V4-UCT-005",
+        "V4-UCT-006",
+        "V4-UCT-007",
+        "V4-UCT-008",
+        "V4-UCT-009",
+        "V4-UCT-010",
+        "V4-UCT-011",
+        "V4-UCT-012"
+      ],
+      "module_candidates": [
+        "A16",
+        "A11",
+        "A13",
+        "A14",
+        "I12"
+      ],
+      "data_family_candidates": [
+        "CREATIVE",
+        "BATCH",
+        "USER"
+      ],
+      "service_candidates": [
+        "A16",
+        "A11",
+        "A13",
+        "A14"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V4",
+      "domain": "NAV",
+      "refs": [
+        "V4-NAV-001",
+        "V4-NAV-002",
+        "V4-NAV-003",
+        "V4-NAV-004"
+      ],
+      "module_candidates": [
+        "P01",
+        "P02",
+        "A09",
+        "A11"
+      ],
+      "data_family_candidates": [
+        "CREATIVE",
+        "IDENTITY",
+        "USER"
+      ],
+      "service_candidates": [
+        "A09",
+        "A11"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V5",
+      "domain": "COM",
+      "refs": [
+        "V5-COM-001",
+        "V5-COM-002",
+        "V5-COM-003",
+        "V5-COM-004",
+        "V5-COM-005"
+      ],
+      "module_candidates": [
+        "A14",
+        "A19",
+        "D01",
+        "D03"
+      ],
+      "data_family_candidates": [
+        "OBSERVE",
+        "EVIDENCE",
+        "RULE"
+      ],
+      "service_candidates": [
+        "A14",
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V5",
+      "domain": "ENG",
+      "refs": [
+        "V5-ENG-001",
+        "V5-ENG-002",
+        "V5-ENG-003",
+        "V5-ENG-004",
+        "V5-ENG-005"
+      ],
+      "module_candidates": [
+        "A12",
+        "A19",
+        "D01",
+        "D02"
+      ],
+      "data_family_candidates": [
+        "OBSERVE",
+        "EVIDENCE"
+      ],
+      "service_candidates": [
+        "A12",
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V5",
+      "domain": "AI",
+      "refs": [
+        "V5-AI-001",
+        "V5-AI-002",
+        "V5-AI-003",
+        "V5-AI-004"
+      ],
+      "module_candidates": [
+        "A07",
+        "A11",
+        "I13",
+        "A19"
+      ],
+      "data_family_candidates": [
+        "OBSERVE",
+        "LOC",
+        "RECORD",
+        "EVIDENCE"
+      ],
+      "service_candidates": [
+        "A07",
+        "A11",
+        "I13",
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V5",
+      "domain": "SYS",
+      "refs": [
+        "V5-SYS-001",
+        "V5-SYS-002",
+        "V5-SYS-003",
+        "V5-SYS-004"
+      ],
+      "module_candidates": [
+        "D01",
+        "D02",
+        "D03",
+        "A14"
+      ],
+      "data_family_candidates": [
+        "OBSERVE",
+        "RULE"
+      ],
+      "service_candidates": [
+        "A14"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V5",
+      "domain": "ECO",
+      "refs": [
+        "V5-ECO-001",
+        "V5-ECO-002",
+        "V5-ECO-003"
+      ],
+      "module_candidates": [
+        "D01",
+        "D03",
+        "A14"
+      ],
+      "data_family_candidates": [
+        "OBSERVE",
+        "RULE"
+      ],
+      "service_candidates": [
+        "A14"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V5",
+      "domain": "DUN",
+      "refs": [
+        "V5-DUN-001",
+        "V5-DUN-002",
+        "V5-DUN-003",
+        "V5-DUN-004"
+      ],
+      "module_candidates": [
+        "D01",
+        "D02",
+        "D03",
+        "A14"
+      ],
+      "data_family_candidates": [
+        "OBSERVE",
+        "RULE"
+      ],
+      "service_candidates": [
+        "A14"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V5",
+      "domain": "GFX",
+      "refs": [
+        "V5-GFX-001",
+        "V5-GFX-002",
+        "V5-GFX-003",
+        "V5-GFX-004",
+        "V5-GFX-005",
+        "V5-GFX-006",
+        "V5-GFX-007",
+        "V5-GFX-008",
+        "V5-GFX-009",
+        "V5-GFX-010"
+      ],
+      "module_candidates": [
+        "P03",
+        "A12",
+        "I07",
+        "A14"
+      ],
+      "data_family_candidates": [
+        "OBSERVE",
+        "RESOURCE"
+      ],
+      "service_candidates": [
+        "A12",
+        "A14"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V6",
+      "domain": "COM",
+      "refs": [
+        "V6-COM-001",
+        "V6-COM-002",
+        "V6-COM-003",
+        "V6-COM-004"
+      ],
+      "module_candidates": [
+        "A14",
+        "A19",
+        "D01",
+        "D03"
+      ],
+      "data_family_candidates": [
+        "EXTERNAL",
+        "EVIDENCE"
+      ],
+      "service_candidates": [
+        "A14",
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V6",
+      "domain": "BRG",
+      "refs": [
+        "V6-BRG-001",
+        "V6-BRG-002",
+        "V6-BRG-003",
+        "V6-BRG-004"
+      ],
+      "module_candidates": [
+        "A19",
+        "D01",
+        "D02",
+        "I12"
+      ],
+      "data_family_candidates": [
+        "EXTERNAL",
+        "OBSERVE",
+        "SAVE"
+      ],
+      "service_candidates": [
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V6",
+      "domain": "EVT",
+      "refs": [
+        "V6-EVT-001",
+        "V6-EVT-002",
+        "V6-EVT-003",
+        "V6-EVT-004"
+      ],
+      "module_candidates": [
+        "D02",
+        "D03",
+        "A14",
+        "A19"
+      ],
+      "data_family_candidates": [
+        "EXTERNAL",
+        "RULE"
+      ],
+      "service_candidates": [
+        "A14",
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V6",
+      "domain": "G2G",
+      "refs": [
+        "V6-G2G-001",
+        "V6-G2G-002",
+        "V6-G2G-003"
+      ],
+      "module_candidates": [
+        "D01",
+        "D02",
+        "D03",
+        "A14"
+      ],
+      "data_family_candidates": [
+        "EXTERNAL",
+        "RULE"
+      ],
+      "service_candidates": [
+        "A14"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V6",
+      "domain": "STR",
+      "refs": [
+        "V6-STR-001",
+        "V6-STR-002",
+        "V6-STR-003"
+      ],
+      "module_candidates": [
+        "D02",
+        "A14",
+        "A19"
+      ],
+      "data_family_candidates": [
+        "EXTERNAL",
+        "OBSERVE"
+      ],
+      "service_candidates": [
+        "A14",
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V6",
+      "domain": "DEV",
+      "refs": [
+        "V6-DEV-001",
+        "V6-DEV-002",
+        "V6-DEV-003"
+      ],
+      "module_candidates": [
+        "D03",
+        "A14",
+        "A19"
+      ],
+      "data_family_candidates": [
+        "EXTERNAL",
+        "RULE"
+      ],
+      "service_candidates": [
+        "A14",
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    },
+    {
+      "version": "V6",
+      "domain": "OPS",
+      "refs": [
+        "V6-OPS-001",
+        "V6-OPS-002",
+        "V6-OPS-003"
+      ],
+      "module_candidates": [
+        "A11",
+        "A14",
+        "A19",
+        "I12"
+      ],
+      "data_family_candidates": [
+        "EXTERNAL",
+        "EVIDENCE"
+      ],
+      "service_candidates": [
+        "A11",
+        "A14",
+        "A19"
+      ],
+      "scope": "DOMAIN_LEVEL_REFERENCE_ONLY"
+    }
+  ],
+  "current_menus": [
+    {
+      "version": "V1",
+      "categories": [
+        {
+          "major": "데이터 파일",
+          "sub": [
+            "기본 게임",
+            "로컬 모드",
+            "Steam Workshop Mods",
+            "사용자 커스텀 모드",
+            "Workspace Copy",
+            "모드 내보내기"
+          ]
+        },
+        {
+          "major": "즐겨찾기",
+          "sub": []
+        },
+        {
+          "major": "영웅",
+          "sub": [
+            "영웅 목록",
+            "영웅 뷰어",
+            "영웅 구성",
+            "영웅 도감",
+            "영웅 스킨",
+            "영웅 설정"
+          ]
+        },
+        {
+          "major": "몬스터",
+          "sub": [
+            "몬스터 목록",
+            "몬스터 뷰어",
+            "몬스터 구성",
+            "몬스터 도감",
+            "몬스터 스킨",
+            "몬스터 설정"
+          ]
+        },
+        {
+          "major": "골동품",
+          "sub": [
+            "골동품 목록",
+            "골동품 뷰어",
+            "골동품 도감",
+            "골동품 스킨",
+            "골동품 설정"
+          ]
+        },
+        {
+          "major": "던전",
+          "sub": [
+            "던전 목록",
+            "던전 뷰어",
+            "던전 구성",
+            "던전 도감",
+            "던전 스킨",
+            "던전 설정"
+          ]
+        },
+        {
+          "major": "마을",
+          "sub": [
+            "마을 모습",
+            "마을 뷰어",
+            "마을 구성",
+            "마을 도감",
+            "마을 스킨",
+            "마을 설정"
+          ]
+        },
+        {
+          "major": "도감",
+          "sub": [
+            "기벽",
+            "질병",
+            "장신구",
+            "스킬",
+            "버프 / 디버프",
+            "효과",
+            "영웅의 기상 / 절망",
+            "아이템",
+            "나레이션",
+            "일지",
+            "사운드 / 영상",
+            "설정"
+          ]
+        },
+        {
+          "major": "도구",
+          "sub": [
+            "번역 도구",
+            "모드 관리",
+            "모드 생성",
+            "내보내기"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "categories": [
+        {
+          "major": "데이터 파일",
+          "sub": [
+            "기본 게임",
+            "로컬 모드",
+            "Steam Workshop Mods",
+            "사용자 커스텀 모드",
+            "Workspace Copy",
+            "모드 내보내기"
+          ]
+        },
+        {
+          "major": "즐겨찾기",
+          "sub": []
+        },
+        {
+          "major": "영웅",
+          "sub": [
+            "영웅 목록",
+            "영웅 뷰어",
+            "영웅 구성",
+            "영웅 도감",
+            "영웅 스킨",
+            "영웅 설정"
+          ]
+        },
+        {
+          "major": "몬스터",
+          "sub": [
+            "몬스터 목록",
+            "몬스터 뷰어",
+            "몬스터 구성",
+            "몬스터 도감",
+            "몬스터 스킨",
+            "몬스터 설정"
+          ]
+        },
+        {
+          "major": "골동품",
+          "sub": [
+            "골동품 목록",
+            "골동품 뷰어",
+            "골동품 도감",
+            "골동품 스킨",
+            "골동품 설정"
+          ]
+        },
+        {
+          "major": "던전",
+          "sub": [
+            "던전 목록",
+            "던전 뷰어",
+            "던전 구성",
+            "던전 도감",
+            "던전 스킨",
+            "던전 설정"
+          ]
+        },
+        {
+          "major": "마을",
+          "sub": [
+            "마을 모습",
+            "마을 뷰어",
+            "마을 구성",
+            "마을 도감",
+            "마을 스킨",
+            "마을 설정"
+          ]
+        },
+        {
+          "major": "도감",
+          "sub": [
+            "기벽 / 질병",
+            "버프 / 디버프",
+            "장신구",
+            "아이템 / 자원",
+            "효과 / 효과검색기",
+            "영웅의 기상 / 절망",
+            "일지",
+            "원본 데이터 조회",
+            "설정"
+          ]
+        },
+        {
+          "major": "도구",
+          "sub": [
+            "모드 관리",
+            "모드 생성",
+            "내보내기",
+            "리포트",
+            "자원 관리자"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "categories": [
+        {
+          "major": "데이터 파일",
+          "sub": [
+            "기본 게임",
+            "로컬 모드",
+            "Steam Workshop Mods",
+            "사용자 커스텀 모드",
+            "Workspace Copy",
+            "모드 내보내기"
+          ]
+        },
+        {
+          "major": "즐겨찾기",
+          "sub": []
+        },
+        {
+          "major": "영웅",
+          "sub": [
+            "영웅 목록",
+            "영웅 뷰어",
+            "영웅 구성",
+            "영웅 도감",
+            "영웅 스킨",
+            "영웅 설정"
+          ]
+        },
+        {
+          "major": "몬스터",
+          "sub": [
+            "몬스터 목록",
+            "몬스터 뷰어",
+            "몬스터 구성",
+            "몬스터 도감",
+            "몬스터 스킨",
+            "몬스터 설정"
+          ]
+        },
+        {
+          "major": "골동품",
+          "sub": [
+            "골동품 목록",
+            "골동품 뷰어",
+            "골동품 도감",
+            "골동품 스킨",
+            "골동품 설정"
+          ]
+        },
+        {
+          "major": "던전",
+          "sub": [
+            "던전 목록",
+            "던전 뷰어",
+            "던전 구성",
+            "던전 도감",
+            "던전 스킨",
+            "던전 설정"
+          ]
+        },
+        {
+          "major": "마을",
+          "sub": [
+            "마을 모습",
+            "마을 뷰어",
+            "마을 구성",
+            "마을 도감",
+            "마을 스킨",
+            "마을 설정"
+          ]
+        },
+        {
+          "major": "도감",
+          "sub": [
+            "기벽 / 질병",
+            "버프 / 디버프",
+            "장신구",
+            "아이템 / 자원",
+            "효과 / 효과검색기",
+            "영웅의 기상 / 절망",
+            "일지",
+            "원본 데이터 조회",
+            "설정"
+          ]
+        },
+        {
+          "major": "분석 및 연구",
+          "sub": [
+            "데이터 관계 탐색기",
+            "게임 시스템 탐색기",
+            "전투 시뮬레이션",
+            "밸런스 분석",
+            "성능 분석 및 최적화",
+            "리포트"
+          ]
+        },
+        {
+          "major": "도구",
+          "sub": [
+            "모드 관리",
+            "모드 생성",
+            "일괄 조정 및 자동화",
+            "내보내기",
+            "자원 관리자"
+          ]
+        }
+      ]
+    }
+  ],
+  "current_menu_bindings": [
+    {
+      "version": "V1",
+      "major": "데이터 파일",
+      "label": "기본 게임",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V1:0:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "데이터 파일",
+      "label": "로컬 모드",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V1:0:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "데이터 파일",
+      "label": "Steam Workshop Mods",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V1:0:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "데이터 파일",
+      "label": "사용자 커스텀 모드",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V1:0:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "데이터 파일",
+      "label": "Workspace Copy",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V1:0:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "데이터 파일",
+      "label": "모드 내보내기",
+      "binding_family": "MOD_EXPORT",
+      "prior_design_key": "V1:0:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "영웅",
+      "label": "영웅 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:2:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "영웅",
+      "label": "영웅 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:2:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "영웅",
+      "label": "영웅 구성",
+      "binding_family": "BUILD",
+      "prior_design_key": "V1:2:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "영웅",
+      "label": "영웅 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:2:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "영웅",
+      "label": "영웅 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V1:2:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "영웅",
+      "label": "영웅 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V1:2:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "몬스터",
+      "label": "몬스터 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:3:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "몬스터",
+      "label": "몬스터 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:3:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "몬스터",
+      "label": "몬스터 구성",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:3:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "몬스터",
+      "label": "몬스터 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:3:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "몬스터",
+      "label": "몬스터 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V1:3:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "몬스터",
+      "label": "몬스터 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V1:3:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "골동품",
+      "label": "골동품 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:4:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "골동품",
+      "label": "골동품 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:4:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "골동품",
+      "label": "골동품 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:4:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "골동품",
+      "label": "골동품 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V1:4:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "골동품",
+      "label": "골동품 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V1:4:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "던전",
+      "label": "던전 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:5:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "던전",
+      "label": "던전 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:5:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "던전",
+      "label": "던전 구성",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:5:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "던전",
+      "label": "던전 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:5:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "던전",
+      "label": "던전 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V1:5:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "던전",
+      "label": "던전 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V1:5:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "마을",
+      "label": "마을 모습",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:6:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "마을",
+      "label": "마을 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:6:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "마을",
+      "label": "마을 구성",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:6:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "마을",
+      "label": "마을 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:6:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "마을",
+      "label": "마을 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V1:6:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "마을",
+      "label": "마을 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V1:6:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "기벽",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:7:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "질병",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:7:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "장신구",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:7:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "스킬",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:7:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "버프 / 디버프",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:7:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "효과",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:7:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "영웅의 기상 / 절망",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:7:6",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "아이템",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:7:7",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "나레이션",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:7:8",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "일지",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:7:9",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "사운드 / 영상",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V1:7:10",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도감",
+      "label": "설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V1:7:11",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도구",
+      "label": "번역 도구",
+      "binding_family": "TRANSLATION",
+      "prior_design_key": "V1:8:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도구",
+      "label": "모드 관리",
+      "binding_family": "MOD_MANAGER",
+      "prior_design_key": "V1:8:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도구",
+      "label": "모드 생성",
+      "binding_family": "MOD_CREATION",
+      "prior_design_key": "V1:8:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V1",
+      "major": "도구",
+      "label": "내보내기",
+      "binding_family": "DOCUMENT",
+      "prior_design_key": "V1:8:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "데이터 파일",
+      "label": "기본 게임",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V2:0:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "데이터 파일",
+      "label": "로컬 모드",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V2:0:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "데이터 파일",
+      "label": "Steam Workshop Mods",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V2:0:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "데이터 파일",
+      "label": "사용자 커스텀 모드",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V2:0:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "데이터 파일",
+      "label": "Workspace Copy",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V2:0:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "데이터 파일",
+      "label": "모드 내보내기",
+      "binding_family": "MOD_EXPORT",
+      "prior_design_key": "V2:0:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "영웅",
+      "label": "영웅 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:2:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "영웅",
+      "label": "영웅 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:2:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "영웅",
+      "label": "영웅 구성",
+      "binding_family": "BUILD",
+      "prior_design_key": "V2:2:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "영웅",
+      "label": "영웅 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:2:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "영웅",
+      "label": "영웅 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V2:2:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "영웅",
+      "label": "영웅 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V2:2:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "몬스터",
+      "label": "몬스터 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:3:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "몬스터",
+      "label": "몬스터 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:3:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "몬스터",
+      "label": "몬스터 구성",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:3:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "몬스터",
+      "label": "몬스터 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:3:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "몬스터",
+      "label": "몬스터 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V2:3:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "몬스터",
+      "label": "몬스터 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V2:3:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "골동품",
+      "label": "골동품 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:4:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "골동품",
+      "label": "골동품 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:4:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "골동품",
+      "label": "골동품 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:4:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "골동품",
+      "label": "골동품 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V2:4:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "골동품",
+      "label": "골동품 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V2:4:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "던전",
+      "label": "던전 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:5:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "던전",
+      "label": "던전 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:5:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "던전",
+      "label": "던전 구성",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:5:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "던전",
+      "label": "던전 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:5:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "던전",
+      "label": "던전 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V2:5:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "던전",
+      "label": "던전 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V2:5:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "마을",
+      "label": "마을 모습",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:6:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "마을",
+      "label": "마을 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:6:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "마을",
+      "label": "마을 구성",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:6:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "마을",
+      "label": "마을 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:6:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "마을",
+      "label": "마을 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V2:6:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "마을",
+      "label": "마을 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V2:6:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도감",
+      "label": "기벽 / 질병",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:7:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도감",
+      "label": "버프 / 디버프",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:7:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도감",
+      "label": "장신구",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:7:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도감",
+      "label": "아이템 / 자원",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:7:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도감",
+      "label": "효과 / 효과검색기",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:7:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도감",
+      "label": "영웅의 기상 / 절망",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:7:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도감",
+      "label": "일지",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:7:6",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도감",
+      "label": "원본 데이터 조회",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V2:7:7",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도감",
+      "label": "설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V2:7:8",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도구",
+      "label": "모드 관리",
+      "binding_family": "MOD_MANAGER",
+      "prior_design_key": "V2:8:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도구",
+      "label": "모드 생성",
+      "binding_family": "MOD_CREATION",
+      "prior_design_key": "V2:8:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도구",
+      "label": "내보내기",
+      "binding_family": "DOCUMENT",
+      "prior_design_key": "V2:8:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도구",
+      "label": "리포트",
+      "binding_family": "REPORT",
+      "prior_design_key": "V2:8:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V2",
+      "major": "도구",
+      "label": "자원 관리자",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V2:8:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "데이터 파일",
+      "label": "기본 게임",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V3:0:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "데이터 파일",
+      "label": "로컬 모드",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V3:0:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "데이터 파일",
+      "label": "Steam Workshop Mods",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V3:0:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "데이터 파일",
+      "label": "사용자 커스텀 모드",
+      "binding_family": "SOURCE",
+      "prior_design_key": "V3:0:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "데이터 파일",
+      "label": "Workspace Copy",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V3:0:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "데이터 파일",
+      "label": "모드 내보내기",
+      "binding_family": "MOD_EXPORT",
+      "prior_design_key": "V3:0:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "영웅",
+      "label": "영웅 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:2:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "영웅",
+      "label": "영웅 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:2:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "영웅",
+      "label": "영웅 구성",
+      "binding_family": "BUILD",
+      "prior_design_key": "V3:2:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "영웅",
+      "label": "영웅 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:2:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "영웅",
+      "label": "영웅 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V3:2:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "영웅",
+      "label": "영웅 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V3:2:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "몬스터",
+      "label": "몬스터 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:3:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "몬스터",
+      "label": "몬스터 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:3:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "몬스터",
+      "label": "몬스터 구성",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:3:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "몬스터",
+      "label": "몬스터 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:3:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "몬스터",
+      "label": "몬스터 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V3:3:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "몬스터",
+      "label": "몬스터 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V3:3:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "골동품",
+      "label": "골동품 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:4:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "골동품",
+      "label": "골동품 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:4:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "골동품",
+      "label": "골동품 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:4:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "골동품",
+      "label": "골동품 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V3:4:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "골동품",
+      "label": "골동품 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V3:4:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "던전",
+      "label": "던전 목록",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:5:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "던전",
+      "label": "던전 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:5:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "던전",
+      "label": "던전 구성",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:5:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "던전",
+      "label": "던전 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:5:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "던전",
+      "label": "던전 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V3:5:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "던전",
+      "label": "던전 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V3:5:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "마을",
+      "label": "마을 모습",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:6:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "마을",
+      "label": "마을 뷰어",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:6:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "마을",
+      "label": "마을 구성",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:6:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "마을",
+      "label": "마을 도감",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:6:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "마을",
+      "label": "마을 스킨",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V3:6:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "마을",
+      "label": "마을 설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V3:6:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도감",
+      "label": "기벽 / 질병",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:7:0",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도감",
+      "label": "버프 / 디버프",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:7:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도감",
+      "label": "장신구",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:7:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도감",
+      "label": "아이템 / 자원",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:7:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도감",
+      "label": "효과 / 효과검색기",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:7:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도감",
+      "label": "영웅의 기상 / 절망",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:7:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도감",
+      "label": "일지",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:7:6",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도감",
+      "label": "원본 데이터 조회",
+      "binding_family": "VIEWER",
+      "prior_design_key": "V3:7:7",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도감",
+      "label": "설정",
+      "binding_family": "EDITOR",
+      "prior_design_key": "V3:7:8",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "분석 및 연구",
+      "label": "데이터 관계 탐색기",
+      "binding_family": "ANALYSIS",
+      "prior_design_key": "V3:8:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "분석 및 연구",
+      "label": "게임 시스템 탐색기",
+      "binding_family": "ANALYSIS",
+      "prior_design_key": "V3:8:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "분석 및 연구",
+      "label": "전투 시뮬레이션",
+      "binding_family": "ANALYSIS",
+      "prior_design_key": "V3:8:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "분석 및 연구",
+      "label": "밸런스 분석",
+      "binding_family": "ANALYSIS",
+      "prior_design_key": "V3:8:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "분석 및 연구",
+      "label": "성능 분석 및 최적화",
+      "binding_family": "ANALYSIS",
+      "prior_design_key": "V3:8:6",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "분석 및 연구",
+      "label": "리포트",
+      "binding_family": "REPORT",
+      "prior_design_key": "V3:9:5",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도구",
+      "label": "모드 관리",
+      "binding_family": "MOD_MANAGER",
+      "prior_design_key": "V3:9:1",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도구",
+      "label": "모드 생성",
+      "binding_family": "MOD_CREATION",
+      "prior_design_key": "V3:9:2",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도구",
+      "label": "일괄 조정 및 자동화",
+      "binding_family": "BATCH",
+      "prior_design_key": "V3:9:3",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도구",
+      "label": "내보내기",
+      "binding_family": "DOCUMENT",
+      "prior_design_key": "V3:9:4",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    },
+    {
+      "version": "V3",
+      "major": "도구",
+      "label": "자원 관리자",
+      "binding_family": "RESOURCE",
+      "prior_design_key": "V3:9:6",
+      "route_id": null,
+      "status": "LOGICAL_BINDING_ONLY"
+    }
+  ],
+  "limits": [
+    "Historical 507 reference/159 menu counts remain immutable; current 513 references and 155 menu occurrences derived from approved overlays; V3 EXT six IDs belong to NAV group, physical ownership and new edges not approved.",
+    "All rows are logical reference mappings not actual implementation or persisted routes; no actual AST/DI/dispatch/game/Windows test. Source page, origin, destination, NM ID compared for NAV; no new formal IDs."
+  ]
+}

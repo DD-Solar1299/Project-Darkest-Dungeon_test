@@ -1,0 +1,201 @@
+{
+  "document_id": "INV-FIX-17_V1_E03-1_Hero_Codex_Approved_Clause_Pins",
+  "date_kst": "2026-12-06",
+  "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+  "source_page": "https://app.notion.com/p/42ac68f5db4c818eb386e7b42c009ae7",
+  "source_version": "v1.0",
+  "source_status": "Confirmed",
+  "approval_summary": "2026-12-02 사용자 REV-01\\~09 및 기능별 우선순위 승인. Specify 확정, 기술 검증 및 상세 설계 Plan 인계.",
+  "approved_scope": "V1 Hero Codex, not top-level V2 Codex",
+  "approval_and_overlays": [
+    "## 2026-12-06 — HD-U01/U02 A안 사용자 승인 (현행)",
+    "HD-U01/U02 사용자 승인 A안: A11/I11 앱 내부 만화 및 사용자 등록 관계의 제한 저장 책임 확대. 도감 조회, 설정 등록·수정·삭제, 만화 교체·순서 관리. 외부 경로 참조/자동 관계 생성 금지, 공식 원본 불변. 기존 우선순위 P1 및 HD-U04 P2 동일 등록 관계 참조 유지. 정확 저장 구조/파일 형식/매칭/권한·삭제 복구는 07-08 및 기술 검증. 기존 요구사항/AC 변경 없음.",
+    "사용자 승인 원문: “A안 승인. HD-U01/U02의 A11/I11 제한 책임 확장을 기존 문서에 반영하고 다음 작업 진행해.” <mention url=\"https://app.notion.com/p/42ec68f5db4c8182b30bc3cbf1b9e25d\">PLAN-07 — 영웅 상세 설계 작업 계획</mention> 결정 기록. 제품 AC/TV NOT\\_RUN, 7 위험 OPEN, 기존 ID·버전·승인 이력 보존. 실제 쓰기/실행 승인 아님.",
+    "HD-U02 사용자 관계 관리 기능은 영웅 설정 담당으로 권장 처리 확정. 영웅 도감 읽기 전용, 등록·수정·삭제는 사용자 관계만 대상으로 하며 공식 원본 불변. 구체 UI 위치 Plan. 기존 HD 우선순위 유지.",
+    "2026-12-02 기능 명세 및 우선순위 사용자 승인 완료. 기술 검증 항목은 Plan으로 인계한다. 구현 완료와 별개.",
+    "사용자 승인: REV-01\\~09 및 기능별 우선순위. HD-008 후보의 도감 직접 편집은 제외하며 사용자 관계 관리 기능의 담당 화면은 Plan에서 결정한다. HC-C01\\~04 및 HC-C10 결정은 현행 명세에 통합한다.",
+    "| HD-U03, HD-U04, SM-010은 P2 확정. P1 더보기는 기본 관련 데이터 참조로 제공하고 전용/관련 분류 확장은 P2에서 구현한다. SM-010은 구성의 동일 요구사항을 참조하는 연동이며 독립 중복 구현하지 않는다. 모든 AC 미검증. 기술 검증 및 상세 설계는 Plan 인계. |  |",
+    "| AC-REM-GAP-013 | 등록 관계의 관련 영웅과 일지·콘텐츠에 실제 근거가 있으면 Source/RecordRef로 직접 이동하고 원래 선택·조회 상태를 복원한다. | 미등록 관계 자동 생성 금지; 미구현 목적지는 안내·문맥 유지; 동일 ID 타 출처 오이동 금지 |"
+  ],
+  "pins": [
+    {
+      "id": "HD-001",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/6/records/0"
+      },
+      "priority": "P0",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HD-002",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/6/records/1"
+      },
+      "priority": "P0",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HD-003",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/6/records/2"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HD-004",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/6/records/3"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HD-005",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/6/records/4"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HD-006",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/6/records/5"
+      },
+      "priority": "P0",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HD-007",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/6/records/6"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HD-U01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/6/records/7"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HD-U02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/6/records/8"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HD-U03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/6/records/9"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HD-U04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/6/records/10"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "shared_reference": {
+    "id": "SM-010",
+    "existing_formal_revision": "R001",
+    "source": "Hero Build",
+    "source_commit": "ceaeec6e16df12139213d3dfb9b3904b48cd3e6f",
+    "source_blob": "5ff10ac2eb7fa1a990cf76830293c6d9bddc9a0a",
+    "policy": "Reference only; no second formal revision or independent implementation"
+  },
+  "excluded": [
+    "HD-008 historical candidate excluded",
+    "HERO common crosswalk not approved here"
+  ],
+  "counts": {
+    "new": 11,
+    "cumulative": 97,
+    "V1": 73,
+    "V2": 24,
+    "priority": {
+      "P0": 3,
+      "P1": 6,
+      "P2": 2
+    }
+  },
+  "execution": "NOT_RUN",
+  "remaining": "BL-R04 PARTIAL; source/approval reconciliation continues. No actual write, scope change, new implementation or test."
+}

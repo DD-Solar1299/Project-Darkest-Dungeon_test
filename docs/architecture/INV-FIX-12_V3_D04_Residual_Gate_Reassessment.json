@@ -1,0 +1,145 @@
+{
+  "document_id": "INV-FIX-12",
+  "phase": "D-04",
+  "version": "R001-REVIEW",
+  "date_kst": "2026-12-06",
+  "status": "REASSESSMENT_COMPLETE_WITH_OPEN_GATES",
+  "user_direction": {
+    "date": "2026-12-06",
+    "decision": "Proceed assuming historical supplement is absent; no further recovery search required for continuation.",
+    "scope": "Workflow exception only; not closure, equivalence, formal baseline approval or product acceptance.",
+    "historical_issues": {
+      "verified": 0,
+      "closed": 0,
+      "unverified": 82
+    },
+    "reopen": "Only if original becomes available or user requests recovery; do not fabricate issues."
+  },
+  "source_blobs": {
+    "INV-PLAN-09_V3_Baseline_Manifest_RC2.json": "8bc11a8c962221c96881e27867a8532cb6075cf7",
+    "INV-PLAN-08_V3_AC-TV_ChangeSet_RC2.json": "a86f40666f08d60f691fd712f56e9b6c8424cb15",
+    "PLAN-01-INTEGRATED-REQUIREMENT-INVENTORY.md": "09d6fba353bbe1d2b361c5217b858ba6117b2adf",
+    "INV-FIX-04-05_V3_COM_Review_Revision.json": "713fb66ca769c06855520737449ed34760ed3380",
+    "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json": "e6a00a6ceaa8c6e880fc4406b8e261cc09ac305f",
+    "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json": "13be67f042ffd168746e9f0bc6267b2483cf5dae",
+    "INV-FIX-06-12_V3_CS_BA_Review_Revision.json": "457f647abe202e386c7b70b322a05db403177748",
+    "INV-FIX-06-12_V3_AMM_Review_Revision.json": "d2d5dedcf5f4a73df7cb453d7c60ae01a27c4630",
+    "INV-FIX-06-12_V3_BAA_Review_Revision.json": "18c61b08b11e925624ea98a08b5eb91aaa7c6f45",
+    "INV-FIX-06-12_V3_AL_Review_Revision.json": "79c7c6fb231f9555334f0dcbb0d57076c7026d01",
+    "INV-FIX-06-12_V3_PH_Review_Revision.json": "0440913800d1f312da7f8c8120f4e3cbe2504ec3",
+    "INV-FIX-06-12_V3_PERF_Review_Revision.json": "5e2909feca25f127c7bacc6ac03699a5cf3fa928",
+    "INV-FIX-06-12_V3_NAV_Review_Revision.json": "6c4dc8f97c174ee102b3121290877dd054b95137",
+    "INV-FIX-12_V3_D03_Source_Recovery_Check.json": "4ae510a737e79f73f2fca918a2cf9627d7c69300",
+    "INV-FIX-12_V3_Cross_Domain_Audit_Review.json": "4ac5420978c13a1dc9f13e5794b77c8c0eea7730",
+    "INV-FIX-12_V3_Predecessor_Semantic_Review.json": "7b1784ee6a26a5dbcc104d383521c6e244680499",
+    "INV-FIX-12_V3_Targeted_Relation_Remediation.json": "7f1960728849d5ba30c76c6552317c44f1c4b553"
+  },
+  "checks": {
+    "requirement": {
+      "count": 259,
+      "unique": 259,
+      "missing_ids": [],
+      "extra_ids": [],
+      "missing_definition": [],
+      "review_revision": {
+        "R001": 193,
+        "R002": 66
+      },
+      "canonical_revision_null": 259
+    },
+    "ac": {
+      "count": 359,
+      "unique": 359,
+      "missing_ids": [],
+      "extra_ids": [],
+      "missing_contract": [],
+      "changed_original_condition": [],
+      "not_run": 359
+    },
+    "tv": {
+      "count": 136,
+      "unique": 136,
+      "missing_ids": [],
+      "extra_ids": [],
+      "missing_contract": [],
+      "not_run": 136,
+      "deferred": [
+        "V3-PH-TV15"
+      ]
+    },
+    "priorities": {
+      "P0": 121,
+      "P1": 129,
+      "P2": 9,
+      "COM": {
+        "P0": 8,
+        "P1": 5
+      },
+      "subscope_overrides": [
+        "V3-MA-012",
+        "V3-MTL-006",
+        "V3-CS-017"
+      ]
+    },
+    "v2_refs": {
+      "pending_requirement_or_reference_ids": 54,
+      "template_refs": 5,
+      "linked_inventory_rows": 59,
+      "missing_ids": []
+    },
+    "predecessor": {
+      "reviewed": 433,
+      "targeted": 18,
+      "individual_originals_insufficient": 16,
+      "confirmed_equivalence": 0,
+      "merged_ids": 0
+    }
+  },
+  "gates": [
+    {
+      "id": "BL-R01",
+      "status": "REVIEW_DEFINITIONS_COMPLETE_CANONICAL_PIN_OPEN",
+      "blocking": "FULL_DETAILED_BASELINE_CONFIRMATION",
+      "remaining": "259 formal revisions null; explicit canonical rewrite/approval and revision pin needed."
+    },
+    {
+      "id": "BL-R02",
+      "status": "WORKING_PRIORITY_ASSIGNED_HISTORICAL_SOURCE_UNVERIFIED",
+      "blocking": "PRIORITY_ASSIGNMENT_NOT_SCOPE",
+      "remaining": "Do not claim recovery of historic COM priorities; preserve CL-V3-07 subpriorities."
+    },
+    {
+      "id": "BL-R03",
+      "status": "REVIEW_CONTRACTS_COMPLETE_NOT_APPROVED_OR_TESTED",
+      "blocking": "FULL_DETAILED_BASELINE_CONFIRMATION",
+      "remaining": "Formal detailed approval and source correspondence; execution separate."
+    },
+    {
+      "id": "BL-R04",
+      "status": "PARTIAL_59_REFERENCES_LINKED",
+      "blocking": "FULL_MASTER_INVENTORY_SYNC_CLAIM",
+      "remaining": "V1/V2 frozen clause-level revisions and detailed V2 definitions remain."
+    },
+    {
+      "id": "BL-R05",
+      "status": "PARTIAL_HISTORICAL_SOURCE_EXCEPTION_CONTINUE",
+      "blocking": "FINAL_MERGE_ASSERTION",
+      "remaining": "Historical 82 not verified; do not equate XREV or predecessor review to historical closure; independent design proceeds."
+    },
+    {
+      "id": "BL-R06",
+      "status": "OPEN_SEPARATE_TECHNICAL_VERIFICATION",
+      "blocking": "AFFECTED_FEATURE_ACCEPTANCE_AND_APPLY_EXPORT",
+      "remaining": "7 technical risk categories and rights; actual Windows/DD1 tests NOT_RUN."
+    },
+    {
+      "id": "BL-R07",
+      "status": "PARTIAL_D05_PENDING",
+      "blocking": "SYNC_COMPLETION",
+      "remaining": "Current Notion/GitHub comparison and pinned sync record; inventory historical status differs from Notion."
+    }
+  ],
+  "next": "D-05 compare and synchronize latest management records without rewriting historical RC2; D-06 review decision gate; no repeat recovery search unless source appears.",
+  "execution": "NOT_RUN",
+  "preservation": "No changes to RC2 or V1/V2 or program code; original read only, approved WorkspaceService changes only, export separate."
+}

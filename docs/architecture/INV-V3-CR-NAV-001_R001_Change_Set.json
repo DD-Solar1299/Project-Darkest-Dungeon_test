@@ -1,0 +1,147 @@
+{
+  "change_id": "CR-V3-NAV-001",
+  "revision": "R001",
+  "date": "2026-12-07 KST",
+  "decision": "USER_REQUESTED_V3_REORGANIZATION_AND_COMBAT_INTEGRATION",
+  "scope": "V3 and later; preserve V1/V2 frozen scope, all existing IDs/priorities, original clauses and earlier evidence. No V4 new feature changes.",
+  "baseline": {
+    "before": [
+      10,
+      57
+    ],
+    "after": [
+      10,
+      55
+    ],
+    "analysis_before": 7,
+    "analysis_after": 6,
+    "tools_before": 6,
+    "tools_after": 5,
+    "counts_v1": [
+      9,
+      51
+    ],
+    "counts_v2": [
+      9,
+      49
+    ],
+    "req_ac_tv": [
+      259,
+      359,
+      136
+    ],
+    "new_formal_ids": 0,
+    "verification": "NOT_RUN",
+    "risk": "OPEN"
+  },
+  "menu": {
+    "analysis": [
+      "데이터 관계 탐색기",
+      "게임 시스템 탐색기",
+      "전투 시뮬레이션",
+      "밸런스 분석",
+      "성능 분석 및 최적화",
+      "리포트"
+    ],
+    "tools": [
+      "모드 관리",
+      "모드 생성",
+      "일괄 조정 및 자동화",
+      "내보내기",
+      "자원 관리자"
+    ],
+    "settings": "상단 툴바 설정 유지; 대분류 신설 금지",
+    "hero": "기존 소분류 유지; V3부터 전투 관련 UI/계산 전담을 CS로 이전, 구성·정보 조회 유지; 문맥 이동 허용",
+    "report": "V2 위치 유지, V3부터 리포트 이동(플레이 이력 포함), DocumentExportService/내보내기 유지",
+    "inheritance": "V4~V6의 V3 계승 참조를 갱신; V4~V6 실제 메뉴 수/Route 미승인"
+  },
+  "changes": [
+    {
+      "id": "C01",
+      "refs": [
+        "V3-MA-001~013",
+        "V3-AMM-001~024",
+        "V3-NAV-002/003/006/007/008/009"
+      ],
+      "decision": "모드 분석기 독립 소분류 제거, 13개 요구사항 보존. 모드 관리: 구성·변경점·의존성·충돌·호환성·업데이트/로드 순서 분석. 모드 생성: 구현 방식·특수 기능·기법 분류·유사 구현·미인식 데이터·자동 탐색·연구 결과 등록/연계. 공통 엔진/결과 재사용; MA-011 요약은 각 담당 화면 및 리포트 연계. 공식 매니저는 검증된 호환/연동, 내부 계획·외부 적용·실제 게임 로드 분리. 복제/무단 적용 금지.",
+      "ac": "기존 MA 13개 모두 접근 가능한 담당 기능/문맥과 연결; MA-002 Added/Modified/Removed/Replaced/Referenced/Unchanged/Unknown 및 근거, MA-012 세분 우선순위 유지. 중복 엔진 금지."
+    },
+    {
+      "id": "C02",
+      "refs": [
+        "V3-MTL-001~016",
+        "V3-NAV-002/003/006/007",
+        "CR-V2-RES-001 R005"
+      ],
+      "decision": "모딩 기법 도감 독립 연구 소분류 제거; 도구 > 모드 생성 내부 대표 진입점. 제작자 가이드와 별도 목적(기법/검증/근거/권리 관리), 상호 문맥 연결. R005의 연구 독립 메뉴 위치만 V3 이후 대체, 제작자 가이드 및 권리 정책 보존.",
+      "ac": "16개 MTL 요구사항과 28 AC/10 TV, 기법 ID/revision/검증/권리/Import/Export 보존. 가이드와 도감 중복 데이터 관리 금지."
+    },
+    {
+      "id": "C03",
+      "refs": [
+        "V3-NAV-002/003/006/007/008/009",
+        "RPT-01~26",
+        "V3-PH-001~026"
+      ],
+      "decision": "리포트(플레이 이력 포함) V3부터 분석 및 연구로 이동. V2 도구 > 리포트 유지. 집계/비교/통계/시각화 담당, Viewer 및 도구 직접 출력 유지, 내보내기 및 Custom Mod Export 분리.",
+      "ac": "기존 8개 리포트 유형, Save RO·수동 갱신/챌린지 조건부, 기존 DocumentExportService, 출처/revision/분모/권한 유지."
+    },
+    {
+      "id": "C04",
+      "refs": [
+        "V3-PERF-001~024",
+        "V3-AMM-009",
+        "V3-NAV-006/007"
+      ],
+      "decision": "프로그램 성능 분석 및 최적화는 분석 및 연구 유지(별도 설정 대분류 금지). 모드 용량/구조/중복·미사용 후보 및 실제 게임 성능(PERF-015~018) 사용자 진입점은 모드 관리, 최적화 제안/벤치마크/이력은 공통 분석 및 리포트 문맥 연계. 로드 순서 최적화는 AMM. 공식 매니저의 실제 지원은 검증 후 연동.",
+      "ac": "PERF 24개 전부 보존; 프로그램 측정/정적 모드 분석/실제 게임 측정 구분. PERF-018 P2 및 기술/권한 게이트, 미사용 후보 자동 삭제 금지."
+    },
+    {
+      "id": "C05",
+      "refs": [
+        "V3-CS-002/004/005/006/007/022",
+        "HV-RANGE-001~003",
+        "HV-RESULT-001/002",
+        "HV-PARTY-001",
+        "HB-001/002/006/009/010"
+      ],
+      "decision": "V3부터 영웅 뷰어의 독립 전투 확장 화면 제거; 전투 시뮬레이션이 스킬 사용/대상 위치 표시·유효 대상 판정·피해/회복·잔여 HP·파티 배치/이름 판정 및 전투 실행을 전담. 영웅 뷰어 정보/애니메이션/관련 데이터 링크, 영웅 구성 가상 설정 및 능력치 계산은 유지. V1/V2 기존 기능은 변경하지 않고 V3 이전/호환으로 처리.",
+      "ac": "HV-RANGE/HV-RESULT/HV-PARTY의 기존 수락 조건 유실 없이 V3 CS 연결. 기존 영웅 구성의 스킬 원본 정보 조회 및 구성 입력은 유지, 전투 범위 UI/판정 독립 중복 금지. CS-017 단계별 지원 유지."
+    },
+    {
+      "id": "C06",
+      "refs": [
+        "V3-CS-001/002/003/004/005/006/007/022",
+        "V3-CS-AC02/03/04/05/06/07",
+        "SDD-V2-MON-ENCOUNTER-001",
+        "MON-004/005",
+        "HB-006/009/010"
+      ],
+      "decision": "전투 시뮬레이션에서 영웅 구성 및 몬스터 구성의 선택 데이터를 가져와 각 1~4열에 배치. 원본/모드/사용자 가상 구성 및 임시 구성 선택, 동일 클래스/개체·출처·revision 구분, 몬스터 점유 크기·출현/조건 정보 및 관련 정의 연결. 기존 몬스터 구성은 출현 조회 및 던전 편집 책임 유지; 전투용 가상 상태는 CS 소유. 전투 변경은 입력 구성/Save/원본에 역전파 금지. 기본 대상은 방어력(PROT) 0%인 시뮬레이션 전용 허수아비로 채택(사용자의 허수아비 또는 스켈레톤 제안 중 권장 기본값). 스켈레톤은 실제 데이터 확인 후 선택 프리셋 후보.",
+      "ac": "영웅/몬스터 구성 선택→출처/revision 및 능력치/스킬/상태/점유 전달→유효 배치·범위 판정→가상 실행→입력 불변. PROT 0% 허수아비 식별 및 원본 몬스터와 분리. 누락/지원 불명/오래된 revision 표시. 피해와 회복 독립 검증. HP 무제한/유한, DODGE/저항 0, 무행동, 1칸, 편집/초기화 세부는 Plan 후보(검증 전 확정하지 않음)."
+    }
+  ],
+  "gates": [
+    "기존 259 REQ/359 AC/136 TV 및 P0/P1/P2 보존; 보완 수락 조건은 CR 내부 조건으로 기록, 신규 정식 REQ/AC/TV ID 발급 없음",
+    "V3-NAV-001~016/AC/TV01/02/04/05/07/08/10 및 CS 관련 AC/TV 영향 검수, 기존 Route/Favorite/Pin/복귀 이관 및 구버전 참조 유지",
+    "MP-06 UI/UX, MP-05 서비스 소유/DTO, MP-07 Workspace, MP-09 기술 검증 및 V4~V6 NAV 상속 영향 검토; 세부 Route·DTO·fixture·실제 구현은 Plan/Verify",
+    "원본 4종/Save RO; WorkspaceService 단일 변경, 명시적 Validation/Export, 공식 매니저 외부 설정은 검증/승인/백업/복구",
+    "7 기술 위험/RIGHTS OPEN, 제품 NOT_RUN, 역사 예외 82/16 보존, V1 우선, V3 실제 Plan/구현 별도 승인"
+  ],
+  "sources": {
+    "baseline": "https://app.notion.com/p/42ec68f5db4c81608d32f62b200981b0",
+    "nav": "https://app.notion.com/p/42ec68f5db4c8129ae7bdd2addd4d5ce",
+    "cs": "https://app.notion.com/p/42ec68f5db4c819882f8fa338fd9202c",
+    "ma": "https://app.notion.com/p/42ec68f5db4c813a917dea035fba49a6",
+    "mtl": "https://app.notion.com/p/42ec68f5db4c8157b851f650f28d3dea",
+    "perf": "https://app.notion.com/p/42ec68f5db4c81b5a049d1cdc8275198",
+    "amm": "https://app.notion.com/p/42ec68f5db4c81c0b68ffb20c80eee5e",
+    "report": "https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f",
+    "hero": "https://app.notion.com/p/42ac68f5db4c81e582e3cce7cfaf86bf",
+    "hero_build": "https://app.notion.com/p/42ac68f5db4c810cb520f5f6ea9b738c",
+    "monster": "https://app.notion.com/p/42dc68f5db4c8132ab0dc2cdc64ed0b0",
+    "master_plan": "https://app.notion.com/p/42ec68f5db4c81539054f0075a3a7709",
+    "guide": "https://app.notion.com/p/42ec68f5db4c81fd8f4ad90fe4165673",
+    "v4nav": "https://app.notion.com/p/42ec68f5db4c81d19dc1ea1d6baad862"
+  }
+}

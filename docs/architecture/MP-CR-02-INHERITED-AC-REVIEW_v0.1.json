@@ -1,0 +1,332 @@
+{
+  "document_id": "MP-CR-02-INHERITED-AC-REVIEW",
+  "version": "v0.1",
+  "date_kst": "2026-12-07",
+  "status": "SCOPED_SOURCE_REVIEW_COMPLETE_FULL_V1_V2_AUDIT_OPEN",
+  "v3_map": {
+    "commit": "becf7822ff4b21fea6bd1272b528967d5f60cb7f",
+    "blob": "91d068dce48dc91148890bb4187dcb95d863083b"
+  },
+  "source_extracts": [
+    {
+      "key": "hv",
+      "id": "42ac68f5db4c81e582e3cce7cfaf86bf",
+      "title": "REQ-HERO-VIEWER-001 — 영웅 뷰어 요구사항 — v1.0",
+      "rows": [
+        "| HV-RANGE-001 | 사용 위치 | 선택 스킬의 아군 1\\~4열 중 사용 가능한 위치를 표시한다. |",
+        "| HV-RANGE-002 | 대상 범위 | 공격·회복·지원 대상 위치, 아군·적군·자신·무작위 및 단일·다중 대상 유형을 실제 데이터 기준으로 구분한다. |",
+        "| HV-RANGE-003 | 배치 판정 | 현재 배치에서 스킬 사용 가능 여부 및 유효 대상을 판별한다. 원작 열 표시 방식 참고. |",
+        "| HV-RESULT-001 | 전투 결과 | 영웅 구성의 최종 능력치, 선택 스킬, 대상 몬스터 방어력·HP 등을 연동하여 피해량 및 대상 잔여 HP를 표시한다. |",
+        "| HV-RESULT-002 | 관련 데이터 | Skill, Effect, Monster 바로가기 및 기존 애니메이션 조회 유지. |",
+        "| HV-PARTY-001 | 파티 이름 | 구성된 파티가 DD1 원본 규칙에 일치하면 해당 파티 이름 표시. |",
+        "| HV-RANGE-001\\~003 | Skill 및 배치 | 범위 표시·판정 | 사용 열, 대상 유형·유효 대상 일치 | 미검증 |",
+        "| HV-RESULT-001\\~002 | 구성 스탯·몬스터 | 계산·관련 이동 | 검증된 피해량·잔여 HP 및 링크, 애니메이션 유지 | 미검증 |",
+        "| HV-PARTY-001 | 파티 조합 | 원본 규칙 매칭 | 일치하는 파티 이름 표시 | 미검증 |"
+      ],
+      "status": "CURRENT_NOTION_SOURCE_EXTRACT_NOT_FROZEN_FULL_TRANSCRIPTION"
+    },
+    {
+      "key": "hb",
+      "id": "42ac68f5db4c810cb520f5f6ea9b738c",
+      "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+      "rows": [
+        "| HB-001 | 영웅 ID·출처·레벨·장비 | 기본 스탯 조회 및 레벨·무기·방어구 단계 가상 변경 | Max HP, DMG, Protection, DODGE, SPD, ACC, CRIT, Virtue Chance 및 Stun, Debuff, Move, Blight, Disease, Bleed, Deathblow, Trap 저항력 표시; 레벨·무기·방어구 단계 구분 | P0 |",
+        "| HB-002 | 전투·야영 스킬 및 레벨 | 스킬 선택·레벨 가상 변경 및 조건 조회 | 전투 스킬 사용 가능 아군 1\\~4열, 아군/적군 대상 위치, 단일·다중·자신·무작위 등 실제 대상 유형과 레벨 표시; 야영 스킬은 별도 실제 사용 조건 표시 | P0 |",
+        "| HB-006 | 기본 스탯 및 가상 구성 | 검증된 조건·효과 기반 계산 | 기본값·최종값 구분, 영웅 뷰어에 최종값·스킬 범위·대상 유형 전달; 미검증 값 명시 | P0 |",
+        "| HB-009 | 기본/사용자/세이브 모드 | 모드 선택 및 슬롯→클래스→캐릭터 선택 | 동일 클래스 복수 캐릭터 Dropdown, 이름·레벨 및 고유 ID 구분; 별도 사이드바 없음 | P0 |",
+        "| HB-010 | 세이브 및 게임/모드 정의 | 읽기 전용 조회·가상 복사 | 이름·ID·클래스·레벨·XP·HP·스트레스·장비·스킬·장신구·기벽·질병·효과·스킨·특수 상태 중 추출 가능한 값; 저장값/계산값 구분, 원본 불변, 뷰어 전달 | P1 |",
+        "| AC-REM-GAP-006 | Save 캐릭터→해당 클래스·출처 정의를 연결하고 저장값·계산값을 구분한다. 관련 RecordRef 링크와 Viewer 최종값 전달을 제공한다. | 누락값 임의 생성 금지; 클래스 불명/파서 실패를 미보유로 단정하지 않음; 원본 Save 불변 |"
+      ],
+      "status": "CURRENT_NOTION_SOURCE_EXTRACT_NOT_FROZEN_FULL_TRANSCRIPTION"
+    },
+    {
+      "key": "loc",
+      "id": "425c68f5db4c81f4918ff2787d216af8",
+      "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+      "rows": [
+        "| LOC-005 | 파일 읽기·생성 | LOC/LOC2/string\\_table.xml | 파싱, 편집, 재생성 | 게임 번역 파일 | P1 |",
+        "| LOC-006 | 번역 편집 | 원문·기존 번역 | 비교·직접 수정 | Workspace 변경 | P1 |",
+        "| LOC-007 | 사용자 번역 자료 | 단어장·어투집·규칙 | 등록·수정·작업별 선택 | 참조 자료 | P1 |",
+        "| LOC-008 | 외부 AI 번역 | 문자열·참조 자료 | JSONL 및 프롬프트 생성, 결과 가져오기 | 번역 후보 | P1 |",
+        "| LOC-009 | 검증 | 원문·번역 후보 | ID·Hash·태그·변수·누락·중복 검사 | 오류 목록·검수 결과 | P1 |",
+        "| LOC-010 | 파일 변환 | XML/LOC2 | 키·Hash 매핑 검증 및 변환 | 대상 형식 | P2 |",
+        "| LOC-011 | 버전 비교·동기화 | 기존/최신 번역 | 신규·변경·동일 분류, 기존 번역 유지 | 최신 번역 후보 | P2 |",
+        "| LOC-012 | 번역 메모리 | 승인된 번역 | 검색·재사용 | 참조 후보 | P2 |",
+        "| LOC-013 | 작업 관리·Export | Workspace | 저장·이력·승인·출력 | LOC/LOC2/XML/Custom Mod | P1 |",
+        "| LOC-014 | 내부 AI API | 모델·키·프롬프트 | 자동 요청·응답 | 번역 후보 | P3, 제안 |",
+        "| LOC-015 | 외부 참조 자료 관리 | 공식 XML 및 사용자 자료 | 독립 경로 등록, 버전별 보관, 활성 버전 선택 | 참조 데이터 | P1 |",
+        "| LOC-016 | 공식 자료 갱신 | 신규 게임 번역 파일 | 가져오기, 검증, 신규·변경·삭제 비교, 인덱스 재생성 | 최신 참조 버전 | P1 |",
+        "| LOC-017 | 백업 및 복구 | 기존 참조 버전 | 이전 버전 보존 및 복원, 실패 시 기존 활성 버전 유지 | 복구된 참조 데이터 | P1 |",
+        "| LOC-018 | XML 자동 생성 | LOC2·언어 정보 | XML 헤더, 언어 블록, Entry 및 CDATA 생성 | Workspace XML | P1 |",
+        "| LOC-019 | XML·LOC2 양방향 매핑 | XML·LOC2 | ID/Hash/문자열 그룹 매핑, 불일치 비교 | 연동 데이터 | P1 |",
+        "| LOC-020 | ID·Hash 복원 | Hash·게임 데이터·참조 XML | 후보 ID 검색 및 검증 | 확인된 ID·미복원 목록 | P1 |",
+        "| LOC-021 | 통합 번역 검색 | 작업 범위 전체 파일 | ID·원문·부분 용어·유사 문자열 검색 | 파일별 검색 결과 | P1 |",
+        "| LOC-022 | 일관성 검사 | 단어장·번역·어투집 | 파일 간 용어 및 문체 충돌 탐지 | 검토 목록 | P1 |",
+        "| LOC-023 | 동일 용어 그룹·일괄 수정 | 검색 결과·승인 번역 | 변경 미리보기·선택 적용·예외 관리 | Workspace 변경 | P1 |",
+        "| LOC-024 | ID 구조 분석 | Localization ID | 명명 규칙 및 대상 분류 | ID 구성 설명 | P1 |",
+        "| LOC-025 | 게임 데이터 문맥 분석 | ID·관련 데이터 | 참조 관계 및 사용 조건 분석 | 상황 설명·근거·신뢰도 | P1 |",
+        "| LOC-026 | 관련 Viewer 연결 | 관련 데이터 ID | 공통 인덱스로 탐색 | Viewer 상세 연결 | P2 |",
+        "| LOC-027 | AI 문맥 자동 전달 | 문맥·용어 그룹·참조 자료 | 관련 정보만 프롬프트에 포함 | AI 번역 입력 | P2 |",
+        "| AC-REM-GAP-009 | UI는 선택 언어→영어→내부 번역키, 게임 표시는 선택 언어→참조 언어→영어→data\\_id를 적용한다. 동일 언어 중복 단계를 생략한다. | Viewer 요약의 ID fallback을 최종 단계로 해석. 파싱 실패와 실제 누락을 구분하고 레코드 숨김 금지 |",
+        "| AC-REM-GAP-016 | 실제 XML/LOC2 키·Hash·복수 대사·언어 버전 및 출처를 보존한다. 생성 후보는 기존 승인 번역 보존·공식 참조·선택 출처/언어 문맥을 함께 제시하고 충돌 후보를 사용자 검수로 결정한다. | 후보를 자동 적용하지 않음. 표시 fallback과 생성 후보 결정을 구분하며 UI 수정시각 정책을 게임 번역 충돌에 적용하지 않음 |"
+      ],
+      "status": "CURRENT_NOTION_SOURCE_EXTRACT_NOT_FROZEN_FULL_TRANSCRIPTION"
+    },
+    {
+      "key": "mb",
+      "id": "42bc68f5db4c81df84b2c21e9d959351",
+      "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+      "rows": [
+        "| MB-01 | AC-MB-01 | 명시 저장된 작업 자동 등록 | 저장 후 목록에 한 건 표시; 재저장/재시작 중복 없음 | 자동저장·저장 실패는 신규 등록하지 않음 | 01 |",
+        "| MB-02 | AC-MB-02 | 구성 포함/제외 | 선택 변경 및 출처가 구성 명세에 반영 | 필수 참조 제외 시 영향 표시, 원본 불변 | 02,05 |",
+        "| MB-03 | AC-MB-03 | 복수 모드 병합 | 비교 및 승인 후 새 Workspace 생성 | 취소/실패 시 입력과 정상본 불변; 스킨 전문 기능 재사용 | 03,06 |",
+        "| MB-04 | AC-MB-04 | 구성 분리 | 선택 항목으로 새 Workspace 생성 | 필수 참조 누락 표시; 실패 시 입력 불변 | 03,05 |",
+        "| MB-05 | AC-MB-05 | 누락 확인 | 누락 항목과 근거 및 담당 설정 표시 | 탐색 실패와 실제 누락 구분 | 04 |",
+        "| MB-06 | AC-MB-06 | 관계 조회 | 직접/역참조와 근거 표시 | 미확인 관계를 확정하지 않음 | 02,04 |",
+        "| MB-07 | AC-MB-07 | 의존성 | 필수/선택/외부 및 버전 조건 표시 | 필수 누락·순환 후보 표시, 필수 오류 출력 차단 | 05 |",
+        "| MB-08 | AC-MB-08 | 상하위 관계 | 부모/자식 관계 별도 기록 | 상하위 관계만으로 필수 의존성 단정 금지 | 05,07 |",
+        "| MB-09 | AC-MB-09 | 호환 패치 | 대상 버전과 변경 근거 비교 후 새 패치 Workspace | 대상 변경 시 재검증; 미확인 호환성 표시 | 03,07 |",
+        "| MB-10 | AC-MB-10 | 충돌 | ID/경로/언어 키 비교 및 사용자 해결 이력 | 동일 ID만으로 확정 금지; 승인 없는 덮어쓰기 금지 | 02,03 |",
+        "| MB-11 | AC-MB-11 | 권장 순서 | 근거와 제약을 포함한 권장 순서 표시 | 순환/미확인 규칙 표시; 실제 적용 금지 | 05,09 |",
+        "| MB-12 | AC-MB-12 | 메타데이터 | 편집된 최종 정보가 출력 대상에 반영 | 내부 메타와 게임 메타 구분; 필수 누락 표시 | 08 |",
+        "| MB-13 | AC-MB-13 | 버전 | 저장 이력 조회 및 승인 복원 | 복원 실패 시 정상본 보존; 복원 후 재검증 | 03,07 |",
+        "| MB-14 | AC-MB-14 | 관계 시각화 | 관계 목록과 일치하는 그래프 표시 | 근거와 추정 구분; 미확인 관계 표시 | 04,05 |",
+        "| MB-15 | AC-MB-15 | 완성도 검증 | 오류/경고/미확인 및 근거 표시 | 필수 오류 및 미확인 필수 규칙 출력 차단 | 05 |",
+        "| MB-16 | AC-MB-16 | Export 전달 | 선택 저장본과 검증 결과를 모드 내보내기로 전달 | 직접/통합 경로 동일 최종 검증; 실패 기존 결과 보호 | 08,09 |",
+        "| MB-17 | AC-MB-17 | 유형별 구성 | 유형별 개수·ID·출처·포함 상태 표시 | 미분류 항목 Custom/Unknown 표시; 중복 집계 금지 | 02 |",
+        "| MB-18 | AC-MB-18 | 다중 조회 | 출처/상태/관계/파일 전환 시 동일 구성 및 선택 유지 | 전환으로 구성 변경·중복 집계 금지 | 02 |",
+        "| MB-19 | AC-MB-19 | 설정 연동 | 전문 설정 우선, 없으면 도감 설정으로 이슈 문맥 전달 | 미지원 편집을 성공으로 표시하지 않음 | 04 |",
+        "| MB-20 | AC-MB-20 | 재검증 | 수정 후 영향 참조·상하위·패치 상태 갱신 | 이전 검증 무효화; 최신 검증 전 출력 차단 | 07,08 |"
+      ],
+      "status": "CURRENT_NOTION_SOURCE_EXTRACT_NOT_FROZEN_FULL_TRANSCRIPTION"
+    },
+    {
+      "key": "common",
+      "id": "41cc68f5db4c81b09533fb6dc500f47c",
+      "title": "SDD-TEST-001 — 수락 기준 및 변경 검증 — v1.0",
+      "rows": [
+        "| AC-G01 | CORE/COM-X09 | 원본 조회·편집·출력 | 원본 및 Save 불변, Workspace만 변경 |",
+        "| AC-G02 | DS/COM-X01/11 | 복수 출처 및 삭제·실패 | 정상 출처 유지, 오래된 결과·오류 구분 |",
+        "| AC-G03 | DATA/COM-X02/03 | 동일 ID·미지원 필드 | 출처별 후보 유지, 원문 보존 |",
+        "| AC-G04 | VIEW-COM/COM-X06 | 검색·정렬·Pin | 선택 출처 유지 및 재조회 |",
+        "| AC-G05 | NAV/COM-X04/07 | 관계 이동·복귀 | 근거 있는 대상만 이동, 미구현 안내, 이전 상태 복원 |",
+        "| AC-G06 | UI | 로딩·빈 결과·오류·종료 | 상태 구분, 미저장 확인, 저장 실패 종료 보류 |",
+        "| AC-G07 | HL/HV/HB/HD/HS/HSET | 영웅 6개 소분류 | 원문 AC 적용, 스킬 범위·가상 변경·전용 편집 분리 |",
+        "| AC-G08 | CV-01\\~15 | 도감 조회 | 실제 필드·출처·관계, 누락/실패 구분 |",
+        "| AC-G09 | CSET-001\\~024 | 범용 편집 | 전문 설정 중복 없음, 미확인 필수 규칙 출력 차단 |",
+        "| AC-G10 | LOC/COM-X05 | 번역 생성·수정 | 보호 토큰·정상 복수 대사 보존, 후보 자동 적용 금지 |",
+        "| AC-G11 | WORK/MB-01\\~20 | 저장·병합·재검증 | 입력 불변, 정상본 보호, 중복 등록 방지, 변경 후 재검증 |",
+        "| AC-G12 | MOD | 설치 모드 관리 | 내부 계획과 실제 적용 구분, 충돌 근거 |",
+        "| AC-G13 | DOC-001\\~007 | 문서 출력 | PPTX/XLSX/DOCX/TXT, 내용 일관성·한글·누락 표시·실패 보호 |",
+        "| AC-G14 | MCP/COM-X10 | 외부 AI | 기본 OFF, 권한 없는 변경 거부, 승인 및 revision 충돌 처리 |",
+        "| AC-G15 | COM-X12/TEST | 검증 기록 | ID·입력·기대·실제·증거·결과 기록, 미실행 통과 금지 |"
+      ],
+      "status": "CURRENT_NOTION_SOURCE_EXTRACT_NOT_FROZEN_FULL_TRANSCRIPTION"
+    },
+    {
+      "key": "mon",
+      "id": "42dc68f5db4c8132ab0dc2cdc64ed0b0",
+      "title": "SDD-V2-MON-ENCOUNTER-001 — 몬스터 구성 — v1.1",
+      "rows": [
+        "MON-004/005 확장, MON-012 후보. Dungeon/Region/Interior/Encounter/Spawn/Formation/Weight/Condition/Summon/Boss 관계 조회. 실제 참조 근거 필수. 던전 편집 화면 연결. AC 후보: 출현·역참조 일치, 편집 책임 분리."
+      ],
+      "status": "CURRENT_NOTION_SOURCE_EXTRACT_NOT_FROZEN_FULL_TRANSCRIPTION"
+    },
+    {
+      "key": "report",
+      "id": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "title": "SDD-REPORT-001 — 리포트 요구사항 및 Clarify — v0.1",
+      "rows": [
+        "| RPT-01 | 세이브 관리 | 경로/프로필 → 탐색·읽기·수동 갱신 → 프로필 및 분석 시점 | P0 |",
+        "| RPT-02 | 종합 현황 | 세이브 → 주차·난이도·인원·원정·사망 집계 → 요약 | P0 |",
+        "| RPT-03 | 건물 | 건물 상태/정의 → 업그레이드 단계·완료율 → 건물별 현황 | P0 |",
+        "| RPT-04 | 구역 건물 | 건설 상태/정의 → 건설·미건설·해금 구분 → 현황 | P0 |",
+        "| RPT-05 | 영웅 현황 | roster → 직업·레벨·생존 집계 → 목록 | P0 |",
+        "| RPT-06 | 영웅 출전 | 원정 종료 로그 → GUID/직업 집계 → 횟수·비율 | P0 |",
+        "| RPT-07 | 영웅 업그레이드 | 개체별 장비·스킬 → 무기/방어구/전투·캠핑 스킬 해금 및 단계 → 상세·대표 요약 | P0 |",
+        "| RPT-08 | 영웅 상태 | 현재 기벽·질병·스트레스 → ID 연결 → 상태 | P1 |",
+        "| RPT-09 | 원정 기록 | 보존 로그 → 결과·참여자 집계 → 성공/실패/포기/미확인 | P0 |",
+        "| RPT-10 | 파티 분석 | 원정 파티 → 조합·동반 출전 집계 → 순위 | P1 |",
+        "| RPT-11 | 던전 진행도 | 지역·퀘스트·보스 상태 → 해금/완료 구분 → 지역별 진행 | P0 |",
+        "| RPT-12 | 회차 진행도 | 프로필·주차·이벤트 → 캠페인 목표 및 기록 → 타임라인 | P0 |",
+        "| RPT-13 | 사망자 | 사망 기록 → 개체·직업·레벨·원인·주차 집계 → 손실 통계 | P0 |",
+        "| RPT-14 | 경제 | 현재 자원 → 유형별 집계 → 보유량 | P1 |",
+        "| RPT-15 | 장신구 | 보유/장착 기록 → ID 연결 → 수집 현황 | P1 |",
+        "| RPT-16 | 모드 | 세이브의 모드 참조 → 출처 연결 → 확인된 모드 목록 | P1 |",
+        "| RPT-17 | 프로필 비교 | 사용자 보유 Save 2개 이상 → 기준 Save 선택·동일 지표/비교 조건·기록 범위 검증 → 차이 및 비교 불가 표시 (CL-04; 기술 검증 조건) | P2 |",
+        "| RPT-18 | 내보내기 | 선택 범위 → 기존 Export 서비스 → 보고서 | P1 |",
+        "| RPT-19 | 챌린지 프리셋 | 프리셋 선택 → 규칙 로드 → 적용 규칙 | P1 |",
+        "| RPT-20 | 다크런 | 세이브/로그·규칙 → 확인 가능한 조건 평가 → 결과 | P1 |",
+        "| RPT-21 | 하이랜더 | 세이브/로그·규칙 → 직업별 제한 평가 → 결과 | P1 |",
+        "| RPT-22 | 사용자 정의 챌린지 | 규칙·목표 입력 → 검증 → 프리셋 | P2 |",
+        "| RPT-23 | 규칙 검증 | 규칙·근거 → 평가 → 충족/위반/검증 불가 | P1 |",
+        "| RPT-24 | 목표 진행도 | 목표·현재 상태 → 달성 판단 → 진행 중/달성/검증 불가 | P1 |",
+        "| RPT-25 | 챌린지 내보내기 | 규칙·결과·근거 → Export → 보고서 | P2 |",
+        "| RPT-26 | 프리셋 Import/Export | 버전 있는 규칙 파일 → 스키마 검증 → 프리셋 공유 | P2 |",
+        "| RPT-01\\~02 | 정상/손상/변경 중/권한 오류 프로필 구분; 분석 전후 원본 해시 동일 |",
+        "| RPT-03\\~04, 11\\~12 | 알려진 테스트 세이브에서 단계·해금·목표 정확; 분모 불명 시 퍼센트 미표시 |",
+        "| RPT-05\\~08 | 동명 영웅 GUID 구분; 출전 슬롯 합계와 로그 일치; 장비/스킬 상세 일치 |",
+        "| RPT-09\\~10, 13 | 중복 로그 제거; 결과 미확인과 사망/해고 구분; 누락 기록 추정 금지 |",
+        "| RPT-14\\~16 | 현재 자원/장신구/모드 참조 일치; 미해결 ID 보존 |",
+        "| RPT-17 | 비교 조건 및 불가 항목 명시 |",
+        "| RPT-18, 25 | 화면 집계와 출력 일치; 필터·근거·누락 표시; 실패 안내 |",
+        "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |"
+      ],
+      "status": "CURRENT_NOTION_SOURCE_EXTRACT_NOT_FROZEN_FULL_TRANSCRIPTION"
+    },
+    {
+      "key": "edit",
+      "id": "418c68f5db4c811cae07d792f293d8c2",
+      "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+      "rows": [
+        "CFG Workspace W-01\\~26 및 CFG-02 경로 정책 참조. 자동 저장은 복구용 초안, 명시 저장/완료/Export 구분. 저장 실패 시 dirty 및 마지막 정상본 보호. Main Content Import는 User Custom 보관→Workspace 편집→Index 갱신→이동, 기본 Skip+알림. 영웅 설정/스킨은 검증 Workspace 전달; 모드 생성은 복수 모드 통합·의존성·충돌·메타데이터, 데이터 파일 > 모드 내보내기는 Custom Mod 출력. 도구 > 내보내기는 PPTX/XLSX/DOCX/TXT 문서·데이터 출력(PDF 제외). 필수 오류/미확인 필수 규칙 출력 차단은 공통 설계 방향. 부분 실패 및 트랜잭션은 Plan.",
+        "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+        "- IMP-006: Import 후 검색 Index 및 Viewer 갱신.",
+        "- IMP-007: 동일 경로/파일 충돌 시 기존 파일 유지·새 파일 Skip·사용자 알림(기존 기본 정책 유지)."
+      ],
+      "status": "CURRENT_NOTION_SOURCE_EXTRACT_NOT_FROZEN_FULL_TRANSCRIPTION"
+    },
+    {
+      "key": "media",
+      "id": "42ec68f5db4c818d8b89e2869f5a64ff",
+      "title": "CR-V2-MEDIA-001 — 공용 사운드·음성·폰트 편집 및 시네마틱 Plan 인계 — v1.0",
+      "rows": [
+        "| M01 | APPROVED\\_GROUP\\_SCOPE\\_NO\\_CV11\\_REVISION | 게임 사운드·영웅/몬스터 음성·나레이션·BGM·효과음/UI 음원 조회, 출처·형식·Event/Bank 등 확인된 참조, 지원되는 미리 듣기/비교 및 관련 콘텐츠 표시. 프로그램 자체 효과음과 게임 사운드 분리. | 선택 리소스별 Source/Revision·실제 참조·지원/누락/미확인 표시. 미리 듣기 불가 사유 및 메타 조회 가능 여부 분리. 도구 미리 듣기 성공≠게임 인식. CV-11 개별 원문 미확보, 먼저 정확한 개정 대상 확인. |",
+        "| M02 | APPROVED\\_CSET012\\_R002 | 사용자 제공 완성된 게임 호환 음원/사운드뱅크·폰트 리소스의 참조 또는 권리 확인된 복사/교체 후보 구성; 형식·경로·ID·실제 이벤트/폰트 참조·전역 슬롯/영향·필수 패키지 검사. 신규 등록은 확인된 기존 규칙만, 미지원 바이너리 임의 편집 금지. 외부 FMOD 작업으로 생성한 호환 산출물을 가져오는 방식 우선; 내부 Bank 빌드/인코더/오디오 엔진은 미승인. | 유효/손상/누락/비호환/미확인·권리 불명, 참조만/복사/교체/신규 후보를 구분. 다른 콘텐츠 영향 표시. 검증된 기존 경로·규칙 및 별도 승인된 Workspace 변경만; 미확인 필수 규칙 Export 제한, 원본/Save 불변. |",
+        "| M03 | APPROVED\\_GROUP\\_SCOPE\\_AND\\_CSET012\\_R002\\_FONT\\_DETAIL | 기본 게임 폰트의 조회·지원 미리보기·기존 폰트 교체/확인된 설정값 변경(예: fonts.darkest 실제 필드 확인 후). 도감 설정 공용 정의, 전문 설정 해당 콘텐츠 참조, Localization 문자열 분리. 신규 폰트 생성/글리프 제작/원본 직접 교체 제외. | 한국어 포함 대상 언어·글리프·대체 폰트·UI 영향·권리/충돌 표시, 미확인 값 임의 변경 금지. 일반 모드로 로드되지 않는 전역 폰트는 지원 불명/제한 및 Export 차단; 기존 메뉴 수 유지, 내부 탭 후보. |",
+        "| M04 | APPROVED\\_REUSE\\_NO\\_REVISION | 오디오/폰트 Source별 파일·레코드 변경, 이벤트/뱅크·정의/참조 역검색, 발동 계기 및 구현 기법, 전역 경로/슬롯·로드/버전 충돌 분석. 실제 지원과 정적 추정을 구분. | 추적 가능한 근거·Revision·미확인 및 경쟁 정의 표시, 파일 부재=삭제 금지, 실제 적용 순서 추정 확정 금지. 기존 분석 엔진 재사용. |",
+        "| M05 | APPROVED\\_REUSE\\_NO\\_REVISION | 테마 및 장면별 영웅/몬스터 음성·나레이션·효과음·BGM·공용 폰트의 선택/교체/참조 연결, 기존 검증 기법만 게임용 제작으로 전달. 음성 재생과 텍스트 대사 편집 분리. 시네마틱에는 영상 내장 음원만 사용. | 출처·권리·호환·참조·기획/관측 및 환경별 상태 독립 표시. 기존 공용/전문 편집에 전달, 미지원 기능 기획 한정. THM R002 및 CM R002 보존, 추가 R003 제안 없음. |",
+        "기존 CSET-012 R001 직접 원문: <code>| CSET-012 | 리소스 | 파일/경로 | 참조 또는 복사 구분 | 누락/경로 검사 | P1 |</code>. M02/03 추가 조건만 R002. M01/03 그룹 명시 승인, CV-11 및 그 외 ID 개정 없음. 기존 수락 조건/관계 유지, 추가 수락 조건 정식 AC ID 신규 부여 없음. MT-A\\~E는 기존 TV 매핑 후보로 NOT\\_RUN. 시네마틱 10개 Plan 인계 그대로, CM/THM R002 불변. 현재 자료에서 실제 게임/Bank/폰트 등록, 일반 모드 로드 방식 및 코드/API 미검증. 원본·Save RO, 완성 리소스 활용, 편집/인코딩/Bank 생성/AI 생성 제외. 기존 후보 및 승인 대기 문구는 이력으로 보존.",
+        "| M01 | V2 CDX/CV-11 그룹 | 명시 범위 보완 후보 | 게임 사운드·영웅/몬스터 음성·나레이션·BGM·효과음/UI 음원 조회, 출처·형식·Event/Bank 등 확인된 참조, 지원되는 미리 듣기/비교 및 관련 콘텐츠 표시. 프로그램 자체 효과음과 게임 사운드 분리. | 선택 리소스별 Source/Revision·실제 참조·지원/누락/미확인 표시. 미리 듣기 불가 사유 및 메타 조회 가능 여부 분리. 도구 미리 듣기 성공≠게임 인식. CV-11 개별 원문 미확보, 먼저 정확한 개정 대상 확인. | 기존 CV-11 그룹, V2 CDX/RESP, Resource/Relation/Validation |",
+        "| M02 | V2 CSET-012 R001 (P1) | R002 보완 후보 | 사용자 제공 완성된 게임 호환 음원/사운드뱅크·폰트 리소스의 참조 또는 권리 확인된 복사/교체 후보 구성; 형식·경로·ID·실제 이벤트/폰트 참조·전역 슬롯/영향·필수 패키지 검사. 신규 등록은 확인된 기존 규칙만, 미지원 바이너리 임의 편집 금지. 외부 FMOD 작업으로 생성한 호환 산출물을 가져오는 방식 우선; 내부 Bank 빌드/인코더/오디오 엔진은 미승인. | 유효/손상/누락/비호환/미확인·권리 불명, 참조만/복사/교체/신규 후보를 구분. 다른 콘텐츠 영향 표시. 검증된 기존 경로·규칙 및 별도 승인된 Workspace 변경만; 미확인 필수 규칙 Export 제한, 원본/Save 불변. | CSET-012/002/003/009/010/015/017/023/024, COM-AC04/07, MB/Resource/Workspace |",
+        "| M03 | V2 CDX/CSET/RESP 공용 정의 및 전문 참조 | Plan 상세화 + 폰트 명시 범위 보완 후보 | 기본 게임 폰트의 조회·지원 미리보기·기존 폰트 교체/확인된 설정값 변경(예: fonts.darkest 실제 필드 확인 후). 도감 설정 공용 정의, 전문 설정 해당 콘텐츠 참조, Localization 문자열 분리. 신규 폰트 생성/글리프 제작/원본 직접 교체 제외. | 한국어 포함 대상 언어·글리프·대체 폰트·UI 영향·권리/충돌 표시, 미확인 값 임의 변경 금지. 일반 모드로 로드되지 않는 전역 폰트는 지원 불명/제한 및 Export 차단; 기존 메뉴 수 유지, 내부 탭 후보. | CSET-012/023/024, V2 RESP/CDX, Resource/Localization/Validation |",
+        "| M04 | V3 MA/DRE/GSE/MTL/AMM | 기존 재사용/Plan·Verify | 오디오/폰트 Source별 파일·레코드 변경, 이벤트/뱅크·정의/참조 역검색, 발동 계기 및 구현 기법, 전역 경로/슬롯·로드/버전 충돌 분석. 실제 지원과 정적 추정을 구분. | 추적 가능한 근거·Revision·미확인 및 경쟁 정의 표시, 파일 부재=삭제 금지, 실제 적용 순서 추정 확정 금지. 기존 분석 엔진 재사용. | V3-MA-002/005, DRE-008, GSE-003/004, MTL-001/002, AMM-004/007/016 (고정 ID 존재 확인; 개별 정의는 Plan에서 대조) |",
+        "| M05 | V4 THM-008 R002 / STY-009 / SYS-002 / COM | 기존 계약 재사용/Plan 상세화 | 테마 및 장면별 영웅/몬스터 음성·나레이션·효과음·BGM·공용 폰트의 선택/교체/참조 연결, 기존 검증 기법만 게임용 제작으로 전달. 음성 재생과 텍스트 대사 편집 분리. 시네마틱에는 영상 내장 음원만 사용. | 출처·권리·호환·참조·기획/관측 및 환경별 상태 독립 표시. 기존 공용/전문 편집에 전달, 미지원 기능 기획 한정. THM R002 및 CM R002 보존, 추가 R003 제안 없음. | V4-THM-008/009/011 R002, STY-009, SYS-002, COM-002/004/005/007/008 |",
+        "| M01/03은 V2 그룹 명시 범위 보완 검토이며 개별 REQ 원문 및 실제 담당 범위 확인 후 정식 Revision 대상 결정. M02는 CSET-012 R002 후보로 제안, 기존 P1 유지. M04/05는 Plan·Verify 재사용. 신규 정식 REQ/AC/TV ID 제안 0, V1\\~V4 기존 승인 상태 불변. V2 동결 기준선 변경은 명시 승인 및 영향 검토 후 별도. V4 THM/CM R002 원문 변경 없음. |  |  |  |  |  |"
+      ],
+      "status": "CURRENT_NOTION_SOURCE_EXTRACT_NOT_FROZEN_FULL_TRANSCRIPTION"
+    },
+    {
+      "key": "workspace",
+      "id": "42dc68f5db4c8197920dcfe5dfddaf4f",
+      "title": "PLAN-06-02 — Workspace 모델 및 생명주기 v0.1",
+      "rows": [
+        "WorkspaceRef 기존 계약 유지. WorkspaceProject: workspace\\_id UUID, name, created\\_at, base\\_refs\\[\\], committed\\_revision?, state, root\\_ref. Manifest: schema\\_version, workspace\\_id, revision, parent\\_revision?, files(relative\\_path, fingerprint, size, origin\\_ref?, record\\_ref?), validation\\_ref?, transaction\\_id. ChangeSet/RecoveryDraft 별도. 원본 연결 source\\_id/record\\_id/data\\_id/file\\_ref/fingerprint, 복사본 자체 ID 별도, 여러 출처 보존. 권위는 durable committed pointer+manifest; registry는 이를 읽는 projection, 독립 등록 DB 금지.",
+        "create→draft→commit→registered→close/reopen; 기존 복사 발견 시 open/new/cancel. 저장·dirty·validation·source link·recovery·export history·index freshness 독립 상태. 최초 명시 commit만 등록, 재저장 중복 없음. A16 reads A13 registry, P02 조합 A17 성공 이력. 삭제는 대상 ID/영향/승인/lock 확인, 활성 reader/작업 차단, 원본/Export 유지. 경로 이동은 P23 keep/move/cancel, 복사 검증 후 설정 전환, 실패 기존 유지; P26 reset 파일 삭제 금지. W01 기본 프로그램 폴더 Workspace/ 권한 불가 시 안내 및 설정, 임의 대체 금지.<br />AC WM01 ID/출처, WM02 기존 선택, WM03 등록 중복 없음, WM04 삭제 격리, WM05 이동 실패 보존, WM06 reset 불변. NOT\\_RUN.",
+        "- 상태 축: committed revision 없음/있음, dirty generation, 작업 TaskState, recovery availability, validation fingerprint, source link, index freshness, 최초 Export 성공 이력, 출력 존재 여부를 독립 관리. 삭제·이동 중에는 해당 프로젝트 신규 writer/reader 진입 차단 후보. Draft는 작업 UI에서 접근 가능하지만 D03 committed registry/완료 집계에서는 제외.",
+        "- WM01\\~06 기존 후보에 위 예외를 추가: 경로 미존재 확인/권한 실패, 첫 commit 전 목록 제외, 재조회 동일 ID, P25 작업 중 변경 차단, 이동 전환 실패 기존 경로 유지. ID·경로·manifest 실제 형식 및 이동/삭제 프로토콜 TV-W01/02/03/08/09/12 미검증. 근거: <mention url=\"https://app.notion.com/p/42cc68f5db4c81368c6df927b04c2124\">PLAN-03-01 — Source / Discovery 설계 v1.0</mention>, <mention url=\"https://app.notion.com/p/42cc68f5db4c81b7a65ec9a0fad8c6c8\">PLAN-03-05 — Index 설계 v1.0</mention>.",
+        "권장 후보: 앱 내부 논리 삭제(tombstone)와 별도 명시적 영구 삭제를 구분. Windows 휴지통 의존은 채택하지 않으며 보존 기간/영구 삭제 제공 여부/복구 UI는 사용자 미결정. 현재 삭제 방식 승인 전에는 실제 삭제 실행을 차단한다. 신규 외부 서비스/업무 호출 간선 없음. A13 권위 registry, I08 안전 효과 경계, A16 목록은 A13 committed projection만 소비.",
+        "| WM04/WM06, TV-W03/09/12, SAFE-AC01/02/09에 연결되는 추가 시험 후보: stale 승인, dirty 취소, 동일 ID 재시도, 삭제 중 중단, 재시작 목록 제외, 복구 충돌, 원본/Export hash, 설정 reset 불변. 기존 V2-ID03 tombstone/backup/link 모델은 참고만; 실제 삭제/복구 제품 시험 NOT\\_RUN. GAP-01은 임시 추적 번호이며 승인 원문 변경 아님. |  |",
+        "사용자 선택에 따라 앱 내부 논리 삭제와 복구를 지원하고, 영구 삭제는 별도 명시 승인으로 구분한다. 위 검토안에서 삭제 방식 및 영구 삭제 지원 여부의 승인 대기 표현은 이 결정으로 대체한다. 기존 WM04/WM06, A13 committed registry/A16 조회, 대상 ID·revision·영향·lock/lease 검증, 원본·Save·기존 Export 보호 및 P26 reset 데이터 불변 기준을 유지한다."
+      ],
+      "status": "CURRENT_NOTION_SOURCE_EXTRACT_NOT_FROZEN_FULL_TRANSCRIPTION"
+    }
+  ],
+  "cross_version_candidates": [
+    {
+      "original": "HV-RANGE-001~003",
+      "target_candidate": "CS-AC04/06/23",
+      "condition": "V1/V2 unchanged; V3 use/target ranges and validity moved to CS. Retain original grouped AC and actual game gate.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    },
+    {
+      "original": "HV-RESULT-001",
+      "target_candidate": "CS-AC05/07/24",
+      "condition": "V3 CS damage/healing and remaining HP; verified calculations only.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    },
+    {
+      "original": "HV-RESULT-002",
+      "target_candidate": "NAV-AC12/14/15; CS-AC22",
+      "condition": "Skill/Effect/Monster links and Hero Viewer animation retained; do not remove original Viewer functionality.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    },
+    {
+      "original": "HV-PARTY-001",
+      "target_candidate": "CS-AC02/04",
+      "condition": "Party placement and verified original party name; name matching is separate fixture candidate, no actual rules assumed.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    },
+    {
+      "original": "HB-001/002/006/009/010, AC-REM-GAP-006",
+      "target_candidate": "CS-AC02/05/07/23; NAV-AC14/18",
+      "condition": "Hero Build stats and original skill data retained; immutable selected input, exact identity/revision, unresolved and Save read-only. Existing HB controls V1/V2 unchanged.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    },
+    {
+      "original": "MON-004/005",
+      "target_candidate": "CS-AC03/04/23",
+      "condition": "V2 encounter/formation and dungeon edit responsibility remains; CS receives virtual input, no writeback. Group AC only, not individual equivalence.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    },
+    {
+      "original": "LOC existing rows; LOCALIZE-01~07 group; AC-REM-GAP-009/016; AC-G10",
+      "target_candidate": "AL-AC01~42; NAV-AC05/12/14/22",
+      "condition": "V2+ full localization entry moved, protected tokens, existing data/approval, mapping/fallback and LOC-014 hold retained. V1 menu unchanged; unresolved individual LOC rows/AC remain G14/15.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    },
+    {
+      "original": "MB-01~20 / AC-MB-01~20",
+      "target_candidate": "NAV-AC06/10/11/14/16/18/20; CR N03/N04",
+      "condition": "Exact original 20 AC retained. Scene/Resource/Guide/MTL integration does not imply new Workspace authority. AC-MB-01/15/16/19/20 targeted for commit, validation, handoff, owner and invalidation.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    },
+    {
+      "original": "CSET-012 R002; MEDIA M01~05; AC-G09",
+      "target_candidate": "CR S01~06, R003/R004",
+      "condition": "Completed supported resource input, ref/copy/replace, font/media checks, rights/format and final gates. No professional authoring/unsupported binary/encoder/Bank/font creation approval.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    },
+    {
+      "original": "RPT-01~26 grouped AC; AC-G13",
+      "target_candidate": "PH-AC01~38; NAV-AC05/12/14",
+      "condition": "V2 report location retained; V3 Report/PH moved. All 26 original RPT IDs and grouped/individual conditions preserved. No fabricated formal RPT AC IDs.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    },
+    {
+      "original": "AC-G01/03/05/07/09/10/11/12/13/14/15",
+      "target_candidate": "CR S/N/G/C and affected V3 AC",
+      "condition": "Preserve original common conditions; applicable regression, not new formal AC/TV edges.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    },
+    {
+      "original": "Workspace / WM01~06 candidate; existing W/IMP/EXP group",
+      "target_candidate": "CR N04, AC-MB-01/15/16/19/20",
+      "condition": "Shared committed snapshot, drafts not registered, stale rejects, A13 change, A14 validation, A17 explicit export. MP07 exact transaction and recovery design.",
+      "status": "CROSS_VERSION_REVIEW_CANDIDATE_NOT_FORMAL_EDGE"
+    }
+  ],
+  "checks": {
+    "mb_ac_rows": 20,
+    "report_req_occurrences": 27,
+    "report_unique_ids": 26,
+    "report_repeated_ids": [
+      {
+        "id": "RPT-17",
+        "occurrences": 2,
+        "rows": [
+          "| RPT-17 | 프로필 비교 | 사용자 보유 Save 2개 이상 → 기준 Save 선택·동일 지표/비교 조건·기록 범위 검증 → 차이 및 비교 불가 표시 (CL-04; 기술 검증 조건) | P2 |",
+          "| RPT-17 | 비교 조건 및 불가 항목 명시 |"
+        ]
+      }
+    ],
+    "common_ac_rows": 15,
+    "source_groups": 10,
+    "crosswalk_rows": 12
+  },
+  "code_evidence": {
+    "source": "TASKS-001 current Notion record",
+    "page": "42ec68f5db4c81b39cffe0071550cd8b",
+    "recorded_main": "e5a81332e9b399b0b129c93c5d10db7edbebbf02",
+    "recorded_pr42_ci": "279 passed / Windows CI #54, Notion record not independently rerun",
+    "recorded_draft_pr43": "58950157b2b980952cd624c0320bfe9a8e74bfde",
+    "extract": "\n## T05-03 기반 종료 및 T05-04 도감 정적 조회 착수 — 2026-12-07 KST\n\n사용자 지시 [PR #43](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/pull/43) 검토·Squash Merge 완료, main [ae75cec](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/ae75cec773b39bc4e72259d5cbf5dc686e7d684e). exact head 58950157b2b980952cd624c0320bfe9a8e74bfde [Windows CI #55](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/actions/runs/47678973084) SUCCESS, job146175301963 로그 280 passed in25.23s(279+1), pip check/compile/Qt smoke/wheel/install PASS, wheel288776 bytes SHA256 43f22a72b8e7032ba201415f0fe8bdd9bb8b39680b3735df68371d0e79da8c75. 독립 리뷰 없음.\n\nT05-03 FOUNDATION\\_COMPLETE\\_WITH\\_GATES (순차 개발 기반 종료, 제품 AC/TV 통과 아님). PR37\\~43 기반: exact class/gear/skill/modifier refs, 8+8 raw/normal UNKNOWN/direct, virtual resolve/upgrade/building observations, user metadata and A11/I11 session library/partial save/recheck, same-hero comparison, immutable Viewer handoff, SM mode virtual selection/evidence. 잔여 명시 이관: native JSON/LOC2 coverage, 실제 stat/effect/stacking/loadout/camping/upgrade/건물 조건 및 cost, SM007/008 actual application 및 state transition/resource/stage, SM010 도감 배경 연결, 공식 태그/분석/DLC binding, A11 물리 저장 및 portable .ddbuild.json/권한/복구, A06 Save, A03 Spine, Figma/performance/product acceptance. 이전 T05-01/02 foundation 상태 유지.\n\n[Draft PR #44](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/pull/44), head cea82371118741f2f7b5786921c930dc533ebfe8, 3 commits/16경로/449추가/14삭제. [구현·제한](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cea82371118741f2f7b5786921c930dc533ebfe8/docs/architecture/T05-HERO-CODEX-FOUNDATION.md). SDD-HERO-CODEX-001 v1.0, REQ-HERO-CODEX-001, PLAN07-06, DATA-HERO-NAME-001 원문 확인. HD001\\~007/U01\\~04 고유11, SM010 공유(중복 집계 금지), P0 HD001/002/006, P1 HD003/004/005/007/U01/U02, P2 U03/U04/SM010. 대분류 도감 V2 제외, 읽기 전용, 설정에서만 편집/등록, A11/I11 승인 범위 유지. DD\\_FolderTree.txt localization/journal/party 관련 디렉터리 확인, 실제 대사/일지 XML 및 파티/이벤트 원문 미제공. 공개 community 자료 기존 class key convention 보조 근거만, native dialogue grammar 미확인. HERO\\_CODEX typed exact read/cancel/index/source/language, A06 기존 static hero/MechanicReport 및 A04 15 base class 사용자 이름표 재사용, Save 실제 이름·게임 class localization과 분리. A07 same-source committed XML key literal class token 후보(경계 \\_ . - 또는 문자열 시작/끝), UNVERIFIED\\_KEY\\_TOKEN\\_CANDIDATE/UNCLASSIFIED, 원문 entry/file/span/hash/occurrence 및 selected→reference→English, 중복 유지/타 출처 대체 금지, 200 key/500 occurrence/256KiB text 임시 상한, truncation/coverage partial 및 no observation not absence. P02 hero.codex menu/card exact route 및 목록 복귀, 이름/배경 상태·미분류 문자열 검색/상세·공유 mechanism evidence·coverage 탭, 자동 story/hero relationship 생성 없음, 편집/물리 I/O 없음. Native dialogue classification/trigger, actual background/journal, party/event/building/related content, internal comics/registered relationships/relation map, SM010 background links 미구현. 신규 synthetic integration1 및 기존 Qt regression 확장, CI IN\\_PROGRESS ([CI 47679687930](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/actions/runs/47679687930)), PR #44 미병합. T05-04 IMPLEMENTED\\_PARTIAL. 기존 805 AC/TV NOT\\_RUN, 7 OPEN,40/97·69 overlay·PLAN06 INCOMPLETE 및 A01/A03/A04/A06 gates 유지. 다음: PR #44 검토·병합, 대사·일지 원본 형식 및 명시 localization key/조건 관계 조사, 확인된 범위에서 상황별 분류와 배경·일지 exact 참조 구현, 미검증 항목 구분. 신규 요구/간선 승인 없음.\n\n## T05-03 SM001\\~012 특수 메커니즘 조회·가상 상태 기반 — 2026-12-07 KST\n\n사용자 지시 [PR #42](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/pull/42) 최초 exact head 852afc038811ed0b119e6d1254466365da981757 [CI #53](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/actions/runs/47675923651) FAILURE, job146165593492 278 PASS/1 FAIL(21.56s). incomplete effect coverage UNKNOWN과 observed individual claim difference 분리 수정, 테스트는 aggregate UNKNOWN 및 resolved/missing 개별 claim CHANGED 둘 다 검사. 수정 head c17fcfd5a0cdb2ddd9796c864f3107366922b3ed [CI #54](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/actions/runs/47678359706) SUCCESS, job146173338902 로그 279 passed in26.75s, pip check/compile/Qt smoke/wheel/install PASS, wheel284543bytes SHA256 1ad9a13fe46d1cefe918eede7e5206d208575436660f11505fe6d7626989188a. Squash Merge main [e5a8133](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/e5a81332e9b399b0b129c93c5d10db7edbebbf02). 독립 리뷰 없음.\n\n[Draft PR #43](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/pull/43), head 58950157b2b980952cd624c0320bfe9a8e74bfde, 3 commits/15경로/320추가/10삭제. [구현·원문 line/SHA256·제한](https://",
+    "disposition": "No code change in this work; later V2/V3 implementation impact and regression open. Not an exhaustive code diff or independent CI verification."
+  },
+  "limits": [
+    "HV and RPT group AC preserved as grouped; no invented IDs. RPT repeated row history retained, counted by unique ID only.",
+    "LOC direct rows visible in v1.1 and group references; no claim all LOC-001~027 individual original rows located.",
+    "Actual V1/V2 exhaustive AC/TV audit and original gap dispositions retained; G13/G14/G15 remain open.",
+    "Crosswalk target names abbreviated for review only; no new formal relationship. Actual API/route/fixture and code tests open."
+  ]
+}
