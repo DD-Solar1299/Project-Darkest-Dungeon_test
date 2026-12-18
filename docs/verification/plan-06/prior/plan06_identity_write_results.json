@@ -1,0 +1,133 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "filesystem_note": "container overlay; not NTFS"
+  },
+  "scope": "isolated synthetic diagnostics; no product tests; injected failures and illustrative policies",
+  "tests": [
+    {
+      "id": "IW-I01",
+      "status": "PASS",
+      "observed": {
+        "unique_ids": 4,
+        "unique_fingerprints": 1,
+        "explicit_move_preserved": true,
+        "reverse_order_projection": true,
+        "backup_refs_preserved": 2
+      }
+    },
+    {
+      "id": "IW-I02",
+      "status": "PASS",
+      "observed": {
+        "candidates": 2,
+        "decision": "AMBIGUOUS",
+        "automatic_merge": false
+      }
+    },
+    {
+      "id": "IW-W01",
+      "status": "PASS",
+      "observed": {
+        "nofollow_rejected": [
+          "symlink",
+          "dirlink"
+        ],
+        "hardlink_alias_detected": true,
+        "directory_replacement_detected": true,
+        "protected_hash": "aaa8d3c8d74ad3e8f6b1772aa9c7e0eaa528cb42fc93599ce2f125b00d4c424c"
+      }
+    },
+    {
+      "id": "IW-W02",
+      "status": "PASS",
+      "observed": {
+        "cases": [
+          [
+            "PREPARING",
+            "r1",
+            "OLD"
+          ],
+          [
+            "PREPARED",
+            "r1",
+            "OLD"
+          ],
+          [
+            "PREPARED",
+            "r2",
+            "NEW"
+          ],
+          [
+            "COMMITTED",
+            "r2",
+            "NEW"
+          ],
+          [
+            "COMMITTED",
+            "r1",
+            "RO"
+          ]
+        ],
+        "corrupted_new_snapshot": "RO",
+        "old_valid": true,
+        "repeat_same": true
+      }
+    },
+    {
+      "id": "IW-W03",
+      "status": "PASS",
+      "observed": {
+        "injected": [
+          [
+            "staging",
+            "ENOSPC"
+          ],
+          [
+            "pointer_before_replace",
+            "EACCES"
+          ]
+        ],
+        "old_pointer_and_hash_valid": true
+      }
+    },
+    {
+      "id": "IW-W04",
+      "status": "PASS",
+      "observed": {
+        "exclusive_during_reader": 23,
+        "exclusive_after_reader": 0,
+        "old_and_new_valid": true,
+        "gc_not_executed": true
+      }
+    },
+    {
+      "id": "IW-W05",
+      "status": "PASS",
+      "observed": {
+        "committed": "r2",
+        "index_after_failure": "r1",
+        "index_after_restart": "r2",
+        "rollback_snapshot": false
+      }
+    },
+    {
+      "id": "IW-W06",
+      "status": "PASS",
+      "observed": {
+        "base": "r1",
+        "current": "r2",
+        "draft_generation": 7,
+        "committed_generation_fixture": 6,
+        "decision": "STALE_BASE_KEEP_DRAFT",
+        "automatic_replay": false
+      }
+    }
+  ],
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0
+  }
+}

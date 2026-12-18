@@ -1,0 +1,35 @@
+{
+  "scope": "synthetic data on actual Windows NTFS; not representative product benchmark",
+  "measurements": [
+    {
+      "label": "small",
+      "files": 10,
+      "source_bytes": 40960,
+      "snapshot_bytes": 40960,
+      "copy_and_sha256_seconds": 0.02282880002167076,
+      "python_tracemalloc_peak_bytes": 400364,
+      "limits": "No fsync/journal/GUI; traced allocations are not process RSS. Sizes are probe choices, not approved representative workloads."
+    },
+    {
+      "label": "medium",
+      "files": 100,
+      "source_bytes": 1638400,
+      "snapshot_bytes": 1638400,
+      "copy_and_sha256_seconds": 0.580223000026308,
+      "python_tracemalloc_peak_bytes": 441343,
+      "limits": "No fsync/journal/GUI; traced allocations are not process RSS. Sizes are probe choices, not approved representative workloads."
+    },
+    {
+      "label": "large",
+      "files": 1000,
+      "source_bytes": 16384000,
+      "snapshot_bytes": 16384000,
+      "copy_and_sha256_seconds": 6.309210399980657,
+      "python_tracemalloc_peak_bytes": 852376,
+      "limits": "No fsync/journal/GUI; traced allocations are not process RSS. Sizes are probe choices, not approved representative workloads."
+    }
+  ],
+  "gui_response": "NOT_RUN",
+  "cpu_gpu_handles": "NOT_RUN",
+  "threshold": "UNDEFINED"
+}

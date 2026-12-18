@@ -1,0 +1,222 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "scope": "synthetic diagnostics only; no native game LOC/LOC2 compilation, no game engine",
+  "source": {
+    "heroes.zip": "f5f72f731335f196379a46f964a7f453741e7f8d4225e666a9905f9971f0bdf8",
+    "DD_FolderTree.txt": "6d36059ecd7af10aabc1eb2d115f8c47a5f17b00e55fb4334faedf1c0b8b2130",
+    "zip_entries": 2510,
+    "loc_xml_manifest_entries": [],
+    "tree_file_name_matches": 0,
+    "tree_localization_folder_mentions": 16
+  },
+  "results": [
+    {
+      "id": "LL-L01",
+      "description": "Synthetic LOC2 selected edit, offsets, flags, alias group, untouched bytes",
+      "status": "PASS",
+      "observed": {
+        "format": "loc2",
+        "rows": 3,
+        "changed_rows": [
+          1
+        ],
+        "flags": [
+          3,
+          7,
+          11
+        ],
+        "hash_records": 3,
+        "groups": 2,
+        "noop_sha256": "62df4b7aa1a5dd68dcbf0ec218b4d450d657642d94635f6615e10c6276484ea8",
+        "edited_sha256": "844bdaa6df6042978da3e4fb888d6ee8fe1a76973fc868332f794f779636c281"
+      }
+    },
+    {
+      "id": "LL-L02",
+      "description": "Synthetic legacy LOC selected edit and preserved prefix",
+      "status": "PASS",
+      "observed": {
+        "format": "loc",
+        "rows": 3,
+        "changed_rows": [
+          1
+        ],
+        "flags": [
+          3,
+          7,
+          11
+        ],
+        "hash_records": 0,
+        "groups": 0,
+        "noop_sha256": "a3daabb0b797b944c5e453b378f5f2d0222c3d1be9706bf0586274ed0a173102",
+        "edited_sha256": "b7847068b286429a6d631c80a19bbd3de11553a0464aa9d034c18a5da49ba9d5"
+      }
+    },
+    {
+      "id": "LL-L03",
+      "description": "Malformed LOC2 structures rejected",
+      "status": "PASS",
+      "observed": [
+        "truncated",
+        "bad_section",
+        "hash_group",
+        "value_range",
+        "string_length",
+        "short_data"
+      ]
+    },
+    {
+      "id": "LL-L04",
+      "description": "Opaque raw bytes and unsupported gaps/tail",
+      "status": "PASS",
+      "observed": {
+        "invalid_utf8_raw_preserved": true,
+        "replacement_decode_is_lossy": true,
+        "gap_tail_edit_blocked": true,
+        "noop_byte_equal": true
+      }
+    },
+    {
+      "id": "LL-L05",
+      "description": "XML repeated entries, language count and known token signatures",
+      "status": "PASS",
+      "observed": {
+        "ordered_english_duplicates": 2,
+        "koreana_count": 1,
+        "group_cardinality_mismatch": true,
+        "token_negative_cases": 3,
+        "entity_blocked": true
+      }
+    },
+    {
+      "id": "LL-L06",
+      "description": "Translation result scope, stale source, duplicate and out-of-range index",
+      "status": "PASS",
+      "observed": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "LL-L07",
+      "description": "Synthetic hash collision and missing ID classification",
+      "status": "PASS",
+      "observed": {
+        "10": "AMBIGUOUS",
+        "20": "CANDIDATE_ONLY",
+        "30": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "LL-O01",
+      "description": "Profile order reversal; separate expected official same-file priority from actual result",
+      "status": "PASS",
+      "observed": {
+        "plan_AB": [
+          "A",
+          "B"
+        ],
+        "plan_BA": [
+          "B",
+          "A"
+        ],
+        "documented_same_path_priority_hypothesis": [
+          "A",
+          "B"
+        ],
+        "game_winner": "UNKNOWN",
+        "inactive_C_excluded": true
+      }
+    },
+    {
+      "id": "LL-O02",
+      "description": "Same path, same ID and same bytes independent evidence",
+      "status": "PASS",
+      "observed": {
+        "same_path": [
+          "A",
+          "B"
+        ],
+        "same_id": [
+          "A",
+          "B",
+          "C"
+        ],
+        "same_bytes": [
+          "A",
+          "D"
+        ],
+        "confirmed_game_conflict": false
+      }
+    },
+    {
+      "id": "LL-O03",
+      "description": "Synthetic manifest candidate diagnostics",
+      "status": "PASS",
+      "observed": {
+        "status": [
+          "MATCH_SIZE",
+          "SIZE_MISMATCH",
+          "MISSING_ON_DISK",
+          "INVALID_PATH",
+          "DUPLICATE"
+        ],
+        "unlisted": [
+          "data/unlisted.txt"
+        ],
+        "game_exposure": "UNKNOWN"
+      }
+    },
+    {
+      "id": "LL-O04",
+      "description": "Localization language and occurrence scoped conflict inventory",
+      "status": "PASS",
+      "observed": {
+        "english_candidates": [
+          [
+            "A",
+            0,
+            "a1"
+          ],
+          [
+            "A",
+            1,
+            "a2"
+          ],
+          [
+            "B",
+            0,
+            "b2"
+          ]
+        ],
+        "koreana_candidates": [
+          [
+            "B",
+            0,
+            "b1"
+          ]
+        ],
+        "winner": "UNKNOWN",
+        "duplicate_dialogue_not_overwritten": true
+      }
+    },
+    {
+      "id": "LL-O05",
+      "description": "Disabled and unknown DLC state not treated as active",
+      "status": "PASS",
+      "observed": {
+        "base": "CANDIDATE",
+        "dlc_x": "INACTIVE",
+        "dlc_y": "UNKNOWN",
+        "A": "CANDIDATE"
+      }
+    }
+  ],
+  "pass": 12,
+  "fail": 0
+}

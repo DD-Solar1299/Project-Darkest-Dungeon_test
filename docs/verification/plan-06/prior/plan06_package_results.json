@@ -1,0 +1,202 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "archive": {
+    "name": "heroes.zip",
+    "entries": 2510,
+    "metadata_matches": [],
+    "sha256": "f5f72f731335f196379a46f964a7f453741e7f8d4225e666a9905f9971f0bdf8"
+  },
+  "scope": "independent fixture only; actual game metadata schema, installed game, Windows NTFS, official uploader, integration, and product AC NOT_RUN",
+  "tests": [
+    {
+      "id": "PK-01",
+      "description": "Actual ZIP subset: byte-preserving relative path copy",
+      "status": "PASS",
+      "observed": {
+        "files": 5,
+        "bytes": 242316,
+        "inventory": [
+          {
+            "path": "heroes/crusader/anim/crusader.sprite.idle.atlas",
+            "size": 3152,
+            "sha256": "2925c1a5f93da935c52dc08b878a2f3d40c8408445d2f798374a2d4d1438048b"
+          },
+          {
+            "path": "heroes/crusader/anim/crusader.sprite.idle.skel",
+            "size": 16542,
+            "sha256": "abbe81ab52bea20ef0d22a25cd1d1143d61e2fe0052d057677c9f720b1b5642b"
+          },
+          {
+            "path": "heroes/crusader/crusader.art.darkest",
+            "size": 1806,
+            "sha256": "48ca794a4c78c1318c08f8c81ce89709e80f84d0e1fc9e3284937a26a7fe61be"
+          },
+          {
+            "path": "heroes/crusader/crusader.info.darkest",
+            "size": 7632,
+            "sha256": "6a0be6287e6933c94686846c5058f6f82b961e435cf474ca9d5b252e2ea00010"
+          },
+          {
+            "path": "heroes/crusader/crusader_A/anim/crusader.sprite.idle.png",
+            "size": 213184,
+            "sha256": "59916bb1209fb4d95a5954cf6991b56650e1615201f1781e9a5a9c055ae4da91"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-02",
+      "description": "Synthetic path/size manifest with spaces and UTF-8 bytes",
+      "status": "PASS",
+      "observed": {
+        "space_path": true,
+        "utf8_byte_length": 6
+      }
+    },
+    {
+      "id": "PK-03",
+      "description": "Same-size tamper detected by SHA256, not just size",
+      "status": "PASS",
+      "observed": "inventory hash/path mismatch"
+    },
+    {
+      "id": "PK-04",
+      "description": "Missing, extra, duplicate manifest and invalid size rejection",
+      "status": "PASS",
+      "observed": {
+        "missing": "manifest file/size mismatch",
+        "extra": "manifest file/size mismatch",
+        "duplicate": "duplicate/case collision",
+        "bad_size": "invalid size"
+      }
+    },
+    {
+      "id": "PK-05",
+      "description": "Lexical unsafe paths and destination collisions",
+      "status": "PASS",
+      "observed": {
+        "rejected": 17,
+        "details": {
+          "../x": "unsafe component",
+          "/x": "unsafe separator/root",
+          "C:/x": "unsafe character",
+          "a\\b": "unsafe separator/root",
+          "//server/share/x": "unsafe separator/root",
+          "a/CON.txt": "reserved device",
+          "a/NUL": "reserved device",
+          "a/LPT1.txt": "reserved device",
+          "a/trailing.": "unsafe component",
+          "a/trailing ": "unsafe component",
+          "a//b": "unsafe component",
+          "a/./b": "unsafe component",
+          "a/x:stream": "unsafe character",
+          "a/\u0000x": "unsafe character",
+          "case": "duplicate/case collision",
+          "prefix": "file/directory collision",
+          "duplicate": "duplicate/case collision"
+        }
+      }
+    },
+    {
+      "id": "PK-06",
+      "description": "Existing symlink/hardlink rejection in POSIX fixture",
+      "status": "PASS",
+      "observed": {
+        "symlink": "link not allowed",
+        "hardlink": "non-regular or linked",
+        "source_hash_unchanged": true
+      }
+    },
+    {
+      "id": "PK-07",
+      "description": "Mandatory FAIL and UNKNOWN gate, optional separate",
+      "status": "PASS",
+      "observed": {
+        "blocked": [
+          "fx",
+          "loc"
+        ],
+        "optional_missing_allowed_by_example": true
+      }
+    },
+    {
+      "id": "PK-08",
+      "description": "Conflicting candidates are not silently overwritten",
+      "status": "PASS",
+      "observed": {
+        "candidates": 2,
+        "unresolved_destination": "duplicate/case collision",
+        "auto_winner": null
+      }
+    },
+    {
+      "id": "PK-09",
+      "description": "Synthetic metadata XML syntax/required title and entity rejection",
+      "status": "PASS",
+      "observed": {
+        "xml_title": "Fixture & test",
+        "missing": "missing synthetic title",
+        "entity_rejected": "EntitiesForbidden",
+        "game_schema": "NOT_RUN"
+      }
+    },
+    {
+      "id": "PK-10",
+      "description": "Approval fingerprint binds revision/payload/destination/previous/rules/dependencies",
+      "status": "PASS",
+      "observed": {
+        "changed_inputs_rejected": 6,
+        "replay": "example used-token detection",
+        "approval_scope": "synthetic fingerprint only"
+      }
+    },
+    {
+      "id": "PK-11",
+      "description": "Injected pre-publish failures and existing-output gate",
+      "status": "PASS",
+      "observed": {
+        "injected_errno": [
+          28,
+          13
+        ],
+        "prior_unchanged": true,
+        "unapproved_overwrite": "existing output requires explicit approval"
+      }
+    },
+    {
+      "id": "PK-12",
+      "description": "New destination directory publication and reread",
+      "status": "PASS",
+      "observed": {
+        "new_destination_files": 5,
+        "staging_absent": true,
+        "existing_directory_replace": "NOT_RUN"
+      }
+    },
+    {
+      "id": "PK-13",
+      "description": "Sequential backup restore after injected failure",
+      "status": "PASS",
+      "observed": {
+        "prior_restored": true,
+        "crash_between_renames": "NOT_RUN",
+        "power_loss": "NOT_RUN"
+      }
+    },
+    {
+      "id": "PK-14",
+      "description": "Read-only source archive and copied fixture unchanged",
+      "status": "PASS",
+      "observed": {
+        "zip_sha256_before": "f5f72f731335f196379a46f964a7f453741e7f8d4225e666a9905f9971f0bdf8",
+        "zip_sha256_after": "f5f72f731335f196379a46f964a7f453741e7f8d4225e666a9905f9971f0bdf8",
+        "source_fixture_unchanged": true
+      }
+    }
+  ],
+  "pass": 14,
+  "fail": 0
+}
