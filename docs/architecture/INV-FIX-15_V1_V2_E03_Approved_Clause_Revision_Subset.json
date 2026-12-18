@@ -1,0 +1,1018 @@
+{
+  "document_id": "INV-FIX-15_V1_V2_E03_Approved_Clause_Revision_Subset",
+  "date_kst": "2026-12-06",
+  "status": "PARTIAL_FORMAL_REVISION_PIN_59_EXISTING_APPROVED_CLAUSES",
+  "policy": "R001 is the first management revision pointer, not a new approval or product version. Original Notion document revision and all source rows retained. Existing approved policies and exclusions supersede historical conflicting text. No scope change or physical test approval.",
+  "counts": {
+    "V1": 35,
+    "V2": 24,
+    "total": 59
+  },
+  "approval_evidence": [
+    {
+      "key": "MB",
+      "url": "https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351",
+      "version": "v1.0",
+      "status": "Confirmed",
+      "approval_summary": "2026-12-03 사용자 승인; 전체 상세 요구사항 및 우선순위 확정. 기술 검증 및 Plan 후속.",
+      "approval_lines": [
+        "본 기록은 V2 확장 참조이며 기존 V1 MB-19 RES-02, 승인 범위 및 문서 버전을 변경하지 않는다.",
+        "MB-01\\~20 Confirmed 유지. Specify/Clarify 기준선 확정, 개별 AC 전수 대조는 Plan 인계. 후속 권장 순서: 1 화면 구조 및 기능 배치, 2 구성 및 세부 데이터 유형, 3 병합/분리, 4 관계/의존성, 5 충돌/호환 패치, 6 누락 보완/완성도/재검증, 7 메타/버전, 8 모드 내보내기 연동, 9 MB-01\\~20 정합성 및 AC 전수 대조. 공통 엔진 상세는 별도 대화; 기존 API-COM-001 참조. 화면 및 구현 방식은 아직 확정하지 않음."
+      ],
+      "mb19_context": [
+        "본 기록은 V2 확장 참조이며 기존 V1 MB-19 RES-02, 승인 범위 및 문서 버전을 변경하지 않는다.",
+        "| MB-19 | AC-MB-19 | 설정 연동 | 전문 설정 우선, 없으면 도감 설정으로 이슈 문맥 전달 | 미지원 편집을 성공으로 표시하지 않음 | 04 |",
+        "| MB-19 | 도감 설정 연동 | 누락/미지원 이슈 | 담당 설정 없으면 도감 설정 이동 | Workspace/이슈 문맥 유지 | P0 |",
+        "RES-02: MB-19 및 AC-MB-19의 과거 도감 설정 fallback을 v1에서 적용하지 않는다. 지원되는 담당 설정으로 이슈/Workspace 문맥 전달, 미지원이면 사유 표시 및 이슈 문맥 유지, 성공 처리 금지. v2 라우팅은 이력 보존.<br />기존 원문 및 승인 이력 보존. 구현/검증 완료 아님."
+      ]
+    },
+    {
+      "key": "MCP",
+      "url": "https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d",
+      "version": "v1.0",
+      "status": "Confirmed",
+      "approval_summary": "외부 AI 주도 v1 사용자 결정, 세부 요구사항 위임 추천 채택. 실제 연결 미검증; GitHub 404. Specify/Clarify 완료 범위 및 Plan 진입 조건 기록.",
+      "approval_lines": [
+        "2026-12-03 사용자 결정: SDD v1은 외부 AI 주도 MCP Server를 포함한다. 최초 DD1 기능 구현 우선. 세부 요구사항은 사용자 위임에 따른 추천 채택안이다. Confirmed는 요구사항 방향에 한정하며 기술 검증 및 구현 완료를 의미하지 않는다. Plan, Tasks, Implement는 이번 범위 제외.",
+        "## 4. Clarify — 위임 결정",
+        "- 기존 DD1 기능별 구현 상태 확인 및 도구 공개 가능 범위 확정.",
+        "- 기존 SDD 미확정 계산/파서/Export 정책 유지 및 의존성 확인.",
+        "v1.0 — 외부 AI 주도 MCP를 SDD v1에 포함하는 사용자 결정과 위임 요구사항, 중복 검사, 기술 검증 차단 및 후속 수락 기준 등록."
+      ]
+    },
+    {
+      "key": "CSET",
+      "url": "https://app.notion.com/p/42bc68f5db4c8186a208da78ac6c7d1d",
+      "version": "v1.0",
+      "status": "Confirmed",
+      "approval_summary": "2026-12-03 사용자 승인; 전체 상세 요구사항 및 우선순위 확정. 기술 검증 및 Plan 후속.",
+      "approval_lines": [
+        "도감 → 설정은 전용 설정 미지원 데이터 및 부족한 콘텐츠 제작·보완 담당. 도구 → 설정이 아님. 기존 게임 데이터 설정 기능 유지·확장(메뉴 명칭 정리 방향). 영웅 도감과 별개. CSET-001\\~024 상세 요구사항 및 우선순위 사용자 승인(2026-12-03). 기술 검증 별도."
+      ]
+    }
+  ],
+  "approved_V2_overlay_sources": [
+    {
+      "key": "CL02",
+      "url": "https://app.notion.com/p/42dc68f5db4c8100b0dbd22691ae831b",
+      "version": "v1.0",
+      "status": "Confirmed",
+      "content": "\n## 사용자 승인 — <date start=\"2026-12-05\" />\n\n| 검토 ID | 확정 결정 |\n| --- | --- |\n| CL-02-01 | 실제 정의·참조 근거로 담당 영역 결정, 불명확하면 조회 및 편집 제한 |\n| CL-02-02 | 공용 정의 수정 및 복사 후 개별 참조 변경 지원, 영향 확인 및 검증 필수 |\n| CL-02-03 | Workspace·선택·검색·미저장 작업 문맥 유지 및 이전 화면 복귀 지원 |\n\n추가 의견 없음. 12단계 기능 범위 기준선의 편집 책임 및 기존 보호 정책을 유지하며 예외 처리 요구사항만 명확화한다.\n\n## CL-02-01 — 소유권 불명확\n\n실제 정의·데이터 유형·파일 출처·참조 관계의 근거를 확인하여 전문 설정 또는 도감 설정으로 연결. 특정 영웅만 참조하거나 같은 모드에 존재한다는 이유만으로 고유 정의로 단정 금지. 공용 정의는 도감 설정, 전문 소유 정의와 참조 연결은 전문 설정. 유형이 확인되지 않으면 도감 원본 데이터 조회 > 미분류 데이터; 소유권 불명확 시 근거 및 지원 수준 표시, 검증된 담당과 지원 규칙을 확인하기 전 의미 변경 제한. 사용자 분류는 내부 관리용으로만 사용, 게임 지원/소유권 증거로 취급 금지. 기존 미지원 텍스트 안전 초안 보존 및 미확인 필수 규칙 Export 차단 정책과 정합화. CSET-001/008/023/024, V2-C02/04/09/10.\n\n## CL-02-02 — 공유 정의 수정 및 개별 적용\n\n공용 정의의 동일 ID 변경본 제작은 도감 설정, 선택 콘텐츠만 변경하려면 검증된 등록/참조 규칙에 따라 신규 ID로 복사·수정 후 전문 설정에서 선택 참조 변경. 기존 공용 정의와 선택되지 않은 참조 보존. 이미 존재하는 다른 정의 연결도 전문 설정 책임. 실제 영향 범위(정/역/교차 모드 참조), 출처/revision, 신규 ID 중복·충돌, 필수 참조·리소스/번역 포함 여부, 게임 등록·출력 가능 단위 확인. 모호/미지원/외부 참조 표시 및 사용자 승인. 동일 ID 변경본의 실제 게임 적용 범위는 검증된 로드 규칙에 근거하며 무조건 적용된다고 단정하지 않는다. 변경 대상·복사·참조 연결을 하나의 승인된 변경 계획으로 관리하고 부분 실패를 정상 완료로 표시하지 않도록 하는 상세 설계 권장; 기존 안전한 미완성 초안 저장 및 SAVE\\_BLOCK/EXPORT\\_BLOCK 정책 유지. 예시: Effect A를 영웅 A/B·몬스터 C가 참조할 때 A만 바꾸려면 Effect A\\_new 생성 및 A 참조만 변경. 이는 설명용 논리 예시이며 실제 게임 파일 검증 아님.<br />보상 테이블은 기존 대분류별 편집 및 공유 영향 확인 예외 유지. 공용 Loot 전용 편집기와 신규 공용 테이블 생성 상세 보류 해제하지 않음. CSET-002/003/009/010/015/017, V2-G08, V2-C03/04. Resource는 전문 스킨/공용 이미지 담당 경계 유지.\n\n## CL-02-03 — 화면 이동 및 복귀\n\nNavigationContext/NavigationService 재사용. origin route, 선택 RecordRef/Source, 검색·필터·정렬·스크롤, Workspace/Build/revision 및 이슈 문맥 유지. 담당 설정 진입 후 변경 결과 재조회, 이전 선택 상태로 복귀, 변경된 영향 범위 검증 stale 및 재검증. 미저장 작업은 안전하게 보존하거나 이동 전 사용자 확인, 자동 폐기/화면 이동만으로 명시 저장 처리 금지. 취소 시 해당 편집 변경 없이 복귀; 기존 작업 보존. 다른 Workspace 전환 필요 시 확인, stale revision/충돌 시 재검증, 저장 실패 시 이전 정상본 보호. 미지원 편집기는 사유 안내 및 기존 문맥 유지. 동일 Workspace 내 다른 화면에서 편집하더라도 기존 변경안과 승인 scope 혼동 금지. 실제 팝업/Drawer/전체 화면 방식 및 임시 초안 보존 구조는 Plan에서 결정. CSET-021/024, COM-AC04/07, MB-AC04, V2-G07.\n\n## Plan·Verify 인계\n\n기존 ID/우선순위·AC 보존, 세부 AC 매핑은 V2 Plan에서 수행. 검증 후보: 소유권 불명확 처리 및 사용자 분류 오인 방지; 복수 출처/공유 정의 복사 및 선택 참조 변경·영향·실패 보호; 미저장 상태/복귀·revision stale 및 재검증. 실제 등록/참조 규칙·출력 가능 여부·Windows 안전 저장 검증 미수행. RISK-IDENTITY/LOADORDER/PACKAGE/WRITE 및 권리 게이트 유지. 원본 4종과 Save 읽기 전용, 기존 acquisition 예외 보존, WorkspaceService 단일 변경, 명시 Export. 새 메뉴/편집 엔진 없음. V1 기준선·Plan·GitHub 변경 없음.\n\n## 근거\n\n<mention url=\"https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db\">SDD-V2-BASELINE-001 — V2 요구사항 통합 기준선 — v1.5</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c816b8a82c07d85326685\">SDD-V2-AUDIT-001 — 중복·누락·충돌 통합 검토 — v1.5</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c8128af90d744cd2f5d91\">SDD-V2-RESP-001 — 편집 책임 및 공통 기능 적용 — v1.1</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c815ab0c4dceb1da01f85\">SDD-V2-CDX-SETTING-001 — 도감 설정 및 편집 책임 확장 — v1.4</mention> · <mention url=\"https://app.notion.com/p/42bc68f5db4c8186a208da78ac6c7d1d\">SDD-CODEX-SETTING-001 — 도감 설정 요구사항 — v1.0</mention> · <mention url=\"https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def\">API-COM-001 — 공통 Viewer Service 계약 — v1.0</mention> · <mention url=\"https://app.notion.com/p/42cc68f5db4c81cea4b0d9ca3d37e420\">SDD-V2-REL-001 — V2 특수 모딩 및 관계 요구사항 — v1.0</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c81c59036d729ba9d1198\">PLAN-06-01 — 기존 요구사항 및 보호 계약 조사 v0.1</mention>\n"
+    },
+    {
+      "key": "CL03",
+      "url": "https://app.notion.com/p/42dc68f5db4c81bd9f25e6f1c7541c00",
+      "version": "v1.0",
+      "status": "Confirmed",
+      "content": "\n## 사용자 승인 — <date start=\"2026-12-05\" />\n\n| 검토 ID | 확정 결정 |\n| --- | --- |\n| CL-03-01 | 수동 대상 선택·수치·비율·문자열·참조·목록 일괄 편집, 변경 미리보기 및 검증 필수, 고급 자동 조정 V3 |\n| CL-03-02 | 신규 생성·복사·템플릿·Import 지원, 기본·기존 콘텐츠·사용자·복합 템플릿 및 기존 게임 형식 내 제작 |\n| CL-03-03 | 검증된 속성만 편집·미인식 속성 보존·안전한 초안 저장·필수 규칙 검증 후 Export |\n\n추가 의견 없음. CL-02의 소유권·개별 참조·편집 문맥과 V2 기준선 유지.\n\n## CL-03-01 — Batch Editor\n\n수동 대상 및 지원 속성 선택, 수치/비율/문자열/참조/목록 변경, 변경 전후 미리보기와 검증 필수. 기존 COM의 기본 Batch Editor 후보를 승인 범위로 확정. 고급 규칙 기반 대량 자동 조정/자동 밸런스 V3. 연산 상세 설계 후보: Set Value, Add/Subtract, Multiply/Divide(0 나눗셈 등 검사), Percentage, Replace, Reference Replace, Add/Remove(지원 목록), Reset(명시한 원본 또는 기준 revision). 구체 허용 연산·단위·범위·반올림·타입 호환·처리량은 Plan/Verify. 대상은 실제 RecordRef/Source/Workspace/revision으로 식별, 동일 ID 다른 출처 독립. 공용 정의/전문 참조/보상 편집 책임 CL-02 유지. 문자열 편집은 LOC-023 재사용. 선택된 변경 전체의 영향/필수 참조/중복/보호 토큰/스키마 검증 및 사용자 승인. 속성 없음/미지원/범위 위반/충돌 사유 표시. 오류 대상 자동 생략 금지; 사용자 명시 제외 후 변경 계획 갱신 권장. 부분 실패를 정상 완료로 표시하지 않는 처리, 원자적 적용/복구 세부 구조는 Plan. 안전한 미완성 초안 저장과 게임 출력 차단 구분 유지. 예시: 선택 영웅의 HP 20% 증가, 몬스터 저항 수치 조정, 장비 비용 및 아이템 스택 일괄 변경(실제 지원 필드 미검증). CSET-005/006/015/017, LOC-023.\n\n## CL-03-02 — 신규 제작 및 콘텐츠 템플릿\n\n신규 생성, 기존 콘텐츠 복사 후 신규 ID/속성 편집, 템플릿 기반 제작, Import 후 Workspace 편집 지원 목표. 기본 템플릿(검증된 필수 구조), 기존 콘텐츠 템플릿(출처 보존), 사용자 재사용 템플릿, 복합 콘텐츠 템플릿(정의/Localization/이미지/필수 참조 등 구성) 지원. 콘텐츠 제작 템플릿과 문서 출력 템플릿은 다른 기능. 템플릿 구조/버전/필수 값/의존성/지원 범위·등록 규칙/권리 검증. 모호한 기본값 임의 생성 금지, 출처 및 신규 ID/참조/실제 출력 단위 확인, Import Skip+알림 기존 정책 유지(명시 선택·근거와 실패 상태 표시). 신규 제작은 실제 게임에서 지원되는 기존 형식 내 영웅, 몬스터, 골동품, 던전, 마을, 장신구, 기벽/질병, Item, 공용 Skill/Effect/Buff, Localization, Skin/Resource 등 승인된 도메인별 담당 영역에 한정. 모드 생성은 구성/병합/분리/패치 및 제작 결과 연계, 전문 편집기/도감 설정/Localization/Resource 공통 재사용. 공용 Loot 전용 생성·편집기 및 신규 공용 테이블 생성 상세 보류 유지. V3 자동 조정, V4 신규 시스템, V5 엔진 변경 경계 보존. 안전한 초안과 게임 등록 성공 구분. 제작 Wizard/템플릿 저장 구조 및 UI 배치는 상세 설계 후보. CSET-002/003/004/007/009/010/014, 기존 MB-01\\~20.\n\n## CL-03-03 — 부분 지원 콘텐츠\n\n완전 지원/부분 지원/미지원 텍스트/미지원 바이너리 구분, 확인된 속성만 의미 변경 허용. Form/Table/Reference/검증된 Raw/지원되는 Visual Editor 재사용. 미인식 속성·원문·순서(실제 형식에서 필요한 경우) 안전 보존, roundtrip 검증. 미지원 텍스트는 안전한 초안 보존만, 필수 규칙 미확인 시 Export 차단. 미지원 바이너리는 임의 편집 금지, 파일 정보/원본 보관 및 변경하지 않은 리소스 포함은 실제 패키지 호환·권리 검증 범위에서만 가능. 부분 지원 자체만으로 일괄 Export 차단하지 않으며 필수 규칙, 참조, 보존 안전성, 등록/출력 형식 검증 통과 시에만 허용. SAVE\\_BLOCK(안전 저장 실패)과 EXPORT\\_BLOCK(게임 필수 규칙 미검증/오류) 분리, 이전 정상본 보존, 변경 후 이전 검증 stale 처리. 원본 4종 및 Save 읽기 전용, 명시 저장 committed registry 및 명시 Custom Mod Export 유지. CSET-001/005/006/023 및 PLAN-06-01 계약.\n\n## Plan 및 Verify 인계\n\n기존 ID·우선순위·AC 보존. 신규 세부 ID/AC 전수 매핑 V2 Plan 필수. 수락 기준 후보: 대상/출처/필드 선택 일치·미리보기/실제 적용 일치·오류 제외 후 재승인·부분 실패 보호; 신규 생성/복사/Import/4종 템플릿의 필수 등록/참조 및 원본 불변; 부분 지원 필드 제한/미인식 속성 보존/안전 저장 및 필수 미확인 출력 차단. 기술 검증 전 제품 쓰기 승인 아님. 실제 파일 형식, 등록, 값 범위, roundtrip, 저장 안전성, 게임 인식 미검증. 기존 RISK-IDENTITY/LOADORDER/WRITE/PACKAGE/LOC2/RUNTIME 등 적용 위험 및 외부 권리 게이트 유지. V1 기준선·Plan·GitHub 변경 없음. 메뉴 추가 없음(기존 담당 설정 내 공통 기능).\n\n## 근거\n\n<mention url=\"https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db\">SDD-V2-BASELINE-001 — V2 요구사항 통합 기준선 — v1.5</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c816b8a82c07d85326685\">SDD-V2-AUDIT-001 — 중복·누락·충돌 통합 검토 — v1.5</mention> · <mention url=\"https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153\">SDD-V2-COM-001 — V2 공통 기능 요구사항 — v1.3</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c815ab0c4dceb1da01f85\">SDD-V2-CDX-SETTING-001 — 도감 설정 및 편집 책임 확장 — v1.4</mention> · <mention url=\"https://app.notion.com/p/42bc68f5db4c8186a208da78ac6c7d1d\">SDD-CODEX-SETTING-001 — 도감 설정 요구사항 — v1.0</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c8100b0dbd22691ae831b\">SDD-V2-CL-02 — 공용·전문 편집 책임 경계 — v1.0</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e\">SDD-V2-MC-001 — 모드 생성 공통 요구사항 — v1.1</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c813da28dde70bb9a0728\">SDD-V2-GATE-001 — 기술 검증·보류·버전 경계 — v1.3</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c81c59036d729ba9d1198\">PLAN-06-01 — 기존 요구사항 및 보호 계약 조사 v0.1</mention> · <mention url=\"https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8\">REQ-LOC-001 — Localization 기능 요구사항 — v1.1</mention>\n"
+    }
+  ],
+  "pins": [
+    {
+      "id": "MB-01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/0"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/1"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/2"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/3"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/4"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-06",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/5"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-07",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/6"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-08",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/7"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-09",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/8"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-10",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/9"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-11",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/10"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-12",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/11"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-13",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/12"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-14",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/13"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-15",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/14"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-16",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/15"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-17",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/16"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-18",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/17"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-19",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/18"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MB-20",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/3/records/19"
+      },
+      "approval_evidence_key": "MB",
+      "approved_overlay": "RES-02 and source latest V1 MB-19 rule preserved; V2 extension not retroactive.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-001",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/0"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-002",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/1"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-003",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/2"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-004",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/3"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-005",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/4"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-006",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/5"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-007",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/6"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-008",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/7"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-009",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/8"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-010",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/9"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-011",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/10"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-012",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/11"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-013",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/12"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-014",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/13"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MCP-015",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+        "commit": "008f821bd29ff6253c635bcc94a0e99fb15a27d7",
+        "blob": "a79207c3af79db7bf7664681147df97067d3b752",
+        "pointer": "/sources/5/records/14"
+      },
+      "approval_evidence_key": "MCP",
+      "approved_overlay": "Existing V1 external AI and permission boundaries only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-001",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/0"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-002",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/1"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-003",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/2"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-004",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/3"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-005",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/4"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-006",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/5"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-007",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/6"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-008",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/7"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-009",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/8"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-010",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/9"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-011",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/10"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-012",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/11"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-013",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/12"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-014",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/13"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-015",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/14"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-016",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/15"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-017",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/16"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-018",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/17"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-019",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/18"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-020",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/19"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-021",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/20"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-022",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/21"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-023",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/22"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-024",
+      "product_version": "V2",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+        "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+        "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+        "pointer": "/sources/2/records/23"
+      },
+      "approval_evidence_key": "CSET",
+      "approved_overlay": "V2 CL-02 and CL-03 approved overlay applies; no V1 expansion.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remaining": "All other E03 candidate or historical rows retain source pins without formal revision pending clause-level scope/approval reconciliation. No final denominator.",
+  "execution": "NOT_RUN"
+}

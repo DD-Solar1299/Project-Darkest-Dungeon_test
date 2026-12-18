@@ -1,0 +1,5135 @@
+{
+  "document_id": "MP-02-ARCHITECTURE-RESPONSIBILITY-MAP",
+  "version": "v0.1",
+  "status": "LOGICAL_DESIGN_REVIEW",
+  "source_pins": [
+    {
+      "key": "v3",
+      "path": "INV-FIX-30_V3_Final_Requirements_Baseline_v1.0.json",
+      "commit": "878498e61c8598ddeaf5533e02a68b434d3272f9",
+      "blob": "535fcba5b3465257e40e6d1f83ebd8531e075d26"
+    },
+    {
+      "key": "v4",
+      "path": "INV-V4-FINAL_Requirements_Baseline_v1.0.json",
+      "commit": "e30d3aa3274569713a2521044056cb7f5d86404f",
+      "blob": "d17c0ff665539015ca71050b4f289cb85ea30928"
+    },
+    {
+      "key": "v5",
+      "path": "INV-V5-FINAL_Requirements_Baseline_v1.0.json",
+      "commit": "a7f92fff58cab4aa1d06dd2661123f4dc49c6f9b",
+      "blob": "4c33de77077ecb8383b3c7e21cbdc984ba0fcdf4"
+    },
+    {
+      "key": "v6",
+      "path": "INV-V6-FINAL_Requirements_Baseline_v1.0.json",
+      "commit": "8c9d96841c8d473ee3717d68a3e1c4d885fa2571",
+      "blob": "aee5b0a567be5eb572e466c08b346c5be5eb656f"
+    },
+    {
+      "key": "v2",
+      "path": "MP-01-V2-TRACE-AUDIT_2026-12-06.json",
+      "commit": "e71adee8b129cda915f9f83db652f01e46c7bf5b",
+      "blob": "407e649a8e3a11fe9078ad5ec5f68eb39b2d3eb6"
+    },
+    {
+      "key": "thm",
+      "path": "INV-V4-CR-THM-001_R002_Change_Set.json",
+      "commit": "5a0b2a7bd1738f742d06624e5b0e5aacbba83f0b",
+      "blob": "ddefe8413a51c04d23fe8a7409605408eb9c1641"
+    },
+    {
+      "key": "cm",
+      "path": "INV-V4-CR-CM-001_R002_Change_Set.json",
+      "commit": "f552be02ec220241600b85695e4d52f125885fd3",
+      "blob": "168f3882989b6d4d3e7158d3e8245e15457f3794"
+    }
+  ],
+  "notion_sources": {
+    "module": "42cc68f5db4c8179ab63ccd03a317b53",
+    "dep": "42cc68f5db4c81caa96ae875a181ecb7",
+    "layer": "42cc68f5db4c8101865fd736a6b29421",
+    "final_v1": "42dc68f5db4c8141b90af7b4fec43202",
+    "v2_resp": "42dc68f5db4c8128af90d744cd2f5d91",
+    "v3_plan": "42ec68f5db4c815f98c8d7e0d23a7691",
+    "v4": "42ec68f5db4c8130a0ead38b5901524c",
+    "v5": "42ec68f5db4c810987cee2117dcdb27b",
+    "v6": "42ec68f5db4c818f8b91c0aefd37b154"
+  },
+  "v1": {
+    "module_rows": [
+      {
+        "id": "P01",
+        "name": "AppShell / Components",
+        "responsibility": "UI 상태·공통 화면",
+        "input": "사용자 입력 / DTO",
+        "output": "화면·이벤트",
+        "ownership": "일시적 UI 상태",
+        "collaboration_description": "Application 계약",
+        "prohibited": "SQL·원본 접근",
+        "source_row": "| P01 | AppShell / Components | UI 상태·공통 화면 | 사용자 입력 / DTO | 화면·이벤트 | 일시적 UI 상태 | Application 계약 | SQL·원본 접근 |"
+      },
+      {
+        "id": "P02",
+        "name": "Viewer / Tool Views",
+        "responsibility": "기능별 화면",
+        "input": "Query·Result",
+        "output": "목록·상세·요청",
+        "ownership": "화면 상태",
+        "collaboration_description": "Viewer/각 Tool 서비스",
+        "prohibited": "파서·저장 구현",
+        "source_row": "| P02 | Viewer / Tool Views | 기능별 화면 | Query·Result | 목록·상세·요청 | 화면 상태 | Viewer/각 Tool 서비스 | 파서·저장 구현 |"
+      },
+      {
+        "id": "P03",
+        "name": "Runtime Adapter",
+        "responsibility": "재생·해제",
+        "input": "ResourceRef·재생 명령",
+        "output": "프레임·재생 상태",
+        "ownership": "재생 세션",
+        "collaboration_description": "Resource 계약",
+        "prohibited": "스킨 규칙·원본 쓰기",
+        "source_row": "| P03 | Runtime Adapter | 재생·해제 | ResourceRef·재생 명령 | 프레임·재생 상태 | 재생 세션 | Resource 계약 | 스킨 규칙·원본 쓰기 |"
+      },
+      {
+        "id": "A01",
+        "name": "SourceService",
+        "responsibility": "출처 등록·검증 조율",
+        "input": "경로·유형",
+        "output": "SourceRef·상태",
+        "ownership": "등록 정책",
+        "collaboration_description": "Discovery/Settings",
+        "prohibited": "원본 수정",
+        "source_row": "| A01 | SourceService | 출처 등록·검증 조율 | 경로·유형 | SourceRef·상태 | 등록 정책 | Discovery/Settings | 원본 수정 |"
+      },
+      {
+        "id": "A02",
+        "name": "ScannerService",
+        "responsibility": "스캔 요청 조율",
+        "input": "SourceRef",
+        "output": "목록·진행·오류",
+        "ownership": "작업 요청",
+        "collaboration_description": "Scanner/Worker",
+        "prohibited": "직접 파싱",
+        "source_row": "| A02 | ScannerService | 스캔 요청 조율 | SourceRef | 목록·진행·오류 | 작업 요청 | Scanner/Worker | 직접 파싱 |"
+      },
+      {
+        "id": "A03",
+        "name": "ParserService",
+        "responsibility": "파싱 요청 계약",
+        "input": "FileRef",
+        "output": "raw·후보·근거",
+        "ownership": "파싱 결과 계약",
+        "collaboration_description": "Parser",
+        "prohibited": "추측 값 생성",
+        "source_row": "| A03 | ParserService | 파싱 요청 계약 | FileRef | raw·후보·근거 | 파싱 결과 계약 | Parser | 추측 값 생성 |"
+      },
+      {
+        "id": "A04",
+        "name": "IndexService",
+        "responsibility": "갱신·정확 조회",
+        "input": "scope·RecordRef",
+        "output": "revision·후보",
+        "ownership": "조회 계약",
+        "collaboration_description": "Index/Normalization",
+        "prohibited": "임의 override",
+        "source_row": "| A04 | IndexService | 갱신·정확 조회 | scope·RecordRef | revision·후보 | 조회 계약 | Index/Normalization | 임의 override |"
+      },
+      {
+        "id": "A05",
+        "name": "SearchService",
+        "responsibility": "범위별 검색",
+        "input": "Query",
+        "output": "Page",
+        "ownership": "검색 정책",
+        "collaboration_description": "Index/Localization",
+        "prohibited": "별도 원본 스캔",
+        "source_row": "| A05 | SearchService | 범위별 검색 | Query | Page | 검색 정책 | Index/Localization | 별도 원본 스캔 |"
+      },
+      {
+        "id": "A06",
+        "name": "ViewerService / Hero",
+        "responsibility": "목록·상세 projection 및 영웅 기능 조율",
+        "input": "RecordRef·filter",
+        "output": "DTO·지원 상태",
+        "ownership": "projection",
+        "collaboration_description": "Index/Relation/Resource/Localization",
+        "prohibited": "직접 SQL·쓰기",
+        "source_row": "| A06 | ViewerService / Hero | 목록·상세 projection 및 영웅 기능 조율 | RecordRef·filter | DTO·지원 상태 | projection | Index/Relation/Resource/Localization | 직접 SQL·쓰기 |"
+      },
+      {
+        "id": "A07",
+        "name": "LocalizationService",
+        "responsibility": "문자열 해석·번역 작업 조율",
+        "input": "RecordRef·언어",
+        "output": "값·언어·근거·fallback",
+        "ownership": "fallback 정책",
+        "collaboration_description": "Localization adapter/Workspace",
+        "prohibited": "UI 번역 혼합·원본 쓰기",
+        "source_row": "| A07 | LocalizationService | 문자열 해석·번역 작업 조율 | RecordRef·언어 | 값·언어·근거·fallback | fallback 정책 | Localization adapter/Workspace | UI 번역 혼합·원본 쓰기 |"
+      },
+      {
+        "id": "A08",
+        "name": "RelationService",
+        "responsibility": "직접·역참조 조회",
+        "input": "RecordRef·방향",
+        "output": "RelationRef·Evidence",
+        "ownership": "조회 계약",
+        "collaboration_description": "Relation store",
+        "prohibited": "추론을 확정 관계로 저장",
+        "source_row": "| A08 | RelationService | 직접·역참조 조회 | RecordRef·방향 | RelationRef·Evidence | 조회 계약 | Relation store | 추론을 확정 관계로 저장 |"
+      },
+      {
+        "id": "A09",
+        "name": "NavigationService",
+        "responsibility": "UI route·복귀 결정",
+        "input": "RecordRef·context",
+        "output": "route·미지원 사유",
+        "ownership": "navigation context",
+        "collaboration_description": "Route registry",
+        "prohibited": "MCP 화면 이동",
+        "source_row": "| A09 | NavigationService | UI route·복귀 결정 | RecordRef·context | route·미지원 사유 | navigation context | Route registry | MCP 화면 이동 |"
+      },
+      {
+        "id": "A10",
+        "name": "FavoriteService / Pin",
+        "responsibility": "등록·해제·고정 조율",
+        "input": "target·view",
+        "output": "목록·상태",
+        "ownership": "즐겨찾기/Pin 정책",
+        "collaboration_description": "설정 저장 adapter",
+        "prohibited": "게임 데이터 수정",
+        "source_row": "| A10 | FavoriteService / Pin | 등록·해제·고정 조율 | target·view | 목록·상태 | 즐겨찾기/Pin 정책 | 설정 저장 adapter | 게임 데이터 수정 |"
+      },
+      {
+        "id": "A11",
+        "name": "SettingsService",
+        "responsibility": "설정 검증·적용",
+        "input": "section·patch",
+        "output": "설정·적용 결과",
+        "ownership": "설정 정책",
+        "collaboration_description": "Settings adapter",
+        "prohibited": "비밀정보 노출",
+        "source_row": "| A11 | SettingsService | 설정 검증·적용 | section·patch | 설정·적용 결과 | 설정 정책 | Settings adapter | 비밀정보 노출 |"
+      },
+      {
+        "id": "A12",
+        "name": "ResourceService",
+        "responsibility": "리소스 해석 계약",
+        "input": "FileRef·action·skin",
+        "output": "리소스 세트·지원 상태",
+        "ownership": "리소스 조회 계약",
+        "collaboration_description": "Resource resolver",
+        "prohibited": "재생 직접 구현",
+        "source_row": "| A12 | ResourceService | 리소스 해석 계약 | FileRef·action·skin | 리소스 세트·지원 상태 | 리소스 조회 계약 | Resource resolver | 재생 직접 구현 |"
+      },
+      {
+        "id": "A13",
+        "name": "WorkspaceService",
+        "responsibility": "복사·편집·저장·복구 조율",
+        "input": "파일·preview·revision",
+        "output": "WorkspaceRef·항목 결과",
+        "ownership": "편집 승인 및 revision 계약",
+        "collaboration_description": "Workspace adapter/Validation",
+        "prohibited": "원본 쓰기",
+        "source_row": "| A13 | WorkspaceService | 복사·편집·저장·복구 조율 | 파일·preview·revision | WorkspaceRef·항목 결과 | 편집 승인 및 revision 계약 | Workspace adapter/Validation | 원본 쓰기 |"
+      },
+      {
+        "id": "A14",
+        "name": "ValidationService",
+        "responsibility": "검증 실행·보고",
+        "input": "workspace·revision·scope",
+        "output": "ValidationReport",
+        "ownership": "검증 보고 계약",
+        "collaboration_description": "Domain rules/Index/Workspace",
+        "prohibited": "오류 무시 출력",
+        "source_row": "| A14 | ValidationService | 검증 실행·보고 | workspace·revision·scope | ValidationReport | 검증 보고 계약 | Domain rules/Index/Workspace | 오류 무시 출력 |"
+      },
+      {
+        "id": "A15",
+        "name": "ModManagementService",
+        "responsibility": "목록·diff·충돌·내부 순서 계획",
+        "input": "source·filter",
+        "output": "비교·후보·계획",
+        "ownership": "관리 계획",
+        "collaboration_description": "Index/Relation",
+        "prohibited": "게임 적용·자동 병합 확정",
+        "source_row": "| A15 | ModManagementService | 목록·diff·충돌·내부 순서 계획 | source·filter | 비교·후보·계획 | 관리 계획 | Index/Relation | 게임 적용·자동 병합 확정 |"
+      },
+      {
+        "id": "A16",
+        "name": "ModCreationService",
+        "responsibility": "구성·병합 계획·승인 staging",
+        "input": "inputs·approved plan",
+        "output": "composition·WorkspaceRef",
+        "ownership": "구성/병합 계획",
+        "collaboration_description": "Workspace/Validation/Relation",
+        "prohibited": "별도 ModBuilderService·직접 쓰기",
+        "source_row": "| A16 | ModCreationService | 구성·병합 계획·승인 staging | inputs·approved plan | composition·WorkspaceRef | 구성/병합 계획 | Workspace/Validation/Relation | 별도 ModBuilderService·직접 쓰기 |"
+      },
+      {
+        "id": "A17",
+        "name": "ModExportService",
+        "responsibility": "출력 preview·승인 조율",
+        "input": "WorkspaceRef·report·destination",
+        "output": "출력 결과",
+        "ownership": "출력 승인 계약",
+        "collaboration_description": "Validation/Export adapter",
+        "prohibited": "원본 경로 출력",
+        "source_row": "| A17 | ModExportService | 출력 preview·승인 조율 | WorkspaceRef·report·destination | 출력 결과 | 출력 승인 계약 | Validation/Export adapter | 원본 경로 출력 |"
+      },
+      {
+        "id": "A18",
+        "name": "DocumentExportService",
+        "responsibility": "문서 출력 조율",
+        "input": "dataset·format",
+        "output": "PPTX/XLSX/DOCX/TXT",
+        "ownership": "문서 요청",
+        "collaboration_description": "Viewer/Document writer",
+        "prohibited": "게임 수정·PDF/MD 범위 확대",
+        "source_row": "| A18 | DocumentExportService | 문서 출력 조율 | dataset·format | PPTX/XLSX/DOCX/TXT | 문서 요청 | Viewer/Document writer | 게임 수정·PDF/MD 범위 확대 |"
+      },
+      {
+        "id": "A19",
+        "name": "DiagnosticsService",
+        "responsibility": "오류 조회·기록 계약",
+        "input": "event·scope",
+        "output": "진단 결과",
+        "ownership": "진단 정책",
+        "collaboration_description": "Logging",
+        "prohibited": "민감정보 노출",
+        "source_row": "| A19 | DiagnosticsService | 오류 조회·기록 계약 | event·scope | 진단 결과 | 진단 정책 | Logging | 민감정보 노출 |"
+      },
+      {
+        "id": "D01",
+        "name": "Entity / Identity",
+        "responsibility": "ID·출처·revision 의미",
+        "input": "raw 후보",
+        "output": "정규 모델",
+        "ownership": "모델 불변조건",
+        "collaboration_description": "순수 모델",
+        "prohibited": "Qt/SQL/IO",
+        "source_row": "| D01 | Entity / Identity | ID·출처·revision 의미 | raw 후보 | 정규 모델 | 모델 불변조건 | 순수 모델 | Qt/SQL/IO |"
+      },
+      {
+        "id": "D02",
+        "name": "Relation / Evidence",
+        "responsibility": "관계 의미·근거 구분",
+        "input": "참조 후보",
+        "output": "관계 모델",
+        "ownership": "관계 규칙",
+        "collaboration_description": "순수 모델",
+        "prohibited": "근거 없는 확정",
+        "source_row": "| D02 | Relation / Evidence | 관계 의미·근거 구분 | 참조 후보 | 관계 모델 | 관계 규칙 | 순수 모델 | 근거 없는 확정 |"
+      },
+      {
+        "id": "D03",
+        "name": "Game Rules / Validation Policy",
+        "responsibility": "검증된 게임 규칙·검증 판정",
+        "input": "모델·규칙",
+        "output": "issue·판정",
+        "ownership": "규칙",
+        "collaboration_description": "순수 모델",
+        "prohibited": "미검증 규칙 확정",
+        "source_row": "| D03 | Game Rules / Validation Policy | 검증된 게임 규칙·검증 판정 | 모델·규칙 | issue·판정 | 규칙 | 순수 모델 | 미검증 규칙 확정 |"
+      },
+      {
+        "id": "I01",
+        "name": "Discovery",
+        "responsibility": "경로 탐색·정규화",
+        "input": "설정·Steam 정보",
+        "output": "후보 경로",
+        "ownership": "탐색 결과",
+        "collaboration_description": "OS/파일시스템 읽기",
+        "prohibited": "등록 정책 중복",
+        "source_row": "| I01 | Discovery | 경로 탐색·정규화 | 설정·Steam 정보 | 후보 경로 | 탐색 결과 | OS/파일시스템 읽기 | 등록 정책 중복 |"
+      },
+      {
+        "id": "I02",
+        "name": "Scanner",
+        "responsibility": "파일 열거·manifest 비교",
+        "input": "SourceRef",
+        "output": "FileRef·오류",
+        "ownership": "스캔 snapshot",
+        "collaboration_description": "파일시스템 읽기",
+        "prohibited": "원본 수정",
+        "source_row": "| I02 | Scanner | 파일 열거·manifest 비교 | SourceRef | FileRef·오류 | 스캔 snapshot | 파일시스템 읽기 | 원본 수정 |"
+      },
+      {
+        "id": "I03",
+        "name": "Parser",
+        "responsibility": "형식별 원문 파싱",
+        "input": "FileRef",
+        "output": "raw·후보·진단",
+        "ownership": "파싱 결과",
+        "collaboration_description": "FileLoader",
+        "prohibited": "게임 규칙 추정",
+        "source_row": "| I03 | Parser | 형식별 원문 파싱 | FileRef | raw·후보·진단 | 파싱 결과 | FileLoader | 게임 규칙 추정 |"
+      },
+      {
+        "id": "I04",
+        "name": "Normalization",
+        "responsibility": "후보를 공통 모델로 변환",
+        "input": "파싱 결과",
+        "output": "DataRecord·Evidence",
+        "ownership": "변환 결과",
+        "collaboration_description": "Domain models",
+        "prohibited": "임의 병합",
+        "source_row": "| I04 | Normalization | 후보를 공통 모델로 변환 | 파싱 결과 | DataRecord·Evidence | 변환 결과 | Domain models | 임의 병합 |"
+      },
+      {
+        "id": "I05",
+        "name": "Index / Relation Store",
+        "responsibility": "SQLite 저장·조회·관계 인덱스",
+        "input": "정규 레코드·관계",
+        "output": "snapshot·조회 결과",
+        "ownership": "파생 인덱스",
+        "collaboration_description": "SQLite",
+        "prohibited": "원본 권위 대체",
+        "source_row": "| I05 | Index / Relation Store | SQLite 저장·조회·관계 인덱스 | 정규 레코드·관계 | snapshot·조회 결과 | 파생 인덱스 | SQLite | 원본 권위 대체 |"
+      },
+      {
+        "id": "I06",
+        "name": "Localization Adapter",
+        "responsibility": "XML/LOC/LOC2 읽기·지원 상태",
+        "input": "FileRef",
+        "output": "문자열 후보",
+        "ownership": "파생 문자열",
+        "collaboration_description": "Parser/파일 읽기",
+        "prohibited": "fallback 정책 중복",
+        "source_row": "| I06 | Localization Adapter | XML/LOC/LOC2 읽기·지원 상태 | FileRef | 문자열 후보 | 파생 문자열 | Parser/파일 읽기 | fallback 정책 중복 |"
+      },
+      {
+        "id": "I07",
+        "name": "Resource Resolver / Runtime Metadata",
+        "responsibility": "리소스 세트 탐색·메타데이터",
+        "input": "FileRef·skin",
+        "output": "SKEL/Atlas/PNG/FX refs",
+        "ownership": "리소스 메타데이터",
+        "collaboration_description": "파일 읽기",
+        "prohibited": "UI 재생",
+        "source_row": "| I07 | Resource Resolver / Runtime Metadata | 리소스 세트 탐색·메타데이터 | FileRef·skin | SKEL/Atlas/PNG/FX refs | 리소스 메타데이터 | 파일 읽기 | UI 재생 |"
+      },
+      {
+        "id": "I08",
+        "name": "Workspace Adapter",
+        "responsibility": "편집 파일·revision 저장·복구",
+        "input": "승인 변경·expected revision",
+        "output": "commit·복구 결과",
+        "ownership": "Workspace 실제 저장",
+        "collaboration_description": "보호 경계/파일·DB",
+        "prohibited": "원본/Save 쓰기",
+        "source_row": "| I08 | Workspace Adapter | 편집 파일·revision 저장·복구 | 승인 변경·expected revision | commit·복구 결과 | Workspace 실제 저장 | 보호 경계/파일·DB | 원본/Save 쓰기 |"
+      },
+      {
+        "id": "I09",
+        "name": "Mod Export Adapter",
+        "responsibility": "검증된 출력 생성",
+        "input": "승인 요청·snapshot",
+        "output": "출력 파일·결과",
+        "ownership": "출력 디렉터리",
+        "collaboration_description": "보호 경계",
+        "prohibited": "설치 경로 쓰기",
+        "source_row": "| I09 | Mod Export Adapter | 검증된 출력 생성 | 승인 요청·snapshot | 출력 파일·결과 | 출력 디렉터리 | 보호 경계 | 설치 경로 쓰기 |"
+      },
+      {
+        "id": "I10",
+        "name": "Document Writer",
+        "responsibility": "지원 형식 직렬화",
+        "input": "dataset·format",
+        "output": "문서 파일",
+        "ownership": "문서 출력",
+        "collaboration_description": "파일 writer",
+        "prohibited": "게임 데이터 변경",
+        "source_row": "| I10 | Document Writer | 지원 형식 직렬화 | dataset·format | 문서 파일 | 문서 출력 | 파일 writer | 게임 데이터 변경 |"
+      },
+      {
+        "id": "I11",
+        "name": "Settings / Favorite Store",
+        "responsibility": "앱 설정·즐겨찾기 저장",
+        "input": "검증된 상태",
+        "output": "저장 결과",
+        "ownership": "앱 전용 설정",
+        "collaboration_description": "앱 데이터 경로",
+        "prohibited": "게임 경로 쓰기",
+        "source_row": "| I11 | Settings / Favorite Store | 앱 설정·즐겨찾기 저장 | 검증된 상태 | 저장 결과 | 앱 전용 설정 | 앱 데이터 경로 | 게임 경로 쓰기 |"
+      },
+      {
+        "id": "I12",
+        "name": "Worker / Logging",
+        "responsibility": "작업 실행·취소·진단 저장",
+        "input": "작업·event",
+        "output": "진행·결과·로그",
+        "ownership": "작업 수명/로그",
+        "collaboration_description": "OS/실행 환경",
+        "prohibited": "UI 직접 변경",
+        "source_row": "| I12 | Worker / Logging | 작업 실행·취소·진단 저장 | 작업·event | 진행·결과·로그 | 작업 수명/로그 | OS/실행 환경 | UI 직접 변경 |"
+      },
+      {
+        "id": "I13",
+        "name": "MCP Adapter",
+        "responsibility": "외부 호출 권한·변환",
+        "input": "tool·args·context",
+        "output": "공통 Result",
+        "ownership": "연결/권한 상태",
+        "collaboration_description": "Application 계약",
+        "prohibited": "직접 DB/파일·임의 명령",
+        "source_row": "| I13 | MCP Adapter | 외부 호출 권한·변환 | tool·args·context | 공통 Result | 연결/권한 상태 | Application 계약 | 직접 DB/파일·임의 명령 |"
+      },
+      {
+        "id": "S01",
+        "name": "Data Sources",
+        "responsibility": "원본 및 Save 참조",
+        "input": "등록된 경로",
+        "output": "읽기 데이터",
+        "ownership": "외부 원본",
+        "collaboration_description": "읽기 전용",
+        "prohibited": "모든 쓰기",
+        "source_row": "| S01 | Data Sources | 원본 및 Save 참조 | 등록된 경로 | 읽기 데이터 | 외부 원본 | 읽기 전용 | 모든 쓰기 |"
+      },
+      {
+        "id": "X01",
+        "name": "Shared / Bootstrap",
+        "responsibility": "공통 계약 및 구성 연결",
+        "input": "설정·구현체",
+        "output": "DTO/Protocol·연결",
+        "ownership": "계약/구성",
+        "collaboration_description": "조립 시 구현체",
+        "prohibited": "업무 로직·저장",
+        "source_row": "| X01 | Shared / Bootstrap | 공통 계약 및 구성 연결 | 설정·구현체 | DTO/Protocol·연결 | 계약/구성 | 조립 시 구현체 | 업무 로직·저장 |"
+      }
+    ],
+    "allowlist_rows": [
+      {
+        "id": "P01",
+        "targets": [
+          "A01",
+          "A02",
+          "A05",
+          "A09",
+          "A10",
+          "A11",
+          "A19"
+        ],
+        "source_row": "| P01 | A01, A02, A05, A09, A10, A11, A19 |"
+      },
+      {
+        "id": "P02",
+        "targets": [
+          "P03",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A14",
+          "A15",
+          "A16",
+          "A17",
+          "A18"
+        ],
+        "source_row": "| P02 | P03, A05, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18 |"
+      },
+      {
+        "id": "P03",
+        "targets": [
+          "A12"
+        ],
+        "source_row": "| P03 | A12 |"
+      },
+      {
+        "id": "A01",
+        "targets": [
+          "I01",
+          "A11"
+        ],
+        "source_row": "| A01 | I01, A11 |"
+      },
+      {
+        "id": "A02",
+        "targets": [
+          "I02",
+          "I12"
+        ],
+        "source_row": "| A02 | I02, I12 |"
+      },
+      {
+        "id": "A03",
+        "targets": [
+          "I03"
+        ],
+        "source_row": "| A03 | I03 |"
+      },
+      {
+        "id": "A04",
+        "targets": [
+          "A02",
+          "A03",
+          "I04",
+          "I05",
+          "I06",
+          "I07",
+          "I12"
+        ],
+        "source_row": "| A04 | A02, A03, I04, I05, I06, I07, I12 |"
+      },
+      {
+        "id": "A05",
+        "targets": [
+          "A04",
+          "A07"
+        ],
+        "source_row": "| A05 | A04, A07 |"
+      },
+      {
+        "id": "A06",
+        "targets": [
+          "A04",
+          "A08",
+          "A12",
+          "A07",
+          "D03"
+        ],
+        "source_row": "| A06 | A04, A08, A12, A07, D03 |"
+      },
+      {
+        "id": "A07",
+        "targets": [
+          "I06",
+          "A13",
+          "I05"
+        ],
+        "source_row": "| A07 | I06, A13, I05 |"
+      },
+      {
+        "id": "A08",
+        "targets": [
+          "I05",
+          "D02"
+        ],
+        "source_row": "| A08 | I05, D02 |"
+      },
+      {
+        "id": "A09",
+        "targets": [],
+        "source_row": "| A09 | 없음 / 공통 계약만 |"
+      },
+      {
+        "id": "A10",
+        "targets": [
+          "I11"
+        ],
+        "source_row": "| A10 | I11 |"
+      },
+      {
+        "id": "A11",
+        "targets": [
+          "I11"
+        ],
+        "source_row": "| A11 | I11 |"
+      },
+      {
+        "id": "A12",
+        "targets": [
+          "I07",
+          "D03"
+        ],
+        "source_row": "| A12 | I07, D03 |"
+      },
+      {
+        "id": "A13",
+        "targets": [
+          "I08",
+          "A14",
+          "A04"
+        ],
+        "source_row": "| A13 | I08, A14, A04 |"
+      },
+      {
+        "id": "A14",
+        "targets": [
+          "D03",
+          "I05",
+          "I08"
+        ],
+        "source_row": "| A14 | D03, I05, I08 |"
+      },
+      {
+        "id": "A15",
+        "targets": [
+          "A04",
+          "A08"
+        ],
+        "source_row": "| A15 | A04, A08 |"
+      },
+      {
+        "id": "A16",
+        "targets": [
+          "A13",
+          "A14",
+          "A08"
+        ],
+        "source_row": "| A16 | A13, A14, A08 |"
+      },
+      {
+        "id": "A17",
+        "targets": [
+          "A14",
+          "I08",
+          "I09"
+        ],
+        "source_row": "| A17 | A14, I08, I09 |"
+      },
+      {
+        "id": "A18",
+        "targets": [
+          "A06",
+          "I10"
+        ],
+        "source_row": "| A18 | A06, I10 |"
+      },
+      {
+        "id": "A19",
+        "targets": [
+          "I12"
+        ],
+        "source_row": "| A19 | I12 |"
+      },
+      {
+        "id": "D01",
+        "targets": [],
+        "source_row": "| D01 | 없음 / 공통 계약만 |"
+      },
+      {
+        "id": "D02",
+        "targets": [
+          "D01"
+        ],
+        "source_row": "| D02 | D01 |"
+      },
+      {
+        "id": "D03",
+        "targets": [
+          "D01",
+          "D02"
+        ],
+        "source_row": "| D03 | D01, D02 |"
+      },
+      {
+        "id": "I01",
+        "targets": [
+          "S01"
+        ],
+        "source_row": "| I01 | S01 |"
+      },
+      {
+        "id": "I02",
+        "targets": [
+          "S01"
+        ],
+        "source_row": "| I02 | S01 |"
+      },
+      {
+        "id": "I03",
+        "targets": [
+          "S01"
+        ],
+        "source_row": "| I03 | S01 |"
+      },
+      {
+        "id": "I04",
+        "targets": [
+          "D01",
+          "D02"
+        ],
+        "source_row": "| I04 | D01, D02 |"
+      },
+      {
+        "id": "I05",
+        "targets": [
+          "D01",
+          "D02"
+        ],
+        "source_row": "| I05 | D01, D02 |"
+      },
+      {
+        "id": "I06",
+        "targets": [
+          "I03"
+        ],
+        "source_row": "| I06 | I03 |"
+      },
+      {
+        "id": "I07",
+        "targets": [
+          "S01"
+        ],
+        "source_row": "| I07 | S01 |"
+      },
+      {
+        "id": "I08",
+        "targets": [
+          "D01"
+        ],
+        "source_row": "| I08 | D01 |"
+      },
+      {
+        "id": "I09",
+        "targets": [
+          "D01"
+        ],
+        "source_row": "| I09 | D01 |"
+      },
+      {
+        "id": "I10",
+        "targets": [],
+        "source_row": "| I10 | 없음 / 공통 계약만 |"
+      },
+      {
+        "id": "I11",
+        "targets": [],
+        "source_row": "| I11 | 없음 / 공통 계약만 |"
+      },
+      {
+        "id": "I12",
+        "targets": [],
+        "source_row": "| I12 | 없음 / 공통 계약만 |"
+      },
+      {
+        "id": "I13",
+        "targets": [
+          "A01",
+          "A02",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A12",
+          "A13",
+          "A14",
+          "A15",
+          "A16",
+          "A17",
+          "A18",
+          "A19"
+        ],
+        "source_row": "| I13 | A01, A02, A04, A05, A06, A07, A08, A12, A13, A14, A15, A16, A17, A18, A19 |"
+      },
+      {
+        "id": "S01",
+        "targets": [],
+        "source_row": "| S01 | 없음 / 공통 계약만 |"
+      },
+      {
+        "id": "X01",
+        "targets": [],
+        "source_row": "| X01 | 없음 / 공통 계약만 |"
+      }
+    ],
+    "edges": [
+      [
+        "P01",
+        "A01"
+      ],
+      [
+        "P01",
+        "A02"
+      ],
+      [
+        "P01",
+        "A05"
+      ],
+      [
+        "P01",
+        "A09"
+      ],
+      [
+        "P01",
+        "A10"
+      ],
+      [
+        "P01",
+        "A11"
+      ],
+      [
+        "P01",
+        "A19"
+      ],
+      [
+        "P02",
+        "P03"
+      ],
+      [
+        "P02",
+        "A05"
+      ],
+      [
+        "P02",
+        "A06"
+      ],
+      [
+        "P02",
+        "A07"
+      ],
+      [
+        "P02",
+        "A08"
+      ],
+      [
+        "P02",
+        "A09"
+      ],
+      [
+        "P02",
+        "A10"
+      ],
+      [
+        "P02",
+        "A11"
+      ],
+      [
+        "P02",
+        "A12"
+      ],
+      [
+        "P02",
+        "A13"
+      ],
+      [
+        "P02",
+        "A14"
+      ],
+      [
+        "P02",
+        "A15"
+      ],
+      [
+        "P02",
+        "A16"
+      ],
+      [
+        "P02",
+        "A17"
+      ],
+      [
+        "P02",
+        "A18"
+      ],
+      [
+        "P03",
+        "A12"
+      ],
+      [
+        "A01",
+        "I01"
+      ],
+      [
+        "A01",
+        "A11"
+      ],
+      [
+        "A02",
+        "I02"
+      ],
+      [
+        "A02",
+        "I12"
+      ],
+      [
+        "A03",
+        "I03"
+      ],
+      [
+        "A04",
+        "A02"
+      ],
+      [
+        "A04",
+        "A03"
+      ],
+      [
+        "A04",
+        "I04"
+      ],
+      [
+        "A04",
+        "I05"
+      ],
+      [
+        "A04",
+        "I06"
+      ],
+      [
+        "A04",
+        "I07"
+      ],
+      [
+        "A04",
+        "I12"
+      ],
+      [
+        "A05",
+        "A04"
+      ],
+      [
+        "A05",
+        "A07"
+      ],
+      [
+        "A06",
+        "A04"
+      ],
+      [
+        "A06",
+        "A08"
+      ],
+      [
+        "A06",
+        "A12"
+      ],
+      [
+        "A06",
+        "A07"
+      ],
+      [
+        "A06",
+        "D03"
+      ],
+      [
+        "A07",
+        "I06"
+      ],
+      [
+        "A07",
+        "A13"
+      ],
+      [
+        "A07",
+        "I05"
+      ],
+      [
+        "A08",
+        "I05"
+      ],
+      [
+        "A08",
+        "D02"
+      ],
+      [
+        "A10",
+        "I11"
+      ],
+      [
+        "A11",
+        "I11"
+      ],
+      [
+        "A12",
+        "I07"
+      ],
+      [
+        "A12",
+        "D03"
+      ],
+      [
+        "A13",
+        "I08"
+      ],
+      [
+        "A13",
+        "A14"
+      ],
+      [
+        "A13",
+        "A04"
+      ],
+      [
+        "A14",
+        "D03"
+      ],
+      [
+        "A14",
+        "I05"
+      ],
+      [
+        "A14",
+        "I08"
+      ],
+      [
+        "A15",
+        "A04"
+      ],
+      [
+        "A15",
+        "A08"
+      ],
+      [
+        "A16",
+        "A13"
+      ],
+      [
+        "A16",
+        "A14"
+      ],
+      [
+        "A16",
+        "A08"
+      ],
+      [
+        "A17",
+        "A14"
+      ],
+      [
+        "A17",
+        "I08"
+      ],
+      [
+        "A17",
+        "I09"
+      ],
+      [
+        "A18",
+        "A06"
+      ],
+      [
+        "A18",
+        "I10"
+      ],
+      [
+        "A19",
+        "I12"
+      ],
+      [
+        "D02",
+        "D01"
+      ],
+      [
+        "D03",
+        "D01"
+      ],
+      [
+        "D03",
+        "D02"
+      ],
+      [
+        "I01",
+        "S01"
+      ],
+      [
+        "I02",
+        "S01"
+      ],
+      [
+        "I03",
+        "S01"
+      ],
+      [
+        "I04",
+        "D01"
+      ],
+      [
+        "I04",
+        "D02"
+      ],
+      [
+        "I05",
+        "D01"
+      ],
+      [
+        "I05",
+        "D02"
+      ],
+      [
+        "I06",
+        "I03"
+      ],
+      [
+        "I07",
+        "S01"
+      ],
+      [
+        "I08",
+        "D01"
+      ],
+      [
+        "I09",
+        "D01"
+      ],
+      [
+        "I13",
+        "A01"
+      ],
+      [
+        "I13",
+        "A02"
+      ],
+      [
+        "I13",
+        "A04"
+      ],
+      [
+        "I13",
+        "A05"
+      ],
+      [
+        "I13",
+        "A06"
+      ],
+      [
+        "I13",
+        "A07"
+      ],
+      [
+        "I13",
+        "A08"
+      ],
+      [
+        "I13",
+        "A12"
+      ],
+      [
+        "I13",
+        "A13"
+      ],
+      [
+        "I13",
+        "A14"
+      ],
+      [
+        "I13",
+        "A15"
+      ],
+      [
+        "I13",
+        "A16"
+      ],
+      [
+        "I13",
+        "A17"
+      ],
+      [
+        "I13",
+        "A18"
+      ],
+      [
+        "I13",
+        "A19"
+      ]
+    ],
+    "overlays": [
+      "D01 A07 read/edit Protocol; A05 actual A04-only; A05→A07 max allowlist only",
+      "D02 caller explicit RefreshSource through I12 fixed handler, no new direct edge",
+      "D03 A16→A13 committed registry; no A13→A16",
+      "HB-U03 A11/I11 app Build CRUD, P02 independent calls A06/A11, .ddbuild.json approved limited handling",
+      "HD-U01/U02 A11/I11 app-owned comics/custom hero relations; A06/A08 no reverse call",
+      "D08-A A11/I11 app translation reference/TM and internal mod plan; A07 and A15 independent",
+      "D08-B A13/I08 approved Workspace serialization and image conversion, A14/D03 validation, P03 playback remains"
+    ]
+  },
+  "groups": [
+    {
+      "version": "V2",
+      "domain": "CSET",
+      "responsibility": "공용 콘텐츠 설정·미디어 R002",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A12",
+        "A13",
+        "A14",
+        "A16",
+        "A17"
+      ],
+      "boundary": "공용 정의 편집/전문 소유 정의·참조 분리, 지원 필드만; A13 단일 쓰기",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "CSET-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-012",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-013",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-014",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-015",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-016",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-017",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-018",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-019",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-020",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-021",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-022",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-023",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-024",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "RPT",
+      "responsibility": "Report/Save 집계·비교·챌린지",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A08",
+        "A14",
+        "A18",
+        "D01",
+        "D03",
+        "S01"
+      ],
+      "boundary": "Report/Save 독립 논리 책임 후보; Save 수동 RO, DocumentExport 별개",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "RPT-01",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-02",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-03",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-04",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-05",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-06",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-07",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-08",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-09",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-10",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-11",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-12",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-13",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-14",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-15",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-16",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-17",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-18",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-19",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-20",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-21",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-22",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-23",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-24",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-25",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-26",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "EXP-CUR",
+      "responsibility": "골동품 전용 문서 출력",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A18",
+        "I10"
+      ],
+      "boundary": "공통 출력 projection/템플릿 재사용, Custom Mod Export와 분리",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "EXP-CUR-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-013",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-014",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "CUR",
+      "responsibility": "골동품 및 상호작용 조회",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "D02"
+      ],
+      "boundary": "실제 정의·출처·관계 및 대사 근거 유지",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "CUR-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "QUIRK",
+      "responsibility": "기벽 조회 및 관계",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A06",
+        "A08",
+        "D02",
+        "D03"
+      ],
+      "boundary": "도감/전문 참조, 확인된 발동만",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "QUIRK-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "QUIRK-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "QUIRK-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "QUIRK-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "QUIRK-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "QUIRK-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "MON",
+      "responsibility": "몬스터 조회 및 출현 관계",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "D02"
+      ],
+      "boundary": "Encounter 정의/참조 근거 구분",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "MON-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "MON-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "MON-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "MON-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "MON-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "CV",
+      "responsibility": "전체 유형 도감 조회",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A12",
+        "A09"
+      ],
+      "boundary": "RO 도감, CV-11 개별 원문 미확보; 공용 설정 별도",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "CV-01",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-02",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-03",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-04",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-05",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-06",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-07",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-08",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-09",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-10",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-11",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "COM",
+      "responsibility": "분석 snapshot·근거·가상 상태·작업 계약",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A14",
+        "A19",
+        "D01",
+        "D02",
+        "I12",
+        "X01"
+      ],
+      "boundary": "분석 입력 고정/출처/revision, 가상값과 실제값 분리",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "V3-COM-01",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-02",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-03",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-04",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-05",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-06",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-07",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-08",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-09",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-10",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-11",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-12",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-13",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "MA",
+      "responsibility": "모드 구성·차이·충돌 분석",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A08",
+        "A15",
+        "D01",
+        "D02"
+      ],
+      "boundary": "파일·데이터 비교와 근거; 자동 병합/설치 금지",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "V3-MA-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "DRE",
+      "responsibility": "정·역 관계 및 영향 분석",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A08",
+        "D02"
+      ],
+      "boundary": "추론과 입증된 관계 분리; 참조 존재≠필수 선행",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "V3-DRE-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/26",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/27",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "GSE",
+      "responsibility": "조건·순서·게임 규칙 연구",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A08",
+        "D02",
+        "D03"
+      ],
+      "boundary": "실증 없는 규칙 확정 금지",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V3-GSE-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "MTL",
+      "responsibility": "모딩 기법 라이브러리 연구",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A08",
+        "A11",
+        "A19",
+        "D02"
+      ],
+      "boundary": "기법·근거·revision·권리; 저장 위치 및 스키마 미확정",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V3-MTL-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/26",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/27",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/28",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/29",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/30",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/31",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "CS",
+      "responsibility": "가상 전투 계산",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A08",
+        "D01",
+        "D03"
+      ],
+      "boundary": "실제 게임/Save 변경 금지; 공식 계산식 실증",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V3-CS-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "BA",
+      "responsibility": "밸런스 비교·통계",
+      "existing_module_reference_candidates": [
+        "A04",
+        "A06",
+        "D01",
+        "D03",
+        "A18"
+      ],
+      "boundary": "분모·조건·계산 근거; 가상 비교 결과",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V3-BA-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/26",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/27",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/28",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/29",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/30",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/31",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/32",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/33",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/34",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/35",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/36",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/37",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/38",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/39",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/40",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/41",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/42",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/43",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "AMM",
+      "responsibility": "고급 모드 관리",
+      "existing_module_reference_candidates": [
+        "A15",
+        "A04",
+        "A08",
+        "A14",
+        "A19"
+      ],
+      "boundary": "프로필/순서/동기화 계획과 실제 적용 분리; A05 기술 게이트와 혼동 금지",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "V3-AMM-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-023",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-024",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "BAA",
+      "responsibility": "일괄 작업·가상 실행·승인",
+      "existing_module_reference_candidates": [
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "I12",
+        "D03"
+      ],
+      "boundary": "A0~A5 승인 경계, Dry-run→재검증→명시 승인; 예약/상주/무인 금지",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V3-BAA-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-023",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-024",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-025",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-026",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "AL",
+      "responsibility": "고급 번역 분석·후보·검수",
+      "existing_module_reference_candidates": [
+        "A07",
+        "A11",
+        "A13",
+        "A14",
+        "I06",
+        "I13"
+      ],
+      "boundary": "후보 자동 적용 금지, 보호 토큰/권한/외부 전송 분리",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "V3-AL-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-023",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-024",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-025",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-026",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "PH",
+      "responsibility": "수동 Save 기반 플레이 분석",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A18",
+        "D01",
+        "D03",
+        "S01"
+      ],
+      "boundary": "V2 Report/Save 계약 소비; PH-TV15 보류, 지속 수집 금지",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V3-PH-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-023",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-024",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-025",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-026",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "PERF",
+      "responsibility": "내부 측정·Benchmark·회귀",
+      "existing_module_reference_candidates": [
+        "A19",
+        "I12",
+        "D03"
+      ],
+      "boundary": "측정/제품 기능 수락 분리, 게임 프로세스 계측 미승인",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V3-PERF-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-023",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-024",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "NAV",
+      "responsibility": "메뉴·Route·문맥 연계",
+      "existing_module_reference_candidates": [
+        "P01",
+        "P02",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "boundary": "기존 승인 메뉴 10/57, route/구체 상태 상세 별도",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "V3-NAV-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "COM",
+      "responsibility": "공통 창작 계획·지원 판정",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A13",
+        "A14",
+        "A08",
+        "D01",
+        "D03"
+      ],
+      "boundary": "공통 창작 계획 유형, 기획≠실제 변경; 기존 Workspace",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V4-COM-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "THM",
+      "responsibility": "테마 기반 복합 콘텐츠 제작",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A12",
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "boundary": "THM R002, 기존 형식 및 단일 승인 Workspace 출력; 새 DB/엔진 금지",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V4-THM-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-003",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-004",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-008",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-009",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-011",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "AIC",
+      "responsibility": "AI 콘텐츠 사전 생성",
+      "existing_module_reference_candidates": [
+        "I13",
+        "A07",
+        "A16",
+        "A13",
+        "A14"
+      ],
+      "boundary": "외부 MCP만 선택, 텍스트/구조 초안; 자체 Provider/Orchestrator/자동 비용 금지",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V4-AIC-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "STY",
+      "responsibility": "스토리·시네마틱·회고록 제작",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A07",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "boundary": "CM R002 완료 영상/내장 오디오, 기존 등록; 편집/인코딩/별도 동기화 제외",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V4-STY-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-002",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-005",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "SYS",
+      "responsibility": "기존 형식 기반 상태·시스템 제작",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A08",
+        "A13",
+        "A14",
+        "D02",
+        "D03"
+      ],
+      "boundary": "SYS 조건·상태 표현 공통 소비; 신규 Save 필드/런타임 변수 금지",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V4-SYS-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "ECO",
+      "responsibility": "마을 경제 기획",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A13",
+        "A14",
+        "D03"
+      ],
+      "boundary": "기존 시설/이벤트/자원 표현만; 신규 통화/엔진/정기 처리 V5 연구",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V4-ECO-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "DUN",
+      "responsibility": "던전·캠페인 제작",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A06",
+        "A08",
+        "A13",
+        "A14",
+        "D03"
+      ],
+      "boundary": "기존 Quest/Encounter/검증 기법, 임의 실시간 재구성 금지",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V4-DUN-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-008",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "UCT",
+      "responsibility": "사용자 정의 구성형 제작 도구",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A11",
+        "A13",
+        "A14",
+        "I12"
+      ],
+      "boundary": "V3 BAA/템플릿 재사용, 정의 Import≠실행 권한, SDK/임의 코드 보류",
+      "classification": "NEW_LOGICAL_RESPONSIBILITY",
+      "requirement_refs": [
+        {
+          "id": "V4-UCT-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "NAV",
+      "responsibility": "창작 메뉴 및 기능 연계",
+      "existing_module_reference_candidates": [
+        "P01",
+        "P02",
+        "A09",
+        "A11"
+      ],
+      "boundary": "도구>모드 생성 내부 우선; 실제 Route/메뉴 수 미확정",
+      "classification": "REUSE_AND_EXTEND",
+      "requirement_refs": [
+        {
+          "id": "V4-NAV-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-NAV-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-NAV-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-NAV-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "COM",
+      "responsibility": "엔진 연구 분류·보호·실행 승인",
+      "existing_module_reference_candidates": [
+        "A14",
+        "A19",
+        "D01",
+        "D03"
+      ],
+      "boundary": "정적/가상 우선, 권리·독립 승인, G14 OPEN",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V5-COM-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-COM-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-COM-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-COM-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-COM-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "ENG",
+      "responsibility": "엔진 접근 및 관측 후보",
+      "existing_module_reference_candidates": [
+        "A12",
+        "A19",
+        "D01",
+        "D02"
+      ],
+      "boundary": "허가 API/기존 형식 우선; DLL/ABI/로드 방식 미선정, 격리본만 별도 승인",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V5-ENG-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ENG-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ENG-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ENG-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ENG-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "AI",
+      "responsibility": "게임 실시간 대사 연구",
+      "existing_module_reference_candidates": [
+        "A07",
+        "A11",
+        "I13",
+        "A19"
+      ],
+      "boundary": "기존 MCP와 구별; 대사만, OFF/수동, 비용·전송·실행 승인 별도",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V5-AI-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-AI-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-AI-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-AI-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "SYS",
+      "responsibility": "신규 상태·지속성 연구",
+      "existing_module_reference_candidates": [
+        "D01",
+        "D02",
+        "D03",
+        "A14"
+      ],
+      "boundary": "임시 상태 우선, 실제 Save RO, 별도 저장/엔진 미승인",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V5-SYS-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-SYS-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-SYS-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-SYS-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "ECO",
+      "responsibility": "엔진 의존 경제 연구",
+      "existing_module_reference_candidates": [
+        "D01",
+        "D03",
+        "A14"
+      ],
+      "boundary": "신규 통화/주기 처리 지원 미확정; V4 기존 형식과 분리",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V5-ECO-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ECO-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ECO-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "DUN",
+      "responsibility": "동적 던전·캠페인 엔진 연구",
+      "existing_module_reference_candidates": [
+        "D01",
+        "D02",
+        "D03",
+        "A14"
+      ],
+      "boundary": "기존 V4 기획과 런타임 변화 구분, 재로드/복구 증거",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V5-DUN-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-DUN-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-DUN-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-DUN-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "GFX",
+      "responsibility": "게임 런타임 그래픽·표시 연구",
+      "existing_module_reference_candidates": [
+        "P03",
+        "A12",
+        "I07",
+        "A14"
+      ],
+      "boundary": "V1 프리뷰와 실제 게임 렌더 분리; G11 대체 우선, 신규 재생 엔진 미승인",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V5-GFX-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "COM",
+      "responsibility": "외부 I/O 분류·보호·승인",
+      "existing_module_reference_candidates": [
+        "A14",
+        "A19",
+        "D01",
+        "D03"
+      ],
+      "boundary": "기본 OFF; 연결/실행/전송/비용/보존/배포 별도",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V6-COM-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-COM-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-COM-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-COM-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "BRG",
+      "responsibility": "외부 Bridge 및 관측/수신/송신",
+      "existing_module_reference_candidates": [
+        "A19",
+        "D01",
+        "D02",
+        "I12"
+      ],
+      "boundary": "모의/허가 API 우선, V5 실제 관측 의존 시 기술 검증; MCP adapter와 동일시 금지",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V6-BRG-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-BRG-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-BRG-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-BRG-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "EVT",
+      "responsibility": "이벤트 매핑·조건·행동 후보",
+      "existing_module_reference_candidates": [
+        "D02",
+        "D03",
+        "A14",
+        "A19"
+      ],
+      "boundary": "인증/재전송 검사→후보→미리보기→독립 승인→실행 연구; 자동 재실행 금지",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V6-EVT-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-EVT-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-EVT-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-EVT-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "G2G",
+      "responsibility": "게임 간 데이터·경제 공유",
+      "existing_module_reference_candidates": [
+        "D01",
+        "D02",
+        "D03",
+        "A14"
+      ],
+      "boundary": "권위/방향/단위/revision; 단방향 모의 우선, 자동 덮어쓰기/지급 금지",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V6-G2G-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-G2G-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-G2G-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "STR",
+      "responsibility": "방송·후원 연동",
+      "existing_module_reference_candidates": [
+        "D02",
+        "A14",
+        "A19"
+      ],
+      "boundary": "입력 후보와 실제 동작·출력 분리; 별도 승인",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V6-STR-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-STR-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-STR-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "DEV",
+      "responsibility": "외부 기기 및 IoT",
+      "existing_module_reference_candidates": [
+        "D03",
+        "A14",
+        "A19"
+      ],
+      "boundary": "안전 범위/사용자 한도/긴급 정지 검증; 위해 기기 제외, 실제 출력 OFF",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V6-DEV-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-DEV-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-DEV-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "OPS",
+      "responsibility": "연동 설정·감사·격리 검증",
+      "existing_module_reference_candidates": [
+        "A11",
+        "A14",
+        "A19",
+        "I12"
+      ],
+      "boundary": "비밀 최소화; 보존·권한·비용 별도, 실제 저장 위치 미확정",
+      "classification": "ISOLATED_RESEARCH",
+      "requirement_refs": [
+        {
+          "id": "V6-OPS-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-OPS-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-OPS-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    }
+  ],
+  "v2_group_scope": [
+    {
+      "scope": "SCOPE/COM/DATA/REL",
+      "existing_module_reference_candidates": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A08",
+        "A14",
+        "D01",
+        "D02"
+      ],
+      "responsibility": "출처/모델/공통 기능/특수 관계; 기존 서비스/검증 재사용",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "HERO",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A11",
+        "A12",
+        "A13"
+      ],
+      "responsibility": "V1 영웅 6기능 유지 및 V2 적용 범위 확장",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "MON/CUR/DUN/HAM",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A08",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "responsibility": "전문 정의/참조·스킨·배치; 공용 정의는 CSET, 보상 예외",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "CDX/CDX-SETTING",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A08",
+        "A09",
+        "A13",
+        "A14"
+      ],
+      "responsibility": "도감 RO 및 도감 설정, 공용 Loot 독립 편집기 보류",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "MM/MINT",
+      "existing_module_reference_candidates": [
+        "A15",
+        "A14",
+        "A19"
+      ],
+      "responsibility": "공식 매니저 연동 논리 경계 별도, 실제 적용 지원 미확정",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "MC",
+      "existing_module_reference_candidates": [
+        "A16",
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "responsibility": "committed registry/구성·병합·분리·수동 패치",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "LOC",
+      "existing_module_reference_candidates": [
+        "A07",
+        "A11",
+        "A13",
+        "I06",
+        "I13"
+      ],
+      "responsibility": "자료·번역·검수, LOC-014 보류",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "RPT/EXP",
+      "existing_module_reference_candidates": [
+        "A06",
+        "A18",
+        "I10",
+        "S01"
+      ],
+      "responsibility": "Report/Save 논리 후보 및 5 문서 계약, 수동 Save",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    },
+    {
+      "scope": "MENU/RESP/TRACE/GATE",
+      "existing_module_reference_candidates": [
+        "P01",
+        "P02",
+        "A09",
+        "A14",
+        "A19"
+      ],
+      "responsibility": "49 메뉴/책임표/추적성/기술 게이트; G13~15 OPEN",
+      "status": "GROUP_SCOPE_ONLY_NOT_NEW_ID"
+    }
+  ],
+  "checks": {
+    "v1_nodes": 40,
+    "v1_edges": 97,
+    "v1_topological_visited": 40,
+    "v1_cycle": 0,
+    "new_approved_modules": 0,
+    "new_approved_edges": 0,
+    "invalid_module_anchors": [],
+    "coverage": {
+      "v2": {
+        "source": 93,
+        "mapped": 93,
+        "unique": 93,
+        "missing": [],
+        "groups": 7
+      },
+      "v3": {
+        "source": 259,
+        "mapped": 259,
+        "unique": 259,
+        "missing": [],
+        "groups": 13
+      },
+      "v4": {
+        "source": 96,
+        "mapped": 96,
+        "unique": 96,
+        "missing": [],
+        "groups": 9
+      },
+      "v5": {
+        "source": 35,
+        "mapped": 35,
+        "unique": 35,
+        "missing": [],
+        "groups": 7
+      },
+      "v6": {
+        "source": 24,
+        "mapped": 24,
+        "unique": 24,
+        "missing": [],
+        "groups": 7
+      }
+    }
+  },
+  "limitations": [
+    "All V2~V6 allocations are domain-level reference candidates, not per-ID semantic/physical ownership approval, not direct call or import permissions",
+    "V1 rows and 97 edges are exact approved design; actual code/dispatch graph not checked in this step",
+    "V2 93 registered only, plus group-scope notes; G13~15 and BL-R04/05 remain",
+    "V3~V6 414 IDs referenced exactly; source definitions/technical support unchanged; all product tests NOT_RUN",
+    "No new runtime, server, database, SDK, provider, actual external connection or write approval; V5/V6 research boundary remains"
+  ]
+}

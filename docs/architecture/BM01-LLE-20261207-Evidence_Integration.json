@@ -1,0 +1,742 @@
+{
+  "document": "BM01-LLE-20261207-EVIDENCE",
+  "date_kst": "2026-12-07",
+  "status": "STATIC_EVIDENCE_INTEGRATED_CANDIDATES",
+  "source_packages": [
+    {
+      "name": "DD1_LLE_GPT_Review_20261207.zip",
+      "sha256": "f6352a3a9dd4e23dee51e47d359ff7244cf5d3d49c538a523d802e054259b240",
+      "entries": 84,
+      "manifest_entries_verified": 83
+    },
+    {
+      "name": "DD1_LLE_Analysis_Full_20261207.zip",
+      "sha256": "344cd34dcb4353e63d92df12eab74e0cdffeb79216b716e7ca092ed23e9371fc",
+      "entries": 154,
+      "validation_scope": "41 common MD/JSON compared and selected full JSONL rows read; whole full manifest not rehashed independently"
+    }
+  ],
+  "coverage_sha256": "90370c39566faf588974c739b3ba251bfa2b736d741a97f713cf94601557b0db",
+  "technique_index_sha256": "0cead937f24f1af7e44ff819a76d0723ba760419a87f3205c1ae489f007dbacc",
+  "sources": [
+    {
+      "id": "base",
+      "files": 18604,
+      "records": 373813,
+      "parse": {
+        "success": 17733,
+        "partial": 652,
+        "unsupported": 209,
+        "unanalyzed": 10
+      },
+      "identity": "installed tree, not certified pristine"
+    },
+    {
+      "id": "lle",
+      "files": 5964,
+      "records": 96499,
+      "parse": {
+        "success": 5840,
+        "partial": 124
+      },
+      "identity": "user-designated LLE1.8.7 folder, project.xml1.8/Credits1.9 mismatch"
+    },
+    {
+      "id": "previous",
+      "files": 6399,
+      "records": 91740,
+      "parse": {
+        "success": 6260,
+        "partial": 136,
+        "unsupported": 2,
+        "failed": 1
+      },
+      "identity": "user-designated comparator, official chronology unknown"
+    }
+  ],
+  "current_counts": {
+    "files": 30967,
+    "records": 562052,
+    "record_diff_rows": 517339,
+    "relations": 664286,
+    "lexical_anomalies": 884,
+    "lexical_anomaly_files": 177,
+    "initial_lexical_anomalies_historical": 324,
+    "unknown_syntax_lines": 16,
+    "spine_files": 4221,
+    "spine_components": 165754,
+    "audio_banks": 107,
+    "audio_events": 5123,
+    "audio_samples": 7682,
+    "technique_index_records": 14,
+    "supplementary_cases": 7
+  },
+  "mapping_policy": "Candidate evidence-to-existing-contract links, not approved REQ/AC/TV edge changes or PASS. MTL definitions R001 current canonical reconstructed; original cases separately identified. V1/V2/V3/V4 frozen baselines and R002 unchanged. IDs in tracks are existing requirement families or existing Plan references; no new formal ID.",
+  "tracks": [
+    {
+      "id": "E01",
+      "area": "Source/identity/coverage",
+      "evidence": "03/01/15; 30967 files, 562052 records; source/build provenance uncertain; 10 Save excluded",
+      "v1_v2": "DS-AC01–04/06–08; SCAN-AC01–09; ID-AC01–07 (existing Plan candidates)",
+      "v3": "V3-MA-001/008/011, DRE-006",
+      "v4": "V4-THM-003/009 R002",
+      "decision": "Plan + Verify; do not create effective ID from hash"
+    },
+    {
+      "id": "E02",
+      "area": "DSL lexical ambiguity",
+      "evidence": "15; lexical_anomalies.jsonl 884/177, 161 status adjustments, initial 324 historical; 16 unknown syntax lines",
+      "v1_v2": "PLAN-03-03 PAR-AC01/02/05/06/07/08; T02-04",
+      "v3": "V3-MA-010",
+      "v4": "V4-COM-004/005",
+      "decision": "V1 bug/retest candidate; no inferred split/automatic correction"
+    },
+    {
+      "id": "E03",
+      "area": "Ordered JSON, CSV identity, opaque",
+      "evidence": "06/16/17; 315222 JSON property locations; curio explicit ID supplemental base122 lle86 previous86; 2 opaque .json unsupported + 1 previous XML failed",
+      "v1_v2": "PAR-AC04/05/06/08; MB-05/06",
+      "v3": "V3-MA-002/010, DRE-001/002/009",
+      "v4": "V4-COM-004/005",
+      "decision": "Plan; distinct structural/semantic and positional IDs"
+    },
+    {
+      "id": "E04",
+      "area": "File/record diff",
+      "evidence": "04/05/15 517339 rows; absence Unknown, provider/namespace uncertain",
+      "v1_v2": "MB-10/14/20",
+      "v3": "V3-MA-002/007/009; DRE-012; AMM-016",
+      "v4": "V4-THM-004/011 R002; BM T02/T08",
+      "decision": "Reuse; no winner/removal inference"
+    },
+    {
+      "id": "E05",
+      "area": "Relations and impact",
+      "evidence": "08/15 664286 relations (657998 Referenced,6288 Unknown), static candidate semantics",
+      "v1_v2": "MB-05/06/07/08/14/20; relation policy",
+      "v3": "V3-DRE-001–009/012; MA-005/008/009",
+      "v4": "V4-THM-009 R002; SYS-004",
+      "decision": "Plan; typed graph, source spans, partial coverage, reverse paths"
+    },
+    {
+      "id": "E06",
+      "area": "Hero/modifier mechanics",
+      "evidence": "07; status, buff, riposte, capture and transformation declarations",
+      "v1_v2": "HB-002/005/006; T05-03 foundation observed-only",
+      "v3": "V3-GSE-002/003/004/005/006; MTL-003/007",
+      "v4": "V4-SYS-002/003/005/006/008",
+      "decision": "Research; no actual stats/state/Save assumption"
+    },
+    {
+      "id": "E07",
+      "area": "Localization",
+      "evidence": "10/17/15 hash53, 512 buckets; 8107 issue candidates, 1044 exact refs; XML diff 16214 modified/8226 same/20127 added",
+      "v1_v2": "LOC-005/009/010/018/019/020/025; TV-D06; RISK-LOC2 A04",
+      "v3": "V3 DRE/MA",
+      "v4": "V4-THM-005; BM T03",
+      "decision": "Static evidence only; 24 bucket warnings; strict UTF8 variants 424/143/145 unreadable; no compiler/game"
+    },
+    {
+      "id": "E08",
+      "area": "Spine binary",
+      "evidence": "18/19/15 4221 skel, 2345 hashes,165754 components,191 warnings,602731 structural targets checked",
+      "v1_v2": "TV-D08; RES-AC08; HS-TV-10/39; HV-TECH-001; A03",
+      "v3": "V3-MTL-TV02/04; DRE-002/006",
+      "v4": "V4-THM-008 R002; SYS-005",
+      "decision": "A03 external static evidence; actual pose/render and rights open"
+    },
+    {
+      "id": "E09",
+      "area": "Atlas, FX, palettes",
+      "evidence": "19: 12114 declarations,10759 matches,1355 Unknown;10023 bindings;1007 variant folder candidates;201 cross-provider unmatched;763 null clears",
+      "v1_v2": "HS-TV-13/14/26/27/35/40/41/42/48; T05-02",
+      "v3": "V3-DRE-006/008; MTL-003/004",
+      "v4": "V4-THM-008 R002; SYS-005",
+      "decision": "Distinct default skin, texture candidates; no capacity/order/FX playback"
+    },
+    {
+      "id": "E10",
+      "area": "Audio bank metadata",
+      "evidence": "20/15:107 banks/72 hashes; FMT raw103:91,64:16;52781 objects;5123 events;7682 samples;3189 paths;1502 PLST prefix/1286 unknown 1-byte tails",
+      "v1_v2": "CSET-012 R002 M01/02; MT-A",
+      "v3": "V3-MA-001/010, DRE-002/006, MTL-003/004/007",
+      "v4": "V4-THM-008 R002",
+      "decision": "Bounded reader design only; partial, no codec/native"
+    },
+    {
+      "id": "E11",
+      "area": "Audio mapping and loader",
+      "evidence": "21/15:1734 overrides (859/860 LLE EVTB matches);144 loads/13 unresolved;11 name conflicts;118482 relations;119922 checked targets",
+      "v1_v2": "CSET-012 R002 MT-B/D; MOD-004/005; A05",
+      "v3": "V3-AMM-004/007, MA-009, DRE-006/008",
+      "v4": "V4-THM-008/009 R002; STY-009",
+      "decision": "Exact alias vs actual effective override; no auto-winner"
+    },
+    {
+      "id": "E12",
+      "area": "Narration and caption",
+      "evidence": "21/15:1867 rules,124 empty events,1562 caption name candidates; initial zero historical",
+      "v1_v2": "CSET-012 R002 M01/02; MT-B; LOC-025",
+      "v3": "V3-GSE-003/004, DRE-007",
+      "v4": "V4-STY-009; SYS-002",
+      "decision": "Explicit empty/unknown/noncanonical suffix distinct; no engine caption or queue proof"
+    },
+    {
+      "id": "E13",
+      "area": "Font and video container",
+      "evidence": "17: BMFont/TGA and Ogg metadata; 30 fnt/142 tga/7 ogv in base inventory, no .ogv in LLE inventory",
+      "v1_v2": "CSET-012 R002 M03; MT-C",
+      "v3": "V3-MA-001/010; DRE-006",
+      "v4": "V4-THM-008 R002; CM R002 only format context",
+      "decision": "No ordinary mod font load proof; independent SFM Video BM12 still separate"
+    },
+    {
+      "id": "E14",
+      "area": "Theme/campaign composition",
+      "evidence": "06/07/11; six path categories, cross-source shared effect/buff/loot references; event→quest, curio→mash",
+      "v1_v2": "MB-02/06/07/14; V2 domain contracts",
+      "v3": "V3-MA-003/005/006/013; GSE-002/006; MTL-016",
+      "v4": "V4-THM-003/004/009 R002; STY-002; SYS-008/009",
+      "decision": "BM01 T01/T02/T03/T08/T09/T10; T04/T05 supplemental only not reassignment"
+    },
+    {
+      "id": "E15",
+      "area": "Package / external binary",
+      "evidence": "01/03/11/17; project.xml TargetBuild=0, PE metadata and bundled tool files only",
+      "v1_v2": "A05; RISK-PACKAGE/LOADORDER; MB-12/15/16",
+      "v3": "V3-AMM-003/007/016",
+      "v4": "V4-THM-009 R002; THM-012 R001; COM-007/008 R001",
+      "decision": "No execution, install, engine dependency assertion or export proof"
+    },
+    {
+      "id": "E16",
+      "area": "Scale / regression",
+      "evidence": "15 30k files/562k records/664k relation candidates; report counters only",
+      "v1_v2": "T02 bounded read/refresh and last-good; T10",
+      "v3": "V3 PERF/Report existing domain",
+      "v4": "V4-THM-011 R002; BM T08/T10",
+      "decision": "Use as workload shape, no measured product performance or acceptance"
+    },
+    {
+      "id": "E17",
+      "area": "Safety and provenance",
+      "evidence": "10 private Save excluded; 83/83 review manifest matches,41 common reports/JSON match; full ZIP hash computed, no raw source available",
+      "v1_v2": "A01/A06 unchanged; Workspace/Export protection",
+      "v3": "V3-MTL-004/007/009/014/015",
+      "v4": "V4-COM-007/008",
+      "decision": "No raw asset/code transfer or rights clearance, no product/game execution"
+    }
+  ],
+  "cases": [
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-01",
+      "name": "지속 스트레스",
+      "file": "effects/lle_general.effects.darkest",
+      "source_file_sha256_reported": "d15441a648186c6c59c7c85f72a499ee6e55e4eb627967009b20f375252fe12b",
+      "data_id": "ll_dot_stress 1",
+      "location": "line:27",
+      "fields": "dotStress / duration / on_hit / queue",
+      "purpose_inferred": "지속 상태 효과",
+      "constraints": "시간 단위·중첩·저항·큐 순서",
+      "tags": [
+        "전투",
+        "상태"
+      ],
+      "reuse_candidates": "V4-SYS-002/003/008",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=1"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-02",
+      "name": "상태이상 전달",
+      "file": "effects/lle_general.effects.darkest",
+      "source_file_sha256_reported": "d15441a648186c6c59c7c85f72a499ee6e55e4eb627967009b20f375252fe12b",
+      "data_id": "Give Bleed 1",
+      "location": "line:68",
+      "fields": "steal_buff_stat_type / swap_source_and_target",
+      "purpose_inferred": "상태 전달 후보",
+      "constraints": "실제 제거·이전·사망·기간 보존",
+      "tags": [
+        "전투",
+        "상태"
+      ],
+      "reuse_candidates": "V4-SYS-002/003/008",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=2"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-03",
+      "name": "포획·파티 제외",
+      "file": "effects/lle_general.effects.darkest",
+      "source_file_sha256_reported": "d15441a648186c6c59c7c85f72a499ee6e55e4eb627967009b20f375252fe12b",
+      "data_id": "LL Absorb Hero Queue",
+      "location": "line:202",
+      "fields": "capture / capture_remove_from_party / queue",
+      "purpose_inferred": "파티 상태 제어",
+      "constraints": "파티 복귀·지속·Save·실제 대상",
+      "tags": [
+        "전투",
+        "상태"
+      ],
+      "reuse_candidates": "V4-SYS-003/008",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=3"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-04",
+      "name": "포획 해제",
+      "file": "effects/lle_general.effects.darkest",
+      "source_file_sha256_reported": "d15441a648186c6c59c7c85f72a499ee6e55e4eb627967009b20f375252fe12b",
+      "data_id": "LL Free Hero Self",
+      "location": "line:204",
+      "fields": "capture=0 / capture_remove_from_party=0",
+      "purpose_inferred": "포획 해제 후보",
+      "constraints": "해제 호출·포획자 사망·정리",
+      "tags": [
+        "전투",
+        "상태"
+      ],
+      "reuse_candidates": "V4-SYS-003/008",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=4"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-05",
+      "name": "반격 부여",
+      "file": "effects/lle_general.effects.darkest",
+      "source_file_sha256_reported": "d15441a648186c6c59c7c85f72a499ee6e55e4eb627967009b20f375252fe12b",
+      "data_id": "ll_Riposte 1",
+      "location": "line:197",
+      "fields": "riposte / riposte_on_hit_chance_add / riposte_on_miss_chance_add / duration",
+      "purpose_inferred": "반격 상태 후보",
+      "constraints": "스킬 선택·계수·중첩",
+      "tags": [
+        "전투",
+        "상태"
+      ],
+      "reuse_candidates": "V4-SYS-002/008",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=5"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-06",
+      "name": "반격 제거",
+      "file": "effects/lle_general.effects.darkest",
+      "source_file_sha256_reported": "d15441a648186c6c59c7c85f72a499ee6e55e4eb627967009b20f375252fe12b",
+      "data_id": "ll_remove_riposte",
+      "location": "line:218",
+      "fields": "clear_riposte / on_hit / on_miss",
+      "purpose_inferred": "명시적 제거 후보",
+      "constraints": "제거 시점·buff 잔존",
+      "tags": [
+        "전투",
+        "상태"
+      ],
+      "reuse_candidates": "V4-SYS-003/008",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=6"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-07",
+      "name": "확률 소환·일회 적용",
+      "file": "effects/lle_monsters.effects.darkest",
+      "source_file_sha256_reported": "f7ebed1946bdee36d069cfa7a8db0bbbc1c555301159b38ada7018f76b375df2",
+      "data_id": "ll_release_random_woman_1",
+      "location": "line:6",
+      "fields": "summon_count / summon_monsters / summon_chances / summon_can_spawn_loot / apply_once",
+      "purpose_inferred": "소환 조합",
+      "constraints": "후보 2개·chances 3개 불일치 후보, 빈칸·가중치·적용 범위",
+      "tags": [
+        "전투",
+        "소환"
+      ],
+      "reuse_candidates": "V4-SYS-002/008",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=7"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-08",
+      "name": "몬스터 클래스 전환",
+      "file": "effects/lle_monsters.effects.darkest",
+      "source_file_sha256_reported": "f7ebed1946bdee36d069cfa7a8db0bbbc1c555301159b38ada7018f76b375df2",
+      "data_id": "ll_transform_to_parasite_preggy",
+      "location": "line:41",
+      "fields": "set_monster_class_id / set_monster_class_reset_hp / set_monster_class_reset_buffs / set_monster_class_clear_initative / queue",
+      "purpose_inferred": "다단계 보스·변신 후보",
+      "constraints": "실제 필드명·HP·buff·차례·리소스, initative 철자 보존",
+      "tags": [
+        "전투",
+        "상태"
+      ],
+      "reuse_candidates": "V4-SYS-003/005/008",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=8"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-09",
+      "name": "전투 종료형 버프",
+      "file": "effects/lle_monsters.effects.darkest",
+      "source_file_sha256_reported": "f7ebed1946bdee36d069cfa7a8db0bbbc1c555301159b38ada7018f76b375df2",
+      "data_id": "breeder_prot_bark",
+      "location": "line:24",
+      "fields": "combat_stat_buff / protection_rating_add / buff_duration_type=combat_end",
+      "purpose_inferred": "전투 단위 버프",
+      "constraints": "종료 처리·수치 단위",
+      "tags": [
+        "전투",
+        "상태"
+      ],
+      "reuse_candidates": "V4-SYS-002/003",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=9"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-10",
+      "name": "퀘스트 종료형 버프",
+      "file": "effects/lle_items_curios.effects.darkest",
+      "source_file_sha256_reported": "c249635f0a0787fda9d2526d38189f868e7dabd06f51f7c81aeba25bac41e299",
+      "data_id": "ll_freed_captive_cum",
+      "location": "line:8",
+      "fields": "item / buff_ids / buff_duration_type=quest_end / duration / buff_source_type",
+      "purpose_inferred": "탐험 단위 상태",
+      "constraints": "quest_end와 duration 우선순위·중첩",
+      "tags": [
+        "아이템",
+        "상태"
+      ],
+      "reuse_candidates": "V4-SYS-003/009",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=10"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-11",
+      "name": "질병 진화",
+      "file": "shared/quirk/lle_pregnancy.quirk_library.json",
+      "source_file_sha256_reported": "03d2220eaceb4b1bb9da3f82a918047251127257098acc7621f4600ce2a76d78",
+      "data_id": "ll_stallion_pregnancy_fertilized",
+      "location": "line:489",
+      "fields": "is_disease / tags / incompatible_quirks / evolution_duration_min/max / evolution_class_id",
+      "purpose_inferred": "연속 상태 단계",
+      "constraints": "tick 단위·확률·치료·reset·저장",
+      "tags": [
+        "질병",
+        "상태"
+      ],
+      "reuse_candidates": "V4-SYS-003/006",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=11"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-12",
+      "name": "조건부 진화 시간",
+      "file": "shared/buffs/lle_buffs.buffs.json",
+      "source_file_sha256_reported": "d80367c2efc8ec19b9b6ea9cb71a9e93f2f062479a2ae953cffadd59bacd0755",
+      "data_id": "euphoria_quirk_trigger",
+      "location": "line:3072",
+      "fields": "quirk_tag_evolution_duration / has_quirk / rule_data / amount",
+      "purpose_inferred": "진화 조절",
+      "constraints": "시간 단위·하한·즉시 전환 미확인",
+      "tags": [
+        "질병",
+        "조건"
+      ],
+      "reuse_candidates": "V4-SYS-002/006",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=12"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-13",
+      "name": "반전 조건",
+      "file": "shared/buffs/lle_buffs.buffs.json",
+      "source_file_sha256_reported": "d80367c2efc8ec19b9b6ea9cb71a9e93f2f062479a2ae953cffadd59bacd0755",
+      "data_id": "euphoria_quirk_trigger2",
+      "location": "line:3085",
+      "fields": "rule_type=has_quirk / is_false_rule / rule_data",
+      "purpose_inferred": "상보 분기 후보",
+      "constraints": "반전 논리·중첩·우선순위",
+      "tags": [
+        "조건",
+        "상태"
+      ],
+      "reuse_candidates": "V4-SYS-002/006",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=13"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/modding_techniques.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-14",
+      "name": "마을 이벤트→플롯 퀘스트",
+      "file": "campaign/town_events/ll_slaver.town_events.events.json",
+      "source_file_sha256_reported": "ace3997212f7172bb4a7122daa6943b0554a2fe5b7ad2c70c652475d95c32739",
+      "data_id": "plot_quest_event_slaver_queen_1",
+      "location": "line:4",
+      "fields": "requirements / minimum_week / hero_level_counts / cooldown / data.type=plot_quest",
+      "purpose_inferred": "연속 퀘스트·캠페인",
+      "constraints": "주간 선택·우선순위·확률",
+      "tags": [
+        "마을",
+        "퀘스트"
+      ],
+      "reuse_candidates": "V4-STY-002/003, V4-DUN-005/007",
+      "evidence_pointer": "analysis/modding_techniques.jsonl#record=14"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/07_Modding_Techniques.md#골동품 상호작용; curio_relations.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-15",
+      "name": "골동품 상호작용→전투 소환",
+      "file": "curios/mimic_curio_type_library.csv",
+      "source_file_sha256_reported": "37b2e9c07a821563a7f5e85f107666fd29116d38b8f65944cbb62b44f5b22e68",
+      "data_id": "ll_mimic_chest",
+      "location": "line:5,13–16",
+      "fields": "Summon / mash / item interaction / result weight",
+      "purpose_inferred": "골동품과 전투 분기",
+      "constraints": "실제 확률·아이템 소모·전투 개시·복귀",
+      "tags": [
+        "골동품",
+        "전투"
+      ],
+      "reuse_candidates": "V4-SYS-009/008",
+      "evidence_pointer": "analysis/07_Modding_Techniques.md#골동품 상호작용; curio_relations.jsonl"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/spine_attachment_usage_diagnostics.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-16",
+      "name": "빈 geometry attachment",
+      "file": "monsters/ll_goblin_horde/anim/ll_goblin_horde.sprite.defend.skel",
+      "source_file_sha256_reported": "4583e104e70e7e64dc72fdff34327f2c836b0b1e52910155edb1483b1741fe2a",
+      "data_id": "default/slot:a1/key:a1",
+      "location": "attachment_index:8",
+      "fields": "weighted_mesh / uv_scalar_count=130 / weighted_vertex_count=0 / setup slot reference",
+      "purpose_inferred": "placeholder·표시 억제 후보",
+      "constraints": "visibility/author intent/actual renderer 미확인; 손상 단정 금지",
+      "tags": [
+        "Spine",
+        "외형"
+      ],
+      "reuse_candidates": "V4-THM-008 R002; V4-SYS-005 연구 후보",
+      "evidence_pointer": "analysis/spine_attachment_usage_diagnostics.jsonl"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/spine_texture_variant_candidates.jsonl; 19_Spine_Animation_Skin_FX_Relations.md",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-17",
+      "name": "외부 PNG 팔레트 제공자",
+      "file": "heroes/abomination/abomination_A/anim/abomination.sprite.afflicted.png",
+      "source_file_sha256_reported": "caf7e2944ab3b1f3c91eb9fb1c87367e3d5f5bef72e0e42d79c4135149b43eb0",
+      "data_id": "abomination_A",
+      "location": "texture candidate:folder/filename",
+      "fields": "atlas page-name / shared skeleton path / internal default skin",
+      "purpose_inferred": "스킨 리소스 연결 후보",
+      "constraints": "등록·슬롯·선택 순서 미확인; internal skin과 분리",
+      "tags": [
+        "스킨",
+        "리소스"
+      ],
+      "reuse_candidates": "V4-THM-008 R002",
+      "evidence_pointer": "analysis/spine_texture_variant_candidates.jsonl; 19_Spine_Animation_Skin_FX_Relations.md"
+    },
+    {
+      "source": "base",
+      "origin": "analysis/19_Spine_Animation_Skin_FX_Relations.md",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-18",
+      "name": "스킬 Art→Animation/FX",
+      "file": "dlc/580100_crimson_court/features/flagellant/heroes/flagellant/flagellant.art.darkest",
+      "source_file_sha256_reported": "1cffe821d739dd205fc8fc5e744bdc3f74eb40f31daad2804e432170ca8f7327",
+      "data_id": "attack_punish / punish",
+      "location": "line:15",
+      "fields": "anim / fx / targchestfx",
+      "purpose_inferred": "스킬 리소스 그래프 후보",
+      "constraints": "10 candidates per field, actual provider·timeline hit/FX scheduling 미확인",
+      "tags": [
+        "Spine",
+        "FX"
+      ],
+      "reuse_candidates": "V4-THM-008 R002; V4-SYS-005 연구 후보",
+      "evidence_pointer": "analysis/19_Spine_Animation_Skin_FX_Relations.md"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/audio_GUID_overrides.jsonl; audio_event_sample_candidates.jsonl (full)",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-19",
+      "name": "Event Path→GUID 다대일 Override",
+      "file": "audio/music_workshop.campaign.guid_overrides.json",
+      "source_file_sha256_reported": "da31e670b2771aa88967f472e5ba0fc90402bef21b5b735b3282bc8d9f8a89cb",
+      "data_id": "e7c8a2bd-f7f1-452d-a213-d6651f4544f9",
+      "location": "json:/event_guid_overrides/0–2",
+      "fields": "3 path aliases / GUID / EVTB / 7 local sample metadata candidates",
+      "purpose_inferred": "BGM 교체·공용 이벤트 연결",
+      "constraints": "event:/ wildcard 아님, 실제 override·loop·전환·재생 미검증",
+      "tags": [
+        "오디오",
+        "BGM"
+      ],
+      "reuse_candidates": "CSET-012 R002; V4-THM-008 R002",
+      "evidence_pointer": "analysis/audio_GUID_overrides.jsonl; audio_event_sample_candidates.jsonl (full)"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/audio_load_declarations.jsonl",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-20",
+      "name": "Bank Load 선언",
+      "file": "audio/music_workshop.campaign.load_order.json",
+      "source_file_sha256_reported": "570a76ef0e1fdb43385969f63841149205c256087c6e628326cfa25635749d83",
+      "data_id": "secondary_banks/music_workshop.bank",
+      "location": "json:/load_order/0",
+      "fields": "scope=campaign / ordinal=0 / relative bank path",
+      "purpose_inferred": "호환 Bank 등록 후보",
+      "constraints": "cross-file merge/order/DLC 활성 미확인",
+      "tags": [
+        "오디오",
+        "등록"
+      ],
+      "reuse_candidates": "CSET-012 R002; V4-THM-008/009 R002",
+      "evidence_pointer": "analysis/audio_load_declarations.jsonl"
+    },
+    {
+      "source": "lle",
+      "origin": "analysis/audio_narration_rules.jsonl (full); 21_Audio_Sound_BGM_Narration_Relations.md",
+      "status": "RESEARCH_CANDIDATE",
+      "declaration": "confirmed_static_reported",
+      "game": "NOT_RUN",
+      "rights": "OPEN",
+      "case_id": "BM01-CASE-21",
+      "name": "조건부 빈 나레이션 동작",
+      "file": "audio/mute_bill.narration.json",
+      "source_file_sha256_reported": "f0c5c7a5f23aeabae824a386e59cc09781812a13b99402925922e2e049e004b8",
+      "data_id": "kill_monster",
+      "location": "json:/entries/0/audio_events/0",
+      "fields": "tags=bill / audio_event empty / queue_only_on_empty / queue_while_audio_playing / priority",
+      "purpose_inferred": "나레이션 억제 후보",
+      "constraints": "빈 선언과 누락 분리, 실제 음소거·queue/발동/우선순위 미확인",
+      "tags": [
+        "오디오",
+        "조건"
+      ],
+      "reuse_candidates": "CSET-012 R002; V4-STY-009 / SYS-002",
+      "evidence_pointer": "analysis/audio_narration_rules.jsonl (full); 21_Audio_Sound_BGM_Narration_Relations.md"
+    }
+  ],
+  "case_policy": "21 locally indexed research candidate records, 14 original JSONL cases plus 7 supplementary examples (including one Base example). IDs are evidence case keys, NOT formal requirement IDs or approved in-app MTL IDs. Cases have distinct source+file+data_id+location+reported hash, schema/runtime/rights unknown. No original values beyond minimal technical metadata, no code/media/source asset copies. Trigger/condition/action/state/target/duration/removal/chain/resource/LOC details remain in supplied JSONL/report; use exact case evidence pointers. No raw dialogue or sample names.",
+  "technical": {
+    "A02": "No contribution; prior state unchanged",
+    "A03": "Static structure evidence external; 4221/2345; 602731 targets reported checked; actual pose/render/FX/skin/rights NOT_RUN; no project fixture execution",
+    "A04": "External LOC/LOC2 hash53 structural/correlation evidence and strict UTF8; cannot close matched product fixture, no original matching bytes supplied, flag/variant/compiler/display NOT_RUN",
+    "A05": "Static inventory/diff and project/package/load/override declarations; game load/registration/effective/packaging NOT_RUN",
+    "A06": "No Save access; unchanged",
+    "media": "MT-A/B/D static evidence, MT-C limited base format metadata, MT-E no actual Workspace/Export. All game/product scenarios NOT_RUN",
+    "BM01": "T01/T02/T03/T08/T09/T10 inputs only; actual runtime/E2E NOT_RUN; T04/05 supplementary evidence without altering benchmark assignments",
+    "risks": "7 OPEN and rights OPEN"
+  },
+  "code_review": {
+    "main": "80cc6282d2f513a2fa0e8e2db226565bd4ce0509",
+    "files": {
+      "src/dd_viewer/backend/parser/formats.py": "5e470c32ccd7aeb9ce652f46465f0f4cef42a784",
+      "src/dd_viewer/backend/normalization/normalize.py": "942388ab5531c91a15682fbc8b956dd70ee20d52",
+      "tests/unit/test_data_pipeline.py": "8ece168cb6c5d1d0cdd360cbf8cb8ff020ff780a",
+      "src/dd_viewer/backend/localization/xml_entries.py": "50da8f449260afe43853ff4fe6603a18b4e372f2",
+      "src/dd_viewer/shared/models/spine.py": "2df4d2015435934037d08e0c166f767fa1abe132",
+      "src/dd_viewer/backend/services/common/hero_mechanics.py": "a3822c1365b3e0c5494f799686cbae7eab5b6f3b",
+      "src/dd_viewer/backend/relations/policy.py": "821d10e87024d500c1449e7de2ae9f2499bd2b65"
+    },
+    "finding": "Current unquoted whitespace token regex consumes 1234.is_user_selected_targets as single non-field token. Independent synthetic lexical probe with same regex reproduced; not a full product test. Normalizer only accepts OK; do not silently normalize ambiguous boundary, do not guess split or use analysis parser implementation. Propose separate T02-04 regression issue, synthetic quoted ID/path/decimal/duplicate/empty/adjacent field cases, raw preservation, old index last-good and parser cache version if changed. No source code modified.",
+    "issue": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/issues/47"
+  },
+  "BM12_correction": "User explicitly says SFM Video is independent of LLE; previous directory nesting is not dependency/containment. Keep BM12 as special technique target Lore Video, SFM Video separate comparison specimen provenance unverified. BM01 LLE has no .ogv entries in reported inventory; no CM runtime proof.",
+  "guard": "All actual product/game tests NOT_RUN; no source assets, Save, native/codec, third-party parser scripts executed or uploaded. No new SDD IDs, no code/main edits, V1 priority. Unknown permission remains OPEN."
+}
