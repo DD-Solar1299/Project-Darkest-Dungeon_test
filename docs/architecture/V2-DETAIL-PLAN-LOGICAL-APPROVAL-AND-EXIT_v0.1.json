@@ -1,0 +1,4250 @@
+{
+  "document": "V2-DETAIL-PLAN-LOGICAL-APPROVAL-AND-EXIT_v0.1",
+  "date": "2026-12-08 KST",
+  "status": "SUPERSEDED_MISSCOPED_V3_REVIEW_NOT_V2_APPROVAL",
+  "approval_basis": "WITHDRAWN: V3 conversation, not V2 approval. Source review evidence only.",
+  "source_pins": [
+    {
+      "path": "docs/architecture/DP2-02-AC-DISPOSITION-AND-RESIDUAL-REVIEW_v0.1.json",
+      "commit": "1e93ec487ab898cb2ccf5d782e03b78a35167c04",
+      "blob": "0f3da13a88d3b969239789b186feb4cc165150a9"
+    },
+    {
+      "path": "docs/architecture/DP2-03-SCREEN-NAV-ERR-MIGRATION-CONTRACT_v0.1.json",
+      "commit": "15d0c20756e7d53b9d5a586ef1a88d852539ab9a",
+      "blob": "ee869a44f6d92b54751873a569f84e978891ec7a"
+    },
+    {
+      "path": "docs/architecture/DP2-04-MON-CUR-SCREEN-DATA-TRACE_v0.1.json",
+      "commit": "dc09d09302396e8c222131148a0b82cfc631ac92",
+      "blob": "aca321dc5bef4d90a61a58f46b98fe5e917d87dd"
+    },
+    {
+      "path": "docs/architecture/DP2-05-DUN-HAM-SCREEN-DATA-TRACE_v0.1.json",
+      "commit": "8b2294260e99b4dcf7e2d35add5487c1b8055a0c",
+      "blob": "47c2337ccd64c1bcbced81e46f2303ad3a8da042"
+    },
+    {
+      "path": "docs/architecture/DP2-06-CODEX-EDITOR-FUNCTION-TRACE_v0.1.json",
+      "commit": "6c5fba73e12fc042ab6240689c3bf0fee75ff7fa",
+      "blob": "01921ee60a44b25d73e6cd28b95b52ac864502ce"
+    },
+    {
+      "path": "docs/architecture/DP2-07-RESOURCE-MOD-LOC-DETAIL-CONTRACT_v0.1.json",
+      "commit": "d8a5ac9a7b3f417f9cab4fb61ae80c2224b8bad9",
+      "blob": "0c568aafa85efc0a58b3918dd5f3a48e2f3c6d48"
+    },
+    {
+      "path": "docs/architecture/DP2-08-REPORT-DOCUMENT-SAVE-CONTRACT_v0.1.json",
+      "commit": "ce98fcfe805c3ca7f408e05fa3788db6ecae62fe",
+      "blob": "2067cb8c5ec2e8b9e742f3eb3e3701b71adcf5bf"
+    },
+    {
+      "path": "docs/architecture/DP2-09-10-SERVICE-GATE-AND-EXIT-REGISTER_v0.1.json",
+      "commit": "d5433acc51395fb1c47ba3016b778874675ab6a9",
+      "blob": "5532f2ca50061d1d8f16c4bcc20e7dccc73eb400"
+    },
+    {
+      "path": "docs/architecture/DP2-07-08-TOOLS-REPORT-DETAIL-REVIEW_v0.1.json",
+      "commit": "d57aa45d453629dcaf34ce76ba8cd513ab76f863",
+      "blob": "dfbfb43da166b2b5e61ecf01da5656f4c018d348"
+    }
+  ],
+  "checks": {
+    "pins": 9,
+    "review": {
+      "RPT": 25,
+      "EXP-CUR": 14,
+      "CUR": 7,
+      "QUIRK": 6,
+      "MON": 5
+    },
+    "cases_unique": 93,
+    "registered": 93,
+    "id_revision_match": true,
+    "e04_unique": 54,
+    "e04_match": true,
+    "e04": {
+      "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN": 32,
+      "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN": 11,
+      "APPROVED_DOCUMENT_REFERENCE_PINNED": 7,
+      "FORMAL_R001": 4
+    },
+    "screens": 49,
+    "cells": 784,
+    "classification": {
+      "O": 342,
+      "M": 397,
+      "N": 17,
+      "E": 28
+    },
+    "domain_screens": 39,
+    "nav": 19,
+    "errors": 8,
+    "services": 20,
+    "dto": 15,
+    "policy": 12,
+    "integrations": 8,
+    "fixtures": 11,
+    "flows": 18,
+    "invalid_edges": [],
+    "all_conditions_not_run": true
+  },
+  "acceptance_conditions": [
+    {
+      "id": "RPT-01",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-01 | 세이브 관리 | 경로/프로필 → 탐색·읽기·수동 갱신 → 프로필 및 분석 시점 | P0 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-01\\~02 | 정상/손상/변경 중/권한 오류 프로필 구분; 분석 전후 원본 해시 동일 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "선택 경로·프로필·분석 시점 및 실패 상태 구분, 전후 SHA 동일",
+      "input": "정상/손상/변경 중/권한 오류 프로필",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-02",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-02 | 종합 현황 | 세이브 → 주차·난이도·인원·원정·사망 집계 → 요약 | P0 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-01\\~02 | 정상/손상/변경 중/권한 오류 프로필 구분; 분석 전후 원본 해시 동일 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "확인값 집계 일치, 누락을 0으로 치환 금지",
+      "input": "주차·난이도·인원·원정·사망이 알려진 Save 및 누락",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-03",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-03 | 건물 | 건물 상태/정의 → 업그레이드 단계·완료율 → 건물별 현황 | P0 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-03\\~04, 11\\~12 | 알려진 테스트 세이브에서 단계·해금·목표 정확; 분모 불명 시 퍼센트 미표시 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "알려진 테스트 Save와 게임 정의의 강화 단계·완료율 분모 일치. 단계 미기록/미해금/미지원 분리, 분모 불명 비율 미표시.",
+      "input": "건물별 단계/적용 단계 및 분모 불명",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-04",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-04 | 구역 건물 | 건설 상태/정의 → 건설·미건설·해금 구분 → 현황 | P0 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-03\\~04, 11\\~12 | 알려진 테스트 세이브에서 단계·해금·목표 정확; 분모 불명 시 퍼센트 미표시 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "건설/미건설/해금 구분, 확인된 건설 조건과 단계. 분모 불명 퍼센트 미표시.",
+      "input": "건설/미건설/잠금 구역 및 정의 누락",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-05",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-05 | 영웅 현황 | roster → 직업·레벨·생존 집계 → 목록 | P0 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-05\\~08 | 동명 영웅 GUID 구분; 출전 슬롯 합계와 로그 일치; 장비/스킬 상세 일치 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "개체 구분, roster 집계 일치",
+      "input": "동명 다른 GUID, 직업·레벨·생존 상태",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-06",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-06 | 영웅 출전 | 원정 종료 로그 → GUID/직업 집계 → 횟수·비율 | P0 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-05\\~08 | 동명 영웅 GUID 구분; 출전 슬롯 합계와 로그 일치; 장비/스킬 상세 일치 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "실제 검증된 원정 종료 이벤트 단위 중복 제거, GUID/직업, 출전 슬롯 합계 및 로그 일치; 분모/보존 범위 표시, 불명 비율 미표시.",
+      "input": "반복 출전/종료 로그 중복·누락",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-07",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-07 | 영웅 업그레이드 | 개체별 장비·스킬 → 무기/방어구/전투·캠핑 스킬 해금 및 단계 → 상세·대표 요약 | P0 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-05\\~08 | 동명 영웅 GUID 구분; 출전 슬롯 합계와 로그 일치; 장비/스킬 상세 일치 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "개체별 무기·방어구·전투/야영 스킬 해금 및 단계, 대표 요약과 실제 레코드 일치. 기본 정의와 현재 상태 분리.",
+      "input": "무기/방어구/전투·캠핑 스킬 단계 및 미해금",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-08",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-08 | 영웅 상태 | 현재 기벽·질병·스트레스 → ID 연결 → 상태 | P1 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-05\\~08 | 동명 영웅 GUID 구분; 출전 슬롯 합계와 로그 일치; 장비/스킬 상세 일치 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "개체 상태/ID 정확, 미해결 보존",
+      "input": "현재 기벽·질병·스트레스, 미해결 ID",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-09",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-09 | 원정 기록 | 보존 로그 → 결과·참여자 집계 → 성공/실패/포기/미확인 | P0 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-09\\~10, 13 | 중복 로그 제거; 결과 미확인과 사망/해고 구분; 누락 기록 추정 금지 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "중복 로그 제거, 성공/실패/포기/미확인, 참여자 근거와 기록 범위; 사망/해고/결과 미확인 분리. 누락 추정 금지.",
+      "input": "성공/실패/포기/미확인 및 중복 원정",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-10",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-10 | 파티 분석 | 원정 파티 → 조합·동반 출전 집계 → 순위 | P1 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-09\\~10, 13 | 중복 로그 제거; 결과 미확인과 사망/해고 구분; 누락 기록 추정 금지 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "확인된 조합/횟수/순위 집계, 미확인 분리",
+      "input": "반복 동반 출전과 불완전 파티 로그",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-11",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-11 | 던전 진행도 | 지역·퀘스트·보스 상태 → 해금/완료 구분 → 지역별 진행 | P0 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-03\\~04, 11\\~12 | 알려진 테스트 세이브에서 단계·해금·목표 정확; 분모 불명 시 퍼센트 미표시 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "해금/완료/목표의 확인된 실제 상태 및 지역 진행, 분모 불명 비율 미표시.",
+      "input": "지역·퀘스트·보스 해금/완료, 분모 불명",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-12",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-12 | 회차 진행도 | 프로필·주차·이벤트 → 캠페인 목표 및 기록 → 타임라인 | P0 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-03\\~04, 11\\~12 | 알려진 테스트 세이브에서 단계·해금·목표 정확; 분모 불명 시 퍼센트 미표시 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "프로필/주차/확인 이벤트 순서와 캠페인 목표 및 기록 범위, 공백 보존; 분모 불명 퍼센트 미표시.",
+      "input": "주차·이벤트·캠페인 목표와 기록 단절",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-13",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-13 | 사망자 | 사망 기록 → 개체·직업·레벨·원인·주차 집계 → 손실 통계 | P0 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-09\\~10, 13 | 중복 로그 제거; 결과 미확인과 사망/해고 구분; 누락 기록 추정 금지 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "사망·해고·결과 미확인 구분, 개체·직업·레벨·원인·주차와 실제 근거, 로그 중복 제거.",
+      "input": "사망·해고·이탈 및 원인 불명",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-14",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-14 | 경제 | 현재 자원 → 유형별 집계 → 보유량 | P1 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-14\\~16 | 현재 자원/장신구/모드 참조 일치; 미해결 ID 보존 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "현재 보유량 일치, 과거 취득량 추정 금지",
+      "input": "현재 자원 유형/수량 및 미지원 유형",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-15",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-15 | 장신구 | 보유/장착 기록 → ID 연결 → 수집 현황 | P1 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-14\\~16 | 현재 자원/장신구/모드 참조 일치; 미해결 ID 보존 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "보유와 장착 구분, 미해결 유지",
+      "input": "보유/장착 및 미해결 장신구 ID",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-16",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-16 | 모드 | 세이브의 모드 참조 → 출처 연결 → 확인된 모드 목록 | P1 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-14\\~16 | 현재 자원/장신구/모드 참조 일치; 미해결 ID 보존 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "확인 모드와 미확인 참조 분리, 실제 순서 단정 금지",
+      "input": "Save 모드 참조와 출처 후보/누락",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-18",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-18 | 내보내기 | 선택 범위 → 기존 Export 서비스 → 보고서 | P1 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-18, 25 | 화면 집계와 출력 일치; 필터·근거·누락 표시; 실패 안내 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "동일 ReportDataset의 화면 집계와 문서 일치, 필터·근거·누락·시점·분모 유지, 실패 시 정상 출력 보호.",
+      "input": "선택 범위/필터/근거/누락 및 출력 실패",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15",
+        "AC-G13",
+        "COM-AC11"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-19",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-19 | 챌린지 프리셋 | 프리셋 선택 → 규칙 로드 → 적용 규칙 | P1 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "선택 규칙/범위/버전 로드, 변형 구분",
+      "input": "출처·버전 있는 프리셋과 변형",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "CONDITIONAL_ONLY_WHEN_ACTUAL_SAVE_OR_GAME_EFFECT_CLAIMED",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-20",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-20 | 다크런 | 세이브/로그·규칙 → 확인 가능한 조건 평가 → 결과 | P1 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "검증된 다크런 규칙 출처/버전/변형과 실제 증거만 적용. 충족/위반/검증 불가/해당 없음, 현재와 전체 기간 구분.",
+      "input": "다크런 검증된 규칙, 위반 증거 및 기록 부족",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-21",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-21 | 하이랜더 | 세이브/로그·규칙 → 직업별 제한 평가 → 결과 | P1 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "검증된 하이랜더 규칙 출처/버전/변형의 직업 제한; 실제 증거만 평가, 충족/위반/검증 불가/해당 없음, 현재와 전 기간 구분.",
+      "input": "하이랜더 확인된 직업 제한·기간 기록 부족",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-22",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-22 | 사용자 정의 챌린지 | 규칙·목표 입력 → 검증 → 프리셋 | P2 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "검증 가능한 버전 프리셋, 잘못된 규칙 거부",
+      "input": "사용자 규칙/목표와 잘못된 입력",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "CONDITIONAL_ONLY_WHEN_ACTUAL_SAVE_OR_GAME_EFFECT_CLAIMED",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-23",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-23 | 규칙 검증 | 규칙·근거 → 평가 → 충족/위반/검증 불가 | P1 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "네 결과 구분, 전체 기간 증거 없으면 인증 금지",
+      "input": "충족/위반/증거 부족/해당 없음 표본",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-24",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-24 | 목표 진행도 | 목표·현재 상태 → 달성 판단 → 진행 중/달성/검증 불가 | P1 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "규칙 준수 4상태와 목표 진행 상태(진행 중/달성/미달성)를 독립 표시. 증거가 부족하면 목표도 판단 불가로 표시하되 미달성으로 단정하지 않음; CL04 원문과 RPT24 원문 둘 다 보존.",
+      "input": "진행 중/달성/검증 불가 목표 및 규칙 위반",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-25",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-25 | 챌린지 내보내기 | 규칙·결과·근거 → Export → 보고서 | P2 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-18, 25 | 화면 집계와 출력 일치; 필터·근거·누락 표시; 실패 안내 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "같은 ReportDataset에서 규칙/결과/근거·범위/버전·필터·누락 일치, 오류 안내 및 정상 출력 보호.",
+      "input": "선택 규칙/결과/근거 및 출력 실패",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15",
+        "AC-G13",
+        "COM-AC11"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D09",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "RPT-26",
+      "revision": "R001",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "source_row": "| RPT-26 | 프리셋 Import/Export | 버전 있는 규칙 파일 → 스키마 검증 → 프리셋 공유 | P2 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_GROUP_AC",
+        "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "expected": "프리셋 규칙 파일의 버전/스키마·규칙 검증, 부적합 파일 거부 및 기존 프리셋 보존. 문서 출력과 다른 공유 계약, 실제 Save 읽기 불필요한 정적 검증은 독립.",
+      "input": "버전 있는 규칙 파일, 잘못된 schema, 복사 수정",
+      "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+      "existing_ac_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-001",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| EXP-CUR-001 | 지역별 출력 | 상단에 공용 골동품, 폐허 골동품 등 지역 제목 및 지역별 페이지 번호 표시. 카드 내 지역 중복 표기 제외 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "| EXP-CUR-001 | 지역별 출력 | 상단에 공용 골동품, 폐허 골동품 등 지역 제목 및 지역별 페이지 번호 표시. 카드 내 지역 중복 표기 제외 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "지역 제목·지역별 페이지 번호, 카드 내 중복 지역 없음",
+      "input": "공용/서로 다른 지역 및 다중 페이지",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-002",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| EXP-CUR-002 | 출처 및 상태 | 원본, 로컬 모드, 스팀 모드, 커스텀 모드, 편집 결과, 최종 적용 데이터 표시. 출처와 편집/적용 상태는 내부적으로 분리. 모드명, DLC 구분 지원 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "| EXP-CUR-002 | 출처 및 상태 | 원본, 로컬 모드, 스팀 모드, 커스텀 모드, 편집 결과, 최종 적용 데이터 표시. 출처와 편집/적용 상태는 내부적으로 분리. 모드명, DLC 구분 지원 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "출처(Source)와 변경/실제 적용 상태 독립 표시, 모드명·DLC 표시. 실제 winner 미검증이면 Unknown; 출처만으로 적용 판정 금지.",
+      "input": "동일 ID 복수 출처/Workspace/실제 적용 확인 및 미확인",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D09",
+          "role": "CONDITIONAL_ONLY_WHEN_ACTUAL_SAVE_OR_GAME_EFFECT_CLAIMED",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-003",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| EXP-CUR-003 | Data Status 통합 | Override, Modified, Added, Conflict, Load Priority를 한 컴포넌트에서 확인. 정상 덮어쓰기와 충돌 구분 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "| EXP-CUR-003 | Data Status 통합 | Override, Modified, Added, Conflict, Load Priority를 한 컴포넌트에서 확인. 정상 덮어쓰기와 충돌 구분 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "Override/Modified/Added/Conflict/Load Priority 통합 상태, 정상 덮어쓰기와 충돌 구분. 실제 순서 불명은 Unknown, 후보와 실제 구분.",
+      "input": "Override·Modified·Added·Conflict 및 순서 미확인",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D09",
+          "role": "CONDITIONAL_ONLY_WHEN_ACTUAL_SAVE_OR_GAME_EFFECT_CLAIMED",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-004",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| EXP-CUR-004 | Localization & Dialogue 통합 | 번역 ID, 현재/원본 이름, 번역 상태, 기본 조사 및 아이템 상호작용 대사를 함께 확인 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "| EXP-CUR-004 | Localization & Dialogue 통합 | 번역 ID, 현재/원본 이름, 번역 상태, 기본 조사 및 아이템 상호작용 대사를 함께 확인 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "번역 ID·현재/원본 이름·번역 상태 및 대사 연결",
+      "input": "기본 조사·Item 대사·번역 누락",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D06",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-005",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| EXP-CUR-005 | 기본 언어 | 프로그램 설정 언어로 출력 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "| EXP-CUR-005 | 기본 언어 | 프로그램 설정 언어로 출력 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "별도 언어 지정 없으면 프로그램 설정 언어 출력",
+      "input": "프로그램 언어 설정 변경",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D06",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-006",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| EXP-CUR-006 | 언어 대체 | 해당 번역 파일이 없으면 영어 출력 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "| EXP-CUR-006 | 언어 대체 | 해당 번역 파일이 없으면 영어 출력 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "영어 대체, 원문/상태 유지",
+      "input": "번역 파일 없음, 영어 있음",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D06",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-007",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| EXP-CUR-007 | 출력물 구분 | 공략형, 상세형, 비교형, 검증형 선택 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "| EXP-CUR-007 | 출력물 구분 | 공략형, 상세형, 비교형, 검증형 선택 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "공략/상세/비교/검증 선택 가능, 동일 데이터 근거",
+      "input": "동일 선택 데이터와 4종 유형",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-008",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| EXP-CUR-008 | 기본 템플릿 | 기존 골동품 공략.pptx를 공략형 기본 템플릿으로 지정 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "| EXP-CUR-008 | 기본 템플릿 | 기존 골동품 공략.pptx를 공략형 기본 템플릿으로 지정 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "공략형 기본은 기존 골동품 공략.pptx. DOC006의 사용자 예시 제공 기록은 유지; 현재 renderer에서 실제 파일/템플릿 일치와 재열기 검증 필요. 예시 재제공 요구로 변경하지 않음.",
+      "input": "기존 승인 골동품 공략 PPTX 식별 자료",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-009",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| EXP-CUR-009 | 자동 페이지 분할 | 기본 2개 카드 배치, 홀수 종료 및 긴 골동품의 연속 분할 지원 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "| EXP-CUR-009 | 자동 페이지 분할 | 기본 2개 카드 배치, 홀수 종료 및 긴 골동품의 연속 분할 지원 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "기본 2카드·홀수 마지막·긴 카드 연속 분할, 비페이지형 물리 페이지 강제 없음",
+      "input": "페이지형 출력 2/3개 카드 및 긴 본문",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-010",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| EXP-CUR-010 | 표시 항목 선택 | 이미지, ID, 유형, 출처, DLC, 통합 상태, 통합 번역/대사, 조사/아이템 결과, 관련 기벽, 상세 효과, 누락/참조 오류, 경로, 버전, 출력일 선택 |",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "| EXP-CUR-010 | 표시 항목 선택 | 이미지, ID, 유형, 출처, DLC, 통합 상태, 통합 번역/대사, 조사/아이템 결과, 관련 기벽, 상세 효과, 누락/참조 오류, 경로, 버전, 출력일 선택 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "선택 가능한 필드 목록 원문 전부 유지, 선택 항목 출력 및 비선택 제외. 필수 근거/미확인 상태·출력 안전 정보는 은폐하지 않으며 경로/권리 정책 별도.",
+      "input": "승인 필드 목록 중 다른 선택 조합",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-011",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "해당 문자열만 영어 대체",
+      "input": "언어 파일 있음·개별 문자열 누락·영어 있음",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D06",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-012",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "Localization ID 표시",
+      "input": "선택 언어와 영어 키 없음",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D06",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-013",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "출력 언어 및 fallback, UI 설정 불변",
+      "input": "프로그램 언어와 별도 출력 언어 다름",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D06",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-014",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+      "existing_source_acceptance": {
+        "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+        "row": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "4개 출력 유형별 기존 기본 표시 항목 프리셋을 불러오고 사용자 선택 변경 가능, 실제 기본 필드 상세는 템플릿 승인/Verify에서 확인; 임의 기본값을 정식 채택하지 않음.",
+      "input": "4종 유형 전환 및 필드 선택",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-W01",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-W08",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CUR-001",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| CUR-001 | Curio ID | Name, ID, Localization, Source, Raw Data | 기본 정보 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| CUR-001 | Curio ID | Name, ID, Localization, Source, Raw Data | 기본 정보 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "Name/ID/LOC/Source/Raw 정확, 실패 분리",
+      "input": "같은 ID 두 Source, 번역/Raw 누락",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D06",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CUR-002",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| CUR-002 | Dungeon | 던전별 골동품 조회 | Curio 목록 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| CUR-002 | Dungeon | 던전별 골동품 조회 | Curio 목록 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "선택 Dungeon 확인 Curio만, 미확인 별도",
+      "input": "복수 Dungeon 및 출현 근거 유/무",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CUR-003",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| CUR-003 | Interaction Item | 사용 가능 아이템별 Curio 조회 | Item → Curio |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| CUR-003 | Interaction Item | 사용 가능 아이템별 Curio 조회 | Item → Curio |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "실제 Item→Curio 관계, 타 출처 임의 연결 금지",
+      "input": "Item별 사용 가능 및 미확인 Curio",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CUR-004",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| CUR-004 | Game Type / Viewer Category | 원본 유형과 프로그램 편의 분류 구분 | 유형 필터 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| CUR-004 | Game Type / Viewer Category | 원본 유형과 프로그램 편의 분류 구분 | 유형 필터 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "원본 유형 보존, 내부 분류 별도 필터",
+      "input": "게임 유형과 사용자 편의 분류 상이",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CUR-005",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| CUR-005 | Curio + Item | 상호작용 조건·결과, Loot, Buff, Debuff, Effect | 상호작용 상세 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| CUR-005 | Curio + Item | 상호작용 조건·결과, Loot, Buff, Debuff, Effect | 상호작용 상세 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "확인 조건/결과·참조, 원본 가중치와 실제 확률 구분",
+      "input": "조사/Item 상호작용, Loot/Buff/Debuff/Effect",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CUR-006",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| CUR-006 | Curio ID | 관련 Dialogue / Localization 조회 | 대사 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| CUR-006 | Curio ID | 관련 Dialogue / Localization 조회 | 대사 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "정확 Curio의 Dialogue/LOC, 누락/fallback 구분",
+      "input": "복수 Source 및 다중 Dialogue occurrence",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D06",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CUR-007",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| CUR-007 | 관련 Quirk | 강제/특별 상호작용과 행동 조건 표시 | Quirk ↔ Curio |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| CUR-007 | 관련 Quirk | 강제/특별 상호작용과 행동 조건 표시 | Quirk ↔ Curio |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "실제 조건과 정/역참조, 미확인 자동 연결 금지",
+      "input": "강제/특별 상호작용 Quirk 및 미확인 후보",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "QUIRK-001",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| QUIRK-001 | 기본 목록·Type·Effect·Localization |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| QUIRK-001 | 기본 목록·Type·Effect·Localization |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "원문 유형·Effect·LOC 및 출처 목록",
+      "input": "긍정/부정 유형, Effect/LOC 누락",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D06",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "QUIRK-002",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| QUIRK-002 | 관련 Building 탐색 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| QUIRK-002 | 관련 Building 탐색 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "근거 있는 Building 관계 및 미확인 구분",
+      "input": "Building 확인 참조 및 모호 후보",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "QUIRK-003",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| QUIRK-003 | Curio 강제/특별 상호작용 탐색 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| QUIRK-003 | Curio 강제/특별 상호작용 탐색 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "실제 참조/조건, CUR-007과 역할별 결과 구분",
+      "input": "Curio 강제/특별 상호작용 정의",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "QUIRK-004",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| QUIRK-004 | Monster 관계 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| QUIRK-004 | Monster 관계 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "근거 있는 Monster만, 동일 모드 추정 금지",
+      "input": "Monster 직접/역참조 및 미확인",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "QUIRK-005",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| QUIRK-005 | 관련 Stat Modifier |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| QUIRK-005 | 관련 Stat Modifier |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "근거 Stat 관계, 단위/조건 미확인 표시",
+      "input": "Stat Modifier 실제 필드와 미인식",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "QUIRK-006",
+      "revision": "R001",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "source_row": "| QUIRK-006 | Provision/Item 관계 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| QUIRK-006 | Provision/Item 관계 |",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+      },
+      "expected": "정확 Item 참조 및 미해결 보존",
+      "input": "Provision/Item 관계와 누락",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MON-001",
+      "revision": "R001",
+      "source_page": "418c68f5db4c815cb06af0d142ff1a19",
+      "source_row": "| MON-001 | Monster 기록 | 이름·Data ID·Localization·Source·Stats·Resistances·Skills 표시 | 기본 상세 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| MON-001 | Monster 기록 | 이름·Data ID·Localization·Source·Stats·Resistances·Skills 표시 | 기본 상세 |",
+        "source_page": "418c68f5db4c815cb06af0d142ff1a19"
+      },
+      "expected": "Name/ID/LOC/Source/Stats/Resistances/Skills 정확, 가짜 값 금지",
+      "input": "동일 ID 복수 출처, 스탯/저항/스킬 누락",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D06",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MON-002",
+      "revision": "R001",
+      "source_page": "418c68f5db4c815cb06af0d142ff1a19",
+      "source_row": "| MON-002 | Dungeon / Region | 등장 Dungeon별 Monster 분류 | Dungeon → Monster |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| MON-002 | Dungeon / Region | 등장 Dungeon별 Monster 분류 | Dungeon → Monster |",
+        "source_page": "418c68f5db4c815cb06af0d142ff1a19"
+      },
+      "expected": "확인 Dungeon→Monster 분류와 근거",
+      "input": "Dungeon/Spawn/Encounter 확인 연결 및 미확인",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MON-003",
+      "revision": "R001",
+      "source_page": "418c68f5db4c815cb06af0d142ff1a19",
+      "source_row": "| MON-003 | Race / Species | 종족·유형별 분류 | 종족별 목록 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| MON-003 | Race / Species | 종족·유형별 분류 | 종족별 목록 |",
+        "source_page": "418c68f5db4c815cb06af0d142ff1a19"
+      },
+      "expected": "근거 있는 Race/Species 분류, 미확인 별도",
+      "input": "종족/유형 필드 및 미인식",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MON-004",
+      "revision": "R001",
+      "source_page": "418c68f5db4c815cb06af0d142ff1a19",
+      "source_row": "| MON-004 | Encounter Table | 테이블 구성 Monster 조회 | Encounter별 목록 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| MON-004 | Encounter Table | 테이블 구성 Monster 조회 | Encounter별 목록 |",
+        "source_page": "418c68f5db4c815cb06af0d142ff1a19"
+      },
+      "expected": "확인 구성·출처·근거·누락 표시",
+      "input": "Encounter table 복수 Monster 및 누락",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MON-005",
+      "revision": "R001",
+      "source_page": "418c68f5db4c815cb06af0d142ff1a19",
+      "source_row": "| MON-005 | 관련 ID | Dungeon, Interior, Encounter, Skill, Effect, Quirk 연결 | 관계 Viewer 이동 |",
+      "existing_source_acceptance": {
+        "type": "EXISTING_SOURCE_ROW_NOT_INDEPENDENT_AC",
+        "row": "| MON-005 | 관련 ID | Dungeon, Interior, Encounter, Skill, Effect, Quirk 연결 | 관계 Viewer 이동 |",
+        "source_page": "418c68f5db4c815cb06af0d142ff1a19"
+      },
+      "expected": "정확 대상 이동, 미구현/미확인/누락 구분",
+      "input": "Dungeon/Interior/Encounter/Skill/Effect/Quirk, 동명 타 출처",
+      "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+      "existing_ac_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "existing_tv_candidates": [
+        {
+          "id": "TV-D03",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D04",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        },
+        {
+          "id": "TV-D07",
+          "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+          "source_row_currently_matched": true
+        }
+      ],
+      "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+      "approval": "USER_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    }
+  ],
+  "preserved_conditions": [
+    {
+      "id": "CSET-001",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-001 | 유형 탐색 | Index/파일 | 유형·지원 수준·출처 표시 | 분류 목록; 미분류 보존 | P0 |",
+        "condition": "분류 목록; 미분류 보존",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-002",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-002 | 신규 생성 | 유형/ID | 확인된 등록 규칙 적용 | Workspace 신규 레코드 | P0 |",
+        "condition": "Workspace 신규 레코드",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-003",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-003 | 복사 수정 | 원본 레코드 | 선택 범위 복사 | 원본 불변·변경본 | P0 |",
+        "condition": "원본 불변·변경본",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-004",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-004 | 템플릿 | 검증된 예시 | 필수 필드 안내 | 초안; 미확인 기본값 금지 | P0 |",
+        "condition": "초안; 미확인 기본값 금지",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-005",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-005 | 필드 편집 | 지원 스키마 | 타입·범위 검사 | 변경값 | P0 |",
+        "condition": "변경값",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-006",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-006 | Raw 편집 | 텍스트 | 원문 비교·구문 검사 | 미지원 필드 보존 | P0 |",
+        "condition": "미지원 필드 보존",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-007",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-007 | 가져오기 | 외부 파일 | 공통 Import; Skip+알림 | 보관본/Workspace | P0 |",
+        "condition": "보관본/Workspace",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-008",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-008 | 사용자 분류 | 유형 정의 | 내부 분류 등록 | 게임 지원으로 오인 금지 | P1 |",
+        "condition": "게임 지원으로 오인 금지",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-009",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-009 | ID 검사 | ID/출처/유형 | 중복 후보 검사 | 근거 및 충돌 후보 | P0 |",
+        "condition": "근거 및 충돌 후보",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-010",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-010 | 참조 연결 | 참조 ID | 관계 서비스 조회 | 해결/누락/미확인 구분 | P0 |",
+        "condition": "해결/누락/미확인 구분",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-011",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-011 | Localization | 키/언어 | 공통 번역 기능 호출 | 언어별 변경본 | P0 |",
+        "condition": "언어별 변경본",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-012",
+      "revision": "R002",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-012 | 리소스 | 파일/경로 | 참조 또는 복사 구분 | 누락/경로 검사 | P1 |",
+        "condition": "누락/경로 검사",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+        "supplement": [
+          "유효/손상/누락/비호환/미확인·권리 불명, 참조만/복사/교체/신규 후보를 구분. 다른 콘텐츠 영향 표시. 검증된 기존 경로·규칙 및 별도 승인된 Workspace 변경만; 미확인 필수 규칙 Export 제한, 원본/Save 불변.",
+          "한국어 포함 대상 언어·글리프·대체 폰트·UI 영향·권리/충돌 표시, 미확인 값 임의 변경 금지. 일반 모드로 로드되지 않는 전역 폰트는 지원 불명/제한 및 Export 차단; 기존 메뉴 수 유지, 내부 탭 후보."
+        ]
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-013",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-013 | 게임 규칙 | 설정값 | 확인된 Override만 지원 | 변경본; 미검증 표시 | P1 |",
+        "condition": "변경본; 미검증 표시",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-014",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-014 | 누락 보완 | 검증 이슈 | 기존 참조 연결 또는 신규 제작 | 해결 후보 | P0 |",
+        "condition": "해결 후보",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-015",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-015 | 변경 비교 | 원본/변경본 | 공통 Diff | 추가/삭제/수정 표시 | P0 |",
+        "condition": "추가/삭제/수정 표시",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-016",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-016 | 저장 복구 | 편집 상태 | W-01\\~26 재사용 | 저장본/복구 초안 구분 | P0 |",
+        "condition": "저장본/복구 초안 구분",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-017",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-017 | 개별 검증 | Workspace | 구문/필수/참조 검사 | 오류·경고·미확인 | P0 |",
+        "condition": "오류·경고·미확인",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-018",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-018 | 도움말 | 필드/유형 | 근거 있는 예시 | 규격/출처/한계 | P1 |",
+        "condition": "규격/출처/한계",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-019",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-019 | 기본 메타 | 이름/목적/버전 | 공통 메타 편집 | 초안 메타 | P0 |",
+        "condition": "초안 메타",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-020",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-020 | 자동 등록 | 저장 Workspace | 중복 없이 작업 목록 갱신 | 모드 생성에서 조회 | P0 |",
+        "condition": "모드 생성에서 조회",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-021",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-021 | 수정 요청 | 이슈/레코드/Workspace | 문맥 유지 이동 | 수정 후 재검증 요청 | P0 |",
+        "condition": "수정 후 재검증 요청",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-022",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-022 | 직접 Export | 검증 Workspace | 데이터 파일 > 모드 내보내기 전달 | 최종 검증 요청 | P0 |",
+        "condition": "최종 검증 요청",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-023",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-023 | 지원 한계 | 미지원 규칙 | 지원 수준 구분 | 필수 미확인 출력 차단 | P0 |",
+        "condition": "필수 미확인 출력 차단",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-024",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INLINE_GIVEN_WHEN_THEN",
+        "row": "| CSET-024 | 전문 설정 연결 | 전용 담당 데이터 | 공통 이동 서비스 호출 | 중복 편집기 없음 | P0 |",
+        "condition": "중복 편집기 없음",
+        "source_page": "42bc68f5db4c8186a208da78ac6c7d1d"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-17",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "SOURCE_INDIVIDUAL_UNNUMBERED_AC",
+        "row": "| RPT-17 | 비교 조건 및 불가 항목 명시 |",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+      },
+      "disposition": "PRESERVE_EXISTING_UNNUMBERED_AC_WITH_DETAIL",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-01",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "EXISTING_INDIVIDUAL_INLINE_NO_SEPARATE_AC_ID",
+        "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+        "row": "| CV-01 | 기벽 | 유형·ID·출처·언어 | 긍정/부정, 조건, 상호배제, 강제 상호작용 중 확인된 값 조회 | 실제 값 및 출처 표시, 누락/실패/미지원 구분, 근거 있는 관계 이동 | P1 |",
+        "group_source": "| CV-01 기벽 | 조건·상호배제·획득/제거·강제 상호작용·대사·역참조; QUIRK-001\\~006 재사용 |",
+        "common_cv": "CV-12~15"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-02",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "EXISTING_INDIVIDUAL_INLINE_NO_SEPARATE_AC_ID",
+        "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+        "row": "| CV-02 | 질병 | 유형·ID·출처·언어 | 효과, 조건, 치료 참조 중 확인된 값 조회 | 실제 값 및 출처 표시, 누락/실패/미지원 구분, 근거 있는 관계 이동 | P1 |",
+        "group_source": "| CV-02 질병 | 효과·조건·획득/제거/치료·전환·대사·역참조 |",
+        "common_cv": "CV-12~15"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-03",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "EXISTING_INDIVIDUAL_INLINE_NO_SEPARATE_AC_ID",
+        "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+        "row": "| CV-03 | 장신구 | 유형·ID·출처·언어 | 장착 제한, 전용 영웅, 세트, 효과 중 확인된 값 조회 | 실제 값 및 출처 표시, 누락/실패/미지원 구분, 근거 있는 관계 이동 | P1 |",
+        "group_source": "| CV-03 장신구 | 세트·조건부 효과·장착 제한·획득·소지/착용 관계 |",
+        "common_cv": "CV-12~15"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-04",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "EXISTING_INDIVIDUAL_INLINE_NO_SEPARATE_AC_ID",
+        "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+        "row": "| CV-04 | 스킬 | 유형·ID·출처·언어 | 전투/야영, 사용 위치, 대상 범위, 조건 중 확인된 값 조회 | 실제 값 및 출처 표시, 누락/실패/미지원 구분, 근거 있는 관계 이동 | P1 |",
+        "group_source": "| CV-04 스킬 | 영웅/몬스터/공용 구분, 전투/야영, 레벨별 비교·사용 위치·대상 범위·특수 관계 |",
+        "common_cv": "CV-12~15"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-05",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "EXISTING_INDIVIDUAL_INLINE_NO_SEPARATE_AC_ID",
+        "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+        "row": "| CV-05 | 버프/디버프 | 유형·ID·출처·언어 | 변경 능력치, 수치, 조건, 지속 중 확인된 값 조회 | 실제 값 및 출처 표시, 누락/실패/미지원 구분, 근거 있는 관계 이동 | P1 |",
+        "group_source": "| CV-05 버프/디버프 | Stat·수치·조건·중첩·지속·제거·대상·역참조 |",
+        "common_cv": "CV-12~15"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-06",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "EXISTING_INDIVIDUAL_INLINE_NO_SEPARATE_AC_ID",
+        "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+        "row": "| CV-06 | 효과 | 유형·ID·출처·언어 | 발동, 대상, 확률, 연결 버프 중 확인된 값 조회 | 실제 값 및 출처 표시, 누락/실패/미지원 구분, 근거 있는 관계 이동 | P1 |",
+        "group_source": "| CV-06 효과 | 효과 검색기·Stat 역참조·발동 조건/대상/행동/결과·확률 근거·연결 Buff/Debuff |",
+        "common_cv": "CV-12~15"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-07",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "EXISTING_INDIVIDUAL_INLINE_NO_SEPARATE_AC_ID",
+        "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+        "row": "| CV-07 | 기상/절망 | 유형·ID·출처·언어 | 발동 조건, 효과, 대사 중 확인된 값 조회 | 실제 값 및 출처 표시, 누락/실패/미지원 구분, 근거 있는 관계 이동 | P1 |",
+        "group_source": "| CV-07 기상/절망 | 특수 행동·조건·결과·대사·종료 |",
+        "common_cv": "CV-12~15"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-08",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "EXISTING_INDIVIDUAL_INLINE_NO_SEPARATE_AC_ID",
+        "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+        "row": "| CV-08 | 아이템 | 유형·ID·출처·언어 | 보급품/일회성/퀘스트, 용도 중 확인된 값 조회 | 실제 값 및 출처 표시, 누락/실패/미지원 구분, 근거 있는 관계 이동 | P1 |",
+        "group_source": "| CV-08 아이템 | Provision/Supply 포함, 사용 조건·획득 경로·발동 결과·관련 콘텐츠 |",
+        "common_cv": "CV-12~15"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-09",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "EXISTING_INDIVIDUAL_INLINE_NO_SEPARATE_AC_ID",
+        "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+        "row": "| CV-09 | 나레이션 | 유형·ID·출처·언어 | 발동 상황, 문자열, 음성 참조 중 확인된 값 조회 | 실제 값 및 출처 표시, 누락/실패/미지원 구분, 근거 있는 관계 이동 | P1 |",
+        "group_source": "| CV-09 나레이션 | 전체 조회·상황/조건·문자열·음성 참조·관련 콘텐츠 |",
+        "common_cv": "CV-12~15"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-10",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "EXISTING_INDIVIDUAL_INLINE_NO_SEPARATE_AC_ID",
+        "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+        "row": "| CV-10 | 일지 | 유형·ID·출처·언어 | 내용, 순서, 관련 콘텐츠 중 확인된 값 조회 | 실제 값 및 출처 표시, 누락/실패/미지원 구분, 근거 있는 관계 이동 | P1 |",
+        "group_source": "| CV-10 일지 | 전체 조회·본문/순서/시리즈·관련 콘텐츠·언어/미디어 비교 |",
+        "common_cv": "CV-12~15"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-11",
+      "revision": "R001",
+      "source_acceptance": {
+        "type": "EXISTING_INDIVIDUAL_INLINE_NO_SEPARATE_AC_ID",
+        "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+        "row": "| CV-11 | 사운드/영상 | 유형·ID·출처·언어 | 파일 정보, 연결 대상, 지원 형식 미리보기 중 확인된 값 조회 | 실제 값 및 출처 표시, 누락/실패/미지원 구분, 근거 있는 관계 이동 | P1 |",
+        "group_source": "| CV-11 사운드/영상 | 전체 조회·파일/내부 ID·연결·미디어 비교·지원 형식 재생·검증된 편집 연계 |",
+        "common_cv": "CV-12~15"
+      },
+      "disposition": "PRESERVE_EXISTING_INLINE_AC",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "e04_dispositions": [
+    {
+      "id": "CUR-008",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-04",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CUR-009",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-04",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "DUN-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "DUN-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "DUN-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "DUN-004",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "INT-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "INT-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "INT-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "HAM-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "HAM-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "HAM-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "HAM-004",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "HAM-005",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "HAM-006",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "BUILD-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "BUILD-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "BUILD-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MINT-001",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-001 | 공식 모드 매니저 구조 및 저장 방식 분석 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MINT-002",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-002 | 설치·실행 환경 탐지 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MINT-003",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-003 | 모드 식별자 매핑 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MINT-004",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-004 | 활성화 상태 가져오기 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MINT-005",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-005 | 적용 순서 가져오기 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MINT-006",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-006 | 활성화·순서 설정 내보내기 및 명시적 적용 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MINT-007",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-007 | 모드 프로필 관리 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MINT-008",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-008 | 설정 백업 및 복구 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MINT-009",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-009 | 변경점 비교 및 적용 전 검증 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MINT-010",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-010 | 공식 매니저 버전별 호환성 검사 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "MINT-011",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-011 | 기존 게임 내 모드 관리 방식 호환 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CREATE-01",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CREATE-02",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CREATE-03",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CREATE-04",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CREATE-05",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CREATE-06",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "CREATE-07",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "LOCALIZE-01",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "LOCALIZE-02",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "LOCALIZE-03",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "LOCALIZE-04",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "LOCALIZE-05",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "LOCALIZE-06",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "LOCALIZE-07",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "DOC-001",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c8148ad70e91576253522",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "DOC-002",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c817d8ad3e324ddd44374",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "DOC-003",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c817a9975daf9183246ad",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "DOC-004",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "DOC-005",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c8106b3e3cdd6c725f829",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "DOC-006",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c81cc9414c3c67cb63b7c",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "DOC-007",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c81dbbc2de80cf578bf3b",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
+    },
+    {
+      "id": "EXP-CUR-011",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "EXISTING",
+      "previous_approval": "EXISTING",
+      "withdrawn_approval": "PRESERVE_EXISTING"
+    },
+    {
+      "id": "EXP-CUR-012",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "EXISTING",
+      "previous_approval": "EXISTING",
+      "withdrawn_approval": "PRESERVE_EXISTING"
+    },
+    {
+      "id": "EXP-CUR-013",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "EXISTING",
+      "previous_approval": "EXISTING",
+      "withdrawn_approval": "PRESERVE_EXISTING"
+    },
+    {
+      "id": "EXP-CUR-014",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "EXISTING",
+      "previous_approval": "EXISTING",
+      "withdrawn_approval": "PRESERVE_EXISTING"
+    }
+  ],
+  "residual_groups": [
+    {
+      "index": 0,
+      "group": "P-01~32/SRC-001~004",
+      "owner": "DP2-03/09",
+      "scope": "공통 Source/탐색/읽기",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81b09b91cbb019176dee",
+          "title": "REQ-COM-001 — Source 및 공통 Viewer 요구사항 — v1.0",
+          "length": 2793
+        },
+        {
+          "id": "41cc68f5db4c81e0b700d7274fe7ac87",
+          "title": "SDD-DS-001 — 데이터 소스 등록 및 탐색 — v1.0",
+          "length": 1935
+        },
+        {
+          "id": "419c68f5db4c8102ad33cfa98ef1edc1",
+          "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+          "length": 49231
+        }
+      ],
+      "source_row_occurrences": 36,
+      "exact_id_labels": 36,
+      "qualified_group_rows": 0,
+      "notes": "P01–32 및 SRC001–004의 현재 표 직접 확인; Source/UI 세부 AC/TV는 별개",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 1,
+      "group": "Q-01~52/CFG/FAV",
+      "owner": "DP2-03",
+      "scope": "검색/설정/즐겨찾기; FAV004 공백",
+      "source_pages": [
+        {
+          "id": "419c68f5db4c8102ad33cfa98ef1edc1",
+          "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+          "length": 49231
+        },
+        {
+          "id": "418c68f5db4c81368988e0e6378cd8a8",
+          "title": "REQ-COM-002 — 화면 공통 상태·검색·즐겨찾기 — v1.0",
+          "length": 4227
+        }
+      ],
+      "source_row_occurrences": 167,
+      "exact_id_labels": 167,
+      "qualified_group_rows": 0,
+      "notes": "Q 52개, 설정 하위 G/L/K/LG/EL은 원문 그룹으로 보존. FAV004 공백 유지. CFG/FAV 개별 행이 아닌 참조/결정은 분리",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 2,
+      "group": "VIEW-COM/NAV/COM-X",
+      "owner": "DP2-03",
+      "scope": "기존 공유 계약 및 NAV19/ERR8",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81b09b91cbb019176dee",
+          "title": "REQ-COM-001 — Source 및 공통 Viewer 요구사항 — v1.0",
+          "length": 2793
+        },
+        {
+          "id": "41cc68f5db4c81c9a3cacb5a56eca69a",
+          "title": "SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0",
+          "length": 4677
+        },
+        {
+          "id": "418c68f5db4c818c96ecf0c0581f5def",
+          "title": "API-COM-001 — 공통 Viewer Service 계약 — v1.0",
+          "length": 13348
+        }
+      ],
+      "source_row_occurrences": 35,
+      "exact_id_labels": 11,
+      "qualified_group_rows": 24,
+      "notes": "공통 5행/NAV6 및 API 공유 AC 원문; 실제 19 방향과 역할은 별도, COM-X 원문·동등성 미확인",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 3,
+      "group": "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+      "owner": "DP2-03/09",
+      "scope": "V1 6영웅 소분류 회귀 및 V2 승인 확장; ROSTER/EXP-HERO는 DP2-08",
+      "source_pages": [
+        {
+          "id": "42ac68f5db4c8125a96bdad453fb2049",
+          "title": "REQ-HERO-001 — 영웅 공통 요구사항 — v1.1",
+          "length": 9472
+        },
+        {
+          "id": "42ac68f5db4c810bbbc1e2c39a0789c1",
+          "title": "SDD-HERO-LIST-001 — 영웅 목록·영웅 카드 요구사항 — v1.1",
+          "length": 8004
+        },
+        {
+          "id": "42ac68f5db4c8136ae2ac5e04f173926",
+          "title": "SDD-HERO-001 — Hero Viewer 요구사항 — v1.1",
+          "length": 9195
+        },
+        {
+          "id": "42ac68f5db4c810cb520f5f6ea9b738c",
+          "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+          "length": 8425
+        },
+        {
+          "id": "42ac68f5db4c818eb386e7b42c009ae7",
+          "title": "SDD-HERO-CODEX-001 — 영웅 도감 요구사항 정의서 — v1.0",
+          "length": 5276
+        },
+        {
+          "id": "42ac68f5db4c816b8767deef19534586",
+          "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+          "length": 39661
+        },
+        {
+          "id": "42ac68f5db4c81979413d14d06016adc",
+          "title": "영웅 설정 — SDD 요구사항 정의서",
+          "length": 10326
+        },
+        {
+          "id": "42dc68f5db4c81dfa0fdc00f22365d32",
+          "title": "SDD-V2-HERO-001 — V1 영웅 요구사항 유지 및 V2 확장 — v1.0",
+          "length": 2770
+        }
+      ],
+      "source_row_occurrences": 653,
+      "exact_id_labels": 543,
+      "qualified_group_rows": 76,
+      "notes": "V1 기존 영웅 원문 및 그룹·중복 행을 그대로 인용. V2 확장·원문 동등성·물리 지원은 별개. V1 코드/승인 변경 없음",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 4,
+      "group": "MON-001~005",
+      "owner": "DP2-04",
+      "scope": "등록 5개; 후보 MON006~020 미승격",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c815cb06af0d142ff1a19",
+          "title": "REQ-MON-001 — Monster Viewer 요구사항 — v1.0",
+          "length": 1466
+        }
+      ],
+      "source_row_occurrences": 5,
+      "exact_id_labels": 5,
+      "qualified_group_rows": 0,
+      "notes": "MON001–005 원문 및 기존 조회 수락 후보; MON006–020은 미승격",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 5,
+      "group": "CUR-001~009/QUIRK-001~006",
+      "owner": "DP2-04/06/08",
+      "scope": "등록13개, CUR008/009 그룹 보존",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+          "title": "REQ-CUR-001 — Curio·Quirk Viewer 요구사항 — v1.0",
+          "length": 4576
+        }
+      ],
+      "source_row_occurrences": 14,
+      "exact_id_labels": 13,
+      "qualified_group_rows": 1,
+      "notes": "CUR001–007/QUIRK001–006 원문, CUR008/009 공동 행은 최신 출력 형식 우선, 개별 역사 의미 미확인",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 6,
+      "group": "DUN-001~004/INT-001~003",
+      "owner": "DP2-05",
+      "scope": "기존 그룹 7개; 원문 개별 의미 미확인",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81d49b6fe6d3dce59b15",
+          "title": "REQ-WORLD-001 — Hamlet·Dungeon Viewer 요구사항 — v1.0",
+          "length": 1586
+        },
+        {
+          "id": "42dc68f5db4c8120a3bccb0609965c3e",
+          "title": "SDD-V2-DUN-001 — 던전 공통 요구사항 — v1.0",
+          "length": 2625
+        }
+      ],
+      "source_row_occurrences": 2,
+      "exact_id_labels": 0,
+      "qualified_group_rows": 2,
+      "notes": "기존 DUN/INT 그룹 범위 확인, 개별 ID 임의 분할 금지; 현행 V2 승인 기능 별도",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 7,
+      "group": "HAM-001~006/BUILD-001~003",
+      "owner": "DP2-05",
+      "scope": "기존 그룹 9개; 원문 개별 의미 미확인",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81d49b6fe6d3dce59b15",
+          "title": "REQ-WORLD-001 — Hamlet·Dungeon Viewer 요구사항 — v1.0",
+          "length": 1586
+        },
+        {
+          "id": "42dc68f5db4c81b2a2abf1ea423472b9",
+          "title": "SDD-V2-HAM-001 — 마을 공통 요구사항 — v1.0",
+          "length": 2590
+        }
+      ],
+      "source_row_occurrences": 2,
+      "exact_id_labels": 0,
+      "qualified_group_rows": 2,
+      "notes": "기존 HAM/BUILD 그룹 범위 확인; 개별 역사 의미 미확인, V2 승인 기능 별도",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 8,
+      "group": "CV-01~15/CSET-001~024",
+      "owner": "DP2-06",
+      "scope": "35개 등록 + CV12~15 공통 원문",
+      "source_pages": [
+        {
+          "id": "42bc68f5db4c81da9a85c1df8353d8f1",
+          "title": "SDD-CODEX-VIEW-001 — 도감 조회 요구사항 — v1.0",
+          "length": 1800
+        },
+        {
+          "id": "42bc68f5db4c8186a208da78ac6c7d1d",
+          "title": "SDD-CODEX-SETTING-001 — 도감 설정 요구사항 — v1.0",
+          "length": 2758
+        }
+      ],
+      "source_row_occurrences": 35,
+      "exact_id_labels": 35,
+      "qualified_group_rows": 0,
+      "notes": "CV01–15, CSET001–024; CSET012 R002/CV11 M01 최신 overlay 우선, 구버전 원문 보존",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 9,
+      "group": "MODMETA/MOD/ADV/MINT",
+      "owner": "DP2-07",
+      "scope": "기존 Mod Manager/연동 제목 및 공유 계약",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+          "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+          "length": 4406
+        },
+        {
+          "id": "42cc68f5db4c817a829ce7e2fcdc9d80",
+          "title": "SDD-MOD-INTEGRATION-001 — 공식 모드 매니저 호환 및 연동 — v0.2",
+          "length": 2249
+        }
+      ],
+      "source_row_occurrences": 16,
+      "exact_id_labels": 16,
+      "qualified_group_rows": 0,
+      "notes": "MINT11 제목+공통 승인 계약만; 실제 저장 인터페이스 및 개별 수락/기술 근거 미확인",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 10,
+      "group": "MB-01~20/CREATE-01~07",
+      "owner": "DP2-07",
+      "scope": "기존 ModCreation/Workspace, CREATE 그룹",
+      "source_pages": [
+        {
+          "id": "42bc68f5db4c81df84b2c21e9d959351",
+          "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+          "length": 6934
+        },
+        {
+          "id": "42dc68f5db4c81c18e6cd91993b40f3e",
+          "title": "SDD-V2-MC-001 — 모드 생성 공통 요구사항 — v1.1",
+          "length": 6818
+        }
+      ],
+      "source_row_occurrences": 40,
+      "exact_id_labels": 20,
+      "qualified_group_rows": 0,
+      "notes": "MB20 원문/AC20 보존, CREATE7 그룹 미해결",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 11,
+      "group": "LOC-001~027/CFG-03 L-01~27/LOCALIZE-01~07",
+      "owner": "DP2-07",
+      "scope": "자원 관리자 번역 편입; LOC014 보류",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c814c8d44ef3dd9312fad",
+          "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.0",
+          "length": 2815
+        },
+        {
+          "id": "425c68f5db4c81f4918ff2787d216af8",
+          "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+          "length": 10859
+        },
+        {
+          "id": "42dc68f5db4c81b182d4c948dd9ce613",
+          "title": "SDD-V2-LOC-001 — Localization 공통 요구사항 — v1.1",
+          "length": 6223
+        }
+      ],
+      "source_row_occurrences": 27,
+      "exact_id_labels": 27,
+      "qualified_group_rows": 0,
+      "notes": "LOC27 원문, CFG03 L27은 core register, LOCALIZE7 그룹 의미 미해결; LOC014 보류",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 12,
+      "group": "W-01~26/IMP-001~007",
+      "owner": "DP2-07/09",
+      "scope": "Workspace 공통 보호·이관 및 검증",
+      "source_pages": [
+        {
+          "id": "419c68f5db4c8102ad33cfa98ef1edc1",
+          "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+          "length": 49231
+        },
+        {
+          "id": "418c68f5db4c811cae07d792f293d8c2",
+          "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+          "length": 6599
+        },
+        {
+          "id": "41cc68f5db4c815dad90f2931cf3eb83",
+          "title": "SDD-WORK-001 — Workspace Copy 및 Export — v1.0",
+          "length": 2365
+        }
+      ],
+      "source_row_occurrences": 29,
+      "exact_id_labels": 29,
+      "qualified_group_rows": 0,
+      "notes": "W01–26 원문 및 REQ-EDIT 관계; IMP 그룹 원문 개별 확인 여부 별도. 최신 A13 committed registry와 안전 저장 계약 우선",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 13,
+      "group": "DOC-001~007/EXPORT-001/EXP-CUR/EXP-HERO/EXP-MON/EXP-DUN/HAM/CDX",
+      "owner": "DP2-08",
+      "scope": "문서 출력·전용 템플릿; DOC 문서 참조",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+          "title": "REQ-CUR-001 — Curio·Quirk Viewer 요구사항 — v1.0",
+          "length": 4576
+        }
+      ],
+      "source_row_occurrences": 15,
+      "exact_id_labels": 14,
+      "qualified_group_rows": 1,
+      "notes": "EXP-CUR14 원문. DOC001–007 이전 직접 문서 근거 등록부와 전용 템플릿 이전 승인 참조; DOC/EXPORT와 출력 세부를 중복 ID로 합산하지 않음",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 14,
+      "group": "RPT-01~26",
+      "owner": "DP2-08",
+      "scope": "등록26; 상세 조건 초안",
+      "source_pages": [
+        {
+          "id": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+          "title": "SDD-REPORT-001 — 리포트 요구사항 및 Clarify — v0.1",
+          "length": 8140
+        },
+        {
+          "id": "42dc68f5db4c81f3860cf3be4f00084f",
+          "title": "SDD-V2-RPT-001 — 리포트 공통 요구사항 — v1.2",
+          "length": 7944
+        }
+      ],
+      "source_row_occurrences": 34,
+      "exact_id_labels": 26,
+      "qualified_group_rows": 7,
+      "notes": "RPT26 기존 요구행 및 8 그룹/개별 수락행; 조건부 Save·챌린지, 기술 검증 별도",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    },
+    {
+      "index": 15,
+      "group": "MCP-001~015/C01~12/T01~10",
+      "owner": "DP2-09",
+      "scope": "기존 권한·연동 회귀; V1 불변",
+      "source_pages": [
+        {
+          "id": "42ac68f5db4c819f9672dd39f814921d",
+          "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+          "length": 7463
+        }
+      ],
+      "source_row_occurrences": 49,
+      "exact_id_labels": 15,
+      "qualified_group_rows": 34,
+      "notes": "MCP001–015 현재 원문, C/T 표의 실제 식별자와 조건 보존. MCP OFF, 최소 권한, 실제 연결 미검증",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency"
+    }
+  ],
+  "logical_contracts": [
+    {
+      "id": "DP2-03",
+      "name": "공통 UI/UX·NAV·ERR·호환",
+      "source": "DP2-03-SCREEN-NAV-ERR-MIGRATION-CONTRACT_v0.1.json",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
+      "scope": "49×16, NAV19, ERR8, migration; O는 삭제 아님",
+      "physical": "OPEN",
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
+    },
+    {
+      "id": "DP2-04",
+      "name": "몬스터·골동품",
+      "source": "DP2-04-MON-CUR-SCREEN-DATA-TRACE_v0.1.json",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
+      "scope": "11 화면, MON5/CUR7, 후보 미승격, 정확한 관계만",
+      "physical": "OPEN",
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
+    },
+    {
+      "id": "DP2-05",
+      "name": "던전·마을",
+      "source": "DP2-05-DUN-HAM-SCREEN-DATA-TRACE_v0.1.json",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
+      "scope": "12 화면, 4그룹/16 역사 ID, 개별 의미 미복구",
+      "physical": "OPEN",
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
+    },
+    {
+      "id": "DP2-06",
+      "name": "도감·전문/공용 편집",
+      "source": "DP2-06-CODEX-EDITOR-FUNCTION-TRACE_v0.1.json",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
+      "scope": "9 메뉴/19 기능, CSET012 R002, A13 단일 쓰기",
+      "physical": "OPEN",
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
+    },
+    {
+      "id": "DP2-07",
+      "name": "자원 관리자·모드 관리/생성",
+      "source": "DP2-07-RESOURCE-MOD-LOC-DETAIL-CONTRACT_v0.1.json",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
+      "scope": "공식3+보완2 화면, LOC27/MB20/AC20, Scene·가이드; 외부 적용 미검증",
+      "physical": "OPEN",
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
+    },
+    {
+      "id": "DP2-08",
+      "name": "리포트·문서 출력·Save",
+      "source": "DP2-08-REPORT-DOCUMENT-SAVE-CONTRACT_v0.1.json",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
+      "scope": "2 화면/32셀, RPT26/EXP14, 6 템플릿/4형식, 수동 RO Save, 조건부 챌린지",
+      "physical": "OPEN",
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
+    },
+    {
+      "id": "DP2-09",
+      "name": "서비스·DTO·기술 게이트",
+      "source": "DP2-09-10-SERVICE-GATE-AND-EXIT-REGISTER_v0.1.json",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
+      "scope": "20서비스/15DTO/12정책/8영역/11fixture 후보, 기존 40/97, 18 흐름",
+      "physical": "OPEN",
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
+    }
+  ],
+  "stage_status": [
+    [
+      "DP2-01",
+      "STRUCTURE_CHECKED"
+    ],
+    [
+      "DP2-02",
+      "PARTIAL_CANONICAL_TRACE_OPEN; V2_APPROVAL_PENDING"
+    ],
+    [
+      "DP2-03",
+      "DRAFT_REVIEW"
+    ],
+    [
+      "DP2-04",
+      "DRAFT_REVIEW"
+    ],
+    [
+      "DP2-05",
+      "DRAFT_REVIEW"
+    ],
+    [
+      "DP2-06",
+      "DRAFT_REVIEW"
+    ],
+    [
+      "DP2-07",
+      "DRAFT_REVIEW"
+    ],
+    [
+      "DP2-08",
+      "DRAFT_REVIEW"
+    ],
+    [
+      "DP2-09",
+      "LOGICAL_CONTRACT_AND_GATE_REGISTER_DRAFT_COMPLETE"
+    ],
+    [
+      "DP2-10",
+      "EXIT_AUDIT_COMPLETE_IN_SCOPE; FULL_APPROVAL_OPEN"
+    ]
+  ],
+  "technical_gates": [
+    {
+      "id": "A01",
+      "status": "DEFERRED",
+      "risk": "WRITE/IDENTITY",
+      "exit": "isolated authorized Windows copy, handle/ACL/reparse/TOCTOU/locks, failure before/after commit, restore and original hashes",
+      "blocked": "real Workspace mutation/physical output safety only; safe preview remains",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "A02",
+      "status": "COMPLETE_WITH_LIMITATIONS; resource PARTIAL",
+      "risk": "RUNTIME/UI",
+      "exit": "existing 23 lifecycle observations; long workload and bounded memory/handles/VRAM, clean process exit, DPI/IME/keyboard/exception observations",
+      "blocked": "long-session/UI acceptance not whole viewer read",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "A03",
+      "status": "PARTIAL_STATIC; visual UNVERIFIED",
+      "risk": "RUNTIME/RIGHTS",
+      "exit": "authorized exact 2.1.x body/FX/atlas/page/mesh/slot and render/release; static bounds separate from visual",
+      "blocked": "actual runtime/FX compatible editing, no static pass elevation",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "A04",
+      "status": "BLOCKED_MATCHED_SAMPLE_INTAKE",
+      "risk": "LOC2",
+      "exit": "same source/build/pipeline XML + en/ko LOC2, exact IDs/Hash/occurrence/flags, read compare before compiler separate approval; roundtrip and game display",
+      "blocked": "actual conversions/output/blue code fix claims",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "A05",
+      "status": "PARTIAL_OBSERVED_ONLY",
+      "risk": "LOADORDER/PACKAGE",
+      "exit": "same build isolated profile/copy, five comparison groups and four package stages, exact modfiles/metadata/reference, approved external apply+readback/rollback, actual game recognition",
+      "blocked": "actual external settings/load winners and package output",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "A06",
+      "status": "SYNTHETIC_ONLY_ACTUAL_NOT_RUN",
+      "risk": "SAVE/IDENTITY",
+      "exit": "authorized chosen isolated Save slot, manifest/independent SHA, no concurrent writes, actual identity/decode/roster/record coverage, original before/after hashes",
+      "blocked": "real Save/Report/challenge, independent static reports allowed",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "RIGHTS",
+      "status": "OPEN",
+      "risk": "all affected media, libraries and publication",
+      "exit": "version/license/transitive obligations/asset use+distribution, actual rights and compatibility, DEC-DIST approval",
+      "blocked": "affected external execution/reuse/distribution",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    }
+  ],
+  "existing_exceptions": [
+    "FAV-004 numbering gap",
+    "BL-R04 PARTIAL",
+    "BL-R05 82/16",
+    "E03 91/45",
+    "IA15"
+  ],
+  "remaining_handoffs": [
+    "93 registered subset; 16 groups' full canonical leaf coverage and individual dependency mapping remain open.",
+    "Physical Route/UI/DTO/DB/DI/dispatch, non-A06 ReportDataset provenance/producer path, external manager ownership and actual format/rule support remain open.",
+    "Actual independent A01~06 evidence, seven risks and RIGHTS, product acceptance/UAT and distribution approvals separate.",
+    "V2 Tasks separate explicit entry decision and prerequisite/trace review. No V3 start, main merge, product code, Figma or automation changes."
+  ],
+  "guards": [
+    "No new formal REQ/AC/TV IDs or architecture edges.",
+    "35 inline AC + RPT17 unnumbered retained; 18 common AC and 21 TV candidates not product PASS.",
+    "V1 frozen, V2 9/49, V3 latest 10/55 unchanged. Historical source documents unchanged; overlay decision record."
+  ],
+  "new_formal_ids": 0,
+  "new_edges": 0,
+  "product_tests": 0,
+  "correction": {
+    "date": "2026-12-08 KST",
+    "reason": "User clarified 상세 PLAN 3 is separate from PLAN V2. Prior AI incorrectly interpreted V3 prerequisite work as V2 approval. Prior V2 approvals and exit in this record withdrawn; source review evidence retained.",
+    "previous_status": "LOGICAL_DETAIL_PLAN_COMPLETE_WITH_RETAINED_GATES / CANONICAL_TRACE_PARTIAL / TASKS_NOT_AUTHORIZED",
+    "authoritative_scope": "V3 prerequisite reference review only",
+    "historical_commit": "9df30f2a7183ed8bf53b64d3c40a6018be24983a"
+  },
+  "withdrawn_stage_status": [
+    [
+      "DP2-01",
+      "STRUCTURE_CHECKED"
+    ],
+    [
+      "DP2-02",
+      "57_CONDITIONS_AND_E04_DISPOSITION_ADOPTED; CANONICAL_TRACE_PARTIAL"
+    ],
+    [
+      "DP2-03",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-04",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-05",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-06",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-07",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-08",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-09",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-10",
+      "LOGICAL_EXIT_REVIEW_COMPLETE_WITH_RETAINED_GATES; TASKS_NOT_AUTHORIZED"
+    ]
+  ]
+}

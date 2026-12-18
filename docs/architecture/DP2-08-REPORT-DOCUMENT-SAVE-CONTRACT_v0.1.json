@@ -1,0 +1,2712 @@
+{
+  "document_id": "DP2-08",
+  "revision": "v0.1",
+  "date": "2026-12-08 KST",
+  "status": "DOMAIN_DESIGN_DRAFT_COMPLETE_USER_REVIEW_TECH_OPEN",
+  "pins": {
+    "common": {
+      "path": "docs/architecture/DP2-03-SCREEN-NAV-ERR-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "15d0c20756e7d53b9d5a586ef1a88d852539ab9a",
+      "blob": "ee869a44f6d92b54751873a569f84e978891ec7a"
+    },
+    "trace": {
+      "path": "docs/architecture/DP2-02-REQ-AC-TV-TRACE_v0.1.json",
+      "ref": "390a46c153a23baa9e8be3453042ddc0fed48e93",
+      "blob": "aa636c86959ea5e4449f9411f51d6b987cacb2a3"
+    },
+    "moncur": {
+      "path": "docs/architecture/DP2-04-MON-CUR-SCREEN-DATA-TRACE_v0.1.json",
+      "ref": "dc09d09302396e8c222131148a0b82cfc631ac92",
+      "blob": "aca321dc5bef4d90a61a58f46b98fe5e917d87dd"
+    },
+    "world": {
+      "path": "docs/architecture/DP2-05-DUN-HAM-SCREEN-DATA-TRACE_v0.1.json",
+      "ref": "8b2294260e99b4dcf7e2d35add5487c1b8055a0c",
+      "blob": "47c2337ccd64c1bcbced81e46f2303ad3a8da042"
+    },
+    "codex": {
+      "path": "docs/architecture/DP2-06-CODEX-EDITOR-FUNCTION-TRACE_v0.1.json",
+      "ref": "6c5fba73e12fc042ab6240689c3bf0fee75ff7fa",
+      "blob": "01921ee60a44b25d73e6cd28b95b52ac864502ce"
+    },
+    "tools": {
+      "path": "docs/architecture/DP2-07-RESOURCE-MOD-LOC-DETAIL-CONTRACT_v0.1.json",
+      "ref": "d8a5ac9a7b3f417f9cab4fb61ae80c2224b8bad9",
+      "blob": "0c568aafa85efc0a58b3918dd5f3a48e2f3c6d48"
+    }
+  },
+  "source_notion": {
+    "rpt": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+    "cur": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+    "hero": "42dc68f5db4c81b3a187ce361faff101",
+    "mon": "42dc68f5db4c816d8605e7e77286899e",
+    "dun": "42dc68f5db4c81a394f8f7ebbfcf9fde",
+    "ham": "42dc68f5db4c81afb6e6f5174b56d2bf",
+    "cdx": "42dc68f5db4c81a0a97dca474ddbdab3",
+    "common": "42dc68f5db4c81f3860cf3be4f00084f",
+    "tpl": "42dc68f5db4c81b9bb1bc688db1ec339",
+    "data": "42dc68f5db4c818c9922e6511f73c199",
+    "tools": "42dc68f5db4c81ad9704d783ee5acb64",
+    "export": "42dc68f5db4c811a99b9c00e59a3db09",
+    "cl04": "42dc68f5db4c81b08c24f4052520975b",
+    "tech": "42dc68f5db4c81e4b008f6ab8e5740d7",
+    "api": "418c68f5db4c818c96ecf0c0581f5def"
+  },
+  "checks": {
+    "screens": 2,
+    "cells": 32,
+    "classes": {
+      "O": 19,
+      "M": 9,
+      "N": 4
+    },
+    "rpt": 26,
+    "cur": 14,
+    "docs": 7,
+    "templates": 6,
+    "reportTypes": 8,
+    "formats": 4,
+    "scenarios": 68,
+    "classification_changes": 0,
+    "new_formal_ids": 0,
+    "product_tests": 0
+  },
+  "screens": [
+    {
+      "name": "내보내기",
+      "layout": "OUTPUT",
+      "cells": [
+        {
+          "dimension": "검색",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "SortSelector / TableHeader",
+          "slot": null,
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "목록",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordCard / SelectionCard",
+          "slot": null,
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RawPanel",
+          "slot": null,
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Related",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Source",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "LocalizationPanel",
+          "slot": null,
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "N",
+          "decision": "NO_DIRECT_CONTROL",
+          "component": null,
+          "slot": null,
+          "behavior": "직접 책임 아님; 전역 기능/관련 화면 접근 유지",
+          "ac_candidates": [],
+          "tv_prerequisite_candidates": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "N",
+          "decision": "NO_DIRECT_CONTROL",
+          "component": null,
+          "slot": null,
+          "behavior": "직접 책임 아님; 전역 기능/관련 화면 접근 유지",
+          "ac_candidates": [],
+          "tv_prerequisite_candidates": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "N",
+          "decision": "NO_DIRECT_CONTROL",
+          "component": null,
+          "slot": null,
+          "behavior": "직접 책임 아님; 전역 기능/관련 화면 접근 유지",
+          "ac_candidates": [],
+          "tv_prerequisite_candidates": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": "detail.state / 작업 검증 패널",
+          "behavior": "지원·누락·오류·경고·미확인/검증 revision, 해당 검증 서비스 호출",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Export",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ExportAction / Handoff",
+          "slot": "selection.actions 또는 output.panel",
+          "behavior": "A18 PPTX/XLSX/DOCX/TXT; 별도 A17 금지",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "sections": [
+        "출력 범위/형식",
+        "템플릿/프리셋/언어/필드/정렬·그룹",
+        "레이아웃/미리보기",
+        "출력 위치/명칭/검증",
+        "결과/오류/이력"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "리포트",
+      "layout": "REPORT",
+      "cells": [
+        {
+          "dimension": "검색",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "SortSelector / TableHeader",
+          "slot": null,
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "목록",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordCard / SelectionCard",
+          "slot": null,
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Related",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "LocalizationPanel",
+          "slot": null,
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordPinAction",
+          "slot": null,
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "FavoriteAction",
+          "slot": null,
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "N",
+          "decision": "NO_DIRECT_CONTROL",
+          "component": null,
+          "slot": null,
+          "behavior": "직접 책임 아님; 전역 기능/관련 화면 접근 유지",
+          "ac_candidates": [],
+          "tv_prerequisite_candidates": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": "detail.state / 작업 검증 패널",
+          "behavior": "표시 가능한 읽기 진단·근거/지원 상태, 실제 쓰기 또는 게임 검증 승인 아님",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "dimension": "Export",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ExportAction / Handoff",
+          "slot": "selection.actions 또는 output.panel",
+          "behavior": "A18 동일 dataset 전달",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "sections": [
+        "분석 범위/8 용도 프리셋",
+        "콘텐츠/도구 분석",
+        "Save 캠페인",
+        "프로필 비교",
+        "챌린지",
+        "근거/관련 이동",
+        "A18 문서 전달"
+      ],
+      "execution": "NOT_RUN"
+    }
+  ],
+  "reportTypes": [
+    [
+      "공략",
+      "검증된 전략/설명 및 콘텐츠 요약"
+    ],
+    [
+      "상세",
+      "원본/참조·조건·수치·상태 상세"
+    ],
+    [
+      "비교",
+      "동일 지표·범위/기준/조건·차이"
+    ],
+    [
+      "검증",
+      "오류/경고/미확인·근거·담당"
+    ],
+    [
+      "현황",
+      "선택 범위/시점/집계·분모"
+    ],
+    [
+      "관계",
+      "실제 정/역참조 및 흐름"
+    ],
+    [
+      "플레이 분석",
+      "Save 검증 후 캠페인/원정·개체 집계"
+    ],
+    [
+      "챌린지",
+      "조건부 규칙 평가 및 목표 진행"
+    ]
+  ],
+  "formats": [
+    [
+      "PPTX",
+      "카드·이미지·범위·차트/관계·페이지/연속 카드; 페이지 번호"
+    ],
+    [
+      "XLSX",
+      "목록/속성/비교/지표/근거 시트; 숫자·텍스트 타입 보존; 수식 삽입 안전; 물리 페이지 강제 없음"
+    ],
+    [
+      "DOCX",
+      "설명·목차·표·이미지·관계/페이지 분할, 한글"
+    ],
+    [
+      "TXT",
+      "UTF-8, 제목·구분선·텍스트, 이미지/차트/범위/관계의 텍스트 대체; 물리 페이지 없음"
+    ]
+  ],
+  "templates": [
+    {
+      "id": "EXP-HERO-001",
+      "source_page": "42dc68f5db4c81b3a187ce361faff101",
+      "source_rows": [
+        "| 기본 페이지 | 내용 |",
+        "| 1 | 선택 영웅 이미지·기본 정보·역할군·추천 배치·능력치·저항력 |",
+        "| 2 | 전투 스킬·야영 스킬·레벨별 수치·사용 및 대상 범위 |",
+        "| 3 | 무기·방어구·전용 장신구·세트·추천 구성·특수 메커니즘 |",
+        "| 추가 | 파티 조합·전용 이벤트·관련 콘텐츠, 긴 데이터 자동 확장 |",
+        "| 분류 | 표시 항목 |",
+        "| 기본 정보 | 이름·ID·Source·모드·DLC·기본 이름 |",
+        "| 능력치 | Max HP, DMG, Protection, DODGE, SPD, ACC, CRIT, Virtue Chance; 레벨·무기·방어구 단계별, 기본/최종값 구분 |",
+        "| 저항력 | Stun, Debuff, Move, Blight, Disease, Bleed, Deathblow, Trap; 4×2 표현 재사용 |",
+        "| 전투 스킬 | 아이콘·이름·설명·레벨별 수치·사용 1\\~4열·대상 범위·효과·조건·단일/다중/자신/아군/적군/무작위 |",
+        "| 야영 스킬 | 소모량·사용 조건·대상·효과 |",
+        "| 장비 | 무기·방어구·강화 비용·해금/건물 조건 |",
+        "| 장신구 | 전용·공용·세트·장착 조건·효과 |",
+        "| 영웅 구성 | 기본·사용자 가상·Save 기반 구성, 적용/부여 가능 효과 및 기벽·질병·장신구·스킬·장비 |",
+        "| 역할군 | 주력·보조 역할·추천 배치·사용자 태그, 공식/추천/사용자 구분 |",
+        "| 특수 메커니즘 | 형태·태세·자원·단계·발동 조건·제한·상태 변화 |",
+        "| 파티 | 등록된 파티 이름·구성원, 검증된 매칭 |",
+        "| 관련 콘텐츠 | 전용/관련 몬스터·골동품·건물·퀘스트·이벤트·효과 등 근거 있는 링크 |",
+        "| 배경 | 스토리·일지·등록된 배경 만화 |",
+        "| 대사 | 전투·야영·상태·마을·이벤트 등 상황별 문자열 |",
+        "| 리소스 | 선택 스킨·팔레트·애니메이션·FX, 실제 이미지 |",
+        "| 원본 데이터 | ID·파일 경로·Source·변경 이력·검증 상태 |"
+      ],
+      "base_pages": 3,
+      "layout": "PPTX logical pages; DOCX page-layout candidate; XLSX/TXT semantic sections",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-MON-001",
+      "source_page": "42dc68f5db4c816d8605e7e77286899e",
+      "source_rows": [
+        "| 기본 페이지 | 내용 |",
+        "| 1 | 선택 몬스터 이미지·종족·난이도·크기·능력치·저항력·스킬 |",
+        "| 2 | AI 행동·출현 조건·특수 메커니즘·보상 |",
+        "| 추가 | 보스 단계·소환·변신·관련 몬스터·복합 행동, 긴 데이터 자동 확장 |",
+        "| 분류 | 표시 항목 |",
+        "| 기본 정보 | 이름·ID·종족·난이도·Source·크기/점유·DLC |",
+        "| 능력치 | HP·PROT·DODGE·SPD 및 실제 정의된 수치 |",
+        "| 저항력 | 원본에서 확인된 유형 및 값 |",
+        "| 스킬 | 이름·아이콘·수치·효과·사용 위치·대상 위치/유형·조건 |",
+        "| AI | 행동 선택 조건·우선순위·가중치·발동 흐름 |",
+        "| 특수 메커니즘 | 소환·변신·부활·사망·강제 행동 등 확인된 규칙 |",
+        "| 보스 | 단계별 변화·발동 조건·스킬 변화 |",
+        "| 출현 | Dungeon/Region/Encounter·출현 조건 |",
+        "| 몬스터 구성 | 함께 등장하는 몬스터·배치·점유·참조 |",
+        "| 보상 | Loot Table·드롭 조건·수량·원본 가중치 및 검증된 확률 |",
+        "| 관련 콘텐츠 | 영웅·기벽·질병·장신구·아이템·효과 등 근거 있는 참조 |",
+        "| 리소스 | 선택 이미지/스킨·애니메이션·FX |",
+        "| 대사 | 실제 참조된 상황별 문자열 |",
+        "| 원본 데이터 | 파일 경로·ID·Source·변경 이력·검증 상태 |"
+      ],
+      "base_pages": 2,
+      "layout": "PPTX logical pages; DOCX page-layout candidate; XLSX/TXT semantic sections",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-001~014",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "base_pages": null,
+      "layout": "regional heading and regional page numbers, two cards/page default, odd one remaining, long cards split continuation; not fixed count; preserve user example, no exact geometry assumed",
+      "source_rows": [
+        "| EXP-CUR-001 | 지역별 출력 | 상단에 공용 골동품, 폐허 골동품 등 지역 제목 및 지역별 페이지 번호 표시. 카드 내 지역 중복 표기 제외 |",
+        "| EXP-CUR-002 | 출처 및 상태 | 원본, 로컬 모드, 스팀 모드, 커스텀 모드, 편집 결과, 최종 적용 데이터 표시. 출처와 편집/적용 상태는 내부적으로 분리. 모드명, DLC 구분 지원 |",
+        "| EXP-CUR-003 | Data Status 통합 | Override, Modified, Added, Conflict, Load Priority를 한 컴포넌트에서 확인. 정상 덮어쓰기와 충돌 구분 |",
+        "| EXP-CUR-004 | Localization & Dialogue 통합 | 번역 ID, 현재/원본 이름, 번역 상태, 기본 조사 및 아이템 상호작용 대사를 함께 확인 |",
+        "| EXP-CUR-005 | 기본 언어 | 프로그램 설정 언어로 출력 |",
+        "| EXP-CUR-006 | 언어 대체 | 해당 번역 파일이 없으면 영어 출력 |",
+        "| EXP-CUR-007 | 출력물 구분 | 공략형, 상세형, 비교형, 검증형 선택 |",
+        "| EXP-CUR-008 | 기본 템플릿 | 기존 골동품 공략.pptx를 공략형 기본 템플릿으로 지정 |",
+        "| EXP-CUR-009 | 자동 페이지 분할 | 기본 2개 카드 배치, 홀수 종료 및 긴 골동품의 연속 분할 지원 |",
+        "| EXP-CUR-010 | 표시 항목 선택 | 이미지, ID, 유형, 출처, DLC, 통합 상태, 통합 번역/대사, 조사/아이템 결과, 관련 기벽, 상세 효과, 누락/참조 오류, 경로, 버전, 출력일 선택 |",
+        "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+        "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+        "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+        "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋."
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-DUN-001",
+      "source_page": "42dc68f5db4c81a394f8f7ebbfcf9fde",
+      "source_rows": [
+        "| 페이지 | 기본 구성 |",
+        "| 1 | 던전 이미지·기본 정보·해금 조건·지역 및 방·복도 구조 |",
+        "| 2 | 출현 몬스터·골동품·Encounter·Mash·Battle 구성 |",
+        "| 3 | 퀘스트·보스·목표·특수 조건·보상 |",
+        "| 추가 | 복합 던전·보스 단계·상세 출현 규칙 |",
+        "| 분류 | 표시 항목 |",
+        "| 기본 정보 | 이름·ID·출처·난이도·지역 |",
+        "| 던전 구조 | 방·복도·Interior·고정 구조 |",
+        "| 몬스터 | 종족·크기·출현 조건·배치 |",
+        "| 골동품 | 출현 조건·상호작용 참조 |",
+        "| Encounter | 전투 구성·슬롯·가중치·조건 |",
+        "| Mash/Battle | 출현 조합·참조·전투 구성 |",
+        "| 퀘스트 | Quest Window·목표·조건·해금 |",
+        "| 보스 | 출현 조건·관련 퀘스트·특수 행동 |",
+        "| 보상 | 완료 보상·Encounter 고유 보상·Loot |",
+        "| 리소스 | 배경·이미지·FX·환경 데이터 |",
+        "| Localization | 이름·설명·관련 문자열 |",
+        "| 원본 데이터 | 실제 파일·참조 관계·검증 상태 |"
+      ],
+      "base_pages": 3,
+      "layout": "PPTX logical pages; DOCX page-layout candidate; XLSX/TXT semantic sections",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-HAM-001",
+      "source_page": "42dc68f5db4c81afb6e6f5174b56d2bf",
+      "source_rows": [
+        "| 페이지 | 기본 구성 |",
+        "| 1 | 마을 전체 모습·건물 배치·시설 종류·기능 |",
+        "| 2 | 건물별 강화 단계·비용·해금 조건·효과 |",
+        "| 3 | District·Estate·Town Event·특수 조건·보상 |",
+        "| 추가 | 개별 건물 상세 및 복합 이벤트 |",
+        "| 분류 | 표시 항목 |",
+        "| 마을 | 배경·구성·건물 목록 |",
+        "| 건물 | 이미지·기능·위치·크기 |",
+        "| 시설 | 이용 조건·대상·효과 |",
+        "| 강화 | 단계·자원 비용·선행 조건 |",
+        "| District | 건설 조건·비용·적용 효과 |",
+        "| Estate | 확인된 영지 관련 데이터 |",
+        "| Town Event | 발동 조건·대상·효과·보상 |",
+        "| 대사 | 일반·대기·기벽·시설·이벤트 대사 |",
+        "| 관련 콘텐츠 | 영웅·기벽·질병·아이템·효과 |",
+        "| 리소스 | 배경·시설·이미지·애니메이션·FX |",
+        "| 원본 데이터 | 출처·ID·실제 파일·검증 상태 |"
+      ],
+      "base_pages": 3,
+      "layout": "PPTX logical pages; DOCX page-layout candidate; XLSX/TXT semantic sections",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CDX-001",
+      "source_page": "42dc68f5db4c81a0a97dca474ddbdab3",
+      "source_rows": [
+        "| 상세 기능형 7개 | 기본 표시 항목 |",
+        "| 기벽 / 질병 | 효과·획득·제거·치료·상호배제·강제 상호작용 |",
+        "| 버프 / 디버프 | 대상·Stat·수치·발동 조건·중첩·지속·제거 |",
+        "| 장신구 | 이미지·수치·전용 영웅·세트·장착 조건·획득 |",
+        "| 아이템 / 자원 | 이미지·가격·스택·사용 조건·획득·효과 |",
+        "| 효과 / 효과검색기 | 발동 조건·대상·수치·결과·역참조 |",
+        "| 영웅의 기상 / 절망 | 발동 조건·특수 행동·효과·대사·종료 |",
+        "| 일지 | 이미지·본문·순서·시리즈·관련 콘텐츠 |",
+        "| 원본 데이터 조회 11개 | 기본 표시 항목 |",
+        "| 미분류 데이터 | 파일·유형·원본 내용·지원 수준 |",
+        "| 능력치 | Stat ID·수치·관련 효과 |",
+        "| 스킬 | 아이콘·레벨·사용 및 대상 범위·조건 |",
+        "| 상태 | 발동·유지·종료·효과 |",
+        "| 보상 테이블 | 아이템·수량·가중치·조건·역참조 |",
+        "| 대사 | 발화 주체·상황·문자열·조건 |",
+        "| 나레이션 | 문자열·발동 상황·음성 참조 |",
+        "| 사운드 | 파일 정보·ID·참조·지원 상태 |",
+        "| 영상 | 파일 정보·ID·관련 콘텐츠 |",
+        "| 시각효과 | FX·애니메이션·리소스·발동 참조 |",
+        "| 게임규칙 | 원본 규칙·적용 범위·관련 데이터 |",
+        "| 데이터 형태 | 기본 배치 |",
+        "| 기벽·질병·장신구·아이템 | 짧은 콘텐츠 2카드/페이지 |",
+        "| 스킬·버프·효과·상태 | 상세 카드 또는 표 |",
+        "| 일지·대사·나레이션 | 본문 및 문자열 목록 |",
+        "| 능력치·보상·게임규칙 | 데이터 테이블 |",
+        "| 사운드·영상·FX | 리소스 목록·확인 이미지·참조 정보 |",
+        "| 인벤토리 | 배치 이미지·슬롯·속성표 |",
+        "| 복잡한 관계 | 개별 페이지·관계 구조도 |"
+      ],
+      "base_pages": null,
+      "layout": "PPTX logical pages; DOCX page-layout candidate; XLSX/TXT semantic sections",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "trace": {
+    "rpt": [
+      {
+        "id": "RPT-01",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-01 | 세이브 관리 | 경로/프로필 → 탐색·읽기·수동 갱신 → 프로필 및 분석 시점 | P0 |",
+        "prior_source_row": "| RPT-01 | 세이브 관리 | 경로/프로필 → 탐색·읽기·수동 갱신 → 프로필 및 분석 시점 | P0 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-01\\~02 | 정상/손상/변경 중/권한 오류 프로필 구분; 분석 전후 원본 해시 동일 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "정상/손상/변경 중/권한 오류 프로필",
+          "expected": "선택 경로·프로필·분석 시점 및 실패 상태 구분, 전후 SHA 동일",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P0",
+        "local_design": {
+          "name": "Save 선택·수동 갱신",
+          "input": "프로필/캠페인/파일 출처·fingerprint/읽기 시점",
+          "calculation": "일관된 격리 읽기; 파일 전후 해시/변경 중/권한·손상·미지원 구분",
+          "guard": "자동 수집 없음; 안전한 읽기 불가 시 분석 안 함"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-02",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-02 | 종합 현황 | 세이브 → 주차·난이도·인원·원정·사망 집계 → 요약 | P0 |",
+        "prior_source_row": "| RPT-02 | 종합 현황 | 세이브 → 주차·난이도·인원·원정·사망 집계 → 요약 | P0 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-01\\~02 | 정상/손상/변경 중/권한 오류 프로필 구분; 분석 전후 원본 해시 동일 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "주차·난이도·인원·원정·사망이 알려진 Save 및 누락",
+          "expected": "확인값 집계 일치, 누락을 0으로 치환 금지",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P0",
+        "local_design": {
+          "name": "종합 현황",
+          "input": "주차·난이도·현재 인원·원정·사망",
+          "calculation": "현재 roster와 보존 기록 집계 분리; 기록 범위 명시",
+          "guard": "전체 이력 부재는 0 아님"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-03",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-03 | 건물 | 건물 상태/정의 → 업그레이드 단계·완료율 → 건물별 현황 | P0 |",
+        "prior_source_row": "| RPT-03 | 건물 | 건물 상태/정의 → 업그레이드 단계·완료율 → 건물별 현황 | P0 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-03\\~04, 11\\~12 | 알려진 테스트 세이브에서 단계·해금·목표 정확; 분모 불명 시 퍼센트 미표시 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "건물별 단계/적용 단계 및 분모 불명",
+          "expected": "완료율 분모 일치, 불명 비율 미표시",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P0",
+        "local_design": {
+          "name": "건물 강화",
+          "input": "건물/강화별 완료 단계·적용 가능 총 단계",
+          "calculation": "완료 단계/확인된 적용 가능 단계 ×100; 분모 확정·양수일 때",
+          "guard": "단계·잠금·미지원 별도; 모드 추가 적용 범위 미확인 금지"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-04",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-04 | 구역 건물 | 건설 상태/정의 → 건설·미건설·해금 구분 → 현황 | P0 |",
+        "prior_source_row": "| RPT-04 | 구역 건물 | 건설 상태/정의 → 건설·미건설·해금 구분 → 현황 | P0 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-03\\~04, 11\\~12 | 알려진 테스트 세이브에서 단계·해금·목표 정확; 분모 불명 시 퍼센트 미표시 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "건설/미건설/잠금 구역 및 정의 누락",
+          "expected": "건설·해금 상태 구분, 분모 불명 유지",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P0",
+        "local_design": {
+          "name": "구역 건물",
+          "input": "건설/미건설/잠금·적용 가능 수",
+          "calculation": "건설 수/확인된 적용 가능 건물 수 ×100",
+          "guard": "해금과 건설 구분; 분모 미확인 미표시"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-05",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-05 | 영웅 현황 | roster → 직업·레벨·생존 집계 → 목록 | P0 |",
+        "prior_source_row": "| RPT-05 | 영웅 현황 | roster → 직업·레벨·생존 집계 → 목록 | P0 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-05\\~08 | 동명 영웅 GUID 구분; 출전 슬롯 합계와 로그 일치; 장비/스킬 상세 일치 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "동명 다른 GUID, 직업·레벨·생존 상태",
+          "expected": "개체 구분, roster 집계 일치",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P0",
+        "local_design": {
+          "name": "영웅 현황",
+          "input": "캠페인 ID+GUID, class ID, 레벨/생존/현재 보유",
+          "calculation": "검증된 개체 identity별 집계; 클래스와 개체 구분",
+          "guard": "동명 병합 금지; GUID 누락/충돌/재시작 검증 불가"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-06",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-06 | 영웅 출전 | 원정 종료 로그 → GUID/직업 집계 → 횟수·비율 | P0 |",
+        "prior_source_row": "| RPT-06 | 영웅 출전 | 원정 종료 로그 → GUID/직업 집계 → 횟수·비율 | P0 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-05\\~08 | 동명 영웅 GUID 구분; 출전 슬롯 합계와 로그 일치; 장비/스킬 상세 일치 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "반복 출전/종료 로그 중복·누락",
+          "expected": "검증된 이벤트 단위 중복 제거, 슬롯/분모 일치",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P0",
+        "local_design": {
+          "name": "영웅 출전",
+          "input": "원정 종료 기록 ID·참여 GUID/직업",
+          "calculation": "검증된 원정 ID+참여 단위 중복 제거; 횟수, 분모/범위 명시한 비율",
+          "guard": "출전 슬롯과 원정 수 혼용 금지; 미기록 분리"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-07",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-07 | 영웅 업그레이드 | 개체별 장비·스킬 → 무기/방어구/전투·캠핑 스킬 해금 및 단계 → 상세·대표 요약 | P0 |",
+        "prior_source_row": "| RPT-07 | 영웅 업그레이드 | 개체별 장비·스킬 → 무기/방어구/전투·캠핑 스킬 해금 및 단계 → 상세·대표 요약 | P0 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-05\\~08 | 동명 영웅 GUID 구분; 출전 슬롯 합계와 로그 일치; 장비/스킬 상세 일치 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "무기/방어구/전투·캠핑 스킬 단계 및 미해금",
+          "expected": "해금과 단계 구분, 개체별 원문 및 요약 일치",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P0",
+        "local_design": {
+          "name": "영웅 업그레이드",
+          "input": "개체별 무기/방어구/전투·야영 스킬 단계·해금",
+          "calculation": "실제 단계와 적용 가능한 전체 단계 확인; 대표 요약의 집계 규칙 표시",
+          "guard": "가상 Build·기본 정의·실제 Save 별도"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-08",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-08 | 영웅 상태 | 현재 기벽·질병·스트레스 → ID 연결 → 상태 | P1 |",
+        "prior_source_row": "| RPT-08 | 영웅 상태 | 현재 기벽·질병·스트레스 → ID 연결 → 상태 | P1 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-05\\~08 | 동명 영웅 GUID 구분; 출전 슬롯 합계와 로그 일치; 장비/스킬 상세 일치 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "현재 기벽·질병·스트레스, 미해결 ID",
+          "expected": "개체 상태/ID 정확, 미해결 보존",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P1",
+        "local_design": {
+          "name": "영웅 상태",
+          "input": "현재 기벽/질병/스트레스·관련 ID",
+          "calculation": "정확한 Source/ID 연결 및 실제 값",
+          "guard": "현재 상태를 전체 이력으로 해석 금지"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-09",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-09 | 원정 기록 | 보존 로그 → 결과·참여자 집계 → 성공/실패/포기/미확인 | P0 |",
+        "prior_source_row": "| RPT-09 | 원정 기록 | 보존 로그 → 결과·참여자 집계 → 성공/실패/포기/미확인 | P0 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-09\\~10, 13 | 중복 로그 제거; 결과 미확인과 사망/해고 구분; 누락 기록 추정 금지 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "성공/실패/포기/미확인 및 중복 원정",
+          "expected": "결과별 집계, 참여자 근거, 누락 추정 금지",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P0",
+        "local_design": {
+          "name": "원정 기록",
+          "input": "검증된 이벤트 ID, 주차·결과·참여자",
+          "calculation": "성공/실패/포기/미확인 별도; 중복 제거 근거 표시",
+          "guard": "미기록 원정 추정 금지"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-10",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-10 | 파티 분석 | 원정 파티 → 조합·동반 출전 집계 → 순위 | P1 |",
+        "prior_source_row": "| RPT-10 | 파티 분석 | 원정 파티 → 조합·동반 출전 집계 → 순위 | P1 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-09\\~10, 13 | 중복 로그 제거; 결과 미확인과 사망/해고 구분; 누락 기록 추정 금지 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "반복 동반 출전과 불완전 파티 로그",
+          "expected": "확인된 조합/횟수/순위 집계, 미확인 분리",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P1",
+        "local_design": {
+          "name": "파티 분석",
+          "input": "원정별 참여 GUID/클래스·배치(확인 값)",
+          "calculation": "동반 출전/조합 수, 분모·순위 동률 표시 후보",
+          "guard": "순서/배치 미확인 시 조합만; 최적 파티 단정 금지"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-11",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-11 | 던전 진행도 | 지역·퀘스트·보스 상태 → 해금/완료 구분 → 지역별 진행 | P0 |",
+        "prior_source_row": "| RPT-11 | 던전 진행도 | 지역·퀘스트·보스 상태 → 해금/완료 구분 → 지역별 진행 | P0 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-03\\~04, 11\\~12 | 알려진 테스트 세이브에서 단계·해금·목표 정확; 분모 불명 시 퍼센트 미표시 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "지역·퀘스트·보스 해금/완료, 분모 불명",
+          "expected": "해금/완료 분리, 확인 목표만 집계",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P0",
+        "local_design": {
+          "name": "던전 진행도",
+          "input": "지역/목표/보스/퀘스트 해금·완료",
+          "calculation": "완료 목표/확인된 적용 가능 목표 ×100; 조건 명시",
+          "guard": "단일 전체 퍼센트는 공식 목표 및 분모 확인 전 금지"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-12",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-12 | 회차 진행도 | 프로필·주차·이벤트 → 캠페인 목표 및 기록 → 타임라인 | P0 |",
+        "prior_source_row": "| RPT-12 | 회차 진행도 | 프로필·주차·이벤트 → 캠페인 목표 및 기록 → 타임라인 | P0 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-03\\~04, 11\\~12 | 알려진 테스트 세이브에서 단계·해금·목표 정확; 분모 불명 시 퍼센트 미표시 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "주차·이벤트·캠페인 목표와 기록 단절",
+          "expected": "확인 순서·시점 표시, 공백 보존",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P0",
+        "local_design": {
+          "name": "회차 진행도",
+          "input": "프로필/주차/보존 이벤트·목표",
+          "calculation": "확인 사건 순서 및 기록 범위 타임라인",
+          "guard": "빈 주차의 사건 추정 금지"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-13",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-13 | 사망자 | 사망 기록 → 개체·직업·레벨·원인·주차 집계 → 손실 통계 | P0 |",
+        "prior_source_row": "| RPT-13 | 사망자 | 사망 기록 → 개체·직업·레벨·원인·주차 집계 → 손실 통계 | P0 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-09\\~10, 13 | 중복 로그 제거; 결과 미확인과 사망/해고 구분; 누락 기록 추정 금지 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "사망·해고·이탈 및 원인 불명",
+          "expected": "사망 통계 분리, GUID/직업/레벨/원인/주차 근거",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P0",
+        "local_design": {
+          "name": "사망자",
+          "input": "사망/해고/기타 이탈·GUID·직업·원인/주차",
+          "calculation": "사망 확인 기록만 집계; 사망률 분모 확인 시",
+          "guard": "해고와 사망 분리; 원인·시점 미기록 표시"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-14",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-14 | 경제 | 현재 자원 → 유형별 집계 → 보유량 | P1 |",
+        "prior_source_row": "| RPT-14 | 경제 | 현재 자원 → 유형별 집계 → 보유량 | P1 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-14\\~16 | 현재 자원/장신구/모드 참조 일치; 미해결 ID 보존 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "현재 자원 유형/수량 및 미지원 유형",
+          "expected": "현재 보유량 일치, 과거 취득량 추정 금지",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P1",
+        "local_design": {
+          "name": "경제",
+          "input": "현재 자원 종류·수량/단위",
+          "calculation": "확인된 보유량, 실제 0 구분",
+          "guard": "누적 수익/지출 미기록 추정 금지"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-15",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-15 | 장신구 | 보유/장착 기록 → ID 연결 → 수집 현황 | P1 |",
+        "prior_source_row": "| RPT-15 | 장신구 | 보유/장착 기록 → ID 연결 → 수집 현황 | P1 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-14\\~16 | 현재 자원/장신구/모드 참조 일치; 미해결 ID 보존 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "보유/장착 및 미해결 장신구 ID",
+          "expected": "보유와 장착 구분, 미해결 유지",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P1",
+        "local_design": {
+          "name": "장신구",
+          "input": "보유·장착 ID/수량·관련 출처",
+          "calculation": "소유/장착 별도 상태, 중복 집계 방지",
+          "guard": "미해결 ID 보존; 전체 수집률 분모 확인 필요"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-16",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-16 | 모드 | 세이브의 모드 참조 → 출처 연결 → 확인된 모드 목록 | P1 |",
+        "prior_source_row": "| RPT-16 | 모드 | 세이브의 모드 참조 → 출처 연결 → 확인된 모드 목록 | P1 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-14\\~16 | 현재 자원/장신구/모드 참조 일치; 미해결 ID 보존 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "Save 모드 참조와 출처 후보/누락",
+          "expected": "확인 모드와 미확인 참조 분리, 실제 순서 단정 금지",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P1",
+        "local_design": {
+          "name": "모드",
+          "input": "Save 모드 참조/기록 순서 vs 현재 설치",
+          "calculation": "확인된 참조·버전·순서·누락",
+          "guard": "현재 설치를 과거 Save 적용으로 단정 금지"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-17",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-17 | 프로필 비교 | 사용자 보유 Save 2개 이상 → 기준 Save 선택·동일 지표/비교 조건·기록 범위 검증 → 차이 및 비교 불가 표시 (CL-04; 기술 검증 조건) | P2 |",
+        "prior_source_row": "| RPT-17 | 프로필 비교 | 사용자 보유 Save 2개 이상 → 기준 Save 선택·동일 지표/비교 조건·기록 범위 검증 → 차이 및 비교 불가 표시 (CL-04; 기술 검증 조건) | P2 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_INDIVIDUAL_UNNUMBERED_AC",
+          "row": "| RPT-17 | 비교 조건 및 불가 항목 명시 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "PRESERVE_EXISTING_UNNUMBERED_AC_WITH_DETAIL",
+        "fixture_design": {
+          "input": "Save 3개, 기준 선택, 다른 난이도/모드/분모",
+          "expected": "비교 가능 지표만 차이, 시점/범위/분모/근거 및 비교 불가 표시",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "실제 DSON/기록·분모·집계 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P2",
+        "local_design": {
+          "name": "프로필 비교",
+          "input": "사용자 보유 Save >=2; 기준 1개/대상 N-1",
+          "calculation": "지표별 캠페인/난이도/모드/주차/단위/분모/기록범위/규칙 comparability; 동일 지표만 차이",
+          "guard": "다른 조건은 표시; 비교 불가이면 차이 없음(미산출), 자동 스냅샷 금지"
+        },
+        "gate": "SAVE_READ_TECH_VERIFY_REQUIRED"
+      },
+      {
+        "id": "RPT-18",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-18 | 내보내기 | 선택 범위 → 기존 Export 서비스 → 보고서 | P1 |",
+        "prior_source_row": "| RPT-18 | 내보내기 | 선택 범위 → 기존 Export 서비스 → 보고서 | P1 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15",
+          "AC-G13",
+          "COM-AC11"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-18, 25 | 화면 집계와 출력 일치; 필터·근거·누락 표시; 실패 안내 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "선택 범위/필터/근거/누락 및 출력 실패",
+          "expected": "화면 집계와 문서 일치, 원본 불변, 실패 시 정상 출력 보호",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "문서 renderer·실패 보호",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P1",
+        "local_design": {
+          "name": "내보내기",
+          "input": "선택 ReportDataset/revision/template",
+          "calculation": "A18 공통 projection/renderer, 동일 집계",
+          "guard": "파일 안전성/민감값 제외; 게임 Export와 별도"
+        },
+        "gate": "A18_RENDER_AND_SAVE_VERIFIED_INPUT"
+      },
+      {
+        "id": "RPT-19",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-19 | 챌린지 프리셋 | 프리셋 선택 → 규칙 로드 → 적용 규칙 | P1 |",
+        "prior_source_row": "| RPT-19 | 챌린지 프리셋 | 프리셋 선택 → 규칙 로드 → 적용 규칙 | P1 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "출처·버전 있는 프리셋과 변형",
+          "expected": "선택 규칙/범위/버전 로드, 변형 구분",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "챌린지 원문/실제 규칙·기록·프리셋/출력 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P1",
+        "local_design": {
+          "name": "챌린지 프리셋",
+          "input": "버전·출처·규칙·평가 범위",
+          "calculation": "선택·복사·수정 및 버전 보존",
+          "guard": "공식 규칙 단정 금지, 검증된 조건만 평가"
+        },
+        "gate": "CONDITIONAL_V2_RULE_AND_DATA_VERIFICATION"
+      },
+      {
+        "id": "RPT-20",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-20 | 다크런 | 세이브/로그·규칙 → 확인 가능한 조건 평가 → 결과 | P1 |",
+        "prior_source_row": "| RPT-20 | 다크런 | 세이브/로그·규칙 → 확인 가능한 조건 평가 → 결과 | P1 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "다크런 검증된 규칙, 위반 증거 및 기록 부족",
+          "expected": "확인 조건만 평가, 충족/위반/검증 불가/N/A",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "챌린지 원문/실제 규칙·기록·프리셋/출력 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P1",
+        "local_design": {
+          "name": "다크런",
+          "input": "선택 변형 규칙/횃불 등 실제 데이터",
+          "calculation": "rule scope 및 evidence별 평가",
+          "guard": "현재 상태만으로 전체 기간 준수 판정 금지"
+        },
+        "gate": "CONDITIONAL_V2_RULE_AND_DATA_VERIFICATION"
+      },
+      {
+        "id": "RPT-21",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-21 | 하이랜더 | 세이브/로그·규칙 → 직업별 제한 평가 → 결과 | P1 |",
+        "prior_source_row": "| RPT-21 | 하이랜더 | 세이브/로그·규칙 → 직업별 제한 평가 → 결과 | P1 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "하이랜더 확인된 직업 제한·기간 기록 부족",
+          "expected": "직업 제한 평가, 현재 충족과 전 기간 준수 분리",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "챌린지 원문/실제 규칙·기록·프리셋/출력 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P1",
+        "local_design": {
+          "name": "하이랜더",
+          "input": "선택 변형·class ID/GUID/고용/출전 등 확인된 조건",
+          "calculation": "조건별 판정, roster와 이력 분리",
+          "guard": "커뮤니티 변형 미확인 시 검증 불가"
+        },
+        "gate": "CONDITIONAL_V2_RULE_AND_DATA_VERIFICATION"
+      },
+      {
+        "id": "RPT-22",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-22 | 사용자 정의 챌린지 | 규칙·목표 입력 → 검증 → 프리셋 | P2 |",
+        "prior_source_row": "| RPT-22 | 사용자 정의 챌린지 | 규칙·목표 입력 → 검증 → 프리셋 | P2 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "사용자 규칙/목표와 잘못된 입력",
+          "expected": "검증 가능한 버전 프리셋, 잘못된 규칙 거부",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "챌린지 원문/실제 규칙·기록·프리셋/출력 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P2",
+        "local_design": {
+          "name": "사용자 정의 챌린지",
+          "input": "조합된 규칙/목표/타입/범위",
+          "calculation": "검증된 규칙 표현만, 상충 조건/지원 상태 표시",
+          "guard": "임의 코드/매크로/게임 변경 금지"
+        },
+        "gate": "CONDITIONAL_V2_RULE_AND_DATA_VERIFICATION"
+      },
+      {
+        "id": "RPT-23",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-23 | 규칙 검증 | 규칙·근거 → 평가 → 충족/위반/검증 불가 | P1 |",
+        "prior_source_row": "| RPT-23 | 규칙 검증 | 규칙·근거 → 평가 → 충족/위반/검증 불가 | P1 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "충족/위반/증거 부족/해당 없음 표본",
+          "expected": "네 결과 구분, 전체 기간 증거 없으면 인증 금지",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "챌린지 원문/실제 규칙·기록·프리셋/출력 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P1",
+        "local_design": {
+          "name": "규칙 검증",
+          "input": "rule version, evidence, scope",
+          "calculation": "충족/위반/검증 불가/해당 없음; 현재/전체 기간 별도",
+          "guard": "증거 부족으로 PASS 금지"
+        },
+        "gate": "CONDITIONAL_V2_RULE_AND_DATA_VERIFICATION"
+      },
+      {
+        "id": "RPT-24",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-24 | 목표 진행도 | 목표·현재 상태 → 달성 판단 → 진행 중/달성/검증 불가 | P1 |",
+        "prior_source_row": "| RPT-24 | 목표 진행도 | 목표·현재 상태 → 달성 판단 → 진행 중/달성/검증 불가 | P1 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "진행 중/달성/검증 불가 목표 및 규칙 위반",
+          "expected": "진행과 준수 독립 표시",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09"
+        ],
+        "domain_verification_gap": "챌린지 원문/실제 규칙·기록·프리셋/출력 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P1",
+        "local_design": {
+          "name": "목표 진행도",
+          "input": "목표 정의/현재 근거/분모",
+          "calculation": "진행 중/달성/검증 불가; 진행율은 검증된 분모만",
+          "guard": "목표 달성과 규칙 준수 독립"
+        },
+        "gate": "CONDITIONAL_V2_RULE_AND_DATA_VERIFICATION"
+      },
+      {
+        "id": "RPT-25",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-25 | 챌린지 내보내기 | 규칙·결과·근거 → Export → 보고서 | P2 |",
+        "prior_source_row": "| RPT-25 | 챌린지 내보내기 | 규칙·결과·근거 → Export → 보고서 | P2 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15",
+          "AC-G13",
+          "COM-AC11"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-18, 25 | 화면 집계와 출력 일치; 필터·근거·누락 표시; 실패 안내 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "선택 규칙/결과/근거 및 출력 실패",
+          "expected": "Report 집계 일치, 버전/누락 포함, 실패 안내",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D09",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "챌린지 원문/실제 규칙·기록·프리셋/출력 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P2",
+        "local_design": {
+          "name": "챌린지 내보내기",
+          "input": "프리셋/규칙 결과·증거·기간",
+          "calculation": "A18 보고서와 동일 집계·미확인",
+          "guard": "문서 생성이 챌린지 성공 증거 아님"
+        },
+        "gate": "CONDITIONAL_V2_RULE_AND_DATA_VERIFICATION"
+      },
+      {
+        "id": "RPT-26",
+        "revision": "R001",
+        "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+        "source_row": "| RPT-26 | 프리셋 Import/Export | 버전 있는 규칙 파일 → 스키마 검증 → 프리셋 공유 | P2 |",
+        "prior_source_row": "| RPT-26 | 프리셋 Import/Export | 버전 있는 규칙 파일 → 스키마 검증 → 프리셋 공유 | P2 |",
+        "existing_ac_refs": [
+          "AC-G01",
+          "AC-G15"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_GROUP_AC",
+          "row": "| RPT-19\\~24, 26 | 규칙 버전 유지; 충족/위반/증거 부족 테스트; 잘못된 프리셋 거부; 원본 변경 없음 |",
+          "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe"
+        },
+        "disposition": "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED",
+        "fixture_design": {
+          "input": "버전 있는 규칙 파일, 잘못된 schema, 복사 수정",
+          "expected": "버전·스키마 검사, 불량 거부, 기존 프리셋 보호",
+          "negative": "원본/Save 불변, 증거 부족/미지원 분리",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D03",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "챌린지 원문/실제 규칙·기록·프리셋/출력 검증",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "priority": "P2",
+        "local_design": {
+          "name": "프리셋 Import/Export",
+          "input": "버전 있는 규칙 데이터 파일",
+          "calculation": "스키마/버전/규칙 표현·참조 검사; 원본 유지",
+          "guard": "실행 코드 금지, 잘못된 입력 거부; 문서/Custom Mod와 별도"
+        },
+        "gate": "CONDITIONAL_V2_RULE_AND_DATA_VERIFICATION"
+      }
+    ],
+    "cur": [
+      {
+        "id": "EXP-CUR-001",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "| EXP-CUR-001 | 지역별 출력 | 상단에 공용 골동품, 폐허 골동품 등 지역 제목 및 지역별 페이지 번호 표시. 카드 내 지역 중복 표기 제외 |",
+        "prior_source_row": "| EXP-CUR-001 | 지역별 출력 | 상단에 공용 골동품, 폐허 골동품 등 지역 제목 및 지역별 페이지 번호 표시. 카드 내 지역 중복 표기 제외 |",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "| EXP-CUR-001 | 지역별 출력 | 상단에 공용 골동품, 폐허 골동품 등 지역 제목 및 지역별 페이지 번호 표시. 카드 내 지역 중복 표기 제외 |",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "공용/서로 다른 지역 및 다중 페이지",
+          "expected": "지역 제목·지역별 페이지 번호, 카드 내 중복 지역 없음",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-002",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "| EXP-CUR-002 | 출처 및 상태 | 원본, 로컬 모드, 스팀 모드, 커스텀 모드, 편집 결과, 최종 적용 데이터 표시. 출처와 편집/적용 상태는 내부적으로 분리. 모드명, DLC 구분 지원 |",
+        "prior_source_row": "| EXP-CUR-002 | 출처 및 상태 | 원본, 로컬 모드, 스팀 모드, 커스텀 모드, 편집 결과, 최종 적용 데이터 표시. 출처와 편집/적용 상태는 내부적으로 분리. 모드명, DLC 구분 지원 |",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "| EXP-CUR-002 | 출처 및 상태 | 원본, 로컬 모드, 스팀 모드, 커스텀 모드, 편집 결과, 최종 적용 데이터 표시. 출처와 편집/적용 상태는 내부적으로 분리. 모드명, DLC 구분 지원 |",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "동일 ID 복수 출처/Workspace/실제 적용 확인 및 미확인",
+          "expected": "Source와 변경·적용 상태 분리, 모드명/DLC 표시, 미확인 실제 적용 추정 금지",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D04",
+          "TV-D09",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-003",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "| EXP-CUR-003 | Data Status 통합 | Override, Modified, Added, Conflict, Load Priority를 한 컴포넌트에서 확인. 정상 덮어쓰기와 충돌 구분 |",
+        "prior_source_row": "| EXP-CUR-003 | Data Status 통합 | Override, Modified, Added, Conflict, Load Priority를 한 컴포넌트에서 확인. 정상 덮어쓰기와 충돌 구분 |",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "| EXP-CUR-003 | Data Status 통합 | Override, Modified, Added, Conflict, Load Priority를 한 컴포넌트에서 확인. 정상 덮어쓰기와 충돌 구분 |",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "Override·Modified·Added·Conflict 및 순서 미확인",
+          "expected": "통합 상태, 정상 덮어쓰기와 충돌 구분, 순서 추정 금지",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D04",
+          "TV-D09",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-004",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "| EXP-CUR-004 | Localization & Dialogue 통합 | 번역 ID, 현재/원본 이름, 번역 상태, 기본 조사 및 아이템 상호작용 대사를 함께 확인 |",
+        "prior_source_row": "| EXP-CUR-004 | Localization & Dialogue 통합 | 번역 ID, 현재/원본 이름, 번역 상태, 기본 조사 및 아이템 상호작용 대사를 함께 확인 |",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "| EXP-CUR-004 | Localization & Dialogue 통합 | 번역 ID, 현재/원본 이름, 번역 상태, 기본 조사 및 아이템 상호작용 대사를 함께 확인 |",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "기본 조사·Item 대사·번역 누락",
+          "expected": "번역 ID·현재/원본 이름·번역 상태 및 대사 연결",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D06",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-005",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "| EXP-CUR-005 | 기본 언어 | 프로그램 설정 언어로 출력 |",
+        "prior_source_row": "| EXP-CUR-005 | 기본 언어 | 프로그램 설정 언어로 출력 |",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "| EXP-CUR-005 | 기본 언어 | 프로그램 설정 언어로 출력 |",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "프로그램 언어 설정 변경",
+          "expected": "별도 언어 지정 없으면 프로그램 설정 언어 출력",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D06",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-006",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "| EXP-CUR-006 | 언어 대체 | 해당 번역 파일이 없으면 영어 출력 |",
+        "prior_source_row": "| EXP-CUR-006 | 언어 대체 | 해당 번역 파일이 없으면 영어 출력 |",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "| EXP-CUR-006 | 언어 대체 | 해당 번역 파일이 없으면 영어 출력 |",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "번역 파일 없음, 영어 있음",
+          "expected": "영어 대체, 원문/상태 유지",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D06",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-007",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "| EXP-CUR-007 | 출력물 구분 | 공략형, 상세형, 비교형, 검증형 선택 |",
+        "prior_source_row": "| EXP-CUR-007 | 출력물 구분 | 공략형, 상세형, 비교형, 검증형 선택 |",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "| EXP-CUR-007 | 출력물 구분 | 공략형, 상세형, 비교형, 검증형 선택 |",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "동일 선택 데이터와 4종 유형",
+          "expected": "공략/상세/비교/검증 선택 가능, 동일 데이터 근거",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-008",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "| EXP-CUR-008 | 기본 템플릿 | 기존 골동품 공략.pptx를 공략형 기본 템플릿으로 지정 |",
+        "prior_source_row": "| EXP-CUR-008 | 기본 템플릿 | 기존 골동품 공략.pptx를 공략형 기본 템플릿으로 지정 |",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "| EXP-CUR-008 | 기본 템플릿 | 기존 골동품 공략.pptx를 공략형 기본 템플릿으로 지정 |",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "기존 승인 골동품 공략 PPTX 식별 자료",
+          "expected": "공략형 기본 템플릿 지정, 실제 파일 미확보 시 검증 대기",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "PPT_EXAMPLE_PROVIDED_ACTUAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "id": "EXP-CUR-009",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "| EXP-CUR-009 | 자동 페이지 분할 | 기본 2개 카드 배치, 홀수 종료 및 긴 골동품의 연속 분할 지원 |",
+        "prior_source_row": "| EXP-CUR-009 | 자동 페이지 분할 | 기본 2개 카드 배치, 홀수 종료 및 긴 골동품의 연속 분할 지원 |",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "| EXP-CUR-009 | 자동 페이지 분할 | 기본 2개 카드 배치, 홀수 종료 및 긴 골동품의 연속 분할 지원 |",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "페이지형 출력 2/3개 카드 및 긴 본문",
+          "expected": "기본 2카드·홀수 마지막·긴 카드 연속 분할, 비페이지형 물리 페이지 강제 없음",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-010",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "| EXP-CUR-010 | 표시 항목 선택 | 이미지, ID, 유형, 출처, DLC, 통합 상태, 통합 번역/대사, 조사/아이템 결과, 관련 기벽, 상세 효과, 누락/참조 오류, 경로, 버전, 출력일 선택 |",
+        "prior_source_row": "| EXP-CUR-010 | 표시 항목 선택 | 이미지, ID, 유형, 출처, DLC, 통합 상태, 통합 번역/대사, 조사/아이템 결과, 관련 기벽, 상세 효과, 누락/참조 오류, 경로, 버전, 출력일 선택 |",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "| EXP-CUR-010 | 표시 항목 선택 | 이미지, ID, 유형, 출처, DLC, 통합 상태, 통합 번역/대사, 조사/아이템 결과, 관련 기벽, 상세 효과, 누락/참조 오류, 경로, 버전, 출력일 선택 |",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "승인 필드 목록 중 다른 선택 조합",
+          "expected": "선택 항목만 출력, 누락/참조 오류 및 권리/경로 정책 준수",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-011",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+        "prior_source_row": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "언어 파일 있음·개별 문자열 누락·영어 있음",
+          "expected": "해당 문자열만 영어 대체",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D06",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-012",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+        "prior_source_row": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "선택 언어와 영어 키 없음",
+          "expected": "Localization ID 표시",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D06",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-013",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+        "prior_source_row": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "프로그램 언어와 별도 출력 언어 다름",
+          "expected": "출력 언어 및 fallback, UI 설정 불변",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-D06",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      },
+      {
+        "id": "EXP-CUR-014",
+        "revision": "R001",
+        "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+        "source_row": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+        "prior_source_row": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+        "existing_ac_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "source_acceptance": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "disposition": "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC",
+        "fixture_design": {
+          "input": "4종 유형 전환 및 필드 선택",
+          "expected": "유형별 기본 필드 프리셋; 실제 기본 목록 상세 설계",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "status": "DESIGN_CANDIDATE_NOT_NEW_FORMAL_AC_TV",
+          "execution": "NOT_RUN"
+        },
+        "existing_tv_prerequisite_candidates": [
+          "TV-W01",
+          "TV-W08"
+        ],
+        "domain_verification_gap": "템플릿·renderer·형식별 결과; 기존 공통 AC만으로 개별 출력 규칙 입증 불가",
+        "owner": "DP2-08",
+        "canonical_new_ac_tv": null,
+        "overlay": [],
+        "execution": "NOT_RUN",
+        "template_status": "SOURCE_CONTRACT_PRESERVED"
+      }
+    ],
+    "docRows": [
+      {
+        "id": "DOC-001",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c8148ad70e91576253522",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "local_contract": [
+          "선택 데이터 설명집",
+          "Viewer/Index 선택 → 공통 Document Data Model; 단일/선택/전체; RO"
+        ],
+        "local_fixture": "선택 3개 중 2개만 출력"
+      },
+      {
+        "id": "DOC-002",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c817d8ad3e324ddd44374",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "local_contract": [
+          "데이터 추출",
+          "실제 파서·Index ID/LOC/Source/image/interaction/result/condition/probability; 미확인 값·근거"
+        ],
+        "local_fixture": "누락 속성·이미지 원본 근거 유지"
+      },
+      {
+        "id": "DOC-003",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c817a9975daf9183246ad",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "local_contract": [
+          "해석 및 설명",
+          "원본/해석/계산 분리; 조건부 확률 및 추정 금지"
+        ],
+        "local_fixture": "가중치만 존재하는 값 확률 미표시"
+      },
+      {
+        "id": "DOC-004",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "local_contract": [
+          "다중 형식",
+          "PPTX/XLSX/DOCX/TXT 동일 내용; 한글/누락/원본 불변"
+        ],
+        "local_fixture": "동일 dataset 4형식 의미 일치"
+      },
+      {
+        "id": "DOC-005",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c8106b3e3cdd6c725f829",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "local_contract": [
+          "범위 선택",
+          "단일/복수/필터/전체, 출력 목록 일치·분할"
+        ],
+        "local_fixture": "필터·선택·전체 개수 일치"
+      },
+      {
+        "id": "DOC-006",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c81cc9414c3c67cb63b7c",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "local_contract": [
+          "템플릿",
+          "사용자 제공 PPT 예시 확보 기록 유지, 실제 파일 정밀 레이아웃/renderer 미검증"
+        ],
+        "local_fixture": "긴 카드/홀수/한글 실제 템플릿 재열기"
+      },
+      {
+        "id": "DOC-007",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c81dbbc2de80cf578bf3b",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "local_contract": [
+          "근거 및 오류",
+          "Source/FileRef/ID/근거/누락/충돌·오류, 임의 수치 금지"
+        ],
+        "local_fixture": "게임 EXPORT_BLOCK인 오류도 안전 문서 출력"
+      }
+    ]
+  },
+  "dataset": {
+    "logical_only": true,
+    "fields": [
+      "report type/scope/filter/sort/selected exact refs",
+      "SourceRef/RecordRef/FileRef/Evidence",
+      "input revision/fingerprint/analyzed_at",
+      "raw/derived/value kind/unit/denominator/ruleset/coverage",
+      "definition vs hypothetical Build vs Workspace draft/committed vs observed Save",
+      "validation/support/unknown state",
+      "localization language/fallback/actual approved value",
+      "template version/export scope"
+    ],
+    "value_states": [
+      "known value incl 0",
+      "not recorded",
+      "missing",
+      "unknown/unverified",
+      "unsupported",
+      "error",
+      "not applicable"
+    ],
+    "visuals": [
+      "KPI",
+      "Table",
+      "Bar/Pie/Progress (verified metric only)",
+      "Relation Graph",
+      "Flow",
+      "Timeline",
+      "Image Compare",
+      "Skill Range",
+      "Layout Preview"
+    ],
+    "guards": [
+      "existing Viewer/Index/Diff/Relation/Validation/Localization aggregates reuse",
+      "same results on screen and document; projection only, no independent authority or renderer",
+      "no guessed denominator, no unverified probability, no predicted game effects",
+      "no actual persisted schema or new service graph decided"
+    ],
+    "tools_handoff": [
+      [
+        "모드 관리",
+        "list/Diff/conflict/dependency/snapshot/planned vs actual verified"
+      ],
+      [
+        "모드 생성",
+        "composition/dependency/patch/committed revision/validation/Manifest"
+      ],
+      [
+        "번역",
+        "progress/coverage/missing/inconsistency/history/validation; approved vs present"
+      ],
+      [
+        "자원",
+        "resource metadata/compare/missing/support/rights"
+      ]
+    ]
+  },
+  "save": {
+    "scope": "RPT01–18 after actual DSON and safe reading proof; RPT19–26 conditional rule/data proof",
+    "safe_read": "user selected existing Save or existing user-provided isolated copy only; read-only, no automatic snapshot/monitor/background; confirm consistent file set, before/after identity/hash and read status, stop if concurrent change/corrupt/permission/unsupported; no Save bytes/path/person identifiers externally by default",
+    "identity": "profile/campaign + verified GUID, class separately; missing/ambiguous no merge; event ID dedup only verified",
+    "comparison": "2+ existing user saves; baseline and N-1 comparisons; per-metric gate on scope/units/definition/denominator/record coverage/conditions; missing or incompatible => no arithmetic; explicit context differences even for comparable metrics; no blanket assumption of comparable metrics",
+    "challenge": "rule version/source/variant/scope/evidence; conditional V2; current compliance vs whole period; goal status independent; no asserted community rule default; declarative rule schema candidate, no code execution",
+    "tech_evidence": "PLAN-06-09 A06 synthetic fixture evidence only in cited report; actual identity/decode/roster/UI not run in cited record; no new test; TV-D09/TV-H07/RISK-SAVE open per reviewed gate"
+  },
+  "export": {
+    "workflow": [
+      "freeze exact input scope and revision/fingerprint",
+      "choose type/format/template revision/language/fields/layout",
+      "resolve approved field mapping, evidence and image rights, mandatory metadata",
+      "preview and validate scope/render capability",
+      "explicit output location/name/overwrite confirmation",
+      "A18 stage/render/reopen validation then publish; failures/cancel protect existing normal file",
+      "result path/manifest/status and diagnostics"
+    ],
+    "template_fields": [
+      "template ID/version/source/content type/format/field mapping/page rule/assets/font/support/validation"
+    ],
+    "guards": [
+      "default protected; copy/registered user preset/version; invalid input preserves active",
+      "format-specific substitutes, no silent omission",
+      "page-form only, base page rules not hard limits; no arbitrary macro/external links",
+      "local absolute paths and Save identifiers minimized, no sensitive export by default",
+      "game Export blocker independent, safe validation documents allowed; A17 final gate untouched",
+      "PDF/CSV/MD excluded, HTML/JSON deferred; RPT26 profile/preset files separate",
+      "user supplied PPT example recorded DOC006; no exact geometry/renderer validation or fresh PPT file inspection this turn"
+    ]
+  },
+  "fixtures": [
+    {
+      "scenario": "Viewer direct vs Report route",
+      "expected": "same dataset/revision/selection/calculations; A18 common preview/export, no forced Report",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "scope changes after preview",
+      "expected": "stale preview invalid, regenerate approval",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "zero vs missing/not recorded/not applicable/error",
+      "expected": "distinct states, no fabricated numeric values",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "unknown weight/probability",
+      "expected": "raw weight, verified probability separate",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "mandatory evidence unselected",
+      "expected": "critical scope/unit/denominator/evidence/unknown retained; no silent hiding",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "document export with game EXPORT_BLOCK",
+      "expected": "safe error report allowed, no A17 bypass",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "missing image/rights",
+      "expected": "placeholder and status, no unlicensed asset inclusion",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "Korean long text/complex table",
+      "expected": "no clipped text or lost row; continuation labels",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "curio 3 short cards and long card",
+      "expected": "region grouping, two cards default, odd end, long split; no duplication",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "hero 3/monster 2/dungeon 3/hamlet 3 guide",
+      "expected": "base page sections then expand; separate selected facility",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "codex 19 functions",
+      "expected": "appropriate card/table/body/graph/layout and media metadata; no forced all 2-card",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "XLSX/TXT",
+      "expected": "semantic sections instead of physical pages, typed values and text fallback",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "template copy/version/invalid registration",
+      "expected": "default protected, prior active preserved, no arbitrary macros/external link execution",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "large output/cancel/partial error",
+      "expected": "staged output, explicit outcome and prior normal file protection",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "file overwrite/path collision",
+      "expected": "explicit approval, source/Save protected paths rejected",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "4 format re-open",
+      "expected": "content/revision/selection/units/locale consistent, actual format renderer separate verification",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "private Save/path",
+      "expected": "minimize identifiers/paths, local consent; no external AI default",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "translation progress",
+      "expected": "denominator/approved vs present/fallback/missing distinct",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "tool results",
+      "expected": "same Diff/Validation/LOC results, no duplicate calculation",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "RPT-17 3 saves",
+      "expected": "one baseline, each metric compare eligibility; no arithmetic if incomparable",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scenario": "RPT-19~26 insufficient history",
+      "expected": "current vs entire scope, unknown not pass, goal status independent",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "dependencies": {
+    "DP2_09": "physical DTO/Report consumer/service contracts, DSON safe read/identity/coverage, rule proof, renderer templates/reopen and Windows atomic output/rights, existing TV-D09 and COM-AC11; exact formal mappings pending",
+    "DP2_10": "formal trace and user review; no promotion to actual verified"
+  },
+  "guards": [
+    "V1 frozen and V2 9/49 unchanged; no code/main/requirements IDs changes",
+    "RPT 26 source rows (25 grouped + RPT17 individual), not 25 total; DP2-02 93 denominator unchanged",
+    "DOC7 document references not formal leaf promotion; RPT/EXP-CUR existing trace candidates unchanged",
+    "scenario count design items only overlap possible; no tests executed; seven risks/RIGHTS open in reviewed gate"
+  ]
+}

@@ -1,0 +1,5304 @@
+{
+  "document_id": "DP2-05",
+  "revision": "v0.1",
+  "status": "DOMAIN_DESIGN_DRAFT_COMPLETE_USER_REVIEW_OPEN",
+  "pins": {
+    "common": {
+      "path": "DP2-03-SCREEN-NAV-ERR-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "15d0c20756e7d53b9d5a586ef1a88d852539ab9a",
+      "blob": "ee869a44f6d92b54751873a569f84e978891ec7a"
+    },
+    "trace": {
+      "path": "DP2-02-REQ-AC-TV-TRACE_v0.1.json",
+      "ref": "390a46c153a23baa9e8be3453042ddc0fed48e93",
+      "blob": "aa636c86959ea5e4449f9411f51d6b987cacb2a3"
+    },
+    "moncur": {
+      "path": "DP2-04-MON-CUR-SCREEN-DATA-TRACE_v0.1.json",
+      "ref": "dc09d09302396e8c222131148a0b82cfc631ac92",
+      "blob": "aca321dc5bef4d90a61a58f46b98fe5e917d87dd"
+    }
+  },
+  "source_notion": {
+    "dun": "42dc68f5db4c8120a3bccb0609965c3e",
+    "ham": "42dc68f5db4c81b2a2abf1ea423472b9",
+    "world": "418c68f5db4c81d49b6fe6d3dce59b15",
+    "resp": "42dc68f5db4c8128af90d744cd2f5d91",
+    "cl03": "42dc68f5db4c81bd9f25e6f1c7541c00",
+    "hero_codex": "42ac68f5db4c818eb386e7b42c009ae7",
+    "mon_doc_checked_no_individual_id_rows": "41cc68f5db4c811588f6db13ef91fd64"
+  },
+  "checks": {
+    "screens": 12,
+    "unique_screens": 12,
+    "cells": 192,
+    "classification_changes": 0,
+    "group_rows": 4,
+    "group_member_ids": 16,
+    "leaf_confirmed": 0,
+    "unmapped_groups": 0,
+    "screen_fixtures": 47,
+    "nav": 10,
+    "new_formal_ids": 0,
+    "product_tests": 0
+  },
+  "screens": [
+    {
+      "name": "던전 목록",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "group_refs": [
+        "DUN-001~004"
+      ],
+      "approved": "목록·카드·테이블 및 콘텐츠 수·조건별 필터",
+      "layout": "LIST",
+      "sections": "검색·정렬·출처/DLC/난이도/해금 정의 필터; 카드/표 동일 projection; 이름·ID·LOC·Source; 몬스터/골동품/보스/퀘스트 개수, 집계 범위/근거·미확인 구분; 선택 상세·비교·관련 작업",
+      "input": "Source scope, query/filter/sort/view, index revision, selected DungeonRef",
+      "output": "Page of Dungeon projection; typed counts with scope/coverage, exact selection",
+      "commands": "조회·비교·5 NAV 방향·A18, 쓰기 없음",
+      "edit_policy": "선택 대상 담당 설정 handoff",
+      "output_policy": "A18 선택 Viewer 데이터",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SortSelector / TableHeader",
+          "slot": "content.toolbar 또는 list.header",
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "필터",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "목록",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordCard / SelectionCard",
+          "slot": "content.primary 또는 selection.summary",
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "EXPOSE_APPROVED_DOMAIN_BEHAVIOR_NO_G13_CHANGE"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Related",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "LocalizationPanel",
+          "slot": "detail.tab.localization",
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RecordPinAction",
+          "slot": "list 또는 detail.action",
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "FavoriteAction",
+          "slot": "detail.action 또는 기존 Toolbar",
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "E",
+          "decision": "CONDITIONAL_HANDOFF",
+          "component": "OwnerAction / ConditionalHandoff",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "선택 대상 담당 설정 handoff",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "CONDITIONAL_HANDOFF"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": null,
+          "behavior": "표시 가능한 읽기 진단·근거/지원 상태, 실제 쓰기 또는 게임 검증 승인 아님; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Export",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ExportAction / Handoff",
+          "slot": "selection.actions 또는 output.panel",
+          "behavior": "A18 선택 Viewer 데이터",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "동일 ID 다른 Source",
+          "expected": "독립 표시, 정확 선택",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "일부 출현 참조 누락 및 집계",
+          "expected": "확인 수/부분/미확인 구분, 누락을 0으로 치환 금지",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "해금 조건과 Save 상태",
+          "expected": "기본 정의와 확인된 캠페인 상태 별도",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "선택 관련 작업과 Back",
+          "expected": "5 방향 정확 context, 이전 필터·선택 복원",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "실제 던전 식별·참조·개수/분모 및 Save 별도",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "던전 뷰어",
+      "source_page": "42dc68f5db4c8116a16ff7dca7826ed1",
+      "group_refs": [
+        "DUN-001~004",
+        "INT-001~003"
+      ],
+      "approved": "방·복도·고정 구조와 출현 규칙 시각화, 퀘스트·해금 조회",
+      "layout": "DETAIL",
+      "sections": "이미지·기본 정의·Region/Unlock/Quest/Quest Window; 고정 방/복도/Interior와 확인된 랜덤 생성 규칙 분리; Monster/Boss/Curio/Encounter/Mash/Battle/Loot/Dialogue 참조; Raw/Source/Evidence/Compare·LOC; Save는 별도 읽기 projection",
+      "input": "exact DungeonRef/InteriorRef/QuestRef, source/revision",
+      "output": "definition and topology/constraint projection, quest/reward refs, support/evidence",
+      "commands": "노드 선택/정확 관계 이동·담당 설정 handoff·A18; 생성 예측 없음",
+      "edit_policy": "선택 정확 ref 담당 설정 handoff",
+      "output_policy": "A18 선택 Viewer 데이터",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SortSelector / TableHeader",
+          "slot": "content.toolbar 또는 list.header",
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "목록",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordCard / SelectionCard",
+          "slot": "content.primary 또는 selection.summary",
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Related",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "LocalizationPanel",
+          "slot": "detail.tab.localization",
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RecordPinAction",
+          "slot": "list 또는 detail.action",
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "FavoriteAction",
+          "slot": "detail.action 또는 기존 Toolbar",
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "E",
+          "decision": "CONDITIONAL_HANDOFF",
+          "component": "OwnerAction / ConditionalHandoff",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "선택 정확 ref 담당 설정 handoff",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "CONDITIONAL_HANDOFF"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": null,
+          "behavior": "표시 가능한 읽기 진단·근거/지원 상태, 실제 쓰기 또는 게임 검증 승인 아님; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Export",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ExportAction / Handoff",
+          "slot": "selection.actions 또는 output.panel",
+          "behavior": "A18 선택 Viewer 데이터",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "고정 구조와 랜덤 규칙만 존재하는 던전",
+          "expected": "고정 연결만 지도, 랜덤은 조건/규칙표, 실제 생성 지도 단정 금지",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "Quest Window·해금/목표/보상",
+          "expected": "원문 조건 및 단위·참조 일치",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "Encounter·Monster/Curio 참조 모호",
+          "expected": "후보/누락 표시, 임의 연결 금지",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "선택 노드와 Raw/출력",
+          "expected": "동일 ref/revision/evidence 유지",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "방·복도/Interior/Quest/출현 규칙 실제 파일·엔진",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "던전 구성",
+      "source_page": "42dc68f5db4c816ab603d26ab71628a0",
+      "group_refs": [
+        "DUN-001~004",
+        "INT-001~003"
+      ],
+      "approved": "Encounter·Mash·Battle·몬스터·골동품·보스 구성 조회 및 검증된 편집",
+      "layout": "LAYOUT",
+      "sections": "구성 트리 Region/Quest/Interior/Encounter; 확인된 방·복도 연결/Formation 슬롯·점유, 배치·조합·출현/조건·원본 가중치; Monster/Curio/Boss exact 참조 선택; Encounter 고유 보상 구성/테이블 참조와 던전 설정 동일 레코드; 복사/비교·검증된 배치 편집 후보",
+      "input": "exact owner refs, WorkspaceRef/revision, selected layout element/formation, change intent",
+      "output": "layout projection, ChangePreview/affected refs, ValidationReport, saved revision",
+      "commands": "A13 Workspace edit; A14 validate; visual layout shared; A16/A17 handoff; own Monster/Curio definition routed out",
+      "edit_policy": "승인된 던전/마을 배치 Workspace만",
+      "output_policy": "A17 담당 handoff, 문서 후보 별도",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "SortSelector / TableHeader",
+          "slot": null,
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "목록",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordCard / SelectionCard",
+          "slot": null,
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Related",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "LocalizationPanel",
+          "slot": null,
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordPinAction",
+          "slot": null,
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "FavoriteAction",
+          "slot": null,
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "OwnerAction / WorkspaceEntry",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "승인된 던전/마을 배치 Workspace만",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": "detail.state / 작업 검증 패널",
+          "behavior": "지원·누락·오류·경고·미확인/검증 revision, 해당 검증 서비스 호출",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Export",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "ExportAction / Handoff",
+          "slot": null,
+          "behavior": "A17 담당 handoff, 문서 후보 별도; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "다중 슬롯·크기/점유 및 미지원 규칙",
+          "expected": "검증된 점유만 편집, 겹침/범위 불명은 보류",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "Encounter/Mash/Battle 및 보스 참조",
+          "expected": "선택 정확 ref·근거, 참조 실패 표시",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "몬스터/골동품 정의 수정 요청",
+          "expected": "출현만 던전 편집, 자체 정의 해당 설정 이동",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "Encounter 보상과 설정 화면 전환",
+          "expected": "동일 Workspace ref/revision/초안 보호, 공유 영향 미리보기",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "복사/배치 수정 중 stale 또는 실패",
+          "expected": "원본과 이전 정상본 보존, 필수 오류 출력 차단",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "실제 배치/슬롯/참조/가중치/등록·roundtrip",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "던전 도감",
+      "source_page": "42dc68f5db4c813793f0f8b157831156",
+      "group_refs": [
+        "DUN-001~004",
+        "INT-001~003"
+      ],
+      "approved": "V2 공통 관계 조회",
+      "layout": "RELATION",
+      "sections": "관계 목록·그래프·기본 발동 흐름; Monster/Boss/Curio/Quest/Quirk/Trinket/Disease/Item/Provision/Loot/Effect/Buff/Dialogue/Hero는 실제 근거 있을 때; 정·역·교차 모드·Raw/LOC/Source",
+      "input": "DungeonRef/InteriorRef, relation type/direction, revision",
+      "output": "RelationRef list/graph with file evidence and target support",
+      "commands": "공통 RelationService 조회, exact NAV/Back·A18, 담당 편집 handoff",
+      "edit_policy": "읽기 전용; 담당 설정 handoff",
+      "output_policy": "A18 조회 데이터",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SortSelector / TableHeader",
+          "slot": "content.toolbar 또는 list.header",
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "목록",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordCard / SelectionCard",
+          "slot": "content.primary 또는 selection.summary",
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Related",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "LocalizationPanel",
+          "slot": "detail.tab.localization",
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RecordPinAction",
+          "slot": "list 또는 detail.action",
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "FavoriteAction",
+          "slot": "detail.action 또는 기존 Toolbar",
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "E",
+          "decision": "CONDITIONAL_HANDOFF",
+          "component": "OwnerAction / ConditionalHandoff",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "읽기 전용; 담당 설정 handoff",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "CONDITIONAL_HANDOFF"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": null,
+          "behavior": "표시 가능한 읽기 진단·근거/지원 상태, 실제 쓰기 또는 게임 검증 승인 아님; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Export",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ExportAction / Handoff",
+          "slot": "selection.actions 또는 output.panel",
+          "behavior": "A18 조회 데이터",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "실제 Dungeon→Encounter→Monster chain",
+          "expected": "edge별 근거·출처·누락 보존",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "동일 모드 존재만 하는 Hero/Quirk",
+          "expected": "관계 생성 금지",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "미지원 또는 삭제 참조",
+          "expected": "이유 및 정확 복귀",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "실제 참조 해석/역참조",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "던전 스킨",
+      "source_page": "42dc68f5db4c810ba369caab60fb97d1",
+      "group_refs": [
+        "DUN-001~004"
+      ],
+      "approved": "환경 이미지 조회·비교·검증된 편집, animation/FX 기술 검증",
+      "layout": "MEDIA",
+      "sections": "대표 이미지/방·복도·전투 배경·벽/바닥/장식·문/장애물·선택 화면 리소스(확인 형식만); 원본/변경 이미지 비교, 출처/경로/참조/누락·권리; 사운드 도감 연계; 개체 스킨 각 전문 화면; 병합/FX 재생 검증 별도",
+      "input": "DungeonRef, exact ResourceRef, WorkspaceRef/revision for edit",
+      "output": "manifest/preview/compare, ChangePreview, ValidationReport",
+      "commands": "A12 resource, A13 supported replacement, A14 validation, runtime release; rights gate",
+      "edit_policy": "지원되는 전문 Workspace 작업만; 권리/runtime gate",
+      "output_policy": "문서 조회 또는 A17 담당 handoff; 직접 패키지 기능 신규 확정 아님",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "SortSelector / TableHeader",
+          "slot": null,
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "목록",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordCard / SelectionCard",
+          "slot": null,
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Related",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "LocalizationPanel",
+          "slot": null,
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordPinAction",
+          "slot": null,
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "FavoriteAction",
+          "slot": null,
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "EXPOSE_APPROVED_DOMAIN_BEHAVIOR_NO_G13_CHANGE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "OwnerAction / WorkspaceEntry",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "지원되는 전문 Workspace 작업만; 권리/runtime gate",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": "detail.state / 작업 검증 패널",
+          "behavior": "지원·누락·오류·경고·미확인/검증 revision, 해당 검증 서비스 호출",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Export",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "ExportAction / Handoff",
+          "slot": null,
+          "behavior": "문서 조회 또는 A17 담당 handoff; 직접 패키지 기능 신규 확정 아님; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "동명 방/복도 리소스 다른 Source",
+          "expected": "정확 ref 및 누락 분리",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "몬스터·골동품 개체 스킨 요청",
+          "expected": "담당 전문 스킨으로 연결, 환경 스킨과 분리",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "미지원 animation/FX/병합 및 저장 실패",
+          "expected": "사유, 원본·정상본 보호, 미리보기≠게임 인식",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "실제 환경 리소스 등록·runtime·rights",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "던전 설정",
+      "source_page": "42dc68f5db4c81b5be1fe09ee898ace5",
+      "group_refs": [
+        "DUN-001~004",
+        "INT-001~003"
+      ],
+      "approved": "목표·조건·보상·해금·Quest Window 검증 편집, 기존 형식 신규 제작 목표",
+      "layout": "EDIT",
+      "sections": "Workspace 명시 진입; Region/Unlock/Quest/Quest Window/Interior/Encounter/Spawn/Loot/특수 조건/LOC/Resource 참조; 던전·퀘스트 완료 및 Encounter 자체 보상 테이블/ref·아이템·수량·조건·가중치, 공유 영향; Form/Table/Reference/지원 Raw, diff/검증; 기존 형식 신규/복사/템플릿/Import/수동 Batch",
+      "input": "owner ref, WorkspaceRef, expected revision, supported field intent",
+      "output": "ChangePreview/impact, saved revision, ValidationReport",
+      "commands": "A13/A14/A16/A17; 동일 구성 레코드; 공용 정의 도감, LOC 자원 관리자",
+      "edit_policy": "전문/공용 소유 정의만 Workspace, 미지원 사유",
+      "output_policy": "검증된 A17 handoff; 문서 선택 범위 별도",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "SortSelector / TableHeader",
+          "slot": null,
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "목록",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordCard / SelectionCard",
+          "slot": null,
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Related",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "LocalizationPanel",
+          "slot": "detail.tab.localization",
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordPinAction",
+          "slot": "list 또는 detail.action",
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FavoriteAction",
+          "slot": "detail.action 또는 기존 Toolbar",
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "OwnerAction / WorkspaceEntry",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "전문/공용 소유 정의만 Workspace, 미지원 사유",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": "detail.state / 작업 검증 패널",
+          "behavior": "지원·누락·오류·경고·미확인/검증 revision, 해당 검증 서비스 호출",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Export",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ExportAction / Handoff",
+          "slot": "selection.actions 또는 output.panel",
+          "behavior": "검증된 A17 handoff; 문서 선택 범위 별도",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "퀘스트/해금 속성 중 하나 변경",
+          "expected": "나머지 및 unknown 보존",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "공유 Loot 및 몬스터 소유 보상 변경",
+          "expected": "공유 영향·승인, 몬스터 자체는 담당 화면",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "신규 던전 템플릿 필수 참조 미확인",
+          "expected": "안전 초안과 게임 등록 성공 분리, 출력 차단",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "stale/저장 실패",
+          "expected": "정상본 보호, SAVE_BLOCK/EXPORT_BLOCK 분리",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "스키마·등록·보상·조건·roundtrip·쓰기/패키지",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "마을 모습",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "group_refs": [
+        "HAM-001~006",
+        "BUILD-001~003"
+      ],
+      "approved": "게임 형태 마을 시각화·건물 선택·확대·비교",
+      "layout": "SCENE",
+      "sections": "배경/건물/오브젝트 실제 좌표/표시 순서·리소스 근거; hover 건물 요약·클릭 선택/상세; 확대·축소/이동; 출처별 추가·변경 비교; 전체 영역 또는 시설 선택 scope 명시; 관련 작업 메뉴; Save 해금/강화 별도",
+      "input": "HamletRef/source/revision, scene view transform, optional Building/FacilityRef, optional verified SaveSnapshot",
+      "output": "scene projection + exact selection + definition comparison; Save overlay only with evidence",
+      "commands": "조회/zoom/pan/선택·5 NAV 방향; 위치 편집 없음",
+      "edit_policy": "마을 구성/설정 담당 handoff",
+      "output_policy": "A18 조회 데이터 후보",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "SortSelector / TableHeader",
+          "slot": null,
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "FilterPopover / ActiveChips",
+          "slot": null,
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "목록",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordList / DataTable",
+          "slot": null,
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordCard / SelectionCard",
+          "slot": null,
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RawPanel",
+          "slot": null,
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Related",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "LocalizationPanel",
+          "slot": null,
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordPinAction",
+          "slot": null,
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "FavoriteAction",
+          "slot": null,
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "EXPOSE_APPROVED_DOMAIN_BEHAVIOR_NO_G13_CHANGE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "E",
+          "decision": "CONDITIONAL_HANDOFF",
+          "component": "OwnerAction / ConditionalHandoff",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "마을 구성/설정 담당 handoff",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "CONDITIONAL_HANDOFF"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": "detail.state / 작업 검증 패널",
+          "behavior": "표시 가능한 읽기 진단·근거/지원 상태, 실제 쓰기 또는 게임 검증 승인 아님",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Export",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "ExportAction / Handoff",
+          "slot": null,
+          "behavior": "A18 조회 데이터 후보; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "실제 좌표/리소스와 누락 건물",
+          "expected": "확인 좌표만 장면, 누락/미지원 별도 목록·안내",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "zoom/pan 후 시설 선택",
+          "expected": "scene transform과 게임 좌표 분리, 정확 ref",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "전체 영역/선택 시설 및 미지원 목적지",
+          "expected": "5 방향 지원 범위에 맞는 context, 임의 다른 시설 금지",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "정의상 해금 vs Save 상태",
+          "expected": "실제 상태 미확인 표시, 기본 정의 변경 없음",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "좌표/표시 순서/hit-test/FX/Save 실제 검증",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "마을 뷰어",
+      "source_page": "42dc68f5db4c8104ae69cb26c64532d7",
+      "group_refs": [
+        "HAM-001~006",
+        "BUILD-001~003"
+      ],
+      "approved": "건물·시설·강화·District·Estate·Town Event 상세 조회",
+      "layout": "DETAIL",
+      "sections": "선택 전체/시설·기본 정보/이름/ID/Source; 건물·시설 기능/이용 조건, Upgrade 단계/Cost/Unlock, District 건설 조건·비용·효과, 확인 Estate 데이터; Town Event 조건·시점·원본 가중치·대상·효과·보상·기간·대사/리소스; Raw/Related/LOC/Compare; 건물 상세 내부 배치 후보",
+      "input": "Hamlet/Building/Facility/Event exact ref + revision; optional verified SaveSnapshot",
+      "output": "definition projection, upgrade/event/reward evidence, separate campaign state",
+      "commands": "조회/비교/관련 이동·A18, 담당 설정 handoff",
+      "edit_policy": "선택 정확 ref 담당 설정 handoff",
+      "output_policy": "A18 선택 Viewer 데이터",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SortSelector / TableHeader",
+          "slot": "content.toolbar 또는 list.header",
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "목록",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordCard / SelectionCard",
+          "slot": "content.primary 또는 selection.summary",
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Related",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "LocalizationPanel",
+          "slot": "detail.tab.localization",
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RecordPinAction",
+          "slot": "list 또는 detail.action",
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "FavoriteAction",
+          "slot": "detail.action 또는 기존 Toolbar",
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "E",
+          "decision": "CONDITIONAL_HANDOFF",
+          "component": "OwnerAction / ConditionalHandoff",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "선택 정확 ref 담당 설정 handoff",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "CONDITIONAL_HANDOFF"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": null,
+          "behavior": "표시 가능한 읽기 진단·근거/지원 상태, 실제 쓰기 또는 게임 검증 승인 아님; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Export",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ExportAction / Handoff",
+          "slot": "selection.actions 또는 output.panel",
+          "behavior": "A18 선택 Viewer 데이터",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "시설 강화 단계/비용 및 누락",
+          "expected": "실제 단계·자원/수량·조건, unknown≠0",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "District/Estate 유형 또는 참조 미확인",
+          "expected": "독립 데이터 유형 추정 금지",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "이벤트 조건·가중치·기간",
+          "expected": "정의와 실제 발생 구분, 확률/시점 추정 금지",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "Save 강화·자원·이벤트",
+          "expected": "프로필/시점/근거 별도, 미기록 보존",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "시설/강화/이벤트/비용·Save 해석",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "마을 구성",
+      "source_page": "42dc68f5db4c81649470f8bbf62e6e54",
+      "group_refs": [
+        "HAM-001~006",
+        "BUILD-001~003"
+      ],
+      "approved": "건물 배치·시설·이벤트·FX 연결 조회 및 검증 편집",
+      "layout": "LAYOUT",
+      "sections": "시각 배치 canvas/객체 트리; 선택 건물 위치/크기/표시 순서/클릭 영역 후보; Drag&Drop·좌표 입력·기준 revision 초기화 후보; 건물/시설/강화/District/Event/FX/자원 참조; 원본/모드/Workspace 비교; 마을 설정 동일 레코드; 도감 인벤토리와 공통 배치 컴포넌트",
+      "input": "owner Hamlet/Building ref + WorkspaceRef/revision + layout change intent",
+      "output": "scene layout projection, ChangePreview, validation, saved revision",
+      "commands": "A13/A14, common layout UI only; A16/A17, no unverified serialization",
+      "edit_policy": "승인된 던전/마을 배치 Workspace만",
+      "output_policy": "A17 담당 handoff, 문서 후보 별도",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "SortSelector / TableHeader",
+          "slot": null,
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "목록",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordCard / SelectionCard",
+          "slot": null,
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Related",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "LocalizationPanel",
+          "slot": null,
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordPinAction",
+          "slot": null,
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "FavoriteAction",
+          "slot": null,
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "OwnerAction / WorkspaceEntry",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "승인된 던전/마을 배치 Workspace만",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": "detail.state / 작업 검증 패널",
+          "behavior": "지원·누락·오류·경고·미확인/검증 revision, 해당 검증 서비스 호출",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Export",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "ExportAction / Handoff",
+          "slot": null,
+          "behavior": "A17 담당 handoff, 문서 후보 별도; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "화면 확대 상태에서 좌표 변경",
+          "expected": "view transform은 게임 좌표에 영향을 주지 않음",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "크기/표시 순서/클릭 영역 미검증",
+          "expected": "근거 없는 충돌/배치 허용 판정 금지",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "시설/이벤트/FX 연결 변경",
+          "expected": "정확 참조 및 owner, 공용/전문 리소스 분리",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "마을 설정 전환/취소/stale",
+          "expected": "동일 Workspace 및 기존 작업 보호, 자동 저장/폐기 금지",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "도감 인벤토리 컴포넌트 재사용",
+          "expected": "도메인 별 스키마·논리 수용량 검증, 마을 값과 혼용 금지",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "좌표/좌표계/표시 순서/hit-test/등록·도메인 규칙",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "마을 도감",
+      "source_page": "42dc68f5db4c81cfa72ec205cb51020b",
+      "group_refs": [
+        "HAM-001~006",
+        "BUILD-001~003",
+        "QUIRK-002",
+        "HD-001",
+        "HD-004"
+      ],
+      "approved": "일반·대기·상태·기벽·시설·이벤트 대사 및 발동 조건/관계 조회",
+      "layout": "RELATION",
+      "sections": "상황별 대사 분류, 기본 이름/LOC·occurrence·fallback; 제한·강제 이용·특별 행동 조건; Hero/Quirk/Disease/Building/District/Event/Item/Resource/Trinket/Effect/Buff/Dialogue/FX 실제 관계, 정·역·교차 모드 목록/그래프/흐름; 영웅 도감은 영웅 중심, 마을 도감은 상황 중심",
+      "input": "Hamlet or Facility/Event exact ref, relation/dialogue filters, revision",
+      "output": "Dialogue and RelationRef projections + evidence",
+      "commands": "공통 Localization/RelationService, exact route·A18, 번역/정의는 담당 편집",
+      "edit_policy": "읽기 전용; 담당 설정 handoff",
+      "output_policy": "A18 조회 데이터",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SortSelector / TableHeader",
+          "slot": "content.toolbar 또는 list.header",
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "목록",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordCard / SelectionCard",
+          "slot": "content.primary 또는 selection.summary",
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Related",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "LocalizationPanel",
+          "slot": "detail.tab.localization",
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RecordPinAction",
+          "slot": "list 또는 detail.action",
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "FavoriteAction",
+          "slot": "detail.action 또는 기존 Toolbar",
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "E",
+          "decision": "CONDITIONAL_HANDOFF",
+          "component": "OwnerAction / ConditionalHandoff",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "읽기 전용; 담당 설정 handoff",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "CONDITIONAL_HANDOFF"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": null,
+          "behavior": "표시 가능한 읽기 진단·근거/지원 상태, 실제 쓰기 또는 게임 검증 승인 아님; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Export",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ExportAction / Handoff",
+          "slot": "selection.actions 또는 output.panel",
+          "behavior": "A18 조회 데이터",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "일반·대기·상태·기벽·시설·이벤트 대사",
+          "expected": "확인된 분류·occurrence 보존, 대기 대사 누락 검사",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "기벽→시설 강제/제한 조건",
+          "expected": "QUIRK-002 역조회와 마을 중심 분리, 실제 조건 근거",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "영웅 전용 이벤트·건물과 대사",
+          "expected": "HD-001/004 동일 원본 참조, 독립 권위 저장소 없음",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "LOC 누락/동일 ID 다른 Source",
+          "expected": "정확 참조 및 fallback, 자동 번역/관계 추정 금지",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "대사 발동·LOC2·참조 실제 검증",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "마을 스킨",
+      "source_page": "42dc68f5db4c8145b157d130ebb5d930",
+      "group_refs": [
+        "HAM-001~006",
+        "BUILD-001~003"
+      ],
+      "approved": "배경·건물·시설·이벤트 이미지 비교·검증 편집, animation/FX 검증",
+      "layout": "MEDIA",
+      "sections": "마을 배경/건물 외부·내부/시설 아이콘/이벤트 이미지/환경 오브젝트/강화별 외형 후보; FX Object/Hover/Click FX 참조와 지원 미리보기; 원본/변경 비교·경로/출처/누락/권리; 리소스 자체와 배치·발동 조건 분리; 병합/재생 검증 후",
+      "input": "Hamlet/Facility ref, exact ResourceRef, WorkspaceRef/revision for edit",
+      "output": "manifest/preview/diff, ChangePreview, ValidationReport",
+      "commands": "A12 read, A13 supported resource replacement, A14; runtime/rights",
+      "edit_policy": "지원되는 전문 Workspace 작업만; 권리/runtime gate",
+      "output_policy": "문서 조회 또는 A17 담당 handoff; 직접 패키지 기능 신규 확정 아님",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "SortSelector / TableHeader",
+          "slot": null,
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "목록",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordCard / SelectionCard",
+          "slot": null,
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Related",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "LocalizationPanel",
+          "slot": null,
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordPinAction",
+          "slot": null,
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "FavoriteAction",
+          "slot": null,
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "EXPOSE_APPROVED_DOMAIN_BEHAVIOR_NO_G13_CHANGE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "OwnerAction / WorkspaceEntry",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "지원되는 전문 Workspace 작업만; 권리/runtime gate",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": "detail.state / 작업 검증 패널",
+          "behavior": "지원·누락·오류·경고·미확인/검증 revision, 해당 검증 서비스 호출",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Export",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "ExportAction / Handoff",
+          "slot": null,
+          "behavior": "문서 조회 또는 A17 담당 handoff; 직접 패키지 기능 신규 확정 아님; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "강화별 이미지/동명 리소스",
+          "expected": "확인 ref 및 버전만 연결",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "Hover/Click FX 형식 미확인",
+          "expected": "참조와 재생 지원 별도, 임의 지원 금지",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "FX 조건/배치 변경 요청 및 저장 실패",
+          "expected": "구성/설정 담당, 원본·정상본 보호",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "리소스 구조·FX/runtime/rights",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "마을 설정",
+      "source_page": "42dc68f5db4c817c90d4db257994e323",
+      "group_refs": [
+        "HAM-001~006",
+        "BUILD-001~003"
+      ],
+      "approved": "시설·강화·비용·해금·이벤트 조건 및 효과 참조 검증 편집, 기존 형식 신규 건물/District/이벤트 목표",
+      "layout": "EDIT",
+      "sections": "Workspace 명시 진입; Hamlet/Estate/Building/Facility/District/Upgrade/Unlock/Town Event; 이용 조건·자원 비용·효과·Quirk/Hero/Dialogue/FX 참조; 마을 이벤트/시설 보상 table/ref·아이템·수량·조건·공유 영향; Form/Table/Reference/지원 Raw·diff/검증; 기존 형식 신규/복사/템플릿/Import/수동 Batch",
+      "input": "owner ref, WorkspaceRef, expected revision, supported field intent",
+      "output": "ChangePreview, impact, saved revision, ValidationReport",
+      "commands": "A13/A14/A16/A17; 배치 구성과 동일 레코드, 공용 정의 도감·번역 자원 관리자",
+      "edit_policy": "전문/공용 소유 정의만 Workspace, 미지원 사유",
+      "output_policy": "검증된 A17 handoff; 문서 선택 범위 별도",
+      "common_16_cells": [
+        {
+          "dimension": "검색",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "QueryBar",
+          "slot": "content.toolbar",
+          "behavior": "검색 범위·검색어 변경 → 공통 Query, 결과 revision 갱신",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "정렬",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "SortSelector / TableHeader",
+          "slot": null,
+          "behavior": "안정 정렬·보조키, 검색·선택 보존, 새 cursor; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "AC-G04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "필터",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FilterPopover / ActiveChips",
+          "slot": "content.toolbar",
+          "behavior": "draft 적용/취소, 적용 필터 명시, 미확인 별도",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC03"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "목록",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordList / DataTable",
+          "slot": "content.primary",
+          "behavior": "정확 ref 선택, 안정 page, 미조회/빈/부분/실패 구분",
+          "ac_candidates": [
+            "AC-G02",
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "카드",
+          "classification": "O",
+          "decision": "OPTIONAL_DEFERRED_NOT_REMOVED",
+          "component": "RecordCard / SelectionCard",
+          "slot": null,
+          "behavior": "동일 목록 모델의 카드 표시; 클릭 상세; 선택 카드에서 관련 이동; 도메인 상세에서 노출 여부 검토, 기존 기능 제거 금지",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_DEFERRED_NOT_REMOVED"
+        },
+        {
+          "dimension": "상세",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "DetailPanel",
+          "slot": "content.detail",
+          "behavior": "선택 ref·revision 기준 값/단위·근거, 없는 값은 unknown",
+          "ac_candidates": [
+            "COM-AC01",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Raw",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RawPanel",
+          "slot": "detail.tab.raw",
+          "behavior": "원문·파일 경로/span 표시, 조회 RO; 담당 Workspace에서만 지원 Raw 편집",
+          "ac_candidates": [
+            "AC-G03",
+            "COM-AC05",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D03"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Related",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "RelatedPanel / InlineReference",
+          "slot": "detail.tab.related 및 확인 참조 인라인",
+          "behavior": "정/역참조·출처·근거; exact A09 resolve, 모호하면 후보, 미구현 사유",
+          "ac_candidates": [
+            "AC-G05",
+            "COM-AC01",
+            "COM-AC04"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D07"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Source",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "SourceRefPresenter",
+          "slot": "list.column / detail.header / provenance",
+          "behavior": "출처와 적용/변경 상태 분리, 동일 DataID 다른 출처 보존",
+          "ac_candidates": [
+            "AC-G02",
+            "AC-G03",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D01",
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "LOC",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "LocalizationPanel",
+          "slot": "detail.tab.localization",
+          "behavior": "선택/참조/영어/DataID fallback 및 상태; 승인 번역과 표시 fallback 분리",
+          "ac_candidates": [
+            "AC-G10",
+            "COM-AC03",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D06"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Pin",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "RecordPinAction",
+          "slot": "list 또는 detail.action",
+          "behavior": "정확 record/screen scope Pin, 재클릭 해제; Favorite·sidebar pin 독립",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-D05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Favorite",
+          "classification": "O",
+          "decision": "OPTIONAL_PROPOSED_EXPOSURE",
+          "component": "FavoriteAction",
+          "slot": "detail.action 또는 기존 Toolbar",
+          "behavior": "페이지/레코드 기존 지원 범위, 재클릭 해제·전역 동기화",
+          "ac_candidates": [
+            "AC-G04",
+            "COM-AC01"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "OPTIONAL_PROPOSED_EXPOSURE"
+        },
+        {
+          "dimension": "Compare",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ComparePanel / ChangeDiff",
+          "slot": "detail.tab.compare 또는 작업 패널",
+          "behavior": "선택 ref/revision/범위별 차이, 원본/변경/실제 적용 구분",
+          "ac_candidates": [
+            "AC-G03",
+            "AC-G11",
+            "COM-AC01",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-D04",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "편집진입",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "OwnerAction / WorkspaceEntry",
+          "slot": "selection.actions 또는 related.context",
+          "behavior": "전문/공용 소유 정의만 Workspace, 미지원 사유",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G09",
+            "COM-AC04",
+            "COM-AC05",
+            "COM-AC07"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W03",
+            "TV-W05"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Validation",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ValidationPanel / IssueSummary",
+          "slot": "detail.state / 작업 검증 패널",
+          "behavior": "지원·누락·오류·경고·미확인/검증 revision, 해당 검증 서비스 호출",
+          "ac_candidates": [
+            "AC-G11",
+            "AC-G15",
+            "COM-AC08",
+            "COM-AC12"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        },
+        {
+          "dimension": "Export",
+          "classification": "M",
+          "decision": "REQUIRED_IN_SUPPORTED_SCOPE",
+          "component": "ExportAction / Handoff",
+          "slot": "selection.actions 또는 output.panel",
+          "behavior": "검증된 A17 handoff; 문서 선택 범위 별도",
+          "ac_candidates": [
+            "AC-G01",
+            "AC-G13",
+            "COM-AC05",
+            "COM-AC08",
+            "COM-AC11"
+          ],
+          "tv_prerequisite_candidates": [
+            "TV-W01",
+            "TV-W14",
+            "TV-W15"
+          ],
+          "execution": "NOT_RUN",
+          "decision_detail": "REQUIRED_IN_SUPPORTED_SCOPE"
+        }
+      ],
+      "fixtures": [
+        {
+          "scenario": "강화/비용/해금 하나 수정",
+          "expected": "다른 필드 및 unknown 보존",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "이벤트/시설 공유 보상 수정",
+          "expected": "영향 표시·승인·정확 참조",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "신규 건물/District/Event 등록 불명",
+          "expected": "안전 초안, 필수 게임 등록 미검증 출력 제한",
+          "execution": "NOT_RUN"
+        },
+        {
+          "scenario": "stale/저장 실패·Save 변경 요청",
+          "expected": "정상본 보호, Save RO, 저장/출력 차단 분리",
+          "execution": "NOT_RUN"
+        }
+      ],
+      "gate": "시설/이벤트/등록/비용·보상·roundtrip/쓰기·패키지",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "groups": [
+    {
+      "group": "DUN-001~004",
+      "source_meaning": "던전 이름/ID/Localization/Source·Unlock 조건·Interior 이동·Quest Window 설정 표시",
+      "source_page": "418c68f5db4c81d49b6fe6d3dce59b15",
+      "screens": [
+        "던전 목록",
+        "던전 뷰어",
+        "던전 구성",
+        "던전 도감",
+        "던전 스킨",
+        "던전 설정"
+      ],
+      "status": "GROUP_LEVEL_TRACE_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "group": "INT-001~003",
+      "source_meaning": "내부 데이터·Encounter·Monster Spawn Table·Monster Viewer 이동",
+      "source_page": "418c68f5db4c81d49b6fe6d3dce59b15",
+      "screens": [
+        "던전 뷰어",
+        "던전 구성",
+        "던전 도감",
+        "던전 설정"
+      ],
+      "status": "GROUP_LEVEL_TRACE_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "group": "HAM-001~006",
+      "source_meaning": "기본 설정·Localization·일반/상태 대사·Quirk 관련 대사·Hero 대기 대사·FX Object·Building 이동",
+      "source_page": "418c68f5db4c81d49b6fe6d3dce59b15",
+      "screens": [
+        "마을 모습",
+        "마을 뷰어",
+        "마을 구성",
+        "마을 도감",
+        "마을 스킨",
+        "마을 설정"
+      ],
+      "status": "GROUP_LEVEL_TRACE_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "group": "BUILD-001~003",
+      "source_meaning": "Building 이름/ID/Source·관련 Quirk 상호작용·관련 Dialogue",
+      "source_page": "418c68f5db4c81d49b6fe6d3dce59b15",
+      "screens": [
+        "마을 모습",
+        "마을 뷰어",
+        "마을 구성",
+        "마을 도감",
+        "마을 스킨",
+        "마을 설정"
+      ],
+      "status": "GROUP_LEVEL_TRACE_ONLY",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "e04": [
+    {
+      "id": "DUN-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "DUN-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "DUN-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "DUN-004",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "INT-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "INT-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "INT-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "HAM-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "HAM-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "HAM-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "HAM-004",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "HAM-005",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "HAM-006",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "BUILD-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "BUILD-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    },
+    {
+      "id": "BUILD-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "local_disposition": "four original group rows confirmed; no independent leaf meaning or canonical equivalence asserted"
+    }
+  ],
+  "nav": [
+    {
+      "id": "NM-047",
+      "origin": "던전 목록",
+      "destination": "던전 뷰어",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "viewer",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 지원되는 정확 선택 객체의 기본 상세, 원본 근거/출처 유지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default",
+      "ui_design": {
+        "trigger": "선택 카드 또는 단일 selection panel의 관련 작업 메뉴; 목록 행마다 반복 버튼 없음",
+        "target_context": "exact selected RecordRef/Source/revision; 필요한 capability 지원",
+        "route_id": null,
+        "resolve": "A09 resolve; UI RouteController history push after support/dirty guard; 실패 시 이전 문맥 보존",
+        "back": "query/filter/sort/view/scroll/selection + workspace/build context; index revision stale이면 새 cursor로 재조회",
+        "blocked": "missing/stale/unsupported/ambiguous/dirty cancel 각각 사유; 잘못된 이동/자동 저장·폐기 금지"
+      }
+    },
+    {
+      "id": "NM-092",
+      "origin": "던전 목록",
+      "destination": "던전 구성",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "composition",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 몬스터는 해당 출현/Encounter 조회, 던전은 선택 지역 구성, 마을은 해당 시설 또는 전체 배치; 지원되는 문맥만, 자동 편집 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default",
+      "ui_design": {
+        "trigger": "선택 카드 또는 단일 selection panel의 관련 작업 메뉴; 목록 행마다 반복 버튼 없음",
+        "target_context": "exact selected RecordRef/Source/revision; 필요한 capability 지원",
+        "route_id": null,
+        "resolve": "A09 resolve; UI RouteController history push after support/dirty guard; 실패 시 이전 문맥 보존",
+        "back": "query/filter/sort/view/scroll/selection + workspace/build context; index revision stale이면 새 cursor로 재조회",
+        "blocked": "missing/stale/unsupported/ambiguous/dirty cancel 각각 사유; 잘못된 이동/자동 저장·폐기 금지"
+      }
+    },
+    {
+      "id": "NM-093",
+      "origin": "던전 목록",
+      "destination": "던전 도감",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "codex",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체 중심 관계·대사·근거 조회; 타 Source 동명 ID 이동 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default",
+      "ui_design": {
+        "trigger": "선택 카드 또는 단일 selection panel의 관련 작업 메뉴; 목록 행마다 반복 버튼 없음",
+        "target_context": "exact selected RecordRef/Source/revision; 필요한 capability 지원",
+        "route_id": null,
+        "resolve": "A09 resolve; UI RouteController history push after support/dirty guard; 실패 시 이전 문맥 보존",
+        "back": "query/filter/sort/view/scroll/selection + workspace/build context; index revision stale이면 새 cursor로 재조회",
+        "blocked": "missing/stale/unsupported/ambiguous/dirty cancel 각각 사유; 잘못된 이동/자동 저장·폐기 금지"
+      }
+    },
+    {
+      "id": "NM-094",
+      "origin": "던전 목록",
+      "destination": "던전 스킨",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "skin",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체/시설의 실제 리소스·지원 상태 표시; 런타임/권리 제한 시 비활성 또는 메타 조회, 임의 교체 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default",
+      "ui_design": {
+        "trigger": "선택 카드 또는 단일 selection panel의 관련 작업 메뉴; 목록 행마다 반복 버튼 없음",
+        "target_context": "exact selected RecordRef/Source/revision; 필요한 capability 지원",
+        "route_id": null,
+        "resolve": "A09 resolve; UI RouteController history push after support/dirty guard; 실패 시 이전 문맥 보존",
+        "back": "query/filter/sort/view/scroll/selection + workspace/build context; index revision stale이면 새 cursor로 재조회",
+        "blocked": "missing/stale/unsupported/ambiguous/dirty cancel 각각 사유; 잘못된 이동/자동 저장·폐기 금지"
+      }
+    },
+    {
+      "id": "NM-095",
+      "origin": "던전 목록",
+      "destination": "던전 설정",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "owner, Workspace and permission required; no auto write",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "editor",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 검증된 담당 정의/참조와 같은 Workspace/Revision 연결, 실제 저장은 별도 명시 승인",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default",
+      "ui_design": {
+        "trigger": "선택 카드 또는 단일 selection panel의 관련 작업 메뉴; 목록 행마다 반복 버튼 없음",
+        "target_context": "정확 RecordRef + owner/Workspace/revision/permission; 진입은 쓰기 승인 아님",
+        "route_id": null,
+        "resolve": "A09 resolve; UI RouteController history push after support/dirty guard; 실패 시 이전 문맥 보존",
+        "back": "query/filter/sort/view/scroll/selection + workspace/build context; index revision stale이면 새 cursor로 재조회",
+        "blocked": "missing/stale/unsupported/ambiguous/dirty cancel 각각 사유; 잘못된 이동/자동 저장·폐기 금지"
+      }
+    },
+    {
+      "id": "NM-053",
+      "origin": "마을 모습",
+      "destination": "마을 뷰어",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "viewer",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 지원되는 정확 선택 객체의 기본 상세, 원본 근거/출처 유지; 시설/전체 마을 문맥 구분, 지원되지 않는 시설 강제 매핑 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default",
+      "ui_design": {
+        "trigger": "선택 카드 또는 단일 selection panel의 관련 작업 메뉴; 목록 행마다 반복 버튼 없음",
+        "target_context": "scene whole 또는 facility scope 명시; 시설 미지원 시 다른 시설 임의 매핑 금지",
+        "route_id": null,
+        "resolve": "A09 resolve; UI RouteController history push after support/dirty guard; 실패 시 이전 문맥 보존",
+        "back": "query/filter/sort/view/scroll/selection + workspace/build context; index revision stale이면 새 cursor로 재조회",
+        "blocked": "missing/stale/unsupported/ambiguous/dirty cancel 각각 사유; 잘못된 이동/자동 저장·폐기 금지"
+      }
+    },
+    {
+      "id": "NM-096",
+      "origin": "마을 모습",
+      "destination": "마을 구성",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "composition",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 몬스터는 해당 출현/Encounter 조회, 던전은 선택 지역 구성, 마을은 해당 시설 또는 전체 배치; 지원되는 문맥만, 자동 편집 금지; 시설/전체 마을 문맥 구분, 지원되지 않는 시설 강제 매핑 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default",
+      "ui_design": {
+        "trigger": "선택 카드 또는 단일 selection panel의 관련 작업 메뉴; 목록 행마다 반복 버튼 없음",
+        "target_context": "scene whole 또는 facility scope 명시; 시설 미지원 시 다른 시설 임의 매핑 금지",
+        "route_id": null,
+        "resolve": "A09 resolve; UI RouteController history push after support/dirty guard; 실패 시 이전 문맥 보존",
+        "back": "query/filter/sort/view/scroll/selection + workspace/build context; index revision stale이면 새 cursor로 재조회",
+        "blocked": "missing/stale/unsupported/ambiguous/dirty cancel 각각 사유; 잘못된 이동/자동 저장·폐기 금지"
+      }
+    },
+    {
+      "id": "NM-097",
+      "origin": "마을 모습",
+      "destination": "마을 도감",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "codex",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체 중심 관계·대사·근거 조회; 타 Source 동명 ID 이동 금지; 시설/전체 마을 문맥 구분, 지원되지 않는 시설 강제 매핑 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default",
+      "ui_design": {
+        "trigger": "선택 카드 또는 단일 selection panel의 관련 작업 메뉴; 목록 행마다 반복 버튼 없음",
+        "target_context": "scene whole 또는 facility scope 명시; 시설 미지원 시 다른 시설 임의 매핑 금지",
+        "route_id": null,
+        "resolve": "A09 resolve; UI RouteController history push after support/dirty guard; 실패 시 이전 문맥 보존",
+        "back": "query/filter/sort/view/scroll/selection + workspace/build context; index revision stale이면 새 cursor로 재조회",
+        "blocked": "missing/stale/unsupported/ambiguous/dirty cancel 각각 사유; 잘못된 이동/자동 저장·폐기 금지"
+      }
+    },
+    {
+      "id": "NM-098",
+      "origin": "마을 모습",
+      "destination": "마을 스킨",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "skin",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체/시설의 실제 리소스·지원 상태 표시; 런타임/권리 제한 시 비활성 또는 메타 조회, 임의 교체 금지; 시설/전체 마을 문맥 구분, 지원되지 않는 시설 강제 매핑 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default",
+      "ui_design": {
+        "trigger": "선택 카드 또는 단일 selection panel의 관련 작업 메뉴; 목록 행마다 반복 버튼 없음",
+        "target_context": "scene whole 또는 facility scope 명시; 시설 미지원 시 다른 시설 임의 매핑 금지",
+        "route_id": null,
+        "resolve": "A09 resolve; UI RouteController history push after support/dirty guard; 실패 시 이전 문맥 보존",
+        "back": "query/filter/sort/view/scroll/selection + workspace/build context; index revision stale이면 새 cursor로 재조회",
+        "blocked": "missing/stale/unsupported/ambiguous/dirty cancel 각각 사유; 잘못된 이동/자동 저장·폐기 금지"
+      }
+    },
+    {
+      "id": "NM-099",
+      "origin": "마을 모습",
+      "destination": "마을 설정",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "editor",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 검증된 담당 정의/참조와 같은 Workspace/Revision 연결, 실제 저장은 별도 명시 승인; 시설/전체 마을 문맥 구분, 지원되지 않는 시설 강제 매핑 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default",
+      "ui_design": {
+        "trigger": "선택 카드 또는 단일 selection panel의 관련 작업 메뉴; 목록 행마다 반복 버튼 없음",
+        "target_context": "정확 RecordRef + owner/Workspace/revision/permission; 진입은 쓰기 승인 아님",
+        "route_id": null,
+        "resolve": "A09 resolve; UI RouteController history push after support/dirty guard; 실패 시 이전 문맥 보존",
+        "back": "query/filter/sort/view/scroll/selection + workspace/build context; index revision stale이면 새 cursor로 재조회",
+        "blocked": "missing/stale/unsupported/ambiguous/dirty cancel 각각 사유; 잘못된 이동/자동 저장·폐기 금지"
+      }
+    }
+  ],
+  "data": {
+    "common": [
+      "Existing RecordRef/SourceRef/FileRef/Evidence/RelationRef/ResourceRef/WorkspaceRef/ChangePreview/ValidationReport/ReportDataset/SaveSnapshot; logical projection proposal only",
+      "verified field value + units + evidence; unknown/partial/unsupported/error distinct from zero",
+      "definitions, Workspace draft, verified Save campaign state and actual applied mod state separate"
+    ],
+    "projections": {
+      "DungeonProjection": [
+        "identity/LOC/source/region/difficulty",
+        "unlock/quest window/objectives/conditions",
+        "fixed topology vs generation rules",
+        "Interior/Encounter/Mash/Battle/Formation/Monster/Curio/Boss refs",
+        "weight/raw condition/verified probability only",
+        "quest/Encounter-owned rewards and loot refs",
+        "resources/dialogue/relations",
+        "typed counts/scope/coverage"
+      ],
+      "HamletProjection": [
+        "identity/LOC/source",
+        "scene/background/Building/Facility refs with verified position/size/order/hit region",
+        "upgrade/cost/unlock/effect",
+        "District/Estate confirmed data",
+        "Town Event condition/target/time/weight/duration/reward",
+        "dialogue context/occurrence",
+        "resource/FX refs and relationship evidence"
+      ],
+      "LayoutProjection": [
+        "exact owner and element refs, original coordinate values/unit/frame if verified",
+        "view transform independent of persisted layout",
+        "domain-specific constraints/support and edit capability",
+        "selected element and change preview with revision/affected refs",
+        "validation status and unknown fields preserved"
+      ]
+    },
+    "layout_contract": {
+      "reuse": "던전 구성·마을 구성·도감 인벤토리 공통 시각 배치 컴포넌트; scene/slot/grid semantic adapters distinct; UI does not decide game validity",
+      "actions": [
+        "select exact element",
+        "zoom/pan independent of saved model",
+        "drag/drop or supported coordinate/slot input proposal",
+        "preview change/diff/impact",
+        "validate domain rules and explicit save"
+      ],
+      "guards": [
+        "실제 좌표/단위/원점/표시 순서/클릭 영역/슬롯·점유/논리 수용량 미검증이면 편집 제한",
+        "시각 겹침을 무조건 게임 충돌로 단정하지 않음",
+        "scene layout and detail editor use same owner/Workspace/revision, stale guard; no duplicated DB",
+        "원본/미변경 속성 보존, reset only explicit baseline, safe draft vs export block"
+      ]
+    },
+    "ownership": [
+      [
+        "출현/방·복도/Encounter/Mash/Battle/Formation/조합",
+        "던전 구성"
+      ],
+      [
+        "Quest/Unlock/Quest Window/목표·상세 규칙·던전/퀘스트 완료 보상",
+        "던전 설정"
+      ],
+      [
+        "Encounter 고유 보상 구성 및 참조",
+        "던전 구성·설정 동일 Workspace 레코드; 상세 보상 규칙은 던전 설정"
+      ],
+      [
+        "몬스터 자체 전투 보상/고유 정의",
+        "몬스터 설정"
+      ],
+      [
+        "골동품 자체 조사·아이템 상호작용·보상",
+        "골동품 설정"
+      ],
+      [
+        "마을 건물/시설 위치·크기·표시 순서·이벤트/FX 연결",
+        "마을 구성"
+      ],
+      [
+        "시설/강화/비용/해금/이벤트 상세·시설/이벤트 보상",
+        "마을 설정"
+      ],
+      [
+        "환경/건물 리소스 자체",
+        "해당 전문 스킨; 자원 관리자 준비; 공용 이미지 도감 설정"
+      ],
+      [
+        "공용 Effect/Buff/Skill/기벽 등",
+        "도감 설정, 전문 설정 참조 변경"
+      ],
+      [
+        "번역 문자열",
+        "자원 관리자 > 번역 및 폰트, 동일 LocalizationService"
+      ],
+      [
+        "공용 Loot 전용 편집 및 신규 공용 테이블 생성 상세",
+        "보류, 공유 변경 영향 표시"
+      ],
+      [
+        "Save",
+        "읽기 전용 검증된 캠페인 projection"
+      ],
+      [
+        "출력",
+        "A17 게임 패키지/A18 문서 분리"
+      ]
+    ],
+    "save_policy": "No Save edit, no automatic snapshot/monitor; show only supported user-provided campaign snapshot with profile/time/evidence, separate definition unlock/upgrade from actual state, no guessed progress or values",
+    "weight_policy": "raw weights/conditions separate from verified probabilities; no random dungeon generation prediction/simulation/expected reward V3",
+    "write_flow": [
+      "resolve actual owner/support",
+      "Workspace copy + expected revision",
+      "preview changed fields + affected refs + rights + unknown preservation",
+      "explicit apply/save through A13; failed save preserves previous snapshot",
+      "A14 validation revision/dependency fingerprint; SAVE_BLOCK vs EXPORT_BLOCK",
+      "A16 committed registry integration then separate A17 explicit final export"
+    ],
+    "execution": "NOT_RUN"
+  },
+  "candidates": {
+    "dungeon": [
+      "DUN-G01~17",
+      "DUN-C01~10",
+      "DUN-AC01~12"
+    ],
+    "hamlet": [
+      "HAM-G01~17",
+      "HAM-C01~12",
+      "HAM-AC01~12"
+    ],
+    "status": "group candidate references only; no new canonical IDs or per-id semantics"
+  },
+  "cross_trace": [
+    {
+      "id": "QUIRK-002",
+      "owner": "DP2-06",
+      "source": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "local": "마을 도감/시설 참조",
+      "existing_ac_candidates": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ]
+    },
+    {
+      "id": "HD-001",
+      "owner": "V1 preserved",
+      "local": "상황별 대사·언어·기본 이름; 마을 상황 중심 projection, 동일 원본"
+    },
+    {
+      "id": "HD-004",
+      "owner": "V1 preserved",
+      "local": "영웅 전용 마을 이벤트 및 관련 건물, 동일 원본"
+    }
+  ],
+  "export_handoff": {
+    "owner": "DP2-08",
+    "dungeon": {
+      "source": "42dc68f5db4c81a394f8f7ebbfcf9fde",
+      "id": "EXP-DUN-001",
+      "guide": [
+        "던전 이미지/기본/해금/지역 및 방·복도",
+        "몬스터·골동품·Encounter/Mash/Battle",
+        "퀘스트·보스·목표·특수 조건·보상"
+      ],
+      "expand": "복합 던전·보스 단계·출현 규칙"
+    },
+    "hamlet": {
+      "source": "42dc68f5db4c81afb6e6f5174b56d2bf",
+      "id": "EXP-HAM-001",
+      "guide": [
+        "마을 전체/건물 배치/시설 기능",
+        "강화 단계/비용/해금/효과",
+        "District/Estate/Town Event/특수 조건/보상"
+      ],
+      "expand": "개별 건물 상세 및 복합 이벤트",
+      "individual_facility": true
+    },
+    "types": [
+      "공략형",
+      "상세형",
+      "비교형",
+      "검증형"
+    ],
+    "formats": [
+      "PPTX",
+      "XLSX",
+      "DOCX",
+      "TXT"
+    ],
+    "guards": "page format only; same evidence/source/revision; no invented random map or Save state; A18 separate from A17; renderer NOT_RUN"
+  },
+  "guards": [
+    "All layout/projections/fixtures are proposals, not actual game schema/format/support proof.",
+    "Four original grouped definitions and 16 historical member IDs preserved; no invented per-ID meaning. DP2-02 formal mapping open.",
+    "DP2-03/04 review open; V1 frozen; seven risks and RIGHTS OPEN; no product tests/new edges/code/main changes.",
+    "DP2-06 common editor/layout/QUIRK; DP2-07 resources/LOC/creation; DP2-08 Save and document output; DP2-09 actual parser/layout/write/package/runtime rules."
+  ]
+}

@@ -1,0 +1,2809 @@
+{
+  "document_id": "DP2-09",
+  "revision": "v0.1",
+  "date": "2026-12-08 KST",
+  "status": "INTEGRATION_CONTRACT_DRAFT_COMPLETE_PHYSICAL_BLOCKERS_OPEN",
+  "pins": {
+    "arch": {
+      "path": "docs/architecture/MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "ref": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    },
+    "data": {
+      "path": "docs/architecture/MP-03-DATA-CONTRACT-MAP_v0.1.json",
+      "ref": "aa76e9f2ca02767734d6a9fd62a76f09e46d79a2",
+      "blob": "fa6f0db1b628c846a4bf8a4e48578f0207b21911"
+    },
+    "svc": {
+      "path": "docs/architecture/MP-05-SERVICE-CONTRACT-MAP_v0.1.json",
+      "ref": "eb78b92d491a95f6dfc147995c6a4b8412172e2c",
+      "blob": "daad63c3a2dc3d2ee9df60e2911cd2ed49d3c915"
+    },
+    "ws": {
+      "path": "docs/architecture/MP-07-WORKSPACE-CONTRACT-MAP_v0.1.json",
+      "ref": "e10caa6765821b7c8e41b0ca5b9acad5a1c8dbf1",
+      "blob": "0ae88112ddc1d4377c7e67016c4860768e97dd0e"
+    },
+    "handoff": {
+      "path": "docs/architecture/MP-12-OPEN-ITEM-OWNER-AND-HANDOFF-REGISTER_v0.1.json",
+      "ref": "1f4d73b89601a5a60b4ed8a5b576c9f3cb665131",
+      "blob": "65d737964491395c1462714ccb8147cfd1b7f489"
+    },
+    "trace": {
+      "path": "docs/architecture/DP2-02-REQ-AC-TV-TRACE_v0.1.json",
+      "ref": "390a46c153a23baa9e8be3453042ddc0fed48e93",
+      "blob": "aa636c86959ea5e4449f9411f51d6b987cacb2a3"
+    },
+    "ui": {
+      "path": "docs/architecture/DP2-03-SCREEN-NAV-ERR-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "15d0c20756e7d53b9d5a586ef1a88d852539ab9a",
+      "blob": "ee869a44f6d92b54751873a569f84e978891ec7a"
+    },
+    "moncur": {
+      "path": "docs/architecture/DP2-04-MON-CUR-SCREEN-DATA-TRACE_v0.1.json",
+      "ref": "dc09d09302396e8c222131148a0b82cfc631ac92",
+      "blob": "aca321dc5bef4d90a61a58f46b98fe5e917d87dd"
+    },
+    "world": {
+      "path": "docs/architecture/DP2-05-DUN-HAM-SCREEN-DATA-TRACE_v0.1.json",
+      "ref": "8b2294260e99b4dcf7e2d35add5487c1b8055a0c",
+      "blob": "47c2337ccd64c1bcbced81e46f2303ad3a8da042"
+    },
+    "codex": {
+      "path": "docs/architecture/DP2-06-CODEX-EDITOR-FUNCTION-TRACE_v0.1.json",
+      "ref": "6c5fba73e12fc042ab6240689c3bf0fee75ff7fa",
+      "blob": "01921ee60a44b25d73e6cd28b95b52ac864502ce"
+    },
+    "tools": {
+      "path": "docs/architecture/DP2-07-RESOURCE-MOD-LOC-DETAIL-CONTRACT_v0.1.json",
+      "ref": "d8a5ac9a7b3f417f9cab4fb61ae80c2224b8bad9",
+      "blob": "0c568aafa85efc0a58b3918dd5f3a48e2f3c6d48"
+    },
+    "report": {
+      "path": "docs/architecture/DP2-08-REPORT-DOCUMENT-SAVE-CONTRACT_v0.1.json",
+      "ref": "ce98fcfe805c3ca7f408e05fa3788db6ecae62fe",
+      "blob": "2067cb8c5ec2e8b9e742f3eb3e3701b71adcf5bf"
+    }
+  },
+  "source_notion": {
+    "api": "418c68f5db4c818c96ecf0c0581f5def",
+    "module": "42cc68f5db4c8179ab63ccd03a317b53",
+    "tech": "42dc68f5db4c81e4b008f6ab8e5740d7",
+    "gates": "42dc68f5db4c813da28dde70bb9a0728",
+    "workspace": "42dc68f5db4c8130ac1ce37734e80dc6",
+    "master": "42ec68f5db4c81539054f0075a3a7709"
+  },
+  "counts": {
+    "nodes": 40,
+    "edges": 97,
+    "visited": 40,
+    "services": 20,
+    "data_families": 22,
+    "base_dto": 15,
+    "extension_dto_candidates": 8,
+    "policy_groups": 12,
+    "flows": 16,
+    "unique_flow_pairs": 57,
+    "invalid_pairs": 0,
+    "gates": 14,
+    "synthetic_pass": 17,
+    "product_tests": 0,
+    "new_edges": 0,
+    "new_formal_ids": 0
+  },
+  "dp2_08_residual": {
+    "date": "2026-12-08 KST",
+    "environment": "Linux Python 3.13.5",
+    "method": "isolated temporary directory; Fraction-based guarded percentages; exact metric/unit/scope/denom/ruleset/coverage comparison; declarative test predicate; python-pptx/python-docx/artifact_tool and UTF-8 readback; staged failure without replace. No product service, source game or Save touched. Temporary fixtures deleted. Initial result-print call failed on missing artifact_tool distribution metadata; results recovered from same kernel in subsequent successful call; no library version asserted.",
+    "tests": [
+      {
+        "name": "verified 12/20",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "zero denominator",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "unknown denominator",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "impossible count",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "known zero",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "compatible comparison",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "incompatible denominator",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "missing history",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "challenge incomplete history",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "violation despite incomplete history",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "complete evidence",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "not applicable",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "PPTX 5 cards 3 slides structural reopen Korean",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "DOCX Korean text structural reopen",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "XLSX numeric zero and Korean structural reopen",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "TXT UTF8 readback",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      },
+      {
+        "name": "failed staged output preserves old result",
+        "status": "PASS",
+        "scope": "SYNTHETIC_ISOLATED_PROBE_ONLY"
+      }
+    ],
+    "limits": [
+      "structural reopen only, not Office/actual visual rendering, long-card splitting, fonts, actual template, Windows atomicity or product AC/TV",
+      "PPT library metadata found for 골동품 공략(2).pptx; raw materialization refused (no authorized raw-byte path); original geometry NOT_RUN",
+      "local mounted heroes.zip and project files do not provide approved active Save set; no actual Save read/decode or Windows safety proof",
+      "actual community rules and field mapping not approved; source variants recorded, product evaluation NOT_RUN"
+    ],
+    "challenge_sources": [
+      {
+        "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3462224572",
+        "kind": "community guide",
+        "observation": "Torchless Bloodmoon all-boss/all-DLC combined variant; not official default"
+      },
+      {
+        "url": "https://steamcommunity.com/workshop/filedetails/?id=3440606712&l=french",
+        "kind": "community mod description",
+        "observation": "regions with fixed high light require separate mod in described variant"
+      },
+      {
+        "url": "https://steamcommunity.com/app/262060/discussions/0/3819654644921975059/",
+        "kind": "community discussion",
+        "observation": "one hero per class in roster as one variant"
+      },
+      {
+        "url": "https://www.reddit.com/r/darkestdungeon/comments/1cu3jko/favourite_selfimposed_challenge_run_dd_1/",
+        "kind": "community discussion",
+        "observation": "replacement after death allowed in one variant"
+      },
+      {
+        "url": "https://www.reddit.com/r/darkestdungeon/comments/1g7tvlt",
+        "kind": "community discussion",
+        "observation": "no replacement after death in another variant"
+      }
+    ],
+    "challenge_disposition": "candidate rule metadata: light scope/region exceptions; class cap simultaneous roster vs entire campaign, replacement policy; required full historical evidence; no default rule adopted; user approval and actual field proof required"
+  },
+  "baseline": {
+    "nodes": [
+      {
+        "id": "P01",
+        "name": "AppShell / Components",
+        "responsibility": "UI 상태·공통 화면",
+        "input": "사용자 입력 / DTO",
+        "output": "화면·이벤트",
+        "ownership": "일시적 UI 상태",
+        "collaboration_description": "Application 계약",
+        "prohibited": "SQL·원본 접근",
+        "source_row": "| P01 | AppShell / Components | UI 상태·공통 화면 | 사용자 입력 / DTO | 화면·이벤트 | 일시적 UI 상태 | Application 계약 | SQL·원본 접근 |"
+      },
+      {
+        "id": "P02",
+        "name": "Viewer / Tool Views",
+        "responsibility": "기능별 화면",
+        "input": "Query·Result",
+        "output": "목록·상세·요청",
+        "ownership": "화면 상태",
+        "collaboration_description": "Viewer/각 Tool 서비스",
+        "prohibited": "파서·저장 구현",
+        "source_row": "| P02 | Viewer / Tool Views | 기능별 화면 | Query·Result | 목록·상세·요청 | 화면 상태 | Viewer/각 Tool 서비스 | 파서·저장 구현 |"
+      },
+      {
+        "id": "P03",
+        "name": "Runtime Adapter",
+        "responsibility": "재생·해제",
+        "input": "ResourceRef·재생 명령",
+        "output": "프레임·재생 상태",
+        "ownership": "재생 세션",
+        "collaboration_description": "Resource 계약",
+        "prohibited": "스킨 규칙·원본 쓰기",
+        "source_row": "| P03 | Runtime Adapter | 재생·해제 | ResourceRef·재생 명령 | 프레임·재생 상태 | 재생 세션 | Resource 계약 | 스킨 규칙·원본 쓰기 |"
+      },
+      {
+        "id": "A01",
+        "name": "SourceService",
+        "responsibility": "출처 등록·검증 조율",
+        "input": "경로·유형",
+        "output": "SourceRef·상태",
+        "ownership": "등록 정책",
+        "collaboration_description": "Discovery/Settings",
+        "prohibited": "원본 수정",
+        "source_row": "| A01 | SourceService | 출처 등록·검증 조율 | 경로·유형 | SourceRef·상태 | 등록 정책 | Discovery/Settings | 원본 수정 |"
+      },
+      {
+        "id": "A02",
+        "name": "ScannerService",
+        "responsibility": "스캔 요청 조율",
+        "input": "SourceRef",
+        "output": "목록·진행·오류",
+        "ownership": "작업 요청",
+        "collaboration_description": "Scanner/Worker",
+        "prohibited": "직접 파싱",
+        "source_row": "| A02 | ScannerService | 스캔 요청 조율 | SourceRef | 목록·진행·오류 | 작업 요청 | Scanner/Worker | 직접 파싱 |"
+      },
+      {
+        "id": "A03",
+        "name": "ParserService",
+        "responsibility": "파싱 요청 계약",
+        "input": "FileRef",
+        "output": "raw·후보·근거",
+        "ownership": "파싱 결과 계약",
+        "collaboration_description": "Parser",
+        "prohibited": "추측 값 생성",
+        "source_row": "| A03 | ParserService | 파싱 요청 계약 | FileRef | raw·후보·근거 | 파싱 결과 계약 | Parser | 추측 값 생성 |"
+      },
+      {
+        "id": "A04",
+        "name": "IndexService",
+        "responsibility": "갱신·정확 조회",
+        "input": "scope·RecordRef",
+        "output": "revision·후보",
+        "ownership": "조회 계약",
+        "collaboration_description": "Index/Normalization",
+        "prohibited": "임의 override",
+        "source_row": "| A04 | IndexService | 갱신·정확 조회 | scope·RecordRef | revision·후보 | 조회 계약 | Index/Normalization | 임의 override |"
+      },
+      {
+        "id": "A05",
+        "name": "SearchService",
+        "responsibility": "범위별 검색",
+        "input": "Query",
+        "output": "Page",
+        "ownership": "검색 정책",
+        "collaboration_description": "Index/Localization",
+        "prohibited": "별도 원본 스캔",
+        "source_row": "| A05 | SearchService | 범위별 검색 | Query | Page | 검색 정책 | Index/Localization | 별도 원본 스캔 |"
+      },
+      {
+        "id": "A06",
+        "name": "ViewerService / Hero",
+        "responsibility": "목록·상세 projection 및 영웅 기능 조율",
+        "input": "RecordRef·filter",
+        "output": "DTO·지원 상태",
+        "ownership": "projection",
+        "collaboration_description": "Index/Relation/Resource/Localization",
+        "prohibited": "직접 SQL·쓰기",
+        "source_row": "| A06 | ViewerService / Hero | 목록·상세 projection 및 영웅 기능 조율 | RecordRef·filter | DTO·지원 상태 | projection | Index/Relation/Resource/Localization | 직접 SQL·쓰기 |"
+      },
+      {
+        "id": "A07",
+        "name": "LocalizationService",
+        "responsibility": "문자열 해석·번역 작업 조율",
+        "input": "RecordRef·언어",
+        "output": "값·언어·근거·fallback",
+        "ownership": "fallback 정책",
+        "collaboration_description": "Localization adapter/Workspace",
+        "prohibited": "UI 번역 혼합·원본 쓰기",
+        "source_row": "| A07 | LocalizationService | 문자열 해석·번역 작업 조율 | RecordRef·언어 | 값·언어·근거·fallback | fallback 정책 | Localization adapter/Workspace | UI 번역 혼합·원본 쓰기 |"
+      },
+      {
+        "id": "A08",
+        "name": "RelationService",
+        "responsibility": "직접·역참조 조회",
+        "input": "RecordRef·방향",
+        "output": "RelationRef·Evidence",
+        "ownership": "조회 계약",
+        "collaboration_description": "Relation store",
+        "prohibited": "추론을 확정 관계로 저장",
+        "source_row": "| A08 | RelationService | 직접·역참조 조회 | RecordRef·방향 | RelationRef·Evidence | 조회 계약 | Relation store | 추론을 확정 관계로 저장 |"
+      },
+      {
+        "id": "A09",
+        "name": "NavigationService",
+        "responsibility": "UI route·복귀 결정",
+        "input": "RecordRef·context",
+        "output": "route·미지원 사유",
+        "ownership": "navigation context",
+        "collaboration_description": "Route registry",
+        "prohibited": "MCP 화면 이동",
+        "source_row": "| A09 | NavigationService | UI route·복귀 결정 | RecordRef·context | route·미지원 사유 | navigation context | Route registry | MCP 화면 이동 |"
+      },
+      {
+        "id": "A10",
+        "name": "FavoriteService / Pin",
+        "responsibility": "등록·해제·고정 조율",
+        "input": "target·view",
+        "output": "목록·상태",
+        "ownership": "즐겨찾기/Pin 정책",
+        "collaboration_description": "설정 저장 adapter",
+        "prohibited": "게임 데이터 수정",
+        "source_row": "| A10 | FavoriteService / Pin | 등록·해제·고정 조율 | target·view | 목록·상태 | 즐겨찾기/Pin 정책 | 설정 저장 adapter | 게임 데이터 수정 |"
+      },
+      {
+        "id": "A11",
+        "name": "SettingsService",
+        "responsibility": "설정 검증·적용",
+        "input": "section·patch",
+        "output": "설정·적용 결과",
+        "ownership": "설정 정책",
+        "collaboration_description": "Settings adapter",
+        "prohibited": "비밀정보 노출",
+        "source_row": "| A11 | SettingsService | 설정 검증·적용 | section·patch | 설정·적용 결과 | 설정 정책 | Settings adapter | 비밀정보 노출 |"
+      },
+      {
+        "id": "A12",
+        "name": "ResourceService",
+        "responsibility": "리소스 해석 계약",
+        "input": "FileRef·action·skin",
+        "output": "리소스 세트·지원 상태",
+        "ownership": "리소스 조회 계약",
+        "collaboration_description": "Resource resolver",
+        "prohibited": "재생 직접 구현",
+        "source_row": "| A12 | ResourceService | 리소스 해석 계약 | FileRef·action·skin | 리소스 세트·지원 상태 | 리소스 조회 계약 | Resource resolver | 재생 직접 구현 |"
+      },
+      {
+        "id": "A13",
+        "name": "WorkspaceService",
+        "responsibility": "복사·편집·저장·복구 조율",
+        "input": "파일·preview·revision",
+        "output": "WorkspaceRef·항목 결과",
+        "ownership": "편집 승인 및 revision 계약",
+        "collaboration_description": "Workspace adapter/Validation",
+        "prohibited": "원본 쓰기",
+        "source_row": "| A13 | WorkspaceService | 복사·편집·저장·복구 조율 | 파일·preview·revision | WorkspaceRef·항목 결과 | 편집 승인 및 revision 계약 | Workspace adapter/Validation | 원본 쓰기 |"
+      },
+      {
+        "id": "A14",
+        "name": "ValidationService",
+        "responsibility": "검증 실행·보고",
+        "input": "workspace·revision·scope",
+        "output": "ValidationReport",
+        "ownership": "검증 보고 계약",
+        "collaboration_description": "Domain rules/Index/Workspace",
+        "prohibited": "오류 무시 출력",
+        "source_row": "| A14 | ValidationService | 검증 실행·보고 | workspace·revision·scope | ValidationReport | 검증 보고 계약 | Domain rules/Index/Workspace | 오류 무시 출력 |"
+      },
+      {
+        "id": "A15",
+        "name": "ModManagementService",
+        "responsibility": "목록·diff·충돌·내부 순서 계획",
+        "input": "source·filter",
+        "output": "비교·후보·계획",
+        "ownership": "관리 계획",
+        "collaboration_description": "Index/Relation",
+        "prohibited": "게임 적용·자동 병합 확정",
+        "source_row": "| A15 | ModManagementService | 목록·diff·충돌·내부 순서 계획 | source·filter | 비교·후보·계획 | 관리 계획 | Index/Relation | 게임 적용·자동 병합 확정 |"
+      },
+      {
+        "id": "A16",
+        "name": "ModCreationService",
+        "responsibility": "구성·병합 계획·승인 staging",
+        "input": "inputs·approved plan",
+        "output": "composition·WorkspaceRef",
+        "ownership": "구성/병합 계획",
+        "collaboration_description": "Workspace/Validation/Relation",
+        "prohibited": "별도 ModBuilderService·직접 쓰기",
+        "source_row": "| A16 | ModCreationService | 구성·병합 계획·승인 staging | inputs·approved plan | composition·WorkspaceRef | 구성/병합 계획 | Workspace/Validation/Relation | 별도 ModBuilderService·직접 쓰기 |"
+      },
+      {
+        "id": "A17",
+        "name": "ModExportService",
+        "responsibility": "출력 preview·승인 조율",
+        "input": "WorkspaceRef·report·destination",
+        "output": "출력 결과",
+        "ownership": "출력 승인 계약",
+        "collaboration_description": "Validation/Export adapter",
+        "prohibited": "원본 경로 출력",
+        "source_row": "| A17 | ModExportService | 출력 preview·승인 조율 | WorkspaceRef·report·destination | 출력 결과 | 출력 승인 계약 | Validation/Export adapter | 원본 경로 출력 |"
+      },
+      {
+        "id": "A18",
+        "name": "DocumentExportService",
+        "responsibility": "문서 출력 조율",
+        "input": "dataset·format",
+        "output": "PPTX/XLSX/DOCX/TXT",
+        "ownership": "문서 요청",
+        "collaboration_description": "Viewer/Document writer",
+        "prohibited": "게임 수정·PDF/MD 범위 확대",
+        "source_row": "| A18 | DocumentExportService | 문서 출력 조율 | dataset·format | PPTX/XLSX/DOCX/TXT | 문서 요청 | Viewer/Document writer | 게임 수정·PDF/MD 범위 확대 |"
+      },
+      {
+        "id": "A19",
+        "name": "DiagnosticsService",
+        "responsibility": "오류 조회·기록 계약",
+        "input": "event·scope",
+        "output": "진단 결과",
+        "ownership": "진단 정책",
+        "collaboration_description": "Logging",
+        "prohibited": "민감정보 노출",
+        "source_row": "| A19 | DiagnosticsService | 오류 조회·기록 계약 | event·scope | 진단 결과 | 진단 정책 | Logging | 민감정보 노출 |"
+      },
+      {
+        "id": "D01",
+        "name": "Entity / Identity",
+        "responsibility": "ID·출처·revision 의미",
+        "input": "raw 후보",
+        "output": "정규 모델",
+        "ownership": "모델 불변조건",
+        "collaboration_description": "순수 모델",
+        "prohibited": "Qt/SQL/IO",
+        "source_row": "| D01 | Entity / Identity | ID·출처·revision 의미 | raw 후보 | 정규 모델 | 모델 불변조건 | 순수 모델 | Qt/SQL/IO |"
+      },
+      {
+        "id": "D02",
+        "name": "Relation / Evidence",
+        "responsibility": "관계 의미·근거 구분",
+        "input": "참조 후보",
+        "output": "관계 모델",
+        "ownership": "관계 규칙",
+        "collaboration_description": "순수 모델",
+        "prohibited": "근거 없는 확정",
+        "source_row": "| D02 | Relation / Evidence | 관계 의미·근거 구분 | 참조 후보 | 관계 모델 | 관계 규칙 | 순수 모델 | 근거 없는 확정 |"
+      },
+      {
+        "id": "D03",
+        "name": "Game Rules / Validation Policy",
+        "responsibility": "검증된 게임 규칙·검증 판정",
+        "input": "모델·규칙",
+        "output": "issue·판정",
+        "ownership": "규칙",
+        "collaboration_description": "순수 모델",
+        "prohibited": "미검증 규칙 확정",
+        "source_row": "| D03 | Game Rules / Validation Policy | 검증된 게임 규칙·검증 판정 | 모델·규칙 | issue·판정 | 규칙 | 순수 모델 | 미검증 규칙 확정 |"
+      },
+      {
+        "id": "I01",
+        "name": "Discovery",
+        "responsibility": "경로 탐색·정규화",
+        "input": "설정·Steam 정보",
+        "output": "후보 경로",
+        "ownership": "탐색 결과",
+        "collaboration_description": "OS/파일시스템 읽기",
+        "prohibited": "등록 정책 중복",
+        "source_row": "| I01 | Discovery | 경로 탐색·정규화 | 설정·Steam 정보 | 후보 경로 | 탐색 결과 | OS/파일시스템 읽기 | 등록 정책 중복 |"
+      },
+      {
+        "id": "I02",
+        "name": "Scanner",
+        "responsibility": "파일 열거·manifest 비교",
+        "input": "SourceRef",
+        "output": "FileRef·오류",
+        "ownership": "스캔 snapshot",
+        "collaboration_description": "파일시스템 읽기",
+        "prohibited": "원본 수정",
+        "source_row": "| I02 | Scanner | 파일 열거·manifest 비교 | SourceRef | FileRef·오류 | 스캔 snapshot | 파일시스템 읽기 | 원본 수정 |"
+      },
+      {
+        "id": "I03",
+        "name": "Parser",
+        "responsibility": "형식별 원문 파싱",
+        "input": "FileRef",
+        "output": "raw·후보·진단",
+        "ownership": "파싱 결과",
+        "collaboration_description": "FileLoader",
+        "prohibited": "게임 규칙 추정",
+        "source_row": "| I03 | Parser | 형식별 원문 파싱 | FileRef | raw·후보·진단 | 파싱 결과 | FileLoader | 게임 규칙 추정 |"
+      },
+      {
+        "id": "I04",
+        "name": "Normalization",
+        "responsibility": "후보를 공통 모델로 변환",
+        "input": "파싱 결과",
+        "output": "DataRecord·Evidence",
+        "ownership": "변환 결과",
+        "collaboration_description": "Domain models",
+        "prohibited": "임의 병합",
+        "source_row": "| I04 | Normalization | 후보를 공통 모델로 변환 | 파싱 결과 | DataRecord·Evidence | 변환 결과 | Domain models | 임의 병합 |"
+      },
+      {
+        "id": "I05",
+        "name": "Index / Relation Store",
+        "responsibility": "SQLite 저장·조회·관계 인덱스",
+        "input": "정규 레코드·관계",
+        "output": "snapshot·조회 결과",
+        "ownership": "파생 인덱스",
+        "collaboration_description": "SQLite",
+        "prohibited": "원본 권위 대체",
+        "source_row": "| I05 | Index / Relation Store | SQLite 저장·조회·관계 인덱스 | 정규 레코드·관계 | snapshot·조회 결과 | 파생 인덱스 | SQLite | 원본 권위 대체 |"
+      },
+      {
+        "id": "I06",
+        "name": "Localization Adapter",
+        "responsibility": "XML/LOC/LOC2 읽기·지원 상태",
+        "input": "FileRef",
+        "output": "문자열 후보",
+        "ownership": "파생 문자열",
+        "collaboration_description": "Parser/파일 읽기",
+        "prohibited": "fallback 정책 중복",
+        "source_row": "| I06 | Localization Adapter | XML/LOC/LOC2 읽기·지원 상태 | FileRef | 문자열 후보 | 파생 문자열 | Parser/파일 읽기 | fallback 정책 중복 |"
+      },
+      {
+        "id": "I07",
+        "name": "Resource Resolver / Runtime Metadata",
+        "responsibility": "리소스 세트 탐색·메타데이터",
+        "input": "FileRef·skin",
+        "output": "SKEL/Atlas/PNG/FX refs",
+        "ownership": "리소스 메타데이터",
+        "collaboration_description": "파일 읽기",
+        "prohibited": "UI 재생",
+        "source_row": "| I07 | Resource Resolver / Runtime Metadata | 리소스 세트 탐색·메타데이터 | FileRef·skin | SKEL/Atlas/PNG/FX refs | 리소스 메타데이터 | 파일 읽기 | UI 재생 |"
+      },
+      {
+        "id": "I08",
+        "name": "Workspace Adapter",
+        "responsibility": "편집 파일·revision 저장·복구",
+        "input": "승인 변경·expected revision",
+        "output": "commit·복구 결과",
+        "ownership": "Workspace 실제 저장",
+        "collaboration_description": "보호 경계/파일·DB",
+        "prohibited": "원본/Save 쓰기",
+        "source_row": "| I08 | Workspace Adapter | 편집 파일·revision 저장·복구 | 승인 변경·expected revision | commit·복구 결과 | Workspace 실제 저장 | 보호 경계/파일·DB | 원본/Save 쓰기 |"
+      },
+      {
+        "id": "I09",
+        "name": "Mod Export Adapter",
+        "responsibility": "검증된 출력 생성",
+        "input": "승인 요청·snapshot",
+        "output": "출력 파일·결과",
+        "ownership": "출력 디렉터리",
+        "collaboration_description": "보호 경계",
+        "prohibited": "설치 경로 쓰기",
+        "source_row": "| I09 | Mod Export Adapter | 검증된 출력 생성 | 승인 요청·snapshot | 출력 파일·결과 | 출력 디렉터리 | 보호 경계 | 설치 경로 쓰기 |"
+      },
+      {
+        "id": "I10",
+        "name": "Document Writer",
+        "responsibility": "지원 형식 직렬화",
+        "input": "dataset·format",
+        "output": "문서 파일",
+        "ownership": "문서 출력",
+        "collaboration_description": "파일 writer",
+        "prohibited": "게임 데이터 변경",
+        "source_row": "| I10 | Document Writer | 지원 형식 직렬화 | dataset·format | 문서 파일 | 문서 출력 | 파일 writer | 게임 데이터 변경 |"
+      },
+      {
+        "id": "I11",
+        "name": "Settings / Favorite Store",
+        "responsibility": "앱 설정·즐겨찾기 저장",
+        "input": "검증된 상태",
+        "output": "저장 결과",
+        "ownership": "앱 전용 설정",
+        "collaboration_description": "앱 데이터 경로",
+        "prohibited": "게임 경로 쓰기",
+        "source_row": "| I11 | Settings / Favorite Store | 앱 설정·즐겨찾기 저장 | 검증된 상태 | 저장 결과 | 앱 전용 설정 | 앱 데이터 경로 | 게임 경로 쓰기 |"
+      },
+      {
+        "id": "I12",
+        "name": "Worker / Logging",
+        "responsibility": "작업 실행·취소·진단 저장",
+        "input": "작업·event",
+        "output": "진행·결과·로그",
+        "ownership": "작업 수명/로그",
+        "collaboration_description": "OS/실행 환경",
+        "prohibited": "UI 직접 변경",
+        "source_row": "| I12 | Worker / Logging | 작업 실행·취소·진단 저장 | 작업·event | 진행·결과·로그 | 작업 수명/로그 | OS/실행 환경 | UI 직접 변경 |"
+      },
+      {
+        "id": "I13",
+        "name": "MCP Adapter",
+        "responsibility": "외부 호출 권한·변환",
+        "input": "tool·args·context",
+        "output": "공통 Result",
+        "ownership": "연결/권한 상태",
+        "collaboration_description": "Application 계약",
+        "prohibited": "직접 DB/파일·임의 명령",
+        "source_row": "| I13 | MCP Adapter | 외부 호출 권한·변환 | tool·args·context | 공통 Result | 연결/권한 상태 | Application 계약 | 직접 DB/파일·임의 명령 |"
+      },
+      {
+        "id": "S01",
+        "name": "Data Sources",
+        "responsibility": "원본 및 Save 참조",
+        "input": "등록된 경로",
+        "output": "읽기 데이터",
+        "ownership": "외부 원본",
+        "collaboration_description": "읽기 전용",
+        "prohibited": "모든 쓰기",
+        "source_row": "| S01 | Data Sources | 원본 및 Save 참조 | 등록된 경로 | 읽기 데이터 | 외부 원본 | 읽기 전용 | 모든 쓰기 |"
+      },
+      {
+        "id": "X01",
+        "name": "Shared / Bootstrap",
+        "responsibility": "공통 계약 및 구성 연결",
+        "input": "설정·구현체",
+        "output": "DTO/Protocol·연결",
+        "ownership": "계약/구성",
+        "collaboration_description": "조립 시 구현체",
+        "prohibited": "업무 로직·저장",
+        "source_row": "| X01 | Shared / Bootstrap | 공통 계약 및 구성 연결 | 설정·구현체 | DTO/Protocol·연결 | 계약/구성 | 조립 시 구현체 | 업무 로직·저장 |"
+      }
+    ],
+    "edges": [
+      [
+        "P01",
+        "A01"
+      ],
+      [
+        "P01",
+        "A02"
+      ],
+      [
+        "P01",
+        "A05"
+      ],
+      [
+        "P01",
+        "A09"
+      ],
+      [
+        "P01",
+        "A10"
+      ],
+      [
+        "P01",
+        "A11"
+      ],
+      [
+        "P01",
+        "A19"
+      ],
+      [
+        "P02",
+        "P03"
+      ],
+      [
+        "P02",
+        "A05"
+      ],
+      [
+        "P02",
+        "A06"
+      ],
+      [
+        "P02",
+        "A07"
+      ],
+      [
+        "P02",
+        "A08"
+      ],
+      [
+        "P02",
+        "A09"
+      ],
+      [
+        "P02",
+        "A10"
+      ],
+      [
+        "P02",
+        "A11"
+      ],
+      [
+        "P02",
+        "A12"
+      ],
+      [
+        "P02",
+        "A13"
+      ],
+      [
+        "P02",
+        "A14"
+      ],
+      [
+        "P02",
+        "A15"
+      ],
+      [
+        "P02",
+        "A16"
+      ],
+      [
+        "P02",
+        "A17"
+      ],
+      [
+        "P02",
+        "A18"
+      ],
+      [
+        "P03",
+        "A12"
+      ],
+      [
+        "A01",
+        "I01"
+      ],
+      [
+        "A01",
+        "A11"
+      ],
+      [
+        "A02",
+        "I02"
+      ],
+      [
+        "A02",
+        "I12"
+      ],
+      [
+        "A03",
+        "I03"
+      ],
+      [
+        "A04",
+        "A02"
+      ],
+      [
+        "A04",
+        "A03"
+      ],
+      [
+        "A04",
+        "I04"
+      ],
+      [
+        "A04",
+        "I05"
+      ],
+      [
+        "A04",
+        "I06"
+      ],
+      [
+        "A04",
+        "I07"
+      ],
+      [
+        "A04",
+        "I12"
+      ],
+      [
+        "A05",
+        "A04"
+      ],
+      [
+        "A05",
+        "A07"
+      ],
+      [
+        "A06",
+        "A04"
+      ],
+      [
+        "A06",
+        "A08"
+      ],
+      [
+        "A06",
+        "A12"
+      ],
+      [
+        "A06",
+        "A07"
+      ],
+      [
+        "A06",
+        "D03"
+      ],
+      [
+        "A07",
+        "I06"
+      ],
+      [
+        "A07",
+        "A13"
+      ],
+      [
+        "A07",
+        "I05"
+      ],
+      [
+        "A08",
+        "I05"
+      ],
+      [
+        "A08",
+        "D02"
+      ],
+      [
+        "A10",
+        "I11"
+      ],
+      [
+        "A11",
+        "I11"
+      ],
+      [
+        "A12",
+        "I07"
+      ],
+      [
+        "A12",
+        "D03"
+      ],
+      [
+        "A13",
+        "I08"
+      ],
+      [
+        "A13",
+        "A14"
+      ],
+      [
+        "A13",
+        "A04"
+      ],
+      [
+        "A14",
+        "D03"
+      ],
+      [
+        "A14",
+        "I05"
+      ],
+      [
+        "A14",
+        "I08"
+      ],
+      [
+        "A15",
+        "A04"
+      ],
+      [
+        "A15",
+        "A08"
+      ],
+      [
+        "A16",
+        "A13"
+      ],
+      [
+        "A16",
+        "A14"
+      ],
+      [
+        "A16",
+        "A08"
+      ],
+      [
+        "A17",
+        "A14"
+      ],
+      [
+        "A17",
+        "I08"
+      ],
+      [
+        "A17",
+        "I09"
+      ],
+      [
+        "A18",
+        "A06"
+      ],
+      [
+        "A18",
+        "I10"
+      ],
+      [
+        "A19",
+        "I12"
+      ],
+      [
+        "D02",
+        "D01"
+      ],
+      [
+        "D03",
+        "D01"
+      ],
+      [
+        "D03",
+        "D02"
+      ],
+      [
+        "I01",
+        "S01"
+      ],
+      [
+        "I02",
+        "S01"
+      ],
+      [
+        "I03",
+        "S01"
+      ],
+      [
+        "I04",
+        "D01"
+      ],
+      [
+        "I04",
+        "D02"
+      ],
+      [
+        "I05",
+        "D01"
+      ],
+      [
+        "I05",
+        "D02"
+      ],
+      [
+        "I06",
+        "I03"
+      ],
+      [
+        "I07",
+        "S01"
+      ],
+      [
+        "I08",
+        "D01"
+      ],
+      [
+        "I09",
+        "D01"
+      ],
+      [
+        "I13",
+        "A01"
+      ],
+      [
+        "I13",
+        "A02"
+      ],
+      [
+        "I13",
+        "A04"
+      ],
+      [
+        "I13",
+        "A05"
+      ],
+      [
+        "I13",
+        "A06"
+      ],
+      [
+        "I13",
+        "A07"
+      ],
+      [
+        "I13",
+        "A08"
+      ],
+      [
+        "I13",
+        "A12"
+      ],
+      [
+        "I13",
+        "A13"
+      ],
+      [
+        "I13",
+        "A14"
+      ],
+      [
+        "I13",
+        "A15"
+      ],
+      [
+        "I13",
+        "A16"
+      ],
+      [
+        "I13",
+        "A17"
+      ],
+      [
+        "I13",
+        "A18"
+      ],
+      [
+        "I13",
+        "A19"
+      ]
+    ],
+    "overlays": [
+      "D01 A07 read/edit Protocol; A05 actual A04-only; A05→A07 max allowlist only",
+      "D02 caller explicit RefreshSource through I12 fixed handler, no new direct edge",
+      "D03 A16→A13 committed registry; no A13→A16",
+      "HB-U03 A11/I11 app Build CRUD, P02 independent calls A06/A11, .ddbuild.json approved limited handling",
+      "HD-U01/U02 A11/I11 app-owned comics/custom hero relations; A06/A08 no reverse call",
+      "D08-A A11/I11 app translation reference/TM and internal mod plan; A07 and A15 independent",
+      "D08-B A13/I08 approved Workspace serialization and image conversion, A14/D03 validation, P03 playback remains"
+    ],
+    "services": [
+      {
+        "id": "A01",
+        "name": "SourceService",
+        "operations": "logical candidates: discover/register/validate/list/unregister",
+        "dtos": "SourceRef, RevisionContext, Result",
+        "guard": "registration settings only; caller submits RefreshSource explicitly",
+        "data_families": [
+          "SOURCE"
+        ],
+        "approved_direct_targets": [
+          "I01",
+          "A11"
+        ]
+      },
+      {
+        "id": "A02",
+        "name": "ScannerService",
+        "operations": "logical candidates: scan/rescan",
+        "dtos": "TaskRef, ScanReport",
+        "guard": "registered RO scope; no index publish",
+        "data_families": [
+          "SCAN"
+        ],
+        "approved_direct_targets": [
+          "I02",
+          "I12"
+        ]
+      },
+      {
+        "id": "A03",
+        "name": "ParserService",
+        "operations": "logical candidates: parse",
+        "dtos": "FileRef, ParseResult",
+        "guard": "internal read; I03 only",
+        "data_families": [
+          "RAW"
+        ],
+        "approved_direct_targets": [
+          "I03"
+        ]
+      },
+      {
+        "id": "A04",
+        "name": "IndexService",
+        "operations": "logical candidates: refresh/get/resolve/query",
+        "dtos": "RecordRef, Resolution, Query, Page, IndexSnapshot",
+        "guard": "derived index publish only",
+        "data_families": [
+          "INDEX",
+          "IDENTITY",
+          "RECORD",
+          "EVIDENCE"
+        ],
+        "approved_direct_targets": [
+          "A02",
+          "A03",
+          "I04",
+          "I05",
+          "I06",
+          "I07",
+          "I12"
+        ]
+      },
+      {
+        "id": "A05",
+        "name": "SearchService",
+        "operations": "logical candidates: search/suggest",
+        "dtos": "Query, Page<SearchHit>",
+        "guard": "actual A04-only; history A11 separately via UI",
+        "data_families": [
+          "INDEX",
+          "RECORD"
+        ],
+        "approved_direct_targets": [
+          "A04",
+          "A07"
+        ]
+      },
+      {
+        "id": "A06",
+        "name": "ViewerService",
+        "operations": "logical candidates: list/detail and supported typed projections",
+        "dtos": "RecordRef, Query, Page, typed projection",
+        "guard": "RO; A07 read-only; existing Hero wrapper compatibility",
+        "data_families": [
+          "RECORD",
+          "RESOURCE",
+          "RELATION",
+          "LOC"
+        ],
+        "approved_direct_targets": [
+          "A04",
+          "A08",
+          "A12",
+          "A07",
+          "D03"
+        ]
+      },
+      {
+        "id": "A07",
+        "name": "LocalizationService",
+        "operations": "logical candidates: resolve/getLocalization/preview_changes",
+        "dtos": "LocalizedValue, TranslationCandidate, ChangePreview",
+        "guard": "read I05/I06; edit preview via A13, no independent writes",
+        "data_families": [
+          "LOC",
+          "WORK"
+        ],
+        "approved_direct_targets": [
+          "I06",
+          "A13",
+          "I05"
+        ]
+      },
+      {
+        "id": "A08",
+        "name": "RelationService",
+        "operations": "logical candidates: getRelations",
+        "dtos": "RecordRef, Page<RelationRef>",
+        "guard": "I05/D02 read; reverse same edge; graph expansion candidate",
+        "data_families": [
+          "RELATION",
+          "EVIDENCE"
+        ],
+        "approved_direct_targets": [
+          "I05",
+          "D02"
+        ]
+      },
+      {
+        "id": "A09",
+        "name": "NavigationService",
+        "operations": "logical candidates: resolve supported route / return context",
+        "dtos": "NavigationContext, capability / route result",
+        "guard": "no save/discard on navigation; UI performs route",
+        "data_families": [
+          "IDENTITY"
+        ],
+        "approved_direct_targets": []
+      },
+      {
+        "id": "A10",
+        "name": "FavoriteService / Pin",
+        "operations": "logical candidates: list/toggle/pin/unpin",
+        "dtos": "RecordRef, preference result",
+        "guard": "app preferences, no original modifications",
+        "data_families": [
+          "USER"
+        ],
+        "approved_direct_targets": [
+          "I11"
+        ]
+      },
+      {
+        "id": "A11",
+        "name": "SettingsService",
+        "operations": "logical candidates: get/validate/apply settings and approved collections",
+        "dtos": "settings revision, BuildRef, registered relation / reference collection, internal mod plan",
+        "guard": "approved app-owned data only; D08-A/HB-U03/HD-U01/U02; no MCP exposure",
+        "data_families": [
+          "USER"
+        ],
+        "approved_direct_targets": [
+          "I11"
+        ]
+      },
+      {
+        "id": "A12",
+        "name": "ResourceService",
+        "operations": "logical candidates: resolve/getSpineResources",
+        "dtos": "FileRef, ResourceRef, ResourceSet",
+        "guard": "RO metadata; P03 plays/disposes",
+        "data_families": [
+          "RESOURCE"
+        ],
+        "approved_direct_targets": [
+          "I07",
+          "D03"
+        ]
+      },
+      {
+        "id": "A13",
+        "name": "WorkspaceService",
+        "operations": "logical candidates: preview/apply/save/list committed/restore",
+        "dtos": "WorkspaceRef, ChangePreview, ApprovalRef, receipt",
+        "guard": "sole game-data edit; I08 committed authority; draft excluded",
+        "data_families": [
+          "WORK"
+        ],
+        "approved_direct_targets": [
+          "I08",
+          "A14",
+          "A04"
+        ]
+      },
+      {
+        "id": "A14",
+        "name": "ValidationService",
+        "operations": "logical candidates: validate",
+        "dtos": "exact snapshot, ValidationReport",
+        "guard": "rules and evidence; no implicit approval; I08 read",
+        "data_families": [
+          "WORK",
+          "RULE",
+          "EVIDENCE"
+        ],
+        "approved_direct_targets": [
+          "D03",
+          "I05",
+          "I08"
+        ]
+      },
+      {
+        "id": "A15",
+        "name": "ModManagementService",
+        "operations": "logical candidates: compare/list/conflict/order plan",
+        "dtos": "SourceRef, comparison / load context",
+        "guard": "internal plan vs game actual; approved external apply separate; no A16 direct call",
+        "data_families": [
+          "EFFECTIVE",
+          "ANALYSIS"
+        ],
+        "approved_direct_targets": [
+          "A04",
+          "A08"
+        ]
+      },
+      {
+        "id": "A16",
+        "name": "ModCreationService",
+        "operations": "logical candidates: list_workspaces/get_composition/preview_merge/preview_split/stage",
+        "dtos": "committed WorkspaceRef, composition, plan",
+        "guard": "A13 committed registry; approved staging through A13; ModBuilder alias",
+        "data_families": [
+          "WORK",
+          "RELATION"
+        ],
+        "approved_direct_targets": [
+          "A13",
+          "A14",
+          "A08"
+        ]
+      },
+      {
+        "id": "A17",
+        "name": "ModExportService",
+        "operations": "logical candidates: preview/export",
+        "dtos": "PackagePlan, ApprovalRef, ExportReceipt",
+        "guard": "A14/I08/I09; explicit destination; no install; no A13 call",
+        "data_families": [
+          "OUTPUT",
+          "WORK"
+        ],
+        "approved_direct_targets": [
+          "A14",
+          "I08",
+          "I09"
+        ]
+      },
+      {
+        "id": "A18",
+        "name": "DocumentExportService",
+        "operations": "logical candidates: preview/export",
+        "dtos": "DocumentDataset, RenderPlan, DocumentReceipt",
+        "guard": "A06/I10; non-A06 projection trust open; no direct A15/A16/A07/A11",
+        "data_families": [
+          "OUTPUT",
+          "REPORT"
+        ],
+        "approved_direct_targets": [
+          "A06",
+          "I10"
+        ]
+      },
+      {
+        "id": "A19",
+        "name": "DiagnosticsService",
+        "operations": "logical candidates: list_errors/log",
+        "dtos": "ErrorInfo, Result",
+        "guard": "I12 redacted diagnostics; no secret/absolute path",
+        "data_families": [
+          "EVIDENCE"
+        ],
+        "approved_direct_targets": [
+          "I12"
+        ]
+      },
+      {
+        "id": "I13",
+        "name": "MCP Adapter",
+        "operations": "logical candidates: list_tools/invoke",
+        "dtos": "RequestContext, Result, TaskRef",
+        "guard": "OFF default; subset of implemented authorized capabilities; no arbitrary files/settings",
+        "data_families": [
+          "EVIDENCE"
+        ],
+        "approved_direct_targets": [
+          "A01",
+          "A02",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A12",
+          "A13",
+          "A14",
+          "A15",
+          "A16",
+          "A17",
+          "A18",
+          "A19"
+        ]
+      }
+    ],
+    "data_families": [
+      {
+        "id": "SOURCE",
+        "version": "V1",
+        "owner": "A01/I01; A11/I11",
+        "objects": "SourceRef, source_scope, FileRef",
+        "authority": "registered source settings + observed files",
+        "fields": "source_id, registered_root_id, context, relative_path, source_revision, evidence",
+        "source": "PLAN-03-01",
+        "boundary": "RO except app registration; Save separate"
+      },
+      {
+        "id": "SCAN",
+        "version": "V1",
+        "owner": "A02/I02",
+        "objects": "ScanRequest, ScanResult, FileEntry",
+        "authority": "observed scan / derived inventory",
+        "fields": "scan_id, expected_source_revision, generation, coverage, fingerprint, delta",
+        "source": "PLAN-03-02",
+        "boundary": "partial coverage cannot imply removal"
+      },
+      {
+        "id": "RAW",
+        "version": "V1",
+        "owner": "A03/I03",
+        "objects": "ParseResult, RawRef, OrderedNode",
+        "authority": "original bytes / verified read ref; optional bounded cache",
+        "fields": "file_ref, fingerprint, parser_version, encoding, span, ordered_nodes, diagnostics",
+        "source": "PLAN-03-03",
+        "boundary": "no replacement decode or last-wins"
+      },
+      {
+        "id": "IDENTITY",
+        "version": "V1",
+        "owner": "D01; A04/I05",
+        "objects": "RecordRef, IdentityMap",
+        "authority": "durable ID mapping / tombstone",
+        "fields": "source_id, type, exact data_id, definition context, record_id, record_revision",
+        "source": "PLAN-03-04/05",
+        "boundary": "not disposable cache; no hash-only identity"
+      },
+      {
+        "id": "RECORD",
+        "version": "V1",
+        "owner": "I04; A04/I05; D01",
+        "objects": "DataRecord, typed projection",
+        "authority": "normalized derived record, raw preserved",
+        "fields": "record_ref, raw_ref, parsed_data, context, support status, evidence",
+        "source": "PLAN-03-04",
+        "boundary": "unknown fields and repeated fields preserved"
+      },
+      {
+        "id": "EVIDENCE",
+        "version": "V1/V3",
+        "owner": "D02; A04/I05",
+        "objects": "Evidence, verification context",
+        "authority": "observed or derived evidence",
+        "fields": "source_id,file_ref,fingerprint,span,raw value, parser version, evidence type, verification",
+        "source": "PLAN-03-04; V3-COM-04/07",
+        "boundary": "observed, inferred, user, AI, simulated distinguished"
+      },
+      {
+        "id": "RELATION",
+        "version": "V1",
+        "owner": "A08/I05; D02",
+        "objects": "RelationRef, relation_candidate",
+        "authority": "derived relation graph",
+        "fields": "from/to refs, kind, context, direction, evidence, resolution, index_revision",
+        "source": "PLAN-03-07",
+        "boundary": "MP-04 actual graph detail; no arbitrary winner"
+      },
+      {
+        "id": "LOC",
+        "version": "V1",
+        "owner": "A07/I06; A04/I05",
+        "objects": "LocalizationEntryRef, Entry, Lookup",
+        "authority": "raw string/derived mapping",
+        "fields": "source,file,language,key?,hashes,index?,occurrence,fingerprint,flags,evidence",
+        "source": "PLAN-03-06",
+        "boundary": "fallback display not stored translation; UI language separate"
+      },
+      {
+        "id": "RESOURCE",
+        "version": "V1/V2",
+        "owner": "A12/I07; P03; A04/I05",
+        "objects": "ResourceSet, ResourceRef",
+        "authority": "raw files / metadata",
+        "fields": "source/file refs, role, skin/action, format, compatibility, fingerprint, evidence",
+        "source": "PLAN-03-08; CSET-012 R002",
+        "boundary": "preview not in-game support; rights and validated replacement"
+      },
+      {
+        "id": "INDEX",
+        "version": "V1",
+        "owner": "A04/I05",
+        "objects": "IndexSnapshot, query cursor",
+        "authority": "derived published query data",
+        "fields": "index_revision, source revisions, coverage, parser/schema versions, sort key, record_id",
+        "source": "PLAN-03-05",
+        "boundary": "single writer; stale cursor requery"
+      },
+      {
+        "id": "WORK",
+        "version": "V1",
+        "owner": "A13/I08; A14; A16 read",
+        "objects": "WorkspaceRef, Manifest, ChangePreview, RecoveryDraft, ValidationReport",
+        "authority": "committed pointer + manifest; separate draft",
+        "fields": "workspace_id, parent/current revision, origin refs, fingerprints, approval/validation refs",
+        "source": "PLAN-06-02; PLAN-02-10",
+        "boundary": "A13 sole game-data change; committed registry only"
+      },
+      {
+        "id": "USER",
+        "version": "V1",
+        "owner": "A11/I11; A10",
+        "objects": "app settings, favorites, builds, translation reference collections, mod order plans",
+        "authority": "approved user-owned data",
+        "fields": "stable own IDs, schema/revision, references, explicit user choices",
+        "source": "PLAN-02-03 overlays; PLAN-03-06",
+        "boundary": "not rebuildable; future storage not auto-assigned"
+      },
+      {
+        "id": "OUTPUT",
+        "version": "V1/V2",
+        "owner": "A17/I09; A18/I10",
+        "objects": "output request, manifest/history, document dataset",
+        "authority": "separate artifact and evidence",
+        "fields": "input revision, scope, validation/approval, destination fingerprint, result",
+        "source": "PLAN-02-10; V2-RPT",
+        "boundary": "document != Custom Mod != install"
+      },
+      {
+        "id": "EFFECTIVE",
+        "version": "V2/V3",
+        "owner": "A15; A04/A08 reference",
+        "objects": "LoadContext, EffectiveView candidate",
+        "authority": "conditional projection",
+        "fields": "discovery order, configured profile, verified game order, rule/version, candidates/evidence",
+        "source": "V2 DATA/RESP; V3-COM-02/06; MA-002",
+        "boundary": "unverified winner unknown, no destructive merge"
+      },
+      {
+        "id": "SAVE",
+        "version": "V2/V3",
+        "owner": "logical Save responsibility candidate; S01 RO",
+        "objects": "SaveSnapshot, SaveProfile, EntityInstanceRef",
+        "authority": "manual read result; original Save authoritative",
+        "fields": "profile/campaign, fingerprint, analysis time, format support, observed identity, coverage",
+        "source": "V2 CL-04; V3-PH-001~004",
+        "boundary": "no automatic Save copy, monitoring, new fields"
+      },
+      {
+        "id": "REPORT",
+        "version": "V2",
+        "owner": "logical Report responsibility candidate; A18 consumer",
+        "objects": "ReportDataset, document projection, challenge evaluation",
+        "authority": "derived dataset",
+        "fields": "input snapshot, metrics, denominator, conditions, unknown, preset revision, evidence",
+        "source": "V2-RPT; RPT-17/19~26",
+        "boundary": "report calculation separate rendering; no unsupported comparisons"
+      },
+      {
+        "id": "ANALYSIS",
+        "version": "V3",
+        "owner": "MP-02 logical responsibility candidate",
+        "objects": "AnalysisSnapshot, ComparisonResult, VirtualContext",
+        "authority": "derived/virtual results; research history separately user-owned",
+        "fields": "fixed inputs, conditions, exact scope, rules, algorithm revision, evidence, reproducibility, stale reason",
+        "source": "V3-COM-01~13; MA-001~004",
+        "boundary": "no mutation; retain past records; storage candidate"
+      },
+      {
+        "id": "RULE",
+        "version": "V3/V4",
+        "owner": "D03 reference; logical research candidate",
+        "objects": "Condition, State, Action, Result, Technique, rule revision",
+        "authority": "evidence-qualified model and user research notes",
+        "fields": "definition vs instance, scope, ordered inputs, verified support, rule provenance",
+        "source": "V3-COM-01/04; V4-SYS-001~003",
+        "boundary": "not new executable runtime or guaranteed formulas"
+      },
+      {
+        "id": "BATCH",
+        "version": "V3",
+        "owner": "A13/A14/A16 references; logical workflow candidate",
+        "objects": "TargetSet, WorkflowDefinition, DryRun, ApprovalRef",
+        "authority": "versioned plan and preview; approved change only",
+        "fields": "scope, base snapshot, rule revision, expected workspace revision, diff, validation, approval",
+        "source": "V3-BAA-001~004; COM-12",
+        "boundary": "A0~A5, no unattended apply"
+      },
+      {
+        "id": "CREATIVE",
+        "version": "V4",
+        "owner": "A16/A13/A14 references; logical creation candidate",
+        "objects": "CreativePlan, MemberRef, Scene, StatePlan, ToolDefinition",
+        "authority": "user plan/definition; separate actual content",
+        "fields": "plan revision, technique references, member refs/new candidates, scene order, review, rights",
+        "source": "V4-COM-001~008; THM/STY R002",
+        "boundary": "no independent DB/engine/multi-mod output approval"
+      },
+      {
+        "id": "OBSERVE",
+        "version": "V5",
+        "owner": "isolated research; no new direct call",
+        "objects": "Observation, StateDefinition, StateInstance, SupportEvidence",
+        "authority": "approved isolated experiment / temporary state",
+        "fields": "build, session, time/order, identity, provenance, confidence, missing/duplicate, support status",
+        "source": "V5-ENG-003; SYS-001/002; AI-002",
+        "boundary": "Save RO, storage/runtime/long-term memory unapproved"
+      },
+      {
+        "id": "EXTERNAL",
+        "version": "V6",
+        "owner": "isolated research; no new direct call",
+        "objects": "ExternalEvent, AuthorityMapping, ActionCandidate, AuditResult",
+        "authority": "mock or separately approved session; storage unapproved",
+        "fields": "authority, direction, units, identity, event ID, revision/time, permission, dedup, outcomes",
+        "source": "V6-BRG-002~004; EVT-003; G2G-001~003; OPS-002",
+        "boundary": "min data, no auto-replay, cost/rights/retention independently approved"
+      }
+    ],
+    "dto": [
+      {
+        "name": "RecordRef",
+        "fields": "entity_type, record_id, data_id, source, source_id, source_mod_id?, record_revision?",
+        "guard": "exact identity; no DataID-only selection",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "SourceRef",
+        "fields": "source_id, source_type, root_ref, mod_id?, source_revision, status",
+        "guard": "Save separate; no arbitrary path",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "FileRef",
+        "fields": "source_id, path, absolute_path?, file_type, source, exists?, read_status, fingerprint?",
+        "guard": "external redaction; unknown distinct",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "Evidence",
+        "fields": "source_id, file_ref, span, raw_value, evidence_type, verification, parser_version?, confidence?",
+        "guard": "direct vs inferred; not approval",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "Query",
+        "fields": "scope, source_filter?, text?, filters, sort, page_request, language",
+        "guard": "unspecified != empty; scope check",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "Page",
+        "fields": "items, total?, next_cursor?, index_revision",
+        "guard": "stable sort and stale cursor",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "Result<T>",
+        "fields": "status, data?, warnings, errors, evidence, verification, revision?, operation_id?",
+        "guard": "OK/PARTIAL/ERROR/CANCELLED; verification independent",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "RevisionContext",
+        "fields": "source_revision?, index_revision?, record_revision?, workspace_revision?",
+        "guard": "do not substitute revisions",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "ChangePreview",
+        "fields": "preview_id, workspace_id, base_revision, changes, conflicts, validation, approval_scope",
+        "guard": "preview is not approval",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "NavigationContext",
+        "fields": "origin_route, selected_ref?, query/filter/sort/scroll, workspace/build_ref?",
+        "guard": "UI context only",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "TaskRef",
+        "fields": "operation_id, state, generation, revision_context",
+        "guard": "task state != result status",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "RequestContext",
+        "fields": "caller, capability, scope, operation_id",
+        "guard": "trusted adapter/bootstrap; no caller authority",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "TaskEvent",
+        "fields": "sequence, state, progress?, message_key, result_ref?",
+        "guard": "result delivery, not reverse business call",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "ErrorInfo",
+        "fields": "code, category, severity, message_key, safe_context, source_ref?, file_ref?, record_ref?, revision?, operation_id?, retryable, cause_ref?",
+        "guard": "redacted diagnostics",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      {
+        "name": "ApprovalRef",
+        "fields": "purpose, caller/session, target, expected revision, plan hash, destination where applicable, operation",
+        "guard": "candidate binding; final recheck/replay prevention",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      }
+    ],
+    "capability_policy": [
+      {
+        "id": "READ",
+        "owner": "A04 A05 A06 A07 A08 A12",
+        "condition": "exact scope; support and evidence; A07 read only",
+        "boundary": "none; no original write",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      },
+      {
+        "id": "REGISTER_SCAN",
+        "owner": "A01 A02 A04",
+        "condition": "validated registration/scan scope; explicit handler",
+        "boundary": "settings/derived index only",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      },
+      {
+        "id": "APP_DATA",
+        "owner": "A10 A11",
+        "condition": "approved collection + revision + explicit user operation",
+        "boundary": "never I13; separate app store",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      },
+      {
+        "id": "PREVIEW",
+        "owner": "A07 A13 A15 A16 A17 A18",
+        "condition": "exact inputs and snapshot; no effect",
+        "boundary": "no commit or implicit approval",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      },
+      {
+        "id": "VALIDATE",
+        "owner": "A14",
+        "condition": "exact scope/ruleset/input revision; mandatory evidence",
+        "boundary": "validation != approval",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      },
+      {
+        "id": "WORKSPACE_CHANGE",
+        "owner": "A13",
+        "condition": "trusted local approval + target/plan/revision + final safety check",
+        "boundary": "I08 only; Windows gate",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      },
+      {
+        "id": "MOD_EXPORT",
+        "owner": "A17",
+        "condition": "independent approval destination/overwrite + validation",
+        "boundary": "I09; no auto install",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      },
+      {
+        "id": "DOCUMENT_EXPORT",
+        "owner": "A18",
+        "condition": "validated dataset + destination confirmation + rights",
+        "boundary": "I10; no mod export history",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      },
+      {
+        "id": "EXTERNAL_MANAGER",
+        "owner": "A15",
+        "condition": "V2 separate approved verified actual apply capability",
+        "boundary": "not internal plan; LOADORDER gate",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      },
+      {
+        "id": "MCP",
+        "owner": "I13",
+        "condition": "OFF; enabled/implemented/authorized intersection; session/capability checks",
+        "boundary": "same services; no self approval",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      },
+      {
+        "id": "ENGINE_RESEARCH",
+        "owner": "V5",
+        "condition": "isolated session/build/rights/explicit approval",
+        "boundary": "not runtime product activation",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      },
+      {
+        "id": "EXTERNAL_IO_RESEARCH",
+        "owner": "V6",
+        "condition": "mock first; authority/auth/permission/cost/retention independent",
+        "boundary": "no automatic action/replay",
+        "status": "LOGICAL_POLICY_GROUP_NOT_NEW_CAPABILITY_ENUM"
+      }
+    ],
+    "workspace_flows": [
+      {
+        "id": "W01",
+        "scope": "직접 편집/commit",
+        "edges": [
+          "P02→A13",
+          "A13→I08",
+          "A13→A14",
+          "A14→I08",
+          "A14→I05",
+          "A13→A04"
+        ],
+        "invalid": []
+      },
+      {
+        "id": "W02",
+        "scope": "번역 편집",
+        "edges": [
+          "P02→A07",
+          "A07→A13",
+          "A13→I08",
+          "A13→A14"
+        ],
+        "invalid": []
+      },
+      {
+        "id": "W03",
+        "scope": "구성/병합/분리",
+        "edges": [
+          "P02→A16",
+          "A16→A13",
+          "A16→A14",
+          "A16→A08",
+          "A13→I08"
+        ],
+        "invalid": []
+      },
+      {
+        "id": "W04",
+        "scope": "오류 분석 및 재검사",
+        "edges": [
+          "P02→A15",
+          "A15→A04",
+          "A15→A08",
+          "P02→A14",
+          "A14→I05",
+          "A14→I08",
+          "P02→A13",
+          "P01→A19",
+          "A19→I12"
+        ],
+        "invalid": []
+      },
+      {
+        "id": "W05",
+        "scope": "앱 소유 구성/설정",
+        "edges": [
+          "P02→A11",
+          "A11→I11"
+        ],
+        "invalid": []
+      },
+      {
+        "id": "W06",
+        "scope": "Custom Mod Export",
+        "edges": [
+          "P02→A17",
+          "A17→A14",
+          "A17→I08",
+          "A17→I09"
+        ],
+        "invalid": []
+      },
+      {
+        "id": "W07",
+        "scope": "문서 Export",
+        "edges": [
+          "P02→A18",
+          "A18→A06",
+          "A18→I10"
+        ],
+        "invalid": []
+      },
+      {
+        "id": "W08",
+        "scope": "MCP 허용 요청 후보",
+        "edges": [
+          "I13→A13",
+          "I13→A14",
+          "I13→A17"
+        ],
+        "invalid": []
+      },
+      {
+        "id": "W09",
+        "scope": "Import 등록/refresh 분리",
+        "edges": [
+          "P01→A01",
+          "P01→A02",
+          "P02→A13",
+          "A13→I08",
+          "A13→A04"
+        ],
+        "invalid": []
+      }
+    ]
+  },
+  "dto_candidates": [
+    {
+      "name": "ReportDataset/ExportDataset",
+      "family": "REPORT/OUTPUT",
+      "fields": "trusted result reference, exact scope, source/index/record/workspace revisions, ruleset/metric unit/denom/coverage, value kind/status, evidence, analysis time, template revision",
+      "guard": "Report logical owner and transport TBD; A18 consumer, no new authority",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA"
+    },
+    {
+      "name": "SaveSnapshot/EntityInstanceRef",
+      "family": "SAVE",
+      "fields": "profile/campaign verified identity, file set fingerprint, observed time/coverage, GUID/class separate, read status and evidence",
+      "guard": "physical intake path/decoder TBD; S01 RO only",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA"
+    },
+    {
+      "name": "MetricValue/ComparisonResult",
+      "family": "REPORT/ANALYSIS",
+      "fields": "value/state/unit/denom/definition/scope/ruleset/evidence; per-metric comparability and reason",
+      "guard": "candidate, no fake 0 or arithmetic on incompatible values",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA"
+    },
+    {
+      "name": "ChallengeRule/Evaluation",
+      "family": "REPORT/RULE",
+      "fields": "version/source/variant/applicability/scope, current/whole period, evidence, result and independent goal status",
+      "guard": "declarative only, unsupported rule UNKNOWN; no default adopted",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA"
+    },
+    {
+      "name": "DomainLayout/ResourceSet",
+      "family": "RESOURCE/CREATIVE",
+      "fields": "exact resource/owner, observed unit/frame/order/slot, view transform separate, supported preview/rights",
+      "guard": "P03 preview separate, no engine claim",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA"
+    },
+    {
+      "name": "ToolResultRef",
+      "family": "REPORT/OUTPUT",
+      "fields": "producer result ID/revision/fingerprint/scope/evidence/verification, trusted adapter provenance; no mutable UI payload trust",
+      "guard": "physical provenance mechanism TBD, no new edge",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA"
+    },
+    {
+      "name": "DocumentRequest/TemplateRef",
+      "family": "OUTPUT",
+      "fields": "dataset ref/hash, format/language/selection/fields/template version, destination/overwrite approval, rights and mandatory evidence",
+      "guard": "I10 staging and reopen; actual physical schema TBD",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA"
+    },
+    {
+      "name": "SupportDecision",
+      "family": "EVIDENCE/RULE",
+      "fields": "operation, exact target/version, support vs execution/verification, reason, required evidence, gate",
+      "guard": "capability denial before change; logical not new enum",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA"
+    }
+  ],
+  "flows": [
+    {
+      "name": "출처/검색/새로고침",
+      "pairs": [
+        [
+          "P01",
+          "A01"
+        ],
+        [
+          "A01",
+          "I01"
+        ],
+        [
+          "A01",
+          "A11"
+        ],
+        [
+          "P01",
+          "A02"
+        ],
+        [
+          "A04",
+          "A02"
+        ],
+        [
+          "A04",
+          "A03"
+        ],
+        [
+          "A04",
+          "I05"
+        ],
+        [
+          "P01",
+          "A05"
+        ],
+        [
+          "A05",
+          "A04"
+        ]
+      ],
+      "contract": "등록/explicit refresh handler(D02/I12 기존 예외)→Index snapshot→검색; A05→A07 max allowlist only",
+      "blocked": "source identity/index stale; no direct A01→A04",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "전문 Viewer·도감",
+      "pairs": [
+        [
+          "P02",
+          "A06"
+        ],
+        [
+          "A06",
+          "A04"
+        ],
+        [
+          "A06",
+          "A07"
+        ],
+        [
+          "A06",
+          "A08"
+        ],
+        [
+          "A06",
+          "A12"
+        ],
+        [
+          "A06",
+          "D03"
+        ]
+      ],
+      "contract": "RecordRef/Evidence/RevisionContext; supported raw/derived; A07 read protocol",
+      "blocked": "실제 parser/조건/weight/AI 검증 전 추정 금지",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "관계 및 바로가기",
+      "pairs": [
+        [
+          "P02",
+          "A08"
+        ],
+        [
+          "A08",
+          "I05"
+        ],
+        [
+          "P02",
+          "A09"
+        ]
+      ],
+      "contract": "exact target and NavigationContext, resolver route or unsupported; Back independent UI calls",
+      "blocked": "19 approved directions; actual route IDs unverified",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "자원 미리보기",
+      "pairs": [
+        [
+          "P02",
+          "P03"
+        ],
+        [
+          "P03",
+          "A12"
+        ],
+        [
+          "A12",
+          "I07"
+        ],
+        [
+          "A12",
+          "D03"
+        ]
+      ],
+      "contract": "resource set, format/capability and playback lifecycle; preview not game load",
+      "blocked": "runtime/rights; no P03 direct write",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "번역 편집",
+      "pairs": [
+        [
+          "P02",
+          "A07"
+        ],
+        [
+          "A07",
+          "I06"
+        ],
+        [
+          "A07",
+          "A13"
+        ],
+        [
+          "A13",
+          "I08"
+        ],
+        [
+          "A13",
+          "A14"
+        ]
+      ],
+      "contract": "LOC exact occurrence, protected tokens, explicit approved changes",
+      "blocked": "LOC2/rights/write; no hidden writes",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "앱 사용자 자료",
+      "pairs": [
+        [
+          "P02",
+          "A11"
+        ],
+        [
+          "A11",
+          "I11"
+        ],
+        [
+          "P02",
+          "A07"
+        ],
+        [
+          "P02",
+          "A15"
+        ]
+      ],
+      "contract": "independent calls; app TM/reference/internal plan not Workspace registry",
+      "blocked": "no A07/A15→A11 edge, no I13 app collection",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "공용/전문 편집·Batch",
+      "pairs": [
+        [
+          "P02",
+          "A13"
+        ],
+        [
+          "A13",
+          "I08"
+        ],
+        [
+          "A13",
+          "A14"
+        ],
+        [
+          "A14",
+          "D03"
+        ],
+        [
+          "A14",
+          "I05"
+        ],
+        [
+          "A14",
+          "I08"
+        ],
+        [
+          "A13",
+          "A04"
+        ]
+      ],
+      "contract": "preview hash + revision + approval, immutable snapshot/journal/pointer; same owner, staging and revalidate",
+      "blocked": "WRITE/IDENTITY/required unknown; SAVE_BLOCK/EXPORT_BLOCK separate",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "모드 비교 및 내부 계획",
+      "pairs": [
+        [
+          "P02",
+          "A15"
+        ],
+        [
+          "A15",
+          "A04"
+        ],
+        [
+          "A15",
+          "A08"
+        ],
+        [
+          "P02",
+          "A11"
+        ]
+      ],
+      "contract": "pinned inputs, internal order via app data, not actual order",
+      "blocked": "official manager physical apply boundary not implemented; no A15→I11",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "모드 생성/Scene",
+      "pairs": [
+        [
+          "P02",
+          "A16"
+        ],
+        [
+          "A16",
+          "A13"
+        ],
+        [
+          "A16",
+          "A14"
+        ],
+        [
+          "A16",
+          "A08"
+        ],
+        [
+          "P02",
+          "P03"
+        ],
+        [
+          "P03",
+          "A12"
+        ]
+      ],
+      "contract": "committed registry read, approval/staging; scene UI only with existing projections",
+      "blocked": "no A13→A16, actual scene/runtime and package gate",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "게임 모드 출력",
+      "pairs": [
+        [
+          "P02",
+          "A17"
+        ],
+        [
+          "A17",
+          "A14"
+        ],
+        [
+          "A17",
+          "I08"
+        ],
+        [
+          "A17",
+          "I09"
+        ]
+      ],
+      "contract": "final independent destination approval and fingerprint; no auto activation",
+      "blocked": "PACKAGE/WRITE/RIGHTS; no A17→A13",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "Viewer 직접 문서 출력",
+      "pairs": [
+        [
+          "P02",
+          "A18"
+        ],
+        [
+          "A18",
+          "A06"
+        ],
+        [
+          "A18",
+          "I10"
+        ]
+      ],
+      "contract": "existing preview/export signatures; same dataset/format, safe output",
+      "blocked": "renderer/rights and actual schema",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "도구 결과→Report→문서",
+      "pairs": [
+        [
+          "P02",
+          "A15"
+        ],
+        [
+          "P02",
+          "A16"
+        ],
+        [
+          "P02",
+          "A07"
+        ],
+        [
+          "P02",
+          "A14"
+        ],
+        [
+          "P02",
+          "A18"
+        ],
+        [
+          "A18",
+          "I10"
+        ]
+      ],
+      "contract": "P02 orchestration independently obtains trusted result references; proposed ReportDataset contract, validate provenance not UI self declaration; A18 only consumes validated projection",
+      "blocked": "trusted snapshot transport/authority and Report owner unresolved; no A18→A15/A16/A07 or new ReportService",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "Save→Report",
+      "pairs": [
+        [
+          "P02",
+          "A06"
+        ],
+        [
+          "A06",
+          "A04"
+        ],
+        [
+          "P02",
+          "A18"
+        ]
+      ],
+      "contract": "existing read projection consumers only; DSON reader/physical intake path authority not established; no actual reader wiring asserted",
+      "blocked": "SAVE gate and missing permitted ingestion path; stop rather than adding A06→S01/I03 or new service",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "오류/진단",
+      "pairs": [
+        [
+          "P01",
+          "A19"
+        ],
+        [
+          "A19",
+          "I12"
+        ]
+      ],
+      "contract": "same Home/status projection with cause/target/verification, typed task events not reverse call",
+      "blocked": "8 ERR types, UI integration NOT_RUN",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "MCP 제한 소비",
+      "pairs": [
+        [
+          "I13",
+          "A06"
+        ],
+        [
+          "I13",
+          "A07"
+        ],
+        [
+          "I13",
+          "A13"
+        ],
+        [
+          "I13",
+          "A14"
+        ],
+        [
+          "I13",
+          "A18"
+        ]
+      ],
+      "contract": "OFF default, implemented+authorized+enabled; local explicit approval cannot be granted by caller",
+      "blocked": "Save/absolute paths/secrets default excluded, no self-approval",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "버전 마이그레이션",
+      "pairs": [
+        [
+          "P01",
+          "A11"
+        ],
+        [
+          "A11",
+          "I11"
+        ],
+        [
+          "P02",
+          "A13"
+        ],
+        [
+          "A13",
+          "I08"
+        ],
+        [
+          "A13",
+          "A14"
+        ]
+      ],
+      "contract": "app and Workspace owners separated; backup/copy/validate/activate only explicit; derived cache rebuild",
+      "blocked": "V2→V1 auto downgrade forbidden; actual alias/schema and Windows recovery open",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    }
+  ],
+  "gates": [
+    {
+      "area": "IDENTITY",
+      "owner": "A04/D01/I05",
+      "fixture": "same ID across source, exact identity, stale/revision, rename/clone, missing target",
+      "exit": "actual scan/index/UI+source hash; no guessed merge",
+      "risk": "RISK-IDENTITY",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "WRITE",
+      "owner": "A13/I08/A14",
+      "fixture": "Windows paths/ACL/junction/lock, interruption at journal/pointer/index, retry/restart",
+      "exit": "immutable old revision protected, committed registry consistent, actual Windows fixture",
+      "risk": "RISK-WRITE",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "RUNTIME",
+      "owner": "P03/A12",
+      "fixture": "Spine 2.1.25/27, Atlas/mesh/FX, Qt lifetime, resource budgets",
+      "exit": "actual controlled runtime/render visual and cleanup, rights",
+      "risk": "RISK-RUNTIME",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "SAVE",
+      "owner": "logical SAVE owner TBD",
+      "fixture": "approved isolated active save set, DSON decode, profile/GUID/event identity, roster/status and game UI compare, concurrent read",
+      "exit": "hash pre/post, matched fields, actual source coverage; no new Save writes",
+      "risk": "RISK-SAVE",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "LOC2",
+      "owner": "A07/I06",
+      "fixture": "matched XML/LOC2 same build, occurrence/hash/flags/group/order, Korean roundtrip and game display",
+      "exit": "actual matched samples/compiler rights and approval, no fake keys",
+      "risk": "RISK-LOC2",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "LOADORDER",
+      "owner": "A15",
+      "fixture": "base/local/workshop/custom package controlled load, actual winner, external manager backup/apply/reread/restore",
+      "exit": "actual game observations, no auto apply; verified permitted configuration",
+      "risk": "RISK-LOADORDER",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "PACKAGE",
+      "owner": "A17/I09",
+      "fixture": "manifest/required output unit, staging, game install/recognition, rollback",
+      "exit": "real supported output, dependencies/rights, separate approval",
+      "risk": "RISK-PACKAGE",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "RIGHTS",
+      "owner": "release decision",
+      "fixture": "exact versions, direct/transitive dependency licenses, assets/fonts/Spine/FMOD, SBOM and distribution obligations",
+      "exit": "evidence and user approval, no direct external code copy",
+      "risk": "RIGHTS",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "DOMAIN_PARSERS",
+      "owner": "A03/A04/A06/D03",
+      "fixture": "MON/CUR/DUN/HAM/Codex actual files and rules, skill targets, AI, weight/probability, layout/loot/references",
+      "exit": "golden actual fixtures, unknown fields preserved, ownership and actual game observation",
+      "risk": "IDENTITY/WRITE/PACKAGE",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "MEDIA_LAYOUT",
+      "owner": "A12/P03/A13",
+      "fixture": "image/atlas/Bank/Event/font glyph, scene/inventory geometry vs logical slots",
+      "exit": "supported sample and game registration, compare/roundtrip/rights",
+      "risk": "RUNTIME/RIGHTS/WRITE",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "REPORT_DOCUMENT",
+      "owner": "A18/I10",
+      "fixture": "4-format actual template/render/reopen, Korean glyph, long split, exact evidence, output path/cancel/replace",
+      "exit": "17 isolated probes only; visual/actual product/Windows pending; COM-AC11 candidate",
+      "risk": "WRITE/RIGHTS",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "REPORT_SAVE_CHALLENGE",
+      "owner": "logical REPORT/SAVE owners TBD",
+      "fixture": "actual metric denominators, comparable 2+ snapshots, community source/version/applicability and log coverage",
+      "exit": "12 synthetic predicate assertions only; actual game evidence and approval",
+      "risk": "SAVE",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "NAV_ERR_MIGRATION",
+      "owner": "P01/P02/A09/A19/A11/A13",
+      "fixture": "19 routes, 8 issue types, dirty/back/stale, source alias and migration backup/rollback",
+      "exit": "actual route IDs and persisted schema, UI and Windows tests",
+      "risk": "IDENTITY/WRITE",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "area": "SECURITY_MCP",
+      "owner": "I13 / existing services",
+      "fixture": "OFF, capability intersection, stale/replay/caller trust, sensitive paths, no self approval",
+      "exit": "permission denial and no side effects; existing approved scope",
+      "risk": "WRITE/RIGHTS",
+      "status": "OPEN",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "handoff": [
+    {
+      "id": "H02",
+      "scope": "BL-R04 / V1·V2 전체 의미 추적",
+      "status": "PARTIAL",
+      "owner": "해당 V1 Tasks / V2 Detail Plan",
+      "phase": "Plan/Tasks",
+      "entry": "실제 해당 기능 구현 또는 V2 착수",
+      "exit": "정확 원문·ID·Revision·AC/TV·실제 소비 의존성 확인",
+      "blocked": "근거 없는 해당 기능·매핑",
+      "source": "MP01; MP09 closure"
+    },
+    {
+      "id": "H03",
+      "scope": "BL-R05 역사 원문 82 및 개별 관계16",
+      "status": "EVIDENCE_EXCEPTION",
+      "owner": "해당 버전 요구사항 감사/변경관리",
+      "phase": "Evidence review",
+      "entry": "새 원문 또는 명시 재조사 요청",
+      "exit": "원문 지문·개별 동등성/관계 확인, 없으면 UNKNOWN 유지",
+      "blocked": "임의 원문 복구·ID 병합",
+      "source": "MP01; MP09 closure"
+    },
+    {
+      "id": "H04",
+      "scope": "E03 91/45 참조, E04 50/54, FAV-004, WORKS 역사",
+      "status": "OPEN_EXCEPTION",
+      "owner": "V1 해당 Tasks / V2 Detail Plan",
+      "phase": "Trace review",
+      "entry": "해당 기능 소비 또는 새 근거",
+      "exit": "leaf/그룹/역사/번호 공백 구분; E04 54 처분 보존; 신규 정식 ID는 별도 승인",
+      "blocked": "정식 기능/AC/동등성 임의 승격",
+      "source": "MP01; G14/G15; PLAN-001"
+    },
+    {
+      "id": "H05",
+      "scope": "G13 물리 적용 및 G14/G15 개별 추적",
+      "status": "MASTER_APPROVED_DETAIL_OPEN",
+      "owner": "V2 Detail Plan",
+      "phase": "Plan",
+      "entry": "V2 진입 승인",
+      "exit": "784셀 master 기준 유지; 지원 화면/실제 UI, 93 등록+전수 범위, 32 수락 조건 정식 처분, CV11 기존 조건 및 RPT25 상세, 신규 ID 필요 시 승인",
+      "blocked": "V2 개별 기능의 Tasks 진입",
+      "source": "MP09 closure"
+    },
+    {
+      "id": "H06",
+      "scope": "IA-15 전수 교차 의미/물리 그래프",
+      "status": "OPEN",
+      "owner": "각 버전 Detail Plan/Tasks/Verify",
+      "phase": "Plan/Verify",
+      "entry": "해당 관계 실제 소비/구현",
+      "exit": "REQ/AC/TV 역할·참고/직접/조건·실제 hard dependency, AST/DI/dispatch/관계 그래프 검사",
+      "blocked": "확인되지 않은 의존 기능",
+      "source": "MP01; MP02~05; MP12"
+    },
+    {
+      "id": "H08",
+      "scope": "P04-I03 DTO·Hero·영속 identity",
+      "status": "OPEN",
+      "owner": "V1 T02/T03/T04/T05/T07 및 V2 migration",
+      "phase": "Implement/Verify",
+      "entry": "정확 저장/조회 계약",
+      "exit": "SourceID/RecordID/revision, Result/Page/FileRef 및 호환 회귀",
+      "blocked": "모호한 대상 및 migration",
+      "source": "PLAN-04-10"
+    },
+    {
+      "id": "H12",
+      "scope": "P04-I08 ResourceSet",
+      "status": "OPEN",
+      "owner": "V1 T05/PLAN07 및 V2 자원 관리자",
+      "phase": "Verify",
+      "entry": "정확 source/skin/action/file refs",
+      "exit": "실제 Body/FX/Atlas·PNG 관계 및 누락 판정",
+      "blocked": "오류/호환성 및 runtime 지원 판정",
+      "source": "PLAN-04-10"
+    },
+    {
+      "id": "H14",
+      "scope": "Workspace schema/recovery/retention·W01/CFG-02",
+      "status": "PHYSICAL_OPEN",
+      "owner": "V1 T04/T07/T08 및 V2 Detail Plan",
+      "phase": "Plan/Verify",
+      "entry": "기존 MP07 보호 계약",
+      "exit": "I08 pointer/journal/retention·복구 UX/물리 identity, 경로 차이 변경관리; commit 전 실패 이전본 보존, postcommit index failure INDEX_PENDING",
+      "blocked": "실제 저장/삭제·복구 활성화",
+      "source": "MP07; PLAN06"
+    },
+    {
+      "id": "H15",
+      "scope": "버전 데이터·Route/Favorite/Pin migration",
+      "status": "PHYSICAL_OPEN",
+      "owner": "V2 Detail Plan 및 후속 버전 Verify",
+      "phase": "Plan/Verify",
+      "entry": "실제 V1 저장 schema/Route와 승인 CL06",
+      "exit": "사용자 확인·백업·복사 변환·검증/활성화·실패 이전본, 미해결 참조 보존",
+      "blocked": "실제 migration/next version",
+      "source": "MP08"
+    },
+    {
+      "id": "H16",
+      "scope": "V2 NAV19 / ERR8 / 보류8 방향",
+      "status": "DETAIL_OPEN",
+      "owner": "V2 Detail Plan",
+      "phase": "Plan/Verify",
+      "entry": "MP09 승인 공유 AC/정확 선택 방향",
+      "exit": "정식 AC/TV·Route/Back/dirty/stale·Home/상태바/오류 key·recheck; 보류 방향 별도 승인",
+      "blocked": "해당 기능 활성화",
+      "source": "MP09; NAV/ERR"
+    },
+    {
+      "id": "H17",
+      "scope": "V2 자원 관리자/미디어/Scene/가이드/템플릿/Report",
+      "status": "DETAIL_OPEN",
+      "owner": "V2 Detail Plan/Verify",
+      "phase": "Plan/Verify",
+      "entry": "RES R003~005, MEDIA R002, 기존 CL04/06",
+      "exit": "지원 형식·기존 템플릿 renderer/권리·Save 수동 비교/챌린지·출력 재현; CV11·CSET012 유지",
+      "blocked": "해당 편집/재생/출력/Report",
+      "source": "V2 approved overlays; MP09"
+    },
+    {
+      "id": "H30",
+      "scope": "A06 Save/DSON",
+      "status": "SYNTHETIC_ONLY_ACTUAL_NOT_RUN",
+      "owner": "독립 A02~A06 / V1 T05/T08, V2 Report, V3 PH",
+      "phase": "Technical Verify",
+      "entry": "권한 있는 지정 격리 Save 슬롯·독립 SHA/manifest·종료/동기화 통제",
+      "exit": "실제 identity/decode/roster/기록 범위 및 원본 전후 해시",
+      "blocked": "실제 Save/Report 기능",
+      "source": "PLAN-06-09"
+    },
+    {
+      "id": "H33",
+      "scope": "BM01/BM02 및 DSL issue #47",
+      "status": "STATIC_EVIDENCE_OR_BLOCKED_INPUT",
+      "owner": "V1 T02-04 기존 issue #47 + V2~V4 연구/Verify",
+      "phase": "Research/Verify",
+      "entry": "BM01 기존 17영역/21사례, BM02 권한 있는 비교 표본",
+      "exit": "실제 차이 중심 검증, DSL lexical 독립 회귀; 정적 분석≠게임/제품 PASS",
+      "blocked": "해당 규칙/기법 지원",
+      "source": "MPCR03; BM evidence"
+    }
+  ],
+  "domain_checks": {
+    "trace": {
+      "rows": 93,
+      "unique": 93,
+      "exact_source_entries": 93,
+      "dispositions": {
+        "PRESERVE_EXISTING_INLINE_AC": 35,
+        "GROUP_AC_PARAMETERIZED_DETAIL_PROPOSED": 25,
+        "PRESERVE_EXISTING_UNNUMBERED_AC_WITH_DETAIL": 1,
+        "PROPOSE_LOCAL_OUTPUT_ASSERTION_WITH_SHARED_AC": 14,
+        "PROPOSE_PARAMETERIZED_DOMAIN_ASSERTION_WITH_SHARED_AC": 18
+      },
+      "existing_ac_refs": 18,
+      "existing_tv_refs": 21,
+      "report_cases": 26,
+      "e04": 54,
+      "e04_open": 50,
+      "new_formal_ids": 0,
+      "product_tests": 0
+    },
+    "ui": {
+      "screens": 49,
+      "dimensions": 16,
+      "cells": 784,
+      "classifications": {
+        "O": 342,
+        "M": 397,
+        "N": 17,
+        "E": 28
+      },
+      "unique_screens": 49,
+      "classification_changes": 0,
+      "missing_m_or_e_slot": 0,
+      "new_formal_ids": 0,
+      "product_tests": 0
+    },
+    "moncur": {
+      "screens": 11,
+      "unique_screens": 11,
+      "cells": 176,
+      "classification_changes": 0,
+      "exact_trace": 12,
+      "unmapped_exact": 0,
+      "screen_fixtures": 38,
+      "nav": 9,
+      "e04_group_only": 2,
+      "mon_candidate_ids": 15,
+      "cur_candidate_group": "CUR-G01~12",
+      "new_formal_ids": 0,
+      "product_tests": 0
+    },
+    "world": {
+      "screens": 12,
+      "unique_screens": 12,
+      "cells": 192,
+      "classification_changes": 0,
+      "group_rows": 4,
+      "group_member_ids": 16,
+      "leaf_confirmed": 0,
+      "unmapped_groups": 0,
+      "screen_fixtures": 47,
+      "nav": 10,
+      "new_formal_ids": 0,
+      "product_tests": 0
+    },
+    "codex": {
+      "menus": 9,
+      "functions": 19,
+      "detail_functions": 7,
+      "raw_areas": 11,
+      "cells": 144,
+      "classification_changes": 0,
+      "trace_rows": 41,
+      "cset": 24,
+      "cv_individual": 11,
+      "cv_common": 4,
+      "quirk": 6,
+      "unmapped_trace": 0,
+      "unmapped_functions": 0,
+      "new_formal_ids": 0,
+      "product_tests": 0,
+      "fixture_groups": {
+        "functions": 19,
+        "cset": 24,
+        "cv_common": 4,
+        "batch": 7,
+        "creation": 4,
+        "inventory": 6,
+        "media": 8
+      }
+    },
+    "tools": {
+      "screens": 3,
+      "cells": 48,
+      "classification_changes": 0,
+      "resource_areas": 6,
+      "manager_tabs": 8,
+      "creation_tabs": 11,
+      "loc_ids": 27,
+      "mb_ids": 20,
+      "mb_ac_rows": 20,
+      "mod_ids": 5,
+      "adv_ids": 4,
+      "mint_titles": 11,
+      "e04_members": 18,
+      "guide_categories": 9,
+      "scenario_items": 77,
+      "new_formal_ids": 0,
+      "product_tests": 0
+    },
+    "report": {
+      "screens": 2,
+      "cells": 32,
+      "classes": {
+        "O": 19,
+        "M": 9,
+        "N": 4
+      },
+      "rpt": 26,
+      "cur": 14,
+      "docs": 7,
+      "templates": 6,
+      "reportTypes": 8,
+      "formats": 4,
+      "scenarios": 68,
+      "classification_changes": 0,
+      "new_formal_ids": 0,
+      "product_tests": 0
+    }
+  },
+  "physical_blockers": [
+    "SAVE/REPORT physical owner/ingestion and trusted snapshot transport: no new edge approved; design review and explicit owner decision before Tasks consuming them",
+    "A15 official manager verified actual external settings adapter, safe write authority not established",
+    "actual route IDs, persisted schema and API binding/AST/DI/dispatch not verified",
+    "actual game samples and rights/Windows environment missing; existing A02–06 independent lane unchanged",
+    "DP2-02 93 registered trace not full scope; E04/historical and canonical AC/TV open; user review DP2-03~09 pending"
+  ],
+  "guards": [
+    "40/97 max allowlist DAG, not runtime graph; A05→A07 max only",
+    "7 risks/RIGHTS OPEN per retrieved gate. No V1/main/product code/automation modifications",
+    "No new formal IDs, service graph, libraries, implementation or release approval",
+    "Synthetic tests not product pass; DP2-10 review can proceed without falsely closing gates"
+  ]
+}

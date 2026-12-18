@@ -1,0 +1,3145 @@
+{
+  "document_id": "V2-DETAIL-PLAN-001",
+  "revision": "v0.1",
+  "status": "STARTED_INPUT_STRUCTURE_CHECKED_CANONICAL_DETAIL_OPEN",
+  "date_kst": "2026-12-07",
+  "source_pins": [
+    {
+      "path": "docs/architecture/MP-12-OPEN-ITEM-OWNER-AND-HANDOFF-REGISTER_v0.1.json",
+      "commit": "1f4d73b89601a5a60b4ed8a5b576c9f3cb665131",
+      "blob": "65d737964491395c1462714ccb8147cfd1b7f489"
+    },
+    {
+      "path": "docs/architecture/MP-09-G13-SCREEN-APPLICABILITY-APPROVED_v0.3.json",
+      "commit": "604eb8808d76e4a5e6876a490daf22fe5099696b",
+      "blob": "439c8156834780dc1d8f046035cff39442d0fd5a"
+    },
+    {
+      "path": "docs/architecture/MP-09-G14-G15-V2-REGISTER-AC-REVIEW_v0.2.json",
+      "commit": "e83317235f9668f338932a859880c0242e056f1d",
+      "blob": "7cfdae1cb831cf9d29e6d8ded38e3599b7e3ea07"
+    },
+    {
+      "path": "docs/architecture/MP-09-V2-NAV-ERR-AC-REUSE-REVIEW_v0.2.json",
+      "commit": "e2c0f656be0bb4cc07db3c927bdb022ce4526c6d",
+      "blob": "c0e198aed64e315d2f7cfbf47f950108fc95f03b"
+    }
+  ],
+  "checks": {
+    "screens": 49,
+    "unique_screens": 49,
+    "dimensions": 16,
+    "cells": 784,
+    "counts": {
+      "O": 342,
+      "M": 397,
+      "N": 17,
+      "E": 28
+    },
+    "registered": 93,
+    "unique_registered": 93,
+    "registered_statuses": {
+      "INLINE_ACCEPTANCE_LINKED": 24,
+      "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN": 25,
+      "INDIVIDUAL_UNNUMBERED_ACCEPTANCE_LINKED": 1,
+      "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT": 14,
+      "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT": 18,
+      "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED": 11
+    },
+    "nav": 19,
+    "unique_nav": 19,
+    "errors": 8,
+    "unique_errors": 8,
+    "e04": 54,
+    "e04_statuses": {
+      "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN": 32,
+      "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN": 11,
+      "APPROVED_DOCUMENT_REFERENCE_PINNED": 7,
+      "FORMAL_R001": 4
+    },
+    "screen_majors": {
+      "데이터 파일": 6,
+      "영웅": 6,
+      "몬스터": 6,
+      "골동품": 5,
+      "던전": 6,
+      "마을": 6,
+      "도감": 9,
+      "도구": 5
+    },
+    "actual_product_tests": 0,
+    "new_formal_ids": 0
+  },
+  "stages": [
+    {
+      "id": "DP2-01",
+      "title": "입력·기준선 및 인계 등록",
+      "input": "MP12, V2 v1.5 + 승인 CR, MP09",
+      "exit": "고정 원본 4개 및 범위·검증 상태 재계산; 93/784/19/8/54 구조 대조",
+      "status": "STRUCTURE_CHECKED"
+    },
+    {
+      "id": "DP2-02",
+      "title": "정식 요구사항·AC·TV 추적",
+      "input": "G14/G15, H02~06",
+      "exit": "93 등록과 실제 전체 범위 구분, 32 조건 처분, CV11/CSET24/RPT25, E04/FAV004/BL-R04/05/IA15",
+      "status": "READY"
+    },
+    {
+      "id": "DP2-03",
+      "title": "공통 화면·이동·오류·호환",
+      "input": "G13, NAV/ERR, MP08, H15~16",
+      "exit": "49 화면 물리 계약·16 공통 기능, Route/Back/dirty/stale, Home/상태바, 사용자 데이터 이관·복구",
+      "status": "WAITING"
+    },
+    {
+      "id": "DP2-04",
+      "title": "몬스터·골동품",
+      "input": "승인 MON/CUR 문서",
+      "exit": "목록/뷰어/도감/스킨/설정 및 몬스터 구성; 관계·편집 경계·데이터·AC/TV",
+      "status": "WAITING"
+    },
+    {
+      "id": "DP2-05",
+      "title": "던전·마을",
+      "input": "승인 DUN/HAM 문서",
+      "exit": "목록 또는 모습/뷰어/구성/도감/스킨/설정; Scene/Encounter/시설 관계·검증",
+      "status": "WAITING"
+    },
+    {
+      "id": "DP2-06",
+      "title": "도감·전문/공용 편집",
+      "input": "CDX/CSET, CL02/03, MEDIA R002",
+      "exit": "19 기능/9 메뉴, 소유 정의와 참조 분리, CSET012 R002 및 수동 Batch",
+      "status": "WAITING"
+    },
+    {
+      "id": "DP2-07",
+      "title": "자원 관리자·모드 관리/생성",
+      "input": "RES R003~005, MM/MC/LOC, H12/14/17",
+      "exit": "번역 전체 편입, Scene Composer/가이드, 지원 형식, Workspace 단일 쓰기·검증",
+      "status": "WAITING"
+    },
+    {
+      "id": "DP2-08",
+      "title": "Report·문서 출력·Save 조회",
+      "input": "RPT/EXP, CL04, H17/H30",
+      "exit": "RPT25 상세, 기존 템플릿, PPTX/XLSX/DOCX/TXT; Save RO·복수 비교·챌린지 조건",
+      "status": "WAITING"
+    },
+    {
+      "id": "DP2-09",
+      "title": "통합 서비스·기술 검증 계약",
+      "input": "MP07~11, 40/97, H08/H14/기술 위험",
+      "exit": "실제 DTO·권한·파일 지원·호환·회귀/fixture; 기존 위험 및 권리 미해소 차단",
+      "status": "WAITING"
+    },
+    {
+      "id": "DP2-10",
+      "title": "최종 검수·Tasks 인계",
+      "input": "DP2-01~09",
+      "exit": "정식 추적/승인·잔여 게이트/책임, V1 선행 능력 및 구현 진입 별도 승인",
+      "status": "WAITING"
+    }
+  ],
+  "handoff": [
+    {
+      "id": "H02",
+      "scope": "BL-R04 / V1·V2 전체 의미 추적",
+      "status": "PARTIAL",
+      "owner": "해당 V1 Tasks / V2 Detail Plan",
+      "phase": "Plan/Tasks",
+      "entry": "실제 해당 기능 구현 또는 V2 착수",
+      "exit": "정확 원문·ID·Revision·AC/TV·실제 소비 의존성 확인",
+      "blocked": "근거 없는 해당 기능·매핑",
+      "source": "MP01; MP09 closure"
+    },
+    {
+      "id": "H03",
+      "scope": "BL-R05 역사 원문 82 및 개별 관계16",
+      "status": "EVIDENCE_EXCEPTION",
+      "owner": "해당 버전 요구사항 감사/변경관리",
+      "phase": "Evidence review",
+      "entry": "새 원문 또는 명시 재조사 요청",
+      "exit": "원문 지문·개별 동등성/관계 확인, 없으면 UNKNOWN 유지",
+      "blocked": "임의 원문 복구·ID 병합",
+      "source": "MP01; MP09 closure"
+    },
+    {
+      "id": "H04",
+      "scope": "E03 91/45 참조, E04 50/54, FAV-004, WORKS 역사",
+      "status": "OPEN_EXCEPTION",
+      "owner": "V1 해당 Tasks / V2 Detail Plan",
+      "phase": "Trace review",
+      "entry": "해당 기능 소비 또는 새 근거",
+      "exit": "leaf/그룹/역사/번호 공백 구분; E04 54 처분 보존; 신규 정식 ID는 별도 승인",
+      "blocked": "정식 기능/AC/동등성 임의 승격",
+      "source": "MP01; G14/G15; PLAN-001"
+    },
+    {
+      "id": "H05",
+      "scope": "G13 물리 적용 및 G14/G15 개별 추적",
+      "status": "MASTER_APPROVED_DETAIL_OPEN",
+      "owner": "V2 Detail Plan",
+      "phase": "Plan",
+      "entry": "V2 진입 승인",
+      "exit": "784셀 master 기준 유지; 지원 화면/실제 UI, 93 등록+전수 범위, 32 수락 조건 정식 처분, CV11 기존 조건 및 RPT25 상세, 신규 ID 필요 시 승인",
+      "blocked": "V2 개별 기능의 Tasks 진입",
+      "source": "MP09 closure"
+    },
+    {
+      "id": "H06",
+      "scope": "IA-15 전수 교차 의미/물리 그래프",
+      "status": "OPEN",
+      "owner": "각 버전 Detail Plan/Tasks/Verify",
+      "phase": "Plan/Verify",
+      "entry": "해당 관계 실제 소비/구현",
+      "exit": "REQ/AC/TV 역할·참고/직접/조건·실제 hard dependency, AST/DI/dispatch/관계 그래프 검사",
+      "blocked": "확인되지 않은 의존 기능",
+      "source": "MP01; MP02~05; MP12"
+    },
+    {
+      "id": "H08",
+      "scope": "P04-I03 DTO·Hero·영속 identity",
+      "status": "OPEN",
+      "owner": "V1 T02/T03/T04/T05/T07 및 V2 migration",
+      "phase": "Implement/Verify",
+      "entry": "정확 저장/조회 계약",
+      "exit": "SourceID/RecordID/revision, Result/Page/FileRef 및 호환 회귀",
+      "blocked": "모호한 대상 및 migration",
+      "source": "PLAN-04-10"
+    },
+    {
+      "id": "H12",
+      "scope": "P04-I08 ResourceSet",
+      "status": "OPEN",
+      "owner": "V1 T05/PLAN07 및 V2 자원 관리자",
+      "phase": "Verify",
+      "entry": "정확 source/skin/action/file refs",
+      "exit": "실제 Body/FX/Atlas·PNG 관계 및 누락 판정",
+      "blocked": "오류/호환성 및 runtime 지원 판정",
+      "source": "PLAN-04-10"
+    },
+    {
+      "id": "H14",
+      "scope": "Workspace schema/recovery/retention·W01/CFG-02",
+      "status": "PHYSICAL_OPEN",
+      "owner": "V1 T04/T07/T08 및 V2 Detail Plan",
+      "phase": "Plan/Verify",
+      "entry": "기존 MP07 보호 계약",
+      "exit": "I08 pointer/journal/retention·복구 UX/물리 identity, 경로 차이 변경관리; commit 전 실패 이전본 보존, postcommit index failure INDEX_PENDING",
+      "blocked": "실제 저장/삭제·복구 활성화",
+      "source": "MP07; PLAN06"
+    },
+    {
+      "id": "H15",
+      "scope": "버전 데이터·Route/Favorite/Pin migration",
+      "status": "PHYSICAL_OPEN",
+      "owner": "V2 Detail Plan 및 후속 버전 Verify",
+      "phase": "Plan/Verify",
+      "entry": "실제 V1 저장 schema/Route와 승인 CL06",
+      "exit": "사용자 확인·백업·복사 변환·검증/활성화·실패 이전본, 미해결 참조 보존",
+      "blocked": "실제 migration/next version",
+      "source": "MP08"
+    },
+    {
+      "id": "H16",
+      "scope": "V2 NAV19 / ERR8 / 보류8 방향",
+      "status": "DETAIL_OPEN",
+      "owner": "V2 Detail Plan",
+      "phase": "Plan/Verify",
+      "entry": "MP09 승인 공유 AC/정확 선택 방향",
+      "exit": "정식 AC/TV·Route/Back/dirty/stale·Home/상태바/오류 key·recheck; 보류 방향 별도 승인",
+      "blocked": "해당 기능 활성화",
+      "source": "MP09; NAV/ERR"
+    },
+    {
+      "id": "H17",
+      "scope": "V2 자원 관리자/미디어/Scene/가이드/템플릿/Report",
+      "status": "DETAIL_OPEN",
+      "owner": "V2 Detail Plan/Verify",
+      "phase": "Plan/Verify",
+      "entry": "RES R003~005, MEDIA R002, 기존 CL04/06",
+      "exit": "지원 형식·기존 템플릿 renderer/권리·Save 수동 비교/챌린지·출력 재현; CV11·CSET012 유지",
+      "blocked": "해당 편집/재생/출력/Report",
+      "source": "V2 approved overlays; MP09"
+    },
+    {
+      "id": "H30",
+      "scope": "A06 Save/DSON",
+      "status": "SYNTHETIC_ONLY_ACTUAL_NOT_RUN",
+      "owner": "독립 A02~A06 / V1 T05/T08, V2 Report, V3 PH",
+      "phase": "Technical Verify",
+      "entry": "권한 있는 지정 격리 Save 슬롯·독립 SHA/manifest·종료/동기화 통제",
+      "exit": "실제 identity/decode/roster/기록 범위 및 원본 전후 해시",
+      "blocked": "실제 Save/Report 기능",
+      "source": "PLAN-06-09"
+    },
+    {
+      "id": "H33",
+      "scope": "BM01/BM02 및 DSL issue #47",
+      "status": "STATIC_EVIDENCE_OR_BLOCKED_INPUT",
+      "owner": "V1 T02-04 기존 issue #47 + V2~V4 연구/Verify",
+      "phase": "Research/Verify",
+      "entry": "BM01 기존 17영역/21사례, BM02 권한 있는 비교 표본",
+      "exit": "실제 차이 중심 검증, DSL lexical 독립 회귀; 정적 분석≠게임/제품 PASS",
+      "blocked": "해당 규칙/기법 지원",
+      "source": "MPCR03; BM evidence"
+    }
+  ],
+  "screen_index": [
+    {
+      "major": "데이터 파일",
+      "name": "기본 게임",
+      "source_pages": [
+        "41cc68f5db4c81e0b700d7274fe7ac87",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "N",
+        "상세": "O",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "N",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "데이터 파일",
+      "name": "로컬 모드",
+      "source_pages": [
+        "41cc68f5db4c81e0b700d7274fe7ac87",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "N",
+        "상세": "O",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "N",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "데이터 파일",
+      "name": "Steam Workshop Mods",
+      "source_pages": [
+        "41cc68f5db4c81e0b700d7274fe7ac87",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "N",
+        "상세": "O",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "N",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "데이터 파일",
+      "name": "사용자 커스텀 모드",
+      "source_pages": [
+        "41cc68f5db4c81e0b700d7274fe7ac87",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "N",
+        "상세": "O",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "N",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "데이터 파일",
+      "name": "Workspace Copy",
+      "source_pages": [
+        "41cc68f5db4c815dad90f2931cf3eb83",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "N",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "데이터 파일",
+      "name": "모드 내보내기",
+      "source_pages": [
+        "42cc68f5db4c811286f6c37d74365ece",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "N",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "N",
+        "Pin": "N",
+        "Favorite": "N",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "M",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "영웅",
+      "name": "영웅 목록",
+      "source_pages": [
+        "42ac68f5db4c810bbbc1e2c39a0789c1",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42ec68f5db4c815d99cdcc2f99529ccb"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "M",
+        "목록": "M",
+        "카드": "M",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "M",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "영웅",
+      "name": "영웅 뷰어",
+      "source_pages": [
+        "42ac68f5db4c8136ae2ac5e04f173926",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "영웅",
+      "name": "영웅 구성",
+      "source_pages": [
+        "42ac68f5db4c810cb520f5f6ea9b738c",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "영웅",
+      "name": "영웅 도감",
+      "source_pages": [
+        "42ac68f5db4c818eb386e7b42c009ae7",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "영웅",
+      "name": "영웅 스킨",
+      "source_pages": [
+        "42ac68f5db4c816b8767deef19534586",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "영웅",
+      "name": "영웅 설정",
+      "source_pages": [
+        "42ac68f5db4c8160b39eccb19556bc24",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "몬스터",
+      "name": "몬스터 목록",
+      "source_pages": [
+        "42dc68f5db4c810295cbc3830ec7969f",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42ec68f5db4c815d99cdcc2f99529ccb"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "M",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "몬스터",
+      "name": "몬스터 뷰어",
+      "source_pages": [
+        "42dc68f5db4c81ffb38dc759c24baede",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "몬스터",
+      "name": "몬스터 구성",
+      "source_pages": [
+        "42dc68f5db4c8132ab0dc2cdc64ed0b0",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "42ec68f5db4c815d99cdcc2f99529ccb"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "O",
+        "편집진입": "M",
+        "Validation": "O",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "몬스터",
+      "name": "몬스터 도감",
+      "source_pages": [
+        "42dc68f5db4c81d58d37e94481b5e529",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "몬스터",
+      "name": "몬스터 스킨",
+      "source_pages": [
+        "42dc68f5db4c819f991acf67995a0eba",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "O",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "몬스터",
+      "name": "몬스터 설정",
+      "source_pages": [
+        "42dc68f5db4c81438f00e8bb3946aa99",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "골동품",
+      "name": "골동품 목록",
+      "source_pages": [
+        "42dc68f5db4c8105aa3ec49c8da72cc4",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42ec68f5db4c815d99cdcc2f99529ccb"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "M",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "M",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "골동품",
+      "name": "골동품 뷰어",
+      "source_pages": [
+        "42dc68f5db4c81a79492f662662aad38",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "골동품",
+      "name": "골동품 도감",
+      "source_pages": [
+        "42dc68f5db4c81bbadd2d7b0d579f73b",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "골동품",
+      "name": "골동품 스킨",
+      "source_pages": [
+        "42dc68f5db4c818cb1a7e8ff8b80d1d0",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "골동품",
+      "name": "골동품 설정",
+      "source_pages": [
+        "42dc68f5db4c8172be6be34fa4d49dcd",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "던전",
+      "name": "던전 목록",
+      "source_pages": [
+        "42dc68f5db4c81e5ba01d79e154e7347",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42ec68f5db4c815d99cdcc2f99529ccb"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "M",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "M",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "던전",
+      "name": "던전 뷰어",
+      "source_pages": [
+        "42dc68f5db4c8116a16ff7dca7826ed1",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "M",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "던전",
+      "name": "던전 구성",
+      "source_pages": [
+        "42dc68f5db4c816ab603d26ab71628a0",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "던전",
+      "name": "던전 도감",
+      "source_pages": [
+        "42dc68f5db4c813793f0f8b157831156",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "던전",
+      "name": "던전 스킨",
+      "source_pages": [
+        "42dc68f5db4c810ba369caab60fb97d1",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "O",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "던전",
+      "name": "던전 설정",
+      "source_pages": [
+        "42dc68f5db4c81b5be1fe09ee898ace5",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "마을",
+      "name": "마을 모습",
+      "source_pages": [
+        "42dc68f5db4c8127af34d745422412a1",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "42ec68f5db4c815d99cdcc2f99529ccb"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "마을",
+      "name": "마을 뷰어",
+      "source_pages": [
+        "42dc68f5db4c8104ae69cb26c64532d7",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "M",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "마을",
+      "name": "마을 구성",
+      "source_pages": [
+        "42dc68f5db4c81649470f8bbf62e6e54",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "마을",
+      "name": "마을 도감",
+      "source_pages": [
+        "42dc68f5db4c81cfa72ec205cb51020b",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "마을",
+      "name": "마을 스킨",
+      "source_pages": [
+        "42dc68f5db4c8145b157d130ebb5d930",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "O",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "마을",
+      "name": "마을 설정",
+      "source_pages": [
+        "42dc68f5db4c817c90d4db257994e323",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도감",
+      "name": "기벽 / 질병",
+      "source_pages": [
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도감",
+      "name": "버프 / 디버프",
+      "source_pages": [
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도감",
+      "name": "장신구",
+      "source_pages": [
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도감",
+      "name": "아이템 / 자원",
+      "source_pages": [
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도감",
+      "name": "효과 / 효과검색기",
+      "source_pages": [
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도감",
+      "name": "영웅의 기상 / 절망",
+      "source_pages": [
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도감",
+      "name": "일지",
+      "source_pages": [
+        "42bc68f5db4c81da9a85c1df8353d8f1",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "M",
+        "Compare": "O",
+        "편집진입": "E",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도감",
+      "name": "원본 데이터 조회",
+      "source_pages": [
+        "42dc68f5db4c814ab865c9cddf93abd5",
+        "42dc68f5db4c8128af90d744cd2f5d91",
+        "41cc68f5db4c81c9a3cacb5a56eca69a",
+        "42bc68f5db4c81da9a85c1df8353d8f1"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "M",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "M",
+        "Favorite": "O",
+        "Compare": "O",
+        "편집진입": "M",
+        "Validation": "O",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도감",
+      "name": "설정",
+      "source_pages": [
+        "42dc68f5db4c815ab0c4dceb1da01f85",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "O",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "M",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "M",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도구",
+      "name": "모드 관리",
+      "source_pages": [
+        "42dc68f5db4c8129b965dce77597db5c",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "E",
+        "Validation": "M",
+        "Export": "O"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도구",
+      "name": "모드 생성",
+      "source_pages": [
+        "42dc68f5db4c81c18e6cd91993b40f3e",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도구",
+      "name": "내보내기",
+      "source_pages": [
+        "41cc68f5db4c8106bb3eef466c99a043",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "O",
+        "LOC": "O",
+        "Pin": "N",
+        "Favorite": "N",
+        "Compare": "O",
+        "편집진입": "N",
+        "Validation": "M",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도구",
+      "name": "리포트",
+      "source_pages": [
+        "42dc68f5db4c81f3860cf3be4f00084f",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "O",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "O",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "N",
+        "Validation": "O",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "major": "도구",
+      "name": "자원 관리자",
+      "source_pages": [
+        "42ec68f5db4c81fd8f4ad90fe4165673",
+        "42dc68f5db4c8128af90d744cd2f5d91"
+      ],
+      "classification": {
+        "검색": "M",
+        "정렬": "O",
+        "필터": "O",
+        "목록": "M",
+        "카드": "O",
+        "상세": "M",
+        "Raw": "O",
+        "Related": "M",
+        "Source": "M",
+        "LOC": "O",
+        "Pin": "O",
+        "Favorite": "O",
+        "Compare": "M",
+        "편집진입": "M",
+        "Validation": "M",
+        "Export": "M"
+      },
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "registered_index": [
+    {
+      "id": "CSET-001",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-002",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-003",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-004",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-005",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-006",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-007",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-008",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-009",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-010",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-011",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-012",
+      "revision": "R002",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-013",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-014",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-015",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-016",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-017",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-018",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-019",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-020",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-021",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-022",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-023",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CSET-024",
+      "revision": "R001",
+      "status": "INLINE_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c8186a208da78ac6c7d1d",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-01",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-02",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-03",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-04",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-05",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-06",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-07",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-08",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-09",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-10",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-11",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-12",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-13",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-14",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-15",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-16",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-17",
+      "revision": "R001",
+      "status": "INDIVIDUAL_UNNUMBERED_ACCEPTANCE_LINKED",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-18",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-19",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-20",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-21",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-22",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-23",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-24",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-25",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "RPT-26",
+      "revision": "R001",
+      "status": "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN",
+      "source_page": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "common_ac_candidate_refs": [
+        "AC-G01",
+        "AC-G15"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-001",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-002",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-003",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-004",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-005",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-006",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-007",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-008",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-009",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-010",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-011",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-012",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-013",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EXP-CUR-014",
+      "revision": "R001",
+      "status": "APPROVED_OUTPUT_POLICY_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G13",
+        "COM-AC11",
+        "COM-AC05"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CUR-001",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CUR-002",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CUR-003",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CUR-004",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CUR-005",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CUR-006",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CUR-007",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "QUIRK-001",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "QUIRK-002",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "QUIRK-003",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "QUIRK-004",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "QUIRK-005",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "QUIRK-006",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MON-001",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c815cb06af0d142ff1a19",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MON-002",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c815cb06af0d142ff1a19",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MON-003",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c815cb06af0d142ff1a19",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MON-004",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c815cb06af0d142ff1a19",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MON-005",
+      "revision": "R001",
+      "status": "SOURCE_REUSE_WITH_INDIVIDUAL_ACCEPTANCE_DRAFT",
+      "source_page": "418c68f5db4c815cb06af0d142ff1a19",
+      "common_ac_candidate_refs": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-01",
+      "revision": "R001",
+      "status": "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED",
+      "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-02",
+      "revision": "R001",
+      "status": "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED",
+      "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-03",
+      "revision": "R001",
+      "status": "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED",
+      "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-04",
+      "revision": "R001",
+      "status": "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED",
+      "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-05",
+      "revision": "R001",
+      "status": "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED",
+      "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-06",
+      "revision": "R001",
+      "status": "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED",
+      "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-07",
+      "revision": "R001",
+      "status": "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED",
+      "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-08",
+      "revision": "R001",
+      "status": "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED",
+      "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-09",
+      "revision": "R001",
+      "status": "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED",
+      "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-10",
+      "revision": "R001",
+      "status": "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED",
+      "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CV-11",
+      "revision": "R001",
+      "status": "EXISTING_INDIVIDUAL_INLINE_AC_LOCATED",
+      "source_page": "42bc68f5db4c81da9a85c1df8353d8f1",
+      "common_ac_candidate_refs": [
+        "AC-G08",
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC12"
+      ],
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "nav_index": [
+    {
+      "id": "NM-036",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 뷰어",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-085",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 구성",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-086",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 도감",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-087",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 스킨",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-088",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 설정",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-042",
+      "origin": "골동품 목록",
+      "destination": "골동품 뷰어",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-089",
+      "origin": "골동품 목록",
+      "destination": "골동품 도감",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-090",
+      "origin": "골동품 목록",
+      "destination": "골동품 스킨",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-091",
+      "origin": "골동품 목록",
+      "destination": "골동품 설정",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-047",
+      "origin": "던전 목록",
+      "destination": "던전 뷰어",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-092",
+      "origin": "던전 목록",
+      "destination": "던전 구성",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-093",
+      "origin": "던전 목록",
+      "destination": "던전 도감",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-094",
+      "origin": "던전 목록",
+      "destination": "던전 스킨",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-095",
+      "origin": "던전 목록",
+      "destination": "던전 설정",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-053",
+      "origin": "마을 모습",
+      "destination": "마을 뷰어",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-096",
+      "origin": "마을 모습",
+      "destination": "마을 구성",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-097",
+      "origin": "마을 모습",
+      "destination": "마을 도감",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-098",
+      "origin": "마을 모습",
+      "destination": "마을 스킨",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-099",
+      "origin": "마을 모습",
+      "destination": "마을 설정",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "error_index": [
+    {
+      "category": "경로",
+      "group": "COM-V2-19 (temporary)",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "데이터",
+      "group": "COM-V2-19 (temporary)",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "모드",
+      "group": "COM-V2-19 (temporary)",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "모드 관리",
+      "group": "COM-V2-19 (temporary)",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "스킨",
+      "group": "COM-V2-19 (temporary)",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "번역",
+      "group": "COM-V2-19 (temporary)",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "Workspace",
+      "group": "COM-V2-19 (temporary)",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "Export",
+      "group": "COM-V2-19 (temporary)",
+      "detail_status": "OPEN",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "guards": [
+    "DP2 labels are planning group IDs only; no new formal REQ/AC/TV or Tasks.",
+    "V1 frozen; no implementation/main changes. Master classification is not physical support; no product tests.",
+    "Handoffs can overlap. FAV004 remains a numbering gap; BL-R04/05 and E04 evidence exceptions remain open. 93 is not exhaustive V2 denominator."
+  ]
+}

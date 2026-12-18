@@ -1,0 +1,1738 @@
+{
+  "document_id": "V2-DETAIL-PLAN-TASKS-ENTRY-GATE",
+  "revision": "v0.1",
+  "date": "2026-12-08 KST",
+  "decision": "PLAN_CLOSED_WITH_RETAINED_GATES / FULL_TASKS_NO_GO / LIMITED_TASKS_CANDIDATES_NOT_AUTHORIZED",
+  "decision_basis": "User requests final V2 Plan closure with Tasks entry gate review, not Tasks execution. Existing logical approval remains authoritative; closing work management scope does not close technical/semantic gates. Full entry denied on current evidence; bounded candidate scope may be separately approved, not blanket V2 implementation.",
+  "pins": {
+    "approval": {
+      "path": "docs/architecture/V2-DETAIL-PLAN-LOGICAL-APPROVAL-AND-EXIT_v0.1.json",
+      "ref": "9df30f2a7183ed8bf53b64d3c40a6018be24983a",
+      "blob": "16efbe2273258833af2bff7fbb2bc3bf8c6c505d"
+    },
+    "exit": {
+      "path": "docs/architecture/DP2-09-10-SERVICE-GATE-AND-EXIT-REGISTER_v0.1.json",
+      "ref": "d5433acc51395fb1c47ba3016b778874675ab6a9",
+      "blob": "5532f2ca50061d1d8f16c4bcc20e7dccc73eb400"
+    },
+    "supplement": {
+      "path": "docs/architecture/DP2-09-INTEGRATION-TECH-GATE-CONTRACT_v0.1.json",
+      "ref": "32ce165a1438c42fa0ed381bbe6ae873f8c9feec",
+      "blob": "2b98f382cd9150cb95633d0189405258750901d1"
+    },
+    "T02": {
+      "path": "docs/architecture/T02-CLOSEOUT.md",
+      "ref": "46da5fbd052e6d279e2a2d256b823f6096f82740",
+      "blob": "da3ee03938680ddc4625974acc3b12ad42de1ae7"
+    },
+    "T04": {
+      "path": "docs/architecture/T04-WORKSPACE-FOUNDATION-CLOSEOUT.md",
+      "ref": "0556db4f9af13310451b4e768351a3c40df53ca3",
+      "blob": "f695e9e881fda1f1fa26fd6e7449251386627552"
+    },
+    "tech": {
+      "path": "docs/verification/plan-06/2026-12-06-final/results.json",
+      "ref": "81ee7516e9079dc459547370201fa3b86871a6e4",
+      "blob": "9ec3166fbc3f8a5cfa10e47e23840a838bc872ea"
+    }
+  },
+  "pinChecks": [
+    {
+      "path": "docs/architecture/DP2-02-AC-DISPOSITION-AND-RESIDUAL-REVIEW_v0.1.json",
+      "expected": "0f3da13a88d3b969239789b186feb4cc165150a9",
+      "observed": "0f3da13a88d3b969239789b186feb4cc165150a9",
+      "match": true
+    },
+    {
+      "path": "docs/architecture/DP2-03-SCREEN-NAV-ERR-MIGRATION-CONTRACT_v0.1.json",
+      "expected": "ee869a44f6d92b54751873a569f84e978891ec7a",
+      "observed": "ee869a44f6d92b54751873a569f84e978891ec7a",
+      "match": true
+    },
+    {
+      "path": "docs/architecture/DP2-04-MON-CUR-SCREEN-DATA-TRACE_v0.1.json",
+      "expected": "aca321dc5bef4d90a61a58f46b98fe5e917d87dd",
+      "observed": "aca321dc5bef4d90a61a58f46b98fe5e917d87dd",
+      "match": true
+    },
+    {
+      "path": "docs/architecture/DP2-05-DUN-HAM-SCREEN-DATA-TRACE_v0.1.json",
+      "expected": "47c2337ccd64c1bcbced81e46f2303ad3a8da042",
+      "observed": "47c2337ccd64c1bcbced81e46f2303ad3a8da042",
+      "match": true
+    },
+    {
+      "path": "docs/architecture/DP2-06-CODEX-EDITOR-FUNCTION-TRACE_v0.1.json",
+      "expected": "01921ee60a44b25d73e6cd28b95b52ac864502ce",
+      "observed": "01921ee60a44b25d73e6cd28b95b52ac864502ce",
+      "match": true
+    },
+    {
+      "path": "docs/architecture/DP2-07-RESOURCE-MOD-LOC-DETAIL-CONTRACT_v0.1.json",
+      "expected": "0c568aafa85efc0a58b3918dd5f3a48e2f3c6d48",
+      "observed": "0c568aafa85efc0a58b3918dd5f3a48e2f3c6d48",
+      "match": true
+    },
+    {
+      "path": "docs/architecture/DP2-08-REPORT-DOCUMENT-SAVE-CONTRACT_v0.1.json",
+      "expected": "2067cb8c5ec2e8b9e742f3eb3e3701b71adcf5bf",
+      "observed": "2067cb8c5ec2e8b9e742f3eb3e3701b71adcf5bf",
+      "match": true
+    },
+    {
+      "path": "docs/architecture/DP2-09-10-SERVICE-GATE-AND-EXIT-REGISTER_v0.1.json",
+      "expected": "5532f2ca50061d1d8f16c4bcc20e7dccc73eb400",
+      "observed": "5532f2ca50061d1d8f16c4bcc20e7dccc73eb400",
+      "match": true
+    },
+    {
+      "path": "docs/architecture/DP2-07-08-TOOLS-REPORT-DETAIL-REVIEW_v0.1.json",
+      "expected": "dfbfb43da166b2b5e61ecf01da5656f4c018d348",
+      "observed": "dfbfb43da166b2b5e61ecf01da5656f4c018d348",
+      "match": true
+    }
+  ],
+  "source_notion": {
+    "plan": "42fc68f5db4c814aa60ad247386e85f1",
+    "master": "42ec68f5db4c81539054f0075a3a7709",
+    "tasks": "42ec68f5db4c81b39cffe0071550cd8b",
+    "tech": "42dc68f5db4c81e4b008f6ab8e5740d7"
+  },
+  "observed_main": {
+    "sha": "9a57fcb09c2f3ed4686e4385de9d118d2732d7da",
+    "observed_title": "docs: archive community sharing and publication UX proposals v0.4"
+  },
+  "observed_pr59": {
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "ci_run": 48087313779,
+    "ci_head_query": "bc5ba0ec92342e188e50bf116bc0f5a6e5d32339",
+    "ci_conclusion": "success",
+    "limit": "run result directly retrieved by requested head; latest PR head and job log not separately confirmed by this call; 331 passed refers prior CI89 in TASKS-001, not new CI90"
+  },
+  "v1": [
+    {
+      "scope": "T01",
+      "evidence": "existing TASKS-001 audit/trace and first implementation handoff",
+      "status": "FOUNDATION_AUDIT_RECORDED_NOT_FULL_PRODUCT",
+      "consumer": "all V2 tasks exact current main contract review"
+    },
+    {
+      "scope": "T02",
+      "evidence": "PR9 merged 46da5fb; 102 CI per TASKS-001; T02-CLOSEOUT exact pin",
+      "status": "FOUNDATION_COMPLETE_WITH_GATES",
+      "consumer": "read-only source/parse/index/search/LOC XML/relations/resources; full domain schemas and persistence open"
+    },
+    {
+      "scope": "T03",
+      "evidence": "PR16 merged 2f351575; 142 CI per TASKS-001",
+      "status": "FOUNDATION_COMPLETE_WITH_GATES",
+      "consumer": "AppShell/common UI/navigation; actual V2 routes and UI acceptance open"
+    },
+    {
+      "scope": "T04",
+      "evidence": "PR27 merged 0556db4; 264 CI per TASKS-001; exact T04 closeout pin",
+      "status": "FOUNDATION_COMPLETE_WITH_GATES",
+      "consumer": "isolated Workspace/revision/validation; actual writes, deletion, recovery, export, MCP disabled"
+    },
+    {
+      "scope": "T05",
+      "evidence": "T05-04 PR51 merged ca17c799, 292 CI per TASKS-001; T05-05 PR59 OPEN DRAFT, CI90 success, exact head reported bc5ba0ec92342e188e50bf116bc0f5a6e5d32339",
+      "status": "IN_PROGRESS_IMPLEMENTED_PARTIAL",
+      "consumer": "hero/skin shared contracts; T05 full acceptance not evidenced"
+    },
+    {
+      "scope": "T06",
+      "evidence": "TASKS-001 planned scope, no completion evidence found in reviewed records",
+      "status": "COMPLETION_NOT_EVIDENCED",
+      "consumer": "translation/mod management/document tool actual consumers"
+    },
+    {
+      "scope": "T07",
+      "evidence": "TASKS-001 planned scope, no completion evidence found in reviewed records",
+      "status": "COMPLETION_NOT_EVIDENCED",
+      "consumer": "actual Export and MCP capabilities"
+    },
+    {
+      "scope": "T08",
+      "evidence": "TASKS-001 foundation closeout retains 805 product AC/TV NOT_RUN historical denominator; current full acceptance not evidenced",
+      "status": "COMPLETION_NOT_EVIDENCED",
+      "consumer": "V1 actual product acceptance and prerequisite regression"
+    }
+  ],
+  "groups": [
+    {
+      "index": 0,
+      "group": "P-01~32/SRC-001~004",
+      "owner": "DP2-03/09",
+      "scope": "공통 Source/탐색/읽기",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81b09b91cbb019176dee",
+          "title": "REQ-COM-001 — Source 및 공통 Viewer 요구사항 — v1.0",
+          "length": 2793
+        },
+        {
+          "id": "41cc68f5db4c81e0b700d7274fe7ac87",
+          "title": "SDD-DS-001 — 데이터 소스 등록 및 탐색 — v1.0",
+          "length": 1935
+        },
+        {
+          "id": "419c68f5db4c8102ad33cfa98ef1edc1",
+          "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+          "length": 49231
+        }
+      ],
+      "source_row_occurrences": 36,
+      "exact_id_labels": 36,
+      "qualified_group_rows": 0,
+      "notes": "P01–32 및 SRC001–004의 현재 표 직접 확인; Source/UI 세부 AC/TV는 별개",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T02/T03",
+        "candidate": "read-only discovery, exact source identity, synthetic parser/index and registration candidates",
+        "blocked": "actual relocation/registry/physical identity, persistent index, format corpus",
+        "risks": "IDENTITY; WRITE; A05 where manifest used",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 1,
+      "group": "Q-01~52/CFG/FAV",
+      "owner": "DP2-03",
+      "scope": "검색/설정/즐겨찾기; FAV004 공백",
+      "source_pages": [
+        {
+          "id": "419c68f5db4c8102ad33cfa98ef1edc1",
+          "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+          "length": 49231
+        },
+        {
+          "id": "418c68f5db4c81368988e0e6378cd8a8",
+          "title": "REQ-COM-002 — 화면 공통 상태·검색·즐겨찾기 — v1.0",
+          "length": 4227
+        }
+      ],
+      "source_row_occurrences": 167,
+      "exact_id_labels": 167,
+      "qualified_group_rows": 0,
+      "notes": "Q 52개, 설정 하위 G/L/K/LG/EL은 원문 그룹으로 보존. FAV004 공백 유지. CFG/FAV 개별 행이 아닌 참조/결정은 분리",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T03/T02",
+        "candidate": "search, filters, settings metadata and favorite UI regression, supported references only",
+        "blocked": "persisted app-state and stable identity/reload, historical FAV004 not invented",
+        "risks": "IDENTITY; WRITE if persistent",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 2,
+      "group": "VIEW-COM/NAV/COM-X",
+      "owner": "DP2-03",
+      "scope": "기존 공유 계약 및 NAV19/ERR8",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81b09b91cbb019176dee",
+          "title": "REQ-COM-001 — Source 및 공통 Viewer 요구사항 — v1.0",
+          "length": 2793
+        },
+        {
+          "id": "41cc68f5db4c81c9a3cacb5a56eca69a",
+          "title": "SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0",
+          "length": 4677
+        },
+        {
+          "id": "418c68f5db4c818c96ecf0c0581f5def",
+          "title": "API-COM-001 — 공통 Viewer Service 계약 — v1.0",
+          "length": 13348
+        }
+      ],
+      "source_row_occurrences": 35,
+      "exact_id_labels": 11,
+      "qualified_group_rows": 24,
+      "notes": "공통 5행/NAV6 및 API 공유 AC 원문; 실제 19 방향과 역할은 별도, COM-X 원문·동등성 미확인",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T03",
+        "candidate": "shared UI contract, 19 NAV and 8 ERR fixtures with explicit unsupported targets",
+        "blocked": "actual route IDs, V2 physical screen integration, dirty/back, errors and migration",
+        "risks": "IDENTITY; A02; WRITE for migration",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 3,
+      "group": "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+      "owner": "DP2-03/09",
+      "scope": "V1 6영웅 소분류 회귀 및 V2 승인 확장; ROSTER/EXP-HERO는 DP2-08",
+      "source_pages": [
+        {
+          "id": "42ac68f5db4c8125a96bdad453fb2049",
+          "title": "REQ-HERO-001 — 영웅 공통 요구사항 — v1.1",
+          "length": 9472
+        },
+        {
+          "id": "42ac68f5db4c810bbbc1e2c39a0789c1",
+          "title": "SDD-HERO-LIST-001 — 영웅 목록·영웅 카드 요구사항 — v1.1",
+          "length": 8004
+        },
+        {
+          "id": "42ac68f5db4c8136ae2ac5e04f173926",
+          "title": "SDD-HERO-001 — Hero Viewer 요구사항 — v1.1",
+          "length": 9195
+        },
+        {
+          "id": "42ac68f5db4c810cb520f5f6ea9b738c",
+          "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+          "length": 8425
+        },
+        {
+          "id": "42ac68f5db4c818eb386e7b42c009ae7",
+          "title": "SDD-HERO-CODEX-001 — 영웅 도감 요구사항 정의서 — v1.0",
+          "length": 5276
+        },
+        {
+          "id": "42ac68f5db4c816b8767deef19534586",
+          "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+          "length": 39661
+        },
+        {
+          "id": "42ac68f5db4c81979413d14d06016adc",
+          "title": "영웅 설정 — SDD 요구사항 정의서",
+          "length": 10326
+        },
+        {
+          "id": "42dc68f5db4c81dfa0fdc00f22365d32",
+          "title": "SDD-V2-HERO-001 — V1 영웅 요구사항 유지 및 V2 확장 — v1.0",
+          "length": 2770
+        }
+      ],
+      "source_row_occurrences": 653,
+      "exact_id_labels": 543,
+      "qualified_group_rows": 76,
+      "notes": "V1 기존 영웅 원문 및 그룹·중복 행을 그대로 인용. V2 확장·원문 동등성·물리 지원은 별개. V1 코드/승인 변경 없음",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T05/T02/T03/T04",
+        "candidate": "static existing hero read-only projection and tests on proven scope",
+        "blocked": "unfinished T05-05/T05 remainder; V1 regression and actual runtime, Save, editing gates",
+        "risks": "A03; A04; A06; A01; A05 as applicable",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 4,
+      "group": "MON-001~005",
+      "owner": "DP2-04",
+      "scope": "등록 5개; 후보 MON006~020 미승격",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c815cb06af0d142ff1a19",
+          "title": "REQ-MON-001 — Monster Viewer 요구사항 — v1.0",
+          "length": 1466
+        }
+      ],
+      "source_row_occurrences": 5,
+      "exact_id_labels": 5,
+      "qualified_group_rows": 0,
+      "notes": "MON001–005 원문 및 기존 조회 수락 후보; MON006–020은 미승격",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T02/T03/T05",
+        "candidate": "MON001~005 read-only raw/typed candidate with verified samples and evidence",
+        "blocked": "MON006~020 not formal; actual AI/rules/slots/appearance; editing gated",
+        "risks": "IDENTITY; RUNTIME; WRITE/PACKAGE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 5,
+      "group": "CUR-001~009/QUIRK-001~006",
+      "owner": "DP2-04/06/08",
+      "scope": "등록13개, CUR008/009 그룹 보존",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+          "title": "REQ-CUR-001 — Curio·Quirk Viewer 요구사항 — v1.0",
+          "length": 4576
+        }
+      ],
+      "source_row_occurrences": 14,
+      "exact_id_labels": 13,
+      "qualified_group_rows": 1,
+      "notes": "CUR001–007/QUIRK001–006 원문, CUR008/009 공동 행은 최신 출력 형식 우선, 개별 역사 의미 미확인",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T02/T03/T05",
+        "candidate": "CUR001~007/QUIRK exact supported read-only projection; fixture results",
+        "blocked": "CUR008/009 group, actual interaction probabilities/forced rules/ownership; edits gated",
+        "risks": "IDENTITY; WRITE/PACKAGE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 6,
+      "group": "DUN-001~004/INT-001~003",
+      "owner": "DP2-05",
+      "scope": "기존 그룹 7개; 원문 개별 의미 미확인",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81d49b6fe6d3dce59b15",
+          "title": "REQ-WORLD-001 — Hamlet·Dungeon Viewer 요구사항 — v1.0",
+          "length": 1586
+        },
+        {
+          "id": "42dc68f5db4c8120a3bccb0609965c3e",
+          "title": "SDD-V2-DUN-001 — 던전 공통 요구사항 — v1.0",
+          "length": 2625
+        }
+      ],
+      "source_row_occurrences": 2,
+      "exact_id_labels": 0,
+      "qualified_group_rows": 2,
+      "notes": "기존 DUN/INT 그룹 범위 확인, 개별 ID 임의 분할 금지; 현행 V2 승인 기능 별도",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T02/T03",
+        "candidate": "read-only observed structure/encounter refs, static layout fixture",
+        "blocked": "individual DUN/INT historical meanings, actual spawn/weight/slot rules and owner editing",
+        "risks": "IDENTITY; WRITE/PACKAGE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 7,
+      "group": "HAM-001~006/BUILD-001~003",
+      "owner": "DP2-05",
+      "scope": "기존 그룹 9개; 원문 개별 의미 미확인",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81d49b6fe6d3dce59b15",
+          "title": "REQ-WORLD-001 — Hamlet·Dungeon Viewer 요구사항 — v1.0",
+          "length": 1586
+        },
+        {
+          "id": "42dc68f5db4c81b2a2abf1ea423472b9",
+          "title": "SDD-V2-HAM-001 — 마을 공통 요구사항 — v1.0",
+          "length": 2590
+        }
+      ],
+      "source_row_occurrences": 2,
+      "exact_id_labels": 0,
+      "qualified_group_rows": 2,
+      "notes": "기존 HAM/BUILD 그룹 범위 확인; 개별 역사 의미 미확인, V2 승인 기능 별도",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T02/T03",
+        "candidate": "read-only observed building/facility/upgrade definitions; static scene fixture",
+        "blocked": "individual HAM/BUILD meanings, actual costs/conditions/coordinates and Save linkage",
+        "risks": "IDENTITY; RUNTIME; SAVE; WRITE/PACKAGE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 8,
+      "group": "CV-01~15/CSET-001~024",
+      "owner": "DP2-06",
+      "scope": "35개 등록 + CV12~15 공통 원문",
+      "source_pages": [
+        {
+          "id": "42bc68f5db4c81da9a85c1df8353d8f1",
+          "title": "SDD-CODEX-VIEW-001 — 도감 조회 요구사항 — v1.0",
+          "length": 1800
+        },
+        {
+          "id": "42bc68f5db4c8186a208da78ac6c7d1d",
+          "title": "SDD-CODEX-SETTING-001 — 도감 설정 요구사항 — v1.0",
+          "length": 2758
+        }
+      ],
+      "source_row_occurrences": 35,
+      "exact_id_labels": 35,
+      "qualified_group_rows": 0,
+      "notes": "CV01–15, CSET001–024; CSET012 R002/CV11 M01 최신 overlay 우선, 구버전 원문 보존",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T02/T03/T04",
+        "candidate": "CV read-only known types, CSET preview/validation fixtures; batch dry-run",
+        "blocked": "actual schemas, common/specialist owner; no write, unknown rules/Bank/font/rights gated",
+        "risks": "IDENTITY; WRITE; RUNTIME; LOC2; RIGHTS",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 9,
+      "group": "MODMETA/MOD/ADV/MINT",
+      "owner": "DP2-07",
+      "scope": "기존 Mod Manager/연동 제목 및 공유 계약",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+          "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+          "length": 4406
+        },
+        {
+          "id": "42cc68f5db4c817a829ce7e2fcdc9d80",
+          "title": "SDD-MOD-INTEGRATION-001 — 공식 모드 매니저 호환 및 연동 — v0.2",
+          "length": 2249
+        }
+      ],
+      "source_row_occurrences": 16,
+      "exact_id_labels": 16,
+      "qualified_group_rows": 0,
+      "notes": "MINT11 제목+공통 승인 계약만; 실제 저장 인터페이스 및 개별 수락/기술 근거 미확인",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T02/T03/T06",
+        "candidate": "static metadata/diff/duplicate candidates, internal plan mock",
+        "blocked": "T06 completion not evidenced; MINT leafs/actual external adapter/order/rollback",
+        "risks": "LOADORDER; PACKAGE; WRITE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 10,
+      "group": "MB-01~20/CREATE-01~07",
+      "owner": "DP2-07",
+      "scope": "기존 ModCreation/Workspace, CREATE 그룹",
+      "source_pages": [
+        {
+          "id": "42bc68f5db4c81df84b2c21e9d959351",
+          "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+          "length": 6934
+        },
+        {
+          "id": "42dc68f5db4c81c18e6cd91993b40f3e",
+          "title": "SDD-V2-MC-001 — 모드 생성 공통 요구사항 — v1.1",
+          "length": 6818
+        }
+      ],
+      "source_row_occurrences": 40,
+      "exact_id_labels": 20,
+      "qualified_group_rows": 0,
+      "notes": "MB20 원문/AC20 보존, CREATE7 그룹 미해결",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T04/T06/T07",
+        "candidate": "committed registry contract tests on isolated synthetic fixtures; merge/patch preview",
+        "blocked": "A16 actual integration, staging/registration/real package/Scene capability and CREATE leafs",
+        "risks": "WRITE; PACKAGE; RUNTIME",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 11,
+      "group": "LOC-001~027/CFG-03 L-01~27/LOCALIZE-01~07",
+      "owner": "DP2-07",
+      "scope": "자원 관리자 번역 편입; LOC014 보류",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c814c8d44ef3dd9312fad",
+          "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.0",
+          "length": 2815
+        },
+        {
+          "id": "425c68f5db4c81f4918ff2787d216af8",
+          "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+          "length": 10859
+        },
+        {
+          "id": "42dc68f5db4c81b182d4c948dd9ce613",
+          "title": "SDD-V2-LOC-001 — Localization 공통 요구사항 — v1.1",
+          "length": 6223
+        }
+      ],
+      "source_row_occurrences": 27,
+      "exact_id_labels": 27,
+      "qualified_group_rows": 0,
+      "notes": "LOC27 원문, CFG03 L27은 core register, LOCALIZE7 그룹 의미 미해결; LOC014 보류",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T02/T06",
+        "candidate": "existing XML read-only mapping, candidate token/occurrence checks; no compiler",
+        "blocked": "T06 actual consumer and LOC2 matched sample, font rights; LOC014 held",
+        "risks": "LOC2; WRITE; RIGHTS",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 12,
+      "group": "W-01~26/IMP-001~007",
+      "owner": "DP2-07/09",
+      "scope": "Workspace 공통 보호·이관 및 검증",
+      "source_pages": [
+        {
+          "id": "419c68f5db4c8102ad33cfa98ef1edc1",
+          "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+          "length": 49231
+        },
+        {
+          "id": "418c68f5db4c811cae07d792f293d8c2",
+          "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+          "length": 6599
+        },
+        {
+          "id": "41cc68f5db4c815dad90f2931cf3eb83",
+          "title": "SDD-WORK-001 — Workspace Copy 및 Export — v1.0",
+          "length": 2365
+        }
+      ],
+      "source_row_occurrences": 29,
+      "exact_id_labels": 29,
+      "qualified_group_rows": 0,
+      "notes": "W01–26 원문 및 REQ-EDIT 관계; IMP 그룹 원문 개별 확인 여부 별도. 최신 A13 committed registry와 안전 저장 계약 우선",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T04/T07",
+        "candidate": "bounded isolated Workspace dry-run/revision/negative capability tests",
+        "blocked": "actual Windows durable storage, migration, recovery and real mutation/output; W/IMP full trace",
+        "risks": "WRITE; IDENTITY; PACKAGE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 13,
+      "group": "DOC-001~007/EXPORT-001/EXP-CUR/EXP-HERO/EXP-MON/EXP-DUN/HAM/CDX",
+      "owner": "DP2-08",
+      "scope": "문서 출력·전용 템플릿; DOC 문서 참조",
+      "source_pages": [
+        {
+          "id": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+          "title": "REQ-CUR-001 — Curio·Quirk Viewer 요구사항 — v1.0",
+          "length": 4576
+        }
+      ],
+      "source_row_occurrences": 15,
+      "exact_id_labels": 14,
+      "qualified_group_rows": 1,
+      "notes": "EXP-CUR14 원문. DOC001–007 이전 직접 문서 근거 등록부와 전용 템플릿 이전 승인 참조; DOC/EXPORT와 출력 세부를 중복 ID로 합산하지 않음",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T06/T07",
+        "candidate": "static report document projection, synthetic 4-format reopen/preview",
+        "blocked": "trusted dataset producer path, actual template/layout/font/Windows output and DOC leafs",
+        "risks": "WRITE; RIGHTS; IDENTITY",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 14,
+      "group": "RPT-01~26",
+      "owner": "DP2-08",
+      "scope": "등록26; 상세 조건 초안",
+      "source_pages": [
+        {
+          "id": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+          "title": "SDD-REPORT-001 — 리포트 요구사항 및 Clarify — v0.1",
+          "length": 8140
+        },
+        {
+          "id": "42dc68f5db4c81f3860cf3be4f00084f",
+          "title": "SDD-V2-RPT-001 — 리포트 공통 요구사항 — v1.2",
+          "length": 7944
+        }
+      ],
+      "source_row_occurrences": 34,
+      "exact_id_labels": 26,
+      "qualified_group_rows": 7,
+      "notes": "RPT26 기존 요구행 및 8 그룹/개별 수락행; 조건부 Save·챌린지, 기술 검증 별도",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T02/T06/T08",
+        "candidate": "static non-Save analysis projection and guarded synthetic metrics",
+        "blocked": "actual SAVE/REPORT owner and DSON, real identity/coverage/rule proof and Save-derived output",
+        "risks": "SAVE; IDENTITY; RIGHTS",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 15,
+      "group": "MCP-001~015/C01~12/T01~10",
+      "owner": "DP2-09",
+      "scope": "기존 권한·연동 회귀; V1 불변",
+      "source_pages": [
+        {
+          "id": "42ac68f5db4c819f9672dd39f814921d",
+          "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+          "length": 7463
+        }
+      ],
+      "source_row_occurrences": 49,
+      "exact_id_labels": 15,
+      "qualified_group_rows": 34,
+      "notes": "MCP001–015 현재 원문, C/T 표의 실제 식별자와 조건 보존. MCP OFF, 최소 권한, 실제 연결 미검증",
+      "status": "SOURCE_LOCATED_NOT_EXHAUSTIVE_CANONICAL",
+      "next": "existing group authority only; adopt current approved scope; resolve leaf only from evidence; independent actual capability verification",
+      "canonical_leaf": "OPEN",
+      "disposition": "SOURCE_LOCATED; no fabricated leaf or dependency",
+      "entry": {
+        "v1_dependency": "T07/T08",
+        "candidate": "MCP OFF contract and deny-only tests; no enabled tool or effect",
+        "blocked": "actual trusted adapter/auth/capability/replay and authorized consumer proof",
+        "risks": "WRITE; IDENTITY; RIGHTS",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    }
+  ],
+  "gates": [
+    {
+      "name": "Logical Plan",
+      "status": "PASS_SCOPE_ONLY",
+      "evidence": "93 registered unique, 57 adopted +36 retained; 49 screens/784, 19 NAV/8 ERR; approval source readback",
+      "exit": "plan closure only"
+    },
+    {
+      "name": "Canonical full trace",
+      "status": "PARTIAL",
+      "evidence": "16 groups located, E04 50 limited/4 formal, historical exceptions BL-R04/05 82/16 E03 91/45 FAV004 IA15",
+      "exit": "per-task exact leaf or explicit group-authority disposition and acceptance before implementation; no invented equivalence"
+    },
+    {
+      "name": "V1 dependency",
+      "status": "PARTIAL",
+      "evidence": "T02–04 foundations, T05 partial; T06–08 completion not evidenced",
+      "exit": "actual consuming capability and regression at exact commit; no blanket V1 complete assumption"
+    },
+    {
+      "name": "Physical API/UI/data/dispatch",
+      "status": "OPEN",
+      "evidence": "40/97 allowed, no actual AST/DI/route/DB proof; Report/Save ownership, trusted projection, external manager adapter unresolved",
+      "exit": "explicit architecture review before affected task, no unapproved edges"
+    },
+    {
+      "name": "Technical evidence",
+      "status": "OPEN",
+      "evidence": "A01–06 retained; DP2-08 synthetic17 only; independent lane may supersede pinned record",
+      "exit": "actual permitted test proof per dependent task"
+    },
+    {
+      "name": "Rights",
+      "status": "OPEN",
+      "evidence": "DEC-DIST version/license/asset/Spine/FMOD obligations",
+      "exit": "rights evidence before external execution, affected reuse or distribution"
+    },
+    {
+      "name": "Entry authorization",
+      "status": "NOT_AUTHORIZED",
+      "evidence": "user requests gate review/Plan close, not explicit Tasks start or code work",
+      "exit": "separate decision of exact limited scope or full entry"
+    },
+    {
+      "name": "Release/UAT",
+      "status": "SEPARATE",
+      "evidence": "no actual new product tests or release authorization",
+      "exit": "independent user acceptance and distribution approval"
+    }
+  ],
+  "technical_snapshot": [
+    {
+      "id": "A01",
+      "status": "DEFERRED",
+      "risk": "WRITE/IDENTITY",
+      "exit": "isolated authorized Windows copy, handle/ACL/reparse/TOCTOU/locks, failure before/after commit, restore and original hashes",
+      "blocked": "real Workspace mutation/physical output safety only; safe preview remains",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "A02",
+      "status": "COMPLETE_WITH_LIMITATIONS; resource PARTIAL",
+      "risk": "RUNTIME/UI",
+      "exit": "existing 23 lifecycle observations; long workload and bounded memory/handles/VRAM, clean process exit, DPI/IME/keyboard/exception observations",
+      "blocked": "long-session/UI acceptance not whole viewer read",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "A03",
+      "status": "PARTIAL_STATIC; visual UNVERIFIED",
+      "risk": "RUNTIME/RIGHTS",
+      "exit": "authorized exact 2.1.x body/FX/atlas/page/mesh/slot and render/release; static bounds separate from visual",
+      "blocked": "actual runtime/FX compatible editing, no static pass elevation",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "A04",
+      "status": "BLOCKED_MATCHED_SAMPLE_INTAKE",
+      "risk": "LOC2",
+      "exit": "same source/build/pipeline XML + en/ko LOC2, exact IDs/Hash/occurrence/flags, read compare before compiler separate approval; roundtrip and game display",
+      "blocked": "actual conversions/output/blue code fix claims",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "A05",
+      "status": "PARTIAL_OBSERVED_ONLY",
+      "risk": "LOADORDER/PACKAGE",
+      "exit": "same build isolated profile/copy, five comparison groups and four package stages, exact modfiles/metadata/reference, approved external apply+readback/rollback, actual game recognition",
+      "blocked": "actual external settings/load winners and package output",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "A06",
+      "status": "SYNTHETIC_ONLY_ACTUAL_NOT_RUN",
+      "risk": "SAVE/IDENTITY",
+      "exit": "authorized chosen isolated Save slot, manifest/independent SHA, no concurrent writes, actual identity/decode/roster/record coverage, original before/after hashes",
+      "blocked": "real Save/Report/challenge, independent static reports allowed",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    },
+    {
+      "id": "RIGHTS",
+      "status": "OPEN",
+      "risk": "all affected media, libraries and publication",
+      "exit": "version/license/transitive obligations/asset use+distribution, actual rights and compatibility, DEC-DIST approval",
+      "blocked": "affected external execution/reuse/distribution",
+      "execution": "NOT_RUN_IN_THIS_REVIEW",
+      "note": "Pinned historical gate snapshot; independent verification may supersede; not rerun or cleared here."
+    }
+  ],
+  "latest_tech_note": "Notion technical page and pinned 2026-12-06 final results checked; no fresh independent automation result verified here. No risk clearance inferred. Recheck independent lane at each consuming task.",
+  "exceptions": [
+    "FAV-004 numbering gap",
+    "BL-R04 PARTIAL",
+    "BL-R05 82/16",
+    "E03 91/45",
+    "IA15"
+  ],
+  "e04": [
+    {
+      "id": "CUR-008",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-04",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "CUR-009",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-04",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "DUN-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "DUN-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "DUN-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "DUN-004",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "INT-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "INT-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "INT-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "HAM-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "HAM-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "HAM-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "HAM-004",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "HAM-005",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "HAM-006",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "BUILD-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "BUILD-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "BUILD-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "MINT-001",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-001 | 공식 모드 매니저 구조 및 저장 방식 분석 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "MINT-002",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-002 | 설치·실행 환경 탐지 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "MINT-003",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-003 | 모드 식별자 매핑 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "MINT-004",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-004 | 활성화 상태 가져오기 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "MINT-005",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-005 | 적용 순서 가져오기 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "MINT-006",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-006 | 활성화·순서 설정 내보내기 및 명시적 적용 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "MINT-007",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-007 | 모드 프로필 관리 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "MINT-008",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-008 | 설정 백업 및 복구 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "MINT-009",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-009 | 변경점 비교 및 적용 전 검증 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "MINT-010",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-010 | 공식 매니저 버전별 호환성 검사 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "MINT-011",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-011 | 기존 게임 내 모드 관리 방식 호환 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "CREATE-01",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "CREATE-02",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "CREATE-03",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "CREATE-04",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "CREATE-05",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "CREATE-06",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "CREATE-07",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "LOCALIZE-01",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "LOCALIZE-02",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "LOCALIZE-03",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "LOCALIZE-04",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "LOCALIZE-05",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "LOCALIZE-06",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "LOCALIZE-07",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "DOC-001",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c8148ad70e91576253522",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "DOC-002",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c817d8ad3e324ddd44374",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "DOC-003",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c817a9975daf9183246ad",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "DOC-004",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "DOC-005",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c8106b3e3cdd6c725f829",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "DOC-006",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c81cc9414c3c67cb63b7c",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "DOC-007",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c81dbbc2de80cf578bf3b",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+    },
+    {
+      "id": "EXP-CUR-011",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "PRESERVE_EXISTING",
+      "previous_approval": "EXISTING"
+    },
+    {
+      "id": "EXP-CUR-012",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "PRESERVE_EXISTING",
+      "previous_approval": "EXISTING"
+    },
+    {
+      "id": "EXP-CUR-013",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "PRESERVE_EXISTING",
+      "previous_approval": "EXISTING"
+    },
+    {
+      "id": "EXP-CUR-014",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "PRESERVE_EXISTING",
+      "previous_approval": "EXISTING"
+    }
+  ],
+  "physical_blockers": [
+    "SAVE/REPORT physical owner/ingestion and trusted snapshot transport: no new edge approved; design review and explicit owner decision before Tasks consuming them",
+    "A15 official manager verified actual external settings adapter, safe write authority not established",
+    "actual route IDs, persisted schema and API binding/AST/DI/dispatch not verified",
+    "actual game samples and rights/Windows environment missing; existing A02–06 independent lane unchanged",
+    "DP2-02 93 registered trace not full scope; E04/historical and canonical AC/TV open; user review DP2-03~09 pending"
+  ],
+  "counts": {
+    "source_pins_verified": 9,
+    "logical_groups": 10,
+    "registered": 93,
+    "adopted_conditions": 57,
+    "retained_conditions": 36,
+    "group_dispositions": 16,
+    "group_leaf_closed": 0,
+    "e04": 54,
+    "e04_limited": 50,
+    "common_screens": 49,
+    "common_cells": 784,
+    "new_product_tests": 0,
+    "new_formal_ids": 0,
+    "new_edges": 0,
+    "synthetic_previous": 17,
+    "entry_authorized_groups": 0
+  },
+  "handoff": {
+    "next": "V1 Tasks continue under existing authorization; independent A02–06 verification unchanged. Future V2 Tasks entry: confirm latest actual V1 dependency/technical evidence, map exact scoped leaf and AC/TV, approve limited or full scope, then create Tasks; do not reopen the entire Plan solely for unresolved historical exceptions.",
+    "limited_scope": "source-grounded task decomposition, RO/synthetic fixtures, exact trace and physical contract proposals without actual game writes/external effects; only after separate explicit authorization and per-task prerequisite check",
+    "no_go": "full V2 implementation; real Workspace write/Export, actual mod manager apply, unverified LOC2/runtime/Save, release/UAT, new services/edges, V3 start",
+    "guard": "Do not assign formal IDs for unverified historical refs; do not merge main, create Tasks, start code or alter automation. Retain current V1 freeze and V2 9/49."
+  }
+}
