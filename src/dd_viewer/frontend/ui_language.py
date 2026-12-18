@@ -1,0 +1,52 @@
+"""Read-only bundled Alpha UI catalogs, independent of game language."""
+from functools import lru_cache
+from importlib.resources import files
+import json
+LANGUAGE_IDS=("en","ko","ja","zh-CN","zh-TW","fr","de","es-ES","it","ru","pl","cs","pt-BR","ko-x-project")
+ALIASES={"english":"en","koreana":"ko"}
+@lru_cache(maxsize=14)
+def _catalog(language):
+    if language not in LANGUAGE_IDS:
+        return {}
+    path=("User","ko2.json") if language=="ko-x-project" else ("Default",language+".json")
+    try:
+        data=json.loads(files("dd_viewer.frontend").joinpath("Languages",*path).read_text(encoding="utf-8"))
+        if data["schema_version"]!=1 or data["language_id"]!=language or not isinstance(data["keys"],dict):
+            return {}
+        return data["keys"]
+    except (OSError,ValueError,KeyError,TypeError):
+        return {}
+@lru_cache(maxsize=14)
+def _delta(language):
+    if language not in LANGUAGE_IDS:
+        return {}
+    try:
+        data=json.loads(files("dd_viewer.frontend").joinpath("Languages","Alpha","delta.json").read_text(encoding="utf-8"))
+        if data["schema_version"]!=1:
+            return {}
+        entries=data["languages"][language]
+        if not isinstance(entries,dict) or any(not k.startswith("alpha.") or k in _catalog(language) or not isinstance(v,str) or not v for k,v in entries.items()):
+            return {}
+        return entries
+    except (OSError,ValueError,KeyError,TypeError,AttributeError):
+        return {}
+
+def ui_text(language,key):
+    language=ALIASES.get(language,language)
+    value=_catalog(language).get(key) or _delta(language).get(key)
+    if isinstance(value,str) and value:
+        return value
+    value=_catalog("en").get(key) or _delta("en").get(key)
+    return value if isinstance(value,str) and value else key
+
+
+def relabel_choice(combo,data,text):
+    """Change displayed text only, preserving data, selection and signal state."""
+    index=combo.findData(data)
+    if index<0:
+        return
+    prior=combo.blockSignals(True)
+    try:
+        combo.setItemText(index,text)
+    finally:
+        combo.blockSignals(prior)
