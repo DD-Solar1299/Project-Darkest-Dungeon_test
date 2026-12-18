@@ -1,0 +1,766 @@
+{
+  "date": "2026-12-11",
+  "status": "STATIC_DUPLICATE_AUDIT_PARTIAL_DOCUMENTARY",
+  "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+  "source": {
+    "notion": "https://app.notion.com/p/42fc68f5db4c81ec9a5fc73288685fb1",
+    "ai_document": "https://docs.google.com/document/d/1puhnowjg4tpFOz5Lrwn6vbZhnqZApYazqO1DLP0uTCI/edit",
+    "gr_archive": "https://drive.google.com/file/d/1gw32YjOMUKzTcg-rbk3BJfor2nPlLl8o/view",
+    "gr_archive_sha256": "a27141bc81fe5e4666ef40292b3035848056adae0cf22d3f31ae18c0ab170ad6",
+    "gr_member": "GR-01_12_Dictionary_v1.0.zip/evidence/GR-02_08_v0.10.zip",
+    "bm_archive_index": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/a27787d29d98374f4b65d4c5f3110dc5872b2189/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "bm_audit": "https://drive.google.com/file/d/13ZT_iJdLDzuMeqz9Tau85Rr_b2DF01tW/view",
+    "dlc_audit": "https://drive.google.com/file/d/195ZcfSKJxn0p8EfLy4zNBstaq5NfWrJe/view",
+    "dlc_catalog": "https://drive.google.com/file/d/176hwiiCEf0pRhVIk-nfwTZsUMajNl91k/view"
+  },
+  "method": "Exact AI desire type values only, brain path + field type + skill/target/bonus selection pointer; do not count asset filenames, duplicated review/full rows, arbitrary string occurrences or infer runtime probabilities. Older Full scalar index and newer technical field evidence index.",
+  "coverage": {
+    "gr_conditions": 950,
+    "gr_field_combinations": 196,
+    "gr_candidate_hits": 0,
+    "bm_review_sha_crc": "12/12",
+    "bm_full_sha_crc": "11/12",
+    "bm_full_type_rows": 4045,
+    "bm_type_rows_by_scope": {
+      "BM02": 303,
+      "BM03": 406,
+      "BM05": 1880,
+      "BM06": 10,
+      "BM07": 619,
+      "BM08": 141,
+      "BM09_2": 106,
+      "BM09_1": 158,
+      "BM10": 81,
+      "BM11": 341,
+      "BM12": 0
+    },
+    "bm04": "documentary only",
+    "bm01_full": "HTTP 413; 303947297 bytes exceeds 268435456 limit",
+    "dlc_inventory_paths": 5,
+    "dlc_nested_catalog_brain_paths": 3,
+    "dlc_nested_catalog_brain_field_rows": 117,
+    "dlc_literal_values": "not preserved in selected catalog; full type novelty cannot be concluded"
+  },
+  "match_counts": {
+    "actor_dot_target": 19,
+    "trinket": 17,
+    "performer_dot_skill": 13,
+    "ally_hp_ratio_skill": 9,
+    "guard_target": 6,
+    "performer_guard_skill": 5,
+    "trinket_target": 4,
+    "vampire_target": 4,
+    "actor_dot_count": 1
+  },
+  "matched_occurrences": 78,
+  "unresolved": [
+    "ally_controlled_skill",
+    "ally_last_targeted",
+    "controlled_target",
+    "uncontrolled_target"
+  ],
+  "representative_evidence": [
+    {
+      "type": "performer_guard_skill",
+      "archive": "BM03_KCC_Full_Analysis_20261209.zip",
+      "member": "analysis/json_scalar_index.jsonl",
+      "path": "raid/ai/koalapack.monster_brains.json",
+      "pointer": "/monster_brains/22/skill_selection_desires/2/type"
+    },
+    {
+      "type": "guard_target",
+      "archive": "BM07_Vermintide_Full_Analysis_20261209.zip",
+      "member": "analysis/json_scalar_index.jsonl",
+      "path": "raid/ai/vermintide.monster_brains.json",
+      "pointer": "/monster_brains/47/target_selection_desires/4/type"
+    },
+    {
+      "type": "actor_dot_target",
+      "archive": "BM09_Here_Be_Monsters_Full_Release_Full_Analysis_20261211.zip",
+      "member": "30_Technical_Field_Evidence.jsonl",
+      "path": "raid/ai/hbm.monster_brains.json",
+      "pointer": "/monster_brains/10/target_selection_desires/1/type"
+    },
+    {
+      "type": "vampire_target",
+      "archive": "BM09_2_New_Shadow_Full_Analysis_20261211.zip",
+      "member": "30_Technical_Field_Evidence.jsonl",
+      "path": "raid/ai/hbm2.monster_brains.json",
+      "pointer": "/monster_brains/1/target_selection_desires/1/type"
+    },
+    {
+      "type": "actor_dot_count",
+      "archive": "BM11_Courtyard_Plus_Full_Analysis_20261211.zip",
+      "member": "30_Technical_Field_Evidence.jsonl",
+      "path": "raid/ai/crimson_court.monster_brains.json",
+      "pointer": "/monster_brains/37/bonus_initiative_desires/0/type"
+    },
+    {
+      "type": "trinket_target",
+      "archive": "BM11_Courtyard_Plus_Full_Analysis_20261211.zip",
+      "member": "30_Technical_Field_Evidence.jsonl",
+      "path": "raid/ai/crimson_court.monster_brains.json",
+      "pointer": "/monster_brains/37/target_selection_desires/2/type"
+    },
+    {
+      "type": "trinket",
+      "archive": "BM11_Courtyard_Plus_Full_Analysis_20261211.zip",
+      "member": "30_Technical_Field_Evidence.jsonl",
+      "path": "raid/ai/crimson_court.monster_brains.json",
+      "pointer": "/monster_brains/37/bonus_initiative_desires/1/type"
+    }
+  ],
+  "mechanism_index": {
+    "source": "https://m.dcinside.com/board/darkest/216062",
+    "children": 11,
+    "direct_confirmed": [
+      "Vanilla Stat Averages",
+      "175483",
+      "203827",
+      "198373",
+      "172566",
+      "207873"
+    ],
+    "unavailable": [
+      "Namu dungeon",
+      "Namu affliction",
+      "210403",
+      "41477",
+      "195177"
+    ],
+    "alternate_boss": "https://gall.dcinside.com/mgallery/board/view/?id=darkest&no=111590",
+    "stats_sheet": "https://docs.google.com/spreadsheets/d/1j6GDijS-SeIWxGZywO_msWR4h1jTL71MYU89Lbuhy7U/edit",
+    "damage_sheet": "https://docs.google.com/spreadsheets/d/18DcW0BJXVX3dOPXvuGpb_cnWNHwgJqOtN_i0wHTFuNQ/edit",
+    "damage_sheet_review": [
+      "main B8:D9 competing protection rounding expressions",
+      "main E8 caps upper bound but no explicit lower clamp",
+      "main B9 uses F40 where similar expressions use F15",
+      "main H8 tests English blight but E38 translates to Korean",
+      "helper uses IMPORTHTML from historical gamepedia URL"
+    ],
+    "disposition": "historical comparison only, do not import formula as authoritative engine rules"
+  },
+  "gameplay_delta": [
+    {
+      "source": "https://m.dcinside.com/board/darkest/202985",
+      "claim": "week advances after successful quest or stated retreat conditions; end-quest disease resistance may reflect active buffs",
+      "state": "documentary, verify boundary and probability formula"
+    },
+    {
+      "source": "https://m.dcinside.com/board/darkest/215100",
+      "claim": "secret room discovery by critical scouting versus curio scouting; shard powder resets skill use limit; difficulty trap-resistance and Shrieker/Farmstead edge cases",
+      "state": "documentary, do not promote. Critical effect modifier and base scouting constants already in GR rules.csv"
+    },
+    {
+      "source": "https://gall.dcinside.com/mgallery/board/view/?id=darkest&no=111590",
+      "claim": "boss room candidate graph distance then lower then rightmost",
+      "state": "alternate documentary; requested 195177 unavailable"
+    }
+  ],
+  "runtime": "NOT_RUN",
+  "product_adoption": "NONE",
+  "rights": "source links and derived evidence only; no third-party source code or raw game/mod data copied",
+  "followup_20261211": {
+    "status": "SCOPED_STATIC_AND_SYNTHETIC_COMPLETE_WITH_INPUT_AND_RUNTIME_GATES",
+    "baseline_blob": "16901258e8d8323776e8e84a9cd6f8d47b4ba5ae",
+    "ai": {
+      "scope": "Reopened GR-02/08, BM Full 11 scalar and technical evidence indexes, BM05 additional brain declaration index, BM01 Review 84 members; exact brain desire type and source pointer, not arbitrary filenames",
+      "type_declarations": 4045,
+      "remaining_exact_hits": 0,
+      "same_hash_literal_provider_in_available_scalar_indexes": 0,
+      "docx_paragraphs": {
+        "ally_controlled_skill": 50,
+        "controlled_target": 96,
+        "uncontrolled_target": 99,
+        "ally_last_targeted": 199
+      },
+      "disposition": "DOCUMENTARY_UNOBSERVED; first type explicitly uncertain in document; none of four with base examples. Not unsupported or new engine type. LLE Full 413 previously observed, no alternate accessible full values. Library/conversation exact filename searches 0; absence not proved.",
+      "binary_projections": [
+        {
+          "name": "DD1_Original_Executable_Static_Delta_20261211.zip",
+          "sha256": "c5b4453674af69bf19c4115c2d822fe1a294cf8de678233e99cb01a50e1c7b07",
+          "scope": "PE and import/dependency projection, no literal hits"
+        },
+        {
+          "name": "DD1_Original_Win64_DLL_Static_Evidence_20261211.zip",
+          "sha256": "a5678a089309ccd28a6e4c14cedcd037a312b27b00c9a0f0423b002e4e73bb13",
+          "scope": "PE import/export projection, no literal hits"
+        }
+      ],
+      "missing_inputs": {
+        "total_files": 17,
+        "total_uncompressed_bytes": 570064,
+        "dlc": {
+          "count": 5,
+          "bytes": 234607,
+          "source": "DD1_GR_DLC_Original_Data_Audit_20261211.zip/source_inventory.csv",
+          "paths": [
+            "dlc/1117860_arena_mp/raid/ai/arena.monster_brains.json",
+            "dlc/580100_crimson_court/features/crimson_court/raid/ai/crimson_court.monster_brains.json",
+            "dlc/702540_shieldbreaker/raid/ai/shieldbreaker.monster_brains.json",
+            "dlc/735730_color_of_madness/raid/ai/additional.color_of_madness.monster_brains.json",
+            "dlc/735730_color_of_madness/raid/ai/color_of_madness.monster_brains.json"
+          ],
+          "notes": "Arena historical opaque/unsupported despite JSON suffix; do not force text parse. Exact size and SHA in existing inventory."
+        },
+        "lle": {
+          "count": 12,
+          "bytes": 335457,
+          "source": "DD1_LLE_GPT_Review_20261207.zip/analysis/03_File_Inventory.csv",
+          "selection": "source=lle AND path endswith monster_brains.json; historical SHA/size/path. Share minimal projection of group,type,pointer,source hash,build; no raw redistributions or full ZIP reupload."
+        }
+      }
+    },
+    "source_retry": {
+      "original_unavailable": [
+        "41477",
+        "210403",
+        "195177",
+        "202758",
+        "203742",
+        "202985",
+        "215100"
+      ],
+      "status": "Exact retried URLs returned inaccessible; earlier historical evidence retained. Substitute sources not marked original retrieved.",
+      "alternate_sources": [
+        {
+          "url": "https://darkestdungeon.wiki.gg/wiki/Hunger?oldid=67724",
+          "level": "COMMUNITY_DOCUMENTARY",
+          "candidate": "Hidden persistent tile vs buffer. Start, camp and hunger event create buffer; forward completion consumes, return to starting room does not. Distinguish food used for healing, triggering and respawn."
+        },
+        {
+          "url": "https://darkestdungeon.wiki.gg/wiki/Dungeon_Map?oldid=67261",
+          "level": "COMMUNITY_DOCUMENTARY",
+          "candidate": "Reentry battle/hunger/trap order; unoccupied eligible tiles; cleared curio may disappear. Array order is static match, actual evaluation order not tested."
+        },
+        {
+          "url": "https://darkestdungeon.wiki.gg/wiki/Combat_Mechanics_(Darkest_Dungeon)",
+          "level": "COMMUNITY_DOCUMENTARY",
+          "candidate": "Hidden +5 ACC, candidate 5% actual floor, 80% PROT cap, DoT bypass; raw cutoffs are not complete formula."
+        },
+        {
+          "url": "https://darkestdungeon.wiki.gg/wiki/Scouting",
+          "level": "COMMUNITY_DOCUMENTARY",
+          "candidate": "Base chance 25%; crit factor .5; unconditional critical vs conditional and over-100% cases. Crit scouting distinct from normal."
+        },
+        {
+          "url": "https://darkestdungeon.wiki.gg/wiki/Secret_Room",
+          "level": "COMMUNITY_DOCUMENTARY",
+          "candidate": "Curio scouting cannot reveal secret room, scripted rooms exceptions; Courtyard prisoners; secret room may count explore. Check existing map_generator data before claiming fixed room chance."
+        },
+        {
+          "url": "https://steamcommunity.com/app/262060/discussions/0/4355621052307640068/",
+          "level": "COMMUNITY_REPORT_2024",
+          "candidate": "Immediate abandon may not advance week; exact threshold unresolved; do not claim condition."
+        },
+        {
+          "url": "https://steamcommunity.com/app/262060/discussions/0/1760230157502500964/?ctp=3",
+          "level": "DEVELOPER_HISTORICAL_2018_07_30_COMING_IN_HOT",
+          "candidate": "Endless Harvest battle-limited skill reset at wave-group end rather than each wave, individual Shard Dust refresh, Abomination transform exception, curio-room refresh, Buff lifetime separate. Current engine runtime not proved."
+        },
+        {
+          "url": "https://www.gogdb.org/product/1450711444/releasenotes",
+          "level": "HISTORICAL_RELEASE_NOTES_MIRROR",
+          "candidate": "Crystal Aberration simultaneous self-destruct + reload + surviving crystal + reinforcement assert historical fix; not proof current fault."
+        },
+        {
+          "url": "https://redhookgames.zendesk.com/hc/en-us/articles/33623388297239-Can-t-Launch-Game-on-Epic-Games",
+          "level": "DEVELOPER_SUPPORT",
+          "candidate": "Epic launch failure can relate to Visual C++ prerequisites; no automatic installation or universal crash diagnosis."
+        }
+      ]
+    },
+    "offline_verification": {
+      "kind": "STATIC_PROJECTION_AND_SYNTHETIC_NOT_GAME",
+      "assertions": {
+        "passed": 40,
+        "total": 40,
+        "breakdown": "3 profiles x (1 ordered keys + 9 torch boundaries + 1 HP field pair + 1 scout constants pair)=36, plus hit discriminator group, protection discriminator group, scout probability group, transform explicit flag group=4"
+      },
+      "source": "DD1_GR_Mod_Research_Archive_20261209.zip / GR-01_12_Dictionary_v1.0.zip / evidence/GR-02_08_v0.10.zip / rules.csv,skills.csv",
+      "rules": {
+        "profiles": [
+          "base",
+          "radiant",
+          "ngplus"
+        ],
+        "key_order": [
+          "ac_battle",
+          "ac_hunger",
+          "ac_trap"
+        ],
+        "base_chance": {
+          "base": [
+            0.05,
+            0.075,
+            0.05
+          ],
+          "radiant": [
+            0.05,
+            0.075,
+            0.05
+          ],
+          "ngplus": [
+            0.075,
+            0.075,
+            0.055
+          ]
+        },
+        "torch": [
+          0,
+          1,
+          25,
+          26,
+          50,
+          51,
+          75,
+          76,
+          100
+        ],
+        "hunger_candidate": [
+          0.125,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ],
+        "interpretation": "lower excluded, upper included and additive, tested against preserved projection; not observed runtime",
+        "hunger_hp": [
+          0.05,
+          0.2
+        ],
+        "scout": [
+          0.25,
+          0.5
+        ],
+        "cutoffs": [
+          0,
+          0.95
+        ]
+      },
+      "hit": {
+        "columns": [
+          "acc_pct",
+          "dodge_pct",
+          "sheet_E8_simplified",
+          "wiki_floor_candidate"
+        ],
+        "rows": [
+          [
+            0,
+            100,
+            -0.95,
+            0.05
+          ],
+          [
+            20,
+            30,
+            -0.05,
+            0.05
+          ],
+          [
+            30,
+            30,
+            0.05,
+            0.05
+          ],
+          [
+            90,
+            0,
+            0.95,
+            0.95
+          ],
+          [
+            95,
+            0,
+            1,
+            1
+          ],
+          [
+            110,
+            0,
+            1,
+            1
+          ]
+        ],
+        "limits": "candidate formula comparison; do not choose engine rule"
+      },
+      "protection": {
+        "columns": [
+          "raw",
+          "prot_ratio",
+          "ceil_raw_minus_ceil_reduction",
+          "ceil_remaining",
+          "candidate_min1"
+        ],
+        "rows": [
+          [
+            5,
+            0.25,
+            3,
+            4,
+            3
+          ],
+          [
+            10,
+            0.25,
+            7,
+            8,
+            7
+          ],
+          [
+            1,
+            0.8,
+            0,
+            1,
+            1
+          ],
+          [
+            7.5,
+            0.3,
+            5,
+            6,
+            5
+          ],
+          [
+            12,
+            0,
+            12,
+            12,
+            12
+          ],
+          [
+            5,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        "limits": "isolated B8/B9 calculation shapes, not full sheet evaluation; 100% deliberately out-of-cap synthetic boundary"
+      },
+      "scouting": {
+        "columns": [
+          "raw_scout_pct",
+          "at_least_normal_pct",
+          "crit_unconditional_pct"
+        ],
+        "rows": [
+          [
+            25,
+            25,
+            12.5
+          ],
+          [
+            40,
+            40,
+            20
+          ],
+          [
+            100,
+            100,
+            50
+          ],
+          [
+            120,
+            100,
+            60
+          ],
+          [
+            200,
+            100,
+            100
+          ]
+        ],
+        "limits": "wiki candidate model, not engine"
+      },
+      "transform": {
+        "actor": "abomination",
+        "skill": "transform",
+        "levels": "0..4",
+        "lines": "13..17",
+        "refresh_after_each_wave": true,
+        "per_turn_limit": 1,
+        "per_battle_limit": 2,
+        "source_sha256": "7909bec43bc40251148e3e257e9e7df031e32eadd1c6f5328a7d6829f2b1b6cc",
+        "observed": 5,
+        "limitations": "preserved GR projection, attached heroes.zip central directory unreadable in this session; no raw hero re-verification. Same stat source; flag observed not new field."
+      },
+      "authoring_limits": {
+        "scope": "1147 skill rows, per field occurrence split preserving quoted effect IDs",
+        "max_observed": {
+          "effect": 6,
+          "valid_modes": 2,
+          "human_effects": 6,
+          "beast_effects": 3
+        },
+        "occurrences": {
+          "effect": 968,
+          "valid_modes": 78,
+          "human_effects": 5,
+          "beast_effects": 5
+        },
+        "disposition": "Observed maxima not engine maxima; no hard 8/4/6/16 constraint or rejection rule. Existing candidate boundary tests remain."
+      }
+    },
+    "runtime_plan": {
+      "existing": "GR-LAB v0.2 48 cases, INT-06/07/08/09/10/11 and existing A05/A06; reuse no new IDs",
+      "extensions": [
+        "Damage ACC/DODGE negative, 0, 90, 95, 100; normal and crit, PROT 0/25/80 and ignore, compare integer rounding independently.",
+        "Hunger: start/camp/meal/normal food, forward room arrival vs back to starting room, repeated tile, eligible occupied/cleared tile, torch/difficulty and Mill district.",
+        "Scouting: normal vs crit vs curio, existing secret room not generated, fixed scripted room, >100% scout. Record save/map/UI and sample size.",
+        "Quest settlement: immediate retreat; one room; battle/curio progress; objective complete and continued explore; week, rewards, disease, quest progress independently.",
+        "Skill refresh: same wave, next wave, group boundary, curio-room, Shard Dust user vs allies, transform exception, battle vs quest limits, buffs vs counters.",
+        "Troubleshooting: classify OS dependencies, parser error, resource reference, save/raid state, known historical wave assertion. Exact log, build, profile, before/after, minimal reproduction. No automated repair."
+      ],
+      "runtime": "NOT_RUN",
+      "reason": "No runnable authorized DD1 installation or isolated runtime evidence in this chat"
+    },
+    "integration": "GR evidence and cross-references BM/MOD-SPEC only; no new engine rules promoted, no product adoption. Existing requirements, gates, code and main unchanged."
+  },
+  "user_directed_followup_20261211": {
+    "status": "OBSERVABLE_SCOPE_REVIEWED_ARENA_OPAQUE_RUNTIME_NOT_RUN",
+    "prior_blob": "71f80fc75c53e89ab03311898a0846dd09d3ac2f",
+    "decision": {
+      "source": "User 2026-12-11 16:22 KST",
+      "historical_limit_claims": "Do not apply outdated community limit claims. Use existing Base observation maxima as current research reference, not an engine maximum or mandatory rejection/accepted product contract.",
+      "source_isolation": "Base / official DLC / BM01 Lustiest Lair Expanded / other BM kept separate; BM01 overhaul must not be used as original game default or limit evidence."
+    },
+    "observed_base": {
+      "source": "Existing GR archive GR-01_12_Dictionary_v1.0.zip/evidence",
+      "skills": {
+        "member": "GR-02_08_v0.10.zip/skills.csv",
+        "rows": 1147,
+        "field_occurrence_max": {
+          "effect": [
+            968,
+            6
+          ],
+          "valid_modes": [
+            78,
+            2
+          ],
+          "human_effects": [
+            5,
+            6
+          ],
+          "beast_effects": [
+            5,
+            3
+          ]
+        },
+        "unique_combat_skill_ids_per_hero": 7,
+        "heroes": 15,
+        "combat_skill_level_rows": 525,
+        "limits": "Declared skill IDs, not equipped count or UI capacity; per-field occurrence, not cumulative or runtime parser limit."
+      },
+      "quirk": {
+        "member": "GR-05_06_07_12_v0.9.zip/GR-05_06_07_12_v0.9/quirk_exclusions.csv",
+        "source_sha256": "1057eb8e3f3961d65fe1e1e6396b7a5a0fb608247765258d210d360205141240",
+        "edges": 130,
+        "max_outgoing": 7,
+        "example": "god_fearing",
+        "limits": "Declared outgoing references, not undirected relationship count or engine cap."
+      },
+      "line_split": "No numeric observed maximum. Preserve actual source syntax; historical claims not enforced."
+    },
+    "source_audits": {
+      "DLC": {
+        "attachment": "dlc.zip",
+        "zip_bytes": 31873,
+        "zip_sha256": "29935c1e3b9a627fa40fbcf451c508c7e90e2a86bf66d482c9f5166f22ec269f",
+        "source_inventory": "DD1_GR_DLC_Original_Data_Audit_20261211.zip/source_inventory.csv",
+        "crc": "PASS",
+        "member_sha_size_match": "5/5",
+        "uncompressed_bytes": 234607,
+        "json_parsed": 4,
+        "opaque": 1,
+        "brain_records": 58,
+        "unique_brain_ids": 57,
+        "skill": 230,
+        "target": 154,
+        "bonus": 18,
+        "cooldown": 92,
+        "typed_desires": 402,
+        "distinct_group_type_pairs": 26,
+        "prior_nine_counts": {
+          "actor_dot_count": 1,
+          "actor_dot_target": 1,
+          "ally_hp_ratio_skill": 1,
+          "guard_target": 1,
+          "performer_dot_skill": 1,
+          "performer_guard_skill": 1,
+          "trinket": 1,
+          "trinket_target": 1,
+          "vampire_target": 3
+        },
+        "members": [
+          {
+            "path": "1117860_arena_mp/raid/ai/arena.monster_brains.json",
+            "bytes": 54368,
+            "sha256": "553ebc984f77bcba4ea038159cd18ee61f0634c7ce79f234206819bfd670ef3c",
+            "status": "OPAQUE_UTF8_DECODE_FAILED_OFFSET_0"
+          },
+          {
+            "path": "580100_crimson_court/features/crimson_court/raid/ai/crimson_court.monster_brains.json",
+            "bytes": 99439,
+            "sha256": "077a983bca84b373576de9efa48df11a2bc252160d2c420af4e986a28ad49efa",
+            "brains": 31,
+            "typed_desires": 224
+          },
+          {
+            "path": "702540_shieldbreaker/raid/ai/shieldbreaker.monster_brains.json",
+            "bytes": 11534,
+            "sha256": "81191890d10b95ea30ff40be0615797e06c0fa5099cd9a50af72562e691aab6e",
+            "brains": 3,
+            "typed_desires": 24
+          },
+          {
+            "path": "735730_color_of_madness/raid/ai/additional.color_of_madness.monster_brains.json",
+            "bytes": 4679,
+            "sha256": "bd4ba99495c30a7cac6755652d4468ac32d3af9158e8791530b15b8376458efc",
+            "brains": 2,
+            "typed_desires": 13
+          },
+          {
+            "path": "735730_color_of_madness/raid/ai/color_of_madness.monster_brains.json",
+            "bytes": 64587,
+            "sha256": "8a216e536b670de3163c8f0df07d1b2e60689796eafd69e3ab6ffa85b6cfe662",
+            "brains": 22,
+            "typed_desires": 141
+          }
+        ]
+      },
+      "BM01": {
+        "attachment": "Lustiest Lair Expanded.zip",
+        "zip_bytes": 19617,
+        "zip_sha256": "f48ade746b3767c3c9bfbd9eb04456036459feea32c53dae66d9fcdcbe010437",
+        "source_inventory": "DD1_LLE_GPT_Review_20261207.zip/analysis/03_File_Inventory.csv; source=lle",
+        "crc": "PASS",
+        "member_sha_size_match": "12/12",
+        "uncompressed_bytes": 335457,
+        "json_parsed": 12,
+        "brain_records": 145,
+        "unique_brain_ids": 143,
+        "skill": 484,
+        "target": 298,
+        "bonus": 156,
+        "cooldown": 137,
+        "typed_desires": 938,
+        "distinct_group_type_pairs": 29,
+        "prior_nine_counts": {
+          "actor_dot_count": 0,
+          "actor_dot_target": 2,
+          "ally_hp_ratio_skill": 0,
+          "guard_target": 0,
+          "performer_dot_skill": 2,
+          "performer_guard_skill": 0,
+          "trinket": 1,
+          "trinket_target": 4,
+          "vampire_target": 2
+        },
+        "members": [
+          {
+            "path": "raid/ai/hentai_dungeon.monster_brains.json",
+            "bytes": 48874,
+            "sha256": "c1a33fb0644fdf4af6ae129bbb7169f17aa90c0e477d18aaf3008803abffdfde",
+            "brains": 27,
+            "typed_desires": 157
+          },
+          {
+            "path": "raid/ai/hound_dungeon.monster_brains.json",
+            "bytes": 5001,
+            "sha256": "ab5cae9d46496402eed1568e54bedabf68bd43b8251f8eabc25c49156db8b372",
+            "brains": 4,
+            "typed_desires": 18
+          },
+          {
+            "path": "raid/ai/ll_capture.monster_brains.json",
+            "bytes": 144818,
+            "sha256": "5351553bafa37f11520e467d27dd5aa203e0adc4952cc22424c644c5cf96f84f",
+            "brains": 62,
+            "typed_desires": 368
+          },
+          {
+            "path": "raid/ai/ll_crimson.monster_brains.json",
+            "bytes": 10988,
+            "sha256": "a0f385427a227d0aa6c344f26d19b5cdae959fc0eca9866fca4a7ba52315af74",
+            "brains": 4,
+            "typed_desires": 26
+          },
+          {
+            "path": "raid/ai/ll_foredoomed_dungeon.monster_brains.json",
+            "bytes": 20429,
+            "sha256": "f2ea2f3cfa7ad42152a3e227aaa5e130d1a70e64437c46d1d8b06c079093c4f8",
+            "brains": 8,
+            "typed_desires": 77
+          },
+          {
+            "path": "raid/ai/ll_jellyfish_grabber.monster_brains.json",
+            "bytes": 14221,
+            "sha256": "55c969585d891e789e4a661313adccfaa75314cee27685d1fe5b5f324cc8e560",
+            "brains": 6,
+            "typed_desires": 33
+          },
+          {
+            "path": "raid/ai/ll_shambler.monster_brains.json",
+            "bytes": 5679,
+            "sha256": "5e2672f9980b09a4c9157ddf601fd4c562f27d588ac9a37c0d4cefc012afefeb",
+            "brains": 4,
+            "typed_desires": 15
+          },
+          {
+            "path": "raid/ai/ll_slaver_dungeon.monster_brains.json",
+            "bytes": 29033,
+            "sha256": "a20f254d027655d89b53a742ae1200f3596b96fe0361d80034e7a54396ae82a9",
+            "brains": 7,
+            "typed_desires": 90
+          },
+          {
+            "path": "raid/ai/ll_slut_priestess.monster_brains.json",
+            "bytes": 7884,
+            "sha256": "b0f9f5dc1c513c52928d99d910cc56fae00379b80d7caaeb11b65c3868cee8d5",
+            "brains": 6,
+            "typed_desires": 27
+          },
+          {
+            "path": "raid/ai/ll_stallion.monster_brains.json",
+            "bytes": 2333,
+            "sha256": "4b5e5519ec75d39bc29dde68b1ca6255114e62dc9bd1f741bc42485320a22b0c",
+            "brains": 1,
+            "typed_desires": 10
+          },
+          {
+            "path": "raid/ai/ll_tentacle_mommy.monster_brains.json",
+            "bytes": 5036,
+            "sha256": "f7f00c81e9eeec39e0c3959b98b4b45cf18011fe6fe6ad143562ba859da61095",
+            "brains": 4,
+            "typed_desires": 20
+          },
+          {
+            "path": "raid/ai/ll_workshop.monster_brains.json",
+            "bytes": 41161,
+            "sha256": "af00055d5709e8f2af62673d53d7579c867614a87d3afad31c7cee9de9cdaccc",
+            "brains": 12,
+            "typed_desires": 97
+          }
+        ]
+      }
+    },
+    "unresolved_types": [
+      "ally_controlled_skill",
+      "ally_last_targeted",
+      "controlled_target",
+      "uncontrolled_target"
+    ],
+    "unresolved_exact_hits_by_source": {
+      "DLC": 0,
+      "BM01": 0
+    },
+    "disposition": "17/17 previously requested files acquired and hash verified; 16/17 text parsed. Four remain DOCUMENTARY_UNOBSERVED in readable supplied scope; no new supported enums. All prior nine now observed in official DLC independently, BM01 5/9 separately. Arena opaque; no forced decoding. No missing input re-request for these 17 files. No game execution, no main merge or product change; no raw source copied."
+  }
+}
