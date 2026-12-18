@@ -1,0 +1,1332 @@
+{
+  "document_id": "B05-V2-V3-I12-TRUST-ADDON-DIAGNOSTICS-AND-LOG-WRITER-CONTRACT",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "SCOPED_I12_RESPONSIBILITY_DESIGN_REVIEW_COMPLETE / OWNER_OVERLAY_AND_ACTUAL_BINDINGS_OPEN / FULL_TASKS_NO_GO",
+  "scope": "B05 design only. No production code, DB activation, external files, Save, Add-on launch, MCP connection or effect dispatch. No new formal ID/module/edge. Do not call this independent audit or product acceptance.",
+  "pins": [
+    {
+      "path": "docs/architecture/P04-V2-SAVE-REPORT-OWNERSHIP-AND-TRUST-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "f150c4463eed9051e0098bb219a61261ff84b61a"
+    },
+    {
+      "path": "docs/architecture/P05-V2-EXTERNAL-MANAGER-ADAPTER-PHYSICAL-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "e1cf1e2729b543e223da3e3a29f4c594389717c7"
+    },
+    {
+      "path": "docs/architecture/P07-V3-ADDON-PERMISSION-ISOLATION-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "fbbc3135a9cb0697b8d2a31f76105e6d1f24b849"
+    },
+    {
+      "path": "docs/architecture/P08-V2-V3-DIAGNOSTICS-AND-RESOLUTION-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "858f99e04faa942a3d0c97fe976b1e0661a3b5fe"
+    },
+    {
+      "path": "docs/architecture/B02-V2-V3-PORT-AND-NESTED-DTO-CONSOLIDATION_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "384e580dc89c63b58a8bf903f9242a579f80fb7a"
+    },
+    {
+      "path": "docs/architecture/B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "52f64e3dd43174aa33e48d22188f513ce8fe470a",
+      "blob": "c37e5f5d692742e1e6be597c0f68064da4e86415"
+    },
+    {
+      "path": "docs/architecture/B04-V2-V3-I11-EXTERNAL-ADAPTER-AND-EXCHANGE-OWNERSHIP-CONTRACT_v0.1.json",
+      "ref": "216ead418bd0027ae20e3f28c9e100121170ac20",
+      "blob": "400e1d78cfffc497034edec0916025aa6801b403"
+    },
+    {
+      "path": "docs/architecture/MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "ref": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    }
+  ],
+  "notion_sources": [
+    "42bc68f5db4c81f6a45ce87311708a68",
+    "419c68f5db4c8102ad33cfa98ef1edc1",
+    "42ec68f5db4c810191e2e6e29434aa86",
+    "42ec68f5db4c81539054f0075a3a7709",
+    "42fc68f5db4c814aa60ad247386e85f1",
+    "42ec68f5db4c815f98c8d7e0d23a7691"
+  ],
+  "code_observation": {
+    "ref": "87b3c575ecc4ec3ede4ba4012ab27b533a26797f",
+    "files": [
+      [
+        "AGENTS.md",
+        "c4657efdec9d202ace7226d7fcf36c91876f24a8"
+      ],
+      [
+        "src/dd_viewer/frontend/app/task_bridge.py",
+        "f72f9e98af9c9c7eb3548f64a46c8e2b887b3500"
+      ],
+      [
+        "src/dd_viewer/shared/contracts/task.py",
+        "074b1017f1118e2eef8f08717854d01ce8f89fd4"
+      ],
+      [
+        "src/dd_viewer/backend/runtime/diagnostic_storage.py",
+        "150897ecd1f1d5519801dc704b9fd0f3f793fd03"
+      ],
+      [
+        "src/dd_viewer/backend/services/common/diagnostics.py",
+        "2fcc603a3304e53a80d96b1a6647377f96a8f472"
+      ],
+      [
+        "src/dd_viewer/shared/contracts/diagnostics.py",
+        "d5d77c10931b5d934a8fe8084ec8a85cb7742d3c"
+      ],
+      [
+        "src/dd_viewer/shared/models/diagnostics.py",
+        "dc5180ef8632181e4e5ef6b1571808cf1cc8d8a5"
+      ],
+      [
+        "src/dd_viewer/bootstrap.py",
+        "fefe9adc7da20b6ca89c555a3a72b7586f9f33cd"
+      ]
+    ],
+    "finding": "Qt queued single-flight bridge uses operation/generation/revision and increasing sequence; _Thread replaces result operation_id; TaskEvent.result_ref is operation UUID not a sealed ToolResultRef; UI bridge sends existing typed Result to A19, not independent effect authority. CANCEL_REQUESTED can precede RUNNING, gaps legitimate. DiagnosticService bounded volatile storage, SAFE_KEYS, actionable warning legacy and coarse target/revision issue identity; refresh resolution limited to existing verified READY result; no persistent SQL, trust registry, log file writer, broker or OS containment proven. No CI run."
+  },
+  "decision": {
+    "base": "I12 existing Worker/Logging operation lifetime and diagnostic storage; A19 diagnostic policy; no UI change or business-effect ownership.",
+    "overlay": "Five logical responsibilities within I12: Worker Runtime, Trusted Result Registry, Add-on Broker candidate, Diagnostics Store, Diagnostic Log Writer candidate. A19 controls query/redaction/preview/receipt policy; I12 owns constrained log-only serializer and writer through existing P01→A19→I12, subject to explicit Master owner overlay approval and implementation evidence. No new graph permission.",
+    "alternatives": "I10/A18 are business document formats PPTX/XLSX/DOCX/TXT, not CSV/JSON log writer; adding A19→I10 would require new edge, rejected here. I11 app preferences and B04 typed profile/preset/manager exchange do not authorize log export. I08 and I09 not log writers. I13 MCP is separate, OFF by default, no raw result registry/addon/log writer grants. Do not use A19 as launcher or generic dispatcher."
+  },
+  "graph": {
+    "nodes": 40,
+    "edges": 97,
+    "checked_existing_pairs": [
+      [
+        "P01",
+        "A19"
+      ],
+      [
+        "A19",
+        "I12"
+      ],
+      [
+        "P01",
+        "A11"
+      ],
+      [
+        "P02",
+        "A11"
+      ],
+      [
+        "A11",
+        "I11"
+      ],
+      [
+        "P01",
+        "A09"
+      ],
+      [
+        "P02",
+        "A09"
+      ],
+      [
+        "P02",
+        "A06"
+      ],
+      [
+        "P02",
+        "A15"
+      ],
+      [
+        "P02",
+        "A18"
+      ],
+      [
+        "A18",
+        "I10"
+      ],
+      [
+        "P02",
+        "A13"
+      ],
+      [
+        "A13",
+        "I08"
+      ],
+      [
+        "P02",
+        "A17"
+      ],
+      [
+        "A17",
+        "I09"
+      ],
+      [
+        "A02",
+        "I12"
+      ],
+      [
+        "A04",
+        "I12"
+      ]
+    ],
+    "invalid": [],
+    "new_edges": 0,
+    "warning": "Host allowlist checks only. A02/A04→I12 existing worker roles not permission to mint arbitrary result or inject diagnostic event; I12→business service/P02→I12/P02→A19 and A19→I10 not newly authorized. P07 broker caller remains UNBOUND; if implementation needs new edge submit Master CR before binding. I13→A19 existing graph not authorization for new local-only exports."
+  },
+  "trust": {
+    "p04_producer_allowlist": [
+      [
+        "A04 via A06",
+        "SAVE_OBSERVATION",
+        "A06 analyze/compare/challenge; no direct A18 raw Save"
+      ],
+      [
+        "A06",
+        "VIEWER_PROJECTION",
+        "A06 report, A18 document"
+      ],
+      [
+        "A06",
+        "REPORT_DATASET",
+        "A18 document only; report composition if typed and authorized"
+      ],
+      [
+        "A15",
+        "MOD_LIST|MOD_DIFF|INTERNAL_PLAN",
+        "A06 report, A18 tool document via exact approved projection"
+      ],
+      [
+        "A16",
+        "COMPOSITION|DEPENDENCY|COMMITTED_MANIFEST",
+        "A06 report, A18 document"
+      ],
+      [
+        "A07",
+        "LOCALIZATION_PROGRESS|VALIDATION_OBSERVATION",
+        "A06 report, A18 document"
+      ],
+      [
+        "A12",
+        "RESOURCE_METADATA",
+        "A06 report, A18 document"
+      ],
+      [
+        "A14",
+        "VALIDATION_REPORT",
+        "A06 report, A18 safe validation document"
+      ],
+      [
+        "A11",
+        "CHALLENGE_PRESET",
+        "A06 challenge only; not raw A18 or MCP"
+      ]
+    ],
+    "p05_extension_candidates": [
+      [
+        "A11",
+        "MANAGER_SNAPSHOT",
+        "A15 compare/map/compatibility; A11 preview/apply via exact bound local intent"
+      ],
+      [
+        "A11",
+        "MOD_PROFILE",
+        "A15 compare/order and A11 exact profile operations"
+      ],
+      [
+        "A15",
+        "EXTERNAL_ORDER_COMPARISON",
+        "A11 preview_external only"
+      ]
+    ],
+    "extension_status": "Names are B05 proposed discriminators for P05 typed outputs; no existing enum claim. P05 owner review + B04 approval + B02 exact kind/consumer signature mapping needed before mint; safe A15 MOD_LIST/MOD_DIFF/INTERNAL_PLAN projections only to report, no raw manager config to A18.",
+    "ref_fields": [
+      "result_id: UUID",
+      "session_id: UUID",
+      "operation_id: UUID",
+      "generation: int",
+      "producer: fixed owner enum",
+      "result_kind: fixed discriminator",
+      "payload_fingerprint: Fingerprint",
+      "scope_fingerprint: Fingerprint",
+      "schema_version: str"
+    ],
+    "private_fields": "Canonical immutable payload and exact scope/dependency vector, producer handler identity, operation/generation, schema/codec version, digest, permission/policy epoch, creation/expiry, historical flag, pin leases and session identity. No user-created registry records.",
+    "mint": "Host fixed producer handler result matches independently bound operation/generation/context; actual typed payload and permitted kind/schema; OK or explicitly usable PARTIAL with coverage. ERROR/CANCELLED no normal result handle. Defensive copy/canonical typed serialization (stable keys, ordered lists, explicit tags, finite values). Never trust caller-created Result, digest alone or existing TaskEvent.result_ref as authentication. Cross-thread A11 result only through reviewed fixed transport.",
+    "resolve": "Exact registry membership, every ref field, session, producer-kind-consumer allowlist, current permission and scope subset, dependency/revision vector, digest and schema, expiry/revocation. Owner projects permitted subset; all required refs coherent or reject; no UI-provided InternalResolvedInputs. In-flight lease prevents eviction only, never bypasses revocation/expiry/current authorization. Revalidate immediately before use/owner effect.",
+    "lifetime": "Bounded session-only, monotonic elapsed deadline candidate, explicit pin until terminal, budget eviction unpinned; if all pinned refuse new mint, never silently drop evidence. Session close invalidates refs/grants; revision change invalidates current use. Explicit frozen historical observation only for allowlisted historical read/report scope, not current apply/validation, current permission still required; no automatic Save reread or history. Numeric budgets/TTL, canonical codec, real dispatch/DI pending.",
+    "access": "P02 receives safe projections and opaque ref only. A06/A15/A18/A11 consume injected private typed inputs, not direct I12 call. Add-on/MCP never mint or receive live ToolResultRef, grants, private payload, raw Save/manager bytes. Existing A18 preview binds exact dataset and rendering inputs, no recomputation."
+  },
+  "addon": {
+    "reuse": "P07 6 permissions, 11 ports, 15 DTO, 7 registry states, 10 session states, existing V3-NAV-017..022 R001/6 AC/5 unique TV. No new official permission or route.",
+    "permissions": [
+      {
+        "id": "A0",
+        "name": "read",
+        "condition": "approved exact Source/RecordRef and redacted bounded projection",
+        "owner": "A05/A06/A08",
+        "deny": "no raw FS/DB/Save/secret",
+        "inherits": []
+      },
+      {
+        "id": "A1",
+        "name": "virtual",
+        "condition": "verified calculation, virtual state only",
+        "owner": "A06/D03",
+        "deny": "no implicit A0 or mutation",
+        "inherits": []
+      },
+      {
+        "id": "A2",
+        "name": "draft",
+        "condition": "typed proposal and nonmutating preview; explicit scopes for any reads",
+        "owner": "A13/A14",
+        "deny": "no staging/commit/export",
+        "inherits": []
+      },
+      {
+        "id": "A3",
+        "name": "workspace",
+        "condition": "separate local one-use grant bound to exact approved preview/target/revisions",
+        "owner": "A13/I08",
+        "deny": "only owner performs effect; actual A01 and support required",
+        "inherits": []
+      },
+      {
+        "id": "A4",
+        "name": "mod_export",
+        "condition": "separate local one-use grant, committed validated snapshot and exact destination",
+        "owner": "A17/I09",
+        "deny": "no automatic install or overwrite",
+        "inherits": []
+      },
+      {
+        "id": "A5",
+        "name": "external_settings",
+        "condition": "separate local one-use grant, verified protected-root-external interface, backup/readback/restore",
+        "owner": "P05 A11/I11",
+        "deny": "unbound owner overlay and actual external adapter; no direct addon effect",
+        "inherits": []
+      }
+    ],
+    "defaults": {
+      "LINK": true,
+      "EXTERNAL_ADDON": false,
+      "INTERNAL_ADDON": false,
+      "USER_GUIDE": false
+    },
+    "lifecycle": {
+      "registry": [
+        "REGISTERED_DISABLED",
+        "INSPECTION_REQUIRED",
+        "VALID_INACTIVE",
+        "ACTIVE_ELIGIBLE",
+        "BLOCKED",
+        "QUARANTINED",
+        "UNREGISTERED"
+      ],
+      "session": [
+        "NOT_STARTED",
+        "PREVIEW_READY",
+        "AWAITING_LOCAL_APPROVAL",
+        "STARTING",
+        "RUNNING",
+        "CANCEL_REQUESTED",
+        "STOPPING",
+        "TERMINATED",
+        "FAILED",
+        "RECOVERY_REQUIRED"
+      ],
+      "transitions": [
+        "register metadata→disabled→static inspect→valid inactive or blocked; enable changes eligibility only; explicit invocation→fresh target/manifest/grant validation→launch if owner/isolation verified",
+        "revoke/disable/update blocks new requests first; revoke grants; cancel eligible work before effect; after effect started owner receipt wins, unknown effect recovery required",
+        "timeout/invalid messages/crash/abuse→contain session, quarantine target where warranted, preserve known owner receipts, never blind retry/rollback",
+        "restart restores configuration not session or grants; previous version rollback only verified package and renewed approval; no auto-run; unregister does not uninstall"
+      ],
+      "effect_axis": [
+        "NO_EFFECT",
+        "PROPOSAL_ONLY",
+        "HOST_EFFECT_PENDING",
+        "COMMITTED",
+        "FAILED_NO_EFFECT",
+        "RESTORED_VERIFIED",
+        "RECOVERY_REQUIRED",
+        "UNKNOWN"
+      ],
+      "note": "status labels are design candidates, P08 final error taxonomy; process exit is not game acceptance"
+    },
+    "dispatch": "A11 metadata CAS only; A09 display pure; static inspect/prepare/start/receive/revoke/receipt remain I12 candidate caller UNBOUND. Explicit local launch, verified exact target/package/dependencies/rights/policy/OS isolation, host-authenticated bounded IPC fixed typed enum, principal/session/sequence/deadline/quota. Default deny/no inherited capability. A0-A2 bounded read/virtual/proposal only; A3-A5 proposal to existing local UI and separate one-use owner grant, not effectful IPC. No arbitrary command, shell, network, direct source/Save/Workspace/DB or inherited handles/credentials. External tool independent process; local guide inert, links manual HTTP(S). No auto installation/launch or restored grants. No in-process plugin or I13 bypass.",
+    "revoke": "First reject new requests and invalidate sessions/grants, cancel pre-effect eligible work; already committed owner receipt wins, unknown effect recovery-required. No arbitrary process termination of game/manager; terminate only verified contained session. Exit code is not effect result. OS isolation mechanism, package/SDK/IPC implementation, quotas and real Windows containment tests open."
+  },
+  "diagnostics": {
+    "reuse": "P08 A19 policy + B03 I12 six-table SQLite DDL unchanged. P08 8 categories, 13 technical categories/15 codes, LG-01..22, ERR-AC01..08, V3 AMM/BAA and V4 AIC references unchanged. B02 preserve V1 signatures; typed candidate adapters not runtime coercion.",
+    "event": "Only fixed trusted P01 bridge, producer-specific typed observation and verified owner receipt. Bind event UUID and producer/operation/generation/sequence/digest; accept exact replay no-op, changed duplicate conflict, unknown authority rejected. Task sequence monotonic not contiguous due to legitimate cancel ordering; Add-on IPC uses strict per-session replay/sequence policy. Missing required evidence marks completeness incomplete; never infer resolved or no effect. Single I12 writer atomically updates accepted event/watermark, episode, log, receipt projection and snapshot revision; no recursion on store failure.",
+    "issue": "Versioned full semantic cause/target/field tuple, unknown operation/event scoped; duplicates update episode; reappearance after resolution new episode. Only trusted owner exact predicate/scope/current revision/full coverage/latest watermark/known effect + ABSENT_VERIFIED resolves, CAS and receipt atomic. Delete log/disable/quarantine/approval alone not resolution. Existing actionable warnings retained as legacy until recheck; distinct global unresolved ERROR, WARNING separate; 8 exclusive buckets and residual unclassified, incomplete null not zero; shared revision Home/statusbar/log.",
+    "axes": "TaskState and ResultStatus distinct from effect and issue. P07 HOST_EFFECT_PENDING is nonterminal, FAILED_NO_EFFECT maps to B03 NO_EFFECT plus failed task; do not insert new outcome enum without schema review. B03 NO_EFFECT/PROPOSAL_ONLY/COMMITTED/RESTORED_VERIFIED/RECOVERY_REQUIRED/UNKNOWN. Owner receipt authoritative, diagnostic projection redacted and non-effectful. Cancellation after commit not rollback. Diagnostic failure never rewrites owner receipt. Bounded fallback, last verified labelled, no prior volatile history recovery.",
+    "storage": "B03 SQL 18/18 historical evidence only, not rerun. No new tables or DDL; session result/grant/addon handles never persisted. No accepted-event ledger compaction absent safe replay proof; storage pressure incomplete. Retention/rotation LG13/14 addressed separately below."
+  },
+  "log_writer": {
+    "selection": "A19 prepares/authorizes local explicit export; I12 narrowly scoped serializer+writer candidate. Existing P08 prepare_log_export stays preview; proposed apply_log_export(preview_id,context) -> Result[DiagnosticExportReceipt] under A19/I12 only, B02 approval pending; no active new API. P01 local UI path only.",
+    "trace": [
+      "LG-04/05/08 safe codes, metadata and selected filter snapshot",
+      "LG-06/10/11/12/15 independent issue state",
+      "LG-13/14/18 retention, rotation and app Logs location",
+      "LG-16/17/19/20 TXT/CSV/JSON UTF-8, CFG-02 Export path, privacy and manual only",
+      "LG-21/22 failure isolation and shared status"
+    ],
+    "formats": "TXT/CSV/JSON UTF-8 only. Typed allowlisted safe rows: timestamp, severity, stable code/category/key, localized safe message if selected, safe feature, pseudonymous or explicitly allowed references, operation/issue IDs as permitted; schema/version/coverage/filter/snapshot metadata. No raw Save, config, full file, translation corpus, token, password, arbitrary exception, command payload or untrusted addon free text. Default redact paths/identifiers; optional safe approved exact path field only when available/allowed, no secret or protected Save location ever. CSV formula-safe text escaping candidate (leading formula/control chars, quotes/newline handling), JSON strict encoding, TXT escape control characters; real format tests pending.",
+    "preview": "Freeze exact selected filter/all-log snapshot, row set/count, completeness, selected fields/locale, format/codec version, redaction policy and digest; local approved destination opaque ref, expected fingerprint/existence, expiry/session/operation. Review included fields, redaction and overwrite scope. Later appended rows not part of labeled historical snapshot; deleted/expired/revoked rows invalidate preview, no resurrected logs. No user-submitted raw data or paths in grant. Separate trusted one-use local authorization.",
+    "path": "CFG-02 approved Export root or explicitly approved safe log destination within established policy; distinct log file target, do not forbid entire approved Export root. Reject source/game/mod/Workshop/Save/Workspace/app private data and existing unrelated mod/document output overlap, traversal, links/reparse/hardlinks/ambiguous ACL or target. No network, elevation, remote transmission or automatic upload. New files no-clobber, existing same-kind log export only explicit overwrite+verified backup/restore; no arbitrary overwrite.",
+    "transaction": "Preview → validated snapshot/destination → explicit grant → lock/recheck → stage+parse/readback → no-clobber/verified replace → reopen exact hash/format/count → receipt. Backup before overwrite; exact old/current/staged digests and operation identity, candidate app-private journal for uncertain effects (not new diagnostic DB or fifth authority); no secrets/grant persist. Cancel before effect safe, after effect use actual readback, unknown recover required. Rollback only exact own effect and authorization; third-party changes preserved. Replay same operation and bound digest returns known receipt, changed conflicts, unknown no retry. Log export does not resolve/delete issues or alter business effect.",
+    "retention": "LG-13 30d default, 7/30/90 choices; applies to ordinary logs only. LG-14 rotating file logs 10MB/file and 100MB total initial technical candidates, LG-18 app Logs/ location candidate: B03 SQLite remains sole authoritative diagnostic store; optional bounded redacted rotating file projection (not second issue authority) proposed for LG14/18. Physical rotation, synchronization, limits, retention reconciliation and safe directory remain open; do not equate SQLite page size with rotating files or mark LG14 complete. No export to app private Logs path via public writer; open folder local read action only when actual path bound. On log writer failure bounded nonrecursive fallback, diagnostics health separate.",
+    "dto_candidates": [
+      "DiagnosticExportIntent (P08 existing candidate + exact filter/snapshot/fields/format/local target)",
+      "DiagnosticExportPreview (preview_id, operation_id, snapshot_revision, row digest/count, completeness, schema/codec, redaction fingerprint, target ref+expected fingerprint, expiry)",
+      "DiagnosticExportReceipt (operation_id, bound request digest, output fingerprint/count, outcome, recovery state, safe reason)"
+    ],
+    "status": "UNBOUND until Master scope/owner approval, exact B02 DTO/API, actual safe Windows writer and storage, redaction/format/rotation/UAT proof. No actual log file created."
+  },
+  "trace": {
+    "p04": "existing nine producer groups (exact allowlist preserved), P05 proposed three kinds held",
+    "p07": "NAV-017..022 R001 exact existing requirement/AC/TV links retained, no new formal IDs",
+    "p08": "LG-01..22, ERR-AC01..08, 8 Home categories, V3/V4 trace preserved. No new error categories or product test claims",
+    "b03": "6 tables, historical SQL 18/18 unchanged",
+    "b04": "I11 separate owner, no business writing from I12; A5 remains held"
+  },
+  "gates": [
+    [
+      "OWNER_OVERLAY",
+      "Master explicit approval of scoped I12 trust/broker/log writer; graph CR if required"
+    ],
+    [
+      "B02",
+      "canonical typed operations, kind matrix, codec, grants, signatures"
+    ],
+    [
+      "B03",
+      "durability, concurrency, replay/restart, actual SQL adapter"
+    ],
+    [
+      "A01/WRITE",
+      "Windows safe log output and actual owner write/recovery proof"
+    ],
+    [
+      "P07/RIGHTS",
+      "OS isolation, IPC, package/SDK, rights and runtime limits"
+    ],
+    [
+      "B04/A05",
+      "external manager trusted outputs and effect gate"
+    ],
+    [
+      "B01/B07/B09",
+      "formal trace, actual UI, UAT/release"
+    ]
+  ],
+  "synthetic": {
+    "scope": "Pure JS predicates with hypothetical boolean fixtures; no actual authentication, serialization, encryption, storage, file IO, OS isolation or product code tests. Positive results indicate candidate guard consistency only.",
+    "suites": [
+      {
+        "name": "trust",
+        "model": "x=>{if(!x.fixedProducer||!x.validTyped||!x.sameOperation||!x.usableCoverage||![\"OK\",\"PARTIAL\"].includes(x.status))return \"REJECT_MINT\";if(!x.sameSession||!x.registryHit||!x.refMatches||!x.digestMatches||!x.consumerAllowed||!x.scopeAllowed||!x.permissionCurrent||x.expired||x.revoked||!x.schemaMatches)return \"REJECT_RESOLVE\";if(!x.dependenciesCurrent&&!(x.historicalSelected&&x.historicalAllowed))return \"STALE\";return x.dependenciesCurrent?\"CURRENT\":\"HISTORICAL\"}",
+        "fixture": {
+          "fixedProducer": true,
+          "validTyped": true,
+          "sameOperation": true,
+          "usableCoverage": true,
+          "status": "OK",
+          "sameSession": true,
+          "registryHit": true,
+          "refMatches": true,
+          "digestMatches": true,
+          "consumerAllowed": true,
+          "scopeAllowed": true,
+          "permissionCurrent": true,
+          "schemaMatches": true,
+          "dependenciesCurrent": true
+        },
+        "cases": [
+          {
+            "name": "current",
+            "patch": {},
+            "expected": "CURRENT",
+            "actual": "CURRENT"
+          },
+          {
+            "name": "usable partial",
+            "patch": {
+              "status": "PARTIAL"
+            },
+            "expected": "CURRENT",
+            "actual": "CURRENT"
+          },
+          {
+            "name": "error",
+            "patch": {
+              "status": "ERROR"
+            },
+            "expected": "REJECT_MINT",
+            "actual": "REJECT_MINT"
+          },
+          {
+            "name": "cancelled",
+            "patch": {
+              "status": "CANCELLED"
+            },
+            "expected": "REJECT_MINT",
+            "actual": "REJECT_MINT"
+          },
+          {
+            "name": "fixedProducer",
+            "patch": {
+              "fixedProducer": false
+            },
+            "expected": "REJECT_MINT",
+            "actual": "REJECT_MINT"
+          },
+          {
+            "name": "validTyped",
+            "patch": {
+              "validTyped": false
+            },
+            "expected": "REJECT_MINT",
+            "actual": "REJECT_MINT"
+          },
+          {
+            "name": "sameOperation",
+            "patch": {
+              "sameOperation": false
+            },
+            "expected": "REJECT_MINT",
+            "actual": "REJECT_MINT"
+          },
+          {
+            "name": "usableCoverage",
+            "patch": {
+              "usableCoverage": false
+            },
+            "expected": "REJECT_MINT",
+            "actual": "REJECT_MINT"
+          },
+          {
+            "name": "sameSession",
+            "patch": {
+              "sameSession": false
+            },
+            "expected": "REJECT_RESOLVE",
+            "actual": "REJECT_RESOLVE"
+          },
+          {
+            "name": "registryHit",
+            "patch": {
+              "registryHit": false
+            },
+            "expected": "REJECT_RESOLVE",
+            "actual": "REJECT_RESOLVE"
+          },
+          {
+            "name": "refMatches",
+            "patch": {
+              "refMatches": false
+            },
+            "expected": "REJECT_RESOLVE",
+            "actual": "REJECT_RESOLVE"
+          },
+          {
+            "name": "digestMatches",
+            "patch": {
+              "digestMatches": false
+            },
+            "expected": "REJECT_RESOLVE",
+            "actual": "REJECT_RESOLVE"
+          },
+          {
+            "name": "consumerAllowed",
+            "patch": {
+              "consumerAllowed": false
+            },
+            "expected": "REJECT_RESOLVE",
+            "actual": "REJECT_RESOLVE"
+          },
+          {
+            "name": "scopeAllowed",
+            "patch": {
+              "scopeAllowed": false
+            },
+            "expected": "REJECT_RESOLVE",
+            "actual": "REJECT_RESOLVE"
+          },
+          {
+            "name": "permissionCurrent",
+            "patch": {
+              "permissionCurrent": false
+            },
+            "expected": "REJECT_RESOLVE",
+            "actual": "REJECT_RESOLVE"
+          },
+          {
+            "name": "schemaMatches",
+            "patch": {
+              "schemaMatches": false
+            },
+            "expected": "REJECT_RESOLVE",
+            "actual": "REJECT_RESOLVE"
+          },
+          {
+            "name": "expired",
+            "patch": {
+              "expired": true
+            },
+            "expected": "REJECT_RESOLVE",
+            "actual": "REJECT_RESOLVE"
+          },
+          {
+            "name": "revoked",
+            "patch": {
+              "revoked": true
+            },
+            "expected": "REJECT_RESOLVE",
+            "actual": "REJECT_RESOLVE"
+          },
+          {
+            "name": "stale",
+            "patch": {
+              "dependenciesCurrent": false
+            },
+            "expected": "STALE",
+            "actual": "STALE"
+          },
+          {
+            "name": "frozen history",
+            "patch": {
+              "dependenciesCurrent": false,
+              "historicalSelected": true,
+              "historicalAllowed": true
+            },
+            "expected": "HISTORICAL",
+            "actual": "HISTORICAL"
+          },
+          {
+            "name": "history revoked",
+            "patch": {
+              "dependenciesCurrent": false,
+              "historicalSelected": true,
+              "historicalAllowed": true,
+              "revoked": true
+            },
+            "expected": "REJECT_RESOLVE",
+            "actual": "REJECT_RESOLVE"
+          }
+        ]
+      },
+      {
+        "name": "addon",
+        "model": "x=>{if(!x.overlayApproved||!x.fixedBinding||!x.isolationProven||!x.identityFresh||!x.rights||!x.sessionValid||!x.scopeAllowed||!x.capabilityGranted||!x.budgetOK||!x.seqOK||x.revoked||!x.localLaunch)return \"DENY\";if([\"A0\",\"A1\",\"A2\"].includes(x.permission))return \"BOUNDED_ONLY\";if([\"A3\",\"A4\",\"A5\"].includes(x.permission))return \"HOST_PROPOSAL_ONLY\";return \"DENY\"}",
+        "fixture": {
+          "overlayApproved": true,
+          "fixedBinding": true,
+          "isolationProven": true,
+          "identityFresh": true,
+          "rights": true,
+          "sessionValid": true,
+          "scopeAllowed": true,
+          "capabilityGranted": true,
+          "budgetOK": true,
+          "seqOK": true,
+          "localLaunch": true,
+          "permission": "A0"
+        },
+        "cases": [
+          {
+            "name": "read",
+            "patch": {},
+            "expected": "BOUNDED_ONLY",
+            "actual": "BOUNDED_ONLY"
+          },
+          {
+            "name": "virtual",
+            "patch": {
+              "permission": "A1"
+            },
+            "expected": "BOUNDED_ONLY",
+            "actual": "BOUNDED_ONLY"
+          },
+          {
+            "name": "draft",
+            "patch": {
+              "permission": "A2"
+            },
+            "expected": "BOUNDED_ONLY",
+            "actual": "BOUNDED_ONLY"
+          },
+          {
+            "name": "A3",
+            "patch": {
+              "permission": "A3"
+            },
+            "expected": "HOST_PROPOSAL_ONLY",
+            "actual": "HOST_PROPOSAL_ONLY"
+          },
+          {
+            "name": "A4",
+            "patch": {
+              "permission": "A4"
+            },
+            "expected": "HOST_PROPOSAL_ONLY",
+            "actual": "HOST_PROPOSAL_ONLY"
+          },
+          {
+            "name": "A5",
+            "patch": {
+              "permission": "A5"
+            },
+            "expected": "HOST_PROPOSAL_ONLY",
+            "actual": "HOST_PROPOSAL_ONLY"
+          },
+          {
+            "name": "overlayApproved",
+            "patch": {
+              "overlayApproved": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "fixedBinding",
+            "patch": {
+              "fixedBinding": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "isolationProven",
+            "patch": {
+              "isolationProven": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "identityFresh",
+            "patch": {
+              "identityFresh": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "rights",
+            "patch": {
+              "rights": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "sessionValid",
+            "patch": {
+              "sessionValid": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "scopeAllowed",
+            "patch": {
+              "scopeAllowed": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "capabilityGranted",
+            "patch": {
+              "capabilityGranted": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "budgetOK",
+            "patch": {
+              "budgetOK": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "seqOK",
+            "patch": {
+              "seqOK": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "localLaunch",
+            "patch": {
+              "localLaunch": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "revoked",
+            "patch": {
+              "revoked": true
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "unknown permission",
+            "patch": {
+              "permission": "A6"
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          }
+        ]
+      },
+      {
+        "name": "effect",
+        "model": "x=>{if(![\"A3\",\"A4\",\"A5\"].includes(x.permission)||!x.hostIntent||!x.grantFresh||!x.ownerAllowed||!x.revisionsMatch||!x.targetSafe||!x.validation||!x.actualGate||x.addonDirect||x.mcpSubstitute)return \"DENY\";return \"OWNER_ONLY\"}",
+        "fixture": {
+          "permission": "A3",
+          "hostIntent": true,
+          "grantFresh": true,
+          "ownerAllowed": true,
+          "revisionsMatch": true,
+          "targetSafe": true,
+          "validation": true,
+          "actualGate": true
+        },
+        "cases": [
+          {
+            "name": "workspace",
+            "patch": {},
+            "expected": "OWNER_ONLY",
+            "actual": "OWNER_ONLY"
+          },
+          {
+            "name": "export",
+            "patch": {
+              "permission": "A4"
+            },
+            "expected": "OWNER_ONLY",
+            "actual": "OWNER_ONLY"
+          },
+          {
+            "name": "external",
+            "patch": {
+              "permission": "A5"
+            },
+            "expected": "OWNER_ONLY",
+            "actual": "OWNER_ONLY"
+          },
+          {
+            "name": "hostIntent",
+            "patch": {
+              "hostIntent": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "grantFresh",
+            "patch": {
+              "grantFresh": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "ownerAllowed",
+            "patch": {
+              "ownerAllowed": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "revisionsMatch",
+            "patch": {
+              "revisionsMatch": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "targetSafe",
+            "patch": {
+              "targetSafe": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "validation",
+            "patch": {
+              "validation": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "actualGate",
+            "patch": {
+              "actualGate": false
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "direct addon",
+            "patch": {
+              "addonDirect": true
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          },
+          {
+            "name": "MCP substitute",
+            "patch": {
+              "mcpSubstitute": true
+            },
+            "expected": "DENY",
+            "actual": "DENY"
+          }
+        ]
+      },
+      {
+        "name": "diagnostic",
+        "model": "x=>{if(!x.trusted)return \"REJECT\";if(x.replay)return x.sameDigest?\"NOOP\":\"CONFLICT\";if(!x.sameEpisode||!x.predicateScopeMatch||!x.currentRevisions||!x.complete||!x.latestWatermark||!x.knownEffect||x.cancelled||x.verdict!==\"ABSENT_VERIFIED\")return \"KEEP_OPEN\";return \"RESOLVE\"}",
+        "fixture": {
+          "trusted": true,
+          "sameEpisode": true,
+          "predicateScopeMatch": true,
+          "currentRevisions": true,
+          "complete": true,
+          "latestWatermark": true,
+          "knownEffect": true,
+          "verdict": "ABSENT_VERIFIED"
+        },
+        "cases": [
+          {
+            "name": "resolve",
+            "patch": {},
+            "expected": "RESOLVE",
+            "actual": "RESOLVE"
+          },
+          {
+            "name": "untrusted",
+            "patch": {
+              "trusted": false
+            },
+            "expected": "REJECT",
+            "actual": "REJECT"
+          },
+          {
+            "name": "replay",
+            "patch": {
+              "replay": true,
+              "sameDigest": true
+            },
+            "expected": "NOOP",
+            "actual": "NOOP"
+          },
+          {
+            "name": "changed replay",
+            "patch": {
+              "replay": true,
+              "sameDigest": false
+            },
+            "expected": "CONFLICT",
+            "actual": "CONFLICT"
+          },
+          {
+            "name": "sameEpisode",
+            "patch": {
+              "sameEpisode": false
+            },
+            "expected": "KEEP_OPEN",
+            "actual": "KEEP_OPEN"
+          },
+          {
+            "name": "predicateScopeMatch",
+            "patch": {
+              "predicateScopeMatch": false
+            },
+            "expected": "KEEP_OPEN",
+            "actual": "KEEP_OPEN"
+          },
+          {
+            "name": "currentRevisions",
+            "patch": {
+              "currentRevisions": false
+            },
+            "expected": "KEEP_OPEN",
+            "actual": "KEEP_OPEN"
+          },
+          {
+            "name": "complete",
+            "patch": {
+              "complete": false
+            },
+            "expected": "KEEP_OPEN",
+            "actual": "KEEP_OPEN"
+          },
+          {
+            "name": "latestWatermark",
+            "patch": {
+              "latestWatermark": false
+            },
+            "expected": "KEEP_OPEN",
+            "actual": "KEEP_OPEN"
+          },
+          {
+            "name": "knownEffect",
+            "patch": {
+              "knownEffect": false
+            },
+            "expected": "KEEP_OPEN",
+            "actual": "KEEP_OPEN"
+          },
+          {
+            "name": "cancel",
+            "patch": {
+              "cancelled": true
+            },
+            "expected": "KEEP_OPEN",
+            "actual": "KEEP_OPEN"
+          },
+          {
+            "name": "present",
+            "patch": {
+              "verdict": "PRESENT"
+            },
+            "expected": "KEEP_OPEN",
+            "actual": "KEEP_OPEN"
+          },
+          {
+            "name": "unknown",
+            "patch": {
+              "verdict": "UNKNOWN"
+            },
+            "expected": "KEEP_OPEN",
+            "actual": "KEEP_OPEN"
+          }
+        ]
+      },
+      {
+        "name": "log",
+        "model": "x=>{if(!x.overlayApproved||!x.localIntent||!x.snapshotExact||!x.permittedFields||!x.safeTarget||!x.previewFresh||!x.oneUseGrant||!x.writerProven||![\"TXT\",\"CSV\",\"JSON\"].includes(x.format)||x.remote||x.rawSecret||x.revoked||(!x.newFile&&!x.backupVerified))return \"BLOCK\";return \"WRITE_CANDIDATE\"}",
+        "fixture": {
+          "overlayApproved": true,
+          "localIntent": true,
+          "snapshotExact": true,
+          "permittedFields": true,
+          "safeTarget": true,
+          "previewFresh": true,
+          "oneUseGrant": true,
+          "writerProven": true,
+          "format": "CSV",
+          "newFile": true
+        },
+        "cases": [
+          {
+            "name": "CSV",
+            "patch": {},
+            "expected": "WRITE_CANDIDATE",
+            "actual": "WRITE_CANDIDATE"
+          },
+          {
+            "name": "TXT",
+            "patch": {
+              "format": "TXT"
+            },
+            "expected": "WRITE_CANDIDATE",
+            "actual": "WRITE_CANDIDATE"
+          },
+          {
+            "name": "JSON",
+            "patch": {
+              "format": "JSON"
+            },
+            "expected": "WRITE_CANDIDATE",
+            "actual": "WRITE_CANDIDATE"
+          },
+          {
+            "name": "overlayApproved",
+            "patch": {
+              "overlayApproved": false
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "localIntent",
+            "patch": {
+              "localIntent": false
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "snapshotExact",
+            "patch": {
+              "snapshotExact": false
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "permittedFields",
+            "patch": {
+              "permittedFields": false
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "safeTarget",
+            "patch": {
+              "safeTarget": false
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "previewFresh",
+            "patch": {
+              "previewFresh": false
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "oneUseGrant",
+            "patch": {
+              "oneUseGrant": false
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "writerProven",
+            "patch": {
+              "writerProven": false
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "remote",
+            "patch": {
+              "remote": true
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "secret",
+            "patch": {
+              "rawSecret": true
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "revoked",
+            "patch": {
+              "revoked": true
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "unsupported",
+            "patch": {
+              "format": "DOCX"
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "overwrite no backup",
+            "patch": {
+              "newFile": false
+            },
+            "expected": "BLOCK",
+            "actual": "BLOCK"
+          },
+          {
+            "name": "overwrite backup",
+            "patch": {
+              "newFile": false,
+              "backupVerified": true
+            },
+            "expected": "WRITE_CANDIDATE",
+            "actual": "WRITE_CANDIDATE"
+          }
+        ]
+      },
+      {
+        "name": "terminal",
+        "model": "x=>!x.attempted?\"NO_EFFECT\":x.readbackMatches?\"OUTPUT_VERIFIED\":x.ownEffect&&x.rollbackApproved?\"ROLLBACK_REQUIRED\":\"RECOVERY_REQUIRED\"",
+        "fixture": {},
+        "cases": [
+          {
+            "name": "cancel before effect",
+            "patch": {},
+            "expected": "NO_EFFECT",
+            "actual": "NO_EFFECT"
+          },
+          {
+            "name": "verified output",
+            "patch": {
+              "attempted": true,
+              "readbackMatches": true
+            },
+            "expected": "OUTPUT_VERIFIED",
+            "actual": "OUTPUT_VERIFIED"
+          },
+          {
+            "name": "unknown",
+            "patch": {
+              "attempted": true
+            },
+            "expected": "RECOVERY_REQUIRED",
+            "actual": "RECOVERY_REQUIRED"
+          },
+          {
+            "name": "owned rollback",
+            "patch": {
+              "attempted": true,
+              "ownEffect": true,
+              "rollbackApproved": true
+            },
+            "expected": "ROLLBACK_REQUIRED",
+            "actual": "ROLLBACK_REQUIRED"
+          },
+          {
+            "name": "third party",
+            "patch": {
+              "attempted": true,
+              "rollbackApproved": true
+            },
+            "expected": "RECOVERY_REQUIRED",
+            "actual": "RECOVERY_REQUIRED"
+          }
+        ]
+      },
+      {
+        "name": "aggregate",
+        "model": "x=>x.complete&&x.healthKnown?x.errors:null",
+        "fixture": {
+          "complete": true,
+          "healthKnown": true,
+          "errors": 3
+        },
+        "cases": [
+          {
+            "name": "complete",
+            "patch": {},
+            "expected": 3,
+            "actual": 3
+          },
+          {
+            "name": "incomplete",
+            "patch": {
+              "complete": false
+            },
+            "expected": null,
+            "actual": null
+          },
+          {
+            "name": "unknown health",
+            "patch": {
+              "healthKnown": false
+            },
+            "expected": null,
+            "actual": null
+          },
+          {
+            "name": "known zero",
+            "patch": {
+              "errors": 0
+            },
+            "expected": 0,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "name": "receipt",
+        "model": "x=>({task:x.task, effect:x.ownerEffect, diagnostics:x.diagnosticOK?\"CURRENT\":\"INCOMPLETE\"})",
+        "fixture": {
+          "task": "SUCCEEDED",
+          "ownerEffect": "COMMITTED",
+          "diagnosticOK": true
+        },
+        "cases": [
+          {
+            "name": "success",
+            "patch": {},
+            "expected": {
+              "task": "SUCCEEDED",
+              "effect": "COMMITTED",
+              "diagnostics": "CURRENT"
+            },
+            "actual": {
+              "task": "SUCCEEDED",
+              "effect": "COMMITTED",
+              "diagnostics": "CURRENT"
+            }
+          },
+          {
+            "name": "diagnostic fail",
+            "patch": {
+              "diagnosticOK": false
+            },
+            "expected": {
+              "task": "SUCCEEDED",
+              "effect": "COMMITTED",
+              "diagnostics": "INCOMPLETE"
+            },
+            "actual": {
+              "task": "SUCCEEDED",
+              "effect": "COMMITTED",
+              "diagnostics": "INCOMPLETE"
+            }
+          },
+          {
+            "name": "unknown effect",
+            "patch": {
+              "task": "FAILED",
+              "ownerEffect": "UNKNOWN",
+              "diagnosticOK": false
+            },
+            "expected": {
+              "task": "FAILED",
+              "effect": "UNKNOWN",
+              "diagnostics": "INCOMPLETE"
+            },
+            "actual": {
+              "task": "FAILED",
+              "effect": "UNKNOWN",
+              "diagnostics": "INCOMPLETE"
+            }
+          }
+        ]
+      }
+    ],
+    "total": 94,
+    "passed": 94,
+    "actual_product_tests": 0,
+    "actual_addon_runs": 0,
+    "actual_external_log_files": 0
+  },
+  "handoff": "B05 design scope reviewed; overall PARTIAL, actual owner approval/dispatch/codec/OS/storage/rights/gates OPEN. B03/B04/P03 remain PARTIAL. Full V2/V3 Tasks NO-GO; next B06 actual V1/V2 prerequisite audit against current main/CI, then B07 route/binding, B08 technical/rights, B09 UAT/release; B01/B02 remaining closure parallel."
+}

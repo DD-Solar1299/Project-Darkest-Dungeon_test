@@ -1,0 +1,1072 @@
+{
+  "document_id": "B06-V2-V3-ACTUAL-PREDECESSOR-CAPABILITY-AUDIT",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "STATIC_AND_CI_EVIDENCE_AUDIT_COMPLETE / ACTUAL_PREDECESSOR_CAPABILITIES_PARTIAL / FULL_TASKS_NO_GO",
+  "scope": "Audit exact main, PRs, historical CI and approved logical dependency contracts. Not independent external review, no new product tests, not new code or Tasks authorization. Status counts are scoped capability groups, not requirement percentages.",
+  "pins": [
+    {
+      "path": "docs/architecture/P06-V3-PHYSICAL-CONTRACT-AND-PREREQUISITE-REVIEW_v0.1.json",
+      "ref": "b3e42d4853e07b7be942940e524a4b65c581de16",
+      "blob": "479037fd604f1e6194a1f3f366e8ee034aef8815"
+    },
+    {
+      "path": "docs/architecture/V2-V3-MASTER-FINAL-INTEGRATED-REVIEW_v0.1.json",
+      "ref": "b3e42d4853e07b7be942940e524a4b65c581de16",
+      "blob": "ebb896b3667f093fae61edc4b162cba45e76c007"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-API-DTO-CONTRACT_v0.1.json",
+      "ref": "b3e42d4853e07b7be942940e524a4b65c581de16",
+      "blob": "fe9318fd30332acc242af78923c8cdcc5c59e480"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-DI-DISPATCH-TRACE-CONTRACT_v0.1.json",
+      "ref": "b3e42d4853e07b7be942940e524a4b65c581de16",
+      "blob": "77935ad3e8e26334b1f5bea8eea0de39b18a3738"
+    },
+    {
+      "path": "docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json",
+      "ref": "b3e42d4853e07b7be942940e524a4b65c581de16",
+      "blob": "94bce4b0332b25365c6642762cf472fdf98f770f"
+    },
+    {
+      "path": "docs/architecture/B05-V2-V3-I12-TRUST-ADDON-DIAGNOSTICS-AND-LOG-WRITER-CONTRACT_v0.1.json",
+      "ref": "b3e42d4853e07b7be942940e524a4b65c581de16",
+      "blob": "1b931c0959262fabad6dda417e38aed79ae1ec22"
+    },
+    {
+      "path": "docs/architecture/B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "b3e42d4853e07b7be942940e524a4b65c581de16",
+      "blob": "c37e5f5d692742e1e6be597c0f68064da4e86415"
+    },
+    {
+      "path": "docs/architecture/B04-V2-V3-I11-EXTERNAL-ADAPTER-AND-EXCHANGE-OWNERSHIP-CONTRACT_v0.1.json",
+      "ref": "b3e42d4853e07b7be942940e524a4b65c581de16",
+      "blob": "400e1d78cfffc497034edec0916025aa6801b403"
+    }
+  ],
+  "code_pins": [
+    {
+      "path": "AGENTS.md",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "c4657efdec9d202ace7226d7fcf36c91876f24a8",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "ecf7365ba7425fa7fd5c5f825cae0664341189b1",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "src/dd_viewer/bootstrap.py",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "fefe9adc7da20b6ca89c555a3a72b7586f9f33cd",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "src/dd_viewer/backend/runtime/read_session.py",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "34f2a7bf0ae06d6caf865fcea834ecbc29f66954",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/export.py",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "2fa91f20735db9b28a505ae5f25dad1a22a961bc",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/localization.py",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "7e48711c6fe139ad241d6935dde2f80a51ef8f94",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "src/dd_viewer/backend/workspace/transaction.py",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "bda0eb90a4a10a86229af46ee60f0e76f8cc0522",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/navigation.py",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "59bcfa219ae5d35b4c26aac8f5e61a24b7af1def",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "src/dd_viewer/backend/index/store.py",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "dbc38d76a254e9a4b13181a5401e7656c4bd48fd",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/hero_build_projection.py",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "247f0c220944da16eb813112856f0b5ed821bccb",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "src/dd_viewer/backend/settings/preferences.py",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "700ae7ca5225a3ccce910f2d094761092bf95374",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "src/dd_viewer/backend/runtime/skin_plan_session.py",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "653af06ef87e1baf17795c0b527699971a70d3fa",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "docs/architecture/T02-CLOSEOUT.md",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "da3ee03938680ddc4625974acc3b12ad42de1ae7",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "docs/architecture/T02-ACTUAL-HERO-VERIFICATION.md",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "73f3da15a450d513c5b7861564852a8d43495730",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "docs/architecture/T03-10-FOUNDATION-CLOSEOUT.md",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "7eb516cd765f8fa28bf8f9c9dd957a2c9efb8202",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "docs/architecture/T04-WORKSPACE-FOUNDATION-CLOSEOUT.md",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "f695e9e881fda1f1fa26fd6e7449251386627552",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "docs/architecture/T05-HERO-BUILD-STATS-LOADOUT.md",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "1c7add25d735598c474445d6fbc9c059a4bb25f6",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "docs/architecture/T05-HERO-SKIN-EXPORT.md",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "bf39241e8349a57de6055aa407f44eac108ce94a",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "docs/architecture/T05-HERO-SKIN-CONFIG.md",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "41eba7d19861acc955bf1bccc072609c59de514d",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "docs/architecture/T05-HERO-SKIN-PACK.md",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "1c3ddb1f20b31f1835b9c42cdddffad490fc7c55",
+      "evidence_scope": "static source or scoped historical closeout excerpt"
+    },
+    {
+      "path": "docs/verification/plan-06/2026-12-09-a01-ci-probes.md",
+      "ref": "e9852893a250fd8237a044a68aca328052c17550",
+      "blob": "e9d3c59722384ebde272ca81c0d77568a376f254",
+      "evidence_scope": "tree/Notion and PR record, not freshly read full text"
+    }
+  ],
+  "notion_sources": [
+    "42bc68f5db4c81f6a45ce87311708a68",
+    "42ec68f5db4c81b39cffe0071550cd8b",
+    "42ec68f5db4c81539054f0075a3a7709",
+    "42fc68f5db4c814aa60ad247386e85f1",
+    "42ec68f5db4c815f98c8d7e0d23a7691",
+    "430c68f5db4c8192a9b6fa280deb5948"
+  ],
+  "main": {
+    "sha": "e9852893a250fd8237a044a68aca328052c17550",
+    "tree": "18d06d06c890798b896761c655dc576ea889324c",
+    "merged_at": "2026-12-08T18:08:37Z",
+    "exact_pr65_head_tree_equal": true,
+    "main_sha_workflow_runs": 0,
+    "comparison": "squash histories diverge; tree equality, not main CI execution"
+  },
+  "ci": [
+    {
+      "run": 48124900871,
+      "number": 116,
+      "job": 147685176802,
+      "pr": 65,
+      "head": "e7a071ae5e0e0ea6501902cf7223e9a7c3ad85f8",
+      "base": "87b3c575ecc4ec3ede4ba4012ab27b533a26797f",
+      "merge": "e9852893a250fd8237a044a68aca328052c17550",
+      "tree": "18d06d06c890798b896761c655dc576ea889324c",
+      "tests": 408,
+      "seconds": 27.75,
+      "disposition": "MERGED_TREE_EQUAL; NO_SEPARATE_MAIN_RUN",
+      "log_excerpt": [
+        "2026-12-08T17:59:57.8975772Z Microsoft Windows Server 2025\r",
+        "2026-12-08T18:00:05.4121552Z HEAD is now at 455d999 Merge e7a071ae5e0e0ea6501902cf7223e9a7c3ad85f8 into 87b3c575ecc4ec3ede4ba4012ab27b533a26797f\r",
+        "2026-12-08T18:00:34.7680560Z ##[group]Run python -m pytest -q\r",
+        "2026-12-08T18:01:03.6323549Z 408 passed in 27.75s\r"
+      ]
+    },
+    {
+      "run": 48127271694,
+      "number": 117,
+      "job": 147693573088,
+      "pr": 66,
+      "head": "8b315dadd840888312f57fbf6c4bf8bdb5c9eb8c",
+      "base": "e9852893a250fd8237a044a68aca328052c17550",
+      "merge": null,
+      "tree": "0a9ab8b83f4795cc3a9ac2eb4dee5b00b6c16315",
+      "tests": 416,
+      "seconds": 28.57,
+      "disposition": "OPEN_DRAFT_NOT_MAIN",
+      "log_excerpt": [
+        "2026-12-08T18:11:49.8738067Z Microsoft Windows Server 2025\r",
+        "2026-12-08T18:11:58.7086848Z HEAD is now at d92ea9e Merge 8b315dadd840888312f57fbf6c4bf8bdb5c9eb8c into e9852893a250fd8237a044a68aca328052c17550\r",
+        "2026-12-08T18:12:34.6788599Z ##[group]Run python -m pytest -q\r",
+        "2026-12-08T18:13:04.4252776Z 416 passed in 28.57s\r"
+      ]
+    },
+    {
+      "run": 48119483948,
+      "number": 113,
+      "job": 147665850933,
+      "pr": 64,
+      "head": "82ca813914c5a7470b9ebaa91a9f60670e50a929",
+      "merge": "87b3c575ecc4ec3ede4ba4012ab27b533a26797f",
+      "tests": 398,
+      "seconds": 36.19,
+      "disposition": "MERGED_HISTORICAL",
+      "log_excerpt": [
+        "2026-12-08T17:32:28.1355243Z Microsoft Windows Server 2025\r",
+        "2026-12-08T17:32:35.1193742Z HEAD is now at 4558d6e Merge 82ca813914c5a7470b9ebaa91a9f60670e50a929 into b0f35999a7bdefb220b82f4c130b448db64c8a06\r",
+        "2026-12-08T17:33:10.9003588Z ##[group]Run python -m pytest -q\r",
+        "2026-12-08T17:33:49.4839223Z 398 passed in 36.19s\r"
+      ]
+    }
+  ],
+  "ci_steps": "All three jobs success: dependency/import, compile, tests, Qt smoke, wheel build/installed verification. No new CI triggered.",
+  "prs": [
+    {
+      "number": 61,
+      "merged": true
+    },
+    {
+      "number": 62,
+      "merged": true
+    },
+    {
+      "number": 63,
+      "merged": true
+    },
+    {
+      "number": 64,
+      "merged": true
+    },
+    {
+      "number": 65,
+      "merged": true,
+      "scope": "isolated native tests only"
+    },
+    {
+      "number": 66,
+      "merged": false,
+      "draft": true,
+      "head": "8b315dadd840888312f57fbf6c4bf8bdb5c9eb8c",
+      "scope": "existing path read-only guard candidate; no bootstrap/writer binding"
+    },
+    {
+      "number": 67,
+      "merged": false,
+      "draft": true,
+      "scope": "effect-buff tooltip research docs, no accepted game-rule implementation"
+    },
+    {
+      "number": 53,
+      "merged": false,
+      "draft": true,
+      "scope": "UIUX design lab"
+    },
+    {
+      "number": 54,
+      "merged": false,
+      "draft": true,
+      "scope": "game rules/data dictionary"
+    },
+    {
+      "number": 55,
+      "merged": false,
+      "draft": true,
+      "scope": "UI language catalogs"
+    }
+  ],
+  "v1": {
+    "rows": [
+      {
+        "cap": "V1 environment/CI",
+        "status": "IMPLEMENTED_VERIFIED_SCOPE",
+        "evidence": "Windows pipeline; CI116 identical tree; packaging smoke and install only",
+        "remaining": "release/real user acceptance",
+        "consumer": "All"
+      },
+      {
+        "cap": "Source registration, scan, parser, exact identity",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "T02 closeout + runtime; registered four RO sources; fingerprint and source revision",
+        "remaining": "real corpus beyond hero, persistent identity/restart, A05 precedence",
+        "consumer": "COM/MA/DRE/Viewer"
+      },
+      {
+        "cap": "Index and search",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "IndexStore SQLite :memory:, exact scoped Query and cursor; historical installed wheel synthetic E2E",
+        "remaining": "I05 durable schema/migration, multilingual/performance/corpus",
+        "consumer": "COM/ALL"
+      },
+      {
+        "cap": "Common Viewer / relationships",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "T03 exact inspector + A06/A08; bootstrap composition; V1 hero relationships",
+        "remaining": "V2 domain normalizers, typed relation/reverse graph and complete references",
+        "consumer": "DRE/GSE/CS/BA"
+      },
+      {
+        "cap": "Navigation / favorites / pin / preferences",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "RouteRegistry + boot ready; volatile preferences, exact hero routes only",
+        "remaining": "V2 49/V3 55 screens, exact record routes, history/dirty/migration",
+        "consumer": "NAV/COM"
+      },
+      {
+        "cap": "Task lifecycle / diagnostics",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "T03 task bridge + A19 volatile storage; B05 inspected unchanged bootstrap",
+        "remaining": "B03 storage, B05 trust/receipt/log writer, P08 categories, actual workload",
+        "consumer": "COM/PERF/AMM/BAA"
+      },
+      {
+        "cap": "Workspace copy/edit/commit/recovery",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "T04 closeout; MemoryTransactionStore, lexical change/approval/undo and isolated validator",
+        "remaining": "actual safe I08 writer, durable journal/pointer/lease/restart, A01, semantics",
+        "consumer": "BAA/AL/creator"
+      },
+      {
+        "cap": "Validation",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "A14 isolated frozen validator and export review; not full DD1 rules",
+        "remaining": "actual domain closure, SAVE_BLOCK/EXPORT_BLOCK, game rules and real acceptance",
+        "consumer": "GSE/BAA/Export"
+      },
+      {
+        "cap": "Hero list/viewer/codex/settings",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "T05 domain UI and exact source projection; hero.settings ready menu but not exact record route; T02 historical 30/30 actual archive parser",
+        "remaining": "full game semantics, all UI/AC/TV; actual editing/safe persistence",
+        "consumer": "COM/DRE/GSE/CS/BA"
+      },
+      {
+        "cap": "Hero build",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "stat slots, direct/virtual values, selected evidence; comparison and library foundation (historical PR42/43)",
+        "remaining": "D03 actual arithmetic/formula/conditions/RNG; no effective stat or combat acceptance",
+        "consumer": "GSE/CS/BA"
+      },
+      {
+        "cap": "Skin/Spine/pack",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "PR61-64; SkinPlanDraftSession, memory config/restore/pack review",
+        "remaining": "native Spine render/rights, actual staging/export/metadata/restore/recognition, A01/A03/A05/A14",
+        "consumer": "resource/media/Export"
+      },
+      {
+        "cap": "Localization",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "A07 XML/read/index lookup; explicitly no translation edit/compiler",
+        "remaining": "A04 matched XML/LOC2 roundtrip, actual editor and AL proposals",
+        "consumer": "LOC/AL"
+      },
+      {
+        "cap": "Mod Manager and Mod Builder",
+        "status": "NOT_IMPLEMENTED_AS_PRODUCT",
+        "evidence": "tools.mod_manager/mod_builder PENDING; no activated corresponding product route or current V2 consumer evidence",
+        "remaining": "T06/T07, P05 verified load order/interface/identity, typed draft/compat/approval",
+        "consumer": "MA/AMM/MTL/BAA"
+      },
+      {
+        "cap": "Custom Mod Export",
+        "status": "FOUNDATION_IMPLEMENTED",
+        "evidence": "A17 IsolatedExportReviewService preview only; data.export PENDING, HS20 reviews",
+        "remaining": "I09 real staging/writer/backup/restore/recognition and A01/A05/A14",
+        "consumer": "Export/BAA"
+      },
+      {
+        "cap": "Document Export / Report",
+        "status": "NOT_IMPLEMENTED_AS_PRODUCT",
+        "evidence": "tools.document_export PENDING; P04 target contracts only",
+        "remaining": "A18/I10 rendering and exact dataset, B05, format/rights/UAT",
+        "consumer": "RPT/BA/PH/MTL"
+      },
+      {
+        "cap": "MCP and external integration",
+        "status": "NOT_IMPLEMENTED_AS_PRODUCT",
+        "evidence": "No live binding evidenced by bootstrap; I13 default OFF; B04/B05 design only",
+        "remaining": "actual auth/connection/permissions and rights; external manager/addon isolated",
+        "consumer": "AL/AMM/NAV"
+      },
+      {
+        "cap": "Windows existing-path safety",
+        "status": "VERIFY_REQUIRED",
+        "evidence": "PR65 10 isolated native tests merged; PR66 8 tests passed draft existing-only read guard (write_allowed=false)",
+        "remaining": "actual handle-relative mutation, target creation, lock integration, ACL/ENOSPC/flush/power loss/recovery, TV-W01..16/SAFE-AC",
+        "consumer": "all effect paths"
+      }
+    ],
+    "classification_rules": {
+      "IMPLEMENTED_VERIFIED_SCOPE": "exact bounded evidence only, not entire feature acceptance",
+      "FOUNDATION_IMPLEMENTED": "merged working or isolated foundation; product gates remain",
+      "NOT_IMPLEMENTED_AS_PRODUCT": "not activated or no verified actual consumer, does not imply no design or legacy scaffold",
+      "VERIFY_REQUIRED": "actual mandatory gate still open despite partial tests"
+    },
+    "counts": {
+      "IMPLEMENTED_VERIFIED_SCOPE": 1,
+      "FOUNDATION_IMPLEMENTED": 12,
+      "NOT_IMPLEMENTED_AS_PRODUCT": 3,
+      "VERIFY_REQUIRED": 1
+    },
+    "tasks": "T02/T03/T04 scoped foundation closeouts, T05-05 IMPLEMENTED_PARTIAL; T06–08 completion not established. No claim T05-06 or subsequent implementation complete. Historical T02 actual attachment probe 30/30 parser/normalization (Linux Python3.13.5 exact source subset, prior commit; not rerun; actual game/other grammar not certified).",
+    "route": {
+      "registry_minor": 51,
+      "ready_minor": 11,
+      "ready_all": [
+        "home",
+        "settings",
+        "data",
+        "data.base",
+        "data.local",
+        "data.steam",
+        "data.custom",
+        "data.workspace",
+        "favorites",
+        "hero.list",
+        "hero.viewer",
+        "hero.build",
+        "hero.codex",
+        "hero.skin",
+        "hero.settings"
+      ],
+      "record_routes": [
+        "hero.viewer",
+        "hero.build",
+        "hero.codex",
+        "hero.skin"
+      ],
+      "note": "hero.settings menu ready, exact record route unavailable; 35 V2 domain minor routes deferred; data.export + four tools pending. Current navigation/bootstrap inspected; readiness not product acceptance."
+    }
+  },
+  "v2": {
+    "logical": "10/10 logical closure; 49 screens/784 cells, 93 registered exact subset, not full requirement denominator",
+    "domains": [
+      {
+        "id": "DP2-03",
+        "domain": "공통 UI/UX·NAV·ERR",
+        "reuse": "V1 route, task diagnostics, query",
+        "gate": "P09 actual route/dirty/migration; B03/B05 storage/identity; P08 error categories",
+        "status": "DESIGN_ONLY_ACTUAL_CONSUMER_UNVERIFIED",
+        "entry": "NO_PRODUCT_TASK_AUTHORIZATION"
+      },
+      {
+        "id": "DP2-04",
+        "domain": "몬스터·골동품",
+        "reuse": "V1 source/parser/index and common Viewer",
+        "gate": "domain grammar, stats/interaction/conditions exact typed corpus, actual pages",
+        "status": "DESIGN_ONLY_ACTUAL_CONSUMER_UNVERIFIED",
+        "entry": "NO_PRODUCT_TASK_AUTHORIZATION"
+      },
+      {
+        "id": "DP2-05",
+        "domain": "던전·마을",
+        "reuse": "V1 source/relations and limited building evidence",
+        "gate": "domain models, quest/event/building relations and actual pages",
+        "status": "DESIGN_ONLY_ACTUAL_CONSUMER_UNVERIFIED",
+        "entry": "NO_PRODUCT_TASK_AUTHORIZATION"
+      },
+      {
+        "id": "DP2-06",
+        "domain": "도감·전문/공용 편집",
+        "reuse": "V1 exact read + Workspace/validation memory foundation",
+        "gate": "12 domain pages, semantic rules and safe edits, A01",
+        "status": "DESIGN_ONLY_ACTUAL_CONSUMER_UNVERIFIED",
+        "entry": "NO_PRODUCT_TASK_AUTHORIZATION"
+      },
+      {
+        "id": "DP2-07",
+        "domain": "자원·모드 관리/생성·Workspace/Export",
+        "reuse": "V1 skin/resource/Workspace/export review, XML lookup",
+        "gate": "A03/A04/A05/A01, T06/T07 actual tools, A11/P05 adapter and I09 actual package",
+        "status": "DESIGN_ONLY_ACTUAL_CONSUMER_UNVERIFIED",
+        "entry": "NO_PRODUCT_TASK_AUTHORIZATION"
+      },
+      {
+        "id": "DP2-08",
+        "domain": "Report·문서 출력·Save",
+        "reuse": "V1 exact read/hero projection only",
+        "gate": "P04 Save decoder/identity A06 technical, A18/I10 actual output, trusted I12 and rights",
+        "status": "DESIGN_ONLY_ACTUAL_CONSUMER_UNVERIFIED",
+        "entry": "NO_PRODUCT_TASK_AUTHORIZATION"
+      },
+      {
+        "id": "DP2-09",
+        "domain": "공통 서비스·DTO·권한",
+        "reuse": "V1 15 observed service paths/15 read-operation members in prior P03; current bootstrap still fixed session",
+        "gate": "B01/B02 exact trace/typed ports/DI/dispatch, B03 persistence, B04/B05 owner and permission proofs",
+        "status": "DESIGN_ONLY_ACTUAL_CONSUMER_UNVERIFIED",
+        "entry": "NO_PRODUCT_TASK_AUTHORIZATION"
+      }
+    ],
+    "physical_service_targets": 20,
+    "prior_dispatch_intents": 34,
+    "actual_consumer_pass": 0,
+    "meaning": "zero proven as V2 accepted consumer in this audit, not zero V1 reuse; no actual V2 implementation approved"
+  },
+  "v3": {
+    "domains": [
+      {
+        "domain": "COM",
+        "req_refs": [
+          "V3-COM-01",
+          "V3-COM-02",
+          "V3-COM-03",
+          "V3-COM-04",
+          "V3-COM-05",
+          "V3-COM-06",
+          "V3-COM-07",
+          "V3-COM-08",
+          "V3-COM-09",
+          "V3-COM-10",
+          "V3-COM-11",
+          "V3-COM-12",
+          "V3-COM-13"
+        ],
+        "existing_dependency": "V1 exact identity, source/index; V2 scope and actual typed query",
+        "predecessor_groups": [
+          "P-01~32/SRC-001~004",
+          "Q-01~52/CFG/FAV",
+          "VIEW-COM/NAV/COM-X",
+          "W-01~26/IMP-001~007"
+        ],
+        "required_actual_evidence": "V1 identity/index baseline reusable in session; V2 typed scope/query and durable identity not proven",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "empty not all; stale generation; unknown not zero"
+      },
+      {
+        "domain": "NAV",
+        "req_refs": [
+          "V3-NAV-001",
+          "V3-NAV-002",
+          "V3-NAV-003",
+          "V3-NAV-004",
+          "V3-NAV-005",
+          "V3-NAV-006",
+          "V3-NAV-007",
+          "V3-NAV-008",
+          "V3-NAV-009",
+          "V3-NAV-010",
+          "V3-NAV-011",
+          "V3-NAV-012",
+          "V3-NAV-013",
+          "V3-NAV-014",
+          "V3-NAV-015",
+          "V3-NAV-016",
+          "V3-NAV-017",
+          "V3-NAV-018",
+          "V3-NAV-019",
+          "V3-NAV-020",
+          "V3-NAV-021",
+          "V3-NAV-022"
+        ],
+        "existing_dependency": "V1 navigation context; V2 route registry/migration; P09",
+        "predecessor_groups": [
+          "Q-01~52/CFG/FAV",
+          "VIEW-COM/NAV/COM-X"
+        ],
+        "required_actual_evidence": "V1 route policy reusable; V2 route/migration/dirty state and EXT runtime held",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "stale/deleted target; dirty cancel; no fallback target; EXT 6 within NAV"
+      },
+      {
+        "domain": "MA",
+        "req_refs": [
+          "V3-MA-001",
+          "V3-MA-002",
+          "V3-MA-003",
+          "V3-MA-004",
+          "V3-MA-005",
+          "V3-MA-006",
+          "V3-MA-007",
+          "V3-MA-008",
+          "V3-MA-009",
+          "V3-MA-010",
+          "V3-MA-011",
+          "V3-MA-012",
+          "V3-MA-013"
+        ],
+        "existing_dependency": "V2 mod_list/diff/order_plan; P05 exact snapshots optional; A05 for effective winner",
+        "predecessor_groups": [
+          "P-01~32/SRC-001~004",
+          "MODMETA/MOD/ADV/MINT"
+        ],
+        "required_actual_evidence": "No active V2 Mod List/Diff/Order; A05 actual winner, P05 optional external adapter",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "same title/ID distinct source; no verified winner"
+      },
+      {
+        "domain": "DRE",
+        "req_refs": [
+          "V3-DRE-001",
+          "V3-DRE-002",
+          "V3-DRE-003",
+          "V3-DRE-004",
+          "V3-DRE-005",
+          "V3-DRE-006",
+          "V3-DRE-007",
+          "V3-DRE-008",
+          "V3-DRE-009",
+          "V3-DRE-010",
+          "V3-DRE-011",
+          "V3-DRE-012",
+          "V3-DRE-013",
+          "V3-DRE-014",
+          "V3-DRE-015"
+        ],
+        "existing_dependency": "V2 typed relation index/reverse edges; corpus",
+        "predecessor_groups": [
+          "P-01~32/SRC-001~004",
+          "VIEW-COM/NAV/COM-X",
+          "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+          "MON-001~005",
+          "CUR-001~009/QUIRK-001~006",
+          "DUN-001~004/INT-001~003",
+          "HAM-001~006/BUILD-001~003",
+          "CV-01~15/CSET-001~024"
+        ],
+        "required_actual_evidence": "Hero relationship evidence only; V2 exact domain relation/reverse graph/corpus",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "cycle; missing/ambiguous target; limits/cancel"
+      },
+      {
+        "domain": "GSE",
+        "req_refs": [
+          "V3-GSE-001",
+          "V3-GSE-002",
+          "V3-GSE-003",
+          "V3-GSE-004",
+          "V3-GSE-005",
+          "V3-GSE-006",
+          "V3-GSE-007",
+          "V3-GSE-008",
+          "V3-GSE-009",
+          "V3-GSE-010",
+          "V3-GSE-011",
+          "V3-GSE-012",
+          "V3-GSE-013",
+          "V3-GSE-014",
+          "V3-GSE-015",
+          "V3-GSE-016"
+        ],
+        "existing_dependency": "V2 exact rule/condition projection; actual rule/formula/RNG corpus",
+        "predecessor_groups": [
+          "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+          "MON-001~005",
+          "CUR-001~009/QUIRK-001~006",
+          "DUN-001~004/INT-001~003",
+          "HAM-001~006/BUILD-001~003",
+          "CV-01~15/CSET-001~024"
+        ],
+        "required_actual_evidence": "No effective game formula/condition evaluator accepted; V2 domain rule corpus + D03",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "unknown condition not false; unsupported RNG/formula never simulated as verified"
+      },
+      {
+        "domain": "MTL",
+        "req_refs": [
+          "V3-MTL-001",
+          "V3-MTL-002",
+          "V3-MTL-003",
+          "V3-MTL-004",
+          "V3-MTL-005",
+          "V3-MTL-006",
+          "V3-MTL-007",
+          "V3-MTL-008",
+          "V3-MTL-009",
+          "V3-MTL-010",
+          "V3-MTL-011",
+          "V3-MTL-012",
+          "V3-MTL-013",
+          "V3-MTL-014",
+          "V3-MTL-015",
+          "V3-MTL-016"
+        ],
+        "existing_dependency": "V2 creator/guide resources, evidence and rights; A11 actual storage",
+        "predecessor_groups": [
+          "MB-01~20/CREATE-01~07",
+          "DOC-001~007/EXPORT-001/EXP-CUR/EXP-HERO/EXP-MON/EXP-DUN/HAM/CDX"
+        ],
+        "required_actual_evidence": "V2 creator/guide/document renderer and rights/storage not proven",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "unverified technique not supported; rights unknown blocks reuse"
+      },
+      {
+        "domain": "CS",
+        "req_refs": [
+          "V3-CS-001",
+          "V3-CS-002",
+          "V3-CS-003",
+          "V3-CS-004",
+          "V3-CS-005",
+          "V3-CS-006",
+          "V3-CS-007",
+          "V3-CS-008",
+          "V3-CS-009",
+          "V3-CS-010",
+          "V3-CS-011",
+          "V3-CS-012",
+          "V3-CS-013",
+          "V3-CS-014",
+          "V3-CS-015",
+          "V3-CS-016",
+          "V3-CS-017",
+          "V3-CS-018",
+          "V3-CS-019",
+          "V3-CS-020",
+          "V3-CS-021",
+          "V3-CS-022"
+        ],
+        "existing_dependency": "V1 hero build; V2 monster/skill; verified slot/formula/RNG; dummy PROT0 only",
+        "predecessor_groups": [
+          "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+          "MON-001~005"
+        ],
+        "required_actual_evidence": "Hero build projection not verified combat; V2 monster/skill and actual formulas/RNG",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "slot overlap; unknown AI/formula; unsupported traits remain unknown"
+      },
+      {
+        "domain": "BA",
+        "req_refs": [
+          "V3-BA-001",
+          "V3-BA-002",
+          "V3-BA-003",
+          "V3-BA-004",
+          "V3-BA-005",
+          "V3-BA-006",
+          "V3-BA-007",
+          "V3-BA-008",
+          "V3-BA-009",
+          "V3-BA-010",
+          "V3-BA-011",
+          "V3-BA-012",
+          "V3-BA-013",
+          "V3-BA-014",
+          "V3-BA-015",
+          "V3-BA-016",
+          "V3-BA-017",
+          "V3-BA-018",
+          "V3-BA-019",
+          "V3-BA-020",
+          "V3-BA-021",
+          "V3-BA-022"
+        ],
+        "existing_dependency": "V2 report/metric definition and selected MA/GSE/CS results when necessary",
+        "predecessor_groups": [
+          "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+          "MON-001~005",
+          "CUR-001~009/QUIRK-001~006",
+          "DUN-001~004/INT-001~003",
+          "CV-01~15/CSET-001~024",
+          "DOC-001~007/EXPORT-001/EXP-CUR/EXP-HERO/EXP-MON/EXP-DUN/HAM/CDX",
+          "RPT-01~26"
+        ],
+        "required_actual_evidence": "V2 Report/metrics and comparable evidence; selected MA/GSE/CS results only when actual consumer needs them",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "incompatible units/denominators; observed vs virtual; no mandatory score"
+      },
+      {
+        "domain": "PH",
+        "req_refs": [
+          "V3-PH-001",
+          "V3-PH-002",
+          "V3-PH-003",
+          "V3-PH-004",
+          "V3-PH-005",
+          "V3-PH-006",
+          "V3-PH-007",
+          "V3-PH-008",
+          "V3-PH-009",
+          "V3-PH-010",
+          "V3-PH-011",
+          "V3-PH-012",
+          "V3-PH-013",
+          "V3-PH-014",
+          "V3-PH-015",
+          "V3-PH-016",
+          "V3-PH-017",
+          "V3-PH-018",
+          "V3-PH-019",
+          "V3-PH-020",
+          "V3-PH-021",
+          "V3-PH-022",
+          "V3-PH-023",
+          "V3-PH-024",
+          "V3-PH-025",
+          "V3-PH-026"
+        ],
+        "existing_dependency": "P04 manual SaveSnapshot read plus actual A06/DSON evidence; trusted I12; PH-TV15 stays deferred",
+        "predecessor_groups": [
+          "DOC-001~007/EXPORT-001/EXP-CUR/EXP-HERO/EXP-MON/EXP-DUN/HAM/CDX",
+          "RPT-01~26"
+        ],
+        "required_actual_evidence": "P04 Save manually selected observation + A06 technical actual decoder/identity, I12 trust; PH-TV15 held",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "mixed identity, missing timeline, concurrent change; no fabricated causal trend"
+      },
+      {
+        "domain": "PERF",
+        "req_refs": [
+          "V3-PERF-001",
+          "V3-PERF-002",
+          "V3-PERF-003",
+          "V3-PERF-004",
+          "V3-PERF-005",
+          "V3-PERF-006",
+          "V3-PERF-007",
+          "V3-PERF-008",
+          "V3-PERF-009",
+          "V3-PERF-010",
+          "V3-PERF-011",
+          "V3-PERF-012",
+          "V3-PERF-013",
+          "V3-PERF-014",
+          "V3-PERF-015",
+          "V3-PERF-016",
+          "V3-PERF-017",
+          "V3-PERF-018",
+          "V3-PERF-019",
+          "V3-PERF-020",
+          "V3-PERF-021",
+          "V3-PERF-022",
+          "V3-PERF-023",
+          "V3-PERF-024"
+        ],
+        "existing_dependency": "V1 diagnostics; supported instrumentation and repeatability; A02/A03 for runtime; PERF018 separate observation approval",
+        "predecessor_groups": [
+          "Q-01~52/CFG/FAV",
+          "VIEW-COM/NAV/COM-X",
+          "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+          "DOC-001~007/EXPORT-001/EXP-CUR/EXP-HERO/EXP-MON/EXP-DUN/HAM/CDX"
+        ],
+        "required_actual_evidence": "CI is not product performance; actual repeatable measurements and A02/A03/rights per feature, PERF018 separate",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "unknown counter not zero; unlike environments incomparable; no game hook"
+      },
+      {
+        "domain": "AMM",
+        "req_refs": [
+          "V3-AMM-001",
+          "V3-AMM-002",
+          "V3-AMM-003",
+          "V3-AMM-004",
+          "V3-AMM-005",
+          "V3-AMM-006",
+          "V3-AMM-007",
+          "V3-AMM-008",
+          "V3-AMM-009",
+          "V3-AMM-010",
+          "V3-AMM-011",
+          "V3-AMM-012",
+          "V3-AMM-013",
+          "V3-AMM-014",
+          "V3-AMM-015",
+          "V3-AMM-016",
+          "V3-AMM-017",
+          "V3-AMM-018",
+          "V3-AMM-019",
+          "V3-AMM-020",
+          "V3-AMM-021",
+          "V3-AMM-022",
+          "V3-AMM-023",
+          "V3-AMM-024"
+        ],
+        "existing_dependency": "P05 A15 compare/map and A11 profile; actual A05 for winner; owner overlay and writer proof for effect",
+        "predecessor_groups": [
+          "MODMETA/MOD/ADV/MINT"
+        ],
+        "required_actual_evidence": "V2 P05 compare/profile/adapter design, actual A05 order and B04 grants; no auto sync",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "cycle, stale fingerprints; no autosync write; configuration != game effect"
+      },
+      {
+        "domain": "BAA",
+        "req_refs": [
+          "V3-BAA-001",
+          "V3-BAA-002",
+          "V3-BAA-003",
+          "V3-BAA-004",
+          "V3-BAA-005",
+          "V3-BAA-006",
+          "V3-BAA-007",
+          "V3-BAA-008",
+          "V3-BAA-009",
+          "V3-BAA-010",
+          "V3-BAA-011",
+          "V3-BAA-012",
+          "V3-BAA-013",
+          "V3-BAA-014",
+          "V3-BAA-015",
+          "V3-BAA-016",
+          "V3-BAA-017",
+          "V3-BAA-018",
+          "V3-BAA-019",
+          "V3-BAA-020",
+          "V3-BAA-021",
+          "V3-BAA-022",
+          "V3-BAA-023",
+          "V3-BAA-024",
+          "V3-BAA-025",
+          "V3-BAA-026"
+        ],
+        "existing_dependency": "P03 A13/A14 actual edit/validate/approve/apply; A01 write safety; selected rule verified",
+        "predecessor_groups": [
+          "CV-01~15/CSET-001~024",
+          "MODMETA/MOD/ADV/MINT",
+          "MB-01~20/CREATE-01~07",
+          "W-01~26/IMP-001~007"
+        ],
+        "required_actual_evidence": "V1 memory draft/validation only; V2 actual edit/validate/apply, A01, P08 recheck and owner approval",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "unknown rule/type, stale, replay, cancellation; no unattended effects"
+      },
+      {
+        "domain": "AL",
+        "req_refs": [
+          "V3-AL-001",
+          "V3-AL-002",
+          "V3-AL-003",
+          "V3-AL-004",
+          "V3-AL-005",
+          "V3-AL-006",
+          "V3-AL-007",
+          "V3-AL-008",
+          "V3-AL-009",
+          "V3-AL-010",
+          "V3-AL-011",
+          "V3-AL-012",
+          "V3-AL-013",
+          "V3-AL-014",
+          "V3-AL-015",
+          "V3-AL-016",
+          "V3-AL-017",
+          "V3-AL-018",
+          "V3-AL-019",
+          "V3-AL-020",
+          "V3-AL-021",
+          "V3-AL-022",
+          "V3-AL-023",
+          "V3-AL-024",
+          "V3-AL-025",
+          "V3-AL-026"
+        ],
+        "existing_dependency": "V2 LOC actual format/key/occurrence; A04 matched XML/LOC2; P07/I13 separate gated external AI; A01 write",
+        "predecessor_groups": [
+          "LOC-001~027/CFG-03 L-01~27/LOCALIZE-01~07",
+          "W-01~26/IMP-001~007",
+          "MCP-001~015/C01~12/T01~10"
+        ],
+        "required_actual_evidence": "V1 read-only A07; V2 translation edit/format/occurrence, A04 matched pair, A01 and separate MCP/addon gates",
+        "status": "OPEN_UNVERIFIED",
+        "entry": "NOT_AUTHORIZED",
+        "negative_fixture": "token/hash mismatch, conflicting approvals; no auto apply or external transfer"
+      }
+    ],
+    "counts": {
+      "domains": 13,
+      "req_refs": 265,
+      "unique_req_refs": 265,
+      "actual_predecessor_pass": 0
+    },
+    "baseline": {
+      "req": 265,
+      "ac": 365,
+      "tv": 141,
+      "reference_occurrences": 433,
+      "reference_dispositions": "unchanged; no equivalence or hard dependency from label",
+      "nav": "10/55 current; 10/57 historical; 6 EXT within NAV",
+      "deferred": "V3-PH-TV15"
+    },
+    "all_domains_open": true
+  },
+  "restricted_candidates": {
+    "v3_existing": [
+      "COM-01",
+      "COM-02",
+      "COM-04",
+      "COM-07",
+      "COM-12",
+      "COM-13",
+      "NAV-009",
+      "NAV-011",
+      "NAV-014"
+    ],
+    "v2": "existing 16 group-level restricted proposal scope in V2 Plan; exact leaf scope separate approval required",
+    "allowed_only_after_separate_approval": "read-only exact references, isolated synthetic contract/negative fixtures, no effects, no feature rollout. COM-12 simulated only. Read-only V2/V3 Tasks not automatically authorized by this audit.",
+    "not_authorized": [
+      "V2/V3 product Tasks",
+      "actual disk edit/delete/export",
+      "external manager writes",
+      "Save auto collection",
+      "Add-on runtime",
+      "MCP new effects",
+      "unverified gameplay simulation"
+    ]
+  },
+  "technical": {
+    "A01": "DEFERRED / isolated 10 probes merged; 8 guard tests draft. No actual writer proof",
+    "others": "Prior Master A02 complete with limitations; A03 partial static; A04 blocked matched samples; A05 partial observed; A06 synthetic only; RIGHTS OPEN. Not independently refreshed in B06, no change asserted; B08 recheck technical current records. Existing 7 risks retained; do not close on aggregate CI.",
+    "risk": "T05-05 actual AC68–72/TV55, HS19/20 actual AC/TV, TV-W01–16/SAFE-AC remain not run as recorded in TASKS-001; no new per-AC product evidence."
+  },
+  "next": {
+    "B06": "audit scope complete, actual capability closure PARTIAL",
+    "B07": "current actual route/dirty/Back/migration bindings and 25 dynamic/unresolved +8 held; compare V1 routes without automatic activation",
+    "B08": "actual technical/rights gate evidence",
+    "B09": "UAT/release",
+    "closure": "B01/B02 formal trace and exact type/bindings, B03 actual storage, B04/B05 approval/evidence remain. Keep existing V1 approved work independent; no merge or change to V1 task scope."
+  },
+  "checks": {
+    "design_pins": 8,
+    "code_evidence_pins": 21,
+    "v1_capability_groups": 17,
+    "v2_groups": 7,
+    "v3_domains": 13,
+    "v3_unique_req": 265,
+    "new_product_tests": 0,
+    "new_ci_runs": 0,
+    "new_official_ids": 0,
+    "new_modules": 0,
+    "new_edges": 0,
+    "new_tasks": 0
+  }
+}

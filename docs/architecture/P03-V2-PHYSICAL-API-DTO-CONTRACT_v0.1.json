@@ -1,0 +1,2397 @@
+{
+  "document_id": "P03-V2-PHYSICAL-API-DTO-CONTRACT",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "PHYSICAL_PORT_DESIGN_CANDIDATE / STATIC_GRAPH_CHECK_PASS / IMPLEMENTATION_AND_GATES_OPEN",
+  "scope": "Local Python Protocol / typed dataclass boundary, no new HTTP service or public API, no code modification; existing 20 logical services, 40 modules and 97 maximum allowlist edges. P03 audit label distinct from P03 Runtime Adapter node.",
+  "pins": [
+    {
+      "path": "docs/architecture/DP2-09-INTEGRATION-TECH-GATE-CONTRACT_v0.1.json",
+      "ref": "32ce165a1438c42fa0ed381bbe6ae873f8c9feec",
+      "blob": "2b98f382cd9150cb95633d0189405258750901d1"
+    },
+    {
+      "path": "docs/architecture/MP-05-SERVICE-CONTRACT-MAP_v0.1.json",
+      "ref": "eb78b92d491a95f6dfc147995c6a4b8412172e2c",
+      "blob": "daad63c3a2dc3d2ee9df60e2911cd2ed49d3c915"
+    },
+    {
+      "path": "docs/architecture/MP12-V2-V3-P02-HANDOFF-RECONCILIATION_v0.1.json",
+      "ref": "3ef986e022713d1bbf588b066811bed28eeaeec6",
+      "blob": "eb09020fdfce989a0a5f3fa0c88a3bf7d0b79862"
+    },
+    {
+      "path": "docs/architecture/DP2-09-10-SERVICE-GATE-AND-EXIT-REGISTER_v0.1.json",
+      "ref": "d5433acc51395fb1c47ba3016b778874675ab6a9",
+      "blob": "5532f2ca50061d1d8f16c4bcc20e7dccc73eb400"
+    }
+  ],
+  "code_ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+  "checks": {
+    "modules": 40,
+    "edges": 97,
+    "topological_visited": 40,
+    "services": 20,
+    "observed_code_services": 15,
+    "operation_contracts": 61,
+    "planned_operation_pair_union": 66,
+    "invalid_pairs": [],
+    "base_dto": 15,
+    "additional_typed_shapes": 39,
+    "existing_extension_candidates": 8,
+    "held_operations": 3,
+    "new_edges": 0,
+    "new_official_ids": 0,
+    "product_tests": 0
+  },
+  "services": [
+    {
+      "id": "A01",
+      "name": "SourceService",
+      "source_contract": {
+        "id": "A01",
+        "name": "SourceService",
+        "operations": "logical candidates: discover/register/validate/list/unregister",
+        "dtos": "SourceRef, RevisionContext, Result",
+        "guard": "registration settings only; caller submits RefreshSource explicitly",
+        "data_families": [
+          "SOURCE"
+        ],
+        "approved_direct_targets": [
+          "I01",
+          "A11"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/source.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "27a0bfbd0d7275661e6b86211d71864d0a0f2f71",
+        "observed_methods": [
+          "preview",
+          "discover",
+          "list_scopes",
+          "apply_selected",
+          "revalidate",
+          "unregister",
+          "replace_selected",
+          "relocation_preview"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "discover",
+          "signature": "discover(request: SourceDiscoveryRequest) -> Result[tuple[SourceCandidate,...]]",
+          "callers": [
+            "P01"
+          ],
+          "targets": [
+            "I01"
+          ],
+          "access": "RO",
+          "guard": "local user selected root, four original types; Save excluded",
+          "failure": "invalid path/unsupported; no registration",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "preview",
+          "signature": "preview(path: Path, source_type: SourceType) -> Result[SourceCandidate]",
+          "callers": [
+            "P01"
+          ],
+          "targets": [
+            "I01"
+          ],
+          "access": "RO",
+          "guard": "canonical registered scope/protected roots; no arbitrary MCP path",
+          "failure": "INVALID_PATH/ACCESS_DENIED",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "register",
+          "signature": "register(candidate_token: UUID, expected_registry_revision: int, context: RequestContext) -> Result[SourceUpdate]",
+          "callers": [
+            "P01"
+          ],
+          "targets": [
+            "I01",
+            "A11"
+          ],
+          "access": "APP_STATE",
+          "guard": "trusted preview and explicit confirm; CAS; return refresh intent only",
+          "failure": "STALE_REVISION/CONFLICT; old registry intact",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "revalidate",
+          "signature": "revalidate(source_id: UUID, expected_source_revision: int) -> Result[SourceUpdate]",
+          "callers": [
+            "P01"
+          ],
+          "targets": [
+            "I01"
+          ],
+          "access": "RO",
+          "guard": "read only; distinguish absent/empty/inaccessible",
+          "failure": "PARTIAL; no inferred removal",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "relocate_or_unregister",
+          "signature": "relocate_or_unregister(intent: SourceChangeRequest, context: RequestContext) -> Result[SourceUpdate]",
+          "callers": [
+            "P01"
+          ],
+          "targets": [
+            "I01",
+            "A11"
+          ],
+          "access": "APP_STATE",
+          "guard": "explicit confirmation; no same identity rebind until evidence; registry only, P01 fixed refresh/retire intent",
+          "failure": "CONFLICT/ACCESS_DENIED; old scope retained",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "name": "ScannerService",
+      "source_contract": {
+        "id": "A02",
+        "name": "ScannerService",
+        "operations": "logical candidates: scan/rescan",
+        "dtos": "TaskRef, ScanReport",
+        "guard": "registered RO scope; no index publish",
+        "data_families": [
+          "SCAN"
+        ],
+        "approved_direct_targets": [
+          "I02",
+          "I12"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/scanner.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "54e0c9cafa6635024957592bc6b554816e94591d",
+        "observed_methods": [
+          "scan"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "scan",
+          "signature": "scan(scope: SourceScope, *, expected_revision: int, generation: int, previous: tuple[FileEntry,...], mode: ScanMode, cancelled: CancelCheck) -> Result[ScanReport]",
+          "callers": [
+            "P01",
+            "A04"
+          ],
+          "targets": [
+            "I02",
+            "I12"
+          ],
+          "access": "RO",
+          "guard": "verified registered source; coverage and cancel; partial cannot imply deletion",
+          "failure": "PARTIAL/CANCELLED, no publish",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "name": "ParserService",
+      "source_contract": {
+        "id": "A03",
+        "name": "ParserService",
+        "operations": "logical candidates: parse",
+        "dtos": "FileRef, ParseResult",
+        "guard": "internal read; I03 only",
+        "data_families": [
+          "RAW"
+        ],
+        "approved_direct_targets": [
+          "I03"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/parser.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "aea9c8a23d22fbbf4a677e9f68e45252239dae36",
+        "observed_methods": [
+          "parse",
+          "cache_version"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "parse",
+          "signature": "parse(scope: SourceScope, entry: FileEntry) -> Result[ParseResult]",
+          "callers": [
+            "A04"
+          ],
+          "targets": [
+            "I03"
+          ],
+          "access": "RO",
+          "guard": "exact file/fingerprint, lexical span/order, version, no unsupported encoding substitution",
+          "failure": "PARSE_ERROR/PARTIAL; retain raw and diagnostics",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "name": "IndexService",
+      "source_contract": {
+        "id": "A04",
+        "name": "IndexService",
+        "operations": "logical candidates: refresh/get/resolve/query",
+        "dtos": "RecordRef, Resolution, Query, Page, IndexSnapshot",
+        "guard": "derived index publish only",
+        "data_families": [
+          "INDEX",
+          "IDENTITY",
+          "RECORD",
+          "EVIDENCE"
+        ],
+        "approved_direct_targets": [
+          "A02",
+          "A03",
+          "I04",
+          "I05",
+          "I06",
+          "I07",
+          "I12"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/index.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "c816b20b1bbae58bf20962477f3a456ae665e651",
+        "observed_methods": [
+          "refresh",
+          "query",
+          "file_snapshot"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "refresh",
+          "signature": "refresh(scope: SourceScope, *, expected_revision: int, generation: int, cancelled: CancelCheck) -> Result[IndexRefreshReceipt]",
+          "callers": [
+            "A13"
+          ],
+          "targets": [
+            "A02",
+            "A03",
+            "I04",
+            "I05",
+            "I06",
+            "I07",
+            "I12"
+          ],
+          "access": "DERIVED_WRITE",
+          "guard": "existing fixed P01 refresh dispatch; A13 only after committed pointer; CAS single writer",
+          "failure": "old index retained; confirmed commit + refresh failure INDEX_PENDING",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "query",
+          "signature": "query(query: Query, *, allowed_sources: tuple[UUID,...], expected_index_revision: int) -> Result[Page[RecordSnapshot]]",
+          "callers": [
+            "A05",
+            "A06",
+            "A15"
+          ],
+          "targets": [
+            "I05"
+          ],
+          "access": "RO",
+          "guard": "scope intersect, cursor binding, stable order; None vs empty",
+          "failure": "STALE_REVISION/PARTIAL",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "resolve",
+          "signature": "resolve(data_type: str, data_id: str, source_id: UUID | None, expected_index_revision: int) -> Result[Resolution]",
+          "callers": [
+            "A06",
+            "A15"
+          ],
+          "targets": [
+            "I05"
+          ],
+          "access": "RO",
+          "guard": "candidate or exact only; no load-order winner",
+          "failure": "AMBIGUOUS/UNKNOWN retained",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "snapshot",
+          "signature": "snapshot(ref: RecordRef, expected_index_revision: int) -> Result[RecordSnapshot]",
+          "callers": [
+            "A06"
+          ],
+          "targets": [
+            "I05"
+          ],
+          "access": "RO",
+          "guard": "exact source and record revision",
+          "failure": "NOT_FOUND/STALE_REVISION",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "retire",
+          "signature": "retire(scope: SourceScope, expected_index_revision: int, expected_generation: int) -> Result[IndexRefreshReceipt]",
+          "callers": [],
+          "targets": [
+            "I05"
+          ],
+          "access": "DERIVED_WRITE",
+          "guard": "existing fixed refresh/retire worker only after registry action; no direct A01 call; preserve tombstones",
+          "failure": "stale/pending; never delete original",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "name": "SearchService",
+      "source_contract": {
+        "id": "A05",
+        "name": "SearchService",
+        "operations": "logical candidates: search/suggest",
+        "dtos": "Query, Page<SearchHit>",
+        "guard": "actual A04-only; history A11 separately via UI",
+        "data_families": [
+          "INDEX",
+          "RECORD"
+        ],
+        "approved_direct_targets": [
+          "A04",
+          "A07"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/search.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "0921fe34c2d12a229ab68cf6ecfb4bb1bcae68f2",
+        "observed_methods": [
+          "search",
+          "suggest"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "search",
+          "signature": "search(query: Query, *, allowed_sources: tuple[UUID,...]) -> Result[Page[RecordSnapshot]]",
+          "callers": [
+            "P01",
+            "P02"
+          ],
+          "targets": [
+            "A04"
+          ],
+          "access": "RO",
+          "guard": "A04-only active; IME and latest request policy P01; history independent A11",
+          "failure": "stale cursor/partial",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "suggest",
+          "signature": "suggest(prefix: str, *, allowed_sources: tuple[UUID,...], source_filter: tuple[UUID,...] | None, language: str, limit: int = 10) -> Result[tuple[SearchSuggestion,...]]",
+          "callers": [
+            "P01",
+            "P02"
+          ],
+          "targets": [
+            "A04"
+          ],
+          "access": "RO",
+          "guard": "bounded search; source authorization first",
+          "failure": "empty/unsupported separate",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "name": "ViewerService",
+      "source_contract": {
+        "id": "A06",
+        "name": "ViewerService",
+        "operations": "logical candidates: list/detail and supported typed projections",
+        "dtos": "RecordRef, Query, Page, typed projection",
+        "guard": "RO; A07 read-only; existing Hero wrapper compatibility",
+        "data_families": [
+          "RECORD",
+          "RESOURCE",
+          "RELATION",
+          "LOC"
+        ],
+        "approved_direct_targets": [
+          "A04",
+          "A08",
+          "A12",
+          "A07",
+          "D03"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/viewer.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "706b8c11245d9b382baf998c5e6095db1247fc54",
+        "observed_methods": [
+          "get_data_list",
+          "get_data",
+          "get_hero_list",
+          "get_static_hero",
+          "get_hero_codex",
+          "get_hero_skins"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "list",
+          "signature": "get_data_list(query: Query, *, allowed_sources: tuple[UUID,...], cancelled: CancelCheck) -> Result[Page[RecordSnapshot]]",
+          "callers": [
+            "P02",
+            "A18"
+          ],
+          "targets": [
+            "A04",
+            "A07"
+          ],
+          "access": "RO",
+          "guard": "supported typed projection; existing hero wrappers preserved",
+          "failure": "PARTIAL/STALE_REVISION",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "detail",
+          "signature": "get_data(ref: RecordRef, *, allowed_sources: tuple[UUID,...], expected_index_revision: int) -> Result[ViewerDetail]",
+          "callers": [
+            "P02",
+            "A18"
+          ],
+          "targets": [
+            "A04",
+            "A08",
+            "A07",
+            "A12"
+          ],
+          "access": "RO",
+          "guard": "exact ref; raw/parsed/change/localization evidence; no direct SQL",
+          "failure": "UNKNOWN/UNSUPPORTED separate",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "project_domain",
+          "signature": "project_domain(request: DomainProjectionRequest, context: RequestContext) -> Result[DomainProjection]",
+          "callers": [
+            "P02",
+            "A18"
+          ],
+          "targets": [
+            "A04",
+            "A08",
+            "A07",
+            "A12",
+            "D03"
+          ],
+          "access": "RO",
+          "guard": "existing 49 screens and current supported fields; layout/virtual != runtime, no Save decoder or invented rule",
+          "failure": "partial unsupported fields with evidence",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "document_projection",
+          "signature": "document_projection(request: DomainProjectionRequest, context: RequestContext) -> Result[DocumentProjection]",
+          "callers": [
+            "A18"
+          ],
+          "targets": [
+            "A04",
+            "A08",
+            "A07",
+            "A12"
+          ],
+          "access": "RO",
+          "guard": "A06-only authorized producer, exact source/revisions; derived data, no external tool source",
+          "failure": "reject untrusted/unsupported snapshot",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "name": "LocalizationService",
+      "source_contract": {
+        "id": "A07",
+        "name": "LocalizationService",
+        "operations": "logical candidates: resolve/getLocalization/preview_changes",
+        "dtos": "LocalizedValue, TranslationCandidate, ChangePreview",
+        "guard": "read I05/I06; edit preview via A13, no independent writes",
+        "data_families": [
+          "LOC",
+          "WORK"
+        ],
+        "approved_direct_targets": [
+          "I06",
+          "A13",
+          "I05"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/localization.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7e48711c6fe139ad241d6935dde2f80a51ef8f94",
+        "observed_methods": [
+          "read",
+          "resolve",
+          "get_entry",
+          "resolve_indexed",
+          "search_indexed"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "lookup",
+          "signature": "resolve_indexed(source_id: UUID, *, key: str, selected: str, reference: str | None, data_id: str | None) -> Result[LocalizedValue]",
+          "callers": [
+            "P02",
+            "A06"
+          ],
+          "targets": [
+            "I05"
+          ],
+          "access": "RO",
+          "guard": "fallback language independent of actual translation, duplicate source separate",
+          "failure": "missing/unresolved hash/parse failure separate",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "read_format",
+          "signature": "read_format(file: FileRef, context: RequestContext) -> Result[LocalizationSnapshot]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "I06",
+            "I05"
+          ],
+          "access": "RO",
+          "guard": "verified format only; A04 matched corpus gate",
+          "failure": "UNSUPPORTED/PARTIAL; no fabricated key",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "preview_translation",
+          "signature": "preview_translation(request: TranslationChangeRequest, context: RequestContext) -> Result[ChangePreview]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A13"
+          ],
+          "access": "PREVIEW",
+          "guard": "selected occurrence+fingerprint; preserve tokens and approved translations; A13 sole write",
+          "failure": "STALE_REVISION/VALIDATION_FAILED",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "apply_translation",
+          "signature": "apply_translation(preview_id: UUID, context: RequestContext) -> Result[WorkspaceStatus]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A13"
+          ],
+          "access": "WORKSPACE_DRAFT",
+          "guard": "trusted local approval retained internally by A13; no automatic candidate apply, no own store",
+          "failure": "APPROVAL_REQUIRED; no write to originals",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "name": "RelationService",
+      "source_contract": {
+        "id": "A08",
+        "name": "RelationService",
+        "operations": "logical candidates: getRelations",
+        "dtos": "RecordRef, Page<RelationRef>",
+        "guard": "I05/D02 read; reverse same edge; graph expansion candidate",
+        "data_families": [
+          "RELATION",
+          "EVIDENCE"
+        ],
+        "approved_direct_targets": [
+          "I05",
+          "D02"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/relations.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "2bed0d1bc88c670c7129a9d834252cdbacfd9d00",
+        "observed_methods": [
+          "outgoing",
+          "incoming",
+          "get_relations"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "relations",
+          "signature": "get_relations(ref: RecordRef, *, allowed_sources: tuple[UUID,...], direction: RelationDirection, expected_index_revision: int, page: PageRequest) -> Result[Page[RelatedItem]]",
+          "callers": [
+            "P02",
+            "A06",
+            "A15",
+            "A16"
+          ],
+          "targets": [
+            "I05",
+            "D02"
+          ],
+          "access": "RO",
+          "guard": "direct/derived/inferred/user/AI roles not conflated; reverse uses same evidence",
+          "failure": "unknown/ambiguous/stale",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "name": "NavigationService",
+      "source_contract": {
+        "id": "A09",
+        "name": "NavigationService",
+        "operations": "logical candidates: resolve supported route / return context",
+        "dtos": "NavigationContext, capability / route result",
+        "guard": "no save/discard on navigation; UI performs route",
+        "data_families": [
+          "IDENTITY"
+        ],
+        "approved_direct_targets": []
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/navigation.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "59bcfa219ae5d35b4c26aac8f5e61a24b7af1def",
+        "observed_methods": [
+          "groups",
+          "route",
+          "resolve_menu",
+          "resolve_record"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "resolve_menu",
+          "signature": "resolve_menu(route_id: str) -> RouteResolution",
+          "callers": [
+            "P01",
+            "P02"
+          ],
+          "targets": [],
+          "access": "UI_ONLY",
+          "guard": "registry known, unavailable remains reason; physical route names P09",
+          "failure": "pending/unknown; no auto route",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "resolve_record",
+          "signature": "resolve_record(ref: RecordRef, capability: str) -> RouteResolution",
+          "callers": [
+            "P01",
+            "P02"
+          ],
+          "targets": [],
+          "access": "UI_ONLY",
+          "guard": "no external MCP navigation; context saved by UI; no auto-save/discard",
+          "failure": "unavailable reason; preserve Back",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "FavoriteService / Pin",
+      "source_contract": {
+        "id": "A10",
+        "name": "FavoriteService / Pin",
+        "operations": "logical candidates: list/toggle/pin/unpin",
+        "dtos": "RecordRef, preference result",
+        "guard": "app preferences, no original modifications",
+        "data_families": [
+          "USER"
+        ],
+        "approved_direct_targets": [
+          "I11"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/favorites.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "1991e7e01a6f9a35fd8938e906f38bad4fdf5bd6",
+        "observed_methods": [
+          "snapshot",
+          "list",
+          "add",
+          "remove",
+          "set_pin",
+          "list_pins"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "snapshot",
+          "signature": "snapshot() -> FavoriteSnapshot",
+          "callers": [
+            "P01",
+            "P02"
+          ],
+          "targets": [
+            "I11"
+          ],
+          "access": "APP_STATE_READ",
+          "guard": "exact records/menu identity; unresolved refs retained",
+          "failure": "partial if missing",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "change",
+          "signature": "change_favorite_or_pin(intent: FavoriteChange, expected_revision: int) -> Result[FavoriteSnapshot]",
+          "callers": [
+            "P01",
+            "P02"
+          ],
+          "targets": [
+            "I11"
+          ],
+          "access": "APP_STATE",
+          "guard": "CAS, exact stable ref; no game mutation",
+          "failure": "STALE_REVISION/IO_ERROR; old normal retained",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "SettingsService",
+      "source_contract": {
+        "id": "A11",
+        "name": "SettingsService",
+        "operations": "logical candidates: get/validate/apply settings and approved collections",
+        "dtos": "settings revision, BuildRef, registered relation / reference collection, internal mod plan",
+        "guard": "approved app-owned data only; D08-A/HB-U03/HD-U01/U02; no MCP exposure",
+        "data_families": [
+          "USER"
+        ],
+        "approved_direct_targets": [
+          "I11"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/settings.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7cdd44e266e0d4912211edd4a29db6bc1bbc7e8d",
+        "observed_methods": [
+          "get",
+          "validate",
+          "apply",
+          "reset",
+          "history",
+          "remember_search"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "settings",
+          "signature": "get(section: str | None) -> SettingsSnapshot",
+          "callers": [
+            "P01",
+            "P02",
+            "A01"
+          ],
+          "targets": [
+            "I11"
+          ],
+          "access": "APP_STATE_READ",
+          "guard": "redacted, no tokens/MCP exposure",
+          "failure": "previous valid/default explicit",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "apply",
+          "signature": "apply(patch: SettingsPatch, context: RequestContext) -> Result[SettingsSnapshot]",
+          "callers": [
+            "P01",
+            "P02",
+            "A01"
+          ],
+          "targets": [
+            "I11"
+          ],
+          "access": "APP_STATE",
+          "guard": "section-specific validate/CAS; no game path mutation",
+          "failure": "STALE_REVISION/INVALID_INPUT",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "user_library",
+          "signature": "change_user_collection(request: UserCollectionChange, context: RequestContext) -> Result[UserCollectionSnapshot]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "I11"
+          ],
+          "access": "APP_STATE",
+          "guard": "independent glossary/TM/profile/guide references; no game package by default; A07/A15 no direct A11",
+          "failure": "stale/permission/failed write; previous preserved",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "ResourceService",
+      "source_contract": {
+        "id": "A12",
+        "name": "ResourceService",
+        "operations": "logical candidates: resolve/getSpineResources",
+        "dtos": "FileRef, ResourceRef, ResourceSet",
+        "guard": "RO metadata; P03 plays/disposes",
+        "data_families": [
+          "RESOURCE"
+        ],
+        "approved_direct_targets": [
+          "I07",
+          "D03"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/resources.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "14cd630f1443f845cf9064435de8d49c7dd5f46f",
+        "observed_methods": [
+          "resolve_hero_images",
+          "preview_skin_asset",
+          "inspect_skin_spine",
+          "inspect"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "inspect",
+          "signature": "inspect_resource(request: ResourceRequest, context: RequestContext) -> Result[ResourceSet]",
+          "callers": [
+            "P02",
+            "P03",
+            "A06"
+          ],
+          "targets": [
+            "I07",
+            "D03"
+          ],
+          "access": "RO",
+          "guard": "exact observed refs and formats; runtime rights separate",
+          "failure": "unsupported/unknown/corrupt not usable",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "preview_metadata",
+          "signature": "preview_metadata(request: ResourceRequest, context: RequestContext) -> Result[DomainLayout]",
+          "callers": [
+            "P02",
+            "P03"
+          ],
+          "targets": [
+            "I07"
+          ],
+          "access": "RO",
+          "guard": "actual coordinate/units separate view transform; no runtime claims",
+          "failure": "partial, no guessed layout",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "WorkspaceService",
+      "source_contract": {
+        "id": "A13",
+        "name": "WorkspaceService",
+        "operations": "logical candidates: preview/apply/save/list committed/restore",
+        "dtos": "WorkspaceRef, ChangePreview, ApprovalRef, receipt",
+        "guard": "sole game-data edit; I08 committed authority; draft excluded",
+        "data_families": [
+          "WORK"
+        ],
+        "approved_direct_targets": [
+          "I08",
+          "A14",
+          "A04"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/workspace.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "4ca09f247f3cd9744a8c3c082e6ea3009ba6c499",
+        "observed_methods": [
+          "preview_token",
+          "approve",
+          "apply",
+          "validate",
+          "attempt_commit",
+          "autosave_tick",
+          "preview_restore",
+          "status"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "acquire",
+          "signature": "preview_acquisition(intent: AcquisitionRequest, context: RequestContext) -> Result[ChangePreview]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "I08",
+            "A14"
+          ],
+          "access": "PREVIEW",
+          "guard": "file identity/path allowlist, default Skip; no direct S01 write",
+          "failure": "collision/unsupported; preserve prior",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "preview_edit",
+          "signature": "preview_edit(intent: EditIntent, context: RequestContext) -> Result[ChangePreview]",
+          "callers": [
+            "P02",
+            "A07",
+            "A16"
+          ],
+          "targets": [
+            "I08",
+            "A14"
+          ],
+          "access": "PREVIEW",
+          "guard": "supported lexical/typed fields only; unknown byte preservation; exact generation and base fingerprint",
+          "failure": "unsupported/stale/mandatory rule",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "approve",
+          "signature": "approve(preview_id: UUID, context: RequestContext) -> Result[ApprovalStatus]",
+          "callers": [
+            "P02",
+            "A07",
+            "A16"
+          ],
+          "targets": [
+            "I08"
+          ],
+          "access": "APPROVAL",
+          "guard": "local trusted user confirmation; opaque grant kept inside coordinator, no caller token issuance",
+          "failure": "APPROVAL_REQUIRED / expired / replay",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "apply",
+          "signature": "apply(preview_id: UUID, context: RequestContext) -> Result[WorkspaceStatus]",
+          "callers": [
+            "P02",
+            "A07",
+            "A16"
+          ],
+          "targets": [
+            "I08",
+            "A14"
+          ],
+          "access": "WORKSPACE_DRAFT",
+          "guard": "same approved context; stage only; new draft generation, invalidates reports",
+          "failure": "stale/replay/partial; committed untouched",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "commit",
+          "signature": "commit(request: CommitRequest, context: RequestContext) -> Result[CommitReceipt]",
+          "callers": [
+            "P02",
+            "A16"
+          ],
+          "targets": [
+            "I08",
+            "A14",
+            "A04"
+          ],
+          "access": "WORKSPACE_COMMIT_GATED",
+          "guard": "A01 Windows safety gate required; revalidate expected draft+rules/index, pointer commit, refresh after; never use isolated attempt_commit as real save",
+          "failure": "before commit old pointer; uncertain pointer recovery; after commit INDEX_PENDING",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "registry",
+          "signature": "list_committed() -> Result[tuple[CommittedWorkspaceEntry,...]]",
+          "callers": [
+            "P02",
+            "A16"
+          ],
+          "targets": [
+            "I08"
+          ],
+          "access": "RO",
+          "guard": "only verified pointer+journal; not drafts/failed autosave",
+          "failure": "recovery required separately",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "recover",
+          "signature": "preview_restore(request: RecoveryRequest, context: RequestContext) -> Result[RestorePreview]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "I08"
+          ],
+          "access": "PREVIEW",
+          "guard": "current draft retained; restore into draft; explicit commit separate",
+          "failure": "stale/invalid backup",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "autosave",
+          "signature": "autosave_tick(request: RecoveryTick, context: RequestContext) -> Result[AutosaveResult]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "I08"
+          ],
+          "access": "RECOVERY_ONLY",
+          "guard": "separate draft, no grant for commit; existing 5min default/1,3,5,10,15/off; actual disk gate",
+          "failure": "failure leaves dirty and normal revision",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "delete_or_restore",
+          "signature": "apply_recovery_or_delete(preview_id: UUID, context: RequestContext) -> Result[WorkspaceStatus]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "I08",
+            "A14"
+          ],
+          "access": "WORKSPACE_GATED",
+          "guard": "explicit target and effects; leases/journal; originals and outputs untouched; restore draft not committed",
+          "failure": "deny unsafe/locked/stale; no guessed success",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "name": "ValidationService",
+      "source_contract": {
+        "id": "A14",
+        "name": "ValidationService",
+        "operations": "logical candidates: validate",
+        "dtos": "exact snapshot, ValidationReport",
+        "guard": "rules and evidence; no implicit approval; I08 read",
+        "data_families": [
+          "WORK",
+          "RULE",
+          "EVIDENCE"
+        ],
+        "approved_direct_targets": [
+          "D03",
+          "I05",
+          "I08"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/validation.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "8bceb73c99b7a139fd51473aa4b909c1e0c0af04",
+        "observed_methods": [
+          "validate"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "validate",
+          "signature": "validate(snapshot: WorkspaceSnapshot, context: ValidationContext) -> Result[ValidationReport]",
+          "callers": [
+            "P02",
+            "A13",
+            "A16",
+            "A17"
+          ],
+          "targets": [
+            "D03",
+            "I05",
+            "I08"
+          ],
+          "access": "RO",
+          "guard": "exact bound revisions/ruleset/fingerprint; evidence scope, mandatory unknown blocks as policy; no approval",
+          "failure": "SAVE_BLOCK vs EXPORT_BLOCK distinct",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "recheck",
+          "signature": "recheck(ref: WorkspaceRef, context: ValidationContext) -> Result[ValidationReport]",
+          "callers": [
+            "P02",
+            "A17"
+          ],
+          "targets": [
+            "D03",
+            "I05",
+            "I08"
+          ],
+          "access": "RO",
+          "guard": "fresh committed snapshot; no stale report reuse",
+          "failure": "stale/unknown blocks output",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "name": "ModManagementService",
+      "source_contract": {
+        "id": "A15",
+        "name": "ModManagementService",
+        "operations": "logical candidates: compare/list/conflict/order plan",
+        "dtos": "SourceRef, comparison / load context",
+        "guard": "internal plan vs game actual; approved external apply separate; no A16 direct call",
+        "data_families": [
+          "EFFECTIVE",
+          "ANALYSIS"
+        ],
+        "approved_direct_targets": [
+          "A04",
+          "A08"
+        ]
+      },
+      "existing_code": {
+        "status": "NOT_VERIFIED_IN_SCOPED_SOURCE_REVIEW; NO ABSENCE CLAIM"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "mod_list",
+          "signature": "list_mods(query: Query, context: RequestContext) -> Result[Page[ModSummary]]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A04"
+          ],
+          "access": "RO",
+          "guard": "exact source metadata; internal vs observed external state",
+          "failure": "partial metadata, no assumed active",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "diff",
+          "signature": "compare_mods(request: ModComparisonRequest, context: RequestContext) -> Result[ModComparison]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A04",
+            "A08"
+          ],
+          "access": "RO",
+          "guard": "scope/snapshot fingerprints; identical ID alone not collision",
+          "failure": "unknown/effective winner unverified",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "order_plan",
+          "signature": "plan_order(request: LoadPlanRequest, context: RequestContext) -> Result[LoadPlan]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A04",
+            "A08"
+          ],
+          "access": "PREVIEW",
+          "guard": "internal plan only; P02 separately invokes A11 if user saves; no A15→A11/16",
+          "failure": "cycle/unknown rules",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "external_manager",
+          "signature": "external_manager_operation(request: ExternalManagerRequest, context: RequestContext) -> Result[ExternalManagerReceipt]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [],
+          "access": "HELD_P05",
+          "guard": "no physical external adapter or edge yet; no active dispatch",
+          "failure": "UNSUPPORTED until P05 and A05/WRITE/RIGHTS",
+          "disposition": "BLOCKED_PENDING_P05",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A16",
+      "name": "ModCreationService",
+      "source_contract": {
+        "id": "A16",
+        "name": "ModCreationService",
+        "operations": "logical candidates: list_workspaces/get_composition/preview_merge/preview_split/stage",
+        "dtos": "committed WorkspaceRef, composition, plan",
+        "guard": "A13 committed registry; approved staging through A13; ModBuilder alias",
+        "data_families": [
+          "WORK",
+          "RELATION"
+        ],
+        "approved_direct_targets": [
+          "A13",
+          "A14",
+          "A08"
+        ]
+      },
+      "existing_code": {
+        "status": "NOT_VERIFIED_IN_SCOPED_SOURCE_REVIEW; NO ABSENCE CLAIM"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "composition",
+          "signature": "get_composition(refs: tuple[WorkspaceRef,...], context: RequestContext) -> Result[Composition]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A13",
+            "A08"
+          ],
+          "access": "RO",
+          "guard": "A13 committed registry only; exact source and revisions",
+          "failure": "stale/missing refs",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "preview_merge",
+          "signature": "preview_composition(request: CompositionRequest, context: RequestContext) -> Result[CompositionPreview]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A13",
+            "A14",
+            "A08"
+          ],
+          "access": "PREVIEW",
+          "guard": "merge/split new Workspace; shared references not duplicates; unsupported stays unknown",
+          "failure": "conflict/rights/validation",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "stage",
+          "signature": "stage_composition(preview_id: UUID, context: RequestContext) -> Result[WorkspaceStatus]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A13",
+            "A14"
+          ],
+          "access": "WORKSPACE_DRAFT",
+          "guard": "A13 controls grant and staging; A16 never writes; no dirty auto-registration",
+          "failure": "stale/approval failure",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "handoff",
+          "signature": "prepare_export(ref: WorkspaceRef, context: RequestContext) -> Result[Composition]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A13",
+            "A14"
+          ],
+          "access": "RO",
+          "guard": "return immutable reference; UI initiates A17 separately; final validation A17",
+          "failure": "export blockers remain",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A17",
+      "name": "ModExportService",
+      "source_contract": {
+        "id": "A17",
+        "name": "ModExportService",
+        "operations": "logical candidates: preview/export",
+        "dtos": "PackagePlan, ApprovalRef, ExportReceipt",
+        "guard": "A14/I08/I09; explicit destination; no install; no A13 call",
+        "data_families": [
+          "OUTPUT",
+          "WORK"
+        ],
+        "approved_direct_targets": [
+          "A14",
+          "I08",
+          "I09"
+        ]
+      },
+      "existing_code": {
+        "status": "NOT_VERIFIED_IN_SCOPED_SOURCE_REVIEW; NO ABSENCE CLAIM"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "preview",
+          "signature": "preview_export(request: PackageRequest, context: RequestContext) -> Result[PackagePreview]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A14",
+            "I08",
+            "I09"
+          ],
+          "access": "PREVIEW",
+          "guard": "leased committed snapshot only; destination protected; final validation preview not grant",
+          "failure": "dirty/stale/required unknown blocks",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "export",
+          "signature": "export_package(preview_id: UUID, context: RequestContext) -> Result[ExportReceipt]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A14",
+            "I08",
+            "I09"
+          ],
+          "access": "OUTPUT_GATED",
+          "guard": "separate approval with destination+snapshot+ruleset+overwrite binding; I09 staging and readback; never install",
+          "failure": "failure old output retained; no A17→A13",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A18",
+      "name": "DocumentExportService",
+      "source_contract": {
+        "id": "A18",
+        "name": "DocumentExportService",
+        "operations": "logical candidates: preview/export",
+        "dtos": "DocumentDataset, RenderPlan, DocumentReceipt",
+        "guard": "A06/I10; non-A06 projection trust open; no direct A15/A16/A07/A11",
+        "data_families": [
+          "OUTPUT",
+          "REPORT"
+        ],
+        "approved_direct_targets": [
+          "A06",
+          "I10"
+        ]
+      },
+      "existing_code": {
+        "status": "NOT_VERIFIED_IN_SCOPED_SOURCE_REVIEW; NO ABSENCE CLAIM"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "preview",
+          "signature": "preview_document(request: DocumentRequest, context: RequestContext) -> Result[DocumentPreview]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A06"
+          ],
+          "access": "RO",
+          "guard": "A06-derived trusted projection only; format PPTX/XLSX/DOCX/TXT; non-A06 P04 held",
+          "failure": "unsupported dataset/format",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "render",
+          "signature": "export_document(preview_id: UUID, context: RequestContext) -> Result[DocumentReceipt]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A06",
+            "I10"
+          ],
+          "access": "OUTPUT_GATED",
+          "guard": "recheck trusted projection, rights, protected destination, stage/reopen; no game validation bypass",
+          "failure": "failure old output retained",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "report_input",
+          "signature": "preview_report_dataset(ref: ToolResultRef, context: RequestContext) -> Result[DocumentPreview]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [],
+          "access": "HELD_P04",
+          "guard": "trusted producer/transport and actual Save/Report owner not yet approved",
+          "failure": "UNSUPPORTED until P04",
+          "disposition": "BLOCKED_PENDING_P04",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "A19",
+      "name": "DiagnosticsService",
+      "source_contract": {
+        "id": "A19",
+        "name": "DiagnosticsService",
+        "operations": "logical candidates: list_errors/log",
+        "dtos": "ErrorInfo, Result",
+        "guard": "I12 redacted diagnostics; no secret/absolute path",
+        "data_families": [
+          "EVIDENCE"
+        ],
+        "approved_direct_targets": [
+          "I12"
+        ]
+      },
+      "existing_code": {
+        "path": "src/dd_viewer/backend/services/common/diagnostics.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "2fcc603a3304e53a80d96b1a6647377f96a8f472",
+        "observed_methods": [
+          "snapshot",
+          "list_errors",
+          "record_task",
+          "delete_logs",
+          "lifecycle_failure"
+        ],
+        "status": "STATIC_SOURCE_OBSERVED_NOT_PRODUCT_PASS"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "diagnostics",
+          "signature": "list_errors(source_id: UUID | None) -> Result[DiagnosticSnapshot]",
+          "callers": [
+            "P01"
+          ],
+          "targets": [
+            "I12"
+          ],
+          "access": "RO",
+          "guard": "redacted stable cause+target; no secrets",
+          "failure": "memory fallback if store error",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "record_task",
+          "signature": "record_task(event: TaskEvent, operation: str, source_id: UUID | None, result: Result | None) -> Result[DiagnosticSnapshot]",
+          "callers": [
+            "P01"
+          ],
+          "targets": [
+            "I12"
+          ],
+          "access": "APP_DIAGNOSTIC",
+          "guard": "trusted fixed UI bridge events only; no A14→A19; lifecycle P08",
+          "failure": "diagnostic fail does not change operation result",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "delete_logs",
+          "signature": "delete_logs(ids: tuple[UUID,...], confirmed: bool) -> Result[DiagnosticSnapshot]",
+          "callers": [
+            "P01"
+          ],
+          "targets": [
+            "I12"
+          ],
+          "access": "APP_DIAGNOSTIC",
+          "guard": "only log rows; unresolved issue state unchanged",
+          "failure": "reject unconfirmed / no resolution by deletion",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "I13",
+      "name": "MCP Adapter",
+      "source_contract": {
+        "id": "I13",
+        "name": "MCP Adapter",
+        "operations": "logical candidates: list_tools/invoke",
+        "dtos": "RequestContext, Result, TaskRef",
+        "guard": "OFF default; subset of implemented authorized capabilities; no arbitrary files/settings",
+        "data_families": [
+          "EVIDENCE"
+        ],
+        "approved_direct_targets": [
+          "A01",
+          "A02",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A12",
+          "A13",
+          "A14",
+          "A15",
+          "A16",
+          "A17",
+          "A18",
+          "A19"
+        ]
+      },
+      "existing_code": {
+        "status": "NOT_VERIFIED_IN_SCOPED_SOURCE_REVIEW; NO ABSENCE CLAIM"
+      },
+      "target_package": "src/dd_viewer/shared/contracts and existing backend owner package; precise file placement candidate, no legacy root backend activation",
+      "operations": [
+        {
+          "name": "list_tools",
+          "signature": "list_tools(context: RequestContext) -> Result[tuple[ToolDescriptor,...]]",
+          "callers": [],
+          "targets": [],
+          "access": "OFF_BY_DEFAULT",
+          "guard": "adapter-owned session, least privilege, list implemented authorized only",
+          "failure": "denied if OFF",
+          "disposition": "V2_PHYSICAL_DESIGN_CANDIDATE",
+          "execution": "NOT_RUN"
+        },
+        {
+          "name": "invoke",
+          "signature": "invoke(request: ToolRequest, context: RequestContext) -> Result",
+          "callers": [],
+          "targets": [],
+          "access": "OFF_BY_DEFAULT",
+          "guard": "fixed dispatch allowlist intersection with actual capability; no A09/10/11 or raw IO; no external write activated; operation-specific targets enumerated only after evidence",
+          "failure": "denied if unknown/unsupported; no fake result",
+          "disposition": "BLOCKED_UNTIL_CAPABILITY_APPROVAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    }
+  ],
+  "base_dtos": [
+    {
+      "name": "RecordRef",
+      "existing_contract": {
+        "name": "RecordRef",
+        "fields": "entity_type, record_id, data_id, source, source_id, source_mod_id?, record_revision?",
+        "guard": "exact identity; no DataID-only selection",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/models/identity.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "c5fd3908bddaacb6705f3c784aa35ce9de4f57a6",
+        "fields": "entity_type str; record_id UUID; data_id str; source SourceType; source_id UUID; source_mod_id str|None; record_revision int|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "SourceRef",
+      "existing_contract": {
+        "name": "SourceRef",
+        "fields": "source_id, source_type, root_ref, mod_id?, source_revision, status",
+        "guard": "Save separate; no arbitrary path",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/models/identity.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "c5fd3908bddaacb6705f3c784aa35ce9de4f57a6",
+        "fields": "source_id UUID; source_type SourceType; root_ref UUID; source_revision int; status SourceStatus; mod_id str|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "FileRef",
+      "existing_contract": {
+        "name": "FileRef",
+        "fields": "source_id, path, absolute_path?, file_type, source, exists?, read_status, fingerprint?",
+        "guard": "external redaction; unknown distinct",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/models/file_ref.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "55e9d12b42bfcef699a7107f68d2455614fd7c8f",
+        "fields": "path str; absolute_path str|None internal only; file_type FileType; source SourceType; exists bool|None; source_id UUID|None legacy; read_status ReadStatus|None; fingerprint Fingerprint|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "Evidence",
+      "existing_contract": {
+        "name": "Evidence",
+        "fields": "source_id, file_ref, span, raw_value, evidence_type, verification, parser_version?, confidence?",
+        "guard": "direct vs inferred; not approval",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/models/evidence.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7104ad918bef508c61483cde4983acd520a2f0aa",
+        "fields": "source_id UUID; file_ref FileRef; span str; raw_value Any; evidence_type EvidenceType; verification Verification; parser_version str|None; confidence float|None; fingerprint Fingerprint|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "Query",
+      "existing_contract": {
+        "name": "Query",
+        "fields": "scope, source_filter?, text?, filters, sort, page_request, language",
+        "guard": "unspecified != empty; scope check",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/query.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "89d0a83232a1b3f43e0dc7ebb73f70e089f31851",
+        "fields": "scope str; language str; source_filter tuple[UUID,...]|None; text str|None; filters Mapping; sort tuple[str,...]; page_request PageRequest|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "Page",
+      "existing_contract": {
+        "name": "Page",
+        "fields": "items, total?, next_cursor?, index_revision",
+        "guard": "stable sort and stale cursor",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/query.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "89d0a83232a1b3f43e0dc7ebb73f70e089f31851",
+        "fields": "items tuple[T,...]; index_revision int; total int|None; next_cursor PageCursor|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "Result<T>",
+      "existing_contract": {
+        "name": "Result<T>",
+        "fields": "status, data?, warnings, errors, evidence, verification, revision?, operation_id?",
+        "guard": "OK/PARTIAL/ERROR/CANCELLED; verification independent",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "ddef69b6704097edc4fdc7a8ae5e0794d22dd51e",
+        "fields": "status ResultStatus; data T|None; warnings/errors tuple[ErrorInfo,...]; evidence tuple[Evidence,...]; verification Verification; revision RevisionContext|None; operation_id UUID|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "RevisionContext",
+      "existing_contract": {
+        "name": "RevisionContext",
+        "fields": "source_revision?, index_revision?, record_revision?, workspace_revision?",
+        "guard": "do not substitute revisions",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/models/identity.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "c5fd3908bddaacb6705f3c784aa35ce9de4f57a6",
+        "fields": "source/index/record/workspace_revision int|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "ChangePreview",
+      "existing_contract": {
+        "name": "ChangePreview",
+        "fields": "preview_id, workspace_id, base_revision, changes, conflicts, validation, approval_scope",
+        "guard": "preview is not approval",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/context.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7498e10d11e78194b2eac92a994b258b587d425d",
+        "fields": "preview_id UUID; workspace_id UUID; base_revision int; changes/conflicts tuple; validation Verification; approval_scope str; existing A13 specialized preview not silently replaced"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "NavigationContext",
+      "existing_contract": {
+        "name": "NavigationContext",
+        "fields": "origin_route, selected_ref?, query/filter/sort/scroll, workspace/build_ref?",
+        "guard": "UI context only",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/context.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7498e10d11e78194b2eac92a994b258b587d425d",
+        "fields": "origin_route str; selected_ref RecordRef|None; query str|None; filters Mapping; sort tuple; scroll int; workspace_ref/build_ref UUID|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "TaskRef",
+      "existing_contract": {
+        "name": "TaskRef",
+        "fields": "operation_id, state, generation, revision_context",
+        "guard": "task state != result status",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "074b1017f1118e2eef8f08717854d01ce8f89fd4",
+        "fields": "operation_id UUID; state TaskState; generation int; revision_context RevisionContext"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "RequestContext",
+      "existing_contract": {
+        "name": "RequestContext",
+        "fields": "caller, capability, scope, operation_id",
+        "guard": "trusted adapter/bootstrap; no caller authority",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/context.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7498e10d11e78194b2eac92a994b258b587d425d",
+        "fields": "caller str; capability str; scope str; operation_id UUID; session_id UUID|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "TaskEvent",
+      "existing_contract": {
+        "name": "TaskEvent",
+        "fields": "sequence, state, progress?, message_key, result_ref?",
+        "guard": "result delivery, not reverse business call",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "074b1017f1118e2eef8f08717854d01ce8f89fd4",
+        "fields": "task TaskRef; sequence int; message_key str; progress float|None; result_ref UUID|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "ErrorInfo",
+      "existing_contract": {
+        "name": "ErrorInfo",
+        "fields": "code, category, severity, message_key, safe_context, source_ref?, file_ref?, record_ref?, revision?, operation_id?, retryable, cause_ref?",
+        "guard": "redacted diagnostics",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7d5b1f7def840aa848c65053ba5773a945a2697a",
+        "fields": "code ErrorCode; category ErrorCategory; severity Severity; message_key str; safe_context Mapping; source_ref/file_ref/record_ref optional; revision/operation_id optional; retryable bool; cause_ref UUID|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "ApprovalRef",
+      "existing_contract": {
+        "name": "ApprovalRef",
+        "fields": "purpose, caller/session, target, expected revision, plan hash, destination where applicable, operation",
+        "guard": "candidate binding; final recheck/replay prevention",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/context.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7498e10d11e78194b2eac92a994b258b587d425d",
+        "fields": "token str secret; purpose str; operation_id UUID; target_id UUID; expected_revision int; plan_fingerprint Fingerprint; request_context RequestContext; destination_fingerprint Fingerprint|None; overwrite_scope str|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    }
+  ],
+  "typed_request_and_result_candidates": [
+    {
+      "name": "SourceDiscoveryRequest",
+      "fields": "manual_paths tuple[Path,...]; steam_roots tuple[Path,...]; local_containers tuple[Path,...]",
+      "owner": "A01",
+      "guard": "local-only; not external DTO",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "SourceChangeRequest",
+      "fields": "source_id UUID; expected_source_revision int; expected_registry_revision int; candidate_token UUID|None; action relocate|unregister; confirmation_ref UUID",
+      "owner": "A01",
+      "guard": "no same-id rebind until separately verified",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "IndexRefreshReceipt",
+      "fields": "source_id UUID; generation int; previous_index_revision int; published_index_revision int|None; coverage str; pending bool; reason ErrorInfo|None",
+      "owner": "A04",
+      "guard": "publish only complete authorized snapshot; never claim failed publish",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DomainProjectionRequest",
+      "fields": "ref RecordRef; expected_index_revision int; language str; reference_language str|None; projection_kind str; section tuple[str,...]",
+      "owner": "A06",
+      "guard": "scope/operation support gate and record revision required",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DomainProjection",
+      "fields": "ref RecordRef; revision RevisionContext; sections tuple[ProjectionSection,...]; support tuple[SupportDecision,...]; evidence tuple[Evidence,...]",
+      "owner": "A06",
+      "guard": "unknown field remains raw; no calculated unsupported value",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ProjectionSection",
+      "fields": "key str; records tuple[RecordSnapshot,...]; evidence tuple[Evidence,...]; coverage str; status str",
+      "owner": "A06",
+      "guard": "read-only; no direct edit authority",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ResourceRequest",
+      "fields": "owner RecordRef; files tuple[FileRef,...]; expected_index_revision int; action str|None; skin str|None; role str; preview_only bool",
+      "owner": "A12",
+      "guard": "exact resource refs, rights and supported format",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "FavoriteChange",
+      "fields": "target FavoriteTarget|Pin; action add|remove|pin|unpin",
+      "owner": "A10",
+      "guard": "no source writes",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "UserCollectionChange",
+      "fields": "kind str; collection_id UUID; expected_revision int; payload typed collection change; action str",
+      "owner": "A11",
+      "guard": "type allowlist, no generic arbitrary path",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "UserCollectionSnapshot",
+      "fields": "kind str; collection_id UUID; revision int; items tuple[typed collection item,...]; fingerprint Fingerprint",
+      "owner": "A11",
+      "guard": "app data authority not game authority",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "AcquisitionRequest",
+      "fields": "workspace_id UUID; source_files tuple[FileRef,...]; target_relpaths tuple[str,...]; expected_base WorkspaceRef|None; expected_generation int; conflict_policy skip|explicit_replace",
+      "owner": "A13",
+      "guard": "explicit trusted source authority",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "EditIntent",
+      "fields": "workspace_id UUID; expected_base WorkspaceRef|None; expected_generation int; draft_fingerprint Fingerprint; edits tuple[TokenEdit|verified typed edit,...]; owner_ref RecordRef|None",
+      "owner": "A13",
+      "guard": "typed operation allowlist; unknown preserved",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ApprovalStatus",
+      "fields": "preview_id UUID; state pending|issued|denied|stale; reason ErrorInfo|None",
+      "owner": "A13",
+      "guard": "never expose opaque grant; DTO alone not authorization",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "CommitRequest",
+      "fields": "workspace_id UUID; expected_base WorkspaceRef|None; expected_generation int; draft_fingerprint Fingerprint; expected_index_revision int; ruleset_version str",
+      "owner": "A13",
+      "guard": "trusted local confirmation, no approval from caller fields",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "CommittedWorkspaceEntry",
+      "fields": "ref WorkspaceRef; manifest_fingerprint Fingerprint; transaction_id UUID; journal_state str",
+      "owner": "A13/I08",
+      "guard": "verified current pointer/journal only",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "RecoveryRequest",
+      "fields": "workspace_id UUID; expected_base WorkspaceRef|None; draft_fingerprint Fingerprint; recovery_id UUID|None; backup_ref WorkspaceRef|None; action restore|delete",
+      "owner": "A13",
+      "guard": "exactly one source for restore; explicit confirmation",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "RecoveryTick",
+      "fields": "workspace_id UUID; expected_generation int; monotonic_now float; created_at datetime; policy AutosavePolicy",
+      "owner": "A13",
+      "guard": "trusted local scheduler, not unattended edit/apply",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "TranslationChangeRequest",
+      "fields": "entry_ref LocalizationEntryRef; proposed_text str; expected_workspace WorkspaceRef|None; expected_generation int; protected_token_fingerprint Fingerprint; reference_versions tuple[str,...]",
+      "owner": "A07/A13",
+      "guard": "exact occurrence and verified hash mapping only",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "LocalizationEntryRef",
+      "fields": "source_id UUID; file_ref FileRef; language str; raw_key str|None; hash_value str|None; occurrence int; string_index int|None; entry_fingerprint Fingerprint; format_version str",
+      "owner": "A07",
+      "guard": "at least verified key or raw hash; index position not identity",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ModSummary",
+      "fields": "source_ref SourceRef; metadata Mapping[str, typed observed value]; observation_status str; evidence tuple[Evidence,...]",
+      "owner": "A15",
+      "guard": "no actual activation inferred",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ModComparisonRequest",
+      "fields": "left/right tuple[SourceRef,...]; expected_index_revision int; selected_types tuple[str,...]; profile_ref UUID|None",
+      "owner": "A15",
+      "guard": "independent snapshot/order context",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ModComparison",
+      "fields": "scope_fingerprint Fingerprint; revision RevisionContext; changes tuple[DiffEntry,...]; evidence tuple[Evidence,...]; completeness str",
+      "owner": "A15",
+      "guard": "same-ID candidate, no override winner without proof",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DiffEntry",
+      "fields": "left_ref RecordRef|FileRef|None; right_ref RecordRef|FileRef|None; kind str; evidence tuple[Evidence,...]; support_status str",
+      "owner": "A15",
+      "guard": "absent not automatically removed in partial coverage",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "LoadPlanRequest",
+      "fields": "profile_id UUID; expected_profile_revision int; candidate_sources tuple[SourceRef,...]; constraints tuple[typed constraint,...]",
+      "owner": "A15",
+      "guard": "internal plan only",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "LoadPlan",
+      "fields": "profile_id UUID; revision int; ordered_sources tuple[SourceRef,...]; unresolved tuple[str,...]; evidence tuple[Evidence,...]",
+      "owner": "A15",
+      "guard": "configured order != observed game order",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "CompositionRequest",
+      "fields": "input_refs tuple[WorkspaceRef,...]; target_workspace_id UUID|None; selections tuple[typed included refs,...]; operation compose|merge|split|patch",
+      "owner": "A16",
+      "guard": "merge/split new Workspace; all inputs committed",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "Composition",
+      "fields": "input_refs tuple[WorkspaceRef,...]; selected_members tuple[RecordRef|FileRef,...]; scope_fingerprint Fingerprint; validation ValidationReport|None",
+      "owner": "A16",
+      "guard": "immutable read projection not writer",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "CompositionPreview",
+      "fields": "preview_id UUID; composition Composition; change_preview ChangePreview|None; missing_dependencies tuple[typed issue,...]",
+      "owner": "A16",
+      "guard": "A13 owns approval and edit",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "PackageRequest",
+      "fields": "workspace_ref WorkspaceRef; manifest_fingerprint Fingerprint; destination_ref UUID; template_or_format_version str; expected_index_revision int; ruleset_version str",
+      "owner": "A17",
+      "guard": "local authorized destination; no install path",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "PackagePreview",
+      "fields": "preview_id UUID; request_fingerprint Fingerprint; validation ValidationReport; conflicts tuple[typed conflict,...]; destination_fingerprint Fingerprint",
+      "owner": "A17",
+      "guard": "preview no authority",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExportReceipt",
+      "fields": "operation_id UUID; workspace_ref WorkspaceRef; manifest_fingerprint Fingerprint; output_ref UUID|None; output_fingerprint Fingerprint|None; outcome str; game_recognition str",
+      "owner": "A17",
+      "guard": "actual game recognition independent",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DocumentProjection",
+      "fields": "producer A06; ref RecordRef; revision RevisionContext; content tuple[ProjectionSection,...]; fingerprint Fingerprint; evidence tuple[Evidence,...]",
+      "owner": "A06",
+      "guard": "internal trusted result; mutable UI input untrusted",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DocumentPreview",
+      "fields": "preview_id UUID; request_fingerprint Fingerprint; format str; destination_fingerprint Fingerprint; warnings tuple[ErrorInfo,...]",
+      "owner": "A18",
+      "guard": "format support and exact template revision",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DocumentReceipt",
+      "fields": "operation_id UUID; input_fingerprint Fingerprint; format str; output_ref UUID|None; output_fingerprint Fingerprint|None; reopened bool; outcome str",
+      "owner": "A18",
+      "guard": "no game output claim",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "SearchSuggestion",
+      "fields": "ref RecordRef; label str; match_field str",
+      "owner": "A05",
+      "guard": "authorized scope exact ref",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalManagerRequest",
+      "fields": "profile_ref UUID; operation str; expected_snapshot_fingerprint Fingerprint; proposed_plan LoadPlan|None",
+      "owner": "P05 held",
+      "guard": "shape reservation only, no direct writer",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalManagerReceipt",
+      "fields": "operation_id UUID; before/after_fingerprint Fingerprint|None; outcome str; readback_verified bool",
+      "owner": "P05 held",
+      "guard": "no runtime binding before adapter review",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ToolRequest",
+      "fields": "tool_id str; args validated typed operation payload; session_id UUID",
+      "owner": "I13",
+      "guard": "adapter derives authority, not supplied permission",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ToolDescriptor",
+      "fields": "tool_id str; capability str; input_schema str; description_key str",
+      "owner": "I13",
+      "guard": "registered implemented permitted subset only",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    }
+  ],
+  "prior_extension_candidates": [
+    {
+      "name": "ReportDataset/ExportDataset",
+      "family": "REPORT/OUTPUT",
+      "fields": "trusted result reference, exact scope, source/index/record/workspace revisions, ruleset/metric unit/denom/coverage, value kind/status, evidence, analysis time, template revision",
+      "guard": "Report logical owner and transport TBD; A18 consumer, no new authority",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA",
+      "disposition": "HELD_P04_PRODUCER_TRANSPORT_REVIEW",
+      "fields_typed": "trusted result reference, exact scope, source/index/record/workspace revisions, ruleset/metric unit/denom/coverage, value kind/status, evidence, analysis time, template revision",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "SaveSnapshot/EntityInstanceRef",
+      "family": "SAVE",
+      "fields": "profile/campaign verified identity, file set fingerprint, observed time/coverage, GUID/class separate, read status and evidence",
+      "guard": "physical intake path/decoder TBD; S01 RO only",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA",
+      "disposition": "HELD_P04_PRODUCER_TRANSPORT_REVIEW",
+      "fields_typed": "profile/campaign verified identity, file set fingerprint, observed time/coverage, GUID/class separate, read status and evidence",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "MetricValue/ComparisonResult",
+      "family": "REPORT/ANALYSIS",
+      "fields": "value/state/unit/denom/definition/scope/ruleset/evidence; per-metric comparability and reason",
+      "guard": "candidate, no fake 0 or arithmetic on incompatible values",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA",
+      "disposition": "HELD_P04_PRODUCER_TRANSPORT_REVIEW",
+      "fields_typed": "value/state/unit/denom/definition/scope/ruleset/evidence; per-metric comparability and reason",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "ChallengeRule/Evaluation",
+      "family": "REPORT/RULE",
+      "fields": "version/source/variant/applicability/scope, current/whole period, evidence, result and independent goal status",
+      "guard": "declarative only, unsupported rule UNKNOWN; no default adopted",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA",
+      "disposition": "HELD_P04_PRODUCER_TRANSPORT_REVIEW",
+      "fields_typed": "version/source/variant/applicability/scope, current/whole period, evidence, result and independent goal status",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "DomainLayout/ResourceSet",
+      "family": "RESOURCE/CREATIVE",
+      "fields": "exact resource/owner, observed unit/frame/order/slot, view transform separate, supported preview/rights",
+      "guard": "P03 preview separate, no engine claim",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA",
+      "disposition": "V2_PHYSICAL_SHAPE_CANDIDATE",
+      "fields_typed": "owner RecordRef; files tuple[FileRef,...]; observed_elements tuple[typed element,...]; layout_units str|None; view_transform separate; support tuple[SupportDecision,...]",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "ToolResultRef",
+      "family": "REPORT/OUTPUT",
+      "fields": "producer result ID/revision/fingerprint/scope/evidence/verification, trusted adapter provenance; no mutable UI payload trust",
+      "guard": "physical provenance mechanism TBD, no new edge",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA",
+      "disposition": "HELD_P04_PRODUCER_TRANSPORT_REVIEW",
+      "fields_typed": "producer result ID/revision/fingerprint/scope/evidence/verification, trusted adapter provenance; no mutable UI payload trust",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "DocumentRequest/TemplateRef",
+      "family": "OUTPUT",
+      "fields": "dataset ref/hash, format/language/selection/fields/template version, destination/overwrite approval, rights and mandatory evidence",
+      "guard": "I10 staging and reopen; actual physical schema TBD",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA",
+      "disposition": "V2_PHYSICAL_SHAPE_CANDIDATE",
+      "fields_typed": "dataset_ref UUID; dataset_fingerprint Fingerprint; format PPTX|XLSX|DOCX|TXT; language str; selected_fields tuple[str,...]; template_id UUID; template_revision int; destination_ref UUID; overwrite_scope str|None",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "SupportDecision",
+      "family": "EVIDENCE/RULE",
+      "fields": "operation, exact target/version, support vs execution/verification, reason, required evidence, gate",
+      "guard": "capability denial before change; logical not new enum",
+      "status": "DESIGN_CANDIDATE_NOT_PHYSICAL_SCHEMA",
+      "disposition": "V2_PHYSICAL_SHAPE_CANDIDATE",
+      "fields_typed": "operation str; target_ref RecordRef|FileRef; version str; support_status str; verification Verification; reason str|None; evidence tuple[Evidence,...]; required_gate str|None",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "common_contract_rules": [
+    "Every port name/signature is a target design shape, not an assertion actual Python signature exists. Reuse actual methods behind a typed adapter if incompatible; preserve V1 call sites. Method/DTO refinements subject to P03 final contract review.",
+    "Result uses existing OK/PARTIAL/ERROR/CANCELLED only, independent Verification. Missing/unknown/unsupported/domain support in typed payload or existing ErrorInfo; no new enum asserted. UUID serialized canonical text, revision integer>=0 (bool rejected), tuples serialized ordered arrays; bytes internal only; raw unknown fields preserve order and original value. No caller-supplied context can grant authority.",
+    "Existing classes not fully reproduced: ScanReport/ParseResult/SourceScope/FileEntry/RecordSnapshot/ViewerDetail/LocalizedValue/LocalizationSnapshot/RelatedItem/FavoriteTarget/Pin/WorkspaceRef/WorkspaceStatus/WorkspaceSnapshot/ValidationContext/ValidationReport/CommitReceipt/RestorePreview/AutosaveResult/DiagnosticSnapshot and nested typed variant payloads require exact existing field verification or local definitions before Tasks; names are design symbols, not promised implementation. CancelCheck = Callable[[], bool].",
+    "Operations with empty caller list are internal fixed dispatch or held adapter; never expose public arbitrary method invocation. Targets lists are allowed call responsibilities, not necessarily all taken on one invocation. No I13 dynamic edge activation. A05→A07 maximum only, not planned active. A15 external manager P05 and A18 non-A06 P04 remain disabled.",
+    "A07 reference collection access via P02→A11 independent immutable inputs; no A07→A11. A15 plan save via P02→A11 independently. No A15→A16, A17→A13, A14→A19, A18→A15/A16/A07/A11 or I13→A09/A10/A11. No new graph edge."
+  ],
+  "topological_order": [
+    "P01",
+    "P02",
+    "I13",
+    "X01",
+    "P03",
+    "A09",
+    "A10",
+    "A01",
+    "A05",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "I01",
+    "A11",
+    "I09",
+    "A06",
+    "I10",
+    "I11",
+    "A08",
+    "A12",
+    "A07",
+    "A13",
+    "A14",
+    "A04",
+    "D03",
+    "I08",
+    "A02",
+    "A03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I02",
+    "I12",
+    "D02",
+    "I03",
+    "D01",
+    "S01"
+  ],
+  "operation_pair_union": [
+    "A01>A11",
+    "A01>I01",
+    "A02>I02",
+    "A02>I12",
+    "A03>I03",
+    "A04>A02",
+    "A04>A03",
+    "A04>I04",
+    "A04>I05",
+    "A04>I06",
+    "A04>I07",
+    "A04>I12",
+    "A05>A04",
+    "A06>A04",
+    "A06>A07",
+    "A06>A08",
+    "A06>A12",
+    "A06>D03",
+    "A07>A13",
+    "A07>I05",
+    "A07>I06",
+    "A08>D02",
+    "A08>I05",
+    "A10>I11",
+    "A11>I11",
+    "A12>D03",
+    "A12>I07",
+    "A13>A04",
+    "A13>A14",
+    "A13>I08",
+    "A14>D03",
+    "A14>I05",
+    "A14>I08",
+    "A15>A04",
+    "A15>A08",
+    "A16>A08",
+    "A16>A13",
+    "A16>A14",
+    "A17>A14",
+    "A17>I08",
+    "A17>I09",
+    "A18>A06",
+    "A18>I10",
+    "A19>I12",
+    "P01>A01",
+    "P01>A02",
+    "P01>A05",
+    "P01>A09",
+    "P01>A10",
+    "P01>A11",
+    "P01>A19",
+    "P02>A05",
+    "P02>A06",
+    "P02>A07",
+    "P02>A08",
+    "P02>A09",
+    "P02>A10",
+    "P02>A11",
+    "P02>A12",
+    "P02>A13",
+    "P02>A14",
+    "P02>A15",
+    "P02>A16",
+    "P02>A17",
+    "P02>A18",
+    "P03>A12"
+  ],
+  "trace_handoff": "P02 93 and inherited 717 exact rows preserve existing AC/TV. Endpoint-level mandatory trace and per-operation fixtures refined with storage/DI register and P04/P05; no new feature/requirement."
+}

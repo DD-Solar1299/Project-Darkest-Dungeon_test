@@ -1,0 +1,182 @@
+{
+  "document_id": "P03-V2-PHYSICAL-CONTRACT-REVIEW-AND-HANDOFF",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "SCOPED_PHYSICAL_CONTRACT_DRAFT_COMPLETE / STRUCTURAL_CHECK_PASS / P03_PARTIAL_PENDING_FINAL_INTERFACE_AND_BINDING_REVIEW / TASKS_NOT_AUTHORIZED",
+  "scope": "Design only, existing architecture and actual V1 code preserved. Storage correction supersedes only proposed DDL CHECK and retirement/rebuild publication rules from P03 storage v0.1.",
+  "pins": [
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-API-DTO-CONTRACT_v0.1.json",
+      "ref": "bcfd99ff294c2d8c84593b0597deb798ab5468ca",
+      "blob": "fe9318fd30332acc242af78923c8cdcc5c59e480"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-STORAGE-AND-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "f514befd3cc7cd0afbc6ecb419301c92abc53e3a",
+      "blob": "506f81861315f2d2f851e2fa4339e1e12c93ed06"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-DI-DISPATCH-TRACE-CONTRACT_v0.1.json",
+      "ref": "5417981c69d8b6156e69a6dc870baab14b1ef38d",
+      "blob": "77935ad3e8e26334b1f5bea8eea0de39b18a3738"
+    },
+    {
+      "path": "docs/architecture/MP12-V2-V3-P02-HANDOFF-RECONCILIATION_v0.1.json",
+      "ref": "3ef986e022713d1bbf588b066811bed28eeaeec6",
+      "blob": "eb09020fdfce989a0a5f3fa0c88a3bf7d0b79862"
+    }
+  ],
+  "code_pin": {
+    "path": "src/dd_viewer/backend/index/store.py",
+    "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+    "blob": "dbc38d76a254e9a4b13181a5401e7656c4bd48fd"
+  },
+  "checks": {
+    "api": {
+      "modules": 40,
+      "edges": 97,
+      "topological_visited": 40,
+      "services": 20,
+      "observed_code_services": 15,
+      "operation_contracts": 61,
+      "planned_operation_pair_union": 66,
+      "invalid_pairs": [],
+      "base_dto": 15,
+      "additional_typed_shapes": 39,
+      "existing_extension_candidates": 8,
+      "held_operations": 3,
+      "new_edges": 0,
+      "new_official_ids": 0,
+      "product_tests": 0
+    },
+    "storage": {
+      "existing_tables": 11,
+      "proposed_tables": 4,
+      "existing_tables_preserved": true,
+      "families": 22,
+      "unique_families": 22,
+      "workspace_entries": 9,
+      "workspace_failure_cases": 9,
+      "app_collections": 7,
+      "actual_disk_writes": 0,
+      "product_tests": 0,
+      "new_edges": 0
+    },
+    "di": {
+      "nodes": 40,
+      "unmapped_nodes": [],
+      "services": 20,
+      "existing_read_operation_members": 15,
+      "design_dispatch_intents": 34,
+      "missing_dispatch_operation": [],
+      "typed_variant_boundaries": 11,
+      "registered_trace_rows": 93,
+      "master_revision_mismatch": [],
+      "port_outside_master_allocation": [],
+      "held_report_rows": 26,
+      "fixture_groups": 10,
+      "new_edges": 0,
+      "product_tests": 0,
+      "new_tasks": 0
+    },
+    "all_design_reference_errors": 0,
+    "synthetic_sqlite_design_checks": {
+      "engine": "SQLite 3.46.1",
+      "environment": "local isolated :memory: Python sqlite3; manually transcribed pinned existing DDL + corrected candidate DDL, not actual product execution or byte-for-byte repository script",
+      "total": 9,
+      "passed": 9,
+      "assertions": [
+        "15 tables compile",
+        "source publication foreign key rejects unknown source",
+        "known entry rejects unresolved mapping",
+        "known entry rejects absent raw key/hash",
+        "unresolved hash raw observation remains separate",
+        "localization child cascade",
+        "retirement preserves identity",
+        "publication removed on retirement",
+        "integrity_check and foreign_key_check clean"
+      ],
+      "product_tests": 0
+    }
+  },
+  "storage_delta_correction": {
+    "previous": "Known-key metadata allowed VERIFIED, UNRESOLVED, AMBIGUOUS, UNKNOWN, inconsistent with separate unresolved storage.",
+    "replacement": "Known-key localization_occurrence_meta.mapping_status must equal VERIFIED; unresolved/ambiguous/unknown/unsupported raw observations reside only in unresolved_localization_observation. No fabricated entry key.",
+    "corrected_proposed_sql": "-- P03 design-only delta. Run only on a new, verified copy of the I05 database.\n-- Install the existing V1 DDL first for a fresh database; do not run against live V1.\nCREATE TABLE storage_meta (\n  singleton INTEGER PRIMARY KEY CHECK(singleton=1),\n  schema_version INTEGER NOT NULL CHECK(schema_version>=1),\n  identity_epoch TEXT NOT NULL,\n  parser_version TEXT NOT NULL,\n  normalization_version TEXT NOT NULL,\n  application_version TEXT NOT NULL\n);\nCREATE TABLE source_publication (\n  source_id TEXT PRIMARY KEY REFERENCES source_state(source_id),\n  published_generation INTEGER NOT NULL CHECK(published_generation>=0),\n  published_source_revision INTEGER NOT NULL CHECK(published_source_revision>=0),\n  published_index_revision INTEGER NOT NULL CHECK(published_index_revision>=0),\n  coverage TEXT NOT NULL CHECK(coverage IN ('COMPLETE','PARTIAL','UNKNOWN')),\n  manifest_fingerprint TEXT NOT NULL,\n  parser_version TEXT NOT NULL,\n  normalization_version TEXT NOT NULL,\n  observed_at_utc TEXT NOT NULL\n);\nCREATE TABLE localization_occurrence_meta (\n  source_id TEXT NOT NULL,\n  path TEXT NOT NULL,\n  language TEXT NOT NULL,\n  entry_key TEXT NOT NULL,\n  occurrence INTEGER NOT NULL CHECK(occurrence>=0),\n  raw_key TEXT,\n  raw_hash TEXT,\n  string_index INTEGER CHECK(string_index IS NULL OR string_index>=0),\n  raw_flags BLOB,\n  entry_fingerprint TEXT NOT NULL,\n  mapping_status TEXT NOT NULL CHECK(mapping_status = 'VERIFIED'),\n  format_version TEXT,\n  PRIMARY KEY(source_id,path,language,entry_key,occurrence),\n  FOREIGN KEY(source_id,path,language,entry_key,occurrence)\n    REFERENCES localization_entries(source_id,path,language,entry_key,occurrence) ON DELETE CASCADE,\n  CHECK(raw_key IS NOT NULL OR raw_hash IS NOT NULL)\n);\nCREATE TABLE unresolved_localization_observation (\n  source_id TEXT NOT NULL,\n  path TEXT NOT NULL,\n  observation_ordinal INTEGER NOT NULL CHECK(observation_ordinal>=0),\n  language_raw TEXT,\n  raw_hash TEXT,\n  raw_flags BLOB,\n  raw_span TEXT NOT NULL,\n  raw_value BLOB,\n  observation_fingerprint TEXT NOT NULL,\n  mapping_status TEXT NOT NULL CHECK(mapping_status IN ('UNRESOLVED','AMBIGUOUS','UNKNOWN','UNSUPPORTED')),\n  PRIMARY KEY(source_id,path,observation_ordinal),\n  FOREIGN KEY(source_id,path) REFERENCES localization_files(source_id,path) ON DELETE CASCADE\n);\nCREATE INDEX loc_occurrence_hash_lookup ON localization_occurrence_meta(source_id,language,raw_hash);\nCREATE INDEX unresolved_loc_hash_lookup ON unresolved_localization_observation(source_id,raw_hash);\n",
+    "publication_lifecycle": [
+      "Within successful I05 publish transaction upsert source_publication matching exact source_state/generation, manifest fingerprint and new index revision.",
+      "prepare/abort keeps last valid publication when prior records remain, but stale/pending status explicit; cannot present old publication as current ready state.",
+      "retire/reconcile_retired deletes source_publication in same transaction as derived records/files, preserves identity_map and retired_sources; clear_derived removes all publication rows, marks source_state stale, increments index revision. New migration must not treat historical publication as active.",
+      "Initialize storage_meta singleton only with verified schema/version/identity epoch and actual parser/normalization/app versions. Do not invent values from document revision."
+    ],
+    "actual_store_unchanged": true
+  },
+  "handoff": [
+    {
+      "id": "P02",
+      "state": "PARTIAL",
+      "detail": "93 registered rows exact revision and logical operation candidates added; 717 V1 prior exact references preserved; residual direct AC/TV/semantic authority not certified."
+    },
+    {
+      "id": "P03",
+      "state": "PARTIAL",
+      "detail": "61 target port contracts, 15 observed base DTO +39 proposed typed shapes +8 earlier candidates, 11 existing SQLite tables +4 proposed, 22 data families, 40 node placements/20 DI bindings/34 design dispatch intents/8 event lifecycle steps; scoped design structural review complete. Outstanding: typed nested field definitions, exact actual adapter binding/AST/DI/dispatch and persistent schema/migration implementation, P04/P05/P09 interface integration and exact authority per consuming operation. 9 synthetic SQL checks not actual product evidence."
+    },
+    {
+      "id": "P04",
+      "state": "NEXT",
+      "detail": "Report/Save producer owner and trusted non-A06 dataset transport; RPT 26 held, no new direct edge without approval."
+    },
+    {
+      "id": "P05",
+      "state": "OPEN",
+      "detail": "Official manager external settings interface/authority, safe apply/readback/rollback."
+    },
+    {
+      "id": "P06",
+      "state": "PARTIAL",
+      "detail": "V3 prior logical contracts and actual dependencies; use P03 design references only, not product capability."
+    },
+    {
+      "id": "P07",
+      "state": "OPEN",
+      "detail": "Addon isolation/permission."
+    },
+    {
+      "id": "P08",
+      "state": "OPEN",
+      "detail": "Error lifecycle, safe diagnostics, resolution by evidence."
+    },
+    {
+      "id": "P09",
+      "state": "OPEN",
+      "detail": "Actual route IDs/screen wiring, migration and UI design."
+    }
+  ],
+  "master_handoff_refs": [
+    "H05",
+    "H06",
+    "H08",
+    "H09",
+    "H10",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "H26",
+    "H27",
+    "H28",
+    "H29",
+    "H30",
+    "H31",
+    "H32",
+    "H34"
+  ],
+  "guards": [
+    "No new architecture edges, formal IDs or Tasks; no V1 code/main/other version Plan/actual Save/workspace/manager/game effects or automation changes.",
+    "P03 candidate API names, SQL fields/storage path and transaction checkpoints are AI design choices, not user-approved new product scope, not claims of implementation. Existing V1 APIs and approved requirements take precedence; no migration until actual supported adapters and evidence.",
+    "Full Tasks NO-GO remains; Plan continues P04/P05 and integrated interface review, no approval to begin implementation."
+  ]
+}

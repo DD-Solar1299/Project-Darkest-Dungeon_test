@@ -1,0 +1,1401 @@
+{
+  "document_id": "P06-V3-PHYSICAL-CONTRACT-AND-PREREQUISITE-REVIEW",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "SCOPED_V3_PHYSICAL_DESIGN_CANDIDATES / ACTUAL_PREREQUISITES_OPEN / FULL_TASKS_NO_GO",
+  "scope": "13 domain target ports/typed envelopes, not final field-level API, DB DDL, DI or formal individual AC/TV approval. No actual code, new official IDs or edges.",
+  "pins": [
+    {
+      "path": "docs/architecture/V3-DETAIL-PHYSICAL-RECONCILIATION-AND-ENTRY-GATE_v0.1.json",
+      "ref": "97fdcf42b14420bbcc82c8d9bbc964313bec8a3a",
+      "blob": "8e66edf9b3339f8f36d72a54df76723e8e6a1472"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-ENTRY-EVIDENCE-DELTA_v0.1.json",
+      "ref": "97fdcf42b14420bbcc82c8d9bbc964313bec8a3a",
+      "blob": "349261858666d19ab04d4621f1a662e5d8137010"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-API-DTO-CONTRACT_v0.1.json",
+      "ref": "b949e54d364da060d08c1205ee34cadba4507674",
+      "blob": "fe9318fd30332acc242af78923c8cdcc5c59e480"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-STORAGE-AND-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "b949e54d364da060d08c1205ee34cadba4507674",
+      "blob": "506f81861315f2d2f851e2fa4339e1e12c93ed06"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-DI-DISPATCH-TRACE-CONTRACT_v0.1.json",
+      "ref": "b949e54d364da060d08c1205ee34cadba4507674",
+      "blob": "77935ad3e8e26334b1f5bea8eea0de39b18a3738"
+    },
+    {
+      "path": "docs/architecture/P04-V2-SAVE-REPORT-OWNERSHIP-AND-TRUST-CONTRACT_v0.1.json",
+      "ref": "b949e54d364da060d08c1205ee34cadba4507674",
+      "blob": "f150c4463eed9051e0098bb219a61261ff84b61a"
+    },
+    {
+      "path": "docs/architecture/P05-V2-EXTERNAL-MANAGER-ADAPTER-PHYSICAL-CONTRACT_v0.1.json",
+      "ref": "b949e54d364da060d08c1205ee34cadba4507674",
+      "blob": "e1cf1e2729b543e223da3e3a29f4c594389717c7"
+    },
+    {
+      "path": "docs/architecture/MP12-V2-V3-P02-HANDOFF-RECONCILIATION_v0.1.json",
+      "ref": "b949e54d364da060d08c1205ee34cadba4507674",
+      "blob": "eb09020fdfce989a0a5f3fa0c88a3bf7d0b79862"
+    }
+  ],
+  "baseline": {
+    "req": 265,
+    "ac": 365,
+    "tv": 141,
+    "reference_occurrences": 433,
+    "reference_dispositions": "unchanged; no equivalence or hard dependency from label",
+    "nav": "10/55 current; 10/57 historical; 6 EXT within NAV",
+    "deferred": "V3-PH-TV15"
+  },
+  "v1_evidence": {
+    "main": "86b22015cde05977e89dda5566112596d364541d",
+    "pr61": {
+      "merged": true,
+      "merge": "294dc6c66cf11ffc58533fd169bd618315ee3663"
+    },
+    "pr62": {
+      "merged": true,
+      "head": "c54a1697647951ab7e4439a7db730e0a1918cdde",
+      "merge": "86b22015cde05977e89dda5566112596d364541d",
+      "ci_run": 48110706299,
+      "ci_number": 105,
+      "job": 147634625253,
+      "conclusion": "success",
+      "log_excerpt": [
+        "2026-12-08T16:49:37.5838846Z HEAD is now at 182e2f5 Merge c54a1697647951ab7e4439a7db730e0a1918cdde into 294dc6c66cf11ffc58533fd169bd618315ee3663\r",
+        "2026-12-08T16:50:43.4593194Z 389 passed in 26.87s\r"
+      ],
+      "test_count": 389,
+      "count_basis": "main commit message and matching CI log if present"
+    },
+    "limits": "T05-05 partial; HS19/20 actual stage/export/backup/restore/game acceptance blocked; T06–08 completion not established; aggregate CI not individual V3 test evidence",
+    "prior_delta": {
+      "main": {
+        "sha": "9a57fcb09c2f3ed4686e4385de9d118d2732d7da",
+        "comparison": "identical to previous reviewed pin, zero ahead/behind"
+      },
+      "pr": {
+        "number": 59,
+        "head": "737692d05d8d16041ae64d53293a2d44f0c4df22",
+        "base": "9a57fcb09c2f3ed4686e4385de9d118d2732d7da",
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "ci_run": 48089393375,
+        "ci_number": 92,
+        "job": 147558553876,
+        "ci": "SUCCESS",
+        "checkout": "dc88fd4 Merge 737692d05d8d16041ae64d53293a2d44f0c4df22 into 9a57fcb09c2f3ed4686e4385de9d118d2732d7da",
+        "tests": 340,
+        "seconds": 26.2,
+        "previous_noted_ci": 337,
+        "delta": 3,
+        "steps": "dependency/import, compile, tests, Qt smoke, wheel build and installed wheel SUCCESS",
+        "limit": "Aggregate CI log at PR merge ref, no individual test run output or main merge, V1 T05-05 partial; not V3 product acceptance"
+      },
+      "v2": "No change; 10/10 logical closed, full Tasks NO-GO, limited candidates not authorized",
+      "tech": "No new published evidence; automation latest_result null; retain A01~06 and 7 risks/RIGHTS"
+    }
+  },
+  "v2_evidence": {
+    "plan": "logical complete, Tasks NO-GO",
+    "p03": {
+      "checks": {
+        "modules": 40,
+        "edges": 97,
+        "topological_visited": 40,
+        "services": 20,
+        "observed_code_services": 15,
+        "operation_contracts": 61,
+        "planned_operation_pair_union": 66,
+        "invalid_pairs": [],
+        "base_dto": 15,
+        "additional_typed_shapes": 39,
+        "existing_extension_candidates": 8,
+        "held_operations": 3,
+        "new_edges": 0,
+        "new_official_ids": 0,
+        "product_tests": 0
+      },
+      "storage_checks": {
+        "existing_tables": 11,
+        "proposed_tables": 4,
+        "existing_tables_preserved": true,
+        "families": 22,
+        "unique_families": 22,
+        "workspace_entries": 9,
+        "workspace_failure_cases": 9,
+        "app_collections": 7,
+        "actual_disk_writes": 0,
+        "product_tests": 0,
+        "new_edges": 0
+      },
+      "dispatch_checks": {
+        "nodes": 40,
+        "unmapped_nodes": [],
+        "services": 20,
+        "existing_read_operation_members": 15,
+        "design_dispatch_intents": 34,
+        "missing_dispatch_operation": [],
+        "typed_variant_boundaries": 11,
+        "registered_trace_rows": 93,
+        "master_revision_mismatch": [],
+        "port_outside_master_allocation": [],
+        "held_report_rows": 26,
+        "fixture_groups": 10,
+        "new_edges": 0,
+        "product_tests": 0,
+        "new_tasks": 0
+      }
+    },
+    "p04": {
+      "checks": {
+        "nodes": 40,
+        "allowed_edges": 97,
+        "services": 20,
+        "flows": 8,
+        "unique_flow_pairs": 29,
+        "invalid_pairs": [],
+        "dtos": 31,
+        "ports": 13,
+        "existing_rpt_rows": 26,
+        "exact_req": 26,
+        "exact_ac": 26,
+        "new_nodes": 0,
+        "new_edges": 0,
+        "new_formal_ids": 0,
+        "actual_save_reads": 0,
+        "product_tests": 0
+      },
+      "decision": {
+        "save": "A04 restricted manual observation path, A02/I02 manifest, A03/I03 decoder, I04 normalization; A06 orchestration/projection, no I05 ingestion or A01 ordinary registration",
+        "report": "A06 internal report module/port, D03 pure supported rules; reuse producer outputs, no separate ReportService",
+        "transport": "I12 fixed trusted dispatcher sealed result registry with internal injection, not runtime reverse call or hidden graph permission",
+        "presets": "A11/I11 app-owned typed versioned preset. Explicit local file exchange RPT26 separate; limited external destination writer role must be reviewed/approved before binding, no new actual authority",
+        "document": "A18/I10 single writer for four formats; A18→A06 direct viewer path; non-A06 and report via verified injected snapshot",
+        "storage": "Save observation and result registry session memory only; user preset persistent I11 candidate; no new I05 schema, no Save corpus DB or automatic snapshots",
+        "approval": "AI-selected scoped target contract under user's P04 request; Master responsibility overlay and actual effect/capability require integrated Plan review, no change to approved V1 contracts"
+      }
+    },
+    "p05": {
+      "checks": {
+        "nodes": 40,
+        "edges": 97,
+        "services": 20,
+        "flows": 8,
+        "unique_pairs": 17,
+        "invalid_pairs": [],
+        "source_labels": 20,
+        "exact_source_labels": 20,
+        "mint": 11,
+        "mod": 5,
+        "adv": 4,
+        "ports": 15,
+        "adapter_ports": 7,
+        "dto": 24,
+        "transaction_states": 13,
+        "unknown_port_refs": [],
+        "new_edges": 0,
+        "new_formal_ids": 0,
+        "actual_manager_runs": 0,
+        "actual_external_writes": 0,
+        "product_tests": 0
+      },
+      "decision": {
+        "chosen": "A11/I11 restricted settings adapter overlay, separate from existing app-owned preference store; A15 pure compare/plan via independent P02 and I12 trusted inputs; preserve 40/97",
+        "alternatives": [
+          [
+            "A15 direct adapter",
+            "would add unapproved direct edge or hidden I/O; reject"
+          ],
+          [
+            "A13 Workspace writer reused for manager config",
+            "would confuse external target with Workspace and violate authority boundary; reject"
+          ],
+          [
+            "new service/node",
+            "requires Master architecture change not authorized; unnecessary for candidate"
+          ],
+          [
+            "I11 scoped external adapter",
+            "selected design only; existing I11 app-only boundary must receive explicit integrated owner overlay approval; no current external permissions"
+          ]
+        ],
+        "activation": "all external read/effect ports fail closed until exact adapter evidence and owner review. No effectful dispatch or I13 exposure. If protected Save/game/mod storage is the only interface, support read-only if safe and approved or unsupported; never write. No raw API paths asserted."
+      }
+    },
+    "limit": "No V2 physical runtime consumer proven; P02 canonical trace partial; no I11/I12 owner overlay approval."
+  },
+  "checks": {
+    "domains": 13,
+    "reqs": 265,
+    "unique_req": 265,
+    "all_prior_req_covered": true,
+    "ports": 13,
+    "dto": 26,
+    "unique_call_pairs": 19,
+    "unproven_pairs": [],
+    "new_edges": 0,
+    "product_tests": 0,
+    "actual_capability_pass": 0
+  },
+  "domains": [
+    {
+      "domain": "COM",
+      "req_refs": [
+        "V3-COM-01",
+        "V3-COM-02",
+        "V3-COM-03",
+        "V3-COM-04",
+        "V3-COM-05",
+        "V3-COM-06",
+        "V3-COM-07",
+        "V3-COM-08",
+        "V3-COM-09",
+        "V3-COM-10",
+        "V3-COM-11",
+        "V3-COM-12",
+        "V3-COM-13"
+      ],
+      "source_owner": "MP05/A04/A14/A19; MP03; H06/H08/H18",
+      "predecessor_groups": [
+        "P-01~32/SRC-001~004",
+        "Q-01~52/CFG/FAV",
+        "VIEW-COM/NAV/COM-X",
+        "W-01~26/IMP-001~007"
+      ],
+      "source_contract": {
+        "v2": "COM/GATE; exact identity, scope, evidence, revision, common result/task",
+        "v2source": "DP2-03/09",
+        "input": "Existing RecordRef/SourceRef, RevisionContext, selected scope, rule revision, evidence",
+        "output": "Result<analysis projection>; separate data level/verification/result, coverage and generation",
+        "candidate": "AnalysisScope/AnalysisContext/AnalysisResult; explicit ALL/SELECTED/EMPTY; durable history distinct from cache",
+        "storage": "schema/version/migration and rule evidence identity TBD; no new authority DB",
+        "negative": "same DataID different sources; stale revision; missing vs zero; virtual never persisted as actual",
+        "need": "exact supported source/index, identity and shared contract, stale/cancel tests"
+      },
+      "port": {
+        "owner": "A06",
+        "method": "analyze_scope",
+        "signature": "analyze_scope(request: AnalysisScopeRequest, context: RequestContext) -> Result[AnalysisProjection]",
+        "caller": "P02",
+        "targets": [
+          "A04",
+          "A08"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "AnalysisScopeRequest",
+          "fields": [
+            "mode: ALL|SELECTED|EMPTY",
+            "record_refs: tuple[RecordRef,...]",
+            "scope_revision: RevisionContext",
+            "level_requested: L1|L2|L3|L4|L5"
+          ]
+        },
+        {
+          "name": "AnalysisProjection",
+          "fields": [
+            "coverage: Coverage",
+            "data_level",
+            "verification",
+            "result_status",
+            "values: observed|derived|estimated|virtual|unknown",
+            "evidence: tuple[Evidence,...]"
+          ]
+        }
+      ],
+      "storage": "I05 derived index only; transient projections; no new durable authority",
+      "dependency": "V1 exact identity, source/index; V2 scope and actual typed query",
+      "negative_fixture": "empty not all; stale generation; unknown not zero",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "NAV",
+      "req_refs": [
+        "V3-NAV-001",
+        "V3-NAV-002",
+        "V3-NAV-003",
+        "V3-NAV-004",
+        "V3-NAV-005",
+        "V3-NAV-006",
+        "V3-NAV-007",
+        "V3-NAV-008",
+        "V3-NAV-009",
+        "V3-NAV-010",
+        "V3-NAV-011",
+        "V3-NAV-012",
+        "V3-NAV-013",
+        "V3-NAV-014",
+        "V3-NAV-015",
+        "V3-NAV-016",
+        "V3-NAV-017",
+        "V3-NAV-018",
+        "V3-NAV-019",
+        "V3-NAV-020",
+        "V3-NAV-021",
+        "V3-NAV-022"
+      ],
+      "source_owner": "MP06/A09/A11; H13/H15/H16/H18/H20",
+      "predecessor_groups": [
+        "Q-01~52/CFG/FAV",
+        "VIEW-COM/NAV/COM-X"
+      ],
+      "source_contract": {
+        "v2": "COM/MENU/GATE; common navigation and migration",
+        "v2source": "DP2-03/09",
+        "input": "route_id, RecordRef, capability, NavigationContext",
+        "output": "RouteResolution + restoration state/reason",
+        "candidate": "reuse NavigationService; extend context with view/selection, exact revision, dirty decision, return state only after compatibility",
+        "storage": "persist old route ID unresolved until mapped; copy/validate/activate migration",
+        "negative": "unsupported/stale/deleted target; dirty cancel; migration fails preserves old",
+        "need": "actual V2 registry/route mapping, 19 directions, NM009 selection-only, NM109 exact target; UI proof"
+      },
+      "port": {
+        "owner": "A09",
+        "method": "resolve_analysis_route",
+        "signature": "resolve_analysis_route(request: AnalysisRouteRequest, context: RequestContext) -> Result[AnalysisRouteResolution]",
+        "caller": "P02",
+        "targets": [],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "AnalysisRouteRequest",
+          "fields": [
+            "route_id: str",
+            "context: NavigationContext",
+            "target: RecordRef|None",
+            "expected_revision: RevisionContext"
+          ]
+        },
+        {
+          "name": "AnalysisRouteResolution",
+          "fields": [
+            "resolved_route: str|None",
+            "availability",
+            "reason",
+            "restorable_context: NavigationContext|None"
+          ]
+        }
+      ],
+      "storage": "I11 existing preferences only via independent P02→A11; actual mapping P09",
+      "dependency": "V1 navigation context; V2 route registry/migration; P09",
+      "negative_fixture": "stale/deleted target; dirty cancel; no fallback target; EXT 6 within NAV",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "MA",
+      "req_refs": [
+        "V3-MA-001",
+        "V3-MA-002",
+        "V3-MA-003",
+        "V3-MA-004",
+        "V3-MA-005",
+        "V3-MA-006",
+        "V3-MA-007",
+        "V3-MA-008",
+        "V3-MA-009",
+        "V3-MA-010",
+        "V3-MA-011",
+        "V3-MA-012",
+        "V3-MA-013"
+      ],
+      "source_owner": "MP02/A04/A08/A15; H18/H29",
+      "predecessor_groups": [
+        "P-01~32/SRC-001~004",
+        "MODMETA/MOD/ADV/MINT"
+      ],
+      "source_contract": {
+        "v2": "MM/COM; source snapshots, diff, conflicts, profile",
+        "v2source": "DP2-07/09",
+        "input": "exact SourceRef + source/index revisions, comparison scope and observed order",
+        "output": "comparison findings, seven approved labels, coverage/provenance",
+        "candidate": "reuse A15 comparison + A04/A08; proposed typed comparison projection; distinguish static candidate vs verified applied",
+        "storage": "immutable snapshot history or references; retention TBD",
+        "negative": "same ID different source, missing source, unresolved actual winner",
+        "need": "actual A15 snapshot/diff API and A05 actual order evidence for winners"
+      },
+      "port": {
+        "owner": "A15",
+        "method": "analyze_mod_difference",
+        "signature": "analyze_mod_difference(request: ModAnalysisRequest, context: RequestContext) -> Result[ModAnalysisProjection]",
+        "caller": "P02",
+        "targets": [
+          "A04",
+          "A08"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "ModAnalysisRequest",
+          "fields": [
+            "base_scope: SourceRef",
+            "candidate_scopes: tuple[SourceRef,...]",
+            "revision: RevisionContext",
+            "order_context: observed|internal|unknown",
+            "granularity: file|record|field"
+          ]
+        },
+        {
+          "name": "ModAnalysisProjection",
+          "fields": [
+            "findings: typed diff with old/new and provenance",
+            "classification: existing approved seven labels",
+            "coverage: Coverage",
+            "effective_winner: RecordRef|None",
+            "evidence"
+          ]
+        }
+      ],
+      "storage": "derived immutable session result; no automatic persistent report DB",
+      "dependency": "V2 mod_list/diff/order_plan; P05 exact snapshots optional; A05 for effective winner",
+      "negative_fixture": "same title/ID distinct source; no verified winner",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "DRE",
+      "req_refs": [
+        "V3-DRE-001",
+        "V3-DRE-002",
+        "V3-DRE-003",
+        "V3-DRE-004",
+        "V3-DRE-005",
+        "V3-DRE-006",
+        "V3-DRE-007",
+        "V3-DRE-008",
+        "V3-DRE-009",
+        "V3-DRE-010",
+        "V3-DRE-011",
+        "V3-DRE-012",
+        "V3-DRE-013",
+        "V3-DRE-014",
+        "V3-DRE-015"
+      ],
+      "source_owner": "MP02/A04/A08/D02; H06/H18",
+      "predecessor_groups": [
+        "P-01~32/SRC-001~004",
+        "VIEW-COM/NAV/COM-X",
+        "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+        "MON-001~005",
+        "CUR-001~009/QUIRK-001~006",
+        "DUN-001~004/INT-001~003",
+        "HAM-001~006/BUILD-001~003",
+        "CV-01~15/CSET-001~024"
+      ],
+      "source_contract": {
+        "v2": "REL/COM; direct/reverse/cross-source relation",
+        "v2source": "DP2-04~06/09",
+        "input": "exact RecordRef, relation type/direction/depth and scope",
+        "output": "typed relation path, provenance, cycle/partial/truncated",
+        "candidate": "reuse A08; bounded path projection with visited identity and deterministic traversal; no new edge",
+        "storage": "derived index, rebuild by revision; persisted user selections separate",
+        "negative": "cycle, ambiguous/missing target, cross-source identity, cancel/budget",
+        "need": "actual A08 edge model, reverse index and relation corpus"
+      },
+      "port": {
+        "owner": "A08",
+        "method": "trace_relation_paths",
+        "signature": "trace_relation_paths(request: RelationPathRequest, context: RequestContext) -> Result[RelationPathProjection]",
+        "caller": "P02",
+        "targets": [
+          "I05",
+          "D02"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "RelationPathRequest",
+          "fields": [
+            "root: RecordRef",
+            "direction",
+            "allowed_relation_types",
+            "max_depth: int",
+            "max_nodes: int",
+            "revision: RevisionContext"
+          ]
+        },
+        {
+          "name": "RelationPathProjection",
+          "fields": [
+            "paths: tuple of typed edges with Evidence",
+            "unresolved_targets",
+            "cycle_detected: bool",
+            "truncated: bool",
+            "coverage"
+          ]
+        }
+      ],
+      "storage": "I05 derived/rebuildable relation index only",
+      "dependency": "V2 typed relation index/reverse edges; corpus",
+      "negative_fixture": "cycle; missing/ambiguous target; limits/cancel",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "GSE",
+      "req_refs": [
+        "V3-GSE-001",
+        "V3-GSE-002",
+        "V3-GSE-003",
+        "V3-GSE-004",
+        "V3-GSE-005",
+        "V3-GSE-006",
+        "V3-GSE-007",
+        "V3-GSE-008",
+        "V3-GSE-009",
+        "V3-GSE-010",
+        "V3-GSE-011",
+        "V3-GSE-012",
+        "V3-GSE-013",
+        "V3-GSE-014",
+        "V3-GSE-015",
+        "V3-GSE-016"
+      ],
+      "source_owner": "MP02/A04/A08/D02/D03; H18/H33",
+      "predecessor_groups": [
+        "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+        "MON-001~005",
+        "CUR-001~009/QUIRK-001~006",
+        "DUN-001~004/INT-001~003",
+        "HAM-001~006/BUILD-001~003",
+        "CV-01~15/CSET-001~024"
+      ],
+      "source_contract": {
+        "v2": "REL/GATE; known conditions and effects/trigger/target/action",
+        "v2source": "DP2-04~06/09",
+        "input": "verified rule evidence, conditions, virtual state, seed if supported",
+        "output": "condition satisfied/unsatisfied/unknown, candidate flow and evidence",
+        "candidate": "D03 rule evaluator only verified subset; exact units/formula/order unknown retained; no runtime engine claim",
+        "storage": "rule source/revision and derived virtual output; no Save write",
+        "negative": "missing condition, unverified RNG, conflicting formulas; unknown not false",
+        "need": "verified DD1 rules and relation/condition projections; static independent of simulation"
+      },
+      "port": {
+        "owner": "A06",
+        "method": "evaluate_rule_scope",
+        "signature": "evaluate_rule_scope(request: RuleEvaluationRequest, context: RequestContext) -> Result[RuleEvaluationProjection]",
+        "caller": "P02",
+        "targets": [
+          "A04",
+          "A08",
+          "D03"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "RuleEvaluationRequest",
+          "fields": [
+            "rule_refs: tuple[RecordRef,...]",
+            "rule_revision",
+            "virtual_state: typed domain input",
+            "seed: int|None",
+            "scope_revision: RevisionContext"
+          ]
+        },
+        {
+          "name": "RuleEvaluationProjection",
+          "fields": [
+            "condition: satisfied|unsatisfied|unknown",
+            "steps with verified rule/units/inputs",
+            "unsupported_rules",
+            "coverage",
+            "evidence"
+          ]
+        }
+      ],
+      "storage": "session virtual state only; rule version pinned, no Save effect",
+      "dependency": "V2 exact rule/condition projection; actual rule/formula/RNG corpus",
+      "negative_fixture": "unknown condition not false; unsupported RNG/formula never simulated as verified",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "MTL",
+      "req_refs": [
+        "V3-MTL-001",
+        "V3-MTL-002",
+        "V3-MTL-003",
+        "V3-MTL-004",
+        "V3-MTL-005",
+        "V3-MTL-006",
+        "V3-MTL-007",
+        "V3-MTL-008",
+        "V3-MTL-009",
+        "V3-MTL-010",
+        "V3-MTL-011",
+        "V3-MTL-012",
+        "V3-MTL-013",
+        "V3-MTL-014",
+        "V3-MTL-015",
+        "V3-MTL-016"
+      ],
+      "source_owner": "MP02/A06/A08/A11/A19; H18/H32",
+      "predecessor_groups": [
+        "MB-01~20/CREATE-01~07",
+        "DOC-001~007/EXPORT-001/EXP-CUR/EXP-HERO/EXP-MON/EXP-DUN/HAM/CDX"
+      ],
+      "source_contract": {
+        "v2": "GATE/REL/MENU; creator guide and resource evidence",
+        "v2source": "DP2-07/09",
+        "input": "technique/case references, version, provenance, test/rights status",
+        "output": "reviewable technique record, case/limitations, guarded exchange",
+        "candidate": "reuse A06/A08/A11/A19 within existing graph; document link vs exchange separate; storage owner review",
+        "storage": "user technique/version/review durable, backup/migration, import trust TBD",
+        "negative": "unverified technique cannot become supported; rights unknown blocks reuse; invalid import no overwrite",
+        "need": "actual guide/rights/schema and existing TV01–10; exchange ownership distinct"
+      },
+      "port": {
+        "owner": "A06",
+        "method": "review_technique",
+        "signature": "review_technique(request: TechniqueReviewRequest, context: RequestContext) -> Result[TechniqueReviewProjection]",
+        "caller": "P02",
+        "targets": [
+          "A04",
+          "A08"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "TechniqueReviewRequest",
+          "fields": [
+            "technique_ref",
+            "case_refs: tuple[RecordRef,...]",
+            "revision",
+            "rights_evidence_ref: str|None"
+          ]
+        },
+        {
+          "name": "TechniqueReviewProjection",
+          "fields": [
+            "review_status",
+            "supported_scope",
+            "limitations",
+            "evidence",
+            "rights_status"
+          ]
+        }
+      ],
+      "storage": "I11 app-owned typed collection candidate via independent A11; schema/owner review before durable write/exchange",
+      "dependency": "V2 creator/guide resources, evidence and rights; A11 actual storage",
+      "negative_fixture": "unverified technique not supported; rights unknown blocks reuse",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "CS",
+      "req_refs": [
+        "V3-CS-001",
+        "V3-CS-002",
+        "V3-CS-003",
+        "V3-CS-004",
+        "V3-CS-005",
+        "V3-CS-006",
+        "V3-CS-007",
+        "V3-CS-008",
+        "V3-CS-009",
+        "V3-CS-010",
+        "V3-CS-011",
+        "V3-CS-012",
+        "V3-CS-013",
+        "V3-CS-014",
+        "V3-CS-015",
+        "V3-CS-016",
+        "V3-CS-017",
+        "V3-CS-018",
+        "V3-CS-019",
+        "V3-CS-020",
+        "V3-CS-021",
+        "V3-CS-022"
+      ],
+      "source_owner": "MP02/A06/A08/D01/D03; H18/H33",
+      "predecessor_groups": [
+        "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+        "MON-001~005"
+      ],
+      "source_contract": {
+        "v2": "HERO/REL/MON; static hero/monster/build and skills",
+        "v2source": "DP2-04/06/09",
+        "input": "exact build/monster refs, virtual formation, selected action, verified rule/seed",
+        "output": "virtual step result, damage/heal separate, eligibility and evidence",
+        "candidate": "A06 projections + D03 supported virtual evaluator; 1–4 slots; dummy PROT 0 only; unknown traits not invented",
+        "storage": "virtual sessions/profile separate from actual record/Save",
+        "negative": "invalid slot, unavailable action, missing formula/unsupported AI, RNG scope",
+        "need": "actual hero and monster build projections, occupancy, rule and AI fixtures per supported mode"
+      },
+      "port": {
+        "owner": "A06",
+        "method": "simulate_combat_step",
+        "signature": "simulate_combat_step(request: CombatStepRequest, context: RequestContext) -> Result[CombatStepProjection]",
+        "caller": "P02",
+        "targets": [
+          "A04",
+          "A08",
+          "D03"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "CombatStepRequest",
+          "fields": [
+            "hero_build_refs",
+            "monster_refs: tuple[RecordRef,...]",
+            "formation: typed 1–4 position occupancy",
+            "action_ref",
+            "rule_revision",
+            "seed: int|None"
+          ]
+        },
+        {
+          "name": "CombatStepProjection",
+          "fields": [
+            "virtual_state_after",
+            "damage: MetricValue|None",
+            "heal: MetricValue|None",
+            "eligibility",
+            "evidence",
+            "unsupported"
+          ]
+        }
+      ],
+      "storage": "session-only virtual state; never actual save, app profile persistence separately reviewed",
+      "dependency": "V1 hero build; V2 monster/skill; verified slot/formula/RNG; dummy PROT0 only",
+      "negative_fixture": "slot overlap; unknown AI/formula; unsupported traits remain unknown",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "BA",
+      "req_refs": [
+        "V3-BA-001",
+        "V3-BA-002",
+        "V3-BA-003",
+        "V3-BA-004",
+        "V3-BA-005",
+        "V3-BA-006",
+        "V3-BA-007",
+        "V3-BA-008",
+        "V3-BA-009",
+        "V3-BA-010",
+        "V3-BA-011",
+        "V3-BA-012",
+        "V3-BA-013",
+        "V3-BA-014",
+        "V3-BA-015",
+        "V3-BA-016",
+        "V3-BA-017",
+        "V3-BA-018",
+        "V3-BA-019",
+        "V3-BA-020",
+        "V3-BA-021",
+        "V3-BA-022"
+      ],
+      "source_owner": "MP02/A04/A06/D01/D03/A18; H18",
+      "predecessor_groups": [
+        "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+        "MON-001~005",
+        "CUR-001~009/QUIRK-001~006",
+        "DUN-001~004/INT-001~003",
+        "CV-01~15/CSET-001~024",
+        "DOC-001~007/EXPORT-001/EXP-CUR/EXP-HERO/EXP-MON/EXP-DUN/HAM/CDX",
+        "RPT-01~26"
+      ],
+      "source_contract": {
+        "v2": "HERO/REL/RPT; static comparable inputs and report",
+        "v2source": "DP2-04~06/08/09",
+        "input": "exact snapshots/virtual results and metric definition, units, denominator, profile",
+        "output": "comparison eligibility and results, evidence, optional proposal only",
+        "candidate": "metric projection shared Result; no mandatory score; BAA proposal handoff only; A18 report boundary",
+        "storage": "baseline/profile and immutable evidence separate from derived cache",
+        "negative": "incomparable denominators, missing value vs zero, simulated vs observed",
+        "need": "verified relevant CS/GSE/MA/RPT producer contracts; no blanket dependency across all BA"
+      },
+      "port": {
+        "owner": "A06",
+        "method": "compare_battle_metrics",
+        "signature": "compare_battle_metrics(request: BattleMetricRequest, context: RequestContext) -> Result[BattleMetricProjection]",
+        "caller": "P02",
+        "targets": [
+          "A04",
+          "D03"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "BattleMetricRequest",
+          "fields": [
+            "trusted_input_refs: tuple[ToolResultRef,...]",
+            "metric: MetricDefinition",
+            "scope_revision: RevisionContext",
+            "comparison_mode"
+          ]
+        },
+        {
+          "name": "BattleMetricProjection",
+          "fields": [
+            "values: tuple[MetricValue,...]",
+            "comparison: ComparisonResult",
+            "eligibility",
+            "proposal_only: bool",
+            "evidence"
+          ]
+        }
+      ],
+      "storage": "session result; A18 output via P04 trusted ReportDataset, not direct A06→A18",
+      "dependency": "V2 report/metric definition and selected MA/GSE/CS results when necessary",
+      "negative_fixture": "incompatible units/denominators; observed vs virtual; no mandatory score",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "PH",
+      "req_refs": [
+        "V3-PH-001",
+        "V3-PH-002",
+        "V3-PH-003",
+        "V3-PH-004",
+        "V3-PH-005",
+        "V3-PH-006",
+        "V3-PH-007",
+        "V3-PH-008",
+        "V3-PH-009",
+        "V3-PH-010",
+        "V3-PH-011",
+        "V3-PH-012",
+        "V3-PH-013",
+        "V3-PH-014",
+        "V3-PH-015",
+        "V3-PH-016",
+        "V3-PH-017",
+        "V3-PH-018",
+        "V3-PH-019",
+        "V3-PH-020",
+        "V3-PH-021",
+        "V3-PH-022",
+        "V3-PH-023",
+        "V3-PH-024",
+        "V3-PH-025",
+        "V3-PH-026"
+      ],
+      "source_owner": "MP02/A06/A18/D01/D03/S01; H17/H18/H21/H30",
+      "predecessor_groups": [
+        "DOC-001~007/EXPORT-001/EXP-CUR/EXP-HERO/EXP-MON/EXP-DUN/HAM/CDX",
+        "RPT-01~26"
+      ],
+      "source_contract": {
+        "v2": "RPT/HERO/GATE; manual Save read and static ReportDataset",
+        "v2source": "DP2-08/09",
+        "input": "authorized existing Save copy/fingerprint + profile/campaign/instance, explicit scope and evidence",
+        "output": "observed/derived/estimated/virtual-separated history or unknown; report projection",
+        "candidate": "A06/A18/S01 anchors only; trusted producer/ingestion ownership decision needed; no background capture",
+        "storage": "manual source provenance; retention/identity TBD; PH-TV15 deferred",
+        "negative": "missing/incompatible identity, concurrent change, incomplete log; no fabricated trends",
+        "need": "A06 actual authorized DSON, coverage and trusted dataset producer, separate renderer"
+      },
+      "port": {
+        "owner": "A06",
+        "method": "analyze_play_history",
+        "signature": "analyze_play_history(request: PlayHistoryRequest, context: RequestContext) -> Result[PlayHistoryProjection]",
+        "caller": "P02",
+        "targets": [
+          "A04",
+          "D03"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "PlayHistoryRequest",
+          "fields": [
+            "snapshot_refs: tuple[ToolResultRef,...]",
+            "profile: SaveProfileRef",
+            "entity: EntityInstanceRef|None",
+            "selected_range",
+            "metric: MetricDefinition"
+          ]
+        },
+        {
+          "name": "PlayHistoryProjection",
+          "fields": [
+            "observed_events: tuple[ObservedEvent,...]",
+            "coverage: Coverage",
+            "metrics: tuple[MetricValue,...]",
+            "comparison: ComparisonResult|None",
+            "limits"
+          ]
+        }
+      ],
+      "storage": "P04 I12 session sealed refs only; no automatic collection/persistent Save corpus; PH-TV15 deferred",
+      "dependency": "P04 manual SaveSnapshot read plus actual A06/DSON evidence; trusted I12; PH-TV15 stays deferred",
+      "negative_fixture": "mixed identity, missing timeline, concurrent change; no fabricated causal trend",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "PERF",
+      "req_refs": [
+        "V3-PERF-001",
+        "V3-PERF-002",
+        "V3-PERF-003",
+        "V3-PERF-004",
+        "V3-PERF-005",
+        "V3-PERF-006",
+        "V3-PERF-007",
+        "V3-PERF-008",
+        "V3-PERF-009",
+        "V3-PERF-010",
+        "V3-PERF-011",
+        "V3-PERF-012",
+        "V3-PERF-013",
+        "V3-PERF-014",
+        "V3-PERF-015",
+        "V3-PERF-016",
+        "V3-PERF-017",
+        "V3-PERF-018",
+        "V3-PERF-019",
+        "V3-PERF-020",
+        "V3-PERF-021",
+        "V3-PERF-022",
+        "V3-PERF-023",
+        "V3-PERF-024"
+      ],
+      "source_owner": "MP02/A19/I12/D03; H18/H26/H27",
+      "predecessor_groups": [
+        "Q-01~52/CFG/FAV",
+        "VIEW-COM/NAV/COM-X",
+        "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+        "DOC-001~007/EXPORT-001/EXP-CUR/EXP-HERO/EXP-MON/EXP-DUN/HAM/CDX"
+      ],
+      "source_contract": {
+        "v2": "GATE/COM/HERO/RPT; job, resource, renderer, report",
+        "v2source": "DP2-03/07/08/09",
+        "input": "measurement profile, scope/revision, workload, environment, repetitions, supported counters",
+        "output": "sample/unit/baseline/correctness, limits/unknown and bottleneck candidate",
+        "candidate": "A19/I12 measurement evidence; actual metrics instrumentation owner and budget TBD; external PERF018 only approved safe observation",
+        "storage": "benchmark provenance; user history vs cache",
+        "negative": "unsupported counters unknown, unlike environments not comparable, no game hooks",
+        "need": "actual supported metrics, repeatability, A02/A03 as relevant, independent external measurement approval"
+      },
+      "port": {
+        "owner": "A19",
+        "method": "summarize_measurements",
+        "signature": "summarize_measurements(request: MeasurementRequest, context: RequestContext) -> Result[MeasurementProjection]",
+        "caller": "P01",
+        "targets": [
+          "I12"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "MeasurementRequest",
+          "fields": [
+            "task_refs: tuple[TaskRef,...]",
+            "environment_ref",
+            "workload_revision",
+            "measurement_profile",
+            "counter_names"
+          ]
+        },
+        {
+          "name": "MeasurementProjection",
+          "fields": [
+            "samples: typed value/unit/status",
+            "coverage",
+            "comparable: bool",
+            "baseline_ref",
+            "limitations"
+          ]
+        }
+      ],
+      "storage": "I12 task/session observation; app-owned retained benchmark history candidate only",
+      "dependency": "V1 diagnostics; supported instrumentation and repeatability; A02/A03 for runtime; PERF018 separate observation approval",
+      "negative_fixture": "unknown counter not zero; unlike environments incomparable; no game hook",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "AMM",
+      "req_refs": [
+        "V3-AMM-001",
+        "V3-AMM-002",
+        "V3-AMM-003",
+        "V3-AMM-004",
+        "V3-AMM-005",
+        "V3-AMM-006",
+        "V3-AMM-007",
+        "V3-AMM-008",
+        "V3-AMM-009",
+        "V3-AMM-010",
+        "V3-AMM-011",
+        "V3-AMM-012",
+        "V3-AMM-013",
+        "V3-AMM-014",
+        "V3-AMM-015",
+        "V3-AMM-016",
+        "V3-AMM-017",
+        "V3-AMM-018",
+        "V3-AMM-019",
+        "V3-AMM-020",
+        "V3-AMM-021",
+        "V3-AMM-022",
+        "V3-AMM-023",
+        "V3-AMM-024"
+      ],
+      "source_owner": "MP02/A15/A04/A08/A14/A19; H18/H19/H29",
+      "predecessor_groups": [
+        "MODMETA/MOD/ADV/MINT"
+      ],
+      "source_contract": {
+        "v2": "MM/GATE; four order contexts, profiles and external manager",
+        "v2source": "DP2-07/09",
+        "input": "observed source/order/profile, constraints, exact plan, expected revision",
+        "output": "candidate order/conflict/compatibility proposal; apply receipt only if verified",
+        "candidate": "A15 read/plan; actual external adapter owner not assigned; separate authorized backup/apply/readback/rollback",
+        "storage": "profile and prior observed state; external setting ownership unresolved",
+        "negative": "cycle, unknown actual winner, stale external fingerprint, protected path, rollback failure",
+        "need": "actual A15 contracts, A05 same build manager/engine proof and safe adapter owner"
+      },
+      "port": {
+        "owner": "A15",
+        "method": "propose_advanced_order",
+        "signature": "propose_advanced_order(request: AdvancedOrderRequest, context: RequestContext) -> Result[AdvancedOrderProjection]",
+        "caller": "P02",
+        "targets": [
+          "A04",
+          "A08"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "AdvancedOrderRequest",
+          "fields": [
+            "profile_ref: ToolResultRef",
+            "manager_snapshot_ref: ToolResultRef|None",
+            "constraints: typed ordered dependencies",
+            "expected_revision: RevisionContext"
+          ]
+        },
+        {
+          "name": "AdvancedOrderProjection",
+          "fields": [
+            "candidate_order",
+            "conflicts",
+            "cycles",
+            "comparison: ExternalOrderComparison|None",
+            "approval_required: bool",
+            "game_effect_status"
+          ]
+        }
+      ],
+      "storage": "P05 I11 profile separate external config; I12 trusted injection only candidate",
+      "dependency": "P05 A15 compare/map and A11 profile; actual A05 for winner; owner overlay and writer proof for effect",
+      "negative_fixture": "cycle, stale fingerprints; no autosync write; configuration != game effect",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "BAA",
+      "req_refs": [
+        "V3-BAA-001",
+        "V3-BAA-002",
+        "V3-BAA-003",
+        "V3-BAA-004",
+        "V3-BAA-005",
+        "V3-BAA-006",
+        "V3-BAA-007",
+        "V3-BAA-008",
+        "V3-BAA-009",
+        "V3-BAA-010",
+        "V3-BAA-011",
+        "V3-BAA-012",
+        "V3-BAA-013",
+        "V3-BAA-014",
+        "V3-BAA-015",
+        "V3-BAA-016",
+        "V3-BAA-017",
+        "V3-BAA-018",
+        "V3-BAA-019",
+        "V3-BAA-020",
+        "V3-BAA-021",
+        "V3-BAA-022",
+        "V3-BAA-023",
+        "V3-BAA-024",
+        "V3-BAA-025",
+        "V3-BAA-026"
+      ],
+      "source_owner": "MP02/A13/A14/A15/A16/I12/D03; H09/H14/H19",
+      "predecessor_groups": [
+        "CV-01~15/CSET-001~024",
+        "MODMETA/MOD/ADV/MINT",
+        "MB-01~20/CREATE-01~07",
+        "W-01~26/IMP-001~007"
+      ],
+      "source_contract": {
+        "v2": "COM/MM/GATE; manual batch/edit owner, Workspace",
+        "v2source": "DP2-06/07/09",
+        "input": "explicit selected scope, typed rule, exact WorkspaceRef/revision, ChangePreview",
+        "output": "DryRun diff/conflicts/validation; apply receipt + recheck separate",
+        "candidate": "existing A13 write and A14 validate; no unattended operation, approval bound to plan/revision/target",
+        "storage": "workspace normal committed state, recovery draft and operation log distinct; Windows atomic safety proof",
+        "negative": "wrong owner/unknown type, stale preview, replay, cancel, partial failure and recovery",
+        "need": "actual editor ownership, exact A13/A14 API, A01 safety and supported rules"
+      },
+      "port": {
+        "owner": "A13",
+        "method": "preview_batch_rule",
+        "signature": "preview_batch_rule(request: BatchRuleRequest, context: RequestContext) -> Result[BatchRuleProjection]",
+        "caller": "P02",
+        "targets": [
+          "A04",
+          "A14"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "BatchRuleRequest",
+          "fields": [
+            "workspace_ref",
+            "expected_revision: RevisionContext",
+            "selection: AnalysisScopeRequest",
+            "rule_ref",
+            "rule_revision"
+          ]
+        },
+        {
+          "name": "BatchRuleProjection",
+          "fields": [
+            "preview: ChangePreview",
+            "conflicts",
+            "validation_status",
+            "approval_required: bool",
+            "effect_status"
+          ]
+        }
+      ],
+      "storage": "I08 Workspace only via existing A13 transaction; no new writer; A0–A5 permissions P07",
+      "dependency": "P03 A13/A14 actual edit/validate/approve/apply; A01 write safety; selected rule verified",
+      "negative_fixture": "unknown rule/type, stale, replay, cancellation; no unattended effects",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    },
+    {
+      "domain": "AL",
+      "req_refs": [
+        "V3-AL-001",
+        "V3-AL-002",
+        "V3-AL-003",
+        "V3-AL-004",
+        "V3-AL-005",
+        "V3-AL-006",
+        "V3-AL-007",
+        "V3-AL-008",
+        "V3-AL-009",
+        "V3-AL-010",
+        "V3-AL-011",
+        "V3-AL-012",
+        "V3-AL-013",
+        "V3-AL-014",
+        "V3-AL-015",
+        "V3-AL-016",
+        "V3-AL-017",
+        "V3-AL-018",
+        "V3-AL-019",
+        "V3-AL-020",
+        "V3-AL-021",
+        "V3-AL-022",
+        "V3-AL-023",
+        "V3-AL-024",
+        "V3-AL-025",
+        "V3-AL-026"
+      ],
+      "source_owner": "MP02/A07/A11/A13/A14/I06/I13; H18/H28/H32",
+      "predecessor_groups": [
+        "LOC-001~027/CFG-03 L-01~27/LOCALIZE-01~07",
+        "W-01~26/IMP-001~007",
+        "MCP-001~015/C01~12/T01~10"
+      ],
+      "source_contract": {
+        "v2": "LOC/COM/MENU; resource manager translation and fonts",
+        "v2source": "DP2-07/09",
+        "input": "exact source/ID/hash/occurrence + language, token policy, approved references",
+        "output": "translation candidates/conflicts/review state; applied only approved via A13",
+        "candidate": "reuse A07 and approved priority, external AI transfer via gated I13 only; no own API",
+        "storage": "approved glossary/TM/style/rules/version; migration preserving prior approvals",
+        "negative": "token/ID/hash mismatch, conflicting approved text, unknown LOC2, unauthorized AI transfer",
+        "need": "actual LOC-001~027 support; matched XML/LOC2/game display A04, rights and A01 for writes"
+      },
+      "port": {
+        "owner": "A07",
+        "method": "propose_translation_candidates",
+        "signature": "propose_translation_candidates(request: TranslationAnalysisRequest, context: RequestContext) -> Result[TranslationAnalysisProjection]",
+        "caller": "P02",
+        "targets": [
+          "I06",
+          "I05"
+        ],
+        "access": "READ_ONLY_OR_DRY_RUN",
+        "binding": "UNBOUND_DESIGN_CANDIDATE"
+      },
+      "dto": [
+        {
+          "name": "TranslationAnalysisRequest",
+          "fields": [
+            "record_refs: tuple[RecordRef,...]",
+            "language",
+            "source_hashes",
+            "token_policy_revision",
+            "approved_reference_refs"
+          ]
+        },
+        {
+          "name": "TranslationAnalysisProjection",
+          "fields": [
+            "candidates: typed occurrence/source_hash/text/provenance",
+            "conflicts",
+            "token_validation",
+            "review_status",
+            "evidence"
+          ]
+        }
+      ],
+      "storage": "approved glossary/TM app-owned I11 via A11 candidate; actual changes A07→A13 only; no raw Save or source write",
+      "dependency": "V2 LOC actual format/key/occurrence; A04 matched XML/LOC2; P07/I13 separate gated external AI; A01 write",
+      "negative_fixture": "token/hash mismatch, conflicting approvals; no auto apply or external transfer",
+      "entry": "NOT_AUTHORIZED",
+      "execution": "NOT_RUN",
+      "predecessor_capability": "OPEN_UNVERIFIED"
+    }
+  ],
+  "pairs": [
+    "P02→A06",
+    "A06→A04",
+    "A06→A08",
+    "P02→A09",
+    "P02→A15",
+    "A15→A04",
+    "A15→A08",
+    "P02→A08",
+    "A08→I05",
+    "A08→D02",
+    "A06→D03",
+    "P01→A19",
+    "A19→I12",
+    "P02→A13",
+    "A13→A04",
+    "A13→A14",
+    "P02→A07",
+    "A07→I06",
+    "A07→I05"
+  ],
+  "common_contract": {
+    "envelope": "reuse P03 Result<T>, Evidence, RevisionContext, RequestContext; proposed type names not registered API; nested DTO variants unresolved",
+    "data_axes": "scope, status, verification, coverage, evidence and observed/derived/estimated/virtual independent; no invented zero or verified game state",
+    "di": "existing composition root; P02/P01 fixed dispatcher only; no arbitrary service locator, new edge or MCP exposure; all new ports unbound",
+    "trust": "P04 InternalResolvedInputs only injected by trusted I12 after scope/revision/digest validation; P05 manager/profile results only after owner review; caller cannot mint trusted refs",
+    "migration": "reuse P03 copy/validate/activate with old state preserved; I05 only derived index; I08 only Workspace; I11 app store; no new V3 schema frozen or migration run",
+    "effect": "read-only/dry run; separate approval, exact target, revision, verified safety and rights for effects; protected original/Save never writable; no automatic action"
+  },
+  "gates": [
+    [
+      "V1 supported foundations",
+      "partial merged evidence; actual per-capability fixture and previous version regression required"
+    ],
+    [
+      "V2 consumer",
+      "physical implementation + exact API/DTO/schema/DI/dispatcher compatibility and trace closure required"
+    ],
+    [
+      "A01",
+      "Windows actual write safety deferred"
+    ],
+    [
+      "A02",
+      "limited Qt/WebEngine; long workload open"
+    ],
+    [
+      "A03",
+      "static atlas bounds only, visual correctness unverified"
+    ],
+    [
+      "A04",
+      "matched XML/LOC2 blocked"
+    ],
+    [
+      "A05",
+      "partial observation, real game override/package unknown"
+    ],
+    [
+      "A06",
+      "synthetic only, actual Save/DSON identity/decode/roster unknown"
+    ],
+    [
+      "RIGHTS",
+      "open; no external execution/distribution"
+    ],
+    [
+      "P07",
+      "add-on/A0–A5 permissions and isolation"
+    ],
+    [
+      "P08",
+      "error taxonomy/recovery integration"
+    ],
+    [
+      "P09",
+      "actual routes/UI/migration and menu reconciliation"
+    ],
+    [
+      "final",
+      "Master owner I11/I12 overlays, P02/P03 remaining, explicit Tasks authorization"
+    ]
+  ],
+  "entry_rule": "All affected mandatory prerequisites require actual evidence and approval; optional unsupported branch is explicit and disabled, no global gate clearing. Existing limited COM/NAV 9 candidates remain not authorized.",
+  "next": "P07 add-on permissions and isolation; retain P08/P09 and final integrated review",
+  "product_execution": "NOT_RUN"
+}

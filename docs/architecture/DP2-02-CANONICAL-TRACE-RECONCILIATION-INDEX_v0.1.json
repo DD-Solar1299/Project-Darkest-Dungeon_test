@@ -1,0 +1,1664 @@
+{
+  "document_id": "DP2-02-CANONICAL-TRACE-RECONCILIATION-INDEX",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "scope": "P02 source row reconciliation and explicit registered acceptance join; formal leaf mapping partial; V2/V3 Plan only, no Tasks",
+  "status": "SOURCE_ROW_RECONCILIATION_COMPLETE / CANONICAL_TRACE_PARTIAL",
+  "pins": [
+    {
+      "path": "docs/architecture/DP2-02-CANONICAL-TRACE-ROWS_01-04_v0.1.json",
+      "ref": "9ae69751d14644475a10fbac12adce44b7c9700b",
+      "blob": "3c89403ea4325a30ec922597b91a3bbc569f18ef"
+    },
+    {
+      "path": "docs/architecture/DP2-02-CANONICAL-TRACE-ROWS_05-12_v0.1.json",
+      "ref": "53dffe8e1123a7c234ade228ecdfde7c3dab920a",
+      "blob": "9daf621f916132c5bf5819f159bcd4cf1404c4cb"
+    },
+    {
+      "path": "docs/architecture/DP2-02-CANONICAL-TRACE-ROWS_13-16_v0.1.json",
+      "ref": "158e8c63bba62ffebefcaf6758046a34db2e92d8",
+      "blob": "69007eaac744df2d8ab7c31ca0087b690bf4fcef"
+    },
+    {
+      "path": "docs/architecture/DP2-09-10-SERVICE-GATE-AND-EXIT-REGISTER_v0.1.json",
+      "ref": "d5433acc51395fb1c47ba3016b778874675ab6a9",
+      "blob": "5532f2ca50061d1d8f16c4bcc20e7dccc73eb400"
+    },
+    {
+      "path": "docs/architecture/DP2-02-RESIDUAL-DOMAIN-AND-AC-REVIEW_v0.1.json",
+      "ref": "826aa055d73ddb65318ca56baaf9e2dcaeeddaef",
+      "blob": "42fb8825d6cfe796953365aaa01cd0623ff00d24"
+    },
+    {
+      "path": "docs/architecture/V2-DETAIL-PLAN-APPROVAL-BASIS-CORRECTION_v0.1.json",
+      "ref": "3e77233671cc5744209ef73c9c6f61db24d84fbe",
+      "blob": "adb5f410ad4fedec4ffe86bb28618e5e67562eee"
+    }
+  ],
+  "counts": {
+    "groups": 16,
+    "unique_source_pages": 33,
+    "source_occurrences": 1159,
+    "table_exact_matches": 1155,
+    "bullet_exact_matches": 4,
+    "registered_exact": 93,
+    "explicit_mb_ac": 20,
+    "extra_docs": 10,
+    "formal_group_closed": 0
+  },
+  "groups": [
+    {
+      "index": 0,
+      "group": "P-01~32/SRC-001~004",
+      "owner": "DP2-03/09",
+      "occurrences": 36,
+      "matched": 36,
+      "registered": [],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T02/T03",
+        "candidate": "read-only discovery, exact source identity, synthetic parser/index and registration candidates",
+        "blocked": "actual relocation/registry/physical identity, persistent index, format corpus",
+        "risks": "IDENTITY; WRITE; A05 where manifest used",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 1,
+      "group": "Q-01~52/CFG/FAV",
+      "owner": "DP2-03",
+      "occurrences": 167,
+      "matched": 167,
+      "registered": [],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T03/T02",
+        "candidate": "search, filters, settings metadata and favorite UI regression, supported references only",
+        "blocked": "persisted app-state and stable identity/reload, historical FAV004 not invented",
+        "risks": "IDENTITY; WRITE if persistent",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 2,
+      "group": "VIEW-COM/NAV/COM-X",
+      "owner": "DP2-03",
+      "occurrences": 35,
+      "matched": 35,
+      "registered": [],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T03",
+        "candidate": "shared UI contract, 19 NAV and 8 ERR fixtures with explicit unsupported targets",
+        "blocked": "actual route IDs, V2 physical screen integration, dirty/back, errors and migration",
+        "risks": "IDENTITY; A02; WRITE for migration",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 3,
+      "group": "HERO/HL/HC/HV/HB/HD/SM/HSET/HERO-VIS",
+      "owner": "DP2-03/09",
+      "occurrences": 653,
+      "matched": 653,
+      "registered": [],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T05/T02/T03/T04",
+        "candidate": "static existing hero read-only projection and tests on proven scope",
+        "blocked": "unfinished T05-05/T05 remainder; V1 regression and actual runtime, Save, editing gates",
+        "risks": "A03; A04; A06; A01; A05 as applicable",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 4,
+      "group": "MON-001~005",
+      "owner": "DP2-04",
+      "occurrences": 5,
+      "matched": 5,
+      "registered": [
+        "MON-001",
+        "MON-002",
+        "MON-003",
+        "MON-004",
+        "MON-005"
+      ],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T02/T03/T05",
+        "candidate": "MON001~005 read-only raw/typed candidate with verified samples and evidence",
+        "blocked": "MON006~020 not formal; actual AI/rules/slots/appearance; editing gated",
+        "risks": "IDENTITY; RUNTIME; WRITE/PACKAGE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 5,
+      "group": "CUR-001~009/QUIRK-001~006",
+      "owner": "DP2-04/06/08",
+      "occurrences": 14,
+      "matched": 14,
+      "registered": [
+        "CUR-001",
+        "CUR-002",
+        "CUR-003",
+        "CUR-004",
+        "CUR-005",
+        "CUR-006",
+        "CUR-007",
+        "QUIRK-001",
+        "QUIRK-002",
+        "QUIRK-003",
+        "QUIRK-004",
+        "QUIRK-005",
+        "QUIRK-006"
+      ],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T02/T03/T05",
+        "candidate": "CUR001~007/QUIRK exact supported read-only projection; fixture results",
+        "blocked": "CUR008/009 group, actual interaction probabilities/forced rules/ownership; edits gated",
+        "risks": "IDENTITY; WRITE/PACKAGE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 6,
+      "group": "DUN-001~004/INT-001~003",
+      "owner": "DP2-05",
+      "occurrences": 2,
+      "matched": 2,
+      "registered": [],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T02/T03",
+        "candidate": "read-only observed structure/encounter refs, static layout fixture",
+        "blocked": "individual DUN/INT historical meanings, actual spawn/weight/slot rules and owner editing",
+        "risks": "IDENTITY; WRITE/PACKAGE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 7,
+      "group": "HAM-001~006/BUILD-001~003",
+      "owner": "DP2-05",
+      "occurrences": 2,
+      "matched": 2,
+      "registered": [],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T02/T03",
+        "candidate": "read-only observed building/facility/upgrade definitions; static scene fixture",
+        "blocked": "individual HAM/BUILD meanings, actual costs/conditions/coordinates and Save linkage",
+        "risks": "IDENTITY; RUNTIME; SAVE; WRITE/PACKAGE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 8,
+      "group": "CV-01~15/CSET-001~024",
+      "owner": "DP2-06",
+      "occurrences": 35,
+      "matched": 35,
+      "registered": [
+        "CV-01",
+        "CV-02",
+        "CV-03",
+        "CV-04",
+        "CV-05",
+        "CV-06",
+        "CV-07",
+        "CV-08",
+        "CV-09",
+        "CV-10",
+        "CV-11",
+        "CSET-001",
+        "CSET-002",
+        "CSET-003",
+        "CSET-004",
+        "CSET-005",
+        "CSET-006",
+        "CSET-007",
+        "CSET-008",
+        "CSET-009",
+        "CSET-010",
+        "CSET-011",
+        "CSET-012",
+        "CSET-013",
+        "CSET-014",
+        "CSET-015",
+        "CSET-016",
+        "CSET-017",
+        "CSET-018",
+        "CSET-019",
+        "CSET-020",
+        "CSET-021",
+        "CSET-022",
+        "CSET-023",
+        "CSET-024"
+      ],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T02/T03/T04",
+        "candidate": "CV read-only known types, CSET preview/validation fixtures; batch dry-run",
+        "blocked": "actual schemas, common/specialist owner; no write, unknown rules/Bank/font/rights gated",
+        "risks": "IDENTITY; WRITE; RUNTIME; LOC2; RIGHTS",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 9,
+      "group": "MODMETA/MOD/ADV/MINT",
+      "owner": "DP2-07",
+      "occurrences": 16,
+      "matched": 16,
+      "registered": [],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T02/T03/T06",
+        "candidate": "static metadata/diff/duplicate candidates, internal plan mock",
+        "blocked": "T06 completion not evidenced; MINT leafs/actual external adapter/order/rollback",
+        "risks": "LOADORDER; PACKAGE; WRITE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 10,
+      "group": "MB-01~20/CREATE-01~07",
+      "owner": "DP2-07",
+      "occurrences": 40,
+      "matched": 40,
+      "registered": [],
+      "explicit_mb_ac": [
+        "MB-01",
+        "MB-02",
+        "MB-03",
+        "MB-04",
+        "MB-05",
+        "MB-06",
+        "MB-07",
+        "MB-08",
+        "MB-09",
+        "MB-10",
+        "MB-11",
+        "MB-12",
+        "MB-13",
+        "MB-14",
+        "MB-15",
+        "MB-16",
+        "MB-17",
+        "MB-18",
+        "MB-19",
+        "MB-20"
+      ],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T04/T06/T07",
+        "candidate": "committed registry contract tests on isolated synthetic fixtures; merge/patch preview",
+        "blocked": "A16 actual integration, staging/registration/real package/Scene capability and CREATE leafs",
+        "risks": "WRITE; PACKAGE; RUNTIME",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 11,
+      "group": "LOC-001~027/CFG-03 L-01~27/LOCALIZE-01~07",
+      "owner": "DP2-07",
+      "occurrences": 27,
+      "matched": 27,
+      "registered": [],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T02/T06",
+        "candidate": "existing XML read-only mapping, candidate token/occurrence checks; no compiler",
+        "blocked": "T06 actual consumer and LOC2 matched sample, font rights; LOC014 held",
+        "risks": "LOC2; WRITE; RIGHTS",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 12,
+      "group": "W-01~26/IMP-001~007",
+      "owner": "DP2-07/09",
+      "occurrences": 29,
+      "matched": 29,
+      "registered": [],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T04/T07",
+        "candidate": "bounded isolated Workspace dry-run/revision/negative capability tests",
+        "blocked": "actual Windows durable storage, migration, recovery and real mutation/output; W/IMP full trace",
+        "risks": "WRITE; IDENTITY; PACKAGE",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 13,
+      "group": "DOC-001~007/EXPORT-001/EXP-CUR/EXP-HERO/EXP-MON/EXP-DUN/HAM/CDX",
+      "owner": "DP2-08",
+      "occurrences": 15,
+      "matched": 15,
+      "registered": [
+        "EXP-CUR-001",
+        "EXP-CUR-002",
+        "EXP-CUR-003",
+        "EXP-CUR-004",
+        "EXP-CUR-005",
+        "EXP-CUR-006",
+        "EXP-CUR-007",
+        "EXP-CUR-008",
+        "EXP-CUR-009",
+        "EXP-CUR-010",
+        "EXP-CUR-011",
+        "EXP-CUR-012",
+        "EXP-CUR-013",
+        "EXP-CUR-014"
+      ],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T06/T07",
+        "candidate": "static report document projection, synthetic 4-format reopen/preview",
+        "blocked": "trusted dataset producer path, actual template/layout/font/Windows output and DOC leafs",
+        "risks": "WRITE; RIGHTS; IDENTITY",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 14,
+      "group": "RPT-01~26",
+      "owner": "DP2-08",
+      "occurrences": 34,
+      "matched": 34,
+      "registered": [
+        "RPT-01",
+        "RPT-02",
+        "RPT-03",
+        "RPT-04",
+        "RPT-05",
+        "RPT-06",
+        "RPT-07",
+        "RPT-08",
+        "RPT-09",
+        "RPT-10",
+        "RPT-11",
+        "RPT-12",
+        "RPT-13",
+        "RPT-14",
+        "RPT-15",
+        "RPT-16",
+        "RPT-17",
+        "RPT-18",
+        "RPT-19",
+        "RPT-20",
+        "RPT-21",
+        "RPT-22",
+        "RPT-23",
+        "RPT-24",
+        "RPT-25",
+        "RPT-26"
+      ],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T02/T06/T08",
+        "candidate": "static non-Save analysis projection and guarded synthetic metrics",
+        "blocked": "actual SAVE/REPORT owner and DSON, real identity/coverage/rule proof and Save-derived output",
+        "risks": "SAVE; IDENTITY; RIGHTS",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    },
+    {
+      "index": 15,
+      "group": "MCP-001~015/C01~12/T01~10",
+      "owner": "DP2-09",
+      "occurrences": 49,
+      "matched": 49,
+      "registered": [],
+      "explicit_mb_ac": [],
+      "disposition": "SOURCE_ROW_RECONCILED; remaining exact semantics/revision/individual AC/TV open where not explicit",
+      "group_entry": {
+        "v1_dependency": "T07/T08",
+        "candidate": "MCP OFF contract and deny-only tests; no enabled tool or effect",
+        "blocked": "actual trusted adapter/auth/capability/replay and authorized consumer proof",
+        "risks": "WRITE; IDENTITY; RIGHTS",
+        "classification": "CANDIDATE_FOR_SEPARATE_LIMITED_TASKS_APPROVAL",
+        "entry_authorized": false,
+        "leaf_status": "OPEN_EXISTING_GROUP_ONLY",
+        "rule": "Before assigning implementation Task, pin current exact requirement/Revision, acceptance and prerequisite TV role, actual V1 capability at exact commit, scope and negative test; no inferred historical ID or new official ID; no effect beyond verified capability."
+      }
+    }
+  ],
+  "bullet_correction": [
+    {
+      "id": "EXP-CUR-011",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "exact_bullet_matches": [
+        {
+          "s": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+          "line": 112
+        }
+      ],
+      "approved_overlay_page": "42dc68f5db4c813e8056d32c8c57e33e",
+      "approved_overlay_excerpt": [
+        "기존 5개 소분류 목록·뷰어·도감·스킨·설정 유지. 목록·카드·테이블 및 결과별 필터. 조건·결과·가중치·검증된 확률 조회 및 편집. 기벽·장신구·아이템·영웅 관계 및 발동 흐름. 이미지 조회·비교·검증된 편집, 애니메이션·FX 기술 검증. 상호작용·조건·보상·효과 참조 및 검증된 편집. 기존 4개 출력 유형 및 템플릿 유지, PPTX/XLSX/DOCX/TXT 적용. EXP-CUR-011\\~014 채택.",
+        "CUR-001\\~009, QUIRK-001\\~006, EXP-CUR-001\\~010 재사용. EXP-CUR-011 개별 문자열 영어 대체, 012 영어도 없으면 Localization ID, 013 별도 출력 언어, 014 유형별 프리셋 승인. 기존 지역 제목/페이지, 출처·상태, 번역·대사, 기본 언어, 공략형·상세형·비교형·검증형, 기존 PPT, 2개 카드/자동 분할, 표시 항목 선택 보존. PDF/MD 제외. 공통 Document Export 재사용, Report와 데이터 공유. CUR-G01\\~12 검토 후보를 기존 ID에 연결. V3 시뮬레이션/기대 보상/자동 분석 제외."
+      ],
+      "revision": "R001",
+      "acceptance": {
+        "source": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "condition": {
+          "id": "EXP-CUR-011",
+          "revision": "R001",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+          "source_row": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+          "existing_source_acceptance": {
+            "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+            "row": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+            "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+          },
+          "expected": "해당 문자열만 영어 대체",
+          "input": "언어 파일 있음·개별 문자열 누락·영어 있음",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "existing_ac_refs": [
+            "AC-G13",
+            "COM-AC11",
+            "COM-AC05"
+          ],
+          "existing_tv_candidates": [
+            {
+              "id": "TV-D06",
+              "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+              "source_row_currently_matched": true
+            },
+            {
+              "id": "TV-W01",
+              "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+              "source_row_currently_matched": true
+            },
+            {
+              "id": "TV-W08",
+              "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+              "source_row_currently_matched": true
+            }
+          ],
+          "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+          "approval": "AI_SCOPED_LOGICAL_ADOPTION_2026_12_09",
+          "execution": "NOT_RUN"
+        },
+        "common_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "technical_prerequisite_candidates": [
+          "TV-D06",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "design_detail": "내보내기"
+      },
+      "status": "REGISTERED_EXACT_REVISION_BULLET_CONFIRMED",
+      "note": "Initial table-only scanner did not index bullet lines; no source change."
+    },
+    {
+      "id": "EXP-CUR-012",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "exact_bullet_matches": [
+        {
+          "s": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+          "line": 113
+        }
+      ],
+      "approved_overlay_page": "42dc68f5db4c813e8056d32c8c57e33e",
+      "approved_overlay_excerpt": [
+        "기존 5개 소분류 목록·뷰어·도감·스킨·설정 유지. 목록·카드·테이블 및 결과별 필터. 조건·결과·가중치·검증된 확률 조회 및 편집. 기벽·장신구·아이템·영웅 관계 및 발동 흐름. 이미지 조회·비교·검증된 편집, 애니메이션·FX 기술 검증. 상호작용·조건·보상·효과 참조 및 검증된 편집. 기존 4개 출력 유형 및 템플릿 유지, PPTX/XLSX/DOCX/TXT 적용. EXP-CUR-011\\~014 채택.",
+        "CUR-001\\~009, QUIRK-001\\~006, EXP-CUR-001\\~010 재사용. EXP-CUR-011 개별 문자열 영어 대체, 012 영어도 없으면 Localization ID, 013 별도 출력 언어, 014 유형별 프리셋 승인. 기존 지역 제목/페이지, 출처·상태, 번역·대사, 기본 언어, 공략형·상세형·비교형·검증형, 기존 PPT, 2개 카드/자동 분할, 표시 항목 선택 보존. PDF/MD 제외. 공통 Document Export 재사용, Report와 데이터 공유. CUR-G01\\~12 검토 후보를 기존 ID에 연결. V3 시뮬레이션/기대 보상/자동 분석 제외."
+      ],
+      "revision": "R001",
+      "acceptance": {
+        "source": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "condition": {
+          "id": "EXP-CUR-012",
+          "revision": "R001",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+          "source_row": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+          "existing_source_acceptance": {
+            "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+            "row": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+            "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+          },
+          "expected": "Localization ID 표시",
+          "input": "선택 언어와 영어 키 없음",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "existing_ac_refs": [
+            "AC-G13",
+            "COM-AC11",
+            "COM-AC05"
+          ],
+          "existing_tv_candidates": [
+            {
+              "id": "TV-D06",
+              "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+              "source_row_currently_matched": true
+            },
+            {
+              "id": "TV-W01",
+              "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+              "source_row_currently_matched": true
+            },
+            {
+              "id": "TV-W08",
+              "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+              "source_row_currently_matched": true
+            }
+          ],
+          "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+          "approval": "AI_SCOPED_LOGICAL_ADOPTION_2026_12_09",
+          "execution": "NOT_RUN"
+        },
+        "common_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "technical_prerequisite_candidates": [
+          "TV-D06",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "design_detail": "내보내기"
+      },
+      "status": "REGISTERED_EXACT_REVISION_BULLET_CONFIRMED",
+      "note": "Initial table-only scanner did not index bullet lines; no source change."
+    },
+    {
+      "id": "EXP-CUR-013",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "exact_bullet_matches": [
+        {
+          "s": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+          "line": 114
+        }
+      ],
+      "approved_overlay_page": "42dc68f5db4c813e8056d32c8c57e33e",
+      "approved_overlay_excerpt": [
+        "기존 5개 소분류 목록·뷰어·도감·스킨·설정 유지. 목록·카드·테이블 및 결과별 필터. 조건·결과·가중치·검증된 확률 조회 및 편집. 기벽·장신구·아이템·영웅 관계 및 발동 흐름. 이미지 조회·비교·검증된 편집, 애니메이션·FX 기술 검증. 상호작용·조건·보상·효과 참조 및 검증된 편집. 기존 4개 출력 유형 및 템플릿 유지, PPTX/XLSX/DOCX/TXT 적용. EXP-CUR-011\\~014 채택.",
+        "CUR-001\\~009, QUIRK-001\\~006, EXP-CUR-001\\~010 재사용. EXP-CUR-011 개별 문자열 영어 대체, 012 영어도 없으면 Localization ID, 013 별도 출력 언어, 014 유형별 프리셋 승인. 기존 지역 제목/페이지, 출처·상태, 번역·대사, 기본 언어, 공략형·상세형·비교형·검증형, 기존 PPT, 2개 카드/자동 분할, 표시 항목 선택 보존. PDF/MD 제외. 공통 Document Export 재사용, Report와 데이터 공유. CUR-G01\\~12 검토 후보를 기존 ID에 연결. V3 시뮬레이션/기대 보상/자동 분석 제외."
+      ],
+      "revision": "R001",
+      "acceptance": {
+        "source": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "condition": {
+          "id": "EXP-CUR-013",
+          "revision": "R001",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+          "source_row": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+          "existing_source_acceptance": {
+            "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+            "row": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+            "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+          },
+          "expected": "출력 언어 및 fallback, UI 설정 불변",
+          "input": "프로그램 언어와 별도 출력 언어 다름",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "existing_ac_refs": [
+            "AC-G13",
+            "COM-AC11",
+            "COM-AC05"
+          ],
+          "existing_tv_candidates": [
+            {
+              "id": "TV-D06",
+              "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+              "source_row_currently_matched": true
+            },
+            {
+              "id": "TV-W01",
+              "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+              "source_row_currently_matched": true
+            },
+            {
+              "id": "TV-W08",
+              "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+              "source_row_currently_matched": true
+            }
+          ],
+          "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+          "approval": "AI_SCOPED_LOGICAL_ADOPTION_2026_12_09",
+          "execution": "NOT_RUN"
+        },
+        "common_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "technical_prerequisite_candidates": [
+          "TV-D06",
+          "TV-W01",
+          "TV-W08"
+        ],
+        "design_detail": "내보내기"
+      },
+      "status": "REGISTERED_EXACT_REVISION_BULLET_CONFIRMED",
+      "note": "Initial table-only scanner did not index bullet lines; no source change."
+    },
+    {
+      "id": "EXP-CUR-014",
+      "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+      "exact_bullet_matches": [
+        {
+          "s": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+          "line": 115
+        }
+      ],
+      "approved_overlay_page": "42dc68f5db4c813e8056d32c8c57e33e",
+      "approved_overlay_excerpt": [
+        "기존 5개 소분류 목록·뷰어·도감·스킨·설정 유지. 목록·카드·테이블 및 결과별 필터. 조건·결과·가중치·검증된 확률 조회 및 편집. 기벽·장신구·아이템·영웅 관계 및 발동 흐름. 이미지 조회·비교·검증된 편집, 애니메이션·FX 기술 검증. 상호작용·조건·보상·효과 참조 및 검증된 편집. 기존 4개 출력 유형 및 템플릿 유지, PPTX/XLSX/DOCX/TXT 적용. EXP-CUR-011\\~014 채택.",
+        "CUR-001\\~009, QUIRK-001\\~006, EXP-CUR-001\\~010 재사용. EXP-CUR-011 개별 문자열 영어 대체, 012 영어도 없으면 Localization ID, 013 별도 출력 언어, 014 유형별 프리셋 승인. 기존 지역 제목/페이지, 출처·상태, 번역·대사, 기본 언어, 공략형·상세형·비교형·검증형, 기존 PPT, 2개 카드/자동 분할, 표시 항목 선택 보존. PDF/MD 제외. 공통 Document Export 재사용, Report와 데이터 공유. CUR-G01\\~12 검토 후보를 기존 ID에 연결. V3 시뮬레이션/기대 보상/자동 분석 제외."
+      ],
+      "revision": "R001",
+      "acceptance": {
+        "source": {
+          "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+          "row": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+        },
+        "condition": {
+          "id": "EXP-CUR-014",
+          "revision": "R001",
+          "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c",
+          "source_row": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+          "existing_source_acceptance": {
+            "type": "SOURCE_APPROVED_POLICY_NOT_INDEPENDENT_NUMBERED_AC",
+            "row": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+            "source_page": "418c68f5db4c81bfbdc3d9ca36b50a1c"
+          },
+          "expected": "4개 출력 유형별 기존 기본 표시 항목 프리셋을 불러오고 사용자 선택 변경 가능, 실제 기본 필드 상세는 템플릿 승인/Verify에서 확인; 임의 기본값을 정식 채택하지 않음.",
+          "input": "4종 유형 전환 및 필드 선택",
+          "negative": "근거/출처/권한 미확인, stale, 실패/누락을 정상 완료로 표시하지 않음; 원본/Save 불변; 실제 시험 별도",
+          "existing_ac_refs": [
+            "AC-G13",
+            "COM-AC11",
+            "COM-AC05"
+          ],
+          "existing_tv_candidates": [
+            {
+              "id": "TV-W01",
+              "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+              "source_row_currently_matched": true
+            },
+            {
+              "id": "TV-W08",
+              "role": "PREREQUISITE_CANDIDATE_NOT_PRODUCT_ACCEPTANCE",
+              "source_row_currently_matched": true
+            }
+          ],
+          "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
+          "approval": "AI_SCOPED_LOGICAL_ADOPTION_2026_12_09",
+          "execution": "NOT_RUN"
+        },
+        "common_refs": [
+          "AC-G13",
+          "COM-AC11",
+          "COM-AC05"
+        ],
+        "technical_prerequisite_candidates": [
+          "TV-W01",
+          "TV-W08"
+        ],
+        "design_detail": "내보내기"
+      },
+      "status": "REGISTERED_EXACT_REVISION_BULLET_CONFIRMED",
+      "note": "Initial table-only scanner did not index bullet lines; no source change."
+    }
+  ],
+  "additional_document_sources": [
+    {
+      "page": "41cc68f5db4c8148ad70e91576253522",
+      "id": "DOC-001",
+      "title": "SDD-DOC-001 — 설명집 생성 — v1.0",
+      "content": "\n## 2026-12-03 — FIN 승인 정리\n\n사용자 FIN 권장 처리 위임: DOC-001 기능 방향 확정; PPTX/XLSX/DOCX/TXT만 현행 범위. PDF/MD 제외. 템플릿·이미지·확률 상세 Plan/Verify 보류.. 아래 Draft/승인 대기 문구는 과거 이력. Confirmed는 기능 요구사항에 한정하며 보류 설계 및 실제 검증을 승인하지 않는다.\n\n## 목적\n\n데이터 기반 설명집 Export 기능 중 설명집 생성의 요구사항을 정의한다.\n\n## 요구사항\n\n- Viewer 및 Data Index에서 선택한 게임 데이터로 설명집을 생성한다.\n\n## 입력\n\n- Source별 정규화된 게임 데이터 및 Viewer 선택 항목\n- 필요 시 이미지·Localization·관계·원본 필드\n\n## 처리\n\n- Parser / Data Index의 결과만 읽기 전용으로 사용\n- 공통 Document Data Model로 정리 후 Template Renderer에 전달\n\n## 출력\n\n- PPTX / XLSX / DOCX / TXT (현행 출력 형식; PDF 및 MD 제외)\n\n## 수락 기준 초안\n\n- [ ] 단일·선택·전체 범위 지원. 원본 데이터 수정 금지.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.\n\n## 예시 및 미확정\n\n- 예: 골동품 '가주의 상자'의 탐색·보상·이벤트 관련 값 및 상호작용 결과 설명. 현재 예시는 레이아웃 용도이며 실제 확률을 뜻하지 않는다.\n- 사용자 PPT 예시 수령 후 필드·레이아웃·페이지 구성·이미지 정책을 재정의한다.\n- 원본값과 실제 발생 확률의 차이, 조건부 결과 및 계산 방식은 실제 데이터 검증 후 확정한다.\n- 이 문서는 Draft이며 승인 전 기존 확정 요구사항을 변경하지 않는다.\n\n## 변경 이력\n\n- v1.0 (2026-11-18): 신규 설명집 Export 요구사항 초안 등록.\n",
+      "status": "CURRENT_DOCUMENT_AUTHORITY_REOPENED_NOT_HISTORIC_LEAF_EQUIVALENCE",
+      "revision": null,
+      "owner": "DP2-08",
+      "execution": "NOT_RUN"
+    },
+    {
+      "page": "41cc68f5db4c817d8ad3e324ddd44374",
+      "id": "DOC-002",
+      "title": "SDD-DOC-002 — 데이터 추출 — v1.0",
+      "content": "\n## 2026-12-03 — FIN 승인 정리\n\n사용자 FIN 권장 처리 위임: DOC-002 기능 방향 확정; PPTX/XLSX/DOCX/TXT만 현행 범위. PDF/MD 제외. 템플릿·이미지·확률 상세 Plan/Verify 보류.. 아래 Draft/승인 대기 문구는 과거 이력. Confirmed는 기능 요구사항에 한정하며 보류 설계 및 실제 검증을 승인하지 않는다.\n\n## 목적\n\n데이터 기반 설명집 Export 기능 중 데이터 추출의 요구사항을 정의한다.\n\n## 요구사항\n\n- 데이터 ID·Localization·Source·이미지·상호작용·결과·조건·확률을 실제 파서 및 인덱스에서 가져온다.\n\n## 입력\n\n- Source별 정규화된 게임 데이터 및 Viewer 선택 항목\n- 필요 시 이미지·Localization·관계·원본 필드\n\n## 처리\n\n- Parser / Data Index의 결과만 읽기 전용으로 사용\n- 공통 Document Data Model로 정리 후 Template Renderer에 전달\n\n## 출력\n\n- PPTX / XLSX / DOCX / TXT (현행 출력 형식; PDF 및 MD 제외)\n\n## 수락 기준 초안\n\n- [ ] 파일에 없는 값은 미확인으로 표시. 원본 경로/필드 근거 보존.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.\n\n## 예시 및 미확정\n\n- 예: 골동품 '가주의 상자'의 탐색·보상·이벤트 관련 값 및 상호작용 결과 설명. 현재 예시는 레이아웃 용도이며 실제 확률을 뜻하지 않는다.\n- 사용자 PPT 예시 수령 후 필드·레이아웃·페이지 구성·이미지 정책을 재정의한다.\n- 원본값과 실제 발생 확률의 차이, 조건부 결과 및 계산 방식은 실제 데이터 검증 후 확정한다.\n- 이 문서는 Draft이며 승인 전 기존 확정 요구사항을 변경하지 않는다.\n\n## 변경 이력\n\n- v1.0 (2026-11-18): 신규 설명집 Export 요구사항 초안 등록.\n",
+      "status": "CURRENT_DOCUMENT_AUTHORITY_REOPENED_NOT_HISTORIC_LEAF_EQUIVALENCE",
+      "revision": null,
+      "owner": "DP2-08",
+      "execution": "NOT_RUN"
+    },
+    {
+      "page": "41cc68f5db4c817a9975daf9183246ad",
+      "id": "DOC-003",
+      "title": "SDD-DOC-003 — 해석 및 설명 — v1.0",
+      "content": "\n## 2026-12-03 — FIN 승인 정리\n\n사용자 FIN 권장 처리 위임: 기능 방향 확정. PPTX/XLSX/DOCX/TXT만 현행 범위. PDF/MD 제외. 템플릿·이미지·확률 상세 Plan/Verify 보류. 아래 Draft 문구는 과거 이력. 구현 미검증.\n\n## 목적\n\n데이터 기반 설명집 Export 기능 중 해석 및 설명의 요구사항을 정의한다.\n\n## 요구사항\n\n- 데이터 필드를 사람이 읽기 쉬운 설명으로 변환하고 원본값과 해석값을 분리한다.\n\n## 입력\n\n- Source별 정규화된 게임 데이터 및 Viewer 선택 항목\n- 필요 시 이미지·Localization·관계·원본 필드\n\n## 처리\n\n- Parser / Data Index의 결과만 읽기 전용으로 사용\n- 공통 Document Data Model로 정리 후 Template Renderer에 전달\n\n## 출력\n\n- PPTX / XLSX / DOCX / TXT (현행 출력 형식; PDF 및 MD 제외)\n\n## 수락 기준 초안\n\n- [ ] 확률 원본값·조건부 확률·계산값을 구분하며 추정 수치 금지.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.\n\n## 예시 및 미확정\n\n- 예: 골동품 '가주의 상자'의 탐색·보상·이벤트 관련 값 및 상호작용 결과 설명. 현재 예시는 레이아웃 용도이며 실제 확률을 뜻하지 않는다.\n- 사용자 PPT 예시 수령 후 필드·레이아웃·페이지 구성·이미지 정책을 재정의한다.\n- 원본값과 실제 발생 확률의 차이, 조건부 결과 및 계산 방식은 실제 데이터 검증 후 확정한다.\n- 이 문서는 Draft이며 승인 전 기존 확정 요구사항을 변경하지 않는다.\n\n## 변경 이력\n\n- v1.0 (2026-11-18): 신규 설명집 Export 요구사항 초안 등록.\n",
+      "status": "CURRENT_DOCUMENT_AUTHORITY_REOPENED_NOT_HISTORIC_LEAF_EQUIVALENCE",
+      "revision": null,
+      "owner": "DP2-08",
+      "execution": "NOT_RUN"
+    },
+    {
+      "page": "41cc68f5db4c8106bb3eef466c99a043",
+      "id": "DOC-004",
+      "title": "SDD-DOC-004 — 다중 형식 Export — v1.0",
+      "content": "\n## 12 — V2 통합 기준선 최종 승인 — <date start=\"2026-12-05\" />\n\n사용자 최종 승인: Report 분석·집계·시각화 전담, 도구 > 내보내기 문서 제작·템플릿·레이아웃·미리보기·출력 전담, 동일 DocumentExportService/출력용 모델·렌더러 재사용, Viewer 직접 출력 유지. 이전 권장 설계 표현은 12단계 승인으로 범위 확정. Custom Mod Export 별도. 영웅 EXP-HERO-001(3페이지)·몬스터 EXP-MON-001(2페이지) 전용 템플릿 11-1 확정, 골동품 EXP-CUR-001\\~014 유지. 던전/마을/도감 세부 템플릿 미확정. PPTX/XLSX/DOCX/TXT 유지. <mention url=\"https://app.notion.com/p/42dc68f5db4c8128af90d744cd2f5d91\">SDD-V2-RESP-001 — 편집 책임 및 공통 기능 적용 — v1.1</mention>.\n\nV2 연계 참조만 추가; 기존 V1 DOC 계약과 문서 버전 보존.\n\n<mention url=\"https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db\">SDD-V2-BASELINE-001 — V2 요구사항 통합 기준선 — v1.5</mention>. 기존 V1 기준선·Plan·ID·우선순위·기술 게이트 불변. 기존 본문은 결정 이력으로 보존하고 명시된 V2 변경분에만 최신 결정 우선 적용. 세부 ID/AC 감사 및 실제 구현·기술 검증 미완료.\n\n## 2026-12-05 — V2 Report 연계 참조\n\n기존 DOC-001\\~007 및 PPTX/XLSX/DOCX/TXT, 전체 Viewer 직접 문서 출력 유지. V2 독립 Report 분석 결과는 공통 Document Export 서비스에 전달하는 방향(중복 최소화 권장안). Report 전용 별도 renderer/템플릿 저장소 불필요. 분석 결과 및 Viewer 선택 데이터에서 동일한 출력용 데이터 모델 사용. 게임 패키지 출력과 오류 문서 출력은 별도. V1 확정 계약·버전 변경 없음. <mention url=\"https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f\">SDD-V2-RPT-001 — 리포트 공통 요구사항 — v1.2</mention>.\n\n## 2026-12-03 — FIN 승인 정리\n\n사용자 FIN 권장 처리 위임: 기능 방향 확정. PPTX/XLSX/DOCX/TXT만 현행 범위. PDF/MD 제외. 템플릿·이미지·확률 상세 Plan/Verify 보류. 아래 Draft 문구는 과거 이력. 구현 미검증.\n\n## 2026-12-03 — CL-A 권장 처리 및 현행 기준\n\n출력 범위·형식·템플릿 선택, 누락 정보 및 실패 표시 보완. PPTX/XLSX/DOCX/TXT 유지. 출력 실패 기존 정상 결과 보호. 사용자 예시 및 세부 템플릿은 미확정 유지.\n\n사용자 권장 처리 위임에 따른 기능 기준. 기존 ID/버전 및 다른 미확정 항목 유지. 구현 테스트 미실행.\n\n## 2026-12-03 — Plan 진입 전 공통 정합화 (INT-12)\n\n2026-11-28 사용자 확정 REQ-EDIT-001에 따라 현행 문서 출력 형식은 PPTX/XLSX/DOCX/TXT. 기존 PPTX/MD/TXT/PDF 문구는 과거 초안이며 현행 지원 목록이 아니다. PDF는 제외, MD는 현행 확정 목록에 없음. 도구 > 내보내기와 데이터 파일 > 모드 내보내기 분리. 기존 수락 기준 유지, 실제 출력 테스트 미실행.\n\n근거: <mention url=\"https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1\">UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1</mention> 및 <mention url=\"https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79\">COMMON-HERO-001 — 영웅 공통 데이터·서비스 설계 — v2.0</mention>. 기존 ID·버전·승인·검증 상태 유지. 최신 사용자 확정 사항만 우선 적용하며 서비스 명칭/구현 방식은 설계 후보. 기존 이력은 보존한다.\n\n## 목적\n\n데이터 기반 설명집 Export 기능 중 다중 형식 Export의 요구사항을 정의한다.\n\n## 요구사항\n\n- 동일한 문서 데이터 모델에서 PPTX·XLSX·DOCX·TXT로 출력한다. PDF 제외, MD는 현행 확정 범위 아님.\n\n## 입력\n\n- Source별 정규화된 게임 데이터 및 Viewer 선택 항목\n- 필요 시 이미지·Localization·관계·원본 필드\n\n## 처리\n\n- Parser / Data Index의 결과만 읽기 전용으로 사용\n- 공통 Document Data Model로 정리 후 Template Renderer에 전달\n\n## 출력\n\n- PPTX / XLSX / DOCX / TXT (현행 확정 출력 형식)\n\n## 수락 기준 초안\n\n- [ ] 형식별 내용 일관성, UTF-8 한글, 누락 필드 처리 검증.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.\n\n## 예시 및 미확정\n\n- 예: 골동품 '가주의 상자'의 탐색·보상·이벤트 관련 값 및 상호작용 결과 설명. 현재 예시는 레이아웃 용도이며 실제 확률을 뜻하지 않는다.\n- 사용자 PPT 예시 수령 후 필드·레이아웃·페이지 구성·이미지 정책을 재정의한다.\n- 원본값과 실제 발생 확률의 차이, 조건부 결과 및 계산 방식은 실제 데이터 검증 후 확정한다.\n- 이 문서는 Draft이며 승인 전 기존 확정 요구사항을 변경하지 않는다.\n\n## 변경 이력\n\n- v1.0 (2026-11-18): 신규 설명집 Export 요구사항 초안 등록.\n",
+      "status": "CURRENT_DOCUMENT_AUTHORITY_REOPENED_NOT_HISTORIC_LEAF_EQUIVALENCE",
+      "revision": null,
+      "owner": "DP2-08",
+      "execution": "NOT_RUN"
+    },
+    {
+      "page": "41cc68f5db4c8106b3e3cdd6c725f829",
+      "id": "DOC-005",
+      "title": "SDD-DOC-005 — 출력 범위 선택 — v1.0",
+      "content": "\n## 2026-12-03 — FIN 승인 정리\n\n사용자 FIN 권장 처리 위임: 기능 방향 확정. PPTX/XLSX/DOCX/TXT만 현행 범위. PDF/MD 제외. 템플릿·이미지·확률 상세 Plan/Verify 보류. 아래 Draft 문구는 과거 이력. 구현 미검증.\n\n## 목적\n\n데이터 기반 설명집 Export 기능 중 출력 범위 선택의 요구사항을 정의한다.\n\n## 요구사항\n\n- 단일 항목·복수 선택·필터 결과·전체 항목 중 출력 범위를 선택한다.\n\n## 입력\n\n- Source별 정규화된 게임 데이터 및 Viewer 선택 항목\n- 필요 시 이미지·Localization·관계·원본 필드\n\n## 처리\n\n- Parser / Data Index의 결과만 읽기 전용으로 사용\n- 공통 Document Data Model로 정리 후 Template Renderer에 전달\n\n## 출력\n\n- PPTX / XLSX / DOCX / TXT (현행 출력 형식; PDF 및 MD 제외)\n\n## 수락 기준 초안\n\n- [ ] 출력 목록과 선택 범위 일치. 대량 출력 분할 정책은 검토.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.\n\n## 예시 및 미확정\n\n- 예: 골동품 '가주의 상자'의 탐색·보상·이벤트 관련 값 및 상호작용 결과 설명. 현재 예시는 레이아웃 용도이며 실제 확률을 뜻하지 않는다.\n- 사용자 PPT 예시 수령 후 필드·레이아웃·페이지 구성·이미지 정책을 재정의한다.\n- 원본값과 실제 발생 확률의 차이, 조건부 결과 및 계산 방식은 실제 데이터 검증 후 확정한다.\n- 이 문서는 Draft이며 승인 전 기존 확정 요구사항을 변경하지 않는다.\n\n## 변경 이력\n\n- v1.0 (2026-11-18): 신규 설명집 Export 요구사항 초안 등록.\n",
+      "status": "CURRENT_DOCUMENT_AUTHORITY_REOPENED_NOT_HISTORIC_LEAF_EQUIVALENCE",
+      "revision": null,
+      "owner": "DP2-08",
+      "execution": "NOT_RUN"
+    },
+    {
+      "page": "41cc68f5db4c81cc9414c3c67cb63b7c",
+      "id": "DOC-006",
+      "title": "SDD-DOC-006 — 템플릿 기반 레이아웃 — v1.0",
+      "content": "\n## 2026-12-06 — 기존 제공 PPT 및 전용 출력 승인 정정 (현행)\n\nPPT 예시는 이미 사용자 제공 완료: Library의 골동품 공략(1).pptx(2026-11-26), 골동품 공략(2).pptx(2026-11-27), 골동품 공략.pdf(2026-11-26) 재검색 확인. <mention url=\"https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2\">REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0</mention> 및 <mention url=\"https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c\">REQ-CUR-001 — Curio·Quirk Viewer 요구사항 — v1.0</mention>의 기존 출력 기준/골동품 공략형 템플릿을 사용. 2026-12-05 V2 CL-04/07 승인 및 <mention url=\"https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db\">SDD-V2-BASELINE-001 — V2 요구사항 통합 기준선 — v1.5</mention>의 전용 템플릿: <mention url=\"https://app.notion.com/p/42dc68f5db4c81b3a187ce361faff101\">EXP-HERO-001 — 영웅 문서 출력 및 전용 템플릿 — v1.0</mention> 기본 3p, <mention url=\"https://app.notion.com/p/42dc68f5db4c816d8605e7e77286899e\">EXP-MON-001 — 몬스터 문서 출력 및 전용 템플릿 — v1.0</mention> 2p, 골동품 2카드/페이지·긴 카드 분할, <mention url=\"https://app.notion.com/p/42dc68f5db4c81a394f8f7ebbfcf9fde\">EXP-DUN-001 — 던전 전용 문서 템플릿 — v1.0</mention> 3p, <mention url=\"https://app.notion.com/p/42dc68f5db4c81afb6e6f5174b56d2bf\">EXP-HAM-001 — 마을 전용 문서 템플릿 — v1.0</mention> 3p 및 개별 시설, <mention url=\"https://app.notion.com/p/42dc68f5db4c81a0a97dca474ddbdab3\">EXP-CDX-001 — 도감 전용 문서 템플릿 — v1.0</mention> 유형별 가변 배치. 공략/상세/비교/검증형, 페이지형 기준·자동 확장, 공통 DocumentExportService, 직접 Viewer 출력 유지. 요구사항·출력 방향 확정과 실제 템플릿 파일/renderer 구현 및 레이아웃 검증은 별개. V1 공통 출력 범위 및 V2 확장 구분 유지. PPTX/XLSX/DOCX/TXT 출력, PDF는 참고 자료만. PPT 재제공 요청 삭제. 실제 PPT 개체 속성/정밀 치수 및 게임 데이터의 정확성은 이번 확인 범위가 아니며 구현/검증에서 확인.\n\n이전 '추후 제공', 'PPT 수령 전', 'PPT 예시 미확보' 문구는 과거 이력/잘못된 잔여 분류. 기존 DOC006 기능 방향 승인 유지. 남은 것은 실제 template/renderer 구현, 지원 형식별 레이아웃·이미지/확률 근거 및 출력 수락 시험. 제품 NOT\\_RUN.\n\n## 2026-12-03 — FIN 승인 정리\n\n사용자 FIN 권장 처리 위임: 기능 방향 확정. PPTX/XLSX/DOCX/TXT만 현행 범위. PDF/MD 제외. 템플릿·이미지·확률 상세 Plan/Verify 보류. 아래 Draft 문구는 과거 이력. 구현 미검증.\n\n## 목적\n\n데이터 기반 설명집 Export 기능 중 템플릿 기반 레이아웃의 요구사항을 정의한다.\n\n## 요구사항\n\n- 사용자가 추후 제공할 PPT 예시를 분석하여 설명집의 페이지·표·이미지 레이아웃을 정의한다.\n\n## 입력\n\n- Source별 정규화된 게임 데이터 및 Viewer 선택 항목\n- 필요 시 이미지·Localization·관계·원본 필드\n\n## 처리\n\n- Parser / Data Index의 결과만 읽기 전용으로 사용\n- 공통 Document Data Model로 정리 후 Template Renderer에 전달\n\n## 출력\n\n- PPTX / XLSX / DOCX / TXT (현행 출력 형식; PDF 및 MD 제외)\n\n## 수락 기준 초안\n\n- [ ] PPT 수령 전 템플릿 사양과 디자인은 미확정.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.\n\n## 예시 및 미확정\n\n- 예: 골동품 '가주의 상자'의 탐색·보상·이벤트 관련 값 및 상호작용 결과 설명. 현재 예시는 레이아웃 용도이며 실제 확률을 뜻하지 않는다.\n- 사용자 PPT 예시 수령 후 필드·레이아웃·페이지 구성·이미지 정책을 재정의한다.\n- 원본값과 실제 발생 확률의 차이, 조건부 결과 및 계산 방식은 실제 데이터 검증 후 확정한다.\n- 이 문서는 Draft이며 승인 전 기존 확정 요구사항을 변경하지 않는다.\n\n## 변경 이력\n\n- v1.0 (2026-11-18): 신규 설명집 Export 요구사항 초안 등록.\n",
+      "status": "CURRENT_DOCUMENT_AUTHORITY_REOPENED_NOT_HISTORIC_LEAF_EQUIVALENCE",
+      "revision": null,
+      "owner": "DP2-08",
+      "execution": "NOT_RUN"
+    },
+    {
+      "page": "41cc68f5db4c81dbbc2de80cf578bf3b",
+      "id": "DOC-007",
+      "title": "SDD-DOC-007 — 근거 및 오류 표시 — v1.0",
+      "content": "\n## 2026-12-03 — FIN 승인 정리\n\n사용자 FIN 권장 처리 위임: 기능 방향 확정. PPTX/XLSX/DOCX/TXT만 현행 범위. PDF/MD 제외. 템플릿·이미지·확률 상세 Plan/Verify 보류. 아래 Draft 문구는 과거 이력. 구현 미검증.\n\n## 목적\n\n데이터 기반 설명집 Export 기능 중 근거 및 오류 표시의 요구사항을 정의한다.\n\n## 요구사항\n\n- 각 항목의 Source·파일 경로·데이터 ID·계산 근거·누락값·오류를 구분해 기록한다.\n\n## 입력\n\n- Source별 정규화된 게임 데이터 및 Viewer 선택 항목\n- 필요 시 이미지·Localization·관계·원본 필드\n\n## 처리\n\n- Parser / Data Index의 결과만 읽기 전용으로 사용\n- 공통 Document Data Model로 정리 후 Template Renderer에 전달\n\n## 출력\n\n- PPTX / XLSX / DOCX / TXT (현행 출력 형식; PDF 및 MD 제외)\n\n## 수락 기준 초안\n\n- [ ] 미확인 수치 임의 생성 금지. 모드 충돌과 데이터 출처 식별.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.\n\n## 예시 및 미확정\n\n- 예: 골동품 '가주의 상자'의 탐색·보상·이벤트 관련 값 및 상호작용 결과 설명. 현재 예시는 레이아웃 용도이며 실제 확률을 뜻하지 않는다.\n- 사용자 PPT 예시 수령 후 필드·레이아웃·페이지 구성·이미지 정책을 재정의한다.\n- 원본값과 실제 발생 확률의 차이, 조건부 결과 및 계산 방식은 실제 데이터 검증 후 확정한다.\n- 이 문서는 Draft이며 승인 전 기존 확정 요구사항을 변경하지 않는다.\n\n## 변경 이력\n\n- v1.0 (2026-11-18): 신규 설명집 Export 요구사항 초안 등록.\n",
+      "status": "CURRENT_DOCUMENT_AUTHORITY_REOPENED_NOT_HISTORIC_LEAF_EQUIVALENCE",
+      "revision": null,
+      "owner": "DP2-08",
+      "execution": "NOT_RUN"
+    },
+    {
+      "page": "42dc68f5db4c81a394f8f7ebbfcf9fde",
+      "id": "EXP-DUN-001",
+      "title": "EXP-DUN-001 — 던전 전용 문서 템플릿 — v1.0",
+      "content": "\n## 승인 범위\n\nCL-04-03 던전당 공략형 기본 3페이지, 데이터 길이·복합 던전·보스·출현 규칙에 따라 자동 확장. 상세/비교/검증형 포함.\n\n| 페이지 | 기본 구성 |\n| --- | --- |\n| 1 | 던전 이미지·기본 정보·해금 조건·지역 및 방·복도 구조 |\n| 2 | 출현 몬스터·골동품·Encounter·Mash·Battle 구성 |\n| 3 | 퀘스트·보스·목표·특수 조건·보상 |\n| 추가 | 복합 던전·보스 단계·상세 출현 규칙 |\n\n## 상세형 및 선택 필드\n\n| 분류 | 표시 항목 |\n| --- | --- |\n| 기본 정보 | 이름·ID·출처·난이도·지역 |\n| 던전 구조 | 방·복도·Interior·고정 구조 |\n| 몬스터 | 종족·크기·출현 조건·배치 |\n| 골동품 | 출현 조건·상호작용 참조 |\n| Encounter | 전투 구성·슬롯·가중치·조건 |\n| Mash/Battle | 출현 조합·참조·전투 구성 |\n| 퀘스트 | Quest Window·목표·조건·해금 |\n| 보스 | 출현 조건·관련 퀘스트·특수 행동 |\n| 보상 | 완료 보상·Encounter 고유 보상·Loot |\n| 리소스 | 배경·이미지·FX·환경 데이터 |\n| Localization | 이름·설명·관련 문자열 |\n| 원본 데이터 | 실제 파일·참조 관계·검증 상태 |\n\n비교형: 지역·난이도·출현 구성·퀘스트·보상·모드·버전 비교, 근거 및 조건 표시. 검증형: 누락 참조·배치/점유 규칙·퀘스트 조건·리소스·보상 오류. 고정 구조와 확인된 방/복도 관계·출현 규칙만 시각화; 실제 랜덤 생성 지도 예측/시뮬레이션 V3. Save 실제 진행 별도. Encounter 고유 보상과 몬스터 소유 보상 편집 책임 변경 없음. DUN-001\\~004/INT-001\\~003 기존 보존.<br /><mention url=\"https://app.notion.com/p/42dc68f5db4c8120a3bccb0609965c3e\">SDD-V2-DUN-001 — 던전 공통 요구사항 — v1.0</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c816ab603d26ab71628a0\">SDD-V2-DUN-CONFIG-001 — 던전 구성 — v1.1</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c81b5be1fe09ee898ace5\">SDD-V2-DUN-SETTING-001 — 던전 설정 — v1.1</mention>\n\n## 공통 승인 및 보호 계약\n\n2026-12-05 CL-04 사용자 승인. 공략형·상세형·비교형·검증형 4개 용도 프리셋, 제시 필드 지원 목표·사용자 선택, 공통 DocumentExportService 및 Viewer 직접 출력 유지. 기존 DOC-001\\~007/EXPORT-001, EXP-CUR-001\\~014, EXP-HERO-001, EXP-MON-001 유지. Report 분석 전담, 내보내기 문서 제작 전담, Custom Mod Export와 구분. PPTX/XLSX/DOCX/TXT 유지. 기본 페이지 기준은 PPTX/DOCX 등 페이지형 출력에 적용, XLSX/TXT 물리 페이지 강제 금지. 실제 이미지·선택 리소스·Viewer 시각화 재사용, 누락 시 상태 및 대체 표시. 언어·범위·필드·템플릿·레이아웃·프리셋 설정 공통 계약 적용. Source/RecordRef/FileRef/Revision/근거/검증 상태 및 집계 조건 표시, 원본값/해석/계산값/Save 실측 구분. 미기록/미지원/오류/해당 없음/실제 0 구분, 가중치와 검증 확률 구분. 검증 보고서는 게임 Export 차단과 독립, 안전한 문서 출력 조건 유지. 원본 4종 및 Save 읽기 전용. 실제 템플릿 파일, 세부 필드·레이아웃·renderer/한글·이미지·페이지 분할 및 게임 규칙 검증 미완료. 기존 ID·우선순위·AC 보존; 상세 ID/AC 전수 매핑 V2 Plan. V1 기준선·Plan·GitHub 변경 없음.<br /><mention url=\"https://app.notion.com/p/42dc68f5db4c81b9bb1bc688db1ec339\">SDD-V2-RPT-TEMPLATE-001 — 템플릿 및 시각화 — v1.3</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c811a99b9c00e59a3db09\">SDD-V2-RPT-EXPORT-001 — 출력 형식·사용자 설정·검증 — v1.0</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db\">SDD-V2-BASELINE-001 — V2 요구사항 통합 기준선 — v1.5</mention> · <mention url=\"https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2\">REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0</mention> · <mention url=\"https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043\">SDD-DOC-004 — 다중 형식 Export — v1.0</mention>\n",
+      "status": "CURRENT_DOCUMENT_AUTHORITY_REOPENED_NOT_HISTORIC_LEAF_EQUIVALENCE",
+      "revision": null,
+      "owner": "DP2-08",
+      "execution": "NOT_RUN"
+    },
+    {
+      "page": "42dc68f5db4c81afb6e6f5174b56d2bf",
+      "id": "EXP-HAM-001",
+      "title": "EXP-HAM-001 — 마을 전용 문서 템플릿 — v1.0",
+      "content": "\n## 승인 범위\n\nCL-04-04 마을 전체 공략형 기본 3페이지 및 자동 확장, 선택 개별 건물/시설 출력, 상세/비교/검증형 포함.\n\n| 페이지 | 기본 구성 |\n| --- | --- |\n| 1 | 마을 전체 모습·건물 배치·시설 종류·기능 |\n| 2 | 건물별 강화 단계·비용·해금 조건·효과 |\n| 3 | District·Estate·Town Event·특수 조건·보상 |\n| 추가 | 개별 건물 상세 및 복합 이벤트 |\n\n## 상세형 및 선택 필드\n\n| 분류 | 표시 항목 |\n| --- | --- |\n| 마을 | 배경·구성·건물 목록 |\n| 건물 | 이미지·기능·위치·크기 |\n| 시설 | 이용 조건·대상·효과 |\n| 강화 | 단계·자원 비용·선행 조건 |\n| District | 건설 조건·비용·적용 효과 |\n| Estate | 확인된 영지 관련 데이터 |\n| Town Event | 발동 조건·대상·효과·보상 |\n| 대사 | 일반·대기·기벽·시설·이벤트 대사 |\n| 관련 콘텐츠 | 영웅·기벽·질병·아이템·효과 |\n| 리소스 | 배경·시설·이미지·애니메이션·FX |\n| 원본 데이터 | 출처·ID·실제 파일·검증 상태 |\n\n비교형: 건물·시설별 강화 비용·효과·배치·이벤트·모드 변경 및 버전. 검증형: 시설 참조·강화 조건·자원·이벤트·리소스 누락/오류. 기존 마을 모습·구성의 실제 배치 시각화 재사용, 미확인 좌표·충돌 규칙 추정 금지. 실제 Save 해금/강화/자원/이벤트 상태는 기본 정의와 별도 캠페인 데이터. 기존 HAM-001\\~006/BUILD-001\\~003/QUIRK-002/HD-001/004 보존. 시설·이벤트 보상 담당 유지.<br /><mention url=\"https://app.notion.com/p/42dc68f5db4c81b2a2abf1ea423472b9\">SDD-V2-HAM-001 — 마을 공통 요구사항 — v1.0</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c81649470f8bbf62e6e54\">SDD-V2-HAM-CONFIG-001 — 마을 구성 — v1.1</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c817c90d4db257994e323\">SDD-V2-HAM-SETTING-001 — 마을 설정 — v1.1</mention>\n\n## 공통 승인 및 보호 계약\n\n2026-12-05 CL-04 사용자 승인. 공략형·상세형·비교형·검증형 4개 용도 프리셋, 제시 필드 지원 목표·사용자 선택, 공통 DocumentExportService 및 Viewer 직접 출력 유지. 기존 DOC-001\\~007/EXPORT-001, EXP-CUR-001\\~014, EXP-HERO-001, EXP-MON-001 유지. Report 분석 전담, 내보내기 문서 제작 전담, Custom Mod Export와 구분. PPTX/XLSX/DOCX/TXT 유지. 기본 페이지 기준은 PPTX/DOCX 등 페이지형 출력에 적용, XLSX/TXT 물리 페이지 강제 금지. 실제 이미지·선택 리소스·Viewer 시각화 재사용, 누락 시 상태 및 대체 표시. 언어·범위·필드·템플릿·레이아웃·프리셋 설정 공통 계약 적용. Source/RecordRef/FileRef/Revision/근거/검증 상태 및 집계 조건 표시, 원본값/해석/계산값/Save 실측 구분. 미기록/미지원/오류/해당 없음/실제 0 구분, 가중치와 검증 확률 구분. 검증 보고서는 게임 Export 차단과 독립, 안전한 문서 출력 조건 유지. 원본 4종 및 Save 읽기 전용. 실제 템플릿 파일, 세부 필드·레이아웃·renderer/한글·이미지·페이지 분할 및 게임 규칙 검증 미완료. 기존 ID·우선순위·AC 보존; 상세 ID/AC 전수 매핑 V2 Plan. V1 기준선·Plan·GitHub 변경 없음.<br /><mention url=\"https://app.notion.com/p/42dc68f5db4c81b9bb1bc688db1ec339\">SDD-V2-RPT-TEMPLATE-001 — 템플릿 및 시각화 — v1.3</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c811a99b9c00e59a3db09\">SDD-V2-RPT-EXPORT-001 — 출력 형식·사용자 설정·검증 — v1.0</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db\">SDD-V2-BASELINE-001 — V2 요구사항 통합 기준선 — v1.5</mention> · <mention url=\"https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2\">REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0</mention> · <mention url=\"https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043\">SDD-DOC-004 — 다중 형식 Export — v1.0</mention>\n",
+      "status": "CURRENT_DOCUMENT_AUTHORITY_REOPENED_NOT_HISTORIC_LEAF_EQUIVALENCE",
+      "revision": null,
+      "owner": "DP2-08",
+      "execution": "NOT_RUN"
+    },
+    {
+      "page": "42dc68f5db4c81a0a97dca474ddbdab3",
+      "id": "EXP-CDX-001",
+      "title": "EXP-CDX-001 — 도감 전용 문서 템플릿 — v1.0",
+      "content": "\n## 승인 범위\n\nCL-04-05 전체 도감 대상 유형별 카드·표·본문·관계도·배치 이미지 가변 템플릿 및 공략/상세/비교/검증형. 기존 19개 기능/도감 9개 소분류 유지, 새 메뉴 없음. 모든 제시 항목 선택 출력.\n\n| 상세 기능형 7개 | 기본 표시 항목 |\n| --- | --- |\n| 기벽 / 질병 | 효과·획득·제거·치료·상호배제·강제 상호작용 |\n| 버프 / 디버프 | 대상·Stat·수치·발동 조건·중첩·지속·제거 |\n| 장신구 | 이미지·수치·전용 영웅·세트·장착 조건·획득 |\n| 아이템 / 자원 | 이미지·가격·스택·사용 조건·획득·효과 |\n| 효과 / 효과검색기 | 발동 조건·대상·수치·결과·역참조 |\n| 영웅의 기상 / 절망 | 발동 조건·특수 행동·효과·대사·종료 |\n| 일지 | 이미지·본문·순서·시리즈·관련 콘텐츠 |\n\n| 원본 데이터 조회 11개 | 기본 표시 항목 |\n| --- | --- |\n| 미분류 데이터 | 파일·유형·원본 내용·지원 수준 |\n| 능력치 | Stat ID·수치·관련 효과 |\n| 스킬 | 아이콘·레벨·사용 및 대상 범위·조건 |\n| 상태 | 발동·유지·종료·효과 |\n| 보상 테이블 | 아이템·수량·가중치·조건·역참조 |\n| 대사 | 발화 주체·상황·문자열·조건 |\n| 나레이션 | 문자열·발동 상황·음성 참조 |\n| 사운드 | 파일 정보·ID·참조·지원 상태 |\n| 영상 | 파일 정보·ID·관련 콘텐츠 |\n| 시각효과 | FX·애니메이션·리소스·발동 참조 |\n| 게임규칙 | 원본 규칙·적용 범위·관련 데이터 |\n\n설정 1개: 인벤토리 배치(보급품 창/던전 가방/장신구·자원 보관함/아이템 스택, 지원되는 속성) 및 공용 이미지 비교·변경 이력·검증 결과 출력. 논리 수용량/시각적 배치 구분. 보상 테이블 조회 및 출력은 읽기 전용, 기존 대분류 편집 책임 및 공용 Loot 전용 편집기 보류 유지.\n\n## 기본 배치\n\n| 데이터 형태 | 기본 배치 |\n| --- | --- |\n| 기벽·질병·장신구·아이템 | 짧은 콘텐츠 2카드/페이지 |\n| 스킬·버프·효과·상태 | 상세 카드 또는 표 |\n| 일지·대사·나레이션 | 본문 및 문자열 목록 |\n| 능력치·보상·게임규칙 | 데이터 테이블 |\n| 사운드·영상·FX | 리소스 목록·확인 이미지·참조 정보 |\n| 인벤토리 | 배치 이미지·슬롯·속성표 |\n| 복잡한 관계 | 개별 페이지·관계 구조도 |\n\n유형별 기본 템플릿 선택, 사용자 항목/배치 변경, 긴 데이터 자동 분할. 비교형은 유형/출처/버전/지원 속성/이미지 및 변경 비교, 검증형은 ID·참조·구문·리소스·번역·미지원 및 근거. 실제 문서 내 음성/영상 재생·삽입은 자동 승인하지 않으며 형식별 정보/확인 이미지 기본 출력. CV-01\\~15/CSET-001\\~024 유지.<br /><mention url=\"https://app.notion.com/p/42dc68f5db4c816686a6d4af60d0d778\">SDD-V2-CDX-001 — 도감 공통 요구사항 — v1.3</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c814ab865c9cddf93abd5\">SDD-V2-CDX-VIEW-001 — 도감 조회 확장 — v1.3</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c815ab0c4dceb1da01f85\">SDD-V2-CDX-SETTING-001 — 도감 설정 및 편집 책임 확장 — v1.4</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c81ffad86d1ac9de85584\">SDD-V2-MENU-001 — 최종 메뉴 구조 — v1.1</mention>\n\n## 공통 승인 및 보호 계약\n\n2026-12-05 CL-04 사용자 승인. 공략형·상세형·비교형·검증형 4개 용도 프리셋, 제시 필드 지원 목표·사용자 선택, 공통 DocumentExportService 및 Viewer 직접 출력 유지. 기존 DOC-001\\~007/EXPORT-001, EXP-CUR-001\\~014, EXP-HERO-001, EXP-MON-001 유지. Report 분석 전담, 내보내기 문서 제작 전담, Custom Mod Export와 구분. PPTX/XLSX/DOCX/TXT 유지. 기본 페이지 기준은 PPTX/DOCX 등 페이지형 출력에 적용, XLSX/TXT 물리 페이지 강제 금지. 실제 이미지·선택 리소스·Viewer 시각화 재사용, 누락 시 상태 및 대체 표시. 언어·범위·필드·템플릿·레이아웃·프리셋 설정 공통 계약 적용. Source/RecordRef/FileRef/Revision/근거/검증 상태 및 집계 조건 표시, 원본값/해석/계산값/Save 실측 구분. 미기록/미지원/오류/해당 없음/실제 0 구분, 가중치와 검증 확률 구분. 검증 보고서는 게임 Export 차단과 독립, 안전한 문서 출력 조건 유지. 원본 4종 및 Save 읽기 전용. 실제 템플릿 파일, 세부 필드·레이아웃·renderer/한글·이미지·페이지 분할 및 게임 규칙 검증 미완료. 기존 ID·우선순위·AC 보존; 상세 ID/AC 전수 매핑 V2 Plan. V1 기준선·Plan·GitHub 변경 없음.<br /><mention url=\"https://app.notion.com/p/42dc68f5db4c81b9bb1bc688db1ec339\">SDD-V2-RPT-TEMPLATE-001 — 템플릿 및 시각화 — v1.3</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c811a99b9c00e59a3db09\">SDD-V2-RPT-EXPORT-001 — 출력 형식·사용자 설정·검증 — v1.0</mention> · <mention url=\"https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db\">SDD-V2-BASELINE-001 — V2 요구사항 통합 기준선 — v1.5</mention> · <mention url=\"https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2\">REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0</mention> · <mention url=\"https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043\">SDD-DOC-004 — 다중 형식 Export — v1.0</mention>\n",
+      "status": "CURRENT_DOCUMENT_AUTHORITY_REOPENED_NOT_HISTORIC_LEAF_EQUIVALENCE",
+      "revision": null,
+      "owner": "DP2-08",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "registered_missing": [],
+  "existing_exceptions": [
+    "FAV-004 numbering gap",
+    "BL-R04 PARTIAL",
+    "BL-R05 82/16",
+    "E03 91/45",
+    "IA15"
+  ],
+  "e04": [
+    {
+      "id": "CUR-008",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-04",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "CUR-009",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-04",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "DUN-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "DUN-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "DUN-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "DUN-004",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "INT-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "INT-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "INT-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "HAM-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "HAM-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "HAM-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "HAM-004",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "HAM-005",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "HAM-006",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "BUILD-001",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "BUILD-002",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "BUILD-003",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-05",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "MINT-001",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-001 | 공식 모드 매니저 구조 및 저장 방식 분석 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "MINT-002",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-002 | 설치·실행 환경 탐지 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "MINT-003",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-003 | 모드 식별자 매핑 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "MINT-004",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-004 | 활성화 상태 가져오기 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "MINT-005",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-005 | 적용 순서 가져오기 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "MINT-006",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-006 | 활성화·순서 설정 내보내기 및 명시적 적용 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "MINT-007",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-007 | 모드 프로필 관리 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "MINT-008",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-008 | 설정 백업 및 복구 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "MINT-009",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-009 | 변경점 비교 및 적용 전 검증 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "MINT-010",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-010 | 공식 매니저 버전별 호환성 검사 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "MINT-011",
+      "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "| MINT-011 | 기존 게임 내 모드 관리 방식 호환 |",
+      "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "CREATE-01",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "CREATE-02",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "CREATE-03",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "CREATE-04",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "CREATE-05",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "CREATE-06",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "CREATE-07",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "LOCALIZE-01",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "LOCALIZE-02",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "LOCALIZE-03",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "LOCALIZE-04",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "LOCALIZE-05",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "LOCALIZE-06",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "LOCALIZE-07",
+      "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+      "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-07",
+      "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "DOC-001",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c8148ad70e91576253522",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "DOC-002",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c817d8ad3e324ddd44374",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "DOC-003",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c817a9975daf9183246ad",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "DOC-004",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "DOC-005",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c8106b3e3cdd6c725f829",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "DOC-006",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c81cc9414c3c67cb63b7c",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "DOC-007",
+      "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+      "formal_revision": null,
+      "source_page": "https://app.notion.com/p/41cc68f5db4c81dbbc2de80cf578bf3b",
+      "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": null,
+      "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+      "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+      "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09"
+    },
+    {
+      "id": "EXP-CUR-011",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "PRESERVE_EXISTING_FORMAL_R001"
+    },
+    {
+      "id": "EXP-CUR-012",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "PRESERVE_EXISTING_FORMAL_R001"
+    },
+    {
+      "id": "EXP-CUR-013",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "PRESERVE_EXISTING_FORMAL_R001"
+    },
+    {
+      "id": "EXP-CUR-014",
+      "status": "FORMAL_R001",
+      "formal_revision": "R001",
+      "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+      "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+      "execution": "NOT_RUN",
+      "exact_title_row_observed": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+      "disposition_current": "PRESERVE_FORMAL_R001",
+      "owner": "DP2-08",
+      "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+      "historical_leaf_status": "EXISTING_FORMAL",
+      "approval": "PRESERVE_EXISTING_FORMAL_R001"
+    }
+  ],
+  "guards": [
+    "Use explicit existing REQ/Revision/AC only, no invented historical equivalence or new IDs.",
+    "93 registered plus MB20 explicit AC link not a new canonical requirement total.",
+    "Historical group and current approved document scope are separate; actual per-leaf service/TV or authority missing remains OPEN.",
+    "No Tasks, code, V4–V6, master plan, architecture edges or technical status change."
+  ],
+  "new_formal_ids": 0,
+  "new_edges": 0,
+  "product_tests": 0
+}

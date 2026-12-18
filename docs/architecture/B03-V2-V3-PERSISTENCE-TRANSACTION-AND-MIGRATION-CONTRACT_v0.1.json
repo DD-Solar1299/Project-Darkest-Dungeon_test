@@ -1,0 +1,982 @@
+{
+  "document_id": "B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "SCOPED_PERSISTENCE_DESIGN_COMPLETE_WITH_GATES / ACTUAL_STORAGE_MIGRATION_AND_WINDOWS_PROOF_OPEN / P03_PARTIAL / FULL_TASKS_NO_GO",
+  "scope": "B03 design continuation; no production code, schema activation, actual user DB, Workspace/Save/game/export changes. I11 external scope B04 and I12 broker/transport/log writer B05 remain held. No cross-store transaction or fifth business authority.",
+  "pins": [
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-STORAGE-AND-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "506f81861315f2d2f851e2fa4339e1e12c93ed06"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-CONTRACT-REVIEW-AND-HANDOFF_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "55d3efb555f44433cd7037c9ef7c191af1b6ac7b"
+    },
+    {
+      "path": "docs/architecture/B02-V2-V3-PORT-AND-NESTED-DTO-CONSOLIDATION_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "384e580dc89c63b58a8bf903f9242a579f80fb7a"
+    },
+    {
+      "path": "docs/architecture/P04-V2-SAVE-REPORT-OWNERSHIP-AND-TRUST-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "f150c4463eed9051e0098bb219a61261ff84b61a"
+    },
+    {
+      "path": "docs/architecture/P05-V2-EXTERNAL-MANAGER-ADAPTER-PHYSICAL-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "e1cf1e2729b543e223da3e3a29f4c594389717c7"
+    },
+    {
+      "path": "docs/architecture/P06-V3-PHYSICAL-CONTRACT-AND-PREREQUISITE-REVIEW_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "479037fd604f1e6194a1f3f366e8ee034aef8815"
+    },
+    {
+      "path": "docs/architecture/P07-V3-ADDON-PERMISSION-ISOLATION-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "fbbc3135a9cb0697b8d2a31f76105e6d1f24b849"
+    },
+    {
+      "path": "docs/architecture/P08-V2-V3-DIAGNOSTICS-AND-RESOLUTION-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "858f99e04faa942a3d0c97fe976b1e0661a3b5fe"
+    },
+    {
+      "path": "docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "94bce4b0332b25365c6642762cf472fdf98f770f"
+    },
+    {
+      "path": "docs/architecture/V2-V3-MASTER-FINAL-INTEGRATED-REVIEW_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "ebb896b3667f093fae61edc4b162cba45e76c007"
+    },
+    {
+      "path": "docs/architecture/MP-07-WORKSPACE-CONTRACT-MAP_v0.1.json",
+      "ref": "e10caa6765821b7c8e41b0ca5b9acad5a1c8dbf1",
+      "blob": "0ae88112ddc1d4377c7e67016c4860768e97dd0e"
+    },
+    {
+      "path": "docs/architecture/MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "ref": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    }
+  ],
+  "code_pins": [
+    {
+      "path": "src/dd_viewer/backend/index/store.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "dbc38d76a254e9a4b13181a5401e7656c4bd48fd"
+    },
+    {
+      "path": "src/dd_viewer/backend/index/checkpoint_codec.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "ade772aad5f41c292254c21ba7ed591d439b9391"
+    },
+    {
+      "path": "src/dd_viewer/backend/workspace/transaction.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "bda0eb90a4a10a86229af46ee60f0e76f8cc0522"
+    },
+    {
+      "path": "src/dd_viewer/backend/workspace/recovery.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "1cfff85df0eb720f239ce60975fcea6f367f9f75"
+    },
+    {
+      "path": "src/dd_viewer/backend/settings/session_storage.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "30ac82290d4f4ca3f419bcd418bc5160433d4213"
+    },
+    {
+      "path": "src/dd_viewer/backend/runtime/diagnostic_storage.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "150897ecd1f1d5519801dc704b9fd0f3f793fd03"
+    },
+    {
+      "path": "src/dd_viewer/backend/runtime/workspace_project_session.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "2e15a66f8db18730aa779c90b666c23125fb2cc2"
+    },
+    {
+      "path": "src/dd_viewer/bootstrap.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "fefe9adc7da20b6ca89c555a3a72b7586f9f33cd"
+    },
+    {
+      "path": "src/dd_viewer/backend/runtime/skin_plan_session.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "88326eb695a96da531a0c2691b83408b5c981c11"
+    },
+    {
+      "path": "src/dd_viewer/shared/models/transaction.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "d1e60c16788f88b1154e307a7ddadded8ac0b4be"
+    },
+    {
+      "path": "src/dd_viewer/shared/models/recovery.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "3876362fd260876b77eff7f5a4b0e664aa981c1b"
+    },
+    {
+      "path": "src/dd_viewer/backend/settings/preferences.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "700ae7ca5225a3ccce910f2d094761092bf95374"
+    },
+    {
+      "path": "src/dd_viewer/backend/settings/registration.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "3c52fccafe13a7e6b5f95d9920891f985fb4c70a"
+    },
+    {
+      "path": "src/dd_viewer/shared/models/workspace.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "595fc781a46efa18db72d3c32514837c3f89fba6"
+    },
+    {
+      "path": "src/dd_viewer/backend/workspace/serializer.py",
+      "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+      "blob": "269c239866f22778567f1d3a50eb5319ef40aea1"
+    }
+  ],
+  "notion_sources": {
+    "workspace_plan": "42dc68f5db4c8130ac1ce37734e80dc6",
+    "v2": "42fc68f5db4c814aa60ad247386e85f1",
+    "v3": "42ec68f5db4c815f98c8d7e0d23a7691",
+    "master": "42ec68f5db4c81539054f0075a3a7709"
+  },
+  "observations": [
+    "I05 IndexStore connects :memory:; checkpoint pure codec schema1/2, 64MiB/250000 rows limit, independently trusted digest. No persistent adapter. Current publish rejects incomplete scan, no promotion. Preserve complete-only publish; previous P03 coverage PARTIAL/UNKNOWN describes observation, not current publication.",
+    "I08 MemoryTransactionStore isolated volatile, no physical FS, OS locks, flush, durable journal, no production bootstrap. Existing JournalState 8 values; HS18 internal config typed file in volatile draft only; restore reprojects fresh observed inputs, no committed registry proof.",
+    "I11 SessionRegistrationStorage and SessionPreferencesStorage volatile; registration codec canonical version/platform, 8MiB/4096 scopes/250000 retired limit. Current preferences other schemas not certified.",
+    "I12 SessionDiagnosticStorage bounded lists/maps only. P08 durable candidate, no prior persistent issues available. Bootstrap all settings/index memory, create_diagnostics memory. Main pinned static inspection only; CI not rerun."
+  ],
+  "store_layout": [
+    {
+      "owner": "I05",
+      "location": "app-owned index DB and independently verified backup/checkpoint",
+      "authority": "identity_map + retired_sources not disposable; derived index rebuildable",
+      "caller": "A04/I05",
+      "binding": "UNBOUND_DESIGN_CANDIDATE"
+    },
+    {
+      "owner": "I08",
+      "location": "approved Workspace root, immutable snapshots, pointer/journal",
+      "authority": "only committed user changes authoritative; draft/recovery distinct",
+      "caller": "A13/I08",
+      "binding": "UNBOUND_DESIGN_CANDIDATE"
+    },
+    {
+      "owner": "I11",
+      "location": "app-owned typed JSON envelopes / existing registration codec",
+      "authority": "registration/settings/favorites/pins and user libraries authoritative",
+      "caller": "A01/A10/A11 via existing I11",
+      "binding": "UNBOUND_DESIGN_CANDIDATE"
+    },
+    {
+      "owner": "I12",
+      "location": "app-owned separate diagnostic SQLite candidate",
+      "authority": "diagnostic episode/events/receipt projection; no actual effect authority",
+      "caller": "A19/I12",
+      "binding": "UNBOUND_DESIGN_CANDIDATE"
+    },
+    {
+      "owner": "I09",
+      "location": "separate approved game Mod output",
+      "authority": "A17 receipt and immutable package",
+      "caller": "A17/I09",
+      "binding": "UNBOUND_DESIGN_CANDIDATE"
+    },
+    {
+      "owner": "I10",
+      "location": "separate approved document output",
+      "authority": "A18 receipt and document only",
+      "caller": "A18/I10",
+      "binding": "UNBOUND_DESIGN_CANDIDATE"
+    }
+  ],
+  "i05": {
+    "existing_tables": [
+      {
+        "name": "source_state",
+        "owner": "I05",
+        "key": "source revision/generation/stale/pending/retired",
+        "authority": "derived state; never authority for registration"
+      },
+      {
+        "name": "retired_sources",
+        "owner": "I05",
+        "key": "source_id",
+        "authority": "durable identity retirement; do not drop on rebuild"
+      },
+      {
+        "name": "identity_map",
+        "owner": "I05/D01",
+        "key": "PK(source_id,data_type,data_id,definition_context); unique record_id",
+        "authority": "durable identity; record_revision monotonically increasing, tombstone"
+      },
+      {
+        "name": "records",
+        "owner": "I05",
+        "key": "record_id→identity_map; source,type,data_id,revision,payload",
+        "authority": "derived normalization; exact record id"
+      },
+      {
+        "name": "files",
+        "owner": "I05",
+        "key": "PK(source_id,path), fingerprint, parse/raw",
+        "authority": "bounded derived data; no original mutation"
+      },
+      {
+        "name": "resource_files",
+        "owner": "I05",
+        "key": "FK files",
+        "authority": "derived metadata only"
+      },
+      {
+        "name": "localization_files",
+        "owner": "I05",
+        "key": "FK files",
+        "authority": "raw and diagnostics, not edited translation authority"
+      },
+      {
+        "name": "localization_entries",
+        "owner": "I05",
+        "key": "PK(source_id,path,language,entry_key,occurrence)",
+        "authority": "verified known key; never insert fabricated ID for unresolved hash"
+      },
+      {
+        "name": "search_values",
+        "owner": "I05",
+        "key": "FK records, ordinal",
+        "authority": "derived values and spans"
+      },
+      {
+        "name": "claim_targets",
+        "owner": "I05",
+        "key": "FK records; typed target claim",
+        "authority": "candidate relation only, not confirmed effective target"
+      },
+      {
+        "name": "index_meta",
+        "owner": "I05",
+        "key": "revision",
+        "authority": "single published revision; one row, application invariant"
+      }
+    ],
+    "base_ddl": "CREATE TABLE source_state(source_id TEXT PRIMARY KEY, source_revision INTEGER NOT NULL, generation INTEGER NOT NULL, stale INTEGER NOT NULL, pending INTEGER NOT NULL, scope_key TEXT NOT NULL, retired INTEGER NOT NULL DEFAULT 0);\n        CREATE TABLE retired_sources(source_id TEXT PRIMARY KEY);\n        CREATE TABLE identity_map(source_id TEXT NOT NULL, data_type TEXT NOT NULL, data_id TEXT NOT NULL,\n            definition_context TEXT NOT NULL, record_id TEXT UNIQUE NOT NULL, tombstone INTEGER NOT NULL DEFAULT 0,\n            record_revision INTEGER NOT NULL DEFAULT 0, last_payload_digest TEXT NOT NULL,\n            PRIMARY KEY(source_id,data_type,data_id,definition_context));\n        CREATE TABLE records(record_id TEXT PRIMARY KEY REFERENCES identity_map(record_id),\n            source_id TEXT NOT NULL, data_type TEXT NOT NULL, data_id TEXT NOT NULL, source_type TEXT NOT NULL, source_mod_id TEXT,\n            record_revision INTEGER NOT NULL, payload TEXT NOT NULL);\n        CREATE INDEX records_lookup ON records(source_id,data_type,data_id);\n        CREATE INDEX records_page_order ON records(dd_casefold(data_id),data_id,data_type,source_id,record_id);\n        CREATE TABLE files(source_id TEXT NOT NULL, path TEXT NOT NULL, source_type TEXT NOT NULL,\n            source_revision INTEGER NOT NULL, fingerprint TEXT NOT NULL, entry_payload TEXT NOT NULL,\n            parse_payload TEXT, raw BLOB, PRIMARY KEY(source_id,path));\n        CREATE TABLE resource_files(source_id TEXT NOT NULL,path TEXT NOT NULL,status TEXT NOT NULL,metadata TEXT NOT NULL,diagnostics TEXT NOT NULL,\n            PRIMARY KEY(source_id,path), FOREIGN KEY(source_id,path) REFERENCES files(source_id,path) ON DELETE CASCADE);\n        CREATE TABLE localization_files(source_id TEXT NOT NULL,path TEXT NOT NULL,status TEXT NOT NULL,\n            raw BLOB NOT NULL, diagnostics TEXT NOT NULL,\n            PRIMARY KEY(source_id,path), FOREIGN KEY(source_id,path) REFERENCES files(source_id,path) ON DELETE CASCADE);\n        CREATE TABLE localization_entries(source_id TEXT NOT NULL,path TEXT NOT NULL,language_raw TEXT NOT NULL,\n            language TEXT NOT NULL, entry_key TEXT NOT NULL, occurrence INTEGER NOT NULL, text TEXT NOT NULL,span TEXT NOT NULL,\n            PRIMARY KEY(source_id,path,language,entry_key,occurrence),\n            FOREIGN KEY(source_id,path) REFERENCES localization_files(source_id,path) ON DELETE CASCADE);\n        CREATE INDEX localization_lookup ON localization_entries(source_id,language,entry_key);\n        CREATE TABLE search_values(record_id TEXT NOT NULL REFERENCES records(record_id) ON DELETE CASCADE,\n            ordinal INTEGER NOT NULL,field_name TEXT NOT NULL,value TEXT NOT NULL,raw TEXT NOT NULL,span TEXT NOT NULL,\n            PRIMARY KEY(record_id,ordinal));\n        CREATE INDEX search_values_record ON search_values(record_id,field_name);\n        CREATE TABLE claim_targets(record_id TEXT NOT NULL REFERENCES records(record_id) ON DELETE CASCADE,\n            target_type TEXT NOT NULL, target_data_id TEXT NOT NULL,\n            PRIMARY KEY(record_id,target_type,target_data_id));\n        CREATE INDEX claims_lookup ON claim_targets(target_type,target_data_id,record_id);\n        CREATE TABLE index_meta(revision INTEGER NOT NULL);\n        INSERT INTO index_meta VALUES(0);",
+    "delta_tables": [
+      "storage_meta",
+      "source_publication",
+      "localization_occurrence_meta",
+      "unresolved_localization_observation"
+    ],
+    "corrected_delta_sql": "-- P03 design-only delta. Run only on a new, verified copy of the I05 database.\n-- Install the existing V1 DDL first for a fresh database; do not run against live V1.\nCREATE TABLE storage_meta (\n  singleton INTEGER PRIMARY KEY CHECK(singleton=1),\n  schema_version INTEGER NOT NULL CHECK(schema_version>=1),\n  identity_epoch TEXT NOT NULL,\n  parser_version TEXT NOT NULL,\n  normalization_version TEXT NOT NULL,\n  application_version TEXT NOT NULL\n);\nCREATE TABLE source_publication (\n  source_id TEXT PRIMARY KEY REFERENCES source_state(source_id),\n  published_generation INTEGER NOT NULL CHECK(published_generation>=0),\n  published_source_revision INTEGER NOT NULL CHECK(published_source_revision>=0),\n  published_index_revision INTEGER NOT NULL CHECK(published_index_revision>=0),\n  coverage TEXT NOT NULL CHECK(coverage IN ('COMPLETE','PARTIAL','UNKNOWN')),\n  manifest_fingerprint TEXT NOT NULL,\n  parser_version TEXT NOT NULL,\n  normalization_version TEXT NOT NULL,\n  observed_at_utc TEXT NOT NULL\n);\nCREATE TABLE localization_occurrence_meta (\n  source_id TEXT NOT NULL,\n  path TEXT NOT NULL,\n  language TEXT NOT NULL,\n  entry_key TEXT NOT NULL,\n  occurrence INTEGER NOT NULL CHECK(occurrence>=0),\n  raw_key TEXT,\n  raw_hash TEXT,\n  string_index INTEGER CHECK(string_index IS NULL OR string_index>=0),\n  raw_flags BLOB,\n  entry_fingerprint TEXT NOT NULL,\n  mapping_status TEXT NOT NULL CHECK(mapping_status = 'VERIFIED'),\n  format_version TEXT,\n  PRIMARY KEY(source_id,path,language,entry_key,occurrence),\n  FOREIGN KEY(source_id,path,language,entry_key,occurrence)\n    REFERENCES localization_entries(source_id,path,language,entry_key,occurrence) ON DELETE CASCADE,\n  CHECK(raw_key IS NOT NULL OR raw_hash IS NOT NULL)\n);\nCREATE TABLE unresolved_localization_observation (\n  source_id TEXT NOT NULL,\n  path TEXT NOT NULL,\n  observation_ordinal INTEGER NOT NULL CHECK(observation_ordinal>=0),\n  language_raw TEXT,\n  raw_hash TEXT,\n  raw_flags BLOB,\n  raw_span TEXT NOT NULL,\n  raw_value BLOB,\n  observation_fingerprint TEXT NOT NULL,\n  mapping_status TEXT NOT NULL CHECK(mapping_status IN ('UNRESOLVED','AMBIGUOUS','UNKNOWN','UNSUPPORTED')),\n  PRIMARY KEY(source_id,path,observation_ordinal),\n  FOREIGN KEY(source_id,path) REFERENCES localization_files(source_id,path) ON DELETE CASCADE\n);\nCREATE INDEX loc_occurrence_hash_lookup ON localization_occurrence_meta(source_id,language,raw_hash);\nCREATE INDEX unresolved_loc_hash_lookup ON unresolved_localization_observation(source_id,raw_hash);\n",
+    "correction_precedence": "P03 review corrected SQL, not earlier permissive delta. No schema version selected from document revision.",
+    "transaction": [
+      "Stage scan/parse in worker memory before SQL write. Prepare exact source revision/scope/generation marks stale/pending; last valid publication remains prior, not current. Verify exact source still registered and not retired through trusted input, no direct I05→I11 call.",
+      "Only complete successful authorized generation may BEGIN IMMEDIATE, recheck generation/source revision/scope and current index revision under writer, publish records/files/derived indexes and identity revisions plus source_publication and index_meta in same transaction; no fabricated locator/LOC key. Failure before commit rolls back, abort exact generation. Partial/unknown observations can be diagnostics, no new authoritative source_publication or tombstones.",
+      "Retire/reconcile only explicit trusted I11 tombstone via existing A04 flow, deletes derived records/files/publication atomically; preserves identity_map/retired_sources. clear_derived removes publication and derived, marks stale, keeps identities. Existing historical source_publication cannot be treated as current.",
+      "Checkpoint and DB backup on verified stable writer state (no active write); exact identity key+UUID+revision+payload fingerprint+tombstone+retired IDs; compare independent trusted digest. Rebuild with original identity authority; never generate replacement UUID for historical unknown. Source revision and index revision separate, cursor invalidation only after activation. No Save entries."
+    ],
+    "durability": "Candidate persistent SQLite path under approved app data, one writer, per-connection FK ON, deterministic dd_casefold/dd_hero_candidate functions before DDL, serialized schema change; explicit version registry. Journal mode selected after isolated Windows evidence (no WAL assumption). Whole DB backup with consistent checkpoint, verify old normal; no raw DB sharing or UI direct SQL.",
+    "test": "P03 prior 9/9 memory DDL tests retained historical; no fresh I05 test this turn. Actual Windows durability, migration, restore and LOC2 A04 open."
+  },
+  "i08": {
+    "entries": [
+      [
+        "current.json",
+        "schema_version:int; workspace_id:UUID; revision:int; transaction_id:UUID; manifest_sha256:str",
+        "only current authority when matching confirmed journal and manifest"
+      ],
+      [
+        "revisions/<revision>/manifest.json",
+        "schema_version:int; workspace_id:UUID; revision:int; parent_revision:int|null; transaction_id:UUID; files:[{file_id:UUID,path:canonical_relpath,sha256,size,origin:{SourceRef,FileRef,RecordRef|null}|null}]; manifest_sha256:str",
+        "immutable; digest computed excluding own digest field, canonical serialized bytes; origin raw paths internal only"
+      ],
+      [
+        "revisions/<revision>/files/<relative_path>",
+        "exact file bytes",
+        "immutable snapshot; preserve unknown and encoding; no links/reparse"
+      ],
+      [
+        "journal/<transaction_id>.json",
+        "schema_version:int; tx_id:UUID; operation_id:UUID; workspace_id:UUID; expected_old_pointer|null; proposed_pointer; draft_generation:int; draft_fingerprint; validation_report_ref; ruleset_version; index_revision; state; reason; updated_at_utc",
+        "write-ahead state; verified before current pointer considered committed"
+      ],
+      [
+        "staging/<transaction_id>/",
+        "same manifest+files; not published",
+        "isolated temp, no registry entry"
+      ],
+      [
+        "recovery/<recovery_id>/",
+        "schema_version; workspace_id; base_ref|null; base_fingerprint|null; generation; draft manifest/files; created_at; fingerprint",
+        "not committed; never output directly"
+      ],
+      [
+        "backups/<backup_id>.json",
+        "verified revision pointer/ref, manifest fingerprint, created_at, retention class",
+        "reference immutable historical revision; user saved backups excluded from automatic cleanup"
+      ],
+      [
+        "validation/<report_id>.json",
+        "ValidationContext, RuleObservation list, blockers and evidence refs",
+        "only bound to exact fingerprint/index/ruleset; not approval"
+      ],
+      [
+        "receipts/<operation_id>.json",
+        "bound request fingerprint, tx id, commit receipt state, safe error metadata",
+        "replay detection; no secret approval token persisted"
+      ]
+    ],
+    "actual_state_map": [
+      {
+        "state": "PREPARING",
+        "meaning": "journal with exact previous/proposed pointer, draft and operation fingerprints"
+      },
+      {
+        "state": "PREPARED",
+        "meaning": "staged bytes and manifest verified; bound validation and local one-use grant recheck before promotion"
+      },
+      {
+        "state": "PROMOTED",
+        "meaning": "immutable revision present, pointer may not yet be confirmed; this is not COMMITTED"
+      },
+      {
+        "state": "COMMITTED",
+        "meaning": "pointer readback, matching manifest and confirmed journal; registry may expose"
+      },
+      {
+        "state": "INDEX_PENDING",
+        "meaning": "commit stays saved, derived index refresh failed/pending; no rollback"
+      },
+      {
+        "state": "COMPLETED",
+        "meaning": "exact refresh receipt, no repeated commit"
+      },
+      {
+        "state": "ABORTED",
+        "meaning": "known no effect or old pointer independently verified"
+      },
+      {
+        "state": "RECOVERY_REQUIRED",
+        "meaning": "ambiguous pointer/effect/manifest/journal, block affected project"
+      }
+    ],
+    "checkpoint_notes": "STAGED_AND_VALIDATED/POINTER_SWITCH earlier design labels map to PREPARED / transition after PROMOTED before COMMITTED. Not new JournalState values. Actual pointer replacement and fsync/flush/directory semantics require A01. Manifest canonical serialization file digest distinct from existing WorkspaceSnapshot.fingerprint and files_fingerprint; store explicit versioned digests, validate both via same typed codec; do not equate hash of JSON bytes with snapshot digest. first commit revision 0 (observed simulation); never reuse revision ID after uncertain promotion, collision -> recovery.",
+    "transaction": [
+      [
+        "PREPARING",
+        "trusted local authority, target canonicalization + expected base/generation/fingerprint, stage journal; exclusive project writer; leases protect existing revision"
+      ],
+      [
+        "STAGED_AND_VALIDATED",
+        "copy/write temp within root, fsync file and manifest where supported, validate exact staged bytes and ruleset; unknown mandatory blocks; acquire/recheck grant before pointer switch"
+      ],
+      [
+        "POINTER_SWITCH",
+        "same-volume atomic replace candidate, re-open and compare exact fingerprint, revalidate path handles and permission immediately before switch; no actual Windows semantics claimed"
+      ],
+      [
+        "COMMITTED",
+        "durably confirm matching pointer+journal; only then A13 registry-visible, reset corresponding dirty generation; future edits remain dirty"
+      ],
+      [
+        "INDEX_PENDING",
+        "invoke permitted A13→A04 refresh after commit; failed/cancelled refresh does not roll back saved snapshot; mark index stale, retry idempotently"
+      ],
+      [
+        "COMPLETED",
+        "index revision and confirmed receipt recorded; only exact receipt returned; retention eligible after confirmed commit and leases release"
+      ]
+    ],
+    "failure": [
+      [
+        "before pointer switch",
+        "ABORTED; old current pointer+bytes preserved, dirty stays; remove only known staging after recovery inspection"
+      ],
+      [
+        "pointer switch uncertain or journal mismatch",
+        "RECOVERY_REQUIRED; no success, no auto choose; verify old/proposed manifests and explicit recovery; block affected project only"
+      ],
+      [
+        "after confirmed pointer",
+        "INDEX_PENDING on failure; never mark save failed/rollback; retry derived refresh"
+      ],
+      [
+        "duplicate operation_id",
+        "same bound request return existing terminal receipt; changed fingerprint/context reject conflict; session grant not replayable"
+      ],
+      [
+        "read lease held",
+        "do not delete referenced revision; maintenance blocks until release; other project independent"
+      ],
+      [
+        "restore",
+        "verified backup/recovery snapshot -> new draft generation; explicit commit later; no direct overwrite"
+      ],
+      [
+        "autosave",
+        "separate recovery draft; 5min default, 1/3/5/10/15/off; keep dirty, committed unchanged"
+      ],
+      [
+        "delete workspace",
+        "explicit scoped confirmed target, original and Export paths untouched; retain journal/evidence per approved policy, permanent delete separate"
+      ],
+      [
+        "retention",
+        "default recent 10, options 5/10/20; exclude current, user saved, recovery required and active leases; never delete by unverified path"
+      ]
+    ],
+    "hs18": "Use existing typed internal configuration file and lineage, preserve exact file_id, plan_id, workspace_id, base/draft generation, schema_version, content hash; no separate config DB or copy from old observations as current. Existing volatile save is not durable commit; fresh scan, schema, native/dependency validation before restore preview. Exclude reserved internal metadata from game output according to existing HS19 policy; actual packaging proof open.",
+    "retention": "Autosave 5min default/off/1/3/5/10/15; backup enabled default count10 options5/10/20. User saved/current/base of recovery/reader lease/uncertain journal protected; retention unspecified other classes no automatic purge. Restore to new draft, explicit commit. Delete logical first; permanent deletion separate explicit scoped approval. No cleanup based solely on directory name.",
+    "gates": "actual safe path/ACL/reparse/hardlink/TOCTOU, single writer OS lock, same volume atomic behavior, failpoints and original hashes; no effects activated"
+  },
+  "i11": {
+    "existing_collections": [
+      [
+        "registration",
+        "exact root_ref/source_id/type/mod_id/revision/status/internal canonical path, source identity and retired refs; A01→A11"
+      ],
+      [
+        "settings",
+        "typed SettingsSnapshot section patches; separate UI/game/reference/document/target language; no token secrets"
+      ],
+      [
+        "favorites_and_pins",
+        "exact FavoriteTarget and Pin; unresolved target retained; no silently rebind by data_id"
+      ],
+      [
+        "search_history",
+        "existing max20 and enabled; duplicate recent first; clear explicit; independent saved query conditions"
+      ],
+      [
+        "user_libraries",
+        "existing build/comic/relation refs; translation glossaries/style/rules/TM/prompts and guide refs; typed scope, version, active pointer; no source duplication"
+      ],
+      [
+        "mod_profile_internal",
+        "ordered exact source refs, profile revision, internal plan only, observed actual state separate; P02 invokes A11 after A15 plan"
+      ],
+      [
+        "translation_reference_versions",
+        "immutable official corpus versions, active pointer, user data independent; update/restore validates and retains prior active on fail"
+      ]
+    ],
+    "additional_candidates": [
+      {
+        "name": "challenge_preset",
+        "rule": "P04 RPT19–26 app-owned typed only",
+        "status": "DESIGN_CANDIDATE"
+      },
+      {
+        "name": "extension_registry",
+        "rule": "P07 four categories metadata only; links ON, other three OFF by default",
+        "status": "DESIGN_CANDIDATE"
+      },
+      {
+        "name": "modding_technique",
+        "rule": "P06 MTL app-owned typed candidate, no external exchange",
+        "status": "DESIGN_CANDIDATE"
+      },
+      {
+        "name": "localization_reference",
+        "rule": "P06 AL existing glossary/TM and existing reference version policy, not second authority",
+        "status": "DESIGN_CANDIDATE"
+      }
+    ],
+    "codec": "Existing registration codec canonical bytes preserved (platform/schema_version/revision/scopes/retired_source_ids); no generic wrap that breaks V1. For each other supported collection explicit codec version, UUID/revision and independent SHA-256; candidate JSON envelope from P03. Preserve old typed schema, no generic Mapping accepted for mutation. Unknown/invalid schema fails closed; never auto default to empty when previous normal unreadable.",
+    "cas": [
+      "Read trusted current envelope and expected revision+fingerprint; verify target owner and local capability, lock per collection; reject stale/unknown type; stage sibling temp under verified app path.",
+      "Canonical serialize and validate readback; backup previous normal with hash; exact current fingerprint recheck just before replace; atomic replace candidate and reopen verify; only then publish new revision; cancellation before switch no effect; unknown effect recovery-required.",
+      "Do not cross-commit multiple collections as one transaction; related versions linked by explicit intent, reconcile exact owner revision, no cross-store implicit rollback. Source retirement I11 authority first then explicit A04 I05 retire/reconcile; pending stale until complete; if index fails no source registration rollback. No external files touched.",
+      "Old Route aliases P09 migration preview; exact persisted IDs and ref context, unresolved tombstone, codex.media requires sound/video evidence/user choice; preserve record pin, favorite, sidebar pin separately. No grant persistence, no auto launch on startup; do not store raw Save/result handles."
+    ],
+    "boundary": "B04 separate explicit external adapter/preset/profile exchange owner decision still OPEN; no external config IO, backup or apply activated here. A19 external log writer likewise not I11 authority."
+  },
+  "i12": {
+    "selection": "Separate SQLite candidate under existing I12 app diagnostics responsibility; not I05/I11/I08. Chosen to atomic update issue/event/receipt projection; no broker or external writer permission. Six tables, 2 explicit indexes, DDL unbound.",
+    "ddl": "CREATE TABLE diagnostic_meta (\n  singleton INTEGER PRIMARY KEY CHECK(singleton=1),\n  schema_version INTEGER NOT NULL CHECK(schema_version>=1),\n  snapshot_revision INTEGER NOT NULL CHECK(snapshot_revision>=0),\n  event_high_watermark INTEGER NOT NULL CHECK(event_high_watermark>=0),\n  completeness TEXT NOT NULL CHECK(completeness IN ('COMPLETE','INCOMPLETE','UNKNOWN')),\n  log_truncated INTEGER NOT NULL CHECK(log_truncated IN (0,1))\n);\nCREATE TABLE issue_episode (\n  issue_id TEXT PRIMARY KEY NOT NULL,\n  key_schema_version INTEGER NOT NULL CHECK(key_schema_version>=1),\n  key_tuple TEXT NOT NULL,\n  episode INTEGER NOT NULL CHECK(episode>=1),\n  state TEXT NOT NULL CHECK(state IN ('OPEN','RESOLVED')),\n  severity TEXT NOT NULL CHECK(severity IN ('ERROR','WARNING')),\n  classification TEXT NOT NULL CHECK(classification IN ('VERIFIED','LEGACY_UNCLASSIFIED')),\n  primary_bucket TEXT,\n  occurrences INTEGER NOT NULL CHECK(occurrences>=1),\n  state_revision INTEGER NOT NULL CHECK(state_revision>=0),\n  latest_watermark INTEGER NOT NULL CHECK(latest_watermark>=0),\n  revision_vector TEXT NOT NULL,\n  first_at_utc TEXT NOT NULL,\n  last_at_utc TEXT NOT NULL,\n  UNIQUE(key_schema_version,key_tuple,episode)\n);\nCREATE UNIQUE INDEX one_open_issue ON issue_episode(key_schema_version,key_tuple) WHERE state='OPEN';\nCREATE TABLE accepted_event (\n  event_id TEXT PRIMARY KEY NOT NULL,\n  producer TEXT NOT NULL,\n  operation_id TEXT NOT NULL,\n  generation INTEGER NOT NULL CHECK(generation>=0),\n  sequence INTEGER NOT NULL CHECK(sequence>=0),\n  payload_digest TEXT NOT NULL,\n  accepted_watermark INTEGER NOT NULL UNIQUE CHECK(accepted_watermark>=1),\n  issue_id TEXT REFERENCES issue_episode(issue_id),\n  accepted_at_utc TEXT NOT NULL,\n  UNIQUE(producer,operation_id,generation,sequence)\n);\nCREATE TABLE log_entry (\n  log_id TEXT PRIMARY KEY NOT NULL,\n  event_id TEXT,\n  level TEXT NOT NULL CHECK(level IN ('DEBUG','INFO','WARN','ERROR')),\n  message_key TEXT NOT NULL,\n  safe_projection TEXT NOT NULL,\n  created_at_utc TEXT NOT NULL\n);\nCREATE INDEX log_time ON log_entry(created_at_utc,log_id);\nCREATE TABLE task_receipt_projection (\n  operation_id TEXT NOT NULL,\n  generation INTEGER NOT NULL CHECK(generation>=0),\n  receipt_digest TEXT NOT NULL,\n  outcome TEXT NOT NULL CHECK(outcome IN ('NO_EFFECT','PROPOSAL_ONLY','COMMITTED','RESTORED_VERIFIED','RECOVERY_REQUIRED','UNKNOWN')),\n  safe_projection TEXT NOT NULL,\n  PRIMARY KEY(operation_id,generation)\n);\nCREATE TABLE issue_resolution_receipt (\n  issue_id TEXT PRIMARY KEY NOT NULL REFERENCES issue_episode(issue_id),\n  owner_operation_id TEXT NOT NULL,\n  predicate_digest TEXT NOT NULL,\n  scope_digest TEXT NOT NULL,\n  checked_revision_vector TEXT NOT NULL,\n  accepted_watermark INTEGER NOT NULL CHECK(accepted_watermark>=0),\n  evidence_digest TEXT NOT NULL,\n  resolved_at_utc TEXT NOT NULL\n);\n",
+    "ddl_sha256": "953861cae536753ccf3ab08bd2cb2546fb7dddbdaaa444704c543510e01c6015",
+    "tables": [
+      {
+        "table": "diagnostic_meta",
+        "role": "schema/snapshot revision, monotonic accepted event watermark, completeness"
+      },
+      {
+        "table": "issue_episode",
+        "role": "canonical typed cause/target/field tuple, episode/state/severity/classification"
+      },
+      {
+        "table": "accepted_event",
+        "role": "event ID and producer/op/generation/sequence, payload digest, monotonic accepted watermark"
+      },
+      {
+        "table": "log_entry",
+        "role": "independent redacted log rows; deletion never cascades to issues"
+      },
+      {
+        "table": "task_receipt_projection",
+        "role": "redacted owner receipt outcome, not source-of-truth effect"
+      },
+      {
+        "table": "issue_resolution_receipt",
+        "role": "exact trusted owner predicate/scope/revision/watermark/evidence"
+      }
+    ],
+    "invariants": [
+      "I12 only authenticated fixed producer; canonical key tuple normalized under exact versioned owner rule, full tuple equality, bounded encoding, no raw secrets/absolute path in public projection. Unknown targets operation/event scoped. SQL constraints do not prove auth, key canonicalization, schema type, actual effect, owner identity. All validation in typed repository before write.",
+      "One writer transaction: validate event identity+digest and op/generation/sequence; exact replay no-op, changed digest conflict; allocate monotonic watermark from meta, insert accepted event + open/update episode/log/receipt projection + increment snapshot revision atomically. No watermark reuse, no blind retry on uncertain commit. Receipt projection may advance only from trusted owner monotonic outcome, cannot authorize effects; effect source remains original I08/I09/I10/P05 owner.",
+      "Resolve only trusted current exact predicate+scope+revision vector, full coverage, no newer observation, known effect; CAS state_revision/latest_watermark under writer; update OPEN→RESOLVED and insert resolution receipt atomically, increment snapshot revision. No direct set-resolved, warning downgrade/disable/log delete/partial absence cannot resolve. Recurrence new episode, previous history retained. Receipt projection not resolution by itself.",
+      "P08 global total distinct unresolved ERROR; WARNING separate, 8 approved buckets plus residual count (no ninth formal category); legacy classification or coverage unknown yields null/unknown with last verified labelled. Log truncation distinct from issue completeness. All UI same immutable snapshot; log deletion and retention never erase active issue/event identity or resolution receipt. 30d default 7/30/90; 10MB/file 100MB total candidate log policy only, DB page reclamation/limits not equated. No automatic deletion of accepted-event replay ledger or unresolved records until retention/replay proof; pressure -> fail closed and incomplete, no false zero.",
+      "Restart validate schema/integrity/FK, metadata singleton, watermark and receipt linkage, owner reconciliation, replay dedup, incomplete state until known. Bounded memory fallback, no recursive logging failure, preserve owner outcome even if diagnostics fails. No prior memory sessions recoverable. Restore backup verified before activation. Actual I12 trust/broker B05 held; no persistent ToolResultRef, approvals, secrets, raw Save or addon live handles."
+    ],
+    "tests": {
+      "environment": "Linux temporary synthetic SQLite 3.46.1 on isolated scratch path; clean close/reopen, no project or user files. Exact DDL SHA-256 matched to published string.",
+      "cases": [
+        {
+          "name": "six tables compile",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "meta singleton",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "same active cause+target denied",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "duplicate event id rejected",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "duplicate producer/op/gen/seq rejected",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "duplicate accepted watermark denied",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "event references existing issue",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "different source distinct",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "delete logs leaves issues/events",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "stale resolution blocked",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "wrong watermark blocked",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "exact resolution writes receipt and revision",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "recurrence new episode",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "atomic rollback event and occurrence",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "incomplete aggregate unknown",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "invalid task outcome denied",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "synthetic close/reopen preserves issue/receipt",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        },
+        {
+          "name": "integrity and foreign key checks",
+          "result": "PASS",
+          "scope": "SYNTHETIC_SQLITE_FIXTURE"
+        }
+      ],
+      "total": 18,
+      "passed": 18,
+      "limits": "Synthetic SQL only; exact resolution fixture assumes trusted owner and compares state revision/watermark, not full typed authorization or current revision validation. Rollback injected before commit; not power loss, concurrency/Windows/crash recovery or actual product. No actual diagnostic database created for app."
+    },
+    "remaining": "Exact Python codec/DAO, event replay/compaction budget, safe destination and Windows storage, cross-thread worker binding, external log exporter owner, real migration/legacy warning reconciliation, P07 isolation. No actual DB activation."
+  },
+  "migration": {
+    "shared_sequence": [
+      "inventory exact existing schema/version/path/identity and authority; unknown version stop and preserve; current memory != disk format",
+      "explicit scoped approval and exclusive verified migration lease; record old normal and independent backup manifest; no original game/Save access or mutation",
+      "prepare candidate copy under same owner verified root; version-specific transform only, preserve unknown fields via supported version policy or hold; no guessing unsupported data",
+      "validate counts/IDs/revisions/hashes, FK/integrity where applicable, readback, non-rebuildable authority and source isolation; show unresolved list, no silent fallback",
+      "separate owner activation via approved atomic candidate; reopen and verify exact pointer/receipt; record completion only after verified readback; partial cross-owner migration remains blocked by compatibility check; no distributed transaction claim",
+      "failure before switch keeps prior normal; uncertain switch recovery-required, inspect both old/new before approval; no blind rollback; if candidate confirmed and later derived failure, preserve saved owner and mark stale; old backup retained, no destructive downgrade"
+    ],
+    "per_owner": [
+      {
+        "owner": "I05",
+        "from": "current memory index/checkpoint codec v1/v2; 11 tables",
+        "input": "verified independent checkpoint incl retired sources; current registration revision and source IDs; old normal copy if exists",
+        "transform": "copy durable identity rows exactly; reconcile trusted registry tombstones; build fresh 11+4 tables using registered SQL functions, FK ON; rebuild derived from authorized complete read; no partial publication",
+        "verify": "exact ID/key/revision/tombstone equality, retired source union from trusted registry only, monotonic new index revision, schema singleton, integrity/FK, complete supported scope; unknown/partial remains stale",
+        "failure": "stop if missing identity authority; no regenerate stable IDs; preserve old; invalidate cursors only after confirmed activation",
+        "execution": "NOT_RUN_ON_PRODUCT"
+      },
+      {
+        "owner": "I08",
+        "from": "current volatile draft, transaction simulation and HS18 config",
+        "input": "explicit user-selected existing Workspace state, if any; no historic disk format assumed",
+        "transform": "preserve file_id/origin/bytes, exact manifest & parent revision; copy immutable historical snapshots; versioned config as internal typed file, not new store; migrate draft into recovery/explicit preview, not committed",
+        "verify": "hash & typed WorkspaceSnapshot equality, pointer/journal/receipt reconciliation, fresh native validation; original hash unchanged",
+        "failure": "old normal preserved; unknown pointer/journal recovery-required; restore into new draft, no revision rollback or auto commit",
+        "execution": "NOT_RUN_ON_PRODUCT"
+      },
+      {
+        "owner": "I11",
+        "from": "current registration codec and session preference models",
+        "input": "current exact registered typed codec/envelopes; route/favorite/pin original IDs; old app-owned file only if actually observed",
+        "transform": "one typed collection at a time, copy/validate/CAS, preserve unresolved route and record refs; no auto grant or default fabricated evidence; add app-owned candidate collections only with versioned schemas",
+        "verify": "per-kind counts, exact IDs/refs, typed roundtrip, schema and fingerprint, source registry/tombstone consistency",
+        "failure": "failed replace old verified copy; ambiguous media route preserve unresolved; unknown format read-only/hold; no external exchange",
+        "execution": "NOT_RUN_ON_PRODUCT"
+      },
+      {
+        "owner": "I12",
+        "from": "current bounded session diagnostic store",
+        "input": "only accessible trusted current memory observations; no earlier session recovery assumption",
+        "transform": "candidate six-table DB; preserve legacy issue ID and source/ref, classification LEGACY_UNCLASSIFIED when warning/identity unknown; do not silently mark resolved or drop; mint new event watermark under owner",
+        "verify": "exact issue IDs/counts/episode history, log count/truncation separate, accepted-event and receipt links, integrity/FK, unresolved count unknown until classification/coverage known",
+        "failure": "keep old snapshot and degraded incomplete flag; no blind empty DB as normal; actual prior lost sessions unavailable",
+        "execution": "NOT_RUN_ON_PRODUCT"
+      }
+    ],
+    "ledger_fields": [
+      "migration_id",
+      "owner",
+      "from_schema_version",
+      "to_schema_version",
+      "source_fingerprint",
+      "backup_ref_and_fingerprint",
+      "candidate_fingerprint",
+      "scope_ref",
+      "validation_receipt",
+      "expected_owner_revision",
+      "state",
+      "safe_failure_reason"
+    ],
+    "ledger_guard": "Logical envelope stored inside each owner's existing app/Workspace controlled namespace; do not add separate fifth authority or persist approval tokens. Actual format/pointer and path unbound. No migration activation without exact supported schema+user approval and A01 where actual effects. Partial activation across owners means explicit stale/pending compatibility state, not rollback other committed owner."
+  },
+  "family_map": [
+    {
+      "id": "SOURCE",
+      "existing_owner": "A01/I01; A11/I11",
+      "storage": "I11 registration JSON + I05 source_state",
+      "authority": "A01/A11/I11 registration authority; I05 observed projection",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "SCAN",
+      "existing_owner": "A02/I02",
+      "storage": "I05 source_state/files/source_publication",
+      "authority": "generation coverage, no inferred deletion",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "RAW",
+      "existing_owner": "A03/I03",
+      "storage": "I05 files.raw/parse_payload",
+      "authority": "original S01 authoritative; bounded derived raw",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "IDENTITY",
+      "existing_owner": "D01; A04/I05",
+      "storage": "I05 identity_map,retired_sources,storage_meta",
+      "authority": "not disposable; checkpoint and backup",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "RECORD",
+      "existing_owner": "I04; A04/I05; D01",
+      "storage": "I05 records/files",
+      "authority": "derived; parser version and exact source",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "EVIDENCE",
+      "existing_owner": "D02; A04/I05",
+      "storage": "I05 records.payload/files.parse_payload; original bytes",
+      "authority": "existing typed evidence; no invented claim",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "RELATION",
+      "existing_owner": "A08/I05; D02",
+      "storage": "I05 claim_targets + record evidence",
+      "authority": "A08/D02 evaluation; do not store guessed winner",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "LOC",
+      "existing_owner": "A07/I06; A04/I05",
+      "storage": "I05 localization_files,localization_entries,localization_occurrence_meta,unresolved_localization_observation",
+      "authority": "raw key/hash/occurrence; A04 technical gate for LOC2",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "RESOURCE",
+      "existing_owner": "A12/I07; P03; A04/I05",
+      "storage": "I05 resource_files/files",
+      "authority": "A12/I07 observation; P03 runtime session volatile",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "INDEX",
+      "existing_owner": "A04/I05",
+      "storage": "I05 index_meta,source_publication,storage_meta",
+      "authority": "single writer/published revision",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "WORK",
+      "existing_owner": "A13/I08; A14; A16 read",
+      "storage": "I08 immutable revision manifest/files/current pointer/journal",
+      "authority": "A13 sole writer; A16 read committed",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "I08 snapshot and HS18 internal typed file"
+    },
+    {
+      "id": "USER",
+      "existing_owner": "A11/I11; A10",
+      "storage": "I11 versioned app JSON envelopes",
+      "authority": "A11/A10 only; no app data in output default",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "I11 app collections plus P04/P07/MTL/AL gated candidates"
+    },
+    {
+      "id": "OUTPUT",
+      "existing_owner": "A17/I09; A18/I10",
+      "storage": "I09/I10 separate destination artifact + local output receipt metadata",
+      "authority": "A17/A18 separate; no game install",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "EFFECTIVE",
+      "existing_owner": "A15; A04/A08 reference",
+      "storage": "A15 immutable projection; I11 user saved internal plans via P02",
+      "authority": "no durable effective winner asserted",
+      "status": "V2_PHYSICAL_STORAGE_DESIGN_CANDIDATE",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "SAVE",
+      "existing_owner": "logical Save responsibility candidate; S01 RO",
+      "storage": "P04 held; manual authorized S01 read only",
+      "authority": "no DB schema or ingestion path assigned in P03",
+      "status": "HELD_P04",
+      "b03_update": "P04 manual session-only, never I05"
+    },
+    {
+      "id": "REPORT",
+      "existing_owner": "logical Report responsibility candidate; A18 consumer",
+      "storage": "P04 held; A06 trusted document projection only",
+      "authority": "no separate Report store or A18 trusted non-A06 transport yet",
+      "status": "HELD_P04",
+      "b03_update": "P04 A06 session projection; I12 sealed reference volatile, A18 output"
+    },
+    {
+      "id": "ANALYSIS",
+      "existing_owner": "MP-02 logical responsibility candidate",
+      "storage": "V3 future",
+      "authority": "not V2 physical allocation",
+      "status": "FUTURE_VERSION_UNCHANGED",
+      "b03_update": "V3 P06 session projections, no separate DB"
+    },
+    {
+      "id": "RULE",
+      "existing_owner": "D03 reference; logical research candidate",
+      "storage": "V3/V4 future",
+      "authority": "no new rules engine in V2",
+      "status": "FUTURE_VERSION_UNCHANGED",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "BATCH",
+      "existing_owner": "A13/A14/A16 references; logical workflow candidate",
+      "storage": "V3 future",
+      "authority": "not V2 automation; existing V2 manual supported edits retained",
+      "status": "FUTURE_VERSION_UNCHANGED",
+      "b03_update": "V3 approved A13/I08 only, dry run until gates"
+    },
+    {
+      "id": "CREATIVE",
+      "existing_owner": "A16/A13/A14 references; logical creation candidate",
+      "storage": "V4 future",
+      "authority": "V2 Scene preview only; no creative DB",
+      "status": "FUTURE_VERSION_UNCHANGED",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "OBSERVE",
+      "existing_owner": "isolated research; no new direct call",
+      "storage": "V5 future",
+      "authority": "not V2",
+      "status": "FUTURE_VERSION_UNCHANGED",
+      "b03_update": "retain original allocation"
+    },
+    {
+      "id": "EXTERNAL",
+      "existing_owner": "isolated research; no new direct call",
+      "storage": "V6 future",
+      "authority": "not V2",
+      "status": "FUTURE_VERSION_UNCHANGED",
+      "b03_update": "retain original allocation"
+    }
+  ],
+  "v3_storage": [
+    {
+      "domain": "COM",
+      "existing_candidate": "I05 derived index only; transient projections; no new durable authority",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "NAV",
+      "existing_candidate": "I11 existing preferences only via independent P02→A11; actual mapping P09",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "MA",
+      "existing_candidate": "derived immutable session result; no automatic persistent report DB",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "DRE",
+      "existing_candidate": "I05 derived/rebuildable relation index only",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "GSE",
+      "existing_candidate": "session virtual state only; rule version pinned, no Save effect",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "MTL",
+      "existing_candidate": "I11 app-owned typed collection candidate via independent A11; schema/owner review before durable write/exchange",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "CS",
+      "existing_candidate": "session-only virtual state; never actual save, app profile persistence separately reviewed",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "BA",
+      "existing_candidate": "session result; A18 output via P04 trusted ReportDataset, not direct A06→A18",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "PH",
+      "existing_candidate": "P04 I12 session sealed refs only; no automatic collection/persistent Save corpus; PH-TV15 deferred",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "PERF",
+      "existing_candidate": "I12 task/session observation; app-owned retained benchmark history candidate only",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "AMM",
+      "existing_candidate": "P05 I11 profile separate external config; I12 trusted injection only candidate",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "BAA",
+      "existing_candidate": "I08 Workspace only via existing A13 transaction; no new writer; A0–A5 permissions P07",
+      "binding": "UNBOUND"
+    },
+    {
+      "domain": "AL",
+      "existing_candidate": "approved glossary/TM app-owned I11 via A11 candidate; actual changes A07→A13 only; no raw Save or source write",
+      "binding": "UNBOUND"
+    }
+  ],
+  "cross_store": [
+    "I05 derived index no source write; source registration I11 authority, A04 trusted refresh or retire; index failure doesn't undo I11",
+    "I08 committed receipt authoritative; A13→A04 derived refresh after verified commit; diagnostic projection through trusted P01→A19→I12; I12 failure not effect failure",
+    "I09/A17 and I10/A18 separate approved output destination and receipt; no shared output DB authority, no actual installed mod",
+    "P04 Save/report trusted result refs volatile; P07 extension metadata I11, sessions/leases/grants volatile; P05 external adapter authority unresolved"
+  ],
+  "checks": {
+    "i05_existing": 11,
+    "i05_delta": 4,
+    "i12_tables": 6,
+    "i12_ddl_hash_match": true,
+    "workspace_existing_states": 8,
+    "workspace_entries": 9,
+    "original_families": 22,
+    "original_app_collections": 7,
+    "v3_domains": 13,
+    "owner_migrations": 4,
+    "graph_nodes": 40,
+    "graph_edges": 97,
+    "previous_sqlite_fixture": 9,
+    "new_sqlite_fixture": 18,
+    "new_sqlite_pass": 18,
+    "product_tests": 0,
+    "new_modules": 0,
+    "new_edges": 0,
+    "new_formal_ids": 0
+  },
+  "handoff": {
+    "B03": "scoped design candidate complete; actual persistent adapters/codec/Windows/restore/migration unverified, overall B03 PARTIAL until proof, P03 PARTIAL",
+    "B04": "I11 owner overlay and external adapter separate; next task",
+    "B05": "I12 trusted result/launcher/IPC/diagnostic log external writer separate owner review",
+    "B01_B02": "formal leaf semantics and actual nested typed bindings partial",
+    "B06_B09": "existing gates unchanged, FULL TASKS NO-GO; actual product AC/TV NOT_RUN",
+    "technical": "A01 DEFERRED, remaining A02–A06 and RIGHTS/7 risks as previously documented. No new clearance."
+  }
+}

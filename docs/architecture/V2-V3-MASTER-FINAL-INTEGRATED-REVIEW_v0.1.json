@@ -1,0 +1,2563 @@
+{
+  "document_id": "V2-V3-MASTER-FINAL-INTEGRATED-REVIEW",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "FINAL_AUDIT_COMPLETE_WITH_OPEN_GATES / P02_P03_PARTIAL / FULL_TASKS_NO_GO",
+  "pins": [
+    {
+      "id": "P01",
+      "path": "docs/architecture/V2-DETAIL-PLAN-APPROVAL-BASIS-CORRECTION_v0.1.json",
+      "ref": "3e77233671cc5744209ef73c9c6f61db24d84fbe",
+      "blob": "adb5f410ad4fedec4ffe86bb28618e5e67562eee"
+    },
+    {
+      "id": "P02",
+      "path": "docs/architecture/DP2-02-CANONICAL-TRACE-RECONCILIATION-INDEX_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "d26162cf32676588d028db05ba19d104d984f2f9"
+    },
+    {
+      "id": "P02M",
+      "path": "docs/architecture/MP12-V2-V3-P02-HANDOFF-RECONCILIATION_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "eb09020fdfce989a0a5f3fa0c88a3bf7d0b79862"
+    },
+    {
+      "id": "P03",
+      "path": "docs/architecture/P03-V2-PHYSICAL-CONTRACT-REVIEW-AND-HANDOFF_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "55d3efb555f44433cd7037c9ef7c191af1b6ac7b"
+    },
+    {
+      "id": "API",
+      "path": "docs/architecture/P03-V2-PHYSICAL-API-DTO-CONTRACT_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "fe9318fd30332acc242af78923c8cdcc5c59e480"
+    },
+    {
+      "id": "DI",
+      "path": "docs/architecture/P03-V2-PHYSICAL-DI-DISPATCH-TRACE-CONTRACT_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "77935ad3e8e26334b1f5bea8eea0de39b18a3738"
+    },
+    {
+      "id": "STORAGE",
+      "path": "docs/architecture/P03-V2-PHYSICAL-STORAGE-AND-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "506f81861315f2d2f851e2fa4339e1e12c93ed06"
+    },
+    {
+      "id": "P04",
+      "path": "docs/architecture/P04-V2-SAVE-REPORT-OWNERSHIP-AND-TRUST-CONTRACT_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "f150c4463eed9051e0098bb219a61261ff84b61a"
+    },
+    {
+      "id": "RPT",
+      "path": "docs/architecture/P04-V2-REPORT-METRIC-CHALLENGE-TRACE-AND-REVIEW_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "601a0ba067f2399792fb4ca2a99efc5dfc725ef3"
+    },
+    {
+      "id": "P05",
+      "path": "docs/architecture/P05-V2-EXTERNAL-MANAGER-ADAPTER-PHYSICAL-CONTRACT_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "e1cf1e2729b543e223da3e3a29f4c594389717c7"
+    },
+    {
+      "id": "P06",
+      "path": "docs/architecture/P06-V3-PHYSICAL-CONTRACT-AND-PREREQUISITE-REVIEW_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "479037fd604f1e6194a1f3f366e8ee034aef8815"
+    },
+    {
+      "id": "P07",
+      "path": "docs/architecture/P07-V3-ADDON-PERMISSION-ISOLATION-CONTRACT_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "fbbc3135a9cb0697b8d2a31f76105e6d1f24b849"
+    },
+    {
+      "id": "P08",
+      "path": "docs/architecture/P08-V2-V3-DIAGNOSTICS-AND-RESOLUTION-CONTRACT_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "858f99e04faa942a3d0c97fe976b1e0661a3b5fe"
+    },
+    {
+      "id": "P09",
+      "path": "docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json",
+      "ref": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
+      "blob": "94bce4b0332b25365c6642762cf472fdf98f770f"
+    },
+    {
+      "id": "MASTER",
+      "path": "docs/architecture/MP-12-OPEN-ITEM-OWNER-AND-HANDOFF-REGISTER_v0.1.json",
+      "ref": "1f4d73b89601a5a60b4ed8a5b576c9f3cb665131",
+      "blob": "65d737964491395c1462714ccb8147cfd1b7f489"
+    },
+    {
+      "id": "GRAPH",
+      "path": "docs/architecture/MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "ref": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    }
+  ],
+  "checks": {
+    "pairGroups": [
+      {
+        "id": "P03",
+        "count": 66,
+        "invalid": []
+      },
+      {
+        "id": "P04",
+        "count": 29,
+        "invalid": []
+      },
+      {
+        "id": "P05",
+        "count": 17,
+        "invalid": []
+      },
+      {
+        "id": "P06",
+        "count": 19,
+        "invalid": []
+      },
+      {
+        "id": "P07",
+        "count": 31,
+        "invalid": []
+      },
+      {
+        "id": "P08",
+        "count": 27,
+        "invalid": []
+      },
+      {
+        "id": "P09",
+        "count": 32,
+        "invalid": []
+      }
+    ],
+    "union": 78,
+    "invalid": [],
+    "master_rows": 34,
+    "rpt_exact": 26,
+    "registered": 93,
+    "source_occurrences": 1159,
+    "source_exact": 1159,
+    "nav_partition": 130
+  },
+  "edge_review": {
+    "method": "Read only explicit structured pair arrays; never regex prose or forbidden guard. P05 diagnostics pairs P01→A19,A19→I12. A11→A19 found in guard 'no direct A11→A19 or adapter generic event bus', not a permitted edge. Prior false positive withdrawn; actual AST/DI not tested.",
+    "pairGroups": [
+      {
+        "id": "P03",
+        "pairs": [
+          "A01→A11",
+          "A01→I01",
+          "A02→I02",
+          "A02→I12",
+          "A03→I03",
+          "A04→A02",
+          "A04→A03",
+          "A04→I04",
+          "A04→I05",
+          "A04→I06",
+          "A04→I07",
+          "A04→I12",
+          "A05→A04",
+          "A06→A04",
+          "A06→A07",
+          "A06→A08",
+          "A06→A12",
+          "A06→D03",
+          "A07→A13",
+          "A07→I05",
+          "A07→I06",
+          "A08→D02",
+          "A08→I05",
+          "A10→I11",
+          "A11→I11",
+          "A12→D03",
+          "A12→I07",
+          "A13→A04",
+          "A13→A14",
+          "A13→I08",
+          "A14→D03",
+          "A14→I05",
+          "A14→I08",
+          "A15→A04",
+          "A15→A08",
+          "A16→A08",
+          "A16→A13",
+          "A16→A14",
+          "A17→A14",
+          "A17→I08",
+          "A17→I09",
+          "A18→A06",
+          "A18→I10",
+          "A19→I12",
+          "P01→A01",
+          "P01→A02",
+          "P01→A05",
+          "P01→A09",
+          "P01→A10",
+          "P01→A11",
+          "P01→A19",
+          "P02→A05",
+          "P02→A06",
+          "P02→A07",
+          "P02→A08",
+          "P02→A09",
+          "P02→A10",
+          "P02→A11",
+          "P02→A12",
+          "P02→A13",
+          "P02→A14",
+          "P02→A15",
+          "P02→A16",
+          "P02→A17",
+          "P02→A18",
+          "P03→A12"
+        ],
+        "count": 66,
+        "invalid": []
+      },
+      {
+        "id": "P04",
+        "pairs": [
+          "P02→A06",
+          "A06→A04",
+          "A04→A02",
+          "A02→I02",
+          "I02→S01",
+          "A04→A03",
+          "A03→I03",
+          "I03→S01",
+          "A04→I04",
+          "I04→D01",
+          "I04→D02",
+          "A04→I05",
+          "A06→A08",
+          "A08→I05",
+          "A06→D03",
+          "D03→D01",
+          "D03→D02",
+          "P02→A15",
+          "P02→A16",
+          "P02→A07",
+          "P02→A12",
+          "P02→A14",
+          "P02→A11",
+          "A11→I11",
+          "P02→A18",
+          "A18→A06",
+          "A18→I10",
+          "P01→A19",
+          "A19→I12"
+        ],
+        "count": 29,
+        "invalid": []
+      },
+      {
+        "id": "P05",
+        "pairs": [
+          "P02→A15",
+          "A15→A04",
+          "A15→A08",
+          "P02→A11",
+          "A11→I11",
+          "P02→A06",
+          "A06→A04",
+          "A04→A02",
+          "A02→I02",
+          "I02→S01",
+          "A04→A03",
+          "A03→I03",
+          "I03→S01",
+          "P02→A18",
+          "A18→I10",
+          "P01→A19",
+          "A19→I12"
+        ],
+        "count": 17,
+        "invalid": []
+      },
+      {
+        "id": "P06",
+        "pairs": [
+          "P02→A06",
+          "A06→A04",
+          "A06→A08",
+          "P02→A09",
+          "P02→A15",
+          "A15→A04",
+          "A15→A08",
+          "P02→A08",
+          "A08→I05",
+          "A08→D02",
+          "A06→D03",
+          "P01→A19",
+          "A19→I12",
+          "P02→A13",
+          "A13→A04",
+          "A13→A14",
+          "P02→A07",
+          "A07→I06",
+          "A07→I05"
+        ],
+        "count": 19,
+        "invalid": []
+      },
+      {
+        "id": "P07",
+        "pairs": [
+          "P01→A11",
+          "P02→A11",
+          "A11→I11",
+          "P02→A05",
+          "A05→A04",
+          "P02→A06",
+          "A06→A04",
+          "A06→A08",
+          "A08→I05",
+          "P02→A09",
+          "P01→A09",
+          "P02→A13",
+          "A13→I08",
+          "A13→A14",
+          "A14→I08",
+          "A13→A04",
+          "P02→A17",
+          "A17→A14",
+          "A17→I08",
+          "A17→I09",
+          "P02→A18",
+          "A18→A06",
+          "A18→I10",
+          "I13→A05",
+          "I13→A06",
+          "I13→A08",
+          "I13→A13",
+          "I13→A14",
+          "I13→A17",
+          "P01→A19",
+          "A19→I12"
+        ],
+        "count": 31,
+        "invalid": []
+      },
+      {
+        "id": "P08",
+        "pairs": [
+          "P01→A19",
+          "A19→I12",
+          "P01→A09",
+          "P02→A09",
+          "P01→A01",
+          "P01→A02",
+          "P02→A05",
+          "P02→A06",
+          "P02→A07",
+          "P02→A08",
+          "P02→A12",
+          "P02→A15",
+          "A15→A04",
+          "A15→A08",
+          "P02→A13",
+          "A13→A14",
+          "A13→I08",
+          "A14→I08",
+          "P02→A14",
+          "A14→D03",
+          "A14→I05",
+          "P02→A17",
+          "A17→A14",
+          "A17→I08",
+          "A17→I09",
+          "P02→A18",
+          "A18→I10"
+        ],
+        "count": 27,
+        "invalid": []
+      },
+      {
+        "id": "P09",
+        "pairs": [
+          "P01→A09",
+          "P01→A19",
+          "P01→A11",
+          "P01→A10",
+          "P01→A05",
+          "P01→A01",
+          "P01→A02",
+          "P02→A05",
+          "P02→A06",
+          "P02→A08",
+          "P02→A13",
+          "P02→A14",
+          "P02→A17",
+          "P02→A12",
+          "P02→A11",
+          "P02→A15",
+          "P02→A16",
+          "P02→A18",
+          "P02→A07",
+          "A06→A04",
+          "A06→A08",
+          "P02→A09",
+          "A15→A04",
+          "A15→A08",
+          "A08→I05",
+          "A08→D02",
+          "A06→D03",
+          "A19→I12",
+          "A13→A04",
+          "A13→A14",
+          "A07→I06",
+          "A07→I05"
+        ],
+        "count": 32,
+        "invalid": []
+      }
+    ],
+    "union": [
+      "A01→A11",
+      "A01→I01",
+      "A02→I02",
+      "A02→I12",
+      "A03→I03",
+      "A04→A02",
+      "A04→A03",
+      "A04→I04",
+      "A04→I05",
+      "A04→I06",
+      "A04→I07",
+      "A04→I12",
+      "A05→A04",
+      "A06→A04",
+      "A06→A07",
+      "A06→A08",
+      "A06→A12",
+      "A06→D03",
+      "A07→A13",
+      "A07→I05",
+      "A07→I06",
+      "A08→D02",
+      "A08→I05",
+      "A10→I11",
+      "A11→I11",
+      "A12→D03",
+      "A12→I07",
+      "A13→A04",
+      "A13→A14",
+      "A13→I08",
+      "A14→D03",
+      "A14→I05",
+      "A14→I08",
+      "A15→A04",
+      "A15→A08",
+      "A16→A08",
+      "A16→A13",
+      "A16→A14",
+      "A17→A14",
+      "A17→I08",
+      "A17→I09",
+      "A18→A06",
+      "A18→I10",
+      "A19→I12",
+      "P01→A01",
+      "P01→A02",
+      "P01→A05",
+      "P01→A09",
+      "P01→A10",
+      "P01→A11",
+      "P01→A19",
+      "P02→A05",
+      "P02→A06",
+      "P02→A07",
+      "P02→A08",
+      "P02→A09",
+      "P02→A10",
+      "P02→A11",
+      "P02→A12",
+      "P02→A13",
+      "P02→A14",
+      "P02→A15",
+      "P02→A16",
+      "P02→A17",
+      "P02→A18",
+      "P03→A12",
+      "I02→S01",
+      "I03→S01",
+      "I04→D01",
+      "I04→D02",
+      "D03→D01",
+      "D03→D02",
+      "I13→A05",
+      "I13→A06",
+      "I13→A08",
+      "I13→A13",
+      "I13→A14",
+      "I13→A17"
+    ],
+    "invalid": [],
+    "graph": {
+      "nodes": 40,
+      "edges": 97,
+      "services": 20
+    },
+    "product_execution": "NOT_RUN"
+  },
+  "phases": [
+    {
+      "id": "P01",
+      "status": "COMPLETE_SCOPE"
+    },
+    {
+      "id": "P02",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "P03",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "P04",
+      "status": "SCOPED_DESIGN_COMPLETE"
+    },
+    {
+      "id": "P05",
+      "status": "SCOPED_DESIGN_COMPLETE"
+    },
+    {
+      "id": "P06",
+      "status": "SCOPED_DESIGN_COMPLETE"
+    },
+    {
+      "id": "P07",
+      "status": "SCOPED_DESIGN_COMPLETE"
+    },
+    {
+      "id": "P08",
+      "status": "SCOPED_DESIGN_COMPLETE"
+    },
+    {
+      "id": "P09",
+      "status": "SCOPED_DESIGN_COMPLETE"
+    },
+    {
+      "id": "P10",
+      "status": "COMPLETE_SCOPE"
+    },
+    {
+      "id": "FINAL",
+      "status": "AUDIT_COMPLETE_WITH_OPEN_GATES"
+    }
+  ],
+  "baseline": {
+    "v2_registered": 93,
+    "v2_total": "not certified",
+    "v2_menu": [
+      9,
+      49
+    ],
+    "v3_req_ac_tv": [
+      265,
+      365,
+      141
+    ],
+    "v3_menu": [
+      10,
+      55
+    ],
+    "ph_tv15": "DEFERRED",
+    "master_logical": "12/12 unchanged"
+  },
+  "trace": {
+    "p01": {
+      "source_pins": 9,
+      "conditions_match": 57,
+      "preserved_match": 36,
+      "e04_match": 54,
+      "unique_registered": 93
+    },
+    "p02": {
+      "groups": 16,
+      "unique_source_pages": 33,
+      "source_occurrences": 1159,
+      "table_exact_matches": 1155,
+      "bullet_exact_matches": 4,
+      "registered_exact": 93,
+      "explicit_mb_ac": 20,
+      "extra_docs": 10,
+      "formal_group_closed": 0
+    },
+    "prior": {
+      "master_handoffs_v2": 26,
+      "master_exact_row_matches": 26,
+      "v3_handoffs": 4,
+      "v3_reference_rows": 433,
+      "v3_exact_v1_reference_matches": 290,
+      "v3_exact_v2_register_matches": 97,
+      "v3_e04_matches": 11,
+      "world_screens": 12,
+      "world_fixtures": 47,
+      "cv_common": 4,
+      "document_refs": 10,
+      "e04": 54,
+      "e04_formal": 4,
+      "registered": 93,
+      "menu_cells": 784,
+      "nav": 19,
+      "errors": 8,
+      "modules": 40,
+      "edges": 97,
+      "services": 20,
+      "actual_new_product_tests": 0
+    },
+    "exceptions": [
+      {
+        "name": "FAV-004",
+        "disposition": "NUMBER_GAP; no feature inferred",
+        "resume": "exact historical source only"
+      },
+      {
+        "name": "BL-R04",
+        "disposition": "PARTIAL; exact links and current V2 authority preserved",
+        "resume": "individual semantic/physical consumer gaps"
+      },
+      {
+        "name": "BL-R05 82/16",
+        "disposition": "UNKNOWN historical originals/relations, no recovery claimed",
+        "resume": "new exact evidence or explicit current redefinition"
+      },
+      {
+        "name": "E03 91/45",
+        "disposition": "reference/refinement nonformal; no promotion",
+        "resume": "individual evidence and scope approval"
+      },
+      {
+        "name": "IA15",
+        "disposition": "semantic/physical graph open; no inferred edges",
+        "resume": "P03/P06 actual design, later AST/DI/dispatch verification"
+      },
+      {
+        "name": "LOC-014",
+        "disposition": "V2 internal AI API held; V1 excluded",
+        "resume": "separate scope approval"
+      },
+      {
+        "name": "ADV-004",
+        "disposition": "V1 excluded; existing V2 supported professional handoff only, no equivalence",
+        "resume": "actual supported feature scope"
+      },
+      {
+        "name": "MON-006~020",
+        "disposition": "candidate only; 5 registered MON retained",
+        "resume": "existing approved current scope before ID change"
+      },
+      {
+        "name": "DUN/INT/HAM/BUILD",
+        "disposition": "4 historical group rows preserved; 12 current approved screen contracts independently linked",
+        "resume": "exact historic leaf if new evidence; no arbitrary mapping"
+      },
+      {
+        "name": "MINT-001~011",
+        "disposition": "title/common contract only; external adapter gate P05",
+        "resume": "exact authority and external physical adapter validation"
+      },
+      {
+        "name": "CREATE/LOCALIZE/IMP/MODMETA/DOC legacy groups",
+        "disposition": "retain current group/document reference, no inferred equality",
+        "resume": "exact source or explicit change approval"
+      }
+    ],
+    "e04": [
+      {
+        "id": "CUR-008",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-04",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "CUR-009",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-04",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "DUN-001",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "DUN-002",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "DUN-003",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "DUN-004",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "INT-001",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "INT-002",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "INT-003",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "HAM-001",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "HAM-002",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "HAM-003",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "HAM-004",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "HAM-005",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "HAM-006",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "BUILD-001",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "BUILD-002",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "BUILD-003",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-05",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "MINT-001",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "| MINT-001 | 공식 모드 매니저 구조 및 저장 방식 분석 |",
+        "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "MINT-002",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "| MINT-002 | 설치·실행 환경 탐지 |",
+        "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "MINT-003",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "| MINT-003 | 모드 식별자 매핑 |",
+        "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "MINT-004",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "| MINT-004 | 활성화 상태 가져오기 |",
+        "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "MINT-005",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "| MINT-005 | 적용 순서 가져오기 |",
+        "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "MINT-006",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "| MINT-006 | 활성화·순서 설정 내보내기 및 명시적 적용 |",
+        "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "MINT-007",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "| MINT-007 | 모드 프로필 관리 |",
+        "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "MINT-008",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "| MINT-008 | 설정 백업 및 복구 |",
+        "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "MINT-009",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "| MINT-009 | 변경점 비교 및 적용 전 검증 |",
+        "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "MINT-010",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "| MINT-010 | 공식 매니저 버전별 호환성 검사 |",
+        "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "MINT-011",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "| MINT-011 | 기존 게임 내 모드 관리 방식 호환 |",
+        "disposition_current": "TITLE_ONLY_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "CREATE-01",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "CREATE-02",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "CREATE-03",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "CREATE-04",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "CREATE-05",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "CREATE-06",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "CREATE-07",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "LOCALIZE-01",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "LOCALIZE-02",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "LOCALIZE-03",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "LOCALIZE-04",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "LOCALIZE-05",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "LOCALIZE-06",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "LOCALIZE-07",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613?pvs=204",
+        "next_action": "VERSION_DETAIL_PLAN_REQUIRE_EXACT_ORIGINAL_LEAF_BEFORE_NEW_ID_OR_EQUIVALENCE",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "GROUP_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-07",
+        "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "DOC-001",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c8148ad70e91576253522",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "DOC-002",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c817d8ad3e324ddd44374",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "DOC-003",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c817a9975daf9183246ad",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "DOC-004",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "DOC-005",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c8106b3e3cdd6c725f829",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "DOC-006",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c81cc9414c3c67cb63b7c",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "DOC-007",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "formal_revision": null,
+        "source_page": "https://app.notion.com/p/41cc68f5db4c81dbbc2de80cf578bf3b",
+        "next_action": "REUSE_DOCUMENT_CONTRACT_WITH_DETAIL_TEST_NO_LEAF_PROMOTION",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": null,
+        "disposition_current": "DOCUMENT_REFERENCE_NO_LEAF_PROMOTION",
+        "owner": "DP2-08",
+        "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
+        "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
+        "approval": "AI_SCOPED_REFERENCE_ONLY_DISPOSITION_2026_12_09",
+        "plan_disposition": "KEEP_EXISTING_LIMITED_REFERENCE_NO_LEAF_PROMOTION",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "EXP-CUR-011",
+        "status": "FORMAL_R001",
+        "formal_revision": "R001",
+        "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+        "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "- EXP-CUR-011: 번역 파일이 있어도 개별 문자열 누락 시 영어 대체.",
+        "disposition_current": "PRESERVE_FORMAL_R001",
+        "owner": "DP2-08",
+        "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+        "historical_leaf_status": "EXISTING_FORMAL",
+        "approval": "PRESERVE_EXISTING_FORMAL_R001",
+        "plan_disposition": "EXISTING_R001_RETAIN",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "EXP-CUR-012",
+        "status": "FORMAL_R001",
+        "formal_revision": "R001",
+        "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+        "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "- EXP-CUR-012: 영어도 없으면 Localization ID 출력.",
+        "disposition_current": "PRESERVE_FORMAL_R001",
+        "owner": "DP2-08",
+        "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+        "historical_leaf_status": "EXISTING_FORMAL",
+        "approval": "PRESERVE_EXISTING_FORMAL_R001",
+        "plan_disposition": "EXISTING_R001_RETAIN",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "EXP-CUR-013",
+        "status": "FORMAL_R001",
+        "formal_revision": "R001",
+        "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+        "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "- EXP-CUR-013: 프로그램 언어와 별도 출력 언어 지정.",
+        "disposition_current": "PRESERVE_FORMAL_R001",
+        "owner": "DP2-08",
+        "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+        "historical_leaf_status": "EXISTING_FORMAL",
+        "approval": "PRESERVE_EXISTING_FORMAL_R001",
+        "plan_disposition": "EXISTING_R001_RETAIN",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      },
+      {
+        "id": "EXP-CUR-014",
+        "status": "FORMAL_R001",
+        "formal_revision": "R001",
+        "source_page": "https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c?pvs=204",
+        "next_action": "PRESERVE_EXISTING_FORMAL_REVISION_AND_VERIFY",
+        "execution": "NOT_RUN",
+        "exact_title_row_observed": "- EXP-CUR-014: 출력 유형별 기본 표시 항목 프리셋.",
+        "disposition_current": "PRESERVE_FORMAL_R001",
+        "owner": "DP2-08",
+        "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
+        "historical_leaf_status": "EXISTING_FORMAL",
+        "approval": "PRESERVE_EXISTING_FORMAL_R001",
+        "plan_disposition": "EXISTING_R001_RETAIN",
+        "unblock": "only exact individual authority or separately approved change; reference itself is not a product prerequisite"
+      }
+    ],
+    "rpt26": [
+      {
+        "id": "RPT-01",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.read_save",
+        "additional_ports": [
+          "A04.read_save_snapshot",
+          "A02.inspect_save_manifest",
+          "A03.decode_save_file"
+        ],
+        "owner": "A06",
+        "gate": "SAVE_READ",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-02",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-03",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-04",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-05",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-06",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-07",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-08",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-09",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-10",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-11",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-12",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-13",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-14",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-15",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-16",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-17",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.compare_profiles",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_COMPARE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-18",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A18.preview_report_dataset",
+        "additional_ports": [
+          "A18.render"
+        ],
+        "owner": "A18",
+        "gate": "DOCUMENT",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-19",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A11.get_preset",
+        "additional_ports": [],
+        "owner": "A11",
+        "gate": "PRESET",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-20",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.evaluate_challenge",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "CHALLENGE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-21",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.evaluate_challenge",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "CHALLENGE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-22",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A11.change_preset",
+        "additional_ports": [],
+        "owner": "A11",
+        "gate": "PRESET",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-23",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.evaluate_challenge",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "CHALLENGE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-24",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.evaluate_challenge",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "CHALLENGE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-25",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A18.preview_report_dataset",
+        "additional_ports": [
+          "A18.render"
+        ],
+        "owner": "A18",
+        "gate": "DOCUMENT",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-26",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A11.preview_preset_exchange",
+        "additional_ports": [
+          "A11.apply_preset_exchange"
+        ],
+        "owner": "A11",
+        "gate": "PRESET_EXCHANGE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      }
+    ],
+    "formal_status": "16 groups partial; 93 current register not total; 717 active V1 reference rows and 433 V3 predecessor occurrences not equivalent or mandatory dependencies."
+  },
+  "physical_precedence": [
+    [
+      "P03→P04",
+      "RPT26 design join exact; P04 A06/A04/A02/A03 read and A18 document, A18.report_input remains held generic reservation, runtime unbound."
+    ],
+    [
+      "P03→P05",
+      "A15 external_manager reservation held; A15 compare-only; A11/I11 limited separate adapter candidate, existing app-only authority unchanged."
+    ],
+    [
+      "P04→P07",
+      "I12 trusted host result registry candidate; no public mint, generic bus, addon/I13 authority."
+    ],
+    [
+      "P07→P08",
+      "process termination/quarantine not resolution; A19/I12 diagnostic authority, durable storage and external log writer open."
+    ],
+    [
+      "P03 storage",
+      "review correction known mapping VERIFIED only, unresolved raw separate, retire publication atomic; actual DDL/copy migration unbound."
+    ],
+    [
+      "P09",
+      "A09 pure route, exact refs, no P02→A19; report stable candidate ID; 784 classification codes and 72 component candidates retained; UX10 hold."
+    ]
+  ],
+  "master_handoffs": [
+    {
+      "original": {
+        "id": "H01",
+        "scope": "V1 기존 구현과 수락",
+        "status": "ACTIVE_IMPLEMENTATION",
+        "owner": "V1 TASKS-001 T05-05 → T05/T06/T07/T08",
+        "phase": "Implement/Verify/UAT",
+        "entry": "기존 승인 Tasks와 PR별 승인",
+        "exit": "정확 commit/CI·실제 AC/TV·사용자 수락/미지원 분리",
+        "blocked": "다음 버전 실제 필요한 선행 능력/배포만 제한",
+        "source": "TASKS-001; PLAN-001"
+      },
+      "status": "ACTIVE_V1_PARTIAL"
+    },
+    {
+      "original": {
+        "id": "H02",
+        "scope": "BL-R04 / V1·V2 전체 의미 추적",
+        "status": "PARTIAL",
+        "owner": "해당 V1 Tasks / V2 Detail Plan",
+        "phase": "Plan/Tasks",
+        "entry": "실제 해당 기능 구현 또는 V2 착수",
+        "exit": "정확 원문·ID·Revision·AC/TV·실제 소비 의존성 확인",
+        "blocked": "근거 없는 해당 기능·매핑",
+        "source": "MP01; MP09 closure"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H03",
+        "scope": "BL-R05 역사 원문 82 및 개별 관계16",
+        "status": "EVIDENCE_EXCEPTION",
+        "owner": "해당 버전 요구사항 감사/변경관리",
+        "phase": "Evidence review",
+        "entry": "새 원문 또는 명시 재조사 요청",
+        "exit": "원문 지문·개별 동등성/관계 확인, 없으면 UNKNOWN 유지",
+        "blocked": "임의 원문 복구·ID 병합",
+        "source": "MP01; MP09 closure"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H04",
+        "scope": "E03 91/45 참조, E04 50/54, FAV-004, WORKS 역사",
+        "status": "OPEN_EXCEPTION",
+        "owner": "V1 해당 Tasks / V2 Detail Plan",
+        "phase": "Trace review",
+        "entry": "해당 기능 소비 또는 새 근거",
+        "exit": "leaf/그룹/역사/번호 공백 구분; E04 54 처분 보존; 신규 정식 ID는 별도 승인",
+        "blocked": "정식 기능/AC/동등성 임의 승격",
+        "source": "MP01; G14/G15; PLAN-001"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H05",
+        "scope": "G13 물리 적용 및 G14/G15 개별 추적",
+        "status": "MASTER_APPROVED_DETAIL_OPEN",
+        "owner": "V2 Detail Plan",
+        "phase": "Plan",
+        "entry": "V2 진입 승인",
+        "exit": "784셀 master 기준 유지; 지원 화면/실제 UI, 93 등록+전수 범위, 32 수락 조건 정식 처분, CV11 기존 조건 및 RPT25 상세, 신규 ID 필요 시 승인",
+        "blocked": "V2 개별 기능의 Tasks 진입",
+        "source": "MP09 closure"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H06",
+        "scope": "IA-15 전수 교차 의미/물리 그래프",
+        "status": "OPEN",
+        "owner": "각 버전 Detail Plan/Tasks/Verify",
+        "phase": "Plan/Verify",
+        "entry": "해당 관계 실제 소비/구현",
+        "exit": "REQ/AC/TV 역할·참고/직접/조건·실제 hard dependency, AST/DI/dispatch/관계 그래프 검사",
+        "blocked": "확인되지 않은 의존 기능",
+        "source": "MP01; MP02~05; MP12"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H07",
+        "scope": "P04-I02 제품 미구현",
+        "status": "OPEN",
+        "owner": "V1 T03~08 및 해당 버전 Tasks",
+        "phase": "Implement/Verify",
+        "entry": "승인 작업 범위",
+        "exit": "기존 계약 구현·제품 수락",
+        "blocked": "미구현 capability 노출",
+        "source": "PLAN-04-10"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H08",
+        "scope": "P04-I03 DTO·Hero·영속 identity",
+        "status": "OPEN",
+        "owner": "V1 T02/T03/T04/T05/T07 및 V2 migration",
+        "phase": "Implement/Verify",
+        "entry": "정확 저장/조회 계약",
+        "exit": "SourceID/RecordID/revision, Result/Page/FileRef 및 호환 회귀",
+        "blocked": "모호한 대상 및 migration",
+        "source": "PLAN-04-10"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H09",
+        "scope": "P04-I04 / 안전 쓰기",
+        "status": "OPEN",
+        "owner": "V1 T04/T07/T08 + A01",
+        "phase": "Technical Verify",
+        "entry": "격리 Windows/권한/명시 승인",
+        "exit": "handle/ACL/reparse/TOCTOU/lock/journal/rollback/replay/cancel 및 원본 해시 검증",
+        "blocked": "실제 안전 쓰기/Export 효과",
+        "source": "PLAN-04-10; PLAN-06-09"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H10",
+        "scope": "P04-I05 검색·한국어/1글자",
+        "status": "OPEN",
+        "owner": "V1 T02/T03/T08",
+        "phase": "Verify",
+        "entry": "실제 지원 데이터·UI",
+        "exit": "한국어/부분검색/최소 길이·scope·성능 기대/실제 대조",
+        "blocked": "검색 수락",
+        "source": "PLAN-04-10"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H11",
+        "scope": "P04-I06 원시 증거 및 I07 기준 버전",
+        "status": "OPEN",
+        "owner": "V1 T01/T08 및 기능별 Verify",
+        "phase": "Evidence review/Verify",
+        "entry": "원시 증거 회수 또는 재현",
+        "exit": "P/Q/C/A 원시 증거 또는 명시 보고 수준, 정확 checkout/commit·시험 환경 분리",
+        "blocked": "재사용 증거 없는 PASS",
+        "source": "PLAN-04-10"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H12",
+        "scope": "P04-I08 ResourceSet",
+        "status": "OPEN",
+        "owner": "V1 T05/PLAN07 및 V2 자원 관리자",
+        "phase": "Verify",
+        "entry": "정확 source/skin/action/file refs",
+        "exit": "실제 Body/FX/Atlas·PNG 관계 및 누락 판정",
+        "blocked": "오류/호환성 및 runtime 지원 판정",
+        "source": "PLAN-04-10"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H13",
+        "scope": "물리 UI/UX·Figma·접근성·UAT",
+        "status": "DETAIL_VERIFY_OPEN",
+        "owner": "V1 T03/T05~08 및 각 버전 Detail Plan/Verify",
+        "phase": "UI design/Verify/UAT",
+        "entry": "기존 문서 컴포넌트·와이어프레임, Figma 보류 정책",
+        "exit": "실제 화면/DPI/IME/접근성/키보드/장기 상태 및 사용자 인수; 별도 시각 승인",
+        "blocked": "제품 UI 수락/배포",
+        "source": "MP06; PLAN-001"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H14",
+        "scope": "Workspace schema/recovery/retention·W01/CFG-02",
+        "status": "PHYSICAL_OPEN",
+        "owner": "V1 T04/T07/T08 및 V2 Detail Plan",
+        "phase": "Plan/Verify",
+        "entry": "기존 MP07 보호 계약",
+        "exit": "I08 pointer/journal/retention·복구 UX/물리 identity, 경로 차이 변경관리; commit 전 실패 이전본 보존, postcommit index failure INDEX_PENDING",
+        "blocked": "실제 저장/삭제·복구 활성화",
+        "source": "MP07; PLAN06"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H15",
+        "scope": "버전 데이터·Route/Favorite/Pin migration",
+        "status": "PHYSICAL_OPEN",
+        "owner": "V2 Detail Plan 및 후속 버전 Verify",
+        "phase": "Plan/Verify",
+        "entry": "실제 V1 저장 schema/Route와 승인 CL06",
+        "exit": "사용자 확인·백업·복사 변환·검증/활성화·실패 이전본, 미해결 참조 보존",
+        "blocked": "실제 migration/next version",
+        "source": "MP08"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H16",
+        "scope": "V2 NAV19 / ERR8 / 보류8 방향",
+        "status": "DETAIL_OPEN",
+        "owner": "V2 Detail Plan",
+        "phase": "Plan/Verify",
+        "entry": "MP09 승인 공유 AC/정확 선택 방향",
+        "exit": "정식 AC/TV·Route/Back/dirty/stale·Home/상태바/오류 key·recheck; 보류 방향 별도 승인",
+        "blocked": "해당 기능 활성화",
+        "source": "MP09; NAV/ERR"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H17",
+        "scope": "V2 자원 관리자/미디어/Scene/가이드/템플릿/Report",
+        "status": "DETAIL_OPEN",
+        "owner": "V2 Detail Plan/Verify",
+        "phase": "Plan/Verify",
+        "entry": "RES R003~005, MEDIA R002, 기존 CL04/06",
+        "exit": "지원 형식·기존 템플릿 renderer/권리·Save 수동 비교/챌린지·출력 재현; CV11·CSET012 유지",
+        "blocked": "해당 편집/재생/출력/Report",
+        "source": "V2 approved overlays; MP09"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H18",
+        "scope": "V3 전체 상세 추적 및 분석/CS/MA/MTL/AL/PERF",
+        "status": "DETAIL_OPEN",
+        "owner": "V3 Detail Plan/Verify",
+        "phase": "Plan/Verify",
+        "entry": "V2 필요한 검증 능력+별도 승인, 265/365/141",
+        "exit": "현행 요구/기법/계산/증거·NM009/MA002·실측 및 정식 trace, scoped 181/265/118 ≠ 전수",
+        "blocked": "미검증 게임 계산/자동화/분석",
+        "source": "MPCR03; MP10"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H19",
+        "scope": "V3 AMM/BAA ERR·권한·repair",
+        "status": "DETAIL_OPEN",
+        "owner": "V3 Detail Plan/Verify",
+        "phase": "Plan/Verify",
+        "entry": "기존 16 ERR 연결, V2 오류 상태",
+        "exit": "정확 추천/preview/validation/approval/commit/recheck, A0~A5 및 권한·진단 회귀",
+        "blocked": "미승인 자동 변경/해결",
+        "source": "MPCR03; MP07"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H20",
+        "scope": "V3 EXT 애드온·공개 API·격리",
+        "status": "PHYSICAL_OPEN",
+        "owner": "V3 Detail Plan/Verify",
+        "phase": "Plan/Verify",
+        "entry": "기존 EXT 6/6/5와 MP11 후보",
+        "exit": "실제 manifest/SDK/launcher/broker/IPC/trust/권한 저장/OS 격리 및 권리 증거; 실제 호출 승인 별도",
+        "blocked": "애드온 로딩/실행",
+        "source": "MP11"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H21",
+        "scope": "V3 PH-TV15",
+        "status": "DEFERRED",
+        "owner": "V3 PH Detail Plan/Verify",
+        "phase": "Deferred research",
+        "entry": "기존 보류 해제 승인·증거",
+        "exit": "실제 필요한 지원/권리/수락 근거",
+        "blocked": "해당 보류 기능만",
+        "source": "MP09"
+      },
+      "status": "DEFERRED"
+    },
+    {
+      "original": {
+        "id": "H22",
+        "scope": "V4 THM/CM R002·AIC ERR",
+        "status": "DETAIL_OPEN",
+        "owner": "V4 Detail Plan/Verify",
+        "phase": "Plan/Verify",
+        "entry": "96/96/40 + 8개 개정, V3/V2 필요 능력",
+        "exit": "실제 기존 포맷/기법/등록·영상/회고록/AI 검증 및 오류/권리, 엔진 의존 V5 분리",
+        "blocked": "실제 창작 지원/출력",
+        "source": "V4 baseline/THM/CM; MP10"
+      },
+      "status": "OUT_OF_SCOPE_UNCHANGED"
+    },
+    {
+      "original": {
+        "id": "H23",
+        "scope": "V5 G14 / R01·R02·R04",
+        "status": "BLOCKED_INPUT_AND_RIGHTS",
+        "owner": "V5 Research G14/D06 R01~07 + V5 Detail Plan",
+        "phase": "Research/Verify",
+        "entry": "사용자 표본·빌드·권리·격리·별도 승인; R01 PARTIAL/R02 PARTIAL_STATIC",
+        "exit": "실제 해당 관측/표시/동작/복구/권한 독립 증거 및 지원 분류, 17 TV",
+        "blocked": "DLL/엔진 실행·AI runtime·GFX·지원 판정",
+        "source": "RESEARCH-G14-D06-001; MP11"
+      },
+      "status": "OUT_OF_SCOPE_UNCHANGED"
+    },
+    {
+      "original": {
+        "id": "H24",
+        "scope": "V6 D06/D18 / R03~07",
+        "status": "OPEN_RESEARCH_GATED",
+        "owner": "V6 Research G14/D06 R03~07 + V6 Detail Plan",
+        "phase": "Research/Verify",
+        "entry": "R03 설계 작성 NOT_RUN; runner 승인, R04 격리 관측 별도 승인/표본 권리",
+        "exit": "모의 runner·관측/실제 연결, 이벤트 인증/중복/순서/권한·비용·기기 한도/중단·미확인 결과, 14 TV",
+        "blocked": "외부 연결/송신/실행/기기/비용",
+        "source": "RESEARCH-G14-D06-001; MP11"
+      },
+      "status": "OUT_OF_SCOPE_UNCHANGED"
+    },
+    {
+      "original": {
+        "id": "H25",
+        "scope": "V4~V6 실제 메뉴 수/Route, V5~6 세부 ERR",
+        "status": "UNDECIDED",
+        "owner": "해당 버전 Detail Plan",
+        "phase": "Plan",
+        "entry": "해당 버전 승인 착수",
+        "exit": "기존 소유 UI 재사용, 정확 route/UI·기능별 진단 범위 승인",
+        "blocked": "신규 독립 메뉴 및 구현",
+        "source": "MP06; MP10; MP11"
+      },
+      "status": "OUT_OF_SCOPE_UNCHANGED"
+    },
+    {
+      "original": {
+        "id": "H26",
+        "scope": "A02 Qt/WebEngine",
+        "status": "COMPLETE_WITH_LIMITATIONS",
+        "owner": "독립 A02~A06 검증 / V1 T03/T08",
+        "phase": "Technical Verify",
+        "entry": "장기 workload/자원·기간·환경",
+        "exit": "Windows 실제 장기/자원·VRAM/프로세스/예외 관측; 23 lifecycle만 기존 증거",
+        "blocked": "장기 UI 안정성 수락",
+        "source": "PLAN-06-09"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H27",
+        "scope": "A03 Spine/Atlas/FX",
+        "status": "PARTIAL_STATIC",
+        "owner": "독립 A02~A06 / V1 T05/T08",
+        "phase": "Technical Verify",
+        "entry": "권리·실행 승인, 준비 pin/표본",
+        "exit": "실제 Body/FX/Sapper/2.1.25~27 지원·재생·해제·시각 결과; 정적 bounds와 분리",
+        "blocked": "런타임/시각 수락",
+        "source": "PLAN-06-09"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H28",
+        "scope": "A04 XML/LOC2",
+        "status": "BLOCKED_MATCHED_SAMPLE_INTAKE",
+        "owner": "독립 A02~A06 / V1 T02/T06/T07/T08",
+        "phase": "Technical Verify",
+        "entry": "동일 출처/build/pipeline XML 및 en/ko LOC2 matched sample, compiler 별도 승인",
+        "exit": "Hash53/flags/variant/occurrence·실제 변환/게임 표시",
+        "blocked": "LOC2 compiler/출력·게임 표시",
+        "source": "PLAN-06-09"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H29",
+        "scope": "A05 Load Order/Package",
+        "status": "PARTIAL_OBSERVED_ONLY",
+        "owner": "독립 A02~A06 / V1 T06/T07/T08",
+        "phase": "Technical Verify",
+        "entry": "격리 복사본/동일 build/profile/rollback 및 승인",
+        "exit": "실제 5대조/4단계 패키지·필수 참조·manifest·활성화·Override/게임 인식",
+        "blocked": "실제 적용/게임 패키지 Export",
+        "source": "PLAN-06-09"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H30",
+        "scope": "A06 Save/DSON",
+        "status": "SYNTHETIC_ONLY_ACTUAL_NOT_RUN",
+        "owner": "독립 A02~A06 / V1 T05/T08, V2 Report, V3 PH",
+        "phase": "Technical Verify",
+        "entry": "권한 있는 지정 격리 Save 슬롯·독립 SHA/manifest·종료/동기화 통제",
+        "exit": "실제 identity/decode/roster/기록 범위 및 원본 전후 해시",
+        "blocked": "실제 Save/Report 기능",
+        "source": "PLAN-06-09"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H31",
+        "scope": "7 기술 위험 IDENTITY/WRITE/RUNTIME/LOC2/SAVE/LOADORDER/PACKAGE",
+        "status": "OPEN",
+        "owner": "각 기능 Verify + A01~06",
+        "phase": "Risk disposition",
+        "entry": "각 기술 및 실제 제품 기능 증거",
+        "exit": "독립 위험별 증거·잔여 한계/해제 승인, 상위 설계/CI로 자동 해제 금지",
+        "blocked": "해당 위험의 영향 범위",
+        "source": "PLAN-06-09; MP09"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H32",
+        "scope": "RIGHTS 및 출시·배포",
+        "status": "OPEN",
+        "owner": "각 버전 Verify/Release",
+        "phase": "Rights/Release",
+        "entry": "정확 라이선스/자원/의존 버전·SBOM·결합/배포 권리",
+        "exit": "DEC-DIST-001 무료 기능/무료 소스·의무 자료, 독립 유료 자료·후원 및 배포 승인, LICENSE 최종 결정",
+        "blocked": "외부 자원 실행/재사용/배포",
+        "source": "DEC-DIST-001; MP11"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H33",
+        "scope": "BM01/BM02 및 DSL issue #47",
+        "status": "STATIC_EVIDENCE_OR_BLOCKED_INPUT",
+        "owner": "V1 T02-04 기존 issue #47 + V2~V4 연구/Verify",
+        "phase": "Research/Verify",
+        "entry": "BM01 기존 17영역/21사례, BM02 권한 있는 비교 표본",
+        "exit": "실제 차이 중심 검증, DSL lexical 독립 회귀; 정적 분석≠게임/제품 PASS",
+        "blocked": "해당 규칙/기법 지원",
+        "source": "MPCR03; BM evidence"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    },
+    {
+      "original": {
+        "id": "H34",
+        "scope": "실제 제품 수락/회귀 및 사용자 인수 테스트",
+        "status": "NOT_RUN_IN_MASTER_AUDIT",
+        "owner": "V1 T08 및 각 버전 Verify/UAT/Release",
+        "phase": "Verify/UAT/Release",
+        "entry": "정확 요구·AC/TV, PR/commit/환경·권리/fixture",
+        "exit": "expected/observed 및 원본 불변, 실패/복구/미지원 명시, 사용자 수락 및 별도 출시 승인",
+        "blocked": "제품 전체 완료/배포",
+        "source": "MP09~11; PLAN-001"
+      },
+      "status": "ORIGINAL_GATE_RETAINED"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B01",
+      "phase": "P02",
+      "scope": "개별 요구사항·AC·TV 추적",
+      "owner": "DP2-02/H02–06",
+      "exit": "93 등록/717 계승/1159 원문 및 16 그룹; E04 50 제한 유지; 원문/Revision/수락/TV 역할 정확 검토; 역사 원문 없으면 UNKNOWN",
+      "status": "PARTIAL",
+      "management_only": true
+    },
+    {
+      "id": "B02",
+      "phase": "P03",
+      "scope": "API·DTO 타입 계약",
+      "owner": "P03/H06",
+      "exit": "단일 owner별 port 및 중첩 타입/nullable/권한/부정 fixture; 기존 Python 호환, 실제 DI/AST/dispatch 별도",
+      "status": "PARTIAL",
+      "management_only": true
+    },
+    {
+      "id": "B03",
+      "phase": "P03",
+      "scope": "DB·영속화·이관",
+      "owner": "I05/I08/I11/I12/H09/H14–15",
+      "exit": "수정 DDL, pointer/journal, CAS, 진단 저장/이관, Windows 복구 증거",
+      "status": "PARTIAL",
+      "management_only": true
+    },
+    {
+      "id": "B04",
+      "phase": "Master",
+      "scope": "I11 외부 adapter·preset",
+      "owner": "H06/H17",
+      "exit": "app-only 기존 권한 유지; 별도 owner 승인 및 공식 manager schema/안전 목적지/backup/readback",
+      "status": "OPEN",
+      "management_only": true
+    },
+    {
+      "id": "B05",
+      "phase": "Master",
+      "scope": "I12 trust·broker·진단",
+      "owner": "H06/H19/H20",
+      "exit": "trusted registry, broker/IPC/OS 격리와 외부 log writer 분리 승인, 기존 진단 owner 유지",
+      "status": "OPEN",
+      "management_only": true
+    },
+    {
+      "id": "B06",
+      "phase": "P06",
+      "scope": "실제 선행 능력",
+      "owner": "H01/H02/H07/H18",
+      "exit": "V1 T05-05 부분, T06–08 및 V2 실제 소비 계약 확인",
+      "status": "OPEN",
+      "management_only": true
+    },
+    {
+      "id": "B07",
+      "phase": "P09",
+      "scope": "Route·UI 실제 연결",
+      "owner": "H13/H15/H16/H18/H34",
+      "exit": "25 동적/미해결,8 held, migration/dirty/Back/Qt, UX10 보류",
+      "status": "PARTIAL",
+      "management_only": true
+    },
+    {
+      "id": "B08",
+      "phase": "Verify",
+      "scope": "기술/권리",
+      "owner": "A01–06/H26–32",
+      "exit": "실제 승인된 표본/환경, 7 risks/RIGHTS 유지, PH-TV15 보류",
+      "status": "OPEN",
+      "management_only": true
+    },
+    {
+      "id": "B09",
+      "phase": "Verify/Release",
+      "scope": "UAT·출시",
+      "owner": "H34",
+      "exit": "실제 기능 AC/TV·사용자 인수·별도 출시 승인",
+      "status": "NOT_STARTED",
+      "management_only": true
+    }
+  ],
+  "v1_evidence_prior_audit": {
+    "main": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+    "pr63": "merged, CI112 396 passed 31.87s; same tree as main",
+    "pr64": "draft unmerged, CI113 398 passed 36.19s",
+    "runs": [
+      48117233788,
+      48119483948
+    ],
+    "scope": "prior turn exact logs read; historical snapshot not assertion of current main. T05-05 partial, actual AC/TV NOT_RUN."
+  },
+  "technical": [
+    "A01 DEFERRED",
+    "A02 COMPLETE_WITH_LIMITATIONS",
+    "A03 PARTIAL_STATIC",
+    "A04 BLOCKED_MATCHED_SAMPLE_INTAKE",
+    "A05 PARTIAL_OBSERVED_ONLY",
+    "A06 SYNTHETIC_ONLY_ACTUAL_NOT_RUN",
+    "RIGHTS OPEN"
+  ],
+  "risks": [
+    {
+      "id": "IDENTITY",
+      "status": "OPEN"
+    },
+    {
+      "id": "LOC2",
+      "status": "OPEN"
+    },
+    {
+      "id": "LOADORDER",
+      "status": "OPEN"
+    },
+    {
+      "id": "RUNTIME",
+      "status": "OPEN"
+    },
+    {
+      "id": "SAVE",
+      "status": "OPEN"
+    },
+    {
+      "id": "WRITE",
+      "status": "OPEN"
+    },
+    {
+      "id": "PACKAGE",
+      "status": "OPEN"
+    }
+  ],
+  "entry": "V2/V3 FULL NO-GO; limited read-only or synthetic candidates not authorized, exact leaf/actual required predecessor/contract and separate approval before Tasks. No new effect or authority.",
+  "management": "9/11 scoped or management completed, 2 partial; not product percentage. W09/W10 partial, W15 R01–12 reviewed UX10 HOLD, W17 unstarted.",
+  "guards": [
+    "No product code/main/official requirements/edges/Tasks change. No new product test or technical gate clearance.",
+    "B01/B02 follow-up supplements design only; actual owner and runtime proof separately required."
+  ]
+}

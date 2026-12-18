@@ -1,0 +1,1380 @@
+{
+  "document_id": "P05-V2-EXTERNAL-MANAGER-ADAPTER-PHYSICAL-CONTRACT",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "SCOPED_PHYSICAL_DESIGN_SELECTED / OWNER_OVERLAY_AND_ACTUAL_SCHEMA_UNVERIFIED / EXTERNAL_EFFECT_UNBOUND",
+  "scope": "Design only. User approved conditional V2 external manager basic integration; no actual install/activation/change. No new module or edge. Technical A05 load-order/package distinct from A05 SearchService.",
+  "pins": [
+    {
+      "path": "docs/architecture/DP2-07-RESOURCE-MOD-LOC-DETAIL-CONTRACT_v0.1.json",
+      "ref": "d8a5ac9a7b3f417f9cab4fb61ae80c2224b8bad9",
+      "blob": "0c568aafa85efc0a58b3918dd5f3a48e2f3c6d48"
+    },
+    {
+      "path": "docs/architecture/DP2-09-INTEGRATION-TECH-GATE-CONTRACT_v0.1.json",
+      "ref": "32ce165a1438c42fa0ed381bbe6ae873f8c9feec",
+      "blob": "2b98f382cd9150cb95633d0189405258750901d1"
+    },
+    {
+      "path": "docs/architecture/DP2-02-RESOURCE-MOD-LOC-INDIVIDUAL-TRACE-SUPPLEMENT_v0.1.json",
+      "ref": "821b0585ff4603a1cc79e059d64d400cc32ce951",
+      "blob": "7f3ebf9de0360c0018630b44c9b217a74f03af67"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-API-DTO-CONTRACT_v0.1.json",
+      "ref": "bcfd99ff294c2d8c84593b0597deb798ab5468ca",
+      "blob": "fe9318fd30332acc242af78923c8cdcc5c59e480"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-DI-DISPATCH-TRACE-CONTRACT_v0.1.json",
+      "ref": "5417981c69d8b6156e69a6dc870baab14b1ef38d",
+      "blob": "77935ad3e8e26334b1f5bea8eea0de39b18a3738"
+    },
+    {
+      "path": "docs/architecture/P04-V2-SAVE-REPORT-OWNERSHIP-AND-TRUST-CONTRACT_v0.1.json",
+      "ref": "fdf6dd41028e7f6a22d6cc9e90b5c0efd2ef7536",
+      "blob": "f150c4463eed9051e0098bb219a61261ff84b61a"
+    }
+  ],
+  "notion_sources": [
+    {
+      "id": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "title": "SDD-MOD-INTEGRATION-001 — 공식 모드 매니저 호환 및 연동 — v0.2"
+    },
+    {
+      "id": "42dc68f5db4c8129b965dce77597db5c",
+      "title": "SDD-V2-MM-001 — 모드 매니저 공통 요구사항 — v1.0"
+    },
+    {
+      "id": "42dc68f5db4c81369085f5a1116449ee",
+      "title": "SDD-V2-MM-ORDER-001 — 로드 순서 및 모드 프로필 — v1.0"
+    },
+    {
+      "id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0"
+    },
+    {
+      "id": "42dc68f5db4c81e4b008f6ab8e5740d7",
+      "title": "PLAN-06-09 — 기술 타당성 및 실패 검증 계획 v0.1"
+    }
+  ],
+  "evidence": {
+    "attached_exe": {
+      "filename": "DD1 Mod Manager Desktop.exe",
+      "sha256": "bbf2963a5b9ef1458e4c9dba5d7e3da1d4a743decbc2d0188c0e4d55276e1c69",
+      "bytes": 94422096,
+      "pe": "PE32+ x86-64 Windows GUI; 8 sections",
+      "observed_utf16_version_strings": {
+        "ProductName": "DD1 Mod Manager",
+        "FileVersion": "0.9.22.0",
+        "ProductVersion": "0.9.22.0"
+      },
+      "pe_certificate_directory": [
+        0,
+        0
+      ],
+      "limits": "static file/header/resource vicinity only; not signature/authenticity validation, no actual execution, schema/API/installation/retail equivalence unknown; no extracted proprietary code published"
+    },
+    "official_release": {
+      "date": "2026-12-01",
+      "url": "https://steamcommunity.com/app/262060/announcements/?l=koreana",
+      "mirror": "https://steamdb.info/patchnotes/27064903/",
+      "observation": "retail release and launch option stated; does not prove external integration API",
+      "guide": "https://steamcommunity.com/sharedfiles/filedetails/?id=3823164126",
+      "guide_status": "access failed; no inferred guide content"
+    },
+    "technical_A05": "PARTIAL_OBSERVED_ONLY; 4 modfiles samples/761 rows 710 match/49 size mismatch/2 absent; project metadata and 5 game contrast/4 package stages not actual run. RISK-LOADORDER/PACKAGE/WRITE/IDENTITY/RIGHTS OPEN."
+  },
+  "decision": {
+    "chosen": "A11/I11 restricted settings adapter overlay, separate from existing app-owned preference store; A15 pure compare/plan via independent P02 and I12 trusted inputs; preserve 40/97",
+    "alternatives": [
+      [
+        "A15 direct adapter",
+        "would add unapproved direct edge or hidden I/O; reject"
+      ],
+      [
+        "A13 Workspace writer reused for manager config",
+        "would confuse external target with Workspace and violate authority boundary; reject"
+      ],
+      [
+        "new service/node",
+        "requires Master architecture change not authorized; unnecessary for candidate"
+      ],
+      [
+        "I11 scoped external adapter",
+        "selected design only; existing I11 app-only boundary must receive explicit integrated owner overlay approval; no current external permissions"
+      ]
+    ],
+    "activation": "all external read/effect ports fail closed until exact adapter evidence and owner review. No effectful dispatch or I13 exposure. If protected Save/game/mod storage is the only interface, support read-only if safe and approved or unsupported; never write. No raw API paths asserted."
+  },
+  "checks": {
+    "nodes": 40,
+    "edges": 97,
+    "services": 20,
+    "flows": 8,
+    "unique_pairs": 17,
+    "invalid_pairs": [],
+    "source_labels": 20,
+    "exact_source_labels": 20,
+    "mint": 11,
+    "mod": 5,
+    "adv": 4,
+    "ports": 15,
+    "adapter_ports": 7,
+    "dto": 24,
+    "transaction_states": 13,
+    "unknown_port_refs": [],
+    "new_edges": 0,
+    "new_formal_ids": 0,
+    "actual_manager_runs": 0,
+    "actual_external_writes": 0,
+    "product_tests": 0
+  },
+  "source_matches": [
+    {
+      "id": "MINT-001",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-001 | 공식 모드 매니저 구조 및 저장 방식 분석 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MINT-002",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-002 | 설치·실행 환경 탐지 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MINT-003",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-003 | 모드 식별자 매핑 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MINT-004",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-004 | 활성화 상태 가져오기 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MINT-005",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-005 | 적용 순서 가져오기 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MINT-006",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-006 | 활성화·순서 설정 내보내기 및 명시적 적용 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MINT-007",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-007 | 모드 프로필 관리 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MINT-008",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-008 | 설정 백업 및 복구 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MINT-009",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-009 | 변경점 비교 및 적용 전 검증 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MINT-010",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-010 | 공식 매니저 버전별 호환성 검사 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MINT-011",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-011 | 기존 게임 내 모드 관리 방식 호환 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MOD-001",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "| MOD-001 | 이름/Title/Version/Language/Tags/Source 목록 | 원본 메타 존재 여부 확인 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MOD-002",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "| MOD-002 | Local/Steam 등 Source 구분 | Source Manager 연동 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MOD-003",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "| MOD-003 | Mod 활성화 관리 | 프로그램 내부 상태와 실제 게임 적용 분리 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MOD-004",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "| MOD-004 | Mod 적용 순서 관리 | 게임의 실제 Load/Override 규칙 조사 필요 |",
+      "formal_revision": null
+    },
+    {
+      "id": "MOD-005",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "| MOD-005 | 동일 Data ID/Resource 변경으로 충돌 후보 탐지 | 동일 ID ≠ 실제 충돌, 유형별 분석 규칙 필요 |",
+      "formal_revision": null
+    },
+    {
+      "id": "ADV-001",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "- ADV-001: Mod Load Order.",
+      "formal_revision": null
+    },
+    {
+      "id": "ADV-002",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "- ADV-002: Conflict Analyzer(동일 ID·동일 파일·동일 리소스·Override 가능성).",
+      "formal_revision": null
+    },
+    {
+      "id": "ADV-003",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "- ADV-003: Skin / Palette 선택·병합·Export(파일 복사·파일명 충돌 규칙 필요).",
+      "formal_revision": null
+    },
+    {
+      "id": "ADV-004",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "- ADV-004: Game Settings Mod Generator: Animation Speed, Game Speed, Inventory/Bag, Quirk 확률 등 실제 Mod Override 가능 항목만 지원.",
+      "formal_revision": null
+    }
+  ],
+  "flows": [
+    {
+      "name": "internal source and order plan",
+      "pairs": [
+        [
+          "P02",
+          "A15"
+        ],
+        [
+          "A15",
+          "A04"
+        ],
+        [
+          "A15",
+          "A08"
+        ]
+      ],
+      "guards": "content scan independent; no external config writer",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "internal profile storage",
+      "pairs": [
+        [
+          "P02",
+          "A11"
+        ],
+        [
+          "A11",
+          "I11"
+        ]
+      ],
+      "guards": "existing app-owned collection CAS, import/export format gated, separate from external setting",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "manager identification and bounded read",
+      "pairs": [
+        [
+          "P02",
+          "A11"
+        ],
+        [
+          "A11",
+          "I11"
+        ]
+      ],
+      "guards": "new narrowly scoped I11 external manager port candidate, no A11/I11 raw game/Save access; unbound until owner review + exact format",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "map observed external state",
+      "pairs": [
+        [
+          "P02",
+          "A15"
+        ],
+        [
+          "A15",
+          "A04"
+        ],
+        [
+          "A15",
+          "A08"
+        ]
+      ],
+      "guards": "I12 trusted result injection from independent A11 call; A15 no direct A11/adapter call",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "external preview/backup/apply/readback/restore",
+      "pairs": [
+        [
+          "P02",
+          "A11"
+        ],
+        [
+          "A11",
+          "I11"
+        ]
+      ],
+      "guards": "separate explicit approval, verified safe target only; I11 scoped effect overlay unbound; no A13 workspace authority extension",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "Save association",
+      "pairs": [
+        [
+          "P02",
+          "A06"
+        ],
+        [
+          "A06",
+          "A04"
+        ],
+        [
+          "A04",
+          "A02"
+        ],
+        [
+          "A02",
+          "I02"
+        ],
+        [
+          "I02",
+          "S01"
+        ],
+        [
+          "A04",
+          "A03"
+        ],
+        [
+          "A03",
+          "I03"
+        ],
+        [
+          "I03",
+          "S01"
+        ],
+        [
+          "P02",
+          "A15"
+        ]
+      ],
+      "guards": "P04 manual observed Save reference only, I12 trusted injection; no write or automatic collection; actual A06 tech gate",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "report and document",
+      "pairs": [
+        [
+          "P02",
+          "A15"
+        ],
+        [
+          "P02",
+          "A06"
+        ],
+        [
+          "P02",
+          "A18"
+        ],
+        [
+          "A18",
+          "I10"
+        ]
+      ],
+      "guards": "existing P04 MOD_LIST/MOD_DIFF/INTERNAL_PLAN result kinds reused; external verified status as distinct typed evidence in A15 projection, no raw config or new active kind",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "diagnostics",
+      "pairs": [
+        [
+          "P01",
+          "A19"
+        ],
+        [
+          "A19",
+          "I12"
+        ]
+      ],
+      "guards": "fixed task bridge redacted terminal receipts; no direct A11→A19 or adapter generic event bus",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    }
+  ],
+  "ports": [
+    {
+      "owner": "A15",
+      "name": "compare_external",
+      "signature": "compare_external(request: ExternalCompareRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[ExternalOrderComparison]",
+      "guard": "exact trusted snapshot, profile and source index revision; compare only; use A04/A08",
+      "gate": "P04 trusted transport and actual ID mapping",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A15",
+      "name": "map_external",
+      "signature": "map_external(snapshot: ManagerSnapshot, expected_index_revision: int) -> Result[tuple[ModIdentityMapping,...]]",
+      "guard": "internal input only; unknown remains unknown",
+      "gate": "IDENTITY/A05",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A15",
+      "name": "compatibility",
+      "signature": "compare_manager_game(request: ManagerCompatibilityRequest, inputs: InternalResolvedInputs) -> Result[ManagerGameCompatibility]",
+      "guard": "P04 Save observation optional and read-only, actual game evidence separate",
+      "gate": "A05/A06",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "inspect_environment",
+      "signature": "inspect_manager_environment(intent: ManagerSelectionIntent, context: RequestContext) -> Result[AdapterCapability]",
+      "guard": "I11 restricted inspection only; no process launch",
+      "gate": "OWNER_OVERLAY/actual identification",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "read_manager",
+      "signature": "read_manager_snapshot(environment_ref: UUID, context: RequestContext) -> Result[ManagerSnapshot]",
+      "guard": "version/schema and authorized target verified; no fallback parser",
+      "gate": "OWNER_OVERLAY/READ/A05",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "get_profile",
+      "signature": "get_mod_profile(profile_id: UUID, revision: int) -> Result[ModProfile]",
+      "guard": "immutable exact app-owned version",
+      "gate": "existing I11 authority",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "change_profile",
+      "signature": "change_mod_profile(request: ProfileChangeRequest, context: RequestContext) -> Result[ModProfile]",
+      "guard": "CAS, explicit selection; no external apply",
+      "gate": "app storage actual safety",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "profile_exchange",
+      "signature": "preview_profile_exchange(request: ProfileExchangeRequest, context: RequestContext) -> Result[ProfileExchangePreview]",
+      "guard": "separate app-defined typed format; actual export writer scope review",
+      "gate": "OWNER_OVERLAY/WRITE",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "apply_profile_exchange",
+      "signature": "apply_profile_exchange(preview_id: UUID, context: RequestContext) -> Result[ProfileExchangeReceipt]",
+      "guard": "explicit grant; no automatic manager apply",
+      "gate": "OWNER_OVERLAY/WRITE",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "preview_external",
+      "signature": "preview_external_apply(request: ExternalApplyRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[ExternalApplyPreview]",
+      "guard": "verified comparison, I11 exact serializer preview only",
+      "gate": "OWNER_OVERLAY/A05/WRITE/RIGHTS",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "backup_external",
+      "signature": "backup_external(preview_id: UUID, context: RequestContext) -> Result[ExternalConfigBackup]",
+      "guard": "authorized local backup only of verified external config; exact re-read, verified restore capability; no external edit",
+      "gate": "OWNER_OVERLAY/WRITE",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "approve_external",
+      "signature": "approve_external(preview_id: UUID, backup_ref: UUID, context: RequestContext) -> Result[ApprovalStatus]",
+      "guard": "trusted explicit user grant; display impact and rollback scope",
+      "gate": "OWNER_OVERLAY/actual trusted approval",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "apply_external",
+      "signature": "apply_external(preview_id: UUID, context: RequestContext) -> Result[ExternalApplyReceipt]",
+      "guard": "one-use grant+backup+lease+fresh read+safe target; no actual binding",
+      "gate": "OWNER_OVERLAY/A01/A05/RIGHTS",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "preview_restore_external",
+      "signature": "preview_external_restore(request: ExternalRestoreRequest, context: RequestContext) -> Result[ExternalApplyPreview]",
+      "guard": "exact backup and current state, restore preview separate",
+      "gate": "OWNER_OVERLAY/WRITE",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "restore_external",
+      "signature": "restore_external(preview_id: UUID, context: RequestContext) -> Result[ExternalApplyReceipt]",
+      "guard": "bound restore authorization, re-read after restore; no overwrite third-party changes",
+      "gate": "OWNER_OVERLAY/WRITE",
+      "status": "TARGET_PORT_UNBOUND_OR_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "adapter_ports": [
+    {
+      "name": "probe",
+      "signature": "probe(environment: verified local environment) -> AdapterCapability",
+      "guard": "no writes or launch; exact signature/version/format support",
+      "owner": "I11 restricted adapter candidate",
+      "status": "UNBOUND"
+    },
+    {
+      "name": "read",
+      "signature": "read(target: ExternalSettingTarget) -> private raw snapshot + ManagerSnapshot",
+      "guard": "bounded read-only handles and exact fingerprint; reject missing/unknown schema",
+      "owner": "I11 restricted adapter candidate",
+      "status": "UNBOUND"
+    },
+    {
+      "name": "serialize_preview",
+      "signature": "serialize_preview(before: private raw snapshot, changes: verified typed delta) -> private proposed bytes + semantic diff",
+      "guard": "preserve untouched fields, unknown bytes/structure and order; no write; if unprovable block",
+      "owner": "I11 restricted adapter candidate",
+      "status": "UNBOUND"
+    },
+    {
+      "name": "backup",
+      "signature": "backup(before: private snapshot) -> ExternalConfigBackup",
+      "guard": "app-owned store; reread and verify exact bytes/restore contract",
+      "owner": "I11 restricted adapter candidate",
+      "status": "UNBOUND"
+    },
+    {
+      "name": "apply_verified",
+      "signature": "apply_verified(prepared: internal bound transaction) -> ExternalApplyReceipt",
+      "guard": "unbound; documented API or proven single-target atomic replacement; no arbitrary command execution",
+      "owner": "I11 restricted adapter candidate",
+      "status": "UNBOUND"
+    },
+    {
+      "name": "readback",
+      "signature": "readback(target: ExternalSettingTarget) -> private snapshot + ManagerSnapshot",
+      "guard": "semantic comparison and exact expected fingerprint where contract supports it; config observation only",
+      "owner": "I11 restricted adapter candidate",
+      "status": "UNBOUND"
+    },
+    {
+      "name": "restore_verified",
+      "signature": "restore_verified(bound: internal rollback or restore grant) -> ExternalApplyReceipt",
+      "guard": "only verified safe state and before/after evidence; otherwise recovery required",
+      "owner": "I11 restricted adapter candidate",
+      "status": "UNBOUND"
+    }
+  ],
+  "dtos": [
+    {
+      "name": "ManagerEnvironmentRef",
+      "owner": "A11/I11",
+      "fields": [
+        "environment_id UUID",
+        "local_install_ref opaque",
+        "manager_binary_fingerprint Fingerprint",
+        "observed_product_version str|None",
+        "platform str",
+        "game_build str|None",
+        "distribution Steam|other|UNKNOWN",
+        "verification Verification"
+      ],
+      "guard": "manual user selected installation; actual executable identity/signature and running version not inferred from filename/strings",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "AdapterCapability",
+      "owner": "I11",
+      "fields": [
+        "adapter_id str",
+        "adapter_version str",
+        "environment_ref ManagerEnvironmentRef",
+        "schema_id/version str|None",
+        "supported_scope GLOBAL|PROFILE|UNKNOWN",
+        "read_status SupportDecision",
+        "write_status SupportDecision",
+        "transaction_model SINGLE_ATOMIC|DOCUMENTED_TRANSACTION|UNKNOWN",
+        "evidence tuple[Evidence,...]"
+      ],
+      "guard": "capability per exact version+format+environment; default unsupported, no nearest version fallback",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ManagerSelectionIntent",
+      "owner": "P02/A11",
+      "fields": [
+        "environment_ref UUID",
+        "selected_local_root opaque",
+        "operation_id UUID",
+        "generation int"
+      ],
+      "guard": "trusted local selection only; no broad drive scan, auto-run or external caller path",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalSettingTarget",
+      "owner": "I11 private",
+      "fields": [
+        "target_id UUID",
+        "environment_id UUID",
+        "schema_version str",
+        "canonical_handle_identity opaque",
+        "relative_location verified role",
+        "target_fingerprint Fingerprint",
+        "scope GLOBAL|PROFILE",
+        "external_profile_key str|None"
+      ],
+      "guard": "absolute path and handles internal only; no game/mod/Save/Workspace/output protected overlap, no linked paths or uncertain authority",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalModEntry",
+      "owner": "I11/A15",
+      "fields": [
+        "external_id str",
+        "id_namespace str",
+        "enabled bool|None",
+        "display_order int|None",
+        "raw_version str|None",
+        "observed_metadata typed",
+        "evidence tuple[Evidence,...]"
+      ],
+      "guard": "preserve unknown and duplicate entries; no inferred identity/activation/load direction",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ManagerSnapshot",
+      "owner": "I11/A11",
+      "fields": [
+        "snapshot_id UUID",
+        "environment_ref ManagerEnvironmentRef",
+        "target_ref UUID",
+        "config_fingerprint Fingerprint",
+        "schema_version str",
+        "adapter_version str",
+        "observed_at_utc datetime",
+        "scope GLOBAL|PROFILE|UNKNOWN",
+        "entries tuple[ExternalModEntry,...]",
+        "coverage Coverage",
+        "verification Verification"
+      ],
+      "guard": "immutable read observation; internal raw bytes remain private; config observed not runtime game state",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ModIdentityMapping",
+      "owner": "A15",
+      "fields": [
+        "external_id str",
+        "namespace str",
+        "status EXACT|AMBIGUOUS|MISSING|UNVERIFIED",
+        "candidate_refs tuple[SourceRef,...]",
+        "exact_ref SourceRef|None",
+        "source_index_revision int",
+        "evidence tuple[Evidence,...]"
+      ],
+      "guard": "exact one verified mapping by approved identity scheme only; title/folder/hash not identity alone, no guessed cross-source merge",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ModProfile",
+      "owner": "A11/I11",
+      "fields": [
+        "profile_id UUID",
+        "revision int",
+        "schema_version int",
+        "name str",
+        "members tuple[ProfileMember,...]",
+        "classification_preset_ref UUID|None",
+        "created_at_utc datetime",
+        "parent_ref optional exact profile ref",
+        "fingerprint Fingerprint"
+      ],
+      "guard": "app-owned planned state, not actual; version/copy CAS; source references remain even missing",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ProfileMember",
+      "owner": "A11/A15",
+      "fields": [
+        "source_ref SourceRef",
+        "version_observed str|None",
+        "enabled bool",
+        "planned_position int",
+        "dependency_refs tuple[SourceRef,...]",
+        "mapping_status str"
+      ],
+      "guard": "order is display/planned position not inferred runtime priority; no duplicate exact member, unresolved not silently removed",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ProfileChangeRequest",
+      "owner": "A11",
+      "fields": [
+        "action CREATE|COPY|EDIT|IMPORT",
+        "expected_profile_revision int|None",
+        "profile_ref UUID|None",
+        "member_changes typed",
+        "source_input_ref optional"
+      ],
+      "guard": "validate exact schema and revision; import doesn't apply; no auto install",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ProfileExchangeRequest",
+      "owner": "A11/I11",
+      "fields": [
+        "direction IMPORT|EXPORT",
+        "profile_ref exact optional",
+        "selected_local_file_ref opaque",
+        "expected_revision int",
+        "expected_destination_fingerprint Fingerprint|None"
+      ],
+      "guard": "versioned app-defined data-only format candidate, no executable content or automatic external config application",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalOrderComparison",
+      "owner": "A15",
+      "fields": [
+        "profile_ref exact",
+        "snapshot_ref ToolResultRef",
+        "mapping tuple[ModIdentityMapping,...]",
+        "activation_diffs tuple[typed delta,...]",
+        "order_diffs tuple[typed delta,...]",
+        "missing/version/conflict/dependency issues tuple[typed issue,...]",
+        "source_index_revision int",
+        "ruleset_version str",
+        "fingerprint Fingerprint"
+      ],
+      "guard": "comparison only; exact display sequence, unknown direction; missing mandatory/ambiguous/unsupported block external apply",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalApplyRequest",
+      "owner": "A11",
+      "fields": [
+        "target_ref UUID",
+        "expected_snapshot_ref ToolResultRef",
+        "profile_ref exact",
+        "comparison_ref ToolResultRef",
+        "expected_index_revision int",
+        "expected_target_fingerprint Fingerprint",
+        "adapter_version str",
+        "schema_version str"
+      ],
+      "guard": "local authorization, sealed comparison and independently revalidate proposed external translation; no caller-supplied raw config",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalApplyPreview",
+      "owner": "A11/I11",
+      "fields": [
+        "preview_id UUID",
+        "operation_id UUID",
+        "target_ref UUID",
+        "base_fingerprint Fingerprint",
+        "proposed_fingerprint Fingerprint",
+        "comparison_fingerprint Fingerprint",
+        "profile_revision int",
+        "scope str",
+        "expected_version_stamp str",
+        "validation_issues tuple[typed issue,...]",
+        "backup_ref UUID|None",
+        "approval_scope str"
+      ],
+      "guard": "preview binds exact target and changed fields, preserves unknown fields/order, no raw path shown externally, no write grant",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalConfigBackup",
+      "owner": "I11 private",
+      "fields": [
+        "backup_id UUID",
+        "target_ref UUID",
+        "adapter/schema versions",
+        "before_fingerprint Fingerprint",
+        "byte_count int",
+        "created_at_utc datetime",
+        "private_backup_location opaque",
+        "verification Verification"
+      ],
+      "guard": "exact before-state bytes or documented export with tested equivalent restore; app-controlled backup and readback, no protected Save backup",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalApplyApproval",
+      "owner": "A11 private",
+      "fields": [
+        "grant_id opaque",
+        "session_id UUID",
+        "operation_id UUID",
+        "preview_id UUID",
+        "target_ref UUID",
+        "base/proposed/comparison/backup fingerprints",
+        "profile/index revisions",
+        "adapter/schema versions",
+        "expires_at",
+        "restore_scope limited"
+      ],
+      "guard": "trusted local confirm only; opaque one-use grant, no UI/remote mint, restoration only transaction-bound verified rollback if explicit grant covers",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalApplyReceipt",
+      "owner": "A11/I11",
+      "fields": [
+        "operation_id UUID",
+        "target_ref UUID",
+        "before_fingerprint Fingerprint",
+        "proposed_fingerprint Fingerprint",
+        "readback_fingerprint Fingerprint|None",
+        "backup_ref UUID|None",
+        "outcome str",
+        "observed_settings_state str",
+        "manager_confirmation str",
+        "game_recognition str",
+        "recovery_required bool",
+        "evidence tuple[Evidence,...]"
+      ],
+      "guard": "separate state axes, no false game success, no rollback success without readback",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalRestoreRequest",
+      "owner": "A11",
+      "fields": [
+        "target_ref UUID",
+        "backup_ref UUID",
+        "expected_current_fingerprint Fingerprint",
+        "expected_schema_version str",
+        "expected_adapter_version str"
+      ],
+      "guard": "explicit new restore preview and approval unless same operation exact bound authorized rollback; no overwrite changed third-party state",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalTransactionJournal",
+      "owner": "I11 private",
+      "fields": [
+        "tx_id UUID",
+        "operation_id UUID",
+        "bound_request_fingerprint Fingerprint",
+        "target_ref UUID",
+        "before/proposed/last_observed fingerprints",
+        "backup_ref UUID",
+        "stage str",
+        "updated_at_utc datetime",
+        "safe_reason str|None"
+      ],
+      "guard": "app-owned durable journal candidate, no secret grant persisted, exact receipts/recovery, no hidden mutation",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ManagerGameCompatibility",
+      "owner": "A15",
+      "fields": [
+        "environment_ref ManagerEnvironmentRef",
+        "manager_snapshot_ref UUID",
+        "save_observation_ref UUID|None",
+        "game_build str|None",
+        "observed_game_state str",
+        "scope_comparison str",
+        "evidence tuple[Evidence,...]"
+      ],
+      "guard": "manager config and game effect independent; Save via P04 only; no inference of runtime or global/profile relationship",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalCompareRequest",
+      "owner": "A15",
+      "fields": [
+        "profile_ref ToolResultRef",
+        "snapshot_ref ToolResultRef",
+        "expected_index_revision int",
+        "ruleset_version str"
+      ],
+      "guard": "resolved via I12, no arbitrary DTO payload",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ManagerCompatibilityRequest",
+      "owner": "A15",
+      "fields": [
+        "snapshot_ref ToolResultRef",
+        "save_ref ToolResultRef|None",
+        "game_evidence_ref optional verified local observation"
+      ],
+      "guard": "P04 safe input, no Save raw/automatic history",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ProfileExchangePreview",
+      "owner": "A11",
+      "fields": [
+        "preview_id UUID",
+        "direction",
+        "profile_fingerprint Fingerprint",
+        "schema_version int",
+        "destination_fingerprint optional",
+        "issues"
+      ],
+      "guard": "preview alone no authority",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ProfileExchangeReceipt",
+      "owner": "A11",
+      "fields": [
+        "operation_id UUID",
+        "profile_ref exact",
+        "file_fingerprint optional",
+        "outcome str"
+      ],
+      "guard": "internal exchange does not apply config",
+      "status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    }
+  ],
+  "state_axes": [
+    "Data Source Priority: content source resolution policy, independent",
+    "Planned Load Order: versioned internal user profile",
+    "Observed Manager Configuration: verified settings read at time, not runtime",
+    "Manager recognition/activation evidence: independent explicit observed status",
+    "Actual Game Load/Override: controlled actual game evidence only; default UNKNOWN",
+    "Save observed mod claims: historical/profile observation via P04, not current manager/global configuration"
+  ],
+  "transaction": [
+    {
+      "state": "OBSERVED",
+      "action": "safe current snapshot verified, capability exact",
+      "guard": "no external write"
+    },
+    {
+      "state": "COMPARED",
+      "action": "A15 maps exact identity, compares active/order and dependencies",
+      "guard": "unknown required mapping/schema/rule blocks"
+    },
+    {
+      "state": "PREVIEW_READY",
+      "action": "A11 serializer dry-run, bind exact target/delta/revision; protected targets rejected",
+      "guard": "no external write"
+    },
+    {
+      "state": "BACKUP_VERIFIED",
+      "action": "fresh reread matches base; write exact backup to verified app-owned location; verify restore/readback and digest",
+      "guard": "backup failure blocks"
+    },
+    {
+      "state": "APPROVED",
+      "action": "explicit trusted local grant over preview+backup+target+scope+versions+rollback",
+      "guard": "no external mutation until all gates"
+    },
+    {
+      "state": "PREPARED",
+      "action": "exclusive verified manager quiescence/lock, recheck current fingerprint/permissions/version/index/profile/target handle; write-ahead journal",
+      "guard": "cancel safely before commit; stale requires new preview/backup/grant"
+    },
+    {
+      "state": "APPLYING",
+      "action": "only supported transaction or verified same-volume atomic one-target replace, compare-before-write; no auto game launch",
+      "guard": "uncertain effect -> reconcile, no blind retry"
+    },
+    {
+      "state": "READBACK",
+      "action": "re-read using same adapter; semantic diff + expected exact bytes/fields and untouched portions",
+      "guard": "success only verified config, manager/game states distinct"
+    },
+    {
+      "state": "CONFIG_APPLIED",
+      "action": "journal/receipt confirmed, consume grant, release lock; manager recognition independent",
+      "guard": "game recognition UNKNOWN until actual controlled evidence"
+    },
+    {
+      "state": "ROLLBACK_REQUIRED",
+      "action": "failed or mismatched application; observe actual target state and check exact authorized rollback scope",
+      "guard": "no rollback overwrites third-party state"
+    },
+    {
+      "state": "RESTORED",
+      "action": "verified transaction-bound rollback or separate approved restore, readback equals backup",
+      "guard": "do not claim original apply success"
+    },
+    {
+      "state": "RECOVERY_REQUIRED",
+      "action": "ambiguous effect/lock/changed external state/failed restore; preserve backup/journal, block affected target",
+      "guard": "manual recovery preview after explicit authorization"
+    },
+    {
+      "state": "ABORTED",
+      "action": "failure/cancel before effect, previous external state unchanged or separately verified",
+      "guard": "no false success"
+    }
+  ],
+  "transaction_guards": [
+    "No protected path (game, original mods, Steam Workshop, Save, Workspace, existing output) or ambiguous scope allowed; explicit external target permission only. Manager install/config may be under protected path; then deny writes. Canonical handles, ACL/reparse/hardlink/TOCTOU actual Windows gate. No elevated privilege or arbitrary shell/API call.",
+    "I11 external adapter data and journal separate namespace from existing app preferences; backup app-owned with restrictive ACL, no raw export/telemetry; no secrets persisted in approval/journal; retention not auto-delete recovery-required backup. No actual configured location or schema selected.",
+    "Approval includes explicit target, expected base and proposed digest, profile/index revision, adapter/schema version, exact backup and impact/restore scope. One-use grant, no approval from caller; after any stale change invalidate preview+grant.",
+    "Only verified documented transaction or single-target atomic candidate; multi-file nontransactional interface unsupported. No manager/game process auto stop/launch, no remote calls, no Save edits. Documented safe quiescence/lock or fail closed.",
+    "Before write cancellation/failure retains original. Post-effect receipt reflects observed state; same request id with matching bound fingerprint returns recorded receipt, changed request conflicts, uncertain prior -> recovery not blind repeat. Rollback only when current equals verified own effect and grant covers it; if unknown or third-party change do not overwrite. Verify restoration readback; do not conflate rollback with apply success.",
+    "P04 transport reuse: propose internal ManagerSnapshot, ExternalOrderComparison, ModProfile typed inputs from fixed A11/A15 trusted producer allowlist extension. Explicit owner review for these new kinds before binding; only sanitized A15 existing MOD_LIST/MOD_DIFF/INTERNAL_PLAN outputs exposed to report; no raw config, target path or grant. No A15→A11/A16, A11→A15, A06→A15, I13 effects. P03/P04 contracts updated only by this design overlay, actual AST/DI pending."
+  ],
+  "mint_trace": [
+    {
+      "id": "MINT-001",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-001 | 공식 모드 매니저 구조 및 저장 방식 분석 |",
+      "formal_revision": null,
+      "port": "A11.inspect_environment",
+      "expected": "verified version/build and actual read schema/API evidence; unsupported otherwise",
+      "shared_ac_candidate": "MM-AC07/08/12 candidates",
+      "source_shared_acceptance": "SDD-MOD-INTEGRATION-001 4 unnumbered common acceptance clauses; candidate not individual formal AC",
+      "gate": "actual source not verified",
+      "disposition": "TITLE_EXACT_AND_PLAN_CONTRACT_DESIGNED_GATED; FORMAL_LEAF_REVISION_NULL",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MINT-002",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-002 | 설치·실행 환경 탐지 |",
+      "formal_revision": null,
+      "port": "A11.inspect_environment",
+      "expected": "explicit local environment and exact binary fingerprint, no automatic launch",
+      "shared_ac_candidate": "MM-AC08/12 candidates",
+      "source_shared_acceptance": "SDD-MOD-INTEGRATION-001 4 unnumbered common acceptance clauses; candidate not individual formal AC",
+      "gate": "actual environment/version",
+      "disposition": "TITLE_EXACT_AND_PLAN_CONTRACT_DESIGNED_GATED; FORMAL_LEAF_REVISION_NULL",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MINT-003",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-003 | 모드 식별자 매핑 |",
+      "formal_revision": null,
+      "port": "A15.map_external",
+      "expected": "unique verified namespace ID->SourceRef; ambiguity/missing retained",
+      "shared_ac_candidate": "MM-AC01/03/08 candidates",
+      "source_shared_acceptance": "SDD-MOD-INTEGRATION-001 4 unnumbered common acceptance clauses; candidate not individual formal AC",
+      "gate": "IDENTITY",
+      "disposition": "TITLE_EXACT_AND_PLAN_CONTRACT_DESIGNED_GATED; FORMAL_LEAF_REVISION_NULL",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MINT-004",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-004 | 활성화 상태 가져오기 |",
+      "formal_revision": null,
+      "port": "A11.read_manager",
+      "expected": "observed enabled flags, unknown not false; official manager UI comparison",
+      "shared_ac_candidate": "MM-AC07/08 candidates",
+      "source_shared_acceptance": "SDD-MOD-INTEGRATION-001 4 unnumbered common acceptance clauses; candidate not individual formal AC",
+      "gate": "A05 actual",
+      "disposition": "TITLE_EXACT_AND_PLAN_CONTRACT_DESIGNED_GATED; FORMAL_LEAF_REVISION_NULL",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MINT-005",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-005 | 적용 순서 가져오기 |",
+      "formal_revision": null,
+      "port": "A11.read_manager",
+      "expected": "observed display sequence, explicit direction unknown, no winner inference",
+      "shared_ac_candidate": "MM-AC07/11 candidates",
+      "source_shared_acceptance": "SDD-MOD-INTEGRATION-001 4 unnumbered common acceptance clauses; candidate not individual formal AC",
+      "gate": "A05 actual",
+      "disposition": "TITLE_EXACT_AND_PLAN_CONTRACT_DESIGNED_GATED; FORMAL_LEAF_REVISION_NULL",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MINT-006",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-006 | 활성화·순서 설정 내보내기 및 명시적 적용 |",
+      "formal_revision": null,
+      "port": "A11.apply_external",
+      "expected": "preview+backup+grant+fresh recheck+apply+readback; no auto activation/game launch",
+      "shared_ac_candidate": "MM-AC09/10/11/12 candidates",
+      "source_shared_acceptance": "SDD-MOD-INTEGRATION-001 4 unnumbered common acceptance clauses; candidate not individual formal AC",
+      "gate": "OWNER_OVERLAY/WRITE/A05",
+      "disposition": "TITLE_EXACT_AND_PLAN_CONTRACT_DESIGNED_GATED; FORMAL_LEAF_REVISION_NULL",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MINT-007",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-007 | 모드 프로필 관리 |",
+      "formal_revision": null,
+      "port": "A11.change_profile",
+      "expected": "versioned app profile create/copy/compare/edit/Import Export, no implicit apply",
+      "shared_ac_candidate": "MM-AC06/13 candidates",
+      "source_shared_acceptance": "SDD-MOD-INTEGRATION-001 4 unnumbered common acceptance clauses; candidate not individual formal AC",
+      "gate": "app CAS and exchange writer gate",
+      "disposition": "TITLE_EXACT_AND_PLAN_CONTRACT_DESIGNED_GATED; FORMAL_LEAF_REVISION_NULL",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MINT-008",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-008 | 설정 백업 및 복구 |",
+      "formal_revision": null,
+      "port": "A11.backup_external",
+      "expected": "verified private backup and scoped restore; preserve third-party changes",
+      "shared_ac_candidate": "MM-AC10/12 candidates",
+      "source_shared_acceptance": "SDD-MOD-INTEGRATION-001 4 unnumbered common acceptance clauses; candidate not individual formal AC",
+      "gate": "OWNER_OVERLAY/WRITE",
+      "disposition": "TITLE_EXACT_AND_PLAN_CONTRACT_DESIGNED_GATED; FORMAL_LEAF_REVISION_NULL",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MINT-009",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-009 | 변경점 비교 및 적용 전 검증 |",
+      "formal_revision": null,
+      "port": "A15.compare_external",
+      "expected": "exact activation/order delta and required dependency/ID/version/coverage issues; stale preview blocks",
+      "shared_ac_candidate": "MM-AC04/08/09 candidates",
+      "source_shared_acceptance": "SDD-MOD-INTEGRATION-001 4 unnumbered common acceptance clauses; candidate not individual formal AC",
+      "gate": "A05/IDENTITY",
+      "disposition": "TITLE_EXACT_AND_PLAN_CONTRACT_DESIGNED_GATED; FORMAL_LEAF_REVISION_NULL",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MINT-010",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-010 | 공식 매니저 버전별 호환성 검사 |",
+      "formal_revision": null,
+      "port": "A11.inspect_environment",
+      "expected": "unknown version/schema fails closed; explicit adapter registry no guessed fallback",
+      "shared_ac_candidate": "MM-AC08/12 candidates",
+      "source_shared_acceptance": "SDD-MOD-INTEGRATION-001 4 unnumbered common acceptance clauses; candidate not individual formal AC",
+      "gate": "actual supported build",
+      "disposition": "TITLE_EXACT_AND_PLAN_CONTRACT_DESIGNED_GATED; FORMAL_LEAF_REVISION_NULL",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MINT-011",
+      "exact": true,
+      "source_page": "42cc68f5db4c817a829ce7e2fcdc9d80",
+      "row": "| MINT-011 | 기존 게임 내 모드 관리 방식 호환 |",
+      "formal_revision": null,
+      "port": "A15.compatibility",
+      "expected": "legacy game UI, global/profile/Save distinctions, actual observations only; no Save writes",
+      "shared_ac_candidate": "MM-AC11/12/13 candidates",
+      "source_shared_acceptance": "SDD-MOD-INTEGRATION-001 4 unnumbered common acceptance clauses; candidate not individual formal AC",
+      "gate": "A05/A06 actual",
+      "disposition": "TITLE_EXACT_AND_PLAN_CONTRACT_DESIGNED_GATED; FORMAL_LEAF_REVISION_NULL",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "mod_trace": [
+    {
+      "id": "MOD-001",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "| MOD-001 | 이름/Title/Version/Language/Tags/Source 목록 | 원본 메타 존재 여부 확인 |",
+      "formal_revision": null,
+      "prior_case": {
+        "input": "metadata present or missing",
+        "expected": "show original values and missing fields; no invented metadata",
+        "status": "UNNUMBERED_PLAN_VERIFY_CANDIDATE_NOT_APPROVED_AC",
+        "execution": "NOT_RUN"
+      },
+      "port": "A15.mod_list",
+      "disposition": "CURRENT_SOURCE_CONDITION_PRESERVED; NOT_NEW_FORMAL_ID",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MOD-002",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "| MOD-002 | Local/Steam 등 Source 구분 | Source Manager 연동 |",
+      "formal_revision": null,
+      "prior_case": {
+        "input": "local and Steam mod same title",
+        "expected": "exact source identity distinct",
+        "status": "UNNUMBERED_PLAN_VERIFY_CANDIDATE_NOT_APPROVED_AC",
+        "execution": "NOT_RUN"
+      },
+      "port": "A15.mod_list",
+      "disposition": "CURRENT_SOURCE_CONDITION_PRESERVED; NOT_NEW_FORMAL_ID",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MOD-003",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "| MOD-003 | Mod 활성화 관리 | 프로그램 내부 상태와 실제 게임 적용 분리 |",
+      "formal_revision": null,
+      "prior_case": {
+        "input": "change internal activation plan",
+        "expected": "internal state only; actual state and unsupported application separate",
+        "status": "UNNUMBERED_PLAN_VERIFY_CANDIDATE_NOT_APPROVED_AC",
+        "execution": "NOT_RUN"
+      },
+      "port": "A11.change_profile",
+      "disposition": "CURRENT_SOURCE_CONDITION_PRESERVED; NOT_NEW_FORMAL_ID",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MOD-004",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "| MOD-004 | Mod 적용 순서 관리 | 게임의 실제 Load/Override 규칙 조사 필요 |",
+      "formal_revision": null,
+      "prior_case": {
+        "input": "compare internal plan vs observed actual order",
+        "expected": "separate order contexts; no guessed override winner or unauthorized apply",
+        "status": "UNNUMBERED_PLAN_VERIFY_CANDIDATE_NOT_APPROVED_AC",
+        "execution": "NOT_RUN"
+      },
+      "port": "A15.order_plan",
+      "disposition": "CURRENT_SOURCE_CONDITION_PRESERVED; NOT_NEW_FORMAL_ID",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "MOD-005",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "| MOD-005 | 동일 Data ID/Resource 변경으로 충돌 후보 탐지 | 동일 ID ≠ 실제 충돌, 유형별 분석 규칙 필요 |",
+      "formal_revision": null,
+      "prior_case": {
+        "input": "same ID/file/resource with unequal source data",
+        "expected": "candidate and evidence only; actual collision requires rule proof",
+        "status": "UNNUMBERED_PLAN_VERIFY_CANDIDATE_NOT_APPROVED_AC",
+        "execution": "NOT_RUN"
+      },
+      "port": "A15.diff",
+      "disposition": "CURRENT_SOURCE_CONDITION_PRESERVED; NOT_NEW_FORMAL_ID",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "adv": [
+    {
+      "id": "ADV-001",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "- ADV-001: Mod Load Order.",
+      "formal_revision": null,
+      "disposition": "SOURCE_REFERENCE_AND_EXISTING_HANDOFF_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "ADV-002",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "- ADV-002: Conflict Analyzer(동일 ID·동일 파일·동일 리소스·Override 가능성).",
+      "formal_revision": null,
+      "disposition": "SOURCE_REFERENCE_AND_EXISTING_HANDOFF_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "ADV-003",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "- ADV-003: Skin / Palette 선택·병합·Export(파일 복사·파일명 충돌 규칙 필요).",
+      "formal_revision": null,
+      "disposition": "SOURCE_REFERENCE_AND_EXISTING_HANDOFF_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "ADV-004",
+      "exact": true,
+      "source_page": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+      "row": "- ADV-004: Game Settings Mod Generator: Animation Speed, Game Speed, Inventory/Bag, Quirk 확률 등 실제 Mod Override 가능 항목만 지원.",
+      "formal_revision": null,
+      "disposition": "SOURCE_REFERENCE_AND_EXISTING_HANDOFF_ONLY",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "master_handoff": [
+    "H02",
+    "H04",
+    "H05",
+    "H06",
+    "H14",
+    "H17",
+    "H18"
+  ],
+  "guards": [
+    "MINT 11 exact title rows and shared approved scope; no invented Revision, leaf acceptance or TV. MM-AC candidates shared only. Existing MOD and ADV source retained, no new formal ID.",
+    "Manual V2 order, profile, explicit verified apply. V3 auto synchronization/optimization/advanced compatibility/patch recommendation remain future, no V6 general external I/O expansion. Actual package generation A17 separate.",
+    "Actual tests and activation zero. Plan candidate completed within scoped design, integrated owner overlay/actual schema/rights and Windows remain gated. No Tasks, code or main modification."
+  ]
+}

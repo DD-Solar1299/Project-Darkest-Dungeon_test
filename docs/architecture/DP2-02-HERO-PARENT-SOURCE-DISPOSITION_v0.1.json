@@ -1,0 +1,1332 @@
+{
+  "document_id": "DP2-02-HERO-PARENT-SOURCE-DISPOSITION",
+  "revision": "v0.1",
+  "status": "EXISTING_PARENT_SOURCE_SCOPE_CONFIRMED / INDIVIDUAL_EQUIVALENCE_AND_ACTUAL_CAPABILITY_OPEN",
+  "pins": [
+    {
+      "path": "docs/architecture/DP2-02-UNMATCHED-LABEL-AND-EXCEPTION-DISPOSITION_v0.1.json",
+      "ref": "613560588d9c6f6a1cd62bf5380de2c365091d1a",
+      "blob": "bea5b202a4de925df7cc02d534174ae9c7b18d8a"
+    },
+    {
+      "path": "docs/architecture/DP2-02-V1-INHERITANCE-AC-TV-CROSSWALK_v0.1.json",
+      "ref": "cab00cccff5546f55fc4d54bcd5ddbb2e67a462a",
+      "blob": "1f9e5baf7bb3e721f47aefd4ad172bb93f34a501"
+    }
+  ],
+  "counts": {
+    "parents": 12,
+    "exact_source": 12,
+    "sections_found": 12,
+    "prefix_child_candidates": 165
+  },
+  "rows": [
+    {
+      "id": "REQ-HERO-020",
+      "source_page": "42ac68f5db4c8136ae2ac5e04f173926",
+      "document": "SDD-HERO-001 — Hero Viewer 요구사항 — v1.1",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926",
+        "검증 상태": "미검증",
+        "검토 유형": [
+          "기술 검증 필요"
+        ],
+        "결정·검토 요약": "현행 v1.1 기능 확정, 기술 검증 필요",
+        "문서 상태": "Confirmed",
+        "버전": "v1.1",
+        "영역": "Hero Viewer",
+        "요구사항 ID": "SDD-HERO-001",
+        "우선순위": "P0",
+        "원본 근거": "https://app.notion.com/p/41cc68f5db4c816b8295dbc37eb3324b",
+        "이름": "SDD-HERO-001 — Hero Viewer 요구사항 — v1.1",
+        "확정 여부": "기존 확정"
+      },
+      "source_matches": [
+        {
+          "row": "| REQ-HERO-020 | 기본 | Data ID, Source, Localization, Skin, Combat Skill, Action/Animation, Weapon/Armour, Art Resource, Related Files; Basic/Source/Raw/Localization/User Changes/Related 조회 | 기존 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## 2. 기능 요구사항",
+        "## 9. 수락 기준"
+      ],
+      "child_prefix_reference_candidates": [],
+      "disposition": "CONFIRMED_VIEWER_SOURCE_CLAUSE_RETAIN_NO_HISTORIC_ID_EQUIVALENCE",
+      "services": [
+        "A06"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-15",
+      "source_page": "42ac68f5db4c816b8767deef19534586",
+      "document": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+        "검증 상태": "검증 필요",
+        "목차": "10 기능 요구사항",
+        "문서 ID": "REQ-HERO-SKIN-001",
+        "문서 상태": "Confirmed",
+        "문서 유형": "Requirement",
+        "버전": "v1.0",
+        "범주": "10.2 콘텐츠 Viewer",
+        "설명": "Specify 및 Clarify 승인 종료. 독립 구현 확정, Plan 착수. 실제 게임·Windows 검증은 구현 이후.",
+        "이름": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+        "최종 수정": "2026-12-04T03:37:18.690Z"
+      },
+      "source_matches": [
+        {
+          "row": "| HS-15 | 낮은 숫자 FX 우선, 동순위 충돌은 사용자 해결. 게임 로드 순서와 별개 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## SPEC-06-05 FX 관리"
+      ],
+      "child_prefix_reference_candidates": [
+        {
+          "id": "HS-15-01",
+          "primary": "A14",
+          "tv": "HS-TV-48, HS-TV-49, HS-TV-50"
+        },
+        {
+          "id": "HS-15-02",
+          "primary": "A14",
+          "tv": "HS-TV-36, HS-TV-50"
+        },
+        {
+          "id": "HS-15-03",
+          "primary": "A16",
+          "tv": "HS-TV-48, HS-TV-49, HS-TV-50"
+        },
+        {
+          "id": "HS-15-04",
+          "primary": "A16",
+          "tv": "HS-TV-48, HS-TV-49, HS-TV-50"
+        },
+        {
+          "id": "HS-15-05",
+          "primary": "A14",
+          "tv": "HS-TV-48, HS-TV-49, HS-TV-50"
+        },
+        {
+          "id": "HS-15-06",
+          "primary": "A14",
+          "tv": "HS-TV-48, HS-TV-49, HS-TV-50"
+        },
+        {
+          "id": "HS-15-07",
+          "primary": "A16",
+          "tv": "HS-TV-48, HS-TV-49, HS-TV-50"
+        },
+        {
+          "id": "HS-15-08",
+          "primary": "A16",
+          "tv": "HS-TV-19, HS-TV-49"
+        },
+        {
+          "id": "HS-15-09",
+          "primary": "A13",
+          "tv": "HS-TV-55"
+        },
+        {
+          "id": "HS-15-10",
+          "primary": "A14",
+          "tv": "HS-TV-48, HS-TV-49, HS-TV-50"
+        }
+      ],
+      "disposition": "EXISTING_SKIN_PARENT_SCOPE_RETAIN_CHILD_PREFIX_CONTEXT_NOT_FORMAL_EQUIVALENCE",
+      "services": [
+        "A12",
+        "A13"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-20",
+      "source_page": "42ac68f5db4c816b8767deef19534586",
+      "document": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+        "검증 상태": "검증 필요",
+        "목차": "10 기능 요구사항",
+        "문서 ID": "REQ-HERO-SKIN-001",
+        "문서 상태": "Confirmed",
+        "문서 유형": "Requirement",
+        "버전": "v1.0",
+        "범주": "10.2 콘텐츠 Viewer",
+        "설명": "Specify 및 Clarify 승인 종료. 독립 구현 확정, Plan 착수. 실제 게임·Windows 검증은 구현 이후.",
+        "이름": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+        "최종 수정": "2026-12-04T03:37:18.690Z"
+      },
+      "source_matches": [
+        {
+          "row": "| HS-20 | Workspace 검증 후 사용자 지정 경로 Export. 기존 생성 팩 교체 확인 및 백업 필수 |",
+          "exact": true
+        },
+        {
+          "row": "| HS-20 | 출력 연동 | 검증된 구성 | 공통 Validation 및 Export를 통해 Custom Mod 출력 |",
+          "exact": true
+        },
+        {
+          "row": "| HS-20 | 검증 구성 | Export | Custom Mod 출력, 원본 불변 | 미검증 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## SPEC-06-10 Export 및 백업·복구"
+      ],
+      "child_prefix_reference_candidates": [
+        {
+          "id": "HS-20-01",
+          "primary": "A17",
+          "tv": "HS-TV-59"
+        },
+        {
+          "id": "HS-20-02",
+          "primary": "A17",
+          "tv": "HS-TV-53"
+        },
+        {
+          "id": "HS-20-03",
+          "primary": "A17",
+          "tv": "HS-TV-56"
+        },
+        {
+          "id": "HS-20-04",
+          "primary": "A17",
+          "tv": "HS-TV-59"
+        },
+        {
+          "id": "HS-20-05",
+          "primary": "A17",
+          "tv": "HS-TV-59"
+        },
+        {
+          "id": "HS-20-06",
+          "primary": "A17",
+          "tv": "HS-TV-59"
+        },
+        {
+          "id": "HS-20-07",
+          "primary": "A17",
+          "tv": "HS-TV-59"
+        },
+        {
+          "id": "HS-20-08",
+          "primary": "A17",
+          "tv": "HS-TV-59"
+        },
+        {
+          "id": "HS-20-09",
+          "primary": "A17",
+          "tv": "HS-TV-58"
+        },
+        {
+          "id": "HS-20-10",
+          "primary": "A14",
+          "tv": "HS-TV-60"
+        },
+        {
+          "id": "HS-20-11",
+          "primary": "A17",
+          "tv": "HS-TV-59"
+        },
+        {
+          "id": "HS-20-12",
+          "primary": "A17",
+          "tv": "HS-TV-59"
+        }
+      ],
+      "disposition": "EXISTING_SKIN_PARENT_SCOPE_RETAIN_CHILD_PREFIX_CONTEXT_NOT_FORMAL_EQUIVALENCE",
+      "services": [
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-03",
+      "source_page": "42ac68f5db4c816b8767deef19534586",
+      "document": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+        "검증 상태": "검증 필요",
+        "목차": "10 기능 요구사항",
+        "문서 ID": "REQ-HERO-SKIN-001",
+        "문서 상태": "Confirmed",
+        "문서 유형": "Requirement",
+        "버전": "v1.0",
+        "범주": "10.2 콘텐츠 Viewer",
+        "설명": "Specify 및 Clarify 승인 종료. 독립 구현 확정, Plan 착수. 실제 게임·Windows 검증은 구현 이후.",
+        "이름": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+        "최종 수정": "2026-12-04T03:37:18.690Z"
+      },
+      "source_matches": [
+        {
+          "row": "| HS-03 | 스킨 미리보기 및 공통 Runtime 연동 | 승인 | 검증 필요 |",
+          "exact": true
+        },
+        {
+          "row": "| HS-03 | 미리보기 | Viewer 공통 Runtime 호출, 이미지·Action·FX 재생 및 기존 조작 기능 공유. 전후·복수 비교는 추가 후보 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## SPEC-06-02 — 스킨 미리보기 (사용자 승인)"
+      ],
+      "child_prefix_reference_candidates": [
+        {
+          "id": "HS-03-01",
+          "primary": "A12",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-03-02",
+          "primary": "A12",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-03-03",
+          "primary": "A12",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-03-04",
+          "primary": "A12",
+          "tv": "HS-TV-38"
+        },
+        {
+          "id": "HS-03-05",
+          "primary": "A12",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-06",
+          "primary": "A12",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-03-07",
+          "primary": "P03",
+          "tv": "HS-TV-10, HS-TV-12"
+        },
+        {
+          "id": "HS-03-08",
+          "primary": "A12",
+          "tv": "HS-TV-10, HS-TV-38"
+        },
+        {
+          "id": "HS-03-09",
+          "primary": "A12",
+          "tv": "HS-TV-13"
+        },
+        {
+          "id": "HS-03-10",
+          "primary": "P03",
+          "tv": "HS-TV-14"
+        },
+        {
+          "id": "HS-03-11",
+          "primary": "P03",
+          "tv": "HS-TV-13, HS-TV-40"
+        },
+        {
+          "id": "HS-03-12",
+          "primary": "A12",
+          "tv": "HS-TV-10"
+        },
+        {
+          "id": "HS-03-13",
+          "primary": "P03",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-14",
+          "primary": "P03",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-15",
+          "primary": "A12",
+          "tv": "HS-TV-10"
+        },
+        {
+          "id": "HS-03-16",
+          "primary": "A06",
+          "tv": "HS-TV-15"
+        },
+        {
+          "id": "HS-03-17",
+          "primary": "A06",
+          "tv": "HS-TV-15"
+        },
+        {
+          "id": "HS-03-18",
+          "primary": "P03",
+          "tv": "HS-TV-15"
+        },
+        {
+          "id": "HS-03-19",
+          "primary": "P03",
+          "tv": "HS-TV-16"
+        },
+        {
+          "id": "HS-03-20",
+          "primary": "P03",
+          "tv": "HS-TV-16"
+        },
+        {
+          "id": "HS-03-21",
+          "primary": "P03",
+          "tv": "HS-TV-16"
+        },
+        {
+          "id": "HS-03-22",
+          "primary": "P03",
+          "tv": "HS-TV-16, HS-TV-48"
+        },
+        {
+          "id": "HS-03-23",
+          "primary": "A12",
+          "tv": "HS-TV-16, HS-TV-48"
+        },
+        {
+          "id": "HS-03-24",
+          "primary": "P03",
+          "tv": "HS-TV-15"
+        },
+        {
+          "id": "HS-03-25",
+          "primary": "P03",
+          "tv": "HS-TV-16"
+        },
+        {
+          "id": "HS-03-26",
+          "primary": "P03",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-27",
+          "primary": "P03",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-28",
+          "primary": "P03",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-29",
+          "primary": "P03",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-30",
+          "primary": "P03",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-31",
+          "primary": "P03",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-32",
+          "primary": "P03",
+          "tv": "HS-TV-17"
+        },
+        {
+          "id": "HS-03-33",
+          "primary": "P03",
+          "tv": "HS-TV-17"
+        },
+        {
+          "id": "HS-03-34",
+          "primary": "P03",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-35",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-03-36",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-03-37",
+          "primary": "P03",
+          "tv": "HS-TV-20"
+        },
+        {
+          "id": "HS-03-38",
+          "primary": "P03",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-39",
+          "primary": "P03",
+          "tv": "HS-TV-18"
+        },
+        {
+          "id": "HS-03-40",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-03-41",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-03-42",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-03-43",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-03-44",
+          "primary": "P03",
+          "tv": "HS-TV-19"
+        },
+        {
+          "id": "HS-03-45",
+          "primary": "A16",
+          "tv": "HS-TV-19"
+        },
+        {
+          "id": "HS-03-46",
+          "primary": "P03",
+          "tv": "HS-TV-19"
+        },
+        {
+          "id": "HS-03-47",
+          "primary": "P02",
+          "tv": "HS-TV-19"
+        },
+        {
+          "id": "HS-03-48",
+          "primary": "P02",
+          "tv": "HS-TV-12"
+        },
+        {
+          "id": "HS-03-49",
+          "primary": "P03",
+          "tv": "HS-TV-56"
+        }
+      ],
+      "disposition": "EXISTING_SKIN_PARENT_SCOPE_RETAIN_CHILD_PREFIX_CONTEXT_NOT_FORMAL_EQUIVALENCE",
+      "services": [
+        "A12",
+        "P03"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-16",
+      "source_page": "42ac68f5db4c816b8767deef19534586",
+      "document": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+        "검증 상태": "검증 필요",
+        "목차": "10 기능 요구사항",
+        "문서 ID": "REQ-HERO-SKIN-001",
+        "문서 상태": "Confirmed",
+        "문서 유형": "Requirement",
+        "버전": "v1.0",
+        "범주": "10.2 콘텐츠 Viewer",
+        "설명": "Specify 및 Clarify 승인 종료. 독립 구현 확정, Plan 착수. 실제 게임·Windows 검증은 구현 이후.",
+        "이름": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+        "최종 수정": "2026-12-04T03:37:18.690Z"
+      },
+      "source_matches": [
+        {
+          "row": "| HS-16 | 리소스 무결성 및 경로 안전 검사 | 승인 | 검증 필요 |",
+          "exact": true
+        },
+        {
+          "row": "| HS-16 | 무결성 | 파일 존재, 참조 연결, 해시 비교, 경로 안전 검사 및 오류 근거 표시 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## SPEC-06-07 리소스 무결성"
+      ],
+      "child_prefix_reference_candidates": [
+        {
+          "id": "HS-16-01",
+          "primary": "A14",
+          "tv": "HS-TV-38"
+        },
+        {
+          "id": "HS-16-02",
+          "primary": "A14",
+          "tv": "HS-TV-53"
+        },
+        {
+          "id": "HS-16-03",
+          "primary": "A14",
+          "tv": "HS-TV-56"
+        },
+        {
+          "id": "HS-16-04",
+          "primary": "A14",
+          "tv": "HS-TV-38"
+        },
+        {
+          "id": "HS-16-05",
+          "primary": "A14",
+          "tv": "HS-TV-54"
+        },
+        {
+          "id": "HS-16-06",
+          "primary": "A14",
+          "tv": "HS-TV-53"
+        },
+        {
+          "id": "HS-16-07",
+          "primary": "A14",
+          "tv": "HS-TV-53"
+        },
+        {
+          "id": "HS-16-08",
+          "primary": "A14",
+          "tv": "HS-TV-54"
+        },
+        {
+          "id": "HS-16-09",
+          "primary": "A14",
+          "tv": "HS-TV-53"
+        },
+        {
+          "id": "HS-16-10",
+          "primary": "A14",
+          "tv": "HS-TV-56"
+        },
+        {
+          "id": "HS-16-11",
+          "primary": "A17",
+          "tv": "HS-TV-56"
+        },
+        {
+          "id": "HS-16-12",
+          "primary": "A14",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-16-13",
+          "primary": "A14",
+          "tv": "HS-TV-53, HS-TV-54"
+        }
+      ],
+      "disposition": "EXISTING_SKIN_PARENT_SCOPE_RETAIN_CHILD_PREFIX_CONTEXT_NOT_FORMAL_EQUIVALENCE",
+      "services": [
+        "A12",
+        "A14"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-18",
+      "source_page": "42ac68f5db4c816b8767deef19534586",
+      "document": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+        "검증 상태": "검증 필요",
+        "목차": "10 기능 요구사항",
+        "문서 ID": "REQ-HERO-SKIN-001",
+        "문서 상태": "Confirmed",
+        "문서 유형": "Requirement",
+        "버전": "v1.0",
+        "범주": "10.2 콘텐츠 Viewer",
+        "설명": "Specify 및 Clarify 승인 종료. 독립 구현 확정, Plan 착수. 실제 게임·Windows 검증은 구현 이후.",
+        "이름": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+        "최종 수정": "2026-12-04T03:37:18.690Z"
+      },
+      "source_matches": [
+        {
+          "row": "| HS-18 | 스킨 구성 저장·복원 | 승인 | 검증 필요 |",
+          "exact": true
+        },
+        {
+          "row": "| HS-18 | 구성 복원 | 선택 스킨·슬롯·FX 구성 저장 및 불러오기 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## SPEC-06-08 구성 저장 및 복원"
+      ],
+      "child_prefix_reference_candidates": [
+        {
+          "id": "HS-18-01",
+          "primary": "A13",
+          "tv": "HS-TV-55"
+        },
+        {
+          "id": "HS-18-02",
+          "primary": "A13",
+          "tv": "HS-TV-55"
+        },
+        {
+          "id": "HS-18-03",
+          "primary": "A13",
+          "tv": "HS-TV-55"
+        },
+        {
+          "id": "HS-18-04",
+          "primary": "A13",
+          "tv": "HS-TV-55"
+        },
+        {
+          "id": "HS-18-05",
+          "primary": "A13",
+          "tv": "HS-TV-55"
+        },
+        {
+          "id": "HS-18-06",
+          "primary": "A13",
+          "tv": "HS-TV-55"
+        },
+        {
+          "id": "HS-18-07",
+          "primary": "A13",
+          "tv": "HS-TV-55"
+        },
+        {
+          "id": "HS-18-08",
+          "primary": "A13",
+          "tv": "HS-TV-55"
+        },
+        {
+          "id": "HS-18-09",
+          "primary": "A13",
+          "tv": "HS-TV-56"
+        },
+        {
+          "id": "HS-18-10",
+          "primary": "A14",
+          "tv": "HS-TV-56"
+        },
+        {
+          "id": "HS-18-11",
+          "primary": "A13",
+          "tv": "HS-TV-55"
+        },
+        {
+          "id": "HS-18-12",
+          "primary": "A13",
+          "tv": "HS-TV-55, HS-TV-59"
+        }
+      ],
+      "disposition": "EXISTING_SKIN_PARENT_SCOPE_RETAIN_CHILD_PREFIX_CONTEXT_NOT_FORMAL_EQUIVALENCE",
+      "services": [
+        "A13"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-19",
+      "source_page": "42ac68f5db4c816b8767deef19534586",
+      "document": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+        "검증 상태": "검증 필요",
+        "목차": "10 기능 요구사항",
+        "문서 ID": "REQ-HERO-SKIN-001",
+        "문서 상태": "Confirmed",
+        "문서 유형": "Requirement",
+        "버전": "v1.0",
+        "범주": "10.2 콘텐츠 Viewer",
+        "설명": "Specify 및 Clarify 승인 종료. 독립 구현 확정, Plan 착수. 실제 게임·Windows 검증은 구현 이후.",
+        "이름": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+        "최종 수정": "2026-12-04T03:37:18.690Z"
+      },
+      "source_matches": [
+        {
+          "row": "| HS-19 | 스킨 팩 생성 및 백업·복구 | 승인 | 검증 필요 |",
+          "exact": true
+        },
+        {
+          "row": "| HS-19 | 스킨 팩 | 팩 이름, 변경 내역, 메타데이터, 검증 결과, 출력 및 기존 출력물 복구 검토 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## SPEC-06-09 스킨 팩 제작"
+      ],
+      "child_prefix_reference_candidates": [
+        {
+          "id": "HS-19-01",
+          "primary": "A14",
+          "tv": "HS-TV-57, HS-TV-58"
+        },
+        {
+          "id": "HS-19-02",
+          "primary": "A16",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-19-03",
+          "primary": "A16",
+          "tv": "HS-TV-51"
+        },
+        {
+          "id": "HS-19-04",
+          "primary": "A16",
+          "tv": "HS-TV-43"
+        },
+        {
+          "id": "HS-19-05",
+          "primary": "A16",
+          "tv": "HS-TV-51"
+        },
+        {
+          "id": "HS-19-06",
+          "primary": "A14",
+          "tv": "HS-TV-52"
+        },
+        {
+          "id": "HS-19-07",
+          "primary": "A16",
+          "tv": "HS-TV-57, HS-TV-58"
+        },
+        {
+          "id": "HS-19-08",
+          "primary": "A13",
+          "tv": "HS-TV-57, HS-TV-58"
+        },
+        {
+          "id": "HS-19-09",
+          "primary": "A13",
+          "tv": "HS-TV-52"
+        },
+        {
+          "id": "HS-19-10",
+          "primary": "A14",
+          "tv": "HS-TV-52"
+        },
+        {
+          "id": "HS-19-11",
+          "primary": "A16",
+          "tv": "HS-TV-59"
+        }
+      ],
+      "disposition": "EXISTING_SKIN_PARENT_SCOPE_RETAIN_CHILD_PREFIX_CONTEXT_NOT_FORMAL_EQUIVALENCE",
+      "services": [
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-01",
+      "source_page": "42ac68f5db4c816b8767deef19534586",
+      "document": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+        "검증 상태": "검증 필요",
+        "목차": "10 기능 요구사항",
+        "문서 ID": "REQ-HERO-SKIN-001",
+        "문서 상태": "Confirmed",
+        "문서 유형": "Requirement",
+        "버전": "v1.0",
+        "범주": "10.2 콘텐츠 Viewer",
+        "설명": "Specify 및 Clarify 승인 종료. 독립 구현 확정, Plan 착수. 실제 게임·Windows 검증은 구현 이후.",
+        "이름": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+        "최종 수정": "2026-12-04T03:37:18.690Z"
+      },
+      "source_matches": [
+        {
+          "row": "| HS-01 | 스킨 탐색 및 선택 | Hero ID, Source | 실제 스킨 목록, 출처, 경로, Portrait 및 선택 상태 표시 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## SPEC-06-01 — 스킨 탐색 및 관리 (사용자 승인)"
+      ],
+      "child_prefix_reference_candidates": [
+        {
+          "id": "HS-01-01",
+          "primary": "A06",
+          "tv": "HS-TV-29, HS-TV-56"
+        },
+        {
+          "id": "HS-01-02",
+          "primary": "A04",
+          "tv": "HS-TV-29, HS-TV-56"
+        },
+        {
+          "id": "HS-01-03",
+          "primary": "A04",
+          "tv": "HS-TV-29, HS-TV-56"
+        },
+        {
+          "id": "HS-01-04",
+          "primary": "A12",
+          "tv": "HS-TV-29, HS-TV-56"
+        },
+        {
+          "id": "HS-01-05",
+          "primary": "A12",
+          "tv": "HS-TV-10, HS-TV-15"
+        },
+        {
+          "id": "HS-01-06",
+          "primary": "A12",
+          "tv": "HS-TV-29, HS-TV-56"
+        },
+        {
+          "id": "HS-01-07",
+          "primary": "A04",
+          "tv": "HS-TV-56"
+        },
+        {
+          "id": "HS-01-08",
+          "primary": "A06",
+          "tv": "HS-TV-23, HS-TV-24"
+        },
+        {
+          "id": "HS-01-09",
+          "primary": "P02",
+          "tv": "HS-TV-29, HS-TV-56"
+        },
+        {
+          "id": "HS-01-10",
+          "primary": "A06",
+          "tv": "HS-TV-29, HS-TV-56"
+        }
+      ],
+      "disposition": "EXISTING_SKIN_PARENT_SCOPE_RETAIN_CHILD_PREFIX_CONTEXT_NOT_FORMAL_EQUIVALENCE",
+      "services": [
+        "A12"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-06",
+      "source_page": "42ac68f5db4c816b8767deef19534586",
+      "document": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+        "검증 상태": "검증 필요",
+        "목차": "10 기능 요구사항",
+        "문서 ID": "REQ-HERO-SKIN-001",
+        "문서 상태": "Confirmed",
+        "문서 유형": "Requirement",
+        "버전": "v1.0",
+        "범주": "10.2 콘텐츠 Viewer",
+        "설명": "Specify 및 Clarify 승인 종료. 독립 구현 확정, Plan 착수. 실제 게임·Windows 검증은 구현 이후.",
+        "이름": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+        "최종 수정": "2026-12-04T03:37:18.690Z"
+      },
+      "source_matches": [
+        {
+          "row": "| HS-06 | 팔레트 배열 | 선택 스킨 | 영웅별 팔레트 구성 및 배열 설정, 변경 결과 표시 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## SPEC-06-03 — 팔레트 및 슬롯 관리 (사용자 승인)"
+      ],
+      "child_prefix_reference_candidates": [
+        {
+          "id": "HS-06-01",
+          "primary": "A16",
+          "tv": "HS-TV-22, HS-TV-23, HS-TV-24"
+        },
+        {
+          "id": "HS-06-02",
+          "primary": "A12",
+          "tv": "HS-TV-22, HS-TV-26"
+        },
+        {
+          "id": "HS-06-03",
+          "primary": "A16",
+          "tv": "HS-TV-22, HS-TV-26"
+        },
+        {
+          "id": "HS-06-04",
+          "primary": "A12",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-06-05",
+          "primary": "A16",
+          "tv": "HS-TV-27"
+        },
+        {
+          "id": "HS-06-06",
+          "primary": "A16",
+          "tv": "HS-TV-22, HS-TV-26"
+        },
+        {
+          "id": "HS-06-07",
+          "primary": "A12",
+          "tv": "HS-TV-23, HS-TV-24"
+        },
+        {
+          "id": "HS-06-08",
+          "primary": "A16",
+          "tv": "HS-TV-25"
+        },
+        {
+          "id": "HS-06-09",
+          "primary": "A16",
+          "tv": "HS-TV-19"
+        },
+        {
+          "id": "HS-06-10",
+          "primary": "A16",
+          "tv": "HS-TV-22, HS-TV-26"
+        }
+      ],
+      "disposition": "EXISTING_SKIN_PARENT_SCOPE_RETAIN_CHILD_PREFIX_CONTEXT_NOT_FORMAL_EQUIVALENCE",
+      "services": [
+        "A13"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-07",
+      "source_page": "42ac68f5db4c816b8767deef19534586",
+      "document": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+        "검증 상태": "검증 필요",
+        "목차": "10 기능 요구사항",
+        "문서 ID": "REQ-HERO-SKIN-001",
+        "문서 상태": "Confirmed",
+        "문서 유형": "Requirement",
+        "버전": "v1.0",
+        "범주": "10.2 콘텐츠 Viewer",
+        "설명": "Specify 및 Clarify 승인 종료. 독립 구현 확정, Plan 착수. 실제 게임·Windows 검증은 구현 이후.",
+        "이름": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+        "최종 수정": "2026-12-04T03:37:18.690Z"
+      },
+      "source_matches": [
+        {
+          "row": "| HS-07 | 스킨 병합 | 복수 스킨 | 동일 영웅의 스킨을 하나의 구성으로 병합하고 Workspace에 저장 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## SPEC-06-06 스킨 병합"
+      ],
+      "child_prefix_reference_candidates": [
+        {
+          "id": "HS-07-01",
+          "primary": "A16",
+          "tv": "HS-TV-51"
+        },
+        {
+          "id": "HS-07-02",
+          "primary": "A16",
+          "tv": "HS-TV-51"
+        },
+        {
+          "id": "HS-07-03",
+          "primary": "A16",
+          "tv": "HS-TV-51"
+        },
+        {
+          "id": "HS-07-04",
+          "primary": "A16",
+          "tv": "HS-TV-51"
+        },
+        {
+          "id": "HS-07-05",
+          "primary": "A16",
+          "tv": "HS-TV-51"
+        },
+        {
+          "id": "HS-07-06",
+          "primary": "A14",
+          "tv": "HS-TV-50, HS-TV-51"
+        },
+        {
+          "id": "HS-07-07",
+          "primary": "A16",
+          "tv": "HS-TV-51"
+        },
+        {
+          "id": "HS-07-08",
+          "primary": "A16",
+          "tv": "HS-TV-51"
+        },
+        {
+          "id": "HS-07-09",
+          "primary": "A13",
+          "tv": "HS-TV-52"
+        },
+        {
+          "id": "HS-07-10",
+          "primary": "A13",
+          "tv": "HS-TV-52"
+        },
+        {
+          "id": "HS-07-11",
+          "primary": "A13",
+          "tv": "HS-TV-56"
+        },
+        {
+          "id": "HS-07-12",
+          "primary": "A16",
+          "tv": "HS-TV-52"
+        }
+      ],
+      "disposition": "EXISTING_SKIN_PARENT_SCOPE_RETAIN_CHILD_PREFIX_CONTEXT_NOT_FORMAL_EQUIVALENCE",
+      "services": [
+        "A13"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-11",
+      "source_page": "42ac68f5db4c816b8767deef19534586",
+      "document": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+        "검증 상태": "검증 필요",
+        "목차": "10 기능 요구사항",
+        "문서 ID": "REQ-HERO-SKIN-001",
+        "문서 상태": "Confirmed",
+        "문서 유형": "Requirement",
+        "버전": "v1.0",
+        "범주": "10.2 콘텐츠 Viewer",
+        "설명": "Specify 및 Clarify 승인 종료. 독립 구현 확정, Plan 착수. 실제 게임·Windows 검증은 구현 이후.",
+        "이름": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+        "최종 수정": "2026-12-04T03:37:18.690Z"
+      },
+      "source_matches": [
+        {
+          "row": "| HS-11 | 선택 관리 | 스킨 포함·제외, 검색·정렬·출처 및 호환성 필터 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## SPEC-06-01 — 스킨 탐색 및 관리 (사용자 승인)"
+      ],
+      "child_prefix_reference_candidates": [
+        {
+          "id": "HS-11-01",
+          "primary": "A05",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-02",
+          "primary": "A05",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-03",
+          "primary": "A05",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-04",
+          "primary": "A05",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-05",
+          "primary": "A05",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-06",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-07",
+          "primary": "A05",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-08",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-09",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-10",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-11",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-12",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-13",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-14",
+          "primary": "P02",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-15",
+          "primary": "A06",
+          "tv": "UI_OR_RESOURCE_ACCEPTANCE"
+        },
+        {
+          "id": "HS-11-16",
+          "primary": "P02",
+          "tv": "HS-TV-53"
+        },
+        {
+          "id": "HS-11-17",
+          "primary": "P03",
+          "tv": "HS-TV-12"
+        }
+      ],
+      "disposition": "EXISTING_SKIN_PARENT_SCOPE_RETAIN_CHILD_PREFIX_CONTEXT_NOT_FORMAL_EQUIVALENCE",
+      "services": [
+        "A12"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HS-17",
+      "source_page": "42ac68f5db4c816b8767deef19534586",
+      "document": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+      "document_properties": {
+        "url": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+        "검증 상태": "검증 필요",
+        "목차": "10 기능 요구사항",
+        "문서 ID": "REQ-HERO-SKIN-001",
+        "문서 상태": "Confirmed",
+        "문서 유형": "Requirement",
+        "버전": "v1.0",
+        "범주": "10.2 콘텐츠 Viewer",
+        "설명": "Specify 및 Clarify 승인 종료. 독립 구현 확정, Plan 착수. 실제 게임·Windows 검증은 구현 이후.",
+        "이름": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+        "최종 수정": "2026-12-04T03:37:18.690Z"
+      },
+      "source_matches": [
+        {
+          "row": "| HS-17 | 가져오기 | 외부 파일·폴더를 공통 WorkspaceService로 가져오기 |",
+          "exact": true
+        }
+      ],
+      "source_sections": [
+        "## SPEC-06-01 — 스킨 탐색 및 관리 (사용자 승인)"
+      ],
+      "child_prefix_reference_candidates": [
+        {
+          "id": "HS-17-01",
+          "primary": "P02",
+          "tv": "HS-TV-52, HS-TV-53"
+        },
+        {
+          "id": "HS-17-02",
+          "primary": "P02",
+          "tv": "HS-TV-52, HS-TV-53"
+        },
+        {
+          "id": "HS-17-03",
+          "primary": "P02",
+          "tv": "HS-TV-52, HS-TV-53"
+        },
+        {
+          "id": "HS-17-04",
+          "primary": "A06",
+          "tv": "HS-TV-29, HS-TV-52, HS-TV-53"
+        },
+        {
+          "id": "HS-17-05",
+          "primary": "P02",
+          "tv": "HS-TV-29, HS-TV-52, HS-TV-53"
+        },
+        {
+          "id": "HS-17-06",
+          "primary": "A14",
+          "tv": "HS-TV-38, HS-TV-44"
+        },
+        {
+          "id": "HS-17-07",
+          "primary": "A13",
+          "tv": "HS-TV-52, HS-TV-53"
+        },
+        {
+          "id": "HS-17-08",
+          "primary": "A04",
+          "tv": "HS-TV-55"
+        },
+        {
+          "id": "HS-17-09",
+          "primary": "A13",
+          "tv": "HS-TV-52"
+        }
+      ],
+      "disposition": "EXISTING_SKIN_PARENT_SCOPE_RETAIN_CHILD_PREFIX_CONTEXT_NOT_FORMAL_EQUIVALENCE",
+      "services": [
+        "A13"
+      ],
+      "gate": "V1 implementation/actual regression; exact source and physical supported capability, no new V2 leaf",
+      "formal_revision": null,
+      "actual": "OPEN_UNVERIFIED",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "guards": [
+    "Source document Confirmed does not mean each historical ID recovered, child prefix equality or actual support.",
+    "Retain existing V1 plan and approved source scope. No new formal IDs or Tasks; no V1 implementation edits. Parent responsibilities are logical context only."
+  ]
+}

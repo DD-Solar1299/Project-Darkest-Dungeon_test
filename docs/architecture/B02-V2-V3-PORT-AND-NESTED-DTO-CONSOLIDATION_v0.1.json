@@ -1,0 +1,5005 @@
+{
+  "document_id": "B02-V2-V3-PORT-AND-NESTED-DTO-CONSOLIDATION",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "TARGET_CONTRACT_CONSOLIDATION_PARTIAL / NESTED_SCHEMA_CANDIDATES / ACTUAL_BINDINGS_OPEN",
+  "pins": [
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-API-DTO-CONTRACT_v0.1.json",
+      "ref": "048028818df79f28aa18ff707020c0a48657404b",
+      "blob": "fe9318fd30332acc242af78923c8cdcc5c59e480"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-DI-DISPATCH-TRACE-CONTRACT_v0.1.json",
+      "ref": "048028818df79f28aa18ff707020c0a48657404b",
+      "blob": "77935ad3e8e26334b1f5bea8eea0de39b18a3738"
+    },
+    {
+      "path": "docs/architecture/P04-V2-SAVE-REPORT-OWNERSHIP-AND-TRUST-CONTRACT_v0.1.json",
+      "ref": "048028818df79f28aa18ff707020c0a48657404b",
+      "blob": "f150c4463eed9051e0098bb219a61261ff84b61a"
+    },
+    {
+      "path": "docs/architecture/P05-V2-EXTERNAL-MANAGER-ADAPTER-PHYSICAL-CONTRACT_v0.1.json",
+      "ref": "048028818df79f28aa18ff707020c0a48657404b",
+      "blob": "e1cf1e2729b543e223da3e3a29f4c594389717c7"
+    },
+    {
+      "path": "docs/architecture/P06-V3-PHYSICAL-CONTRACT-AND-PREREQUISITE-REVIEW_v0.1.json",
+      "ref": "048028818df79f28aa18ff707020c0a48657404b",
+      "blob": "479037fd604f1e6194a1f3f366e8ee034aef8815"
+    },
+    {
+      "path": "docs/architecture/P07-V3-ADDON-PERMISSION-ISOLATION-CONTRACT_v0.1.json",
+      "ref": "048028818df79f28aa18ff707020c0a48657404b",
+      "blob": "fbbc3135a9cb0697b8d2a31f76105e6d1f24b849"
+    },
+    {
+      "path": "docs/architecture/P08-V2-V3-DIAGNOSTICS-AND-RESOLUTION-CONTRACT_v0.1.json",
+      "ref": "048028818df79f28aa18ff707020c0a48657404b",
+      "blob": "858f99e04faa942a3d0c97fe976b1e0661a3b5fe"
+    },
+    {
+      "path": "docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json",
+      "ref": "048028818df79f28aa18ff707020c0a48657404b",
+      "blob": "94bce4b0332b25365c6642762cf472fdf98f770f"
+    },
+    {
+      "path": "docs/architecture/B01-V2-REGISTERED-LEAF-TRACE-AND-AC-ROLE-REVIEW_v0.1.json",
+      "ref": "048028818df79f28aa18ff707020c0a48657404b",
+      "blob": "8cd718cbbc46c0eee097159842e2ba5f2653d23e"
+    },
+    {
+      "path": "docs/architecture/V2-V3-MASTER-FINAL-INTEGRATED-REVIEW_v0.1.json",
+      "ref": "048028818df79f28aa18ff707020c0a48657404b",
+      "blob": "ebb896b3667f093fae61edc4b162cba45e76c007"
+    }
+  ],
+  "observed_identity_pin": {
+    "path": "src/dd_viewer/shared/models/identity.py",
+    "ref": "b0f35999a7bdefb220b82f4c130b448db64c8a06",
+    "blob": "c5fd3908bddaacb6705f3c784aa35ce9de4f57a6"
+  },
+  "checks": {
+    "base_operations": 61,
+    "overlay_operations": 64,
+    "raw_entries": 125,
+    "unique_candidate_keys": 120,
+    "duplicate_keys": [
+      "A18.export_document",
+      "A18.preview_report_dataset",
+      "A19.list_errors",
+      "A19.record_task",
+      "A19.delete_logs"
+    ],
+    "nested_shapes": 16,
+    "typed_variant_original": 11,
+    "base_dtos": 15,
+    "existing_dto_proposals": 39,
+    "existing_extensions": 8,
+    "registered_trace": 93,
+    "formal_new_ids": 0,
+    "new_edges": 0,
+    "new_product_tests": 0,
+    "synthetic_cases": 24,
+    "synthetic_pass": 24
+  },
+  "base_operations": [
+    {
+      "key": "A01.discover",
+      "source": "P03",
+      "owner": "A01",
+      "logical_name": "discover",
+      "signature": "discover(request: SourceDiscoveryRequest) -> Result[tuple[SourceCandidate,...]]",
+      "callers": [
+        "P01"
+      ],
+      "targets": [
+        "I01"
+      ],
+      "access": "RO",
+      "guard": "local user selected root, four original types; Save excluded",
+      "failure": "invalid path/unsupported; no registration",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A01.preview",
+      "source": "P03",
+      "owner": "A01",
+      "logical_name": "preview",
+      "signature": "preview(path: Path, source_type: SourceType) -> Result[SourceCandidate]",
+      "callers": [
+        "P01"
+      ],
+      "targets": [
+        "I01"
+      ],
+      "access": "RO",
+      "guard": "canonical registered scope/protected roots; no arbitrary MCP path",
+      "failure": "INVALID_PATH/ACCESS_DENIED",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A01.register",
+      "source": "P03",
+      "owner": "A01",
+      "logical_name": "register",
+      "signature": "register(candidate_token: UUID, expected_registry_revision: int, context: RequestContext) -> Result[SourceUpdate]",
+      "callers": [
+        "P01"
+      ],
+      "targets": [
+        "I01",
+        "A11"
+      ],
+      "access": "APP_STATE",
+      "guard": "trusted preview and explicit confirm; CAS; return refresh intent only",
+      "failure": "STALE_REVISION/CONFLICT; old registry intact",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A01.revalidate",
+      "source": "P03",
+      "owner": "A01",
+      "logical_name": "revalidate",
+      "signature": "revalidate(source_id: UUID, expected_source_revision: int) -> Result[SourceUpdate]",
+      "callers": [
+        "P01"
+      ],
+      "targets": [
+        "I01"
+      ],
+      "access": "RO",
+      "guard": "read only; distinguish absent/empty/inaccessible",
+      "failure": "PARTIAL; no inferred removal",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A01.relocate_or_unregister",
+      "source": "P03",
+      "owner": "A01",
+      "logical_name": "relocate_or_unregister",
+      "signature": "relocate_or_unregister(intent: SourceChangeRequest, context: RequestContext) -> Result[SourceUpdate]",
+      "callers": [
+        "P01"
+      ],
+      "targets": [
+        "I01",
+        "A11"
+      ],
+      "access": "APP_STATE",
+      "guard": "explicit confirmation; no same identity rebind until evidence; registry only, P01 fixed refresh/retire intent",
+      "failure": "CONFLICT/ACCESS_DENIED; old scope retained",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A02.scan",
+      "source": "P03",
+      "owner": "A02",
+      "logical_name": "scan",
+      "signature": "scan(scope: SourceScope, *, expected_revision: int, generation: int, previous: tuple[FileEntry,...], mode: ScanMode, cancelled: CancelCheck) -> Result[ScanReport]",
+      "callers": [
+        "P01",
+        "A04"
+      ],
+      "targets": [
+        "I02",
+        "I12"
+      ],
+      "access": "RO",
+      "guard": "verified registered source; coverage and cancel; partial cannot imply deletion",
+      "failure": "PARTIAL/CANCELLED, no publish",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A03.parse",
+      "source": "P03",
+      "owner": "A03",
+      "logical_name": "parse",
+      "signature": "parse(scope: SourceScope, entry: FileEntry) -> Result[ParseResult]",
+      "callers": [
+        "A04"
+      ],
+      "targets": [
+        "I03"
+      ],
+      "access": "RO",
+      "guard": "exact file/fingerprint, lexical span/order, version, no unsupported encoding substitution",
+      "failure": "PARSE_ERROR/PARTIAL; retain raw and diagnostics",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A04.refresh",
+      "source": "P03",
+      "owner": "A04",
+      "logical_name": "refresh",
+      "signature": "refresh(scope: SourceScope, *, expected_revision: int, generation: int, cancelled: CancelCheck) -> Result[IndexRefreshReceipt]",
+      "callers": [
+        "A13"
+      ],
+      "targets": [
+        "A02",
+        "A03",
+        "I04",
+        "I05",
+        "I06",
+        "I07",
+        "I12"
+      ],
+      "access": "DERIVED_WRITE",
+      "guard": "existing fixed P01 refresh dispatch; A13 only after committed pointer; CAS single writer",
+      "failure": "old index retained; confirmed commit + refresh failure INDEX_PENDING",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A04.query",
+      "source": "P03",
+      "owner": "A04",
+      "logical_name": "query",
+      "signature": "query(query: Query, *, allowed_sources: tuple[UUID,...], expected_index_revision: int) -> Result[Page[RecordSnapshot]]",
+      "callers": [
+        "A05",
+        "A06",
+        "A15"
+      ],
+      "targets": [
+        "I05"
+      ],
+      "access": "RO",
+      "guard": "scope intersect, cursor binding, stable order; None vs empty",
+      "failure": "STALE_REVISION/PARTIAL",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A04.resolve",
+      "source": "P03",
+      "owner": "A04",
+      "logical_name": "resolve",
+      "signature": "resolve(data_type: str, data_id: str, source_id: UUID | None, expected_index_revision: int) -> Result[Resolution]",
+      "callers": [
+        "A06",
+        "A15"
+      ],
+      "targets": [
+        "I05"
+      ],
+      "access": "RO",
+      "guard": "candidate or exact only; no load-order winner",
+      "failure": "AMBIGUOUS/UNKNOWN retained",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A04.snapshot",
+      "source": "P03",
+      "owner": "A04",
+      "logical_name": "snapshot",
+      "signature": "snapshot(ref: RecordRef, expected_index_revision: int) -> Result[RecordSnapshot]",
+      "callers": [
+        "A06"
+      ],
+      "targets": [
+        "I05"
+      ],
+      "access": "RO",
+      "guard": "exact source and record revision",
+      "failure": "NOT_FOUND/STALE_REVISION",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A04.retire",
+      "source": "P03",
+      "owner": "A04",
+      "logical_name": "retire",
+      "signature": "retire(scope: SourceScope, expected_index_revision: int, expected_generation: int) -> Result[IndexRefreshReceipt]",
+      "callers": [],
+      "targets": [
+        "I05"
+      ],
+      "access": "DERIVED_WRITE",
+      "guard": "existing fixed refresh/retire worker only after registry action; no direct A01 call; preserve tombstones",
+      "failure": "stale/pending; never delete original",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A05.search",
+      "source": "P03",
+      "owner": "A05",
+      "logical_name": "search",
+      "signature": "search(query: Query, *, allowed_sources: tuple[UUID,...]) -> Result[Page[RecordSnapshot]]",
+      "callers": [
+        "P01",
+        "P02"
+      ],
+      "targets": [
+        "A04"
+      ],
+      "access": "RO",
+      "guard": "A04-only active; IME and latest request policy P01; history independent A11",
+      "failure": "stale cursor/partial",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A05.suggest",
+      "source": "P03",
+      "owner": "A05",
+      "logical_name": "suggest",
+      "signature": "suggest(prefix: str, *, allowed_sources: tuple[UUID,...], source_filter: tuple[UUID,...] | None, language: str, limit: int = 10) -> Result[tuple[SearchSuggestion,...]]",
+      "callers": [
+        "P01",
+        "P02"
+      ],
+      "targets": [
+        "A04"
+      ],
+      "access": "RO",
+      "guard": "bounded search; source authorization first",
+      "failure": "empty/unsupported separate",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A06.get_data_list",
+      "source": "P03",
+      "owner": "A06",
+      "logical_name": "list",
+      "signature": "get_data_list(query: Query, *, allowed_sources: tuple[UUID,...], cancelled: CancelCheck) -> Result[Page[RecordSnapshot]]",
+      "callers": [
+        "P02",
+        "A18"
+      ],
+      "targets": [
+        "A04",
+        "A07"
+      ],
+      "access": "RO",
+      "guard": "supported typed projection; existing hero wrappers preserved",
+      "failure": "PARTIAL/STALE_REVISION",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A06.get_data",
+      "source": "P03",
+      "owner": "A06",
+      "logical_name": "detail",
+      "signature": "get_data(ref: RecordRef, *, allowed_sources: tuple[UUID,...], expected_index_revision: int) -> Result[ViewerDetail]",
+      "callers": [
+        "P02",
+        "A18"
+      ],
+      "targets": [
+        "A04",
+        "A08",
+        "A07",
+        "A12"
+      ],
+      "access": "RO",
+      "guard": "exact ref; raw/parsed/change/localization evidence; no direct SQL",
+      "failure": "UNKNOWN/UNSUPPORTED separate",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A06.project_domain",
+      "source": "P03",
+      "owner": "A06",
+      "logical_name": "project_domain",
+      "signature": "project_domain(request: DomainProjectionRequest, context: RequestContext) -> Result[DomainProjection]",
+      "callers": [
+        "P02",
+        "A18"
+      ],
+      "targets": [
+        "A04",
+        "A08",
+        "A07",
+        "A12",
+        "D03"
+      ],
+      "access": "RO",
+      "guard": "existing 49 screens and current supported fields; layout/virtual != runtime, no Save decoder or invented rule",
+      "failure": "partial unsupported fields with evidence",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A06.document_projection",
+      "source": "P03",
+      "owner": "A06",
+      "logical_name": "document_projection",
+      "signature": "document_projection(request: DomainProjectionRequest, context: RequestContext) -> Result[DocumentProjection]",
+      "callers": [
+        "A18"
+      ],
+      "targets": [
+        "A04",
+        "A08",
+        "A07",
+        "A12"
+      ],
+      "access": "RO",
+      "guard": "A06-only authorized producer, exact source/revisions; derived data, no external tool source",
+      "failure": "reject untrusted/unsupported snapshot",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A07.resolve_indexed",
+      "source": "P03",
+      "owner": "A07",
+      "logical_name": "lookup",
+      "signature": "resolve_indexed(source_id: UUID, *, key: str, selected: str, reference: str | None, data_id: str | None) -> Result[LocalizedValue]",
+      "callers": [
+        "P02",
+        "A06"
+      ],
+      "targets": [
+        "I05"
+      ],
+      "access": "RO",
+      "guard": "fallback language independent of actual translation, duplicate source separate",
+      "failure": "missing/unresolved hash/parse failure separate",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A07.read_format",
+      "source": "P03",
+      "owner": "A07",
+      "logical_name": "read_format",
+      "signature": "read_format(file: FileRef, context: RequestContext) -> Result[LocalizationSnapshot]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "I06",
+        "I05"
+      ],
+      "access": "RO",
+      "guard": "verified format only; A04 matched corpus gate",
+      "failure": "UNSUPPORTED/PARTIAL; no fabricated key",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A07.preview_translation",
+      "source": "P03",
+      "owner": "A07",
+      "logical_name": "preview_translation",
+      "signature": "preview_translation(request: TranslationChangeRequest, context: RequestContext) -> Result[ChangePreview]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A13"
+      ],
+      "access": "PREVIEW",
+      "guard": "selected occurrence+fingerprint; preserve tokens and approved translations; A13 sole write",
+      "failure": "STALE_REVISION/VALIDATION_FAILED",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A07.apply_translation",
+      "source": "P03",
+      "owner": "A07",
+      "logical_name": "apply_translation",
+      "signature": "apply_translation(preview_id: UUID, context: RequestContext) -> Result[WorkspaceStatus]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A13"
+      ],
+      "access": "WORKSPACE_DRAFT",
+      "guard": "trusted local approval retained internally by A13; no automatic candidate apply, no own store",
+      "failure": "APPROVAL_REQUIRED; no write to originals",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A08.get_relations",
+      "source": "P03",
+      "owner": "A08",
+      "logical_name": "relations",
+      "signature": "get_relations(ref: RecordRef, *, allowed_sources: tuple[UUID,...], direction: RelationDirection, expected_index_revision: int, page: PageRequest) -> Result[Page[RelatedItem]]",
+      "callers": [
+        "P02",
+        "A06",
+        "A15",
+        "A16"
+      ],
+      "targets": [
+        "I05",
+        "D02"
+      ],
+      "access": "RO",
+      "guard": "direct/derived/inferred/user/AI roles not conflated; reverse uses same evidence",
+      "failure": "unknown/ambiguous/stale",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A09.resolve_menu",
+      "source": "P03",
+      "owner": "A09",
+      "logical_name": "resolve_menu",
+      "signature": "resolve_menu(route_id: str) -> RouteResolution",
+      "callers": [
+        "P01",
+        "P02"
+      ],
+      "targets": [],
+      "access": "UI_ONLY",
+      "guard": "registry known, unavailable remains reason; physical route names P09",
+      "failure": "pending/unknown; no auto route",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A09.resolve_record",
+      "source": "P03",
+      "owner": "A09",
+      "logical_name": "resolve_record",
+      "signature": "resolve_record(ref: RecordRef, capability: str) -> RouteResolution",
+      "callers": [
+        "P01",
+        "P02"
+      ],
+      "targets": [],
+      "access": "UI_ONLY",
+      "guard": "no external MCP navigation; context saved by UI; no auto-save/discard",
+      "failure": "unavailable reason; preserve Back",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A10.snapshot",
+      "source": "P03",
+      "owner": "A10",
+      "logical_name": "snapshot",
+      "signature": "snapshot() -> FavoriteSnapshot",
+      "callers": [
+        "P01",
+        "P02"
+      ],
+      "targets": [
+        "I11"
+      ],
+      "access": "APP_STATE_READ",
+      "guard": "exact records/menu identity; unresolved refs retained",
+      "failure": "partial if missing",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A10.change_favorite_or_pin",
+      "source": "P03",
+      "owner": "A10",
+      "logical_name": "change",
+      "signature": "change_favorite_or_pin(intent: FavoriteChange, expected_revision: int) -> Result[FavoriteSnapshot]",
+      "callers": [
+        "P01",
+        "P02"
+      ],
+      "targets": [
+        "I11"
+      ],
+      "access": "APP_STATE",
+      "guard": "CAS, exact stable ref; no game mutation",
+      "failure": "STALE_REVISION/IO_ERROR; old normal retained",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A11.get",
+      "source": "P03",
+      "owner": "A11",
+      "logical_name": "settings",
+      "signature": "get(section: str | None) -> SettingsSnapshot",
+      "callers": [
+        "P01",
+        "P02",
+        "A01"
+      ],
+      "targets": [
+        "I11"
+      ],
+      "access": "APP_STATE_READ",
+      "guard": "redacted, no tokens/MCP exposure",
+      "failure": "previous valid/default explicit",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A11.apply",
+      "source": "P03",
+      "owner": "A11",
+      "logical_name": "apply",
+      "signature": "apply(patch: SettingsPatch, context: RequestContext) -> Result[SettingsSnapshot]",
+      "callers": [
+        "P01",
+        "P02",
+        "A01"
+      ],
+      "targets": [
+        "I11"
+      ],
+      "access": "APP_STATE",
+      "guard": "section-specific validate/CAS; no game path mutation",
+      "failure": "STALE_REVISION/INVALID_INPUT",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A11.change_user_collection",
+      "source": "P03",
+      "owner": "A11",
+      "logical_name": "user_library",
+      "signature": "change_user_collection(request: UserCollectionChange, context: RequestContext) -> Result[UserCollectionSnapshot]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "I11"
+      ],
+      "access": "APP_STATE",
+      "guard": "independent glossary/TM/profile/guide references; no game package by default; A07/A15 no direct A11",
+      "failure": "stale/permission/failed write; previous preserved",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A12.inspect_resource",
+      "source": "P03",
+      "owner": "A12",
+      "logical_name": "inspect",
+      "signature": "inspect_resource(request: ResourceRequest, context: RequestContext) -> Result[ResourceSet]",
+      "callers": [
+        "P02",
+        "P03",
+        "A06"
+      ],
+      "targets": [
+        "I07",
+        "D03"
+      ],
+      "access": "RO",
+      "guard": "exact observed refs and formats; runtime rights separate",
+      "failure": "unsupported/unknown/corrupt not usable",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A12.preview_metadata",
+      "source": "P03",
+      "owner": "A12",
+      "logical_name": "preview_metadata",
+      "signature": "preview_metadata(request: ResourceRequest, context: RequestContext) -> Result[DomainLayout]",
+      "callers": [
+        "P02",
+        "P03"
+      ],
+      "targets": [
+        "I07"
+      ],
+      "access": "RO",
+      "guard": "actual coordinate/units separate view transform; no runtime claims",
+      "failure": "partial, no guessed layout",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A13.preview_acquisition",
+      "source": "P03",
+      "owner": "A13",
+      "logical_name": "acquire",
+      "signature": "preview_acquisition(intent: AcquisitionRequest, context: RequestContext) -> Result[ChangePreview]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "I08",
+        "A14"
+      ],
+      "access": "PREVIEW",
+      "guard": "file identity/path allowlist, default Skip; no direct S01 write",
+      "failure": "collision/unsupported; preserve prior",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A13.preview_edit",
+      "source": "P03",
+      "owner": "A13",
+      "logical_name": "preview_edit",
+      "signature": "preview_edit(intent: EditIntent, context: RequestContext) -> Result[ChangePreview]",
+      "callers": [
+        "P02",
+        "A07",
+        "A16"
+      ],
+      "targets": [
+        "I08",
+        "A14"
+      ],
+      "access": "PREVIEW",
+      "guard": "supported lexical/typed fields only; unknown byte preservation; exact generation and base fingerprint",
+      "failure": "unsupported/stale/mandatory rule",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A13.approve",
+      "source": "P03",
+      "owner": "A13",
+      "logical_name": "approve",
+      "signature": "approve(preview_id: UUID, context: RequestContext) -> Result[ApprovalStatus]",
+      "callers": [
+        "P02",
+        "A07",
+        "A16"
+      ],
+      "targets": [
+        "I08"
+      ],
+      "access": "APPROVAL",
+      "guard": "local trusted user confirmation; opaque grant kept inside coordinator, no caller token issuance",
+      "failure": "APPROVAL_REQUIRED / expired / replay",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A13.apply",
+      "source": "P03",
+      "owner": "A13",
+      "logical_name": "apply",
+      "signature": "apply(preview_id: UUID, context: RequestContext) -> Result[WorkspaceStatus]",
+      "callers": [
+        "P02",
+        "A07",
+        "A16"
+      ],
+      "targets": [
+        "I08",
+        "A14"
+      ],
+      "access": "WORKSPACE_DRAFT",
+      "guard": "same approved context; stage only; new draft generation, invalidates reports",
+      "failure": "stale/replay/partial; committed untouched",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A13.commit",
+      "source": "P03",
+      "owner": "A13",
+      "logical_name": "commit",
+      "signature": "commit(request: CommitRequest, context: RequestContext) -> Result[CommitReceipt]",
+      "callers": [
+        "P02",
+        "A16"
+      ],
+      "targets": [
+        "I08",
+        "A14",
+        "A04"
+      ],
+      "access": "WORKSPACE_COMMIT_GATED",
+      "guard": "A01 Windows safety gate required; revalidate expected draft+rules/index, pointer commit, refresh after; never use isolated attempt_commit as real save",
+      "failure": "before commit old pointer; uncertain pointer recovery; after commit INDEX_PENDING",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A13.list_committed",
+      "source": "P03",
+      "owner": "A13",
+      "logical_name": "registry",
+      "signature": "list_committed() -> Result[tuple[CommittedWorkspaceEntry,...]]",
+      "callers": [
+        "P02",
+        "A16"
+      ],
+      "targets": [
+        "I08"
+      ],
+      "access": "RO",
+      "guard": "only verified pointer+journal; not drafts/failed autosave",
+      "failure": "recovery required separately",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A13.preview_restore",
+      "source": "P03",
+      "owner": "A13",
+      "logical_name": "recover",
+      "signature": "preview_restore(request: RecoveryRequest, context: RequestContext) -> Result[RestorePreview]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "I08"
+      ],
+      "access": "PREVIEW",
+      "guard": "current draft retained; restore into draft; explicit commit separate",
+      "failure": "stale/invalid backup",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A13.autosave_tick",
+      "source": "P03",
+      "owner": "A13",
+      "logical_name": "autosave",
+      "signature": "autosave_tick(request: RecoveryTick, context: RequestContext) -> Result[AutosaveResult]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "I08"
+      ],
+      "access": "RECOVERY_ONLY",
+      "guard": "separate draft, no grant for commit; existing 5min default/1,3,5,10,15/off; actual disk gate",
+      "failure": "failure leaves dirty and normal revision",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A13.apply_recovery_or_delete",
+      "source": "P03",
+      "owner": "A13",
+      "logical_name": "delete_or_restore",
+      "signature": "apply_recovery_or_delete(preview_id: UUID, context: RequestContext) -> Result[WorkspaceStatus]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "I08",
+        "A14"
+      ],
+      "access": "WORKSPACE_GATED",
+      "guard": "explicit target and effects; leases/journal; originals and outputs untouched; restore draft not committed",
+      "failure": "deny unsafe/locked/stale; no guessed success",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A14.validate",
+      "source": "P03",
+      "owner": "A14",
+      "logical_name": "validate",
+      "signature": "validate(snapshot: WorkspaceSnapshot, context: ValidationContext) -> Result[ValidationReport]",
+      "callers": [
+        "P02",
+        "A13",
+        "A16",
+        "A17"
+      ],
+      "targets": [
+        "D03",
+        "I05",
+        "I08"
+      ],
+      "access": "RO",
+      "guard": "exact bound revisions/ruleset/fingerprint; evidence scope, mandatory unknown blocks as policy; no approval",
+      "failure": "SAVE_BLOCK vs EXPORT_BLOCK distinct",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A14.recheck",
+      "source": "P03",
+      "owner": "A14",
+      "logical_name": "recheck",
+      "signature": "recheck(ref: WorkspaceRef, context: ValidationContext) -> Result[ValidationReport]",
+      "callers": [
+        "P02",
+        "A17"
+      ],
+      "targets": [
+        "D03",
+        "I05",
+        "I08"
+      ],
+      "access": "RO",
+      "guard": "fresh committed snapshot; no stale report reuse",
+      "failure": "stale/unknown blocks output",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A15.list_mods",
+      "source": "P03",
+      "owner": "A15",
+      "logical_name": "mod_list",
+      "signature": "list_mods(query: Query, context: RequestContext) -> Result[Page[ModSummary]]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A04"
+      ],
+      "access": "RO",
+      "guard": "exact source metadata; internal vs observed external state",
+      "failure": "partial metadata, no assumed active",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A15.compare_mods",
+      "source": "P03",
+      "owner": "A15",
+      "logical_name": "diff",
+      "signature": "compare_mods(request: ModComparisonRequest, context: RequestContext) -> Result[ModComparison]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A04",
+        "A08"
+      ],
+      "access": "RO",
+      "guard": "scope/snapshot fingerprints; identical ID alone not collision",
+      "failure": "unknown/effective winner unverified",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A15.plan_order",
+      "source": "P03",
+      "owner": "A15",
+      "logical_name": "order_plan",
+      "signature": "plan_order(request: LoadPlanRequest, context: RequestContext) -> Result[LoadPlan]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A04",
+        "A08"
+      ],
+      "access": "PREVIEW",
+      "guard": "internal plan only; P02 separately invokes A11 if user saves; no A15→A11/16",
+      "failure": "cycle/unknown rules",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A15.external_manager_operation",
+      "source": "P03",
+      "owner": "A15",
+      "logical_name": "external_manager",
+      "signature": "external_manager_operation(request: ExternalManagerRequest, context: RequestContext) -> Result[ExternalManagerReceipt]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [],
+      "access": "HELD_P05",
+      "guard": "no physical external adapter or edge yet; no active dispatch",
+      "failure": "UNSUPPORTED until P05 and A05/WRITE/RIGHTS",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A16.get_composition",
+      "source": "P03",
+      "owner": "A16",
+      "logical_name": "composition",
+      "signature": "get_composition(refs: tuple[WorkspaceRef,...], context: RequestContext) -> Result[Composition]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A13",
+        "A08"
+      ],
+      "access": "RO",
+      "guard": "A13 committed registry only; exact source and revisions",
+      "failure": "stale/missing refs",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A16.preview_composition",
+      "source": "P03",
+      "owner": "A16",
+      "logical_name": "preview_merge",
+      "signature": "preview_composition(request: CompositionRequest, context: RequestContext) -> Result[CompositionPreview]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A13",
+        "A14",
+        "A08"
+      ],
+      "access": "PREVIEW",
+      "guard": "merge/split new Workspace; shared references not duplicates; unsupported stays unknown",
+      "failure": "conflict/rights/validation",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A16.stage_composition",
+      "source": "P03",
+      "owner": "A16",
+      "logical_name": "stage",
+      "signature": "stage_composition(preview_id: UUID, context: RequestContext) -> Result[WorkspaceStatus]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A13",
+        "A14"
+      ],
+      "access": "WORKSPACE_DRAFT",
+      "guard": "A13 controls grant and staging; A16 never writes; no dirty auto-registration",
+      "failure": "stale/approval failure",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A16.prepare_export",
+      "source": "P03",
+      "owner": "A16",
+      "logical_name": "handoff",
+      "signature": "prepare_export(ref: WorkspaceRef, context: RequestContext) -> Result[Composition]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A13",
+        "A14"
+      ],
+      "access": "RO",
+      "guard": "return immutable reference; UI initiates A17 separately; final validation A17",
+      "failure": "export blockers remain",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A17.preview_export",
+      "source": "P03",
+      "owner": "A17",
+      "logical_name": "preview",
+      "signature": "preview_export(request: PackageRequest, context: RequestContext) -> Result[PackagePreview]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A14",
+        "I08",
+        "I09"
+      ],
+      "access": "PREVIEW",
+      "guard": "leased committed snapshot only; destination protected; final validation preview not grant",
+      "failure": "dirty/stale/required unknown blocks",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A17.export_package",
+      "source": "P03",
+      "owner": "A17",
+      "logical_name": "export",
+      "signature": "export_package(preview_id: UUID, context: RequestContext) -> Result[ExportReceipt]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A14",
+        "I08",
+        "I09"
+      ],
+      "access": "OUTPUT_GATED",
+      "guard": "separate approval with destination+snapshot+ruleset+overwrite binding; I09 staging and readback; never install",
+      "failure": "failure old output retained; no A17→A13",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A18.preview_document",
+      "source": "P03",
+      "owner": "A18",
+      "logical_name": "preview",
+      "signature": "preview_document(request: DocumentRequest, context: RequestContext) -> Result[DocumentPreview]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A06"
+      ],
+      "access": "RO",
+      "guard": "A06-derived trusted projection only; format PPTX/XLSX/DOCX/TXT; non-A06 P04 held",
+      "failure": "unsupported dataset/format",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A18.export_document",
+      "source": "P03",
+      "owner": "A18",
+      "logical_name": "render",
+      "signature": "export_document(preview_id: UUID, context: RequestContext) -> Result[DocumentReceipt]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [
+        "A06",
+        "I10"
+      ],
+      "access": "OUTPUT_GATED",
+      "guard": "recheck trusted projection, rights, protected destination, stage/reopen; no game validation bypass",
+      "failure": "failure old output retained",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A18.preview_report_dataset",
+      "source": "P03",
+      "owner": "A18",
+      "logical_name": "report_input",
+      "signature": "preview_report_dataset(ref: ToolResultRef, context: RequestContext) -> Result[DocumentPreview]",
+      "callers": [
+        "P02"
+      ],
+      "targets": [],
+      "access": "HELD_P04",
+      "guard": "trusted producer/transport and actual Save/Report owner not yet approved",
+      "failure": "UNSUPPORTED until P04",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A19.list_errors",
+      "source": "P03",
+      "owner": "A19",
+      "logical_name": "diagnostics",
+      "signature": "list_errors(source_id: UUID | None) -> Result[DiagnosticSnapshot]",
+      "callers": [
+        "P01"
+      ],
+      "targets": [
+        "I12"
+      ],
+      "access": "RO",
+      "guard": "redacted stable cause+target; no secrets",
+      "failure": "memory fallback if store error",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A19.record_task",
+      "source": "P03",
+      "owner": "A19",
+      "logical_name": "record_task",
+      "signature": "record_task(event: TaskEvent, operation: str, source_id: UUID | None, result: Result | None) -> Result[DiagnosticSnapshot]",
+      "callers": [
+        "P01"
+      ],
+      "targets": [
+        "I12"
+      ],
+      "access": "APP_DIAGNOSTIC",
+      "guard": "trusted fixed UI bridge events only; no A14→A19; lifecycle P08",
+      "failure": "diagnostic fail does not change operation result",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "A19.delete_logs",
+      "source": "P03",
+      "owner": "A19",
+      "logical_name": "delete_logs",
+      "signature": "delete_logs(ids: tuple[UUID,...], confirmed: bool) -> Result[DiagnosticSnapshot]",
+      "callers": [
+        "P01"
+      ],
+      "targets": [
+        "I12"
+      ],
+      "access": "APP_DIAGNOSTIC",
+      "guard": "only log rows; unresolved issue state unchanged",
+      "failure": "reject unconfirmed / no resolution by deletion",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "I13.list_tools",
+      "source": "P03",
+      "owner": "I13",
+      "logical_name": "list_tools",
+      "signature": "list_tools(context: RequestContext) -> Result[tuple[ToolDescriptor,...]]",
+      "callers": [],
+      "targets": [],
+      "access": "OFF_BY_DEFAULT",
+      "guard": "adapter-owned session, least privilege, list implemented authorized only",
+      "failure": "denied if OFF",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    },
+    {
+      "key": "I13.invoke",
+      "source": "P03",
+      "owner": "I13",
+      "logical_name": "invoke",
+      "signature": "invoke(request: ToolRequest, context: RequestContext) -> Result",
+      "callers": [],
+      "targets": [],
+      "access": "OFF_BY_DEFAULT",
+      "guard": "fixed dispatch allowlist intersection with actual capability; no A09/10/11 or raw IO; no external write activated; operation-specific targets enumerated only after evidence",
+      "failure": "denied if unknown/unsupported; no fake result",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+      "canonicality": "CANDIDATE"
+    }
+  ],
+  "overlay_operations": [
+    {
+      "key": "A06.read_save",
+      "owner": "A06",
+      "source": "P04",
+      "logical_name": "read_save",
+      "signature": "read_save(intent: SaveSelectionIntent, context: RequestContext, cancelled: CancelCheck) -> Result[SaveSnapshot]",
+      "guard": "trusted local manual intent; A04 only; no I13 exposure",
+      "gate": "A06 technical/RISK-SAVE",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A04.read_save_snapshot",
+      "owner": "A04",
+      "source": "P04",
+      "logical_name": "read_save_snapshot",
+      "signature": "read_save_snapshot(scope: SaveReadScope, cancelled: CancelCheck) -> Result[SaveSnapshot]",
+      "guard": "internal scope created by fixed local dispatcher; separate from refresh/query; no I05 write",
+      "gate": "A06 technical",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A02.inspect_save_manifest",
+      "owner": "A02",
+      "source": "P04",
+      "logical_name": "inspect_save_manifest",
+      "signature": "inspect_save_manifest(scope: SaveReadScope, cancelled: CancelCheck) -> Result[tuple[SaveFileObservation,...]]",
+      "guard": "I02 fixed verified role manifest; no global scan",
+      "gate": "A06 technical",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A03.decode_save_file",
+      "owner": "A03",
+      "source": "P04",
+      "logical_name": "decode_save_file",
+      "signature": "decode_save_file(scope: SaveReadScope, entry: SaveFileObservation, cancelled: CancelCheck) -> Result[tuple[ObservedField,...]]",
+      "guard": "I03 bounded RO; decoder actual field evidence; unknown/unsupported preserved",
+      "gate": "A06 technical",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A06.analyze_report",
+      "owner": "A06",
+      "source": "P04",
+      "logical_name": "analyze_report",
+      "signature": "analyze_report(request: ReportRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[ReportDataset]",
+      "guard": "inputs injected by fixed dispatcher, not user data; report calculation owner; reuse producer metrics",
+      "gate": "per metric/gate",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A06.compare_profiles",
+      "owner": "A06",
+      "source": "P04",
+      "logical_name": "compare_profiles",
+      "signature": "compare_profiles(request: ProfileComparisonRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[ReportDataset]",
+      "guard": ">=2 selected existing observations; one baseline; N-1 per metric; immutable source snapshots",
+      "gate": "A06 technical and RPT17",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A06.evaluate_challenge",
+      "owner": "A06",
+      "source": "P04",
+      "logical_name": "evaluate_challenge",
+      "signature": "evaluate_challenge(request: ChallengeRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[ReportDataset]",
+      "guard": "A11 verified preset input and D03 finite rules; no arbitrary code",
+      "gate": "RPT19–24 actual rule/data",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.get_challenge_preset",
+      "owner": "A11",
+      "source": "P04",
+      "logical_name": "get_preset",
+      "signature": "get_challenge_preset(id: UUID, version: int) -> Result[ChallengePreset]",
+      "guard": "immutable exact version; no active substitution",
+      "gate": "RPT19–26",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.change_challenge_preset",
+      "owner": "A11",
+      "source": "P04",
+      "logical_name": "change_preset",
+      "signature": "change_challenge_preset(intent: PresetChangeRequest, context: RequestContext) -> Result[ChallengePreset]",
+      "guard": "I11 CAS, schema check, protected default clone; no change game",
+      "gate": "RPT22/26",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.preview_preset_exchange",
+      "owner": "A11",
+      "source": "P04",
+      "logical_name": "preview_preset_exchange",
+      "signature": "preview_preset_exchange(intent: PresetExchangeRequest, context: RequestContext) -> Result[PresetExchangePreview]",
+      "guard": "local file selection, version/size/grammar validation; no effect yet",
+      "gate": "RPT26, WRITE and responsibility overlay",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.apply_preset_exchange",
+      "owner": "A11",
+      "source": "P04",
+      "logical_name": "apply_preset_exchange",
+      "signature": "apply_preset_exchange(preview_id: UUID, context: RequestContext) -> Result[PresetExchangeReceipt]",
+      "guard": "explicit user-confirmed app registration or safe preset file write; no Save/Workspace/Mod path; external destination permission pending",
+      "gate": "RPT26/WRITE; held external effect until approved",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A18.preview_report_dataset",
+      "owner": "A18",
+      "source": "P04",
+      "logical_name": "preview_report_dataset",
+      "signature": "preview_report_dataset(request: DocumentRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[DocumentPreview]",
+      "guard": "P03 held input now designed; I12 injects validated immutable input; no A18 direct producer calls",
+      "gate": "transport verification, rendering and rights",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A18.export_document",
+      "owner": "A18",
+      "source": "P04",
+      "logical_name": "render",
+      "signature": "export_document(preview_id: UUID, context: RequestContext) -> Result[DocumentReceipt]",
+      "guard": "same projection fingerprint, exact preview, final auth/overwrite, stage/reopen/publish",
+      "gate": "actual renderer/WRITE/RIGHTS",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A15.compare_external",
+      "owner": "A15",
+      "source": "P05",
+      "logical_name": "compare_external",
+      "signature": "compare_external(request: ExternalCompareRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[ExternalOrderComparison]",
+      "guard": "exact trusted snapshot, profile and source index revision; compare only; use A04/A08",
+      "gate": "P04 trusted transport and actual ID mapping",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A15.map_external",
+      "owner": "A15",
+      "source": "P05",
+      "logical_name": "map_external",
+      "signature": "map_external(snapshot: ManagerSnapshot, expected_index_revision: int) -> Result[tuple[ModIdentityMapping,...]]",
+      "guard": "internal input only; unknown remains unknown",
+      "gate": "IDENTITY/A05",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A15.compare_manager_game",
+      "owner": "A15",
+      "source": "P05",
+      "logical_name": "compatibility",
+      "signature": "compare_manager_game(request: ManagerCompatibilityRequest, inputs: InternalResolvedInputs) -> Result[ManagerGameCompatibility]",
+      "guard": "P04 Save observation optional and read-only, actual game evidence separate",
+      "gate": "A05/A06",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.inspect_manager_environment",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "inspect_environment",
+      "signature": "inspect_manager_environment(intent: ManagerSelectionIntent, context: RequestContext) -> Result[AdapterCapability]",
+      "guard": "I11 restricted inspection only; no process launch",
+      "gate": "OWNER_OVERLAY/actual identification",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.read_manager_snapshot",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "read_manager",
+      "signature": "read_manager_snapshot(environment_ref: UUID, context: RequestContext) -> Result[ManagerSnapshot]",
+      "guard": "version/schema and authorized target verified; no fallback parser",
+      "gate": "OWNER_OVERLAY/READ/A05",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.get_mod_profile",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "get_profile",
+      "signature": "get_mod_profile(profile_id: UUID, revision: int) -> Result[ModProfile]",
+      "guard": "immutable exact app-owned version",
+      "gate": "existing I11 authority",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.change_mod_profile",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "change_profile",
+      "signature": "change_mod_profile(request: ProfileChangeRequest, context: RequestContext) -> Result[ModProfile]",
+      "guard": "CAS, explicit selection; no external apply",
+      "gate": "app storage actual safety",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.preview_profile_exchange",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "profile_exchange",
+      "signature": "preview_profile_exchange(request: ProfileExchangeRequest, context: RequestContext) -> Result[ProfileExchangePreview]",
+      "guard": "separate app-defined typed format; actual export writer scope review",
+      "gate": "OWNER_OVERLAY/WRITE",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.apply_profile_exchange",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "apply_profile_exchange",
+      "signature": "apply_profile_exchange(preview_id: UUID, context: RequestContext) -> Result[ProfileExchangeReceipt]",
+      "guard": "explicit grant; no automatic manager apply",
+      "gate": "OWNER_OVERLAY/WRITE",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.preview_external_apply",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "preview_external",
+      "signature": "preview_external_apply(request: ExternalApplyRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[ExternalApplyPreview]",
+      "guard": "verified comparison, I11 exact serializer preview only",
+      "gate": "OWNER_OVERLAY/A05/WRITE/RIGHTS",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.backup_external",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "backup_external",
+      "signature": "backup_external(preview_id: UUID, context: RequestContext) -> Result[ExternalConfigBackup]",
+      "guard": "authorized local backup only of verified external config; exact re-read, verified restore capability; no external edit",
+      "gate": "OWNER_OVERLAY/WRITE",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.approve_external",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "approve_external",
+      "signature": "approve_external(preview_id: UUID, backup_ref: UUID, context: RequestContext) -> Result[ApprovalStatus]",
+      "guard": "trusted explicit user grant; display impact and rollback scope",
+      "gate": "OWNER_OVERLAY/actual trusted approval",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.apply_external",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "apply_external",
+      "signature": "apply_external(preview_id: UUID, context: RequestContext) -> Result[ExternalApplyReceipt]",
+      "guard": "one-use grant+backup+lease+fresh read+safe target; no actual binding",
+      "gate": "OWNER_OVERLAY/A01/A05/RIGHTS",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.preview_external_restore",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "preview_restore_external",
+      "signature": "preview_external_restore(request: ExternalRestoreRequest, context: RequestContext) -> Result[ExternalApplyPreview]",
+      "guard": "exact backup and current state, restore preview separate",
+      "gate": "OWNER_OVERLAY/WRITE",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.restore_external",
+      "owner": "A11",
+      "source": "P05",
+      "logical_name": "restore_external",
+      "signature": "restore_external(preview_id: UUID, context: RequestContext) -> Result[ExternalApplyReceipt]",
+      "guard": "bound restore authorization, re-read after restore; no overwrite third-party changes",
+      "gate": "OWNER_OVERLAY/WRITE",
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A06.analyze_scope",
+      "owner": "A06",
+      "source": "P06",
+      "logical_name": "analyze_scope",
+      "signature": "analyze_scope(request: AnalysisScopeRequest, context: RequestContext) -> Result[AnalysisProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A09.resolve_analysis_route",
+      "owner": "A09",
+      "source": "P06",
+      "logical_name": "resolve_analysis_route",
+      "signature": "resolve_analysis_route(request: AnalysisRouteRequest, context: RequestContext) -> Result[AnalysisRouteResolution]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A15.analyze_mod_difference",
+      "owner": "A15",
+      "source": "P06",
+      "logical_name": "analyze_mod_difference",
+      "signature": "analyze_mod_difference(request: ModAnalysisRequest, context: RequestContext) -> Result[ModAnalysisProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A08.trace_relation_paths",
+      "owner": "A08",
+      "source": "P06",
+      "logical_name": "trace_relation_paths",
+      "signature": "trace_relation_paths(request: RelationPathRequest, context: RequestContext) -> Result[RelationPathProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A06.evaluate_rule_scope",
+      "owner": "A06",
+      "source": "P06",
+      "logical_name": "evaluate_rule_scope",
+      "signature": "evaluate_rule_scope(request: RuleEvaluationRequest, context: RequestContext) -> Result[RuleEvaluationProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A06.review_technique",
+      "owner": "A06",
+      "source": "P06",
+      "logical_name": "review_technique",
+      "signature": "review_technique(request: TechniqueReviewRequest, context: RequestContext) -> Result[TechniqueReviewProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A06.simulate_combat_step",
+      "owner": "A06",
+      "source": "P06",
+      "logical_name": "simulate_combat_step",
+      "signature": "simulate_combat_step(request: CombatStepRequest, context: RequestContext) -> Result[CombatStepProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A06.compare_battle_metrics",
+      "owner": "A06",
+      "source": "P06",
+      "logical_name": "compare_battle_metrics",
+      "signature": "compare_battle_metrics(request: BattleMetricRequest, context: RequestContext) -> Result[BattleMetricProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A06.analyze_play_history",
+      "owner": "A06",
+      "source": "P06",
+      "logical_name": "analyze_play_history",
+      "signature": "analyze_play_history(request: PlayHistoryRequest, context: RequestContext) -> Result[PlayHistoryProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A19.summarize_measurements",
+      "owner": "A19",
+      "source": "P06",
+      "logical_name": "summarize_measurements",
+      "signature": "summarize_measurements(request: MeasurementRequest, context: RequestContext) -> Result[MeasurementProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A15.propose_advanced_order",
+      "owner": "A15",
+      "source": "P06",
+      "logical_name": "propose_advanced_order",
+      "signature": "propose_advanced_order(request: AdvancedOrderRequest, context: RequestContext) -> Result[AdvancedOrderProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A13.preview_batch_rule",
+      "owner": "A13",
+      "source": "P06",
+      "logical_name": "preview_batch_rule",
+      "signature": "preview_batch_rule(request: BatchRuleRequest, context: RequestContext) -> Result[BatchRuleProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A07.propose_translation_candidates",
+      "owner": "A07",
+      "source": "P06",
+      "logical_name": "propose_translation_candidates",
+      "signature": "propose_translation_candidates(request: TranslationAnalysisRequest, context: RequestContext) -> Result[TranslationAnalysisProjection]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.list_extensions",
+      "owner": "A11",
+      "source": "P07",
+      "logical_name": "list_extensions",
+      "signature": "(context: RequestContext) -> Result[ExtensionSettings]",
+      "guard": "redacted registry; UI local only",
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.change_extension",
+      "owner": "A11",
+      "source": "P07",
+      "logical_name": "change_extension",
+      "signature": "(intent: AddonLifecycleIntent, expected_revision: int) -> Result[ExtensionSettings]",
+      "guard": "CAS; register/update/deactivate/unregister metadata only; no loader Reject INSPECT/CANCEL at A11; process lifecycle is separate held I12 intent.",
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A11.change_extension_visibility",
+      "owner": "A11",
+      "source": "P07",
+      "logical_name": "change_extension_visibility",
+      "signature": "(patch: typed visibility/order delta, expected_revision: int) -> Result[ExtensionSettings]",
+      "guard": "OFF retains entry values; no launch",
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A09.resolve_extension_display",
+      "owner": "A09",
+      "source": "P07",
+      "logical_name": "resolve_extension_display",
+      "signature": "(snapshot: verified display projection, context: NavigationContext) -> Result[display projection]",
+      "guard": "pure; no I11 or execution; no new route/menu",
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "I12 candidate.inspect_target",
+      "owner": "I12 candidate",
+      "source": "P07",
+      "logical_name": "inspect_target",
+      "signature": "(intent: host-owned typed inspection) -> Result[AddonInspection]",
+      "guard": "bounded static metadata; no code load; ownership overlay and adapter review",
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "I12 candidate.prepare_launch",
+      "owner": "I12 candidate",
+      "source": "P07",
+      "logical_name": "prepare_launch",
+      "signature": "(intent: AddonInvocationIntent, inspection_ref: opaque host ref) -> Result[launch preview]",
+      "guard": "verified exact target+rights+isolation; explicit fresh UI confirmation",
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "I12 candidate.start_session",
+      "owner": "I12 candidate",
+      "source": "P07",
+      "logical_name": "start_session",
+      "signature": "(bound_launch_ref: opaque host ref) -> Result[AddonSessionRef]",
+      "guard": "one-use verified launch grant; process isolation proven; no in-process import",
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "I12 candidate.receive_request",
+      "owner": "I12 candidate",
+      "source": "P07",
+      "logical_name": "receive_request",
+      "signature": "(session: AddonSessionRef, request: AddonHostRequest) -> Result[AddonHostResponse]",
+      "guard": "fixed bounded request queue; default deny; cannot invoke services directly",
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "I12 candidate.cancel_or_revoke",
+      "owner": "I12 candidate",
+      "source": "P07",
+      "logical_name": "cancel_or_revoke",
+      "signature": "(session: AddonSessionRef, intent: host-owned revocation) -> Result[AddonReceipt]",
+      "guard": "reject new requests; effect owner determines terminal state; terminate contained worker only",
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "I12 candidate.collect_receipt",
+      "owner": "I12 candidate",
+      "source": "P07",
+      "logical_name": "collect_receipt",
+      "signature": "(session: AddonSessionRef) -> Result[AddonReceipt]",
+      "guard": "actual effect receipts distinct from process status",
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A19.record_extension_diagnostic",
+      "owner": "A19",
+      "source": "P07",
+      "logical_name": "record_extension_diagnostic",
+      "signature": "(projection: AddonIssueProjection) -> Result[diagnostic ref]",
+      "guard": "existing trusted diagnostics flow, no launch/permission authority; P08",
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A19.snapshot",
+      "owner": "A19",
+      "source": "P08",
+      "logical_name": "snapshot",
+      "signature": "DiagnosticQuery -> Result[DiagnosticSummary]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A19.list_errors",
+      "owner": "A19",
+      "source": "P08",
+      "logical_name": "list_errors",
+      "signature": "DiagnosticQuery -> Result[IssuePage]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A19.record_task",
+      "owner": "A19",
+      "source": "P08",
+      "logical_name": "record_task",
+      "signature": "trusted TaskEvent + owner receipt -> Result[DiagnosticSnapshot]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A19.reconcile_issue",
+      "owner": "A19",
+      "source": "P08",
+      "logical_name": "reconcile_issue",
+      "signature": "trusted IssueRecheckReceipt -> Result[IssueRecord]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A19.query_logs",
+      "owner": "A19",
+      "source": "P08",
+      "logical_name": "query_logs",
+      "signature": "DiagnosticLogQuery -> Result[Page]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A19.delete_logs",
+      "owner": "A19",
+      "source": "P08",
+      "logical_name": "delete_logs",
+      "signature": "confirmed log IDs -> Result[DiagnosticSnapshot]",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A19.prepare_log_export",
+      "owner": "A19",
+      "source": "P08",
+      "logical_name": "prepare_log_export",
+      "signature": "DiagnosticExportIntent -> preview only; actual writer ownership open",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A09.resolve_issue_target",
+      "owner": "A09",
+      "source": "P08",
+      "logical_name": "resolve_issue_target",
+      "signature": "IssueNavigationIntent -> RouteResolution",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A15.analyze_issue",
+      "owner": "A15",
+      "source": "P08",
+      "logical_name": "analyze_issue",
+      "signature": "exact issue + scope -> ResolutionCandidate[] (P06 reuse)",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A13.preview_resolution",
+      "owner": "A13",
+      "source": "P08",
+      "logical_name": "preview_resolution",
+      "signature": "candidate + exact workspace -> ChangePreview (P03/P06 reuse)",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A14.recheck_validation",
+      "owner": "A14",
+      "source": "P08",
+      "logical_name": "recheck_validation",
+      "signature": "exact workspace + rule scope -> existing ValidationReport",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    },
+    {
+      "key": "A13/A17/P05.apply_or_export",
+      "owner": "A13/A17/P05",
+      "source": "P08",
+      "logical_name": "apply_or_export",
+      "signature": "existing owner-specific approved plan only; no generic effect endpoint",
+      "guard": null,
+      "gate": null,
+      "execution": "NOT_RUN",
+      "binding": "UNBOUND_DESIGN_ONLY"
+    }
+  ],
+  "duplicate_keys": [
+    {
+      "key": "A18.export_document",
+      "rows": [
+        {
+          "key": "A18.export_document",
+          "source": "P03",
+          "owner": "A18",
+          "logical_name": "render",
+          "signature": "export_document(preview_id: UUID, context: RequestContext) -> Result[DocumentReceipt]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [
+            "A06",
+            "I10"
+          ],
+          "access": "OUTPUT_GATED",
+          "guard": "recheck trusted projection, rights, protected destination, stage/reopen; no game validation bypass",
+          "failure": "failure old output retained",
+          "execution": "NOT_RUN",
+          "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+          "canonicality": "CANDIDATE"
+        },
+        {
+          "key": "A18.export_document",
+          "owner": "A18",
+          "source": "P04",
+          "logical_name": "render",
+          "signature": "export_document(preview_id: UUID, context: RequestContext) -> Result[DocumentReceipt]",
+          "guard": "same projection fingerprint, exact preview, final auth/overwrite, stage/reopen/publish",
+          "gate": "actual renderer/WRITE/RIGHTS",
+          "execution": "NOT_RUN",
+          "binding": "UNBOUND_DESIGN_ONLY"
+        }
+      ],
+      "disposition": "REVIEW_EXPLICIT_PRECEDENCE_NOT_PARALLEL_RUNTIME_ENDPOINTS"
+    },
+    {
+      "key": "A18.preview_report_dataset",
+      "rows": [
+        {
+          "key": "A18.preview_report_dataset",
+          "source": "P03",
+          "owner": "A18",
+          "logical_name": "report_input",
+          "signature": "preview_report_dataset(ref: ToolResultRef, context: RequestContext) -> Result[DocumentPreview]",
+          "callers": [
+            "P02"
+          ],
+          "targets": [],
+          "access": "HELD_P04",
+          "guard": "trusted producer/transport and actual Save/Report owner not yet approved",
+          "failure": "UNSUPPORTED until P04",
+          "execution": "NOT_RUN",
+          "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+          "canonicality": "CANDIDATE"
+        },
+        {
+          "key": "A18.preview_report_dataset",
+          "owner": "A18",
+          "source": "P04",
+          "logical_name": "preview_report_dataset",
+          "signature": "preview_report_dataset(request: DocumentRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[DocumentPreview]",
+          "guard": "P03 held input now designed; I12 injects validated immutable input; no A18 direct producer calls",
+          "gate": "transport verification, rendering and rights",
+          "execution": "NOT_RUN",
+          "binding": "UNBOUND_DESIGN_ONLY"
+        }
+      ],
+      "disposition": "REVIEW_EXPLICIT_PRECEDENCE_NOT_PARALLEL_RUNTIME_ENDPOINTS"
+    },
+    {
+      "key": "A19.list_errors",
+      "rows": [
+        {
+          "key": "A19.list_errors",
+          "source": "P03",
+          "owner": "A19",
+          "logical_name": "diagnostics",
+          "signature": "list_errors(source_id: UUID | None) -> Result[DiagnosticSnapshot]",
+          "callers": [
+            "P01"
+          ],
+          "targets": [
+            "I12"
+          ],
+          "access": "RO",
+          "guard": "redacted stable cause+target; no secrets",
+          "failure": "memory fallback if store error",
+          "execution": "NOT_RUN",
+          "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+          "canonicality": "CANDIDATE"
+        },
+        {
+          "key": "A19.list_errors",
+          "owner": "A19",
+          "source": "P08",
+          "logical_name": "list_errors",
+          "signature": "DiagnosticQuery -> Result[IssuePage]",
+          "guard": null,
+          "gate": null,
+          "execution": "NOT_RUN",
+          "binding": "UNBOUND_DESIGN_ONLY"
+        }
+      ],
+      "disposition": "REVIEW_EXPLICIT_PRECEDENCE_NOT_PARALLEL_RUNTIME_ENDPOINTS"
+    },
+    {
+      "key": "A19.record_task",
+      "rows": [
+        {
+          "key": "A19.record_task",
+          "source": "P03",
+          "owner": "A19",
+          "logical_name": "record_task",
+          "signature": "record_task(event: TaskEvent, operation: str, source_id: UUID | None, result: Result | None) -> Result[DiagnosticSnapshot]",
+          "callers": [
+            "P01"
+          ],
+          "targets": [
+            "I12"
+          ],
+          "access": "APP_DIAGNOSTIC",
+          "guard": "trusted fixed UI bridge events only; no A14→A19; lifecycle P08",
+          "failure": "diagnostic fail does not change operation result",
+          "execution": "NOT_RUN",
+          "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+          "canonicality": "CANDIDATE"
+        },
+        {
+          "key": "A19.record_task",
+          "owner": "A19",
+          "source": "P08",
+          "logical_name": "record_task",
+          "signature": "trusted TaskEvent + owner receipt -> Result[DiagnosticSnapshot]",
+          "guard": null,
+          "gate": null,
+          "execution": "NOT_RUN",
+          "binding": "UNBOUND_DESIGN_ONLY"
+        }
+      ],
+      "disposition": "REVIEW_EXPLICIT_PRECEDENCE_NOT_PARALLEL_RUNTIME_ENDPOINTS"
+    },
+    {
+      "key": "A19.delete_logs",
+      "rows": [
+        {
+          "key": "A19.delete_logs",
+          "source": "P03",
+          "owner": "A19",
+          "logical_name": "delete_logs",
+          "signature": "delete_logs(ids: tuple[UUID,...], confirmed: bool) -> Result[DiagnosticSnapshot]",
+          "callers": [
+            "P01"
+          ],
+          "targets": [
+            "I12"
+          ],
+          "access": "APP_DIAGNOSTIC",
+          "guard": "only log rows; unresolved issue state unchanged",
+          "failure": "reject unconfirmed / no resolution by deletion",
+          "execution": "NOT_RUN",
+          "binding": "UNBOUND_OR_EXISTING_V1_ONLY",
+          "canonicality": "CANDIDATE"
+        },
+        {
+          "key": "A19.delete_logs",
+          "owner": "A19",
+          "source": "P08",
+          "logical_name": "delete_logs",
+          "signature": "confirmed log IDs -> Result[DiagnosticSnapshot]",
+          "guard": null,
+          "gate": null,
+          "execution": "NOT_RUN",
+          "binding": "UNBOUND_DESIGN_ONLY"
+        }
+      ],
+      "disposition": "REVIEW_EXPLICIT_PRECEDENCE_NOT_PARALLEL_RUNTIME_ENDPOINTS"
+    }
+  ],
+  "precedence": [
+    {
+      "keys": [
+        "A18.preview_report_dataset",
+        "A18.export_document"
+      ],
+      "rule": "P04 preview_report_dataset(DocumentRequest, InternalResolvedInputs, RequestContext) candidate supersedes P03 reserved ToolResultRef-only input for report. Existing A06 direct preview_document remains. Single A18 export_document(preview_id,context), not second writer. P04 trust and rendering gates, no activation."
+    },
+    {
+      "keys": [
+        "A15.external_manager_operation"
+      ],
+      "rule": "Generic P03 reservation remains held; use P05 A15 compare/map/compatibility and separate A11 restricted adapter candidate; actual I11 owner approval unresolved."
+    },
+    {
+      "keys": [
+        "A19.list_errors",
+        "A19.record_task",
+        "A19.delete_logs",
+        "A19.snapshot"
+      ],
+      "rule": "Preserve existing V1 signatures; P08 typed query, immutable snapshot/IssuePage and trusted receipt envelope are additive candidate adapter semantics. Do not overload by implicit runtime coercion. A19.record_extension_diagnostic is projection through same P01 fixed bridge, not separate arbitrary writer. Log export preview only; actual writer owner held."
+    },
+    {
+      "keys": [
+        "A09.resolve_record",
+        "A09.resolve_menu",
+        "A09.resolve_analysis_route",
+        "A09.resolve_issue_target"
+      ],
+      "rule": "Existing menu/record functions stay compatible. P09 NavigationIntent/RouteResolution is shared target schema; analysis/issue routes are typed wrappers invoking same pure resolution policy, no separate store or authority."
+    },
+    {
+      "keys": [
+        "A13.preview_edit",
+        "A13.preview_batch_rule",
+        "A13.preview_resolution",
+        "A14.recheck",
+        "A14.recheck_validation"
+      ],
+      "rule": "Batch/issue-specific preview are typed wrappers over A13 preview/approve/apply and existing A14 recheck contracts; no second writer, no direct A14→A19. A13/A17/P05 apply_or_export is a flow label, not a generic API."
+    },
+    {
+      "keys": [
+        "A11.get_challenge_preset",
+        "A11.change_challenge_preset",
+        "A11.get_mod_profile",
+        "A11.change_mod_profile",
+        "A11.list_extensions",
+        "A11.change_extension"
+      ],
+      "rule": "Typed app-owned collections only, separate kind-specific revisions and validation. P04/P05 external exchange and P07 execution not inherited from A11 app ownership."
+    },
+    {
+      "keys": [
+        "I12 candidate.inspect_target",
+        "I12 candidate.prepare_launch",
+        "I12 candidate.start_session",
+        "I12 candidate.receive_request",
+        "I12 candidate.cancel_or_revoke",
+        "I12 candidate.collect_receipt"
+      ],
+      "rule": "I12 launcher/broker candidate not assigned active graph edge; no actual enum/handler, no I13 substitute."
+    }
+  ],
+  "base_dtos": [
+    {
+      "name": "RecordRef",
+      "existing_contract": {
+        "name": "RecordRef",
+        "fields": "entity_type, record_id, data_id, source, source_id, source_mod_id?, record_revision?",
+        "guard": "exact identity; no DataID-only selection",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/models/identity.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "c5fd3908bddaacb6705f3c784aa35ce9de4f57a6",
+        "fields": "entity_type str; record_id UUID; data_id str; source SourceType; source_id UUID; source_mod_id str|None; record_revision int|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "SourceRef",
+      "existing_contract": {
+        "name": "SourceRef",
+        "fields": "source_id, source_type, root_ref, mod_id?, source_revision, status",
+        "guard": "Save separate; no arbitrary path",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/models/identity.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "c5fd3908bddaacb6705f3c784aa35ce9de4f57a6",
+        "fields": "source_id UUID; source_type SourceType; root_ref UUID; source_revision int; status SourceStatus; mod_id str|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "FileRef",
+      "existing_contract": {
+        "name": "FileRef",
+        "fields": "source_id, path, absolute_path?, file_type, source, exists?, read_status, fingerprint?",
+        "guard": "external redaction; unknown distinct",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/models/file_ref.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "55e9d12b42bfcef699a7107f68d2455614fd7c8f",
+        "fields": "path str; absolute_path str|None internal only; file_type FileType; source SourceType; exists bool|None; source_id UUID|None legacy; read_status ReadStatus|None; fingerprint Fingerprint|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "Evidence",
+      "existing_contract": {
+        "name": "Evidence",
+        "fields": "source_id, file_ref, span, raw_value, evidence_type, verification, parser_version?, confidence?",
+        "guard": "direct vs inferred; not approval",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/models/evidence.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7104ad918bef508c61483cde4983acd520a2f0aa",
+        "fields": "source_id UUID; file_ref FileRef; span str; raw_value Any; evidence_type EvidenceType; verification Verification; parser_version str|None; confidence float|None; fingerprint Fingerprint|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "Query",
+      "existing_contract": {
+        "name": "Query",
+        "fields": "scope, source_filter?, text?, filters, sort, page_request, language",
+        "guard": "unspecified != empty; scope check",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/query.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "89d0a83232a1b3f43e0dc7ebb73f70e089f31851",
+        "fields": "scope str; language str; source_filter tuple[UUID,...]|None; text str|None; filters Mapping; sort tuple[str,...]; page_request PageRequest|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "Page",
+      "existing_contract": {
+        "name": "Page",
+        "fields": "items, total?, next_cursor?, index_revision",
+        "guard": "stable sort and stale cursor",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/query.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "89d0a83232a1b3f43e0dc7ebb73f70e089f31851",
+        "fields": "items tuple[T,...]; index_revision int; total int|None; next_cursor PageCursor|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "Result<T>",
+      "existing_contract": {
+        "name": "Result<T>",
+        "fields": "status, data?, warnings, errors, evidence, verification, revision?, operation_id?",
+        "guard": "OK/PARTIAL/ERROR/CANCELLED; verification independent",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "ddef69b6704097edc4fdc7a8ae5e0794d22dd51e",
+        "fields": "status ResultStatus; data T|None; warnings/errors tuple[ErrorInfo,...]; evidence tuple[Evidence,...]; verification Verification; revision RevisionContext|None; operation_id UUID|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "RevisionContext",
+      "existing_contract": {
+        "name": "RevisionContext",
+        "fields": "source_revision?, index_revision?, record_revision?, workspace_revision?",
+        "guard": "do not substitute revisions",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/models/identity.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "c5fd3908bddaacb6705f3c784aa35ce9de4f57a6",
+        "fields": "source/index/record/workspace_revision int|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "ChangePreview",
+      "existing_contract": {
+        "name": "ChangePreview",
+        "fields": "preview_id, workspace_id, base_revision, changes, conflicts, validation, approval_scope",
+        "guard": "preview is not approval",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/context.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7498e10d11e78194b2eac92a994b258b587d425d",
+        "fields": "preview_id UUID; workspace_id UUID; base_revision int; changes/conflicts tuple; validation Verification; approval_scope str; existing A13 specialized preview not silently replaced"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "NavigationContext",
+      "existing_contract": {
+        "name": "NavigationContext",
+        "fields": "origin_route, selected_ref?, query/filter/sort/scroll, workspace/build_ref?",
+        "guard": "UI context only",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/context.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7498e10d11e78194b2eac92a994b258b587d425d",
+        "fields": "origin_route str; selected_ref RecordRef|None; query str|None; filters Mapping; sort tuple; scroll int; workspace_ref/build_ref UUID|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "TaskRef",
+      "existing_contract": {
+        "name": "TaskRef",
+        "fields": "operation_id, state, generation, revision_context",
+        "guard": "task state != result status",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "074b1017f1118e2eef8f08717854d01ce8f89fd4",
+        "fields": "operation_id UUID; state TaskState; generation int; revision_context RevisionContext"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "RequestContext",
+      "existing_contract": {
+        "name": "RequestContext",
+        "fields": "caller, capability, scope, operation_id",
+        "guard": "trusted adapter/bootstrap; no caller authority",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/context.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7498e10d11e78194b2eac92a994b258b587d425d",
+        "fields": "caller str; capability str; scope str; operation_id UUID; session_id UUID|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "TaskEvent",
+      "existing_contract": {
+        "name": "TaskEvent",
+        "fields": "sequence, state, progress?, message_key, result_ref?",
+        "guard": "result delivery, not reverse business call",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "074b1017f1118e2eef8f08717854d01ce8f89fd4",
+        "fields": "task TaskRef; sequence int; message_key str; progress float|None; result_ref UUID|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "ErrorInfo",
+      "existing_contract": {
+        "name": "ErrorInfo",
+        "fields": "code, category, severity, message_key, safe_context, source_ref?, file_ref?, record_ref?, revision?, operation_id?, retryable, cause_ref?",
+        "guard": "redacted diagnostics",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7d5b1f7def840aa848c65053ba5773a945a2697a",
+        "fields": "code ErrorCode; category ErrorCategory; severity Severity; message_key str; safe_context Mapping; source_ref/file_ref/record_ref optional; revision/operation_id optional; retryable bool; cause_ref UUID|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    },
+    {
+      "name": "ApprovalRef",
+      "existing_contract": {
+        "name": "ApprovalRef",
+        "fields": "purpose, caller/session, target, expected revision, plan hash, destination where applicable, operation",
+        "guard": "candidate binding; final recheck/replay prevention",
+        "status": "EXISTING_LOGICAL_CONTRACT_OR_DETAIL_CANDIDATE_NOT_PHYSICAL_SIGNATURE"
+      },
+      "observed": {
+        "path": "src/dd_viewer/shared/contracts/context.py",
+        "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+        "blob": "7498e10d11e78194b2eac92a994b258b587d425d",
+        "fields": "token str secret; purpose str; operation_id UUID; target_id UUID; expected_revision int; plan_fingerprint Fingerprint; request_context RequestContext; destination_fingerprint Fingerprint|None; overwrite_scope str|None"
+      },
+      "v2_policy": "preserve exact existing Python contract; additive adapter/typed request only; no breaking rename, no fake default evidence"
+    }
+  ],
+  "prior_dto_proposals": [
+    {
+      "name": "SourceDiscoveryRequest",
+      "fields": "manual_paths tuple[Path,...]; steam_roots tuple[Path,...]; local_containers tuple[Path,...]",
+      "owner": "A01",
+      "guard": "local-only; not external DTO",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "SourceChangeRequest",
+      "fields": "source_id UUID; expected_source_revision int; expected_registry_revision int; candidate_token UUID|None; action relocate|unregister; confirmation_ref UUID",
+      "owner": "A01",
+      "guard": "no same-id rebind until separately verified",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "IndexRefreshReceipt",
+      "fields": "source_id UUID; generation int; previous_index_revision int; published_index_revision int|None; coverage str; pending bool; reason ErrorInfo|None",
+      "owner": "A04",
+      "guard": "publish only complete authorized snapshot; never claim failed publish",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DomainProjectionRequest",
+      "fields": "ref RecordRef; expected_index_revision int; language str; reference_language str|None; projection_kind str; section tuple[str,...]",
+      "owner": "A06",
+      "guard": "scope/operation support gate and record revision required",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DomainProjection",
+      "fields": "ref RecordRef; revision RevisionContext; sections tuple[ProjectionSection,...]; support tuple[SupportDecision,...]; evidence tuple[Evidence,...]",
+      "owner": "A06",
+      "guard": "unknown field remains raw; no calculated unsupported value",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ProjectionSection",
+      "fields": "key str; records tuple[RecordSnapshot,...]; evidence tuple[Evidence,...]; coverage str; status str",
+      "owner": "A06",
+      "guard": "read-only; no direct edit authority",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ResourceRequest",
+      "fields": "owner RecordRef; files tuple[FileRef,...]; expected_index_revision int; action str|None; skin str|None; role str; preview_only bool",
+      "owner": "A12",
+      "guard": "exact resource refs, rights and supported format",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "FavoriteChange",
+      "fields": "target FavoriteTarget|Pin; action add|remove|pin|unpin",
+      "owner": "A10",
+      "guard": "no source writes",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "UserCollectionChange",
+      "fields": "kind str; collection_id UUID; expected_revision int; payload typed collection change; action str",
+      "owner": "A11",
+      "guard": "type allowlist, no generic arbitrary path",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "UserCollectionSnapshot",
+      "fields": "kind str; collection_id UUID; revision int; items tuple[typed collection item,...]; fingerprint Fingerprint",
+      "owner": "A11",
+      "guard": "app data authority not game authority",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "AcquisitionRequest",
+      "fields": "workspace_id UUID; source_files tuple[FileRef,...]; target_relpaths tuple[str,...]; expected_base WorkspaceRef|None; expected_generation int; conflict_policy skip|explicit_replace",
+      "owner": "A13",
+      "guard": "explicit trusted source authority",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "EditIntent",
+      "fields": "workspace_id UUID; expected_base WorkspaceRef|None; expected_generation int; draft_fingerprint Fingerprint; edits tuple[TokenEdit|verified typed edit,...]; owner_ref RecordRef|None",
+      "owner": "A13",
+      "guard": "typed operation allowlist; unknown preserved",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ApprovalStatus",
+      "fields": "preview_id UUID; state pending|issued|denied|stale; reason ErrorInfo|None",
+      "owner": "A13",
+      "guard": "never expose opaque grant; DTO alone not authorization",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "CommitRequest",
+      "fields": "workspace_id UUID; expected_base WorkspaceRef|None; expected_generation int; draft_fingerprint Fingerprint; expected_index_revision int; ruleset_version str",
+      "owner": "A13",
+      "guard": "trusted local confirmation, no approval from caller fields",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "CommittedWorkspaceEntry",
+      "fields": "ref WorkspaceRef; manifest_fingerprint Fingerprint; transaction_id UUID; journal_state str",
+      "owner": "A13/I08",
+      "guard": "verified current pointer/journal only",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "RecoveryRequest",
+      "fields": "workspace_id UUID; expected_base WorkspaceRef|None; draft_fingerprint Fingerprint; recovery_id UUID|None; backup_ref WorkspaceRef|None; action restore|delete",
+      "owner": "A13",
+      "guard": "exactly one source for restore; explicit confirmation",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "RecoveryTick",
+      "fields": "workspace_id UUID; expected_generation int; monotonic_now float; created_at datetime; policy AutosavePolicy",
+      "owner": "A13",
+      "guard": "trusted local scheduler, not unattended edit/apply",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "TranslationChangeRequest",
+      "fields": "entry_ref LocalizationEntryRef; proposed_text str; expected_workspace WorkspaceRef|None; expected_generation int; protected_token_fingerprint Fingerprint; reference_versions tuple[str,...]",
+      "owner": "A07/A13",
+      "guard": "exact occurrence and verified hash mapping only",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "LocalizationEntryRef",
+      "fields": "source_id UUID; file_ref FileRef; language str; raw_key str|None; hash_value str|None; occurrence int; string_index int|None; entry_fingerprint Fingerprint; format_version str",
+      "owner": "A07",
+      "guard": "at least verified key or raw hash; index position not identity",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ModSummary",
+      "fields": "source_ref SourceRef; metadata Mapping[str, typed observed value]; observation_status str; evidence tuple[Evidence,...]",
+      "owner": "A15",
+      "guard": "no actual activation inferred",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ModComparisonRequest",
+      "fields": "left/right tuple[SourceRef,...]; expected_index_revision int; selected_types tuple[str,...]; profile_ref UUID|None",
+      "owner": "A15",
+      "guard": "independent snapshot/order context",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ModComparison",
+      "fields": "scope_fingerprint Fingerprint; revision RevisionContext; changes tuple[DiffEntry,...]; evidence tuple[Evidence,...]; completeness str",
+      "owner": "A15",
+      "guard": "same-ID candidate, no override winner without proof",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DiffEntry",
+      "fields": "left_ref RecordRef|FileRef|None; right_ref RecordRef|FileRef|None; kind str; evidence tuple[Evidence,...]; support_status str",
+      "owner": "A15",
+      "guard": "absent not automatically removed in partial coverage",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "LoadPlanRequest",
+      "fields": "profile_id UUID; expected_profile_revision int; candidate_sources tuple[SourceRef,...]; constraints tuple[typed constraint,...]",
+      "owner": "A15",
+      "guard": "internal plan only",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "LoadPlan",
+      "fields": "profile_id UUID; revision int; ordered_sources tuple[SourceRef,...]; unresolved tuple[str,...]; evidence tuple[Evidence,...]",
+      "owner": "A15",
+      "guard": "configured order != observed game order",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "CompositionRequest",
+      "fields": "input_refs tuple[WorkspaceRef,...]; target_workspace_id UUID|None; selections tuple[typed included refs,...]; operation compose|merge|split|patch",
+      "owner": "A16",
+      "guard": "merge/split new Workspace; all inputs committed",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "Composition",
+      "fields": "input_refs tuple[WorkspaceRef,...]; selected_members tuple[RecordRef|FileRef,...]; scope_fingerprint Fingerprint; validation ValidationReport|None",
+      "owner": "A16",
+      "guard": "immutable read projection not writer",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "CompositionPreview",
+      "fields": "preview_id UUID; composition Composition; change_preview ChangePreview|None; missing_dependencies tuple[typed issue,...]",
+      "owner": "A16",
+      "guard": "A13 owns approval and edit",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "PackageRequest",
+      "fields": "workspace_ref WorkspaceRef; manifest_fingerprint Fingerprint; destination_ref UUID; template_or_format_version str; expected_index_revision int; ruleset_version str",
+      "owner": "A17",
+      "guard": "local authorized destination; no install path",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "PackagePreview",
+      "fields": "preview_id UUID; request_fingerprint Fingerprint; validation ValidationReport; conflicts tuple[typed conflict,...]; destination_fingerprint Fingerprint",
+      "owner": "A17",
+      "guard": "preview no authority",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExportReceipt",
+      "fields": "operation_id UUID; workspace_ref WorkspaceRef; manifest_fingerprint Fingerprint; output_ref UUID|None; output_fingerprint Fingerprint|None; outcome str; game_recognition str",
+      "owner": "A17",
+      "guard": "actual game recognition independent",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DocumentProjection",
+      "fields": "producer A06; ref RecordRef; revision RevisionContext; content tuple[ProjectionSection,...]; fingerprint Fingerprint; evidence tuple[Evidence,...]",
+      "owner": "A06",
+      "guard": "internal trusted result; mutable UI input untrusted",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DocumentPreview",
+      "fields": "preview_id UUID; request_fingerprint Fingerprint; format str; destination_fingerprint Fingerprint; warnings tuple[ErrorInfo,...]",
+      "owner": "A18",
+      "guard": "format support and exact template revision",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DocumentReceipt",
+      "fields": "operation_id UUID; input_fingerprint Fingerprint; format str; output_ref UUID|None; output_fingerprint Fingerprint|None; reopened bool; outcome str",
+      "owner": "A18",
+      "guard": "no game output claim",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "SearchSuggestion",
+      "fields": "ref RecordRef; label str; match_field str",
+      "owner": "A05",
+      "guard": "authorized scope exact ref",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalManagerRequest",
+      "fields": "profile_ref UUID; operation str; expected_snapshot_fingerprint Fingerprint; proposed_plan LoadPlan|None",
+      "owner": "P05 held",
+      "guard": "shape reservation only, no direct writer",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExternalManagerReceipt",
+      "fields": "operation_id UUID; before/after_fingerprint Fingerprint|None; outcome str; readback_verified bool",
+      "owner": "P05 held",
+      "guard": "no runtime binding before adapter review",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ToolRequest",
+      "fields": "tool_id str; args validated typed operation payload; session_id UUID",
+      "owner": "I13",
+      "guard": "adapter derives authority, not supplied permission",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ToolDescriptor",
+      "fields": "tool_id str; capability str; input_schema str; description_key str",
+      "owner": "I13",
+      "guard": "registered implemented permitted subset only",
+      "status": "PROPOSED_TYPED_PORT_SHAPE_NOT_IMPLEMENTED"
+    }
+  ],
+  "prior_variants": [
+    {
+      "field": "ProjectionSection",
+      "shape": "key fixed by supported domain; records tuple[RecordSnapshot]; coverage and status explicit",
+      "gate": "V2 P09 screen field bindings remain",
+      "status": "BOUNDARY_DESIGN_ONLY"
+    },
+    {
+      "field": "EditIntent.edits",
+      "shape": "discriminated union existing TokenEdit plus separately verified typed edit descriptors {field_id, path/ref, before_fingerprint, typed value, unit, schema_version}; unknown kind reject",
+      "gate": "only TokenEdit proven in current slice; batch/creation actual schema gate",
+      "status": "BOUNDARY_DESIGN_ONLY"
+    },
+    {
+      "field": "UserCollectionChange.payload",
+      "shape": "per-kind typed union for existing preferences, registered relations, build/comic, approved translation resource and internal load plan; opaque generic dict rejected",
+      "gate": "detailed existing library schemas must preserve V1",
+      "status": "BOUNDARY_DESIGN_ONLY"
+    },
+    {
+      "field": "LoadPlanRequest.constraints",
+      "shape": "ordered pair of exact SourceRef plus constraint kind and evidence; unverified constraints advisory",
+      "gate": "actual load order P05/A05 technical",
+      "status": "BOUNDARY_DESIGN_ONLY"
+    },
+    {
+      "field": "CompositionRequest.selections",
+      "shape": "exact WorkspaceRef plus member FileRef/RecordRef, operation include/exclude/replace explicit; unknown support denied",
+      "gate": "no raw arbitrary path",
+      "status": "BOUNDARY_DESIGN_ONLY"
+    },
+    {
+      "field": "CompositionPreview.missing_dependencies",
+      "shape": "RelatedItem or ErrorInfo with exact target and support; no new relation proof",
+      "gate": "A08 relation policy",
+      "status": "BOUNDARY_DESIGN_ONLY"
+    },
+    {
+      "field": "PackagePreview.conflicts",
+      "shape": "destination-relative path, prior fingerprint, proposed fingerprint, collision reason and explicit overwrite decision",
+      "gate": "A17 output gate",
+      "status": "BOUNDARY_DESIGN_ONLY"
+    },
+    {
+      "field": "ToolRequest.args",
+      "shape": "per approved tool operation immutable typed DTO; strict allowlist rejects unknown fields, paths, capabilities; adapter creates RequestContext",
+      "gate": "I13 OFF; public transport not approved",
+      "status": "BOUNDARY_DESIGN_ONLY"
+    },
+    {
+      "field": "DocumentRequest",
+      "shape": "A06 exact producer request+dataset ref/fingerprint; format, language, template id/revision, selection fields, destination ref; no raw payload",
+      "gate": "P04 non-A06 trust blocked; output actual renderer gate",
+      "status": "BOUNDARY_DESIGN_ONLY"
+    },
+    {
+      "field": "SupportDecision",
+      "shape": "operation, exact target and version, support state, verification, evidence, required gate; no enum promotion",
+      "gate": "actual support verified separately",
+      "status": "BOUNDARY_DESIGN_ONLY"
+    },
+    {
+      "field": "ResourceSet/DomainLayout",
+      "shape": "observed file refs, role, element id, coordinate/size units if supported, separate view transform, support/evidence",
+      "gate": "actual media types/game rules unverified",
+      "status": "BOUNDARY_DESIGN_ONLY"
+    }
+  ],
+  "nested_candidates": [
+    {
+      "name": "ProjectionSection",
+      "fields": [
+        {
+          "name": "key",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "records",
+          "type": "tuple[RecordSnapshot,...]",
+          "nullable": false
+        },
+        {
+          "name": "evidence",
+          "type": "tuple[Evidence,...]",
+          "nullable": false
+        },
+        {
+          "name": "coverage",
+          "type": "Coverage",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "existing support/result projection",
+          "nullable": false
+        }
+      ],
+      "invariants": "key must be registered supported domain section; empty complete vs partial distinct; evidence immutable",
+      "negative": "unknown section; partial interpreted as empty",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "VerifiedTypedEdit",
+      "fields": [
+        {
+          "name": "field_id",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "target",
+          "type": "RecordRef|FileRef",
+          "nullable": false
+        },
+        {
+          "name": "field_path",
+          "type": "tuple[str|int,...]",
+          "nullable": false
+        },
+        {
+          "name": "before_fingerprint",
+          "type": "Fingerprint",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "type": "TypedFieldValue",
+          "nullable": false
+        },
+        {
+          "name": "unit",
+          "type": "str",
+          "nullable": true
+        },
+        {
+          "name": "schema_version",
+          "type": "str",
+          "nullable": false
+        }
+      ],
+      "invariants": "only owner-verified schema fields and explicit Workspace target; typed candidate, no arbitrary path or dynamic expression; TokenEdit remains existing supported variant",
+      "negative": "unknown field/type; stale fingerprint; protected source",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "TypedFieldValue",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "BOOL|INT|DECIMAL|TEXT|REFERENCE|NULL",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "type": "tagged bool|int|finite Decimal|str|RecordRef|None",
+          "nullable": false
+        }
+      ],
+      "invariants": "tag and value exact; bool != int; NULL only schema permits; absence not null; Decimal finite; reference exact source",
+      "negative": "tag mismatch, NaN, unknown ref, omitted required field",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "UserCollectionChangePayload",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "registered collection discriminator",
+          "nullable": false
+        },
+        {
+          "name": "collection_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "expected_revision",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "action",
+          "type": "owner allowlisted operation",
+          "nullable": false
+        },
+        {
+          "name": "item",
+          "type": "kind-specific immutable DTO",
+          "nullable": false
+        }
+      ],
+      "invariants": "no generic dict; preserve V1 preferences schema; P04 preset, P05 internal profile, P07 registry independently typed, other kinds unsupported until exact schema approved; CAS",
+      "negative": "unknown kind; stale; external path embedded",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "LoadConstraint",
+      "fields": [
+        {
+          "name": "before",
+          "type": "SourceRef",
+          "nullable": false
+        },
+        {
+          "name": "after",
+          "type": "SourceRef",
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "DEPENDENCY|USER_ORDER|OBSERVED_ORDER",
+          "nullable": false
+        },
+        {
+          "name": "evidence",
+          "type": "tuple[Evidence,...]",
+          "nullable": false
+        },
+        {
+          "name": "verification",
+          "type": "Verification",
+          "nullable": false
+        }
+      ],
+      "invariants": "different exact source UUID; both within scope; observed order not game precedence; unknown dependency advisory; cycle is conflict not automatic repair",
+      "negative": "same UUID; cycle; missing evidence",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "CompositionSelection",
+      "fields": [
+        {
+          "name": "workspace_ref",
+          "type": "WorkspaceRef",
+          "nullable": false
+        },
+        {
+          "name": "member",
+          "type": "RecordRef|FileRef",
+          "nullable": false
+        },
+        {
+          "name": "action",
+          "type": "INCLUDE|EXCLUDE|REPLACE",
+          "nullable": false
+        },
+        {
+          "name": "replacement",
+          "type": "RecordRef|FileRef",
+          "nullable": true
+        }
+      ],
+      "invariants": "replacement iff REPLACE; member exact committed workspace manifest; preview only, no raw arbitrary file",
+      "negative": "stale workspace; replacement missing; unsupported member",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "DependencyIssue",
+      "fields": [
+        {
+          "name": "target",
+          "type": "RecordRef|FileRef",
+          "nullable": false
+        },
+        {
+          "name": "related",
+          "type": "RelatedItem",
+          "nullable": true
+        },
+        {
+          "name": "error",
+          "type": "ErrorInfo",
+          "nullable": true
+        },
+        {
+          "name": "support",
+          "type": "SupportDecision",
+          "nullable": false
+        }
+      ],
+      "invariants": "at least related or error; missing/ambiguous/unsupported distinct; not inferred relation",
+      "negative": "both absent; wrong source",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "PackageConflict",
+      "fields": [
+        {
+          "name": "relative_path",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "prior_fingerprint",
+          "type": "Fingerprint",
+          "nullable": true
+        },
+        {
+          "name": "proposed_fingerprint",
+          "type": "Fingerprint",
+          "nullable": false
+        },
+        {
+          "name": "reason",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "decision",
+          "type": "UNDECIDED|SKIP|EXPLICIT_REPLACE",
+          "nullable": false
+        }
+      ],
+      "invariants": "canonical relative only; decision not approval; exact current destination fingerprint and separate A4 grant; no overwrite protected root",
+      "negative": "absolute/traversal; stale destination; replace without grant",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "ToolArgsEnvelope",
+      "fields": [
+        {
+          "name": "tool_id",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "schema_version",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "payload",
+          "type": "approved operation-specific immutable DTO",
+          "nullable": false
+        }
+      ],
+      "invariants": "I13 OFF; no generic arbitrary JSON-to-command, local host creates RequestContext; reject unknown/extra keys; no Save/Addon/manager effects",
+      "negative": "unknown tool/field; caller-supplied permission; replay",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "DocumentRequestTarget",
+      "fields": [
+        {
+          "name": "dataset_ref",
+          "type": "ToolResultRef",
+          "nullable": false
+        },
+        {
+          "name": "dataset_fingerprint",
+          "type": "Fingerprint",
+          "nullable": false
+        },
+        {
+          "name": "format",
+          "type": "PPTX|XLSX|DOCX|TXT",
+          "nullable": false
+        },
+        {
+          "name": "language",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "selected_fields",
+          "type": "tuple[str,...]",
+          "nullable": false
+        },
+        {
+          "name": "template_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "template_revision",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "destination_ref",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "overwrite_scope",
+          "type": "str",
+          "nullable": true
+        }
+      ],
+      "invariants": "P04 exact trusted handle+scope, required evidence cannot be suppressed; output approval separate; A18 direct viewer adapter may construct trusted input; no PDF/MD, no raw Save",
+      "negative": "stale handle/hash, invalid format, revoked permission",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "SupportDecision",
+      "fields": [
+        {
+          "name": "operation",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "target_ref",
+          "type": "RecordRef|FileRef",
+          "nullable": false
+        },
+        {
+          "name": "version",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "support_status",
+          "type": "existing support policy",
+          "nullable": false
+        },
+        {
+          "name": "verification",
+          "type": "Verification",
+          "nullable": false
+        },
+        {
+          "name": "reason",
+          "type": "str",
+          "nullable": true
+        },
+        {
+          "name": "evidence",
+          "type": "tuple[Evidence,...]",
+          "nullable": false
+        },
+        {
+          "name": "required_gate",
+          "type": "str",
+          "nullable": true
+        }
+      ],
+      "invariants": "support, evidence and actual execution independent; no new official enum; unknown not supported",
+      "negative": "static evidence promoted to runtime",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "ResourceLayoutElement",
+      "fields": [
+        {
+          "name": "element_id",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "owner",
+          "type": "RecordRef",
+          "nullable": false
+        },
+        {
+          "name": "file",
+          "type": "FileRef",
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "verified resource role",
+          "nullable": false
+        },
+        {
+          "name": "x",
+          "type": "finite Decimal",
+          "nullable": true
+        },
+        {
+          "name": "y",
+          "type": "finite Decimal",
+          "nullable": true
+        },
+        {
+          "name": "width",
+          "type": "finite Decimal",
+          "nullable": true
+        },
+        {
+          "name": "height",
+          "type": "finite Decimal",
+          "nullable": true
+        },
+        {
+          "name": "unit",
+          "type": "str",
+          "nullable": true
+        },
+        {
+          "name": "order",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "evidence",
+          "type": "tuple[Evidence,...]",
+          "nullable": false
+        }
+      ],
+      "invariants": "positions and units unknown if not observed; dimensions nonnegative; view transform separate from native coordinates; no game runtime claim",
+      "negative": "missing units treated as pixel; fabricated slot; negative size",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "NavigationIntentTarget",
+      "fields": [
+        {
+          "name": "origin_route",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "target_route",
+          "type": "str",
+          "nullable": false
+        },
+        {
+          "name": "subview",
+          "type": "str",
+          "nullable": true
+        },
+        {
+          "name": "target",
+          "type": "RecordRef|SourceRef|FileRef",
+          "nullable": true
+        },
+        {
+          "name": "revision",
+          "type": "RevisionContext",
+          "nullable": false
+        },
+        {
+          "name": "generation",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "action_kind",
+          "type": "MENU|RECORD|HANDOFF|BACK",
+          "nullable": false
+        }
+      ],
+      "invariants": "exact route and required ref capability; target absent only allowed for menu or approved same context; P09 dirty guard; stale requery, no fallback data ID",
+      "negative": "ambiguous target; stale; unsupported; dirty replacement denied",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "DiagnosticQueryTarget",
+      "fields": [
+        {
+          "name": "scope",
+          "type": "GLOBAL|SOURCE|TARGET",
+          "nullable": false
+        },
+        {
+          "name": "source_ref",
+          "type": "SourceRef",
+          "nullable": true
+        },
+        {
+          "name": "target",
+          "type": "IssueTargetRef",
+          "nullable": true
+        },
+        {
+          "name": "snapshot_revision",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "page",
+          "type": "PageRequest",
+          "nullable": true
+        }
+      ],
+      "invariants": "scope discriminator and exact target consistent; count independent of page; partial aggregate unknown; no raw paths",
+      "negative": "wrong source, stale cursor, overflow reported as zero",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "IssueRecheckReceiptTarget",
+      "fields": [
+        {
+          "name": "issue_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "episode",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "key",
+          "type": "IssueKey",
+          "nullable": false
+        },
+        {
+          "name": "state_revision",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "checked_revision",
+          "type": "RevisionContext",
+          "nullable": false
+        },
+        {
+          "name": "current_revision",
+          "type": "RevisionContext",
+          "nullable": false
+        },
+        {
+          "name": "coverage",
+          "type": "COMPLETE|PARTIAL|UNKNOWN",
+          "nullable": false
+        },
+        {
+          "name": "verdict",
+          "type": "PRESENT|ABSENT_VERIFIED|UNKNOWN",
+          "nullable": false
+        },
+        {
+          "name": "event_watermark",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "evidence",
+          "type": "tuple[Evidence,...]",
+          "nullable": false
+        },
+        {
+          "name": "operation_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "effect",
+          "type": "owner effect receipt",
+          "nullable": false
+        }
+      ],
+      "invariants": "trusted fixed owner only, same exact predicate+scope and current revision vector, complete coverage and accepted watermark; unknown effect keeps OPEN",
+      "negative": "partial, stale, forged, newer observation, cancelled, unknown commit",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "SaveReadScopeBoundary",
+      "fields": [
+        {
+          "name": "selection_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "source_ref",
+          "type": "SourceRef[source_type=SAVE]",
+          "nullable": false
+        },
+        {
+          "name": "root",
+          "type": "private Path",
+          "nullable": false
+        },
+        {
+          "name": "root_identity",
+          "type": "verified handle identity",
+          "nullable": false
+        },
+        {
+          "name": "expected_manifest",
+          "type": "tuple[SaveFileSpec,...]",
+          "nullable": false
+        },
+        {
+          "name": "format_profile",
+          "type": "verified decoder profile",
+          "nullable": true
+        },
+        {
+          "name": "read_budget",
+          "type": "trusted limits",
+          "nullable": false
+        }
+      ],
+      "invariants": "existing SourceType.SAVE exists at pinned V1 identity code, but not registered SourceScope or index precedence; source_ref session-only, manually selected; no raw external serialization; no actual decoder assumptions",
+      "negative": "Save placed in ordinary content scope; caller path; unknown decoder; source modified",
+      "authority": "DESIGN_CANDIDATE_NOT_EXISTING_PYTHON_TYPE",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "operation_trace": [
+    {
+      "id": "CSET-001",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-002",
+      "revision": "R001",
+      "original": [
+        "A13.preview_edit",
+        "A13.apply"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-003",
+      "revision": "R001",
+      "original": [
+        "A13.acquire",
+        "A13.preview_edit"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-004",
+      "revision": "R001",
+      "original": [
+        "A13.preview_edit",
+        "A14.validate"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-005",
+      "revision": "R001",
+      "original": [
+        "A13.preview_edit",
+        "A13.apply"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-006",
+      "revision": "R001",
+      "original": [
+        "A13.preview_edit",
+        "A14.validate"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-007",
+      "revision": "R001",
+      "original": [
+        "A13.acquire",
+        "A13.recover"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-008",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A14.validate"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-009",
+      "revision": "R001",
+      "original": [
+        "A08.relations",
+        "A14.validate"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-010",
+      "revision": "R001",
+      "original": [
+        "A08.relations",
+        "A14.validate"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-011",
+      "revision": "R001",
+      "original": [
+        "A07.preview_translation",
+        "A07.apply_translation"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-012",
+      "revision": "R002",
+      "original": [
+        "A12.inspect",
+        "A12.preview_metadata",
+        "A13.preview_edit"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-013",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A13.preview_edit",
+        "A14.validate"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-014",
+      "revision": "R001",
+      "original": [
+        "A08.relations",
+        "A14.validate"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-015",
+      "revision": "R001",
+      "original": [
+        "A13.preview_edit"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-016",
+      "revision": "R001",
+      "original": [
+        "A13.registry",
+        "A13.autosave",
+        "A13.recover"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-017",
+      "revision": "R001",
+      "original": [
+        "A14.validate"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-018",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A12.inspect"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-019",
+      "revision": "R001",
+      "original": [
+        "A13.preview_edit"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-020",
+      "revision": "R001",
+      "original": [
+        "A16.composition",
+        "A13.registry"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-021",
+      "revision": "R001",
+      "original": [
+        "A14.recheck"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-022",
+      "revision": "R001",
+      "original": [
+        "A17.preview"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-023",
+      "revision": "R001",
+      "original": [
+        "A14.validate",
+        "A17.preview"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CSET-024",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A13.preview_edit",
+        "A14.validate"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-01",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-01",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.read_save",
+        "additional_ports": [
+          "A04.read_save_snapshot",
+          "A02.inspect_save_manifest",
+          "A03.decode_save_file"
+        ],
+        "owner": "A06",
+        "gate": "SAVE_READ",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-02",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-02",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-03",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-03",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-04",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-04",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-05",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-05",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-06",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-06",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-07",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-07",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-08",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-08",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-09",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-09",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-10",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-10",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-11",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-11",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-12",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-12",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-13",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-13",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-14",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-14",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-15",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-15",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-16",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-16",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.analyze_report",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_METRICS",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-17",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-17",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.compare_profiles",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "SAVE_COMPARE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-18",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-18",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A18.preview_report_dataset",
+        "additional_ports": [
+          "A18.render"
+        ],
+        "owner": "A18",
+        "gate": "DOCUMENT",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-19",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-19",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A11.get_preset",
+        "additional_ports": [],
+        "owner": "A11",
+        "gate": "PRESET",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-20",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-20",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.evaluate_challenge",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "CHALLENGE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-21",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-21",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.evaluate_challenge",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "CHALLENGE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-22",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-22",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A11.change_preset",
+        "additional_ports": [],
+        "owner": "A11",
+        "gate": "PRESET",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-23",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-23",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.evaluate_challenge",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "CHALLENGE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-24",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-24",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A06.evaluate_challenge",
+        "additional_ports": [],
+        "owner": "A06",
+        "gate": "CHALLENGE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-25",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-25",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A18.preview_report_dataset",
+        "additional_ports": [
+          "A18.render"
+        ],
+        "owner": "A18",
+        "gate": "DOCUMENT",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "RPT-26",
+      "revision": "R001",
+      "original": [
+        "A18.report_input"
+      ],
+      "rpt_overlay": {
+        "id": "RPT-26",
+        "revision": "R001",
+        "match": true,
+        "prior_port": [
+          "A18.report_input"
+        ],
+        "current_candidate": "A11.preview_preset_exchange",
+        "additional_ports": [
+          "A11.apply_preset_exchange"
+        ],
+        "owner": "A11",
+        "gate": "PRESET_EXCHANGE",
+        "status": "DESIGNED_GATED_UNBOUND",
+        "execution": "NOT_RUN"
+      },
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-001",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-002",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-003",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-004",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-005",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-006",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-007",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-008",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-009",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-010",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-011",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-012",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-013",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "EXP-CUR-014",
+      "revision": "R001",
+      "original": [
+        "A06.document_projection",
+        "A18.preview",
+        "A18.render"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CUR-001",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A12.inspect"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CUR-002",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CUR-003",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CUR-004",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CUR-005",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CUR-006",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CUR-007",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "QUIRK-001",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "QUIRK-002",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "QUIRK-003",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "QUIRK-004",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "QUIRK-005",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "QUIRK-006",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "MON-001",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A12.inspect"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "MON-002",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "MON-003",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "MON-004",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "MON-005",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A12.inspect"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CV-01",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CV-02",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CV-03",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CV-04",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CV-05",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CV-06",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CV-07",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CV-08",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CV-09",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CV-10",
+      "revision": "R001",
+      "original": [
+        "A06.project_domain",
+        "A08.relations"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    },
+    {
+      "id": "CV-11",
+      "revision": "R001",
+      "original": [
+        "A12.inspect",
+        "A06.project_domain"
+      ],
+      "rpt_overlay": null,
+      "execution": "NOT_RUN",
+      "scope": "existing design candidate not final port implementation"
+    }
+  ],
+  "common_guards": [
+    "All shared DTOs immutable and exact typed; preserve actual V1 API; typed nested additions are additive design, no current runtime enum or mandatory call changed. No unreviewed generic payload.",
+    "Unknown/unsupported/partial/empty/cancel distinct, no fake zero. Revisions exact and current, request generation distinct from data revision; trusted owner capability and local approval separate from input DTO.",
+    "No effect from candidate signature or successful preview. A13/A17/P05 actual gates, I11 and I12 owner approvals, I13 default OFF. No changes to graph/requirements/product.",
+    "Raw entries include overlapping wrappers, reservations, labels, aliases; unique candidate key count not count of final executable APIs. All per-kind remaining collection, actual file format, runtime, DDL/DI, exact full nested schema and UI contract need further proof."
+  ],
+  "test_model": {
+    "cases": [
+      {
+        "name": "bool not integer",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "int accepted",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "finite decimal",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "nonfinite",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "null tagged",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "null not text",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "global scope",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "global source mismatch",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "source scope missing",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "exact target scope",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "nav exact",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "nav fresh",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "nav ambiguous",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "nav target",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "nav supported",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "nav dirtyReplace",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "recheck exact",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "recheck trusted",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "recheck exact",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "recheck complete",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "recheck fresh",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "recheck watermark",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "recheck effectKnown",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "recheck present",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      }
+    ],
+    "sources": [
+      "function typedValue(k,v){return k===\"BOOL\"?typeof v===\"boolean\":k===\"INT\"?Number.isSafeInteger(v):k===\"DECIMAL\"?typeof v===\"number\"&&Number.isFinite(v):k===\"TEXT\"?typeof v===\"string\":k===\"NULL\"?v===null:false}",
+      "function queryOK(q){return q.scope===\"GLOBAL\"?!q.source&&!q.target:q.scope===\"SOURCE\"?!!q.source&&!q.target:q.scope===\"TARGET\"?!!q.target:false}",
+      "function navOK(q){return !!q.supported&&!!q.fresh&&!q.ambiguous&&(!q.required||!!q.target)&&(!q.dirtyReplace||q.leaveApproved)}",
+      "function recheckOK(q){return q.trusted&&q.exact&&q.complete&&q.fresh&&q.watermark&&q.effectKnown&&q.verdict===\"ABSENT_VERIFIED\"}"
+    ],
+    "limitation": "Simplified JS predicate check (decimal number proxy, boolean evidence flags); not Python runtime validation, actual security/authorization/DB/DI/UI or product tests."
+  },
+  "remaining": [
+    "Finalize exact owner-authorized per-operation canonical signatures and DTO definitions beyond these 16 shapes; no blanket final approval.",
+    "B03 storage and actual adapter/AST/DI/dispatch verification; B04 I11 and B05 I12 approval; B01 unnumbered/group AC semantics; actual technical evidence.",
+    "P03 61 existing target contracts remain candidate; no 128 executable API claim, no Tasks entry."
+  ]
+}

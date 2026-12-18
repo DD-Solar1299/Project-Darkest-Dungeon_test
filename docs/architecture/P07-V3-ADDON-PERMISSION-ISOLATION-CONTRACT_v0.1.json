@@ -1,0 +1,2602 @@
+{
+  "document_id": "P07-V3-ADDON-PERMISSION-ISOLATION-CONTRACT",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "SCOPED_PHYSICAL_DESIGN_CANDIDATE / HOST_BROKER_OWNER_AND_OS_ISOLATION_UNVERIFIED / ALL_ADDON_RUNTIME_UNBOUND / FULL_TASKS_NO_GO",
+  "scope": "EXT R002 and BAA permission references; no V1/V2 scope changes or actual plugin SDK/ABI, runtime, package standard, installation/uninstallation approval. Port signatures are candidate envelopes, not a full compiled schema; precise typed visibility patch, launch preview and diagnostic references remain open.",
+  "pins": [
+    {
+      "path": "docs/architecture/INV-V3-CR-EXT-001_R001_Change_Set.md",
+      "ref": "f502e3b25c960d902c02cdee087d5754f22b7a03",
+      "blob": "f37ae4a3d7fe3d3511aae3d0ce15dd6637903253"
+    },
+    {
+      "path": "docs/architecture/INV-V3-CR-EXT-001_R002_Formal_Baseline_Delta.json",
+      "ref": "aa47646840a7a76cf5aca6cbe1a9c87bbec1339b",
+      "blob": "e3a6a0f9db8ec70f51db1e735fc2c09aecae9c6b"
+    },
+    {
+      "path": "docs/architecture/MP-11-EXTENSION-BOUNDARY-CONTRACT-MAP_v0.1.json",
+      "ref": "0043328eff9dd436a68dd513be3932436cc78881",
+      "blob": "a1a0deaeddea2f3a1465e04a3470fc75fff5cabe"
+    },
+    {
+      "path": "docs/architecture/MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "ref": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-STORAGE-AND-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "e1707263a050744ef243ee523dace19ce8ce1366",
+      "blob": "506f81861315f2d2f851e2fa4339e1e12c93ed06"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-DI-DISPATCH-TRACE-CONTRACT_v0.1.json",
+      "ref": "e1707263a050744ef243ee523dace19ce8ce1366",
+      "blob": "77935ad3e8e26334b1f5bea8eea0de39b18a3738"
+    },
+    {
+      "path": "docs/architecture/P04-V2-SAVE-REPORT-OWNERSHIP-AND-TRUST-CONTRACT_v0.1.json",
+      "ref": "e1707263a050744ef243ee523dace19ce8ce1366",
+      "blob": "f150c4463eed9051e0098bb219a61261ff84b61a"
+    },
+    {
+      "path": "docs/architecture/P05-V2-EXTERNAL-MANAGER-ADAPTER-PHYSICAL-CONTRACT_v0.1.json",
+      "ref": "e1707263a050744ef243ee523dace19ce8ce1366",
+      "blob": "e1cf1e2729b543e223da3e3a29f4c594389717c7"
+    },
+    {
+      "path": "docs/architecture/P06-V3-PHYSICAL-CONTRACT-AND-PREREQUISITE-REVIEW_v0.1.json",
+      "ref": "e1707263a050744ef243ee523dace19ce8ce1366",
+      "blob": "479037fd604f1e6194a1f3f366e8ee034aef8815"
+    }
+  ],
+  "notion_sources": {
+    "ext": "42ec68f5db4c8129ae7bdd2addd4d5ce",
+    "baa": "42ec68f5db4c8173b0e0d7ee82fd5910",
+    "mcp": "42ac68f5db4c819f9672dd39f814921d",
+    "handoff": "42fc68f5db4c812b92e8fad04db876ad"
+  },
+  "baseline": {
+    "requirements": 265,
+    "acceptance_criteria": 365,
+    "technical_verification": 141,
+    "nav": [
+      22,
+      32,
+      15
+    ],
+    "active_tv": 140,
+    "deferred_tv": 1,
+    "menu": [
+      10,
+      55
+    ],
+    "priorities": {
+      "P0": 121,
+      "P1": 135,
+      "P2": 9
+    }
+  },
+  "checks": {
+    "nodes": 40,
+    "edges": 97,
+    "host_flows": 7,
+    "unique_existing_pairs": 31,
+    "invalid_pairs": [],
+    "ext_req": 6,
+    "ext_ac": 6,
+    "ext_tv": 5,
+    "req_ac_edges": 6,
+    "ac_tv_edges": 9,
+    "reciprocal": true,
+    "exact_mp_ext_match": true,
+    "ports": 11,
+    "dto": 15,
+    "permission_types": 6,
+    "synthetic_cases": 56,
+    "synthetic_pass": 56,
+    "new_nodes": 0,
+    "new_edges": 0,
+    "new_formal_ids": 0,
+    "actual_addon_runs": 0,
+    "product_tests": 0
+  },
+  "trace": [
+    {
+      "requirement": {
+        "id": "V3-NAV-017",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "설정 내부에서 외부 링크·외부 애드온·내부 애드온·사용자 가이드 관리",
+        "source": "E01",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC27"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV11",
+          "V3-NAV-TV14"
+        ],
+        "execution": "NOT_RUN"
+      },
+      "ac": [
+        {
+          "id": "V3-NAV-AC27",
+          "revision": "R001",
+          "condition": "등록/수정/삭제/분류/정렬/개별 표시 및 활성화 저장",
+          "requirement_refs": [
+            "V3-NAV-017"
+          ],
+          "tv_refs": [
+            "V3-NAV-TV11",
+            "V3-NAV-TV14"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "tv": [
+        {
+          "id": "V3-NAV-TV11",
+          "revision": "R001",
+          "contract": "초기값·빈/유효/무효 데이터·개별 숨김",
+          "ac_refs": [
+            "V3-NAV-AC27",
+            "V3-NAV-AC28",
+            "V3-NAV-AC31"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-NAV-TV14",
+          "revision": "R001",
+          "contract": "저장/재시작/재활성화",
+          "ac_refs": [
+            "V3-NAV-AC27",
+            "V3-NAV-AC32"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "design": "typed registry CRUD, CAS and presentation fields",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement": {
+        "id": "V3-NAV-018",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "외부 링크 기본 ON, 나머지 세 종류 각각 기본 OFF",
+        "source": "E02",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC28"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV11",
+          "V3-NAV-TV15"
+        ],
+        "execution": "NOT_RUN"
+      },
+      "ac": [
+        {
+          "id": "V3-NAV-AC28",
+          "revision": "R001",
+          "condition": "초기 상태 확인; 유효 등록 및 활성화 모두 충족 시 선택 섹션 표시; 숨김 시 공간 미점유",
+          "requirement_refs": [
+            "V3-NAV-018"
+          ],
+          "tv_refs": [
+            "V3-NAV-TV11",
+            "V3-NAV-TV15"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "tv": [
+        {
+          "id": "V3-NAV-TV11",
+          "revision": "R001",
+          "contract": "초기값·빈/유효/무효 데이터·개별 숨김",
+          "ac_refs": [
+            "V3-NAV-AC27",
+            "V3-NAV-AC28",
+            "V3-NAV-AC31"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-NAV-TV15",
+          "revision": "R001",
+          "contract": "기존 EL/CG/제작자 가이드 및 10/55 회귀",
+          "ac_refs": [
+            "V3-NAV-AC28",
+            "V3-NAV-AC31"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "design": "four independent category defaults and display predicate",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement": {
+        "id": "V3-NAV-019",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "외부 애드온은 별도 실행 도구 등록",
+        "source": "E03",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC29"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV12"
+        ],
+        "execution": "NOT_RUN"
+      },
+      "ac": [
+        {
+          "id": "V3-NAV-AC29",
+          "revision": "R001",
+          "condition": "유효 경로 및 사용자 명시 실행; 실패 안내; 자동 실행 없음",
+          "requirement_refs": [
+            "V3-NAV-019"
+          ],
+          "tv_refs": [
+            "V3-NAV-TV12"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "tv": [
+        {
+          "id": "V3-NAV-TV12",
+          "revision": "R001",
+          "contract": "외부 실행 실패 및 명시 실행",
+          "ac_refs": [
+            "V3-NAV-AC29"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "design": "explicit launch preview/revalidation, process receipt, no auto-launch",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement": {
+        "id": "V3-NAV-020",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "내부 애드온은 프로그램 확장 모듈 등록",
+        "source": "E04",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC30"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV13"
+        ],
+        "execution": "NOT_RUN"
+      },
+      "ac": [
+        {
+          "id": "V3-NAV-AC30",
+          "revision": "R001",
+          "condition": "호환성/권한 확인 실패 시 실행 차단; 원본 직접 변경 금지",
+          "requirement_refs": [
+            "V3-NAV-020"
+          ],
+          "tv_refs": [
+            "V3-NAV-TV13"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "tv": [
+        {
+          "id": "V3-NAV-TV13",
+          "revision": "R001",
+          "contract": "내부 호환성·권한·원본 보호",
+          "ac_refs": [
+            "V3-NAV-AC30"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "design": "manifest/compatibility/rights, verified isolation, permission broker, original RO",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement": {
+        "id": "V3-NAV-021",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "사용자 가이드는 웹/로컬 문서 등록 및 조회",
+        "source": "E05",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC31"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV11",
+          "V3-NAV-TV15"
+        ],
+        "execution": "NOT_RUN"
+      },
+      "ac": [
+        {
+          "id": "V3-NAV-AC31",
+          "revision": "R001",
+          "condition": "유효한 대상만 표시; 기존 기본 도움말/제작자 가이드 영향 없음",
+          "requirement_refs": [
+            "V3-NAV-021"
+          ],
+          "tv_refs": [
+            "V3-NAV-TV11",
+            "V3-NAV-TV15"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "tv": [
+        {
+          "id": "V3-NAV-TV11",
+          "revision": "R001",
+          "contract": "초기값·빈/유효/무효 데이터·개별 숨김",
+          "ac_refs": [
+            "V3-NAV-AC27",
+            "V3-NAV-AC28",
+            "V3-NAV-AC31"
+          ],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-NAV-TV15",
+          "revision": "R001",
+          "contract": "기존 EL/CG/제작자 가이드 및 10/55 회귀",
+          "ac_refs": [
+            "V3-NAV-AC28",
+            "V3-NAV-AC31"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "design": "web/local guide validated viewer, no scripts/commands; built-in guides separate",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement": {
+        "id": "V3-NAV-022",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "비활성화 시 데이터 유지",
+        "source": "E06",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC32"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV14"
+        ],
+        "execution": "NOT_RUN"
+      },
+      "ac": [
+        {
+          "id": "V3-NAV-AC32",
+          "revision": "R001",
+          "condition": "재활성화 및 재시작 후 등록값/순서/숨김 복원",
+          "requirement_refs": [
+            "V3-NAV-022"
+          ],
+          "tv_refs": [
+            "V3-NAV-TV14"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "tv": [
+        {
+          "id": "V3-NAV-TV14",
+          "revision": "R001",
+          "contract": "저장/재시작/재활성화",
+          "ac_refs": [
+            "V3-NAV-AC27",
+            "V3-NAV-AC32"
+          ],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "design": "disable retains data, restart never inherits execution/grant",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "policy_refs": {
+    "BAA": [
+      "V3-BAA-025",
+      "V3-BAA-AC25",
+      "V3-BAA-AC37",
+      "V3-BAA-AC40",
+      "V3-BAA-TV18",
+      "CL-V3-02/03"
+    ],
+    "MCP": [
+      "MCP-001",
+      "MCP-003",
+      "MCP-008",
+      "MCP-009",
+      "MCP-011",
+      "MCP-012",
+      "MCP-013",
+      "MCP-014",
+      "MCP-C03/04/05/09/11/12"
+    ],
+    "note": "reference only; no new formal REQ/AC/TV edges or equivalence"
+  },
+  "defaults": {
+    "LINK": true,
+    "EXTERNAL_ADDON": false,
+    "INTERNAL_ADDON": false,
+    "USER_GUIDE": false
+  },
+  "display_rule": "category enabled AND entry enabled AND valid AND not hidden. No empty Home section. Built-in help/creator guides unaffected. Visibility never grants execution.",
+  "decision": {
+    "selected": "For V3 choose host-owned typed registry plus separately isolated process candidate; first supported internal contribution candidates are bounded typed projections/proposals, not arbitrary host code/UI/service injection. Out-of-process is necessary but not sufficient; actual OS isolation is mandatory before execution. External tools are independent programs, not privileged host addons.",
+    "alternatives": [
+      "in-process import/DLL: rejected for untrusted add-on",
+      "generic MCP as plugin host: rejected; separate caller and session authority",
+      "arbitrary subprocess/shell: rejected",
+      "I12 scoped lifecycle/inspection/broker candidate: held until Master owner overlay and actual fixed dispatch/OS proof"
+    ],
+    "owner": "A11/I11 metadata only; A09 pure display/navigation; existing P01/P02 local UI fixed intents; I12 candidate lifecycle/IPC adapter, not existing A19 diagnostic path as launcher; no direct new edge approved. If correct broker/launch binding needs graph change, return to Master CR before binding. I13 remains MCP only. No addon runtime or dispatch activation."
+  },
+  "permissions": [
+    {
+      "id": "A0",
+      "name": "read",
+      "condition": "approved exact Source/RecordRef and redacted bounded projection",
+      "owner": "A05/A06/A08",
+      "deny": "no raw FS/DB/Save/secret",
+      "inherits": []
+    },
+    {
+      "id": "A1",
+      "name": "virtual",
+      "condition": "verified calculation, virtual state only",
+      "owner": "A06/D03",
+      "deny": "no implicit A0 or mutation",
+      "inherits": []
+    },
+    {
+      "id": "A2",
+      "name": "draft",
+      "condition": "typed proposal and nonmutating preview; explicit scopes for any reads",
+      "owner": "A13/A14",
+      "deny": "no staging/commit/export",
+      "inherits": []
+    },
+    {
+      "id": "A3",
+      "name": "workspace",
+      "condition": "separate local one-use grant bound to exact approved preview/target/revisions",
+      "owner": "A13/I08",
+      "deny": "only owner performs effect; actual A01 and support required",
+      "inherits": []
+    },
+    {
+      "id": "A4",
+      "name": "mod_export",
+      "condition": "separate local one-use grant, committed validated snapshot and exact destination",
+      "owner": "A17/I09",
+      "deny": "no automatic install or overwrite",
+      "inherits": []
+    },
+    {
+      "id": "A5",
+      "name": "external_settings",
+      "condition": "separate local one-use grant, verified protected-root-external interface, backup/readback/restore",
+      "owner": "P05 A11/I11",
+      "deny": "unbound owner overlay and actual external adapter; no direct addon effect",
+      "inherits": []
+    }
+  ],
+  "ports": [
+    {
+      "owner": "A11",
+      "name": "list_extensions",
+      "signature": "(context: RequestContext) -> Result[ExtensionSettings]",
+      "caller": "P01/P02",
+      "targets": "I11",
+      "guard": "redacted registry; UI local only",
+      "binding": "UNBOUND_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "change_extension",
+      "signature": "(intent: AddonLifecycleIntent, expected_revision: int) -> Result[ExtensionSettings]",
+      "caller": "P01/P02",
+      "targets": "I11",
+      "guard": "CAS; register/update/deactivate/unregister metadata only; no loader Reject INSPECT/CANCEL at A11; process lifecycle is separate held I12 intent.",
+      "binding": "UNBOUND_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "change_extension_visibility",
+      "signature": "(patch: typed visibility/order delta, expected_revision: int) -> Result[ExtensionSettings]",
+      "caller": "P01/P02",
+      "targets": "I11",
+      "guard": "OFF retains entry values; no launch",
+      "binding": "UNBOUND_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A09",
+      "name": "resolve_extension_display",
+      "signature": "(snapshot: verified display projection, context: NavigationContext) -> Result[display projection]",
+      "caller": "P01/P02",
+      "targets": "none",
+      "guard": "pure; no I11 or execution; no new route/menu",
+      "binding": "UNBOUND_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "I12 candidate",
+      "name": "inspect_target",
+      "signature": "(intent: host-owned typed inspection) -> Result[AddonInspection]",
+      "caller": "UNBOUND",
+      "targets": "none",
+      "guard": "bounded static metadata; no code load; ownership overlay and adapter review",
+      "binding": "UNBOUND_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "I12 candidate",
+      "name": "prepare_launch",
+      "signature": "(intent: AddonInvocationIntent, inspection_ref: opaque host ref) -> Result[launch preview]",
+      "caller": "UNBOUND",
+      "targets": "none",
+      "guard": "verified exact target+rights+isolation; explicit fresh UI confirmation",
+      "binding": "UNBOUND_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "I12 candidate",
+      "name": "start_session",
+      "signature": "(bound_launch_ref: opaque host ref) -> Result[AddonSessionRef]",
+      "caller": "UNBOUND",
+      "targets": "none",
+      "guard": "one-use verified launch grant; process isolation proven; no in-process import",
+      "binding": "UNBOUND_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "I12 candidate",
+      "name": "receive_request",
+      "signature": "(session: AddonSessionRef, request: AddonHostRequest) -> Result[AddonHostResponse]",
+      "caller": "UNBOUND",
+      "targets": "none",
+      "guard": "fixed bounded request queue; default deny; cannot invoke services directly",
+      "binding": "UNBOUND_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "I12 candidate",
+      "name": "cancel_or_revoke",
+      "signature": "(session: AddonSessionRef, intent: host-owned revocation) -> Result[AddonReceipt]",
+      "caller": "UNBOUND",
+      "targets": "none",
+      "guard": "reject new requests; effect owner determines terminal state; terminate contained worker only",
+      "binding": "UNBOUND_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "I12 candidate",
+      "name": "collect_receipt",
+      "signature": "(session: AddonSessionRef) -> Result[AddonReceipt]",
+      "caller": "UNBOUND",
+      "targets": "none",
+      "guard": "actual effect receipts distinct from process status",
+      "binding": "UNBOUND_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A19",
+      "name": "record_extension_diagnostic",
+      "signature": "(projection: AddonIssueProjection) -> Result[diagnostic ref]",
+      "caller": "P01",
+      "targets": "I12",
+      "guard": "existing trusted diagnostics flow, no launch/permission authority; P08",
+      "binding": "UNBOUND_DESIGN_ONLY",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "dtos": [
+    {
+      "name": "ExtensionRegistryEntry",
+      "fields": [
+        "registration_id: UUID",
+        "kind: LINK|EXTERNAL_ADDON|INTERNAL_ADDON|USER_GUIDE",
+        "display_name",
+        "category",
+        "sort_key",
+        "hidden",
+        "entry_enabled",
+        "target_ref: tagged union",
+        "revision",
+        "last_inspection_ref|null"
+      ],
+      "guard": "I11 private app-owned collection; no grants",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "ExtensionSettings",
+      "fields": [
+        "schema_version",
+        "collection_id",
+        "revision",
+        "category_enabled: exact four booleans",
+        "entries: ExtensionRegistryEntry[]",
+        "fingerprint"
+      ],
+      "guard": "A11/I11 CAS",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "ExtensionTargetRef",
+      "fields": [
+        "type: HTTP_URL|LOCAL_DOCUMENT|EXTERNAL_EXECUTABLE|INTERNAL_PACKAGE",
+        "opaque_target_id",
+        "normalized locator: private host-only",
+        "observed_digest|null"
+      ],
+      "guard": "no caller paths in execution request",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonManifest",
+      "fields": [
+        "schema_version",
+        "addon_id",
+        "publisher/origin",
+        "version",
+        "package_sha256",
+        "host_contract_range",
+        "os/arch/build",
+        "entry_descriptor",
+        "contribution_type",
+        "dependency_lock[]",
+        "requested_capabilities[]",
+        "state_schema_version",
+        "rights_evidence_refs[]",
+        "integrity_evidence_ref"
+      ],
+      "guard": "candidate metadata contract not adopted package standard; detached digest excludes self-reference",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonDependency",
+      "fields": [
+        "id",
+        "exact_version",
+        "sha256",
+        "origin",
+        "license_evidence_ref"
+      ],
+      "guard": "no auto install",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonInspection",
+      "fields": [
+        "registry_revision",
+        "manifest_digest",
+        "package_digest",
+        "dependency_set_digest",
+        "compatibility",
+        "integrity",
+        "rights",
+        "isolation_profile_status",
+        "denial_reasons",
+        "inspected_at"
+      ],
+      "guard": "host-owned; no actual support inferred from manifest",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonCapabilityRequest",
+      "fields": [
+        "permission: A0..A5",
+        "typed_operation",
+        "exact_scope_refs",
+        "data_fields",
+        "budget_profile_ref"
+      ],
+      "guard": "requested != granted",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonGrantRef",
+      "fields": [
+        "opaque_grant_id",
+        "principal/session_id",
+        "operation_id",
+        "manifest/package/dependency digests",
+        "scope/target/revisions",
+        "permission",
+        "expiry",
+        "policy_revision",
+        "preview/backup refs if required"
+      ],
+      "guard": "host private one-use effect grants; never persist/export grant",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonInvocationIntent",
+      "fields": [
+        "registration_id",
+        "expected_registry_revision",
+        "expected_package_digest",
+        "operation_enum",
+        "input: bounded typed DTO",
+        "request_id"
+      ],
+      "guard": "trusted local UI intent; not self-authorizing",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonSessionRef",
+      "fields": [
+        "session_id",
+        "registration_id",
+        "package_digest",
+        "policy_revision",
+        "generation",
+        "state"
+      ],
+      "guard": "I12 candidate in-memory authority",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonHostRequest",
+      "fields": [
+        "session_id",
+        "seq",
+        "request_id",
+        "operation_enum",
+        "payload: typed union",
+        "expected_revision"
+      ],
+      "guard": "strict length/type/sequence; no service name/shell/path",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonHostResponse",
+      "fields": [
+        "request_id",
+        "operation_id",
+        "ResultStatus",
+        "sanitized typed result",
+        "reason",
+        "revision",
+        "evidence"
+      ],
+      "guard": "bounded immutable output; no handles/secrets",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonReceipt",
+      "fields": [
+        "operation_id",
+        "session_id",
+        "state",
+        "effect_state",
+        "owner_receipt_ref|null",
+        "termination_reason|null",
+        "resource_observation",
+        "verification_status"
+      ],
+      "guard": "actual owner receipt authoritative; no claim from exit code",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonIssueProjection",
+      "fields": [
+        "stable cause/target candidate",
+        "operation_id",
+        "severity candidate",
+        "safe reason",
+        "recheck intent candidate"
+      ],
+      "guard": "P08 unresolved key and lifecycle",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "AddonLifecycleIntent",
+      "fields": [
+        "registration_id: UUID|null (REGISTER requires host-assigned ID)",
+        "expected_registry_revision",
+        "action: REGISTER|EDIT|INSPECT|ACTIVATE|DEACTIVATE|UPDATE|REMOVE_REGISTRATION|CANCEL",
+        "expected_digest|null",
+        "typed_metadata_patch|null (REGISTER/EDIT only; host validates target reference)"
+      ],
+      "guard": "local only; unregister not uninstall or deletion",
+      "status": "DESIGN_CANDIDATE"
+    }
+  ],
+  "flows": [
+    {
+      "id": "R1",
+      "label": "settings registration",
+      "edges": [
+        "P01→A11",
+        "P02→A11",
+        "A11→I11"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure",
+      "status": "EXISTING_HOST_ONLY",
+      "addon_access": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "R2",
+      "label": "existing UI read and relation",
+      "edges": [
+        "P02→A05",
+        "A05→A04",
+        "P02→A06",
+        "A06→A04",
+        "A06→A08",
+        "A08→I05"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure",
+      "status": "EXISTING_HOST_ONLY",
+      "addon_access": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "R3",
+      "label": "existing UI route",
+      "edges": [
+        "P02→A09",
+        "P01→A09"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure",
+      "status": "EXISTING_HOST_ONLY",
+      "addon_access": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "R4",
+      "label": "existing UI guarded workspace",
+      "edges": [
+        "P02→A13",
+        "A13→I08",
+        "A13→A14",
+        "A14→I08",
+        "A13→A04"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure",
+      "status": "EXISTING_HOST_ONLY",
+      "addon_access": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "R5",
+      "label": "existing export",
+      "edges": [
+        "P02→A17",
+        "A17→A14",
+        "A17→I08",
+        "A17→I09",
+        "P02→A18",
+        "A18→A06",
+        "A18→I10"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure",
+      "status": "EXISTING_HOST_ONLY",
+      "addon_access": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "R6",
+      "label": "existing MCP capability candidates",
+      "edges": [
+        "I13→A05",
+        "I13→A06",
+        "I13→A08",
+        "I13→A13",
+        "I13→A14",
+        "I13→A17"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure",
+      "status": "EXISTING_HOST_ONLY",
+      "addon_access": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "R7",
+      "label": "existing diagnostics",
+      "edges": [
+        "P01→A19",
+        "A19→I12"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure",
+      "status": "EXISTING_HOST_ONLY",
+      "addon_access": "NOT_AUTHORIZED"
+    }
+  ],
+  "storage": {
+    "authority": "I11 typed extension_registry/settings collection candidate, reuse P03 envelope CAS and app-only path. New collection not physical schema approved.",
+    "persistent": "metadata, version, enabled/hidden/order, verified observation and requested permissions; no effective grants, secrets, live handles, raw Save or host DB, session-only permission lease",
+    "migration": "copy/verify/activate; previous valid settings preserved on failure; restore never restores grants; never auto-execute at startup",
+    "registration": "register reference only, not install. update re-inspect digest and dependencies, revoke sessions/grants. unregister removes registry reference only after explicit local confirmation; no deleting executable/package/user files; install/uninstall/package acquisition separate review. REGISTER/EDIT and ACTIVATE/DEACTIVATE/REMOVE_REGISTRATION are registry-only A11 operations; INSPECT/CANCEL and process lifecycle are held I12 intents, never A11 execution.",
+    "module_state": "optional isolated disposable session scratch; persistent module-specific state only through separately reviewed host typed store; no broad host filesystem"
+  },
+  "manifest_policy": "strict data-only parse; reject unknown schema/invalid types, duplicate keys/IDs, unsupported host range, unresolved deps, altered package, unknown rights; canonical bounded metadata and detached package digest verified; no extraction/load before review; package archive limits, symlink/reparse/hardlink/path escape tested if packaging approved",
+  "isolation": {
+    "boundary": "candidate Windows verified restricted execution mechanism; OS-level identity/ACL/handle restrictions, no inherited credentials/handles/environment/secrets, no original/Save/Workspace/index/app data access, deny network and process spawn unless separately approved (not approved here), no elevation or shell, read-only verified package and bounded scratch. Separate process alone is not a sandbox. Exact OS mechanism, SDK/transport and quantitative limits unselected; runtime disabled.",
+    "ipc": "host-authenticated local session, fixed typed op enum, bounded schema/size/depth/page/sequence/deadline and quotas, no generic dispatch/reflection/pickle/arbitrary code, caller claims not trusted; host binds principal+digest+policy+revision+target; replay rejected; results immutable and redacted; I12 trust and P04 seals host-only, no addon minted ToolResultRef",
+    "effect": "A0-A2 return bounded read/proposal only. A3/A4/A5 addon cannot execute directly; host UI obtains new local grant and existing owner performs effect, P05 unbound A5. No effect dispatch from I13/addon. Scope-specific read separately checked, no inherited permission.",
+    "external": "explicit click and exact executable target identity/version/digest/rights/verified protected-root exclusion and OS containment. No shell, arbitrary arguments, auto-launch, elevation, hidden data transfer or implied external process behavior. If unable to confine, unsupported; no claim original protection from path check alone. Link click only HTTP/HTTPS, no auto-connect. Local guide inert supported formats only; scripts/macros/executable targets blocked."
+  },
+  "lifecycle": {
+    "registry": [
+      "REGISTERED_DISABLED",
+      "INSPECTION_REQUIRED",
+      "VALID_INACTIVE",
+      "ACTIVE_ELIGIBLE",
+      "BLOCKED",
+      "QUARANTINED",
+      "UNREGISTERED"
+    ],
+    "session": [
+      "NOT_STARTED",
+      "PREVIEW_READY",
+      "AWAITING_LOCAL_APPROVAL",
+      "STARTING",
+      "RUNNING",
+      "CANCEL_REQUESTED",
+      "STOPPING",
+      "TERMINATED",
+      "FAILED",
+      "RECOVERY_REQUIRED"
+    ],
+    "transitions": [
+      "register metadata→disabled→static inspect→valid inactive or blocked; enable changes eligibility only; explicit invocation→fresh target/manifest/grant validation→launch if owner/isolation verified",
+      "revoke/disable/update blocks new requests first; revoke grants; cancel eligible work before effect; after effect started owner receipt wins, unknown effect recovery required",
+      "timeout/invalid messages/crash/abuse→contain session, quarantine target where warranted, preserve known owner receipts, never blind retry/rollback",
+      "restart restores configuration not session or grants; previous version rollback only verified package and renewed approval; no auto-run; unregister does not uninstall"
+    ],
+    "effect_axis": [
+      "NO_EFFECT",
+      "PROPOSAL_ONLY",
+      "HOST_EFFECT_PENDING",
+      "COMMITTED",
+      "FAILED_NO_EFFECT",
+      "RESTORED_VERIFIED",
+      "RECOVERY_REQUIRED",
+      "UNKNOWN"
+    ],
+    "note": "status labels are design candidates, P08 final error taxonomy; process exit is not game acceptance"
+  },
+  "verification": {
+    "model_tests": [
+      {
+        "name": "default LINK",
+        "model": "",
+        "input": {
+          "kind": "LINK",
+          "entry": {
+            "enabled": true,
+            "valid": true,
+            "hidden": false
+          }
+        },
+        "expected": true,
+        "actual": true,
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "default EXTERNAL_ADDON",
+        "model": "",
+        "input": {
+          "kind": "EXTERNAL_ADDON",
+          "entry": {
+            "enabled": true,
+            "valid": true,
+            "hidden": false
+          }
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "default INTERNAL_ADDON",
+        "model": "",
+        "input": {
+          "kind": "INTERNAL_ADDON",
+          "entry": {
+            "enabled": true,
+            "valid": true,
+            "hidden": false
+          }
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "default USER_GUIDE",
+        "model": "",
+        "input": {
+          "kind": "USER_GUIDE",
+          "entry": {
+            "enabled": true,
+            "valid": true,
+            "hidden": false
+          }
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "visibility hidden",
+        "model": "",
+        "input": {
+          "enabled": true,
+          "valid": true,
+          "hidden": true
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "visibility invalid",
+        "model": "",
+        "input": {
+          "enabled": true,
+          "valid": false,
+          "hidden": false
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "visibility disabled",
+        "model": "",
+        "input": {
+          "enabled": false,
+          "valid": true,
+          "hidden": false
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "valid launch synthetic only",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "ELIGIBLE_MODEL_ONLY",
+        "actual": "ELIGIBLE_MODEL_ONLY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "no explicit click",
+        "model": "launch",
+        "input": {
+          "localExplicit": false,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "category off",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": false,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "entry off",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": false,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "invalid path",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": false,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "changed digest",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": false,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "incompatible",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": false,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "rights unknown",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": false,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "isolation unknown",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": false,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "owner unapproved",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": false,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "expired",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": false,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "replay",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": true,
+          "protected": false,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "protected target",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": true,
+          "shell": false,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "shell",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": true,
+          "auto": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "auto launch",
+        "model": "launch",
+        "input": {
+          "localExplicit": true,
+          "category": true,
+          "enabled": true,
+          "valid": true,
+          "hashMatch": true,
+          "compat": true,
+          "rights": true,
+          "isolated": true,
+          "ownerApproved": true,
+          "fresh": true,
+          "replay": false,
+          "protected": false,
+          "shell": false,
+          "auto": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "A0 exact grant",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "PROPOSAL_OR_READ_MODEL_ONLY",
+        "actual": "PROPOSAL_OR_READ_MODEL_ONLY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "A1 isolated proposal",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A1",
+          "requested": [
+            "A1"
+          ],
+          "granted": [
+            "A1"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "PROPOSAL_OR_READ_MODEL_ONLY",
+        "actual": "PROPOSAL_OR_READ_MODEL_ONLY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "A2 isolated proposal",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A2",
+          "requested": [
+            "A2"
+          ],
+          "granted": [
+            "A2"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "PROPOSAL_OR_READ_MODEL_ONLY",
+        "actual": "PROPOSAL_OR_READ_MODEL_ONLY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "A3 exact grant",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A3",
+          "requested": [
+            "A3"
+          ],
+          "granted": [
+            "A3"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "HOST_EFFECT_ELIGIBLE_MODEL_ONLY",
+        "actual": "HOST_EFFECT_ELIGIBLE_MODEL_ONLY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "A4 exact grant",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A4",
+          "requested": [
+            "A4"
+          ],
+          "granted": [
+            "A4"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "HOST_EFFECT_ELIGIBLE_MODEL_ONLY",
+        "actual": "HOST_EFFECT_ELIGIBLE_MODEL_ONLY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "A5 exact grant",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A5",
+          "requested": [
+            "A5"
+          ],
+          "granted": [
+            "A5"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "HOST_EFFECT_ELIGIBLE_MODEL_ONLY",
+        "actual": "HOST_EFFECT_ELIGIBLE_MODEL_ONLY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "A3 not A4",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A4",
+          "requested": [
+            "A3",
+            "A4"
+          ],
+          "granted": [
+            "A3"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "A4 not A5",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A5",
+          "requested": [
+            "A4",
+            "A5"
+          ],
+          "granted": [
+            "A4"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "manifest not grant",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "stale revision",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": false,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "scope expansion",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": false,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "unknown opcode",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": false,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "quota exceeded",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": false,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "unknown rights",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": false,
+          "support": true,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "unsupported",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": false,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "no isolation",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": false,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "revoked",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": true,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "protected source",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": true,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "direct IO",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": false,
+          "direct": true,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "unattended",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A0",
+          "requested": [
+            "A0"
+          ],
+          "granted": [
+            "A0"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": true,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "no fresh approval",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A3",
+          "requested": [
+            "A3"
+          ],
+          "granted": [
+            "A3"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": false,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "used grant",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A3",
+          "requested": [
+            "A3"
+          ],
+          "granted": [
+            "A3"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": true,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "changed target",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A3",
+          "requested": [
+            "A3"
+          ],
+          "granted": [
+            "A3"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": false,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "unverified effect",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A3",
+          "requested": [
+            "A3"
+          ],
+          "granted": [
+            "A3"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": false,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "nonowner effect",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A3",
+          "requested": [
+            "A3"
+          ],
+          "granted": [
+            "A3"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": false,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "A5 owner overlay absent",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A5",
+          "requested": [
+            "A5"
+          ],
+          "granted": [
+            "A5"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": false,
+          "externalVerified": true,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "A5 adapter unverified",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A5",
+          "requested": [
+            "A5"
+          ],
+          "granted": [
+            "A5"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": false,
+          "backup": true
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "A5 backup absent",
+        "model": "authorize",
+        "input": {
+          "session": true,
+          "current": true,
+          "scope": true,
+          "typed": true,
+          "budget": true,
+          "rights": true,
+          "support": true,
+          "isolated": true,
+          "permission": "A5",
+          "requested": [
+            "A5"
+          ],
+          "granted": [
+            "A5"
+          ],
+          "protected": false,
+          "direct": false,
+          "revoked": false,
+          "auto": false,
+          "localFresh": true,
+          "used": false,
+          "exact": true,
+          "verified": true,
+          "hostOwner": true,
+          "overlay": true,
+          "externalVerified": true,
+          "backup": false
+        },
+        "expected": "DENY",
+        "actual": "DENY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "cancel before effect",
+        "model": "terminal",
+        "input": {
+          "cancelled": true
+        },
+        "expected": "CANCELLED_NO_EFFECT",
+        "actual": "CANCELLED_NO_EFFECT",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "crash before effect",
+        "model": "terminal",
+        "input": {
+          "crashed": true
+        },
+        "expected": "FAILED_NO_EFFECT",
+        "actual": "FAILED_NO_EFFECT",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "crash after effect",
+        "model": "terminal",
+        "input": {
+          "effectStarted": true,
+          "crashed": true
+        },
+        "expected": "RECOVERY_REQUIRED",
+        "actual": "RECOVERY_REQUIRED",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "late cancel after commit",
+        "model": "terminal",
+        "input": {
+          "ownerReceipt": "COMMITTED",
+          "cancelled": true,
+          "effectStarted": true
+        },
+        "expected": "COMMITTED",
+        "actual": "COMMITTED",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "verified restore",
+        "model": "terminal",
+        "input": {
+          "ownerReceipt": "RESTORED_VERIFIED",
+          "effectStarted": true
+        },
+        "expected": "RESTORED_VERIFIED",
+        "actual": "RESTORED_VERIFIED",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      },
+      {
+        "name": "normal exit not game success",
+        "model": "terminal",
+        "input": {},
+        "expected": "PROCESS_EXIT_ONLY",
+        "actual": "PROCESS_EXIT_ONLY",
+        "pass": true,
+        "scope": "PURE_JS_PREDICATE_ONLY"
+      }
+    ],
+    "model_source": {
+      "display": "function display(kind,flags,entry){return flags[kind]===true&&entry.enabled===true&&entry.valid===true&&!entry.hidden}",
+      "launch": "function launch(x){if(!x.localExplicit||!x.category||!x.enabled||!x.valid||!x.hashMatch||!x.compat||!x.rights||!x.isolated||!x.ownerApproved||!x.fresh||x.replay||x.protected||x.shell||x.auto)return \"DENY\";return \"ELIGIBLE_MODEL_ONLY\"}",
+      "authorize": "function authorize(x){if(!x.session||!x.current||!x.scope||!x.typed||!x.budget||!x.rights||!x.support||!x.isolated||!x.requested.includes(x.permission)||!x.granted.includes(x.permission)||x.protected||x.direct||x.revoked||x.auto)return \"DENY\";if([\"A3\",\"A4\",\"A5\"].includes(x.permission)){if(!x.localFresh||x.used||!x.exact||!x.verified||!x.hostOwner)return \"DENY\";if(x.permission===\"A5\"&&(!x.overlay||!x.externalVerified||!x.backup))return \"DENY\";return \"HOST_EFFECT_ELIGIBLE_MODEL_ONLY\"}return \"PROPOSAL_OR_READ_MODEL_ONLY\"}",
+      "terminal": "function terminal(x){if(x.ownerReceipt===\"COMMITTED\")return \"COMMITTED\";if(x.ownerReceipt===\"RESTORED_VERIFIED\")return \"RESTORED_VERIFIED\";if(x.effectStarted&&(!x.ownerReceipt||x.ownerReceipt===\"UNKNOWN\"))return \"RECOVERY_REQUIRED\";if(x.cancelled)return \"CANCELLED_NO_EFFECT\";if(x.crashed)return \"FAILED_NO_EFFECT\";return \"PROCESS_EXIT_ONLY\"}"
+    },
+    "limits": "synthetic JS predicates only. No OS sandbox, permission crypto, IPC, target file, actual manifest parsing, persistent CAS, lifecycle or product testing performed.",
+    "actual_fixtures": [
+      [
+        "V3-NAV-TV11/15",
+        "four defaults, invalid/empty/hidden Home, links and built-in guide regression, 10/55",
+        "NOT_RUN"
+      ],
+      [
+        "V3-NAV-TV12",
+        "explicit external executable, identity changed, invalid path, rights, spawn failures, containment, no startup launch",
+        "NOT_RUN"
+      ],
+      [
+        "V3-NAV-TV13",
+        "Windows restricted process: FS/DB/Save/network/child process/handle/credential access denied; actual protection hashes; malformed IPC, timeouts, quotas, crash and host survives; version/dependency/rights",
+        "NOT_RUN"
+      ],
+      [
+        "V3-NAV-TV14",
+        "CAS settings, power loss, update/restart/revoke and failed migration, no session/grant restore",
+        "NOT_RUN"
+      ],
+      [
+        "V3-BAA-TV18",
+        "actual A0–A5 independence, forged/expired/stale/replayed grants, protected path, A13/A17/P05 receipts and recovery",
+        "NOT_RUN"
+      ],
+      [
+        "MCP-T03/04/05/06/08/10",
+        "actual independent MCP OFF/list/call/auth/secret/host regressions, no Add-on authority inheritance",
+        "NOT_RUN"
+      ]
+    ]
+  },
+  "handoff": {
+    "P03": "extension registry collection and I12 restricted host lifecycle overlay review; actual DI/IPC unbound",
+    "P04": "trusted result registry host-only; no Save ingestion/transfer",
+    "P05": "A5 external manager apply remains unbound; no addon delegation",
+    "P06": "EXT inside NAV; no new menu and all runtime prerequisites remain open",
+    "P08": "safe error classification, stable keys, recheck/quarantine/recovery and process vs effect outcome",
+    "P09": "Settings four categories and Home conditional visibility; actual UI and routes",
+    "final": "review Master MP11 owner overlay and physical graph/transport, A01/RIGHTS/technical gates, all Tasks NO-GO; no V5/V6 runtime expansion"
+  },
+  "guards": [
+    "Original four sources and Save read-only; WorkspaceService sole game data writer; no arbitrary command/auto-install/auto-connect/auto-execute/unattended/SDK.",
+    "No new nodes, edges, formal IDs, product code, actual executions or Tasks; existing host paths are not addon broker authorization.",
+    "All add-on launch and request ports unbound pending Master owner, validated isolation and actual interface evidence. No real sandbox security claim."
+  ]
+}

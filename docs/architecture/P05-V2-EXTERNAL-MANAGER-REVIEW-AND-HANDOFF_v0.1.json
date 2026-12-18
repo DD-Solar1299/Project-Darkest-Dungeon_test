@@ -1,0 +1,296 @@
+{
+  "document_id": "P05-V2-EXTERNAL-MANAGER-REVIEW-AND-HANDOFF",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "SCOPED_P05_DESIGN_COMPLETE_WITH_GATES / MASTER_OWNER_OVERLAY_REVIEW_REQUIRED / ACTUAL_EXTERNAL_EFFECT_DISABLED",
+  "pins": [
+    {
+      "path": "docs/architecture/P05-V2-EXTERNAL-MANAGER-ADAPTER-PHYSICAL-CONTRACT_v0.1.json",
+      "ref": "001ff064e9c9a68da7d75e5d5d6b2b6104f05e28",
+      "blob": "e1cf1e2729b543e223da3e3a29f4c594389717c7"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-CONTRACT-REVIEW-AND-HANDOFF_v0.1.json",
+      "ref": "bae5f618f48a0b96deb6ac0eb295f395cfae0fc8",
+      "blob": "55d3efb555f44433cd7037c9ef7c191af1b6ac7b"
+    },
+    {
+      "path": "docs/architecture/P04-V2-REPORT-METRIC-CHALLENGE-TRACE-AND-REVIEW_v0.1.json",
+      "ref": "d1c34dcdf5355f2a150a1a16188a1d3b1cd4a03a",
+      "blob": "601a0ba067f2399792fb4ca2a99efc5dfc725ef3"
+    },
+    {
+      "path": "docs/architecture/MP12-V2-V3-P02-HANDOFF-RECONCILIATION_v0.1.json",
+      "ref": "3ef986e022713d1bbf588b066811bed28eeaeec6",
+      "blob": "eb09020fdfce989a0a5f3fa0c88a3bf7d0b79862"
+    }
+  ],
+  "counts": {
+    "tests": 37,
+    "pass": 37,
+    "failed": 0,
+    "mint": 11,
+    "mod": 5,
+    "adv": 4,
+    "actual_tests": 0,
+    "new_edges": 0,
+    "new_ids": 0
+  },
+  "design_model": {
+    "tests": [
+      {
+        "name": "eligible isolated verified target",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "unapproved owner overlay",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "unsupported format",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "unverified writer",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "rights not established",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "remote caller",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "protected root",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "unverified alias/path",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "manager running or no quiescence",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "ambiguous identity",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "missing dependency",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "backup failure",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "backup mismatched",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "stale external snapshot",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "stale profile",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "stale index",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "schema changed",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "adapter changed",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "no explicit approval",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "used grant",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "forged proposed delta",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "wrong target",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "cancel before effect",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "prewrite failure prior retained",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "verified readback config applied",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "unknown readback requires recovery",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "verified own effect rollback",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "third-party edit not rolled back",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "restore readback failure not success",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "restore grant missing",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "same title different namespace not merged",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "duplicate verified external ID unresolved",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "no verified ID no match",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "same operation id returns receipt",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "changed operation request conflicts",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "uncertain prior no blind replay",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      },
+      {
+        "name": "config applied does not prove game loaded",
+        "status": "PASS",
+        "scope": "ISOLATED_JS_DESIGN_MODEL_ONLY"
+      }
+    ],
+    "limits": "Pure JS boolean/reference-state predicates, not actual manager, cryptography, Windows ACL/TOCTOU, actual config parsing, durable journal or lock/rollback tests. Synthetic values are not actual configuration schema. No file or product effect."
+  },
+  "verify_gates": [
+    {
+      "scope": "Exact version and interface",
+      "refs": "MINT-001/002/010",
+      "fixture": "controlled Windows install exact executable digest/version, official support or lawful format evidence, locate config without guessing; explicit per-version adapter allowlist; no protected target",
+      "gate": "read-only or unsupported if unknown",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scope": "Identity / observed order",
+      "refs": "MINT-003/004/005",
+      "fixture": "same title local/workshop distinct, missing/duplicate/version mismatch; known manager UI active/order capture and exact config semantic comparison; no order direction from UI alone",
+      "gate": "block required ambiguity",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scope": "External safe effect",
+      "refs": "MINT-006/008/009",
+      "fixture": "authorized isolated configuration copy, protected roots/ACL/reparse/hardlink/lock/change; verified backup and restoration, crash before/after effect, stale grant, readback and unknown state; independent Windows A01 evidence",
+      "gate": "no actual external binding before approved owner overlay + WRITE/RIGHTS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scope": "Profile lifecycle",
+      "refs": "MINT-007",
+      "fixture": "versioned create/copy/compare/ordered list/active plan/import/export, strict typed schema and malformed input; internal save never calls apply; external profile exchange separate grant",
+      "gate": "verify I11 storage and output owner",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scope": "Actual engine",
+      "refs": "MINT-011/MOD-004/005",
+      "fixture": "same build/DLC/language/profile controlled NEITHER/A_ONLY/B_ONLY/AB/BA; distinct ID/file/resource/localization overlap, game recognition and effective values; legacy game menu vs manager and per-Save claims; actual A05/A06",
+      "gate": "no automatic winner, no Save write",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scope": "Report and integration",
+      "refs": "MINT-003/009",
+      "fixture": "actual I12 producer-only seal/resolve, immutable digest/revisions, raw config and grants excluded, sanitized A15 projections; same result screen/report; P03 actual AST/DI/dispatch; P09 routes",
+      "gate": "I12 additional trusted input kinds reviewed separately",
+      "execution": "NOT_RUN"
+    },
+    {
+      "scope": "Rights",
+      "refs": "all external adapter",
+      "fixture": "verified official interface terms/licenses/version rights and required dependency notices; no copying proprietary implementation or distributing EXE",
+      "gate": "RIGHTS OPEN",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "integrated_handoff": {
+    "P02": "11 MINT title and shared contract now have scoped design port/expected/gate; no invented individual revision or direct formal AC. MOD5 and ADV4 references preserved. Overall canonical trace remains partial.",
+    "P03": "A15.external_manager prior reserved interface superseded in design by A15 compare/map and independent P02→A11→I11 restricted adapter; retain old held operation unbound, no generic external method or direct edge. Physical types/DI/runtime effect integration pending.",
+    "P04": "additional internal ManagerSnapshot/ModProfile/ExternalOrderComparison trusted producer kinds proposed for I12 owner review; existing sanitized A15 report types only. No raw config/approval secret/MCP exposure.",
+    "P06": "V3 receives design contracts for exact external state/profiles, no real V2 consumer capability or auto-sync approval.",
+    "P07": "add-on isolation and external effect permissions must deny default; no bypass via I13/add-ons.",
+    "P08": "distinct stale, backup failure, applied config, restored, recovery-required, manager/game recognition status and safe diagnostics. Actual error codes/lifecycle P08.",
+    "P09": "existing Mod Management internal tabs only; compare/preview/approve/backup/history/recovery affordances and disabled gate reasons, exact routes pending.",
+    "master": "H02/04/05/06/14/17/18 unchanged ownership; scoped I11 external adapter and I12 input mint/resolve responsibility overlay proposed for final integrated Plan review, no actual permissions, 40/97/20 unchanged.",
+    "next": "P06 — V3 physical design and actual V1/V2 prerequisite evidence review; P02/P03 residual semantic/physical interface review and P04/P05 owner overlays in final Plan review; Tasks NO-GO."
+  },
+  "guards": [
+    "No official configuration path/format/API presumed. Static EXE resource strings only, official guide inaccessible. Actual interface and exact retail equivalence unverified.",
+    "Read-only or unsupported when exact interface not proved. Even if manager supports writing Save/game/mod original, user original RO takes precedence; never enable protected effect.",
+    "No actual product code/main, official ID, architecture edge, automatic activation, external write, Tasks or other version Plan changed. Technical A05/WRITE/IDENTITY/RIGHTS remain open."
+  ]
+}

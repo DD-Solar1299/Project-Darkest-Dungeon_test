@@ -1,0 +1,1177 @@
+{
+  "document_id": "P04-V2-SAVE-REPORT-OWNERSHIP-AND-TRUST-CONTRACT",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "SCOPED_PHYSICAL_DESIGN_ADOPTED_FOR_PLAN_REVIEW / EXISTING_GRAPH_PRESERVED / ACTUAL_CAPABILITY_AND_AUTHORITY_GATES_OPEN",
+  "scope": "Design selection in delegated P04, no actual activation. No new business service or graph edge. Distinguish technical A06 (Save verification) from service A06 (Viewer/Report).",
+  "pins": [
+    {
+      "path": "docs/architecture/DP2-08-REPORT-DOCUMENT-SAVE-CONTRACT_v0.1.json",
+      "ref": "ce98fcfe805c3ca7f408e05fa3788db6ecae62fe",
+      "blob": "2067cb8c5ec2e8b9e742f3eb3e3701b71adcf5bf"
+    },
+    {
+      "path": "docs/architecture/DP2-09-INTEGRATION-TECH-GATE-CONTRACT_v0.1.json",
+      "ref": "32ce165a1438c42fa0ed381bbe6ae873f8c9feec",
+      "blob": "2b98f382cd9150cb95633d0189405258750901d1"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-API-DTO-CONTRACT_v0.1.json",
+      "ref": "bcfd99ff294c2d8c84593b0597deb798ab5468ca",
+      "blob": "fe9318fd30332acc242af78923c8cdcc5c59e480"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-DI-DISPATCH-TRACE-CONTRACT_v0.1.json",
+      "ref": "5417981c69d8b6156e69a6dc870baab14b1ef38d",
+      "blob": "77935ad3e8e26334b1f5bea8eea0de39b18a3738"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-STORAGE-AND-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "f514befd3cc7cd0afbc6ecb419301c92abc53e3a",
+      "blob": "506f81861315f2d2f851e2fa4339e1e12c93ed06"
+    }
+  ],
+  "notion_sources": [
+    {
+      "id": "42bc68f5db4c81dd873aeaa0eb25cdfe",
+      "title": "SDD-REPORT-001 — 리포트 요구사항 및 Clarify — v0.1"
+    },
+    {
+      "id": "42dc68f5db4c81b08c24f4052520975b",
+      "title": "SDD-V2-CL-04 — Report·Save·전용 템플릿 결정 — v1.0"
+    },
+    {
+      "id": "42dc68f5db4c81f3860cf3be4f00084f",
+      "title": "SDD-V2-RPT-001 — 리포트 공통 요구사항 — v1.2"
+    },
+    {
+      "id": "42dc68f5db4c818c9922e6511f73c199",
+      "title": "SDD-V2-RPT-DATA-001 — ReportDataset 및 Viewer 연계 — v1.1"
+    },
+    {
+      "id": "42dc68f5db4c811a99b9c00e59a3db09",
+      "title": "SDD-V2-RPT-EXPORT-001 — 출력 형식·사용자 설정·검증 — v1.0"
+    },
+    {
+      "id": "42dc68f5db4c81e4b008f6ab8e5740d7",
+      "title": "PLAN-06-09 — 기술 타당성 및 실패 검증 계획 v0.1"
+    }
+  ],
+  "code_pins": [
+    {
+      "path": "src/dd_viewer/shared/models/source_scope.py",
+      "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+      "blob": "566ee9ee901585d0c713f1e06a4e60d40933fed8"
+    },
+    {
+      "path": "src/dd_viewer/shared/contracts/read_session.py",
+      "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+      "blob": "be17be92347c836ee2120f0b081db0f09a6b60f3"
+    },
+    {
+      "path": "src/dd_viewer/backend/io_readonly.py",
+      "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+      "blob": "a26fcd2d09c5574218f534bdd2b004e4be725e32"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/scanner.py",
+      "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+      "blob": "54e0c9cafa6635024957592bc6b554816e94591d"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/parser.py",
+      "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+      "blob": "aea9c8a23d22fbbf4a677e9f68e45252239dae36"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/index.py",
+      "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+      "blob": "c816b20b1bbae58bf20962477f3a456ae665e651"
+    },
+    {
+      "path": "src/dd_viewer/backend/runtime/read_session.py",
+      "ref": "3900e84f5f02c477a7bdadbb59a0d85d6764304c",
+      "blob": "f7770e1ecb29fc2b686bc56e7bfcb4110ed69c0d"
+    }
+  ],
+  "checks": {
+    "nodes": 40,
+    "allowed_edges": 97,
+    "services": 20,
+    "flows": 8,
+    "unique_flow_pairs": 29,
+    "invalid_pairs": [],
+    "dtos": 31,
+    "ports": 13,
+    "existing_rpt_rows": 26,
+    "exact_req": 26,
+    "exact_ac": 26,
+    "new_nodes": 0,
+    "new_edges": 0,
+    "new_formal_ids": 0,
+    "actual_save_reads": 0,
+    "product_tests": 0
+  },
+  "source_recheck": [
+    {
+      "id": "RPT-01",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-02",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-03",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-04",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-05",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-06",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-07",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-08",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-09",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-10",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-11",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-12",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-13",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-14",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-15",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-16",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-17",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-18",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-19",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-20",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-21",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-22",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-23",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-24",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-25",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    },
+    {
+      "id": "RPT-26",
+      "revision": "R001",
+      "exact": true,
+      "ac_exact": true
+    }
+  ],
+  "decision": {
+    "save": "A04 restricted manual observation path, A02/I02 manifest, A03/I03 decoder, I04 normalization; A06 orchestration/projection, no I05 ingestion or A01 ordinary registration",
+    "report": "A06 internal report module/port, D03 pure supported rules; reuse producer outputs, no separate ReportService",
+    "transport": "I12 fixed trusted dispatcher sealed result registry with internal injection, not runtime reverse call or hidden graph permission",
+    "presets": "A11/I11 app-owned typed versioned preset. Explicit local file exchange RPT26 separate; limited external destination writer role must be reviewed/approved before binding, no new actual authority",
+    "document": "A18/I10 single writer for four formats; A18→A06 direct viewer path; non-A06 and report via verified injected snapshot",
+    "storage": "Save observation and result registry session memory only; user preset persistent I11 candidate; no new I05 schema, no Save corpus DB or automatic snapshots",
+    "approval": "AI-selected scoped target contract under user's P04 request; Master responsibility overlay and actual effect/capability require integrated Plan review, no change to approved V1 contracts"
+  },
+  "flows": [
+    {
+      "name": "Manual Save intake",
+      "pairs": [
+        [
+          "P02",
+          "A06"
+        ],
+        [
+          "A06",
+          "A04"
+        ],
+        [
+          "A04",
+          "A02"
+        ],
+        [
+          "A02",
+          "I02"
+        ],
+        [
+          "I02",
+          "S01"
+        ],
+        [
+          "A04",
+          "A03"
+        ],
+        [
+          "A03",
+          "I03"
+        ],
+        [
+          "I03",
+          "S01"
+        ],
+        [
+          "A04",
+          "I04"
+        ],
+        [
+          "I04",
+          "D01"
+        ],
+        [
+          "I04",
+          "D02"
+        ]
+      ],
+      "notes": "Separate typed scope, no A01 registration, no I05 publish, no Save in content index. Existing read adapters need bounded new entrypoints and actual A06 technical gate.",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "Save report with definition join",
+      "pairs": [
+        [
+          "P02",
+          "A06"
+        ],
+        [
+          "A06",
+          "A04"
+        ],
+        [
+          "A04",
+          "I05"
+        ],
+        [
+          "A06",
+          "A08"
+        ],
+        [
+          "A08",
+          "I05"
+        ],
+        [
+          "A06",
+          "D03"
+        ],
+        [
+          "D03",
+          "D01"
+        ],
+        [
+          "D03",
+          "D02"
+        ]
+      ],
+      "notes": "A06 receives immutable Save observation plus exact content context; verified definition lookup only; no automatic linking of unknown historical mod.",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "Independent tool results",
+      "pairs": [
+        [
+          "P02",
+          "A15"
+        ],
+        [
+          "P02",
+          "A16"
+        ],
+        [
+          "P02",
+          "A07"
+        ],
+        [
+          "P02",
+          "A12"
+        ],
+        [
+          "P02",
+          "A14"
+        ],
+        [
+          "P02",
+          "A06"
+        ]
+      ],
+      "notes": "Worker seals producer outputs per operation; P02 passes references; no A06 direct cross-tool calls; A06 aggregates only permitted validated result types.",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "Challenge preset selection",
+      "pairs": [
+        [
+          "P02",
+          "A11"
+        ],
+        [
+          "A11",
+          "I11"
+        ],
+        [
+          "P02",
+          "A06"
+        ],
+        [
+          "A06",
+          "D03"
+        ]
+      ],
+      "notes": "A11 independent app-owned typed data; worker binds verified preset version; D03 evaluates pure declarative supported predicates; no A06→A11.",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "Direct viewer document",
+      "pairs": [
+        [
+          "P02",
+          "A18"
+        ],
+        [
+          "A18",
+          "A06"
+        ],
+        [
+          "A18",
+          "I10"
+        ]
+      ],
+      "notes": "A18 requests exact A06 projection using existing allowed pair, no forced Report.",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "Report or tool result document",
+      "pairs": [
+        [
+          "P02",
+          "A18"
+        ],
+        [
+          "A18",
+          "I10"
+        ]
+      ],
+      "notes": "Fixed worker dispatch resolves already sealed dataset/producer result, injects internal validated immutable projection; A18 never invokes registry or tool service directly. A18 must not compute metrics.",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "Preset file share",
+      "pairs": [
+        [
+          "P02",
+          "A11"
+        ],
+        [
+          "A11",
+          "I11"
+        ]
+      ],
+      "notes": "App-owned preset version and explicit local preset file exchange; constrained destination effect requires separate Master responsibility overlay approval before external file write; not document, game package, or Save output.",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "Result delivery and diagnostics",
+      "pairs": [
+        [
+          "P01",
+          "A19"
+        ],
+        [
+          "A19",
+          "I12"
+        ]
+      ],
+      "notes": "Existing fixed task bridge events; no service→A19 reverse call; I12 result sealing is transport, not business graph expansion.",
+      "invalid": [],
+      "execution": "NOT_RUN"
+    }
+  ],
+  "ports": [
+    {
+      "owner": "A06",
+      "name": "read_save",
+      "signature": "read_save(intent: SaveSelectionIntent, context: RequestContext, cancelled: CancelCheck) -> Result[SaveSnapshot]",
+      "guard": "trusted local manual intent; A04 only; no I13 exposure",
+      "gate": "A06 technical/RISK-SAVE",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A04",
+      "name": "read_save_snapshot",
+      "signature": "read_save_snapshot(scope: SaveReadScope, cancelled: CancelCheck) -> Result[SaveSnapshot]",
+      "guard": "internal scope created by fixed local dispatcher; separate from refresh/query; no I05 write",
+      "gate": "A06 technical",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A02",
+      "name": "inspect_save_manifest",
+      "signature": "inspect_save_manifest(scope: SaveReadScope, cancelled: CancelCheck) -> Result[tuple[SaveFileObservation,...]]",
+      "guard": "I02 fixed verified role manifest; no global scan",
+      "gate": "A06 technical",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A03",
+      "name": "decode_save_file",
+      "signature": "decode_save_file(scope: SaveReadScope, entry: SaveFileObservation, cancelled: CancelCheck) -> Result[tuple[ObservedField,...]]",
+      "guard": "I03 bounded RO; decoder actual field evidence; unknown/unsupported preserved",
+      "gate": "A06 technical",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A06",
+      "name": "analyze_report",
+      "signature": "analyze_report(request: ReportRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[ReportDataset]",
+      "guard": "inputs injected by fixed dispatcher, not user data; report calculation owner; reuse producer metrics",
+      "gate": "per metric/gate",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A06",
+      "name": "compare_profiles",
+      "signature": "compare_profiles(request: ProfileComparisonRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[ReportDataset]",
+      "guard": ">=2 selected existing observations; one baseline; N-1 per metric; immutable source snapshots",
+      "gate": "A06 technical and RPT17",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A06",
+      "name": "evaluate_challenge",
+      "signature": "evaluate_challenge(request: ChallengeRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[ReportDataset]",
+      "guard": "A11 verified preset input and D03 finite rules; no arbitrary code",
+      "gate": "RPT19–24 actual rule/data",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "get_preset",
+      "signature": "get_challenge_preset(id: UUID, version: int) -> Result[ChallengePreset]",
+      "guard": "immutable exact version; no active substitution",
+      "gate": "RPT19–26",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "change_preset",
+      "signature": "change_challenge_preset(intent: PresetChangeRequest, context: RequestContext) -> Result[ChallengePreset]",
+      "guard": "I11 CAS, schema check, protected default clone; no change game",
+      "gate": "RPT22/26",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "preview_preset_exchange",
+      "signature": "preview_preset_exchange(intent: PresetExchangeRequest, context: RequestContext) -> Result[PresetExchangePreview]",
+      "guard": "local file selection, version/size/grammar validation; no effect yet",
+      "gate": "RPT26, WRITE and responsibility overlay",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A11",
+      "name": "apply_preset_exchange",
+      "signature": "apply_preset_exchange(preview_id: UUID, context: RequestContext) -> Result[PresetExchangeReceipt]",
+      "guard": "explicit user-confirmed app registration or safe preset file write; no Save/Workspace/Mod path; external destination permission pending",
+      "gate": "RPT26/WRITE; held external effect until approved",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A18",
+      "name": "preview_report_dataset",
+      "signature": "preview_report_dataset(request: DocumentRequest, inputs: InternalResolvedInputs, context: RequestContext) -> Result[DocumentPreview]",
+      "guard": "P03 held input now designed; I12 injects validated immutable input; no A18 direct producer calls",
+      "gate": "transport verification, rendering and rights",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A18",
+      "name": "render",
+      "signature": "export_document(preview_id: UUID, context: RequestContext) -> Result[DocumentReceipt]",
+      "guard": "same projection fingerprint, exact preview, final auth/overwrite, stage/reopen/publish",
+      "gate": "actual renderer/WRITE/RIGHTS",
+      "status": "P04_TARGET_PORT_NOT_ACTUAL_API",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "dtos": [
+    {
+      "name": "SaveSelectionIntent",
+      "owner": "P02/I12",
+      "fields": [
+        "selected_local_directory: local-only Path",
+        "selection_nonce: UUID",
+        "user_confirmation: trusted local interaction",
+        "request_generation: int"
+      ],
+      "invariants": "only explicit user selected existing Save or existing user-provided isolated copy; no path exposed to external caller",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "SaveReadScope",
+      "owner": "A04 internal",
+      "fields": [
+        "selection_id: UUID",
+        "source_ref: SourceRef with source_type SAVE",
+        "root: internal Path",
+        "root_identity: verified handle identity",
+        "expected_manifest: tuple[SaveFileSpec,...]",
+        "format_profile: verified decoder profile or unknown",
+        "read_budget: trusted limits"
+      ],
+      "invariants": "not SourceScope, not registration/precedence, no arbitrary path or reusable caller authority",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "SaveFileSpec",
+      "owner": "I02/I03 internal",
+      "fields": [
+        "relative_path: canonical str",
+        "role: verified supported role",
+        "required: bool",
+        "observed_size: int|None"
+      ],
+      "invariants": "file names and required manifest defined only after actual decoder corpus; starting_save not active profile",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "SaveFileObservation",
+      "owner": "A04/I02/I03",
+      "fields": [
+        "file_ref: exact SAVE FileRef",
+        "role: str",
+        "identity_before/after: opaque internal observation",
+        "fingerprint_before/after: Fingerprint|None",
+        "read_status: ReadStatus",
+        "format_support: SupportDecision",
+        "evidence: tuple[Evidence,...]"
+      ],
+      "invariants": "pre/post hash compare, no external path, no raw bytes in public DTO",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "SaveProfileRef",
+      "owner": "A04/D01",
+      "fields": [
+        "profile_selection_id: UUID",
+        "campaign_identity: verified opaque key|None",
+        "profile_identity: verified opaque key|None",
+        "game_build: str|None",
+        "difficulty: ObservedField",
+        "identity_status: EXACT|AMBIGUOUS|UNKNOWN"
+      ],
+      "invariants": "selection ID is not verified campaign identity; names/slots/paths/hashes not identity",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "SaveSnapshot",
+      "owner": "A04",
+      "fields": [
+        "snapshot_id: UUID",
+        "profile: SaveProfileRef",
+        "manifest_fingerprint: Fingerprint",
+        "analyzed_at_utc: datetime",
+        "decoder_version: str",
+        "schema_version: str",
+        "files: tuple[SaveFileObservation,...]",
+        "coverage: Coverage",
+        "fields: tuple[ObservedField,...]",
+        "entities: tuple[EntityInstanceRef,...]",
+        "events: tuple[ObservedEvent,...]",
+        "verification: Verification"
+      ],
+      "invariants": "in-memory manual read result only; no new saved game file, no persisted timeline; actual original remains authority",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "EntityInstanceRef",
+      "owner": "D01/A04",
+      "fields": [
+        "campaign_identity: verified opaque key|None",
+        "guid: verified game GUID|string|None",
+        "class_claim: raw ID|None",
+        "definition_ref: RecordRef|None",
+        "resolution: ResolutionKind",
+        "observation_ref: UUID"
+      ],
+      "invariants": "merge only exact campaign+GUID; unresolved observations not persistent entity identity; class ID separate",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ObservedEvent",
+      "owner": "A04/I04",
+      "fields": [
+        "event_observation_id: UUID",
+        "verified_event_key: str|None",
+        "campaign_identity: str|None",
+        "event_type: str",
+        "week: ObservedField",
+        "participants: tuple[EntityInstanceRef,...]",
+        "outcome: ObservedField",
+        "coverage: Coverage",
+        "evidence: tuple[Evidence,...]"
+      ],
+      "invariants": "dedup only verified event identity, conflicting duplicate -> unknown; ordinal or matching text not event identity",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ObservedField",
+      "owner": "A04/A06",
+      "fields": [
+        "field_key: supported semantic field str",
+        "value: typed scalar|tuple|None",
+        "state: ValueState",
+        "unit: str|None",
+        "evidence: tuple[Evidence,...]",
+        "support: SupportDecision"
+      ],
+      "invariants": "known zero distinct; unknown no fabricated value; raw unrecognized fields retained only in authorized bounded private memory",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "Coverage",
+      "owner": "A04/A06",
+      "fields": [
+        "scope_kind: CURRENT|RECORDED_PERIOD|WHOLE_PERIOD",
+        "start/end: observed boundary|None",
+        "observed_count: int|None",
+        "expected_count: int|None",
+        "completeness: COMPLETE|PARTIAL|UNKNOWN",
+        "reason: str|None",
+        "evidence: tuple[Evidence,...]"
+      ],
+      "invariants": "COMPLETE only evidence of scope coverage; current complete does not imply history complete",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "MetricDefinition",
+      "owner": "A06/D03",
+      "fields": [
+        "metric_id: internal design key",
+        "definition_revision: str",
+        "value_kind: COUNT|QUANTITY|RATIO|STATE|CATEGORY",
+        "unit: str",
+        "scope_kind: str",
+        "denominator_definition: str|None",
+        "rule_version: str",
+        "conditions: tuple[typed condition,...]"
+      ],
+      "invariants": "not official new requirement ID; exact field mapping after A06 actual validation",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "MetricValue",
+      "owner": "A06",
+      "fields": [
+        "definition: MetricDefinition",
+        "value: int|Decimal|str|None",
+        "state: ValueState",
+        "numerator: int|None",
+        "denominator: int|None",
+        "coverage: Coverage",
+        "input_refs: tuple[SnapshotInputRef,...]",
+        "evidence: tuple[Evidence,...]",
+        "verification: Verification"
+      ],
+      "invariants": "no arithmetic if unknown/unverified incompatible; denominator definition and amount both bound; no NaN/Infinity; no guessed probability",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "SnapshotInputRef",
+      "owner": "A06/I12",
+      "fields": [
+        "kind: CONTENT|SAVE|WORKSPACE_COMMITTED|WORKSPACE_DRAFT|VIRTUAL_BUILD|TOOL_RESULT|PRESET",
+        "ref_id: UUID",
+        "fingerprint: Fingerprint",
+        "revision: RevisionContext|None",
+        "schema_version: str",
+        "scope_fingerprint: Fingerprint"
+      ],
+      "invariants": "distinct source kinds; draft not committed; virtual not observed Save; exact input frozen",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ComparisonResult",
+      "owner": "A06",
+      "fields": [
+        "baseline_ref: SnapshotInputRef",
+        "target_ref: SnapshotInputRef",
+        "metric_definition: MetricDefinition",
+        "left/right: MetricValue",
+        "comparable: bool",
+        "reasons: tuple[str,...]",
+        "difference: Decimal|int|None",
+        "context_differences: tuple[str,...]"
+      ],
+      "invariants": "compare each of N-1 targets per metric; different context displayed; incompatible no difference; no causal inference",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ChallengePreset",
+      "owner": "A11/I11",
+      "fields": [
+        "preset_id: UUID",
+        "version: int",
+        "parent_version: int|None",
+        "schema_version: int",
+        "name: str",
+        "source_kind: USER|VERIFIED_COMMUNITY_VARIANT",
+        "source_reference: str|None",
+        "variant: str",
+        "rules: tuple[ChallengeRule,...]",
+        "goals: tuple[ChallengeGoal,...]",
+        "fingerprint: Fingerprint"
+      ],
+      "invariants": "protected built-in versions, copy to user revision; no default community rule before proof; no executable code",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ChallengeRule",
+      "owner": "D03",
+      "fields": [
+        "rule_id: local UUID",
+        "field_key: allowlisted metric/observed field",
+        "operator: EQ|NE|LT|LE|GT|GE|IN|COUNT_LE|ALL|ANY",
+        "operand: typed scalar or finite list",
+        "scope: CURRENT|WHOLE_PERIOD",
+        "applicability: typed supported condition|None",
+        "evidence_requirement: str",
+        "definition_version: str"
+      ],
+      "invariants": "candidate finite grammar only, bounded depth/count, reject unknown fields/operators; no eval/import/script/network; operator applicability and actual fields gated",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ChallengeGoal",
+      "owner": "D03",
+      "fields": [
+        "goal_id: local UUID",
+        "field_key: approved metric",
+        "operator: supported comparison",
+        "target: typed scalar",
+        "scope: CURRENT|RECORDED_PERIOD|WHOLE_PERIOD"
+      ],
+      "invariants": "independent from rule compliance, denominator only with evidence",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ChallengeEvaluation",
+      "owner": "A06/D03",
+      "fields": [
+        "preset_ref: SnapshotInputRef",
+        "rule_id: UUID",
+        "scope: str",
+        "applicability: known|unknown|not_applicable",
+        "verdict: SATISFIED|VIOLATED|UNVERIFIABLE|NOT_APPLICABLE",
+        "coverage: Coverage",
+        "evidence: tuple[Evidence,...]",
+        "reason: str",
+        "goal_states: tuple[GoalResult,...]"
+      ],
+      "invariants": "verified violation survives partial history; complete positive evidence required for whole-period satisfied; goal separate",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "GoalResult",
+      "owner": "A06/D03",
+      "fields": [
+        "goal_id: UUID",
+        "state: IN_PROGRESS|ACHIEVED|NOT_ACHIEVED|UNVERIFIABLE|NOT_APPLICABLE",
+        "value: MetricValue|None",
+        "evidence: tuple[Evidence,...]"
+      ],
+      "invariants": "not achieved only when evaluation endpoint/conditions verified; never infer compliance",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ToolResultRef",
+      "owner": "I12 transport",
+      "fields": [
+        "result_id: UUID",
+        "session_id: UUID",
+        "operation_id: UUID",
+        "generation: int",
+        "producer: fixed owner enum",
+        "result_kind: fixed discriminator",
+        "payload_fingerprint: Fingerprint",
+        "scope_fingerprint: Fingerprint",
+        "schema_version: str"
+      ],
+      "invariants": "opaque reference alone grants nothing; worker-owned registry and current authorization resolve; no raw bytes or arbitrary payload",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ReportDataset",
+      "owner": "A06",
+      "fields": [
+        "report_id: UUID",
+        "report_type: approved 8 types",
+        "input_refs: tuple[SnapshotInputRef,...]",
+        "scope/filter/sort/selection: typed frozen scope",
+        "metrics: tuple[MetricValue,...]",
+        "comparisons: tuple[ComparisonResult,...]",
+        "challenge: tuple[ChallengeEvaluation,...]",
+        "sections: tuple[typed section,...]",
+        "coverage: Coverage",
+        "evidence: tuple[Evidence,...]",
+        "analyzed_at_utc: datetime",
+        "schema_version: str",
+        "fingerprint: Fingerprint"
+      ],
+      "invariants": "single authoritative derived payload for screen and document; calculations not repeated in renderer; selected fields cannot hide mandatory evidence",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ExportDataset",
+      "owner": "A18 internal",
+      "fields": [
+        "producer_ref: ToolResultRef or trusted A06 direct projection",
+        "report_fingerprint: Fingerprint",
+        "selected_fields/order: typed",
+        "mandatory_scope/units/denominator/coverage/evidence: preserved",
+        "language: str",
+        "template_ref: exact ID/revision",
+        "redaction_policy_version: str",
+        "projection_fingerprint: Fingerprint"
+      ],
+      "invariants": "projection only, no independent metric computation, no new authority or DB",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "DocumentRequest",
+      "owner": "A18",
+      "fields": [
+        "input_ref: trusted result reference or exact direct A06 request",
+        "expected_input_fingerprint: Fingerprint",
+        "format: PPTX|XLSX|DOCX|TXT",
+        "template_id/version: exact ref",
+        "language/fields/layout: validated selection",
+        "destination_ref: local authorized destination",
+        "expected_destination_fingerprint: Fingerprint|None"
+      ],
+      "invariants": "no user-provided ReportDataset or ApprovalRef authority; separate output approval rechecked",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ReportRequest",
+      "owner": "P02/A06",
+      "fields": [
+        "report_type: approved kind",
+        "input_refs: tuple[ToolResultRef,...]",
+        "selection: exact typed scope",
+        "filters/sort: frozen typed",
+        "expected_revisions: tuple[RevisionContext,...]",
+        "language: str"
+      ],
+      "invariants": "only references external to service; resolved inputs internal",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ProfileComparisonRequest",
+      "owner": "P02/A06",
+      "fields": [
+        "baseline: ToolResultRef",
+        "targets: tuple[ToolResultRef,...]",
+        "metric_ids: tuple[str,...]",
+        "expected_scope: Fingerprint"
+      ],
+      "invariants": "nonempty unique targets, no duplicate baseline; selected user-held saves only",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "ChallengeRequest",
+      "owner": "P02/A06",
+      "fields": [
+        "save_ref: ToolResultRef",
+        "preset_ref: ToolResultRef",
+        "scope: CURRENT|WHOLE_PERIOD",
+        "selected_rules: tuple[UUID,...]"
+      ],
+      "invariants": "exact preset and Save observation",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "PresetChangeRequest",
+      "owner": "A11",
+      "fields": [
+        "preset_id: UUID|None",
+        "expected_version: int|None",
+        "action: COPY|CREATE|EDIT",
+        "typed_rules/goals: tuple",
+        "name/variant/source metadata"
+      ],
+      "invariants": "new version on approved mutation, no overwriting default",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "PresetExchangeRequest",
+      "owner": "A11",
+      "fields": [
+        "direction: IMPORT|EXPORT",
+        "selected_local_file_ref: opaque local selection",
+        "preset_id/version: exact optional",
+        "expected_collection_revision: int",
+        "expected_destination_fingerprint: Fingerprint|None"
+      ],
+      "invariants": "explicit file, no arbitrary path in external DTO",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "PresetExchangePreview",
+      "owner": "A11",
+      "fields": [
+        "preview_id: UUID",
+        "direction",
+        "schema_version",
+        "input_fingerprint",
+        "expected_revision",
+        "destination_fingerprint: optional",
+        "warnings"
+      ],
+      "invariants": "preview not permission",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "PresetExchangeReceipt",
+      "owner": "A11",
+      "fields": [
+        "operation_id",
+        "preset_id/version",
+        "outcome",
+        "file_fingerprint: optional",
+        "reason"
+      ],
+      "invariants": "no savedata or game output",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "InternalResolvedInputs",
+      "owner": "I12 only",
+      "fields": [
+        "session_id",
+        "consumer_intent",
+        "bound_scope",
+        "immutable entries (producer, kind, fingerprint, payload, dependency stamp)",
+        "validated_at"
+      ],
+      "invariants": "private non-wire object constructed inside trusted dispatcher; never deserialized from UI; not reusable grant",
+      "design_status": "TARGET_PHYSICAL_SHAPE_NOT_IMPLEMENTED"
+    }
+  ],
+  "trust": {
+    "decision": "I12 fixed worker transport is the sole mint/resolve authority; per-worker in-memory registry, not a new business service, DB, public endpoint or arbitrary event bus. P02 only receives references plus safe read projection. A06/A18 receive internal typed resolved inputs by injection at dispatch; no new direct calls to I12 from either. Any cross-thread A11 result must be produced through the same serialized trusted dispatch or a reviewed trusted adapter; never accept UI-created data.",
+    "producer_allowlist": [
+      [
+        "A04 via A06",
+        "SAVE_OBSERVATION",
+        "A06 analyze/compare/challenge; no direct A18 raw Save"
+      ],
+      [
+        "A06",
+        "VIEWER_PROJECTION",
+        "A06 report, A18 document"
+      ],
+      [
+        "A06",
+        "REPORT_DATASET",
+        "A18 document only; report composition if typed and authorized"
+      ],
+      [
+        "A15",
+        "MOD_LIST|MOD_DIFF|INTERNAL_PLAN",
+        "A06 report, A18 tool document via exact approved projection"
+      ],
+      [
+        "A16",
+        "COMPOSITION|DEPENDENCY|COMMITTED_MANIFEST",
+        "A06 report, A18 document"
+      ],
+      [
+        "A07",
+        "LOCALIZATION_PROGRESS|VALIDATION_OBSERVATION",
+        "A06 report, A18 document"
+      ],
+      [
+        "A12",
+        "RESOURCE_METADATA",
+        "A06 report, A18 document"
+      ],
+      [
+        "A14",
+        "VALIDATION_REPORT",
+        "A06 report, A18 safe validation document"
+      ],
+      [
+        "A11",
+        "CHALLENGE_PRESET",
+        "A06 challenge only; not raw A18 or MCP"
+      ]
+    ],
+    "mint": "Only after fixed registered producer handler returns Result with verified matching operation ID/generation, permitted kind and schema, scope, complete dependency vector and immutable defensive copy. OK/PARTIAL can seal only if typed usable data and explicit coverage; ERROR/CANCELLED no normal handle. Canonical typed serialization for digest: stable key order, ordered sequences preserved, explicit type tags for decimal/UUID/date, raw bytes omitted from public projection, no NaN/Infinity, schema version bound. Registry stores canonical payload and redacted evidence, ref fields checked against registry; hash alone not authentication.",
+    "resolve": "Require local authorized same session, exact opaque handle fields and actual registry entry, consumer-kind allowlist, original operation result and immutable digest, schema and dependency revisions, current permission and scope subset. Requested subset must be projected by owner; no client replacement. Multiple refs resolve all or reject incompatible required dependency; partial typed scope only if explicit. Recompute hash before use; reject expired/revoked/evicted/changed context. No direct registry access from P02, A06, A18; no remote serialization.",
+    "lifetime": "session-bound bounded registry; retain pinned in-flight leases until terminal, evict unpinned entries under configured budget, discard on session close; never persist Save bytes or automatic history. Draft/current-index/preset/permission mutations invalidate affected current handles via fixed dispatch dependency stamps. Historical manually selected observation may remain frozen as explicitly labeled historical read result within session, only while permission remains and not presented as current. On manual refresh new observation ref; previous normal view retains its original time and stale status. Never reopen stale source silently during export. If registry cannot revalidate dependency, fail closed. P08 diagnostics redacted; P09 UI retains selection but expired handle requires re-analysis.",
+    "output": "A18 preview binds dataset/projection hash, template/version, locale, fields/order, mandatory evidence/redaction, destination fingerprint, operation/session. On render re-resolve same handle and dependency/permission; compare bound hashes and destination, re-check trusted local grant; render exact immutable dataset, no recomputation; staging/reopen and atomic replacement subject to actual Windows gate. No direct output of raw Save, path/GUID/person identifiers by default. Separate safe validation doc despite game EXPORT_BLOCK; A17 never bypassed."
+  },
+  "read_steps": [
+    [
+      "select",
+      "user selects existing local profile or previously made isolated copy; no program copy or watcher; select only supported root and role manifest; default deny until verified format/profile."
+    ],
+    [
+      "authorize",
+      "trusted local dispatcher binds exact root handle identity, session, operation and explicit scope; deny drive/root-wide, UNC/device, traversal, alias/reparse/hardlink, game content/Workspace/output overlap; existing SourceScope rejects SAVE, so use distinct SaveReadScope."
+    ],
+    [
+      "preflight",
+      "A04→A02→I02 inventories permitted file set, no recursive global crawl; obtain before file identities/size/fingerprints, verified supported decoder/version; missing mandatory data or consistency cannot establish => no normal analysis."
+    ],
+    [
+      "read",
+      "A04→A03→I03 read-only bounded handle reads; use verified DSON parser when supported; exact format version, ordered fields, raw spans, unknown values; do not assume .json suffix means JSON; no recovery writes."
+    ],
+    [
+      "verify",
+      "re-enumerate allowed set and re-hash entire required set, compare root/file identities and digests; reject added/removed/changed/corrupt/missing required set, cancellation, unsafe path; double hash detects observed changes but does not prove atomic multi-file consistency; require verified quiescent profile or user existing isolated copy and actual Windows handle safety before activation."
+    ],
+    [
+      "normalize",
+      "I04 maps only verified semantic fields, keep unknown separate, preserve campaign/GUID and event identity distinctions; no write to I05/content index; no invented profile identity."
+    ],
+    [
+      "publish",
+      "single immutable memory observation only when consistency accepted; independent index revision for content joins; partial optional field only with explicit coverage and stable mandatory set; failed refresh does not replace last normal observation; mark stale/time/reason."
+    ],
+    [
+      "release",
+      "release handles and bounded raw buffers after analysis; registry retains only minimal permitted typed observation/evidence for session; no automatic Save copy, monitoring, persistence or MCP."
+    ]
+  ],
+  "guards": [
+    "Current SourceScope and ReadCommand only support four content source types. Existing I/O helpers are lexical/stat checks, not Windows handle/TOCTOU certification; actual decoder and safe read gate remain. No generic extension of SourceScope.",
+    "User CL04 Save manual comparison and challenge scope remains conditional. No new default challenge rules, no guessed DSON keys, no external AI/MCP Save.",
+    "No A06→S01/I03/I05/I11/A15/A16/A14, A18→A15/A16/A07/A11/I12, no I13 Save/Report/preset handles. I12 dispatcher transport authority is a scoped design overlay, not a direct business call. Actual AST/DI/dispatch/authority reviewed before Tasks.",
+    "P03 port names remain candidate: A18.report_input updated with typed input binding; no new active binding. P05 external manager unchanged; P09 route and UI binding open. No actual product tests, code or main modifications."
+  ]
+}

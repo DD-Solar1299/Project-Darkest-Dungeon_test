@@ -1,0 +1,2201 @@
+{
+  "document_id": "P08-V2-V3-DIAGNOSTICS-AND-RESOLUTION-CONTRACT",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "SCOPED_PHYSICAL_DESIGN_CANDIDATE / V2_FORMAL_TRACE_PARTIAL / PERSISTENCE_AND_RUNTIME_UNVERIFIED / FULL_TASKS_NO_GO",
+  "pins": [
+    {
+      "path": "docs/architecture/DP2-03-SCREEN-NAV-ERR-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "15d0c20756e7d53b9d5a586ef1a88d852539ab9a",
+      "blob": "ee869a44f6d92b54751873a569f84e978891ec7a"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-30_V3_Final_Requirements_Baseline_v1.0.json",
+      "ref": "878498e61c8598ddeaf5533e02a68b434d3272f9",
+      "blob": "535fcba5b3465257e40e6d1f83ebd8531e075d26"
+    },
+    {
+      "path": "docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json",
+      "ref": "e30d3aa3274569713a2521044056cb7f5d86404f",
+      "blob": "d17c0ff665539015ca71050b4f289cb85ea30928"
+    },
+    {
+      "path": "docs/architecture/MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "ref": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    },
+    {
+      "path": "docs/architecture/P07-V3-ADDON-PERMISSION-ISOLATION-CONTRACT_v0.1.json",
+      "ref": "697ecbf7d0717e8106193007d7cef9a1b56c07bf",
+      "blob": "fbbc3135a9cb0697b8d2a31f76105e6d1f24b849"
+    }
+  ],
+  "additional_inspected_pins": [
+    [
+      "CR-V2-ERR-001_R001_Change_Set.md",
+      "80cc6282d2f513a2fa0e8e2db226565bd4ce0509",
+      "6a297845e63e585d9adb89509752551a9be1a13a"
+    ],
+    [
+      "PLAN-HANDOFF-001_NAV_EXT_ERR_v1.0.md",
+      "ba1016ac8a9855f2fabd95acd33e02fb0b86709b",
+      "22bfa8247e75af4b0396e91c8711e88d576a3f4f"
+    ],
+    [
+      "MP-09-V2-NAV-ERR-AC-REUSE-REVIEW_v0.2.json",
+      "e2c0f656be0bb4cc07db3c927bdb022ce4526c6d",
+      "c0e198aed64e315d2f7cfbf47f950108fc95f03b"
+    ],
+    [
+      "P03-V2-PHYSICAL-API-DTO-CONTRACT_v0.1.json",
+      "697ecbf7d0717e8106193007d7cef9a1b56c07bf",
+      "fe9318fd30332acc242af78923c8cdcc5c59e480"
+    ],
+    [
+      "P03-V2-PHYSICAL-DI-DISPATCH-TRACE-CONTRACT_v0.1.json",
+      "697ecbf7d0717e8106193007d7cef9a1b56c07bf",
+      "77935ad3e8e26334b1f5bea8eea0de39b18a3738"
+    ]
+  ],
+  "code_pins": {
+    "ref": "86b22015cde05977e89dda5566112596d364541d",
+    "files": [
+      [
+        "src/dd_viewer/backend/services/common/diagnostics.py",
+        "2fcc603a3304e53a80d96b1a6647377f96a8f472"
+      ],
+      [
+        "src/dd_viewer/backend/runtime/diagnostic_storage.py",
+        "150897ecd1f1d5519801dc704b9fd0f3f793fd03"
+      ],
+      [
+        "src/dd_viewer/shared/models/diagnostics.py",
+        "dc5180ef8632181e4e5ef6b1571808cf1cc8d8a5"
+      ],
+      [
+        "src/dd_viewer/shared/contracts/diagnostics.py",
+        "d5d77c10931b5d934a8fe8084ec8a85cb7742d3c"
+      ],
+      [
+        "src/dd_viewer/shared/errors.py",
+        "7d5b1f7def840aa848c65053ba5773a945a2697a"
+      ],
+      [
+        "tests/unit/test_diagnostics.py",
+        "b92e854c87a043295840f7bad7fe6a45172d17ed"
+      ]
+    ]
+  },
+  "notion_sources": {
+    "err": "42ec68f5db4c810191e2e6e29434aa86",
+    "lg": "419c68f5db4c8102ad33cfa98ef1edc1",
+    "plan02": "42cc68f5db4c818cb5b9d8f476fc5a58",
+    "plan04": "42cc68f5db4c81779e6bc5b9481cbc72",
+    "handoff": "42fc68f5db4c812b92e8fad04db876ad"
+  },
+  "checks": {
+    "v2_types": 8,
+    "v3_refs": 16,
+    "v4_refs": 3,
+    "lg_ids": 22,
+    "local_err_ac": 8,
+    "categories": 13,
+    "codes": 15,
+    "ports": 12,
+    "dtos": 15,
+    "host_flows": 8,
+    "existing_graph_nodes": 40,
+    "existing_graph_edges": 97,
+    "unique_existing_pairs": 27,
+    "invalid_pairs": [],
+    "unknown_tv": [],
+    "reciprocal": true,
+    "synthetic_cases": 64,
+    "synthetic_pass": 64,
+    "product_tests": 0,
+    "new_modules": 0,
+    "new_edges": 0,
+    "new_formal_ids": 0
+  },
+  "scope": "V2 Home 8 categories; V3 AMM/BAA diagnosis/recheck/approved change; V1 existing source audit only; V4 3 references only, V5/6 no new scope.",
+  "observed_gaps": [
+    "Current SessionDiagnosticStorage is bounded memory-only; snapshot, list_errors, record_task, delete_logs, lifecycle_failure observed; no durable restart/rotation/retention here. Four existing unit test functions inspected, not rerun.",
+    "Current key includes operation+revision; file/record-specific uses operation_id fallback; no exact durable file/record identity or multi-owner receipt. New design versioned identity only after owner verification.",
+    "Current _report can count four actionable refresh/removal warning keys; preserve legacy unresolved and review classification, do not silently drop or change V1; aggregate unknown until classified."
+  ],
+  "lg": {
+    "ids": [
+      "LG-01",
+      "LG-02",
+      "LG-03",
+      "LG-04",
+      "LG-05",
+      "LG-06",
+      "LG-07",
+      "LG-08",
+      "LG-09",
+      "LG-10",
+      "LG-11",
+      "LG-12",
+      "LG-13",
+      "LG-14",
+      "LG-15",
+      "LG-16",
+      "LG-17",
+      "LG-18",
+      "LG-19",
+      "LG-20",
+      "LG-21",
+      "LG-22"
+    ],
+    "local_plan_ac": [
+      "ERR-AC01",
+      "ERR-AC02",
+      "ERR-AC03",
+      "ERR-AC04",
+      "ERR-AC05",
+      "ERR-AC06",
+      "ERR-AC07",
+      "ERR-AC08"
+    ],
+    "policy": "UI language independent codes; DEBUG/INFO/WARN/ERROR logs INFO+ default; 30d retention 7/30/90; 10MB/100MB initial candidates; logs TXT/CSV/JSON UTF8 manual redacted export, no secret/auto transmission; separate logs from unresolved state; memory fallback; no new IDs or actual proof."
+  },
+  "technical_categories": [
+    [
+      "SOURCE",
+      "경로·출처"
+    ],
+    [
+      "IO",
+      "입출력·권한·용량"
+    ],
+    [
+      "PARSE",
+      "파싱·형식"
+    ],
+    [
+      "IDENTITY",
+      "모호한 식별"
+    ],
+    [
+      "RELATION",
+      "누락 참조"
+    ],
+    [
+      "LOC",
+      "번역"
+    ],
+    [
+      "RESOURCE",
+      "리소스"
+    ],
+    [
+      "VALIDATION",
+      "검증"
+    ],
+    [
+      "WORKSPACE",
+      "저장·복구"
+    ],
+    [
+      "EXPORT",
+      "출력"
+    ],
+    [
+      "AUTH",
+      "승인·접근"
+    ],
+    [
+      "TASK",
+      "작업 수명"
+    ],
+    [
+      "INTERNAL",
+      "예상 외 실패"
+    ]
+  ],
+  "error_codes": [
+    "NOT_FOUND",
+    "AMBIGUOUS",
+    "INVALID_INPUT",
+    "INVALID_PATH",
+    "ACCESS_DENIED",
+    "UNSUPPORTED",
+    "PARSE_ERROR",
+    "RESOURCE_MISSING",
+    "STALE_REVISION",
+    "CONFLICT",
+    "APPROVAL_REQUIRED",
+    "VALIDATION_FAILED",
+    "IO_ERROR",
+    "CANCELLED",
+    "INTERNAL_ERROR"
+  ],
+  "home_v2": [
+    {
+      "category": "경로",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "SOURCE/path validity",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "SOURCE/IO",
+      "destination_scope": "경로 등록 설정 또는 관련 Source 상세",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC02",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC04",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "미등록/삭제/접근 권한/중첩 경로 A 및 정상 B",
+        "expected": "정상 B 유지, 원인/경로/접근 불가 구분, 유효 재검사 후에만 해결; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships",
+      "ui_design": {
+        "summary": "Home 유형별 count + 동일 A19/I12 projection revision의 상태바 총계; 미해결 ERROR만, WARNING 별도",
+        "row": "category, localized message, source/target ref, support, occurrence count, last seen, retryability, evidence/revision",
+        "click": "NM-109 context to exact target; unresolved/unavailable stays detail with reason; no auto mutation",
+        "resolution": "valid recheck/evidence only; no log delete/expiry/hide resolution"
+      }
+    },
+    {
+      "category": "데이터",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "PARSE/IDENTITY/RELATION",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "PARSE/IDENTITY/RELATION",
+      "destination_scope": "해당 Record/File Viewer 또는 원본 조회",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC01",
+        "ERR-AC02",
+        "ERR-AC03",
+        "ERR-AC04",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "손상/미지원/동일 ID 타 출처/누락 참조",
+        "expected": "정상 레코드 유지, 누락·미지원·파싱 실패·모호 구분, 임의 대상 금지; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships",
+      "ui_design": {
+        "summary": "Home 유형별 count + 동일 A19/I12 projection revision의 상태바 총계; 미해결 ERROR만, WARNING 별도",
+        "row": "category, localized message, source/target ref, support, occurrence count, last seen, retryability, evidence/revision",
+        "click": "NM-109 context to exact target; unresolved/unavailable stays detail with reason; no auto mutation",
+        "resolution": "valid recheck/evidence only; no log delete/expiry/hide resolution"
+      }
+    },
+    {
+      "category": "모드",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "source/mod metadata",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "SOURCE/PARSE/IO",
+      "destination_scope": "선택 Mod Source/데이터 상세",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC02",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC01",
+        "ERR-AC03",
+        "ERR-AC04",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "메타 누락·잘못된 출처·읽기 오류, 동명 모드",
+        "expected": "정확 Source 유지, 정상 모드 격리, 미확인 실제 등록 추정 금지; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships",
+      "ui_design": {
+        "summary": "Home 유형별 count + 동일 A19/I12 projection revision의 상태바 총계; 미해결 ERROR만, WARNING 별도",
+        "row": "category, localized message, source/target ref, support, occurrence count, last seen, retryability, evidence/revision",
+        "click": "NM-109 context to exact target; unresolved/unavailable stays detail with reason; no auto mutation",
+        "resolution": "valid recheck/evidence only; no log delete/expiry/hide resolution"
+      }
+    },
+    {
+      "category": "모드 관리",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "dependency/load plan; actual order not assumed",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "RELATION/VALIDATION",
+      "destination_scope": "모드 관리의 해당 비교/계획 항목",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC12",
+        "COM-AC05",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC03",
+        "ERR-AC04",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "누락 의존성·충돌/순서 근거 미확인",
+        "expected": "실제 오류와 후보/미확인 분리, 자동 순서 적용·원본 변경 없음; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships",
+      "ui_design": {
+        "summary": "Home 유형별 count + 동일 A19/I12 projection revision의 상태바 총계; 미해결 ERROR만, WARNING 별도",
+        "row": "category, localized message, source/target ref, support, occurrence count, last seen, retryability, evidence/revision",
+        "click": "NM-109 context to exact target; unresolved/unavailable stays detail with reason; no auto mutation",
+        "resolution": "valid recheck/evidence only; no log delete/expiry/hide resolution"
+      }
+    },
+    {
+      "category": "스킨",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "RESOURCE and supported runtime",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "RESOURCE/VALIDATION",
+      "destination_scope": "정확 리소스/전문 스킨 화면",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC12",
+        "COM-AC05",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC04",
+        "ERR-AC05",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "Atlas/PNG/참조 누락, 미지원 runtime, 같은 basename FX",
+        "expected": "실제 오류와 미지원 분리, 해당 리소스 정확 연결, 임의 자동 교체 금지; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships",
+      "ui_design": {
+        "summary": "Home 유형별 count + 동일 A19/I12 projection revision의 상태바 총계; 미해결 ERROR만, WARNING 별도",
+        "row": "category, localized message, source/target ref, support, occurrence count, last seen, retryability, evidence/revision",
+        "click": "NM-109 context to exact target; unresolved/unavailable stays detail with reason; no auto mutation",
+        "resolution": "valid recheck/evidence only; no log delete/expiry/hide resolution"
+      }
+    },
+    {
+      "category": "번역",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "LOC and protected tokens",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "LOC/PARSE",
+      "destination_scope": "자원 관리자 > 번역 및 폰트 또는 관련 원본 조회",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC03",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC02",
+        "ERR-AC03",
+        "ERR-AC04",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "누락 키/손상/토큰/동일 ID 다중 occurrence",
+        "expected": "번역 누락·빈 값·파싱 오류 구분, 보호 토큰/원문 유지, fallback 해결 아님; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships",
+      "ui_design": {
+        "summary": "Home 유형별 count + 동일 A19/I12 projection revision의 상태바 총계; 미해결 ERROR만, WARNING 별도",
+        "row": "category, localized message, source/target ref, support, occurrence count, last seen, retryability, evidence/revision",
+        "click": "NM-109 context to exact target; unresolved/unavailable stays detail with reason; no auto mutation",
+        "resolution": "valid recheck/evidence only; no log delete/expiry/hide resolution"
+      }
+    },
+    {
+      "category": "Workspace",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "WORKSPACE and SAVE_BLOCK",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "WORKSPACE/AUTH/VALIDATION",
+      "destination_scope": "동일 Workspace 상세/검증/복구",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC05",
+        "COM-AC06",
+        "COM-AC07",
+        "COM-AC08",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC05",
+        "ERR-AC06",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "stale revision, 실패 저장, SAVE_BLOCK, 복구 초안",
+        "expected": "dirty와 마지막 정상본 보호, 저장 차단과 Export 차단 구분, 실제 정상 재검사만 해결; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships",
+      "ui_design": {
+        "summary": "Home 유형별 count + 동일 A19/I12 projection revision의 상태바 총계; 미해결 ERROR만, WARNING 별도",
+        "row": "category, localized message, source/target ref, support, occurrence count, last seen, retryability, evidence/revision",
+        "click": "NM-109 context to exact target; unresolved/unavailable stays detail with reason; no auto mutation",
+        "resolution": "valid recheck/evidence only; no log delete/expiry/hide resolution"
+      }
+    },
+    {
+      "category": "Export",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "EXPORT and EXPORT_BLOCK",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "EXPORT/VALIDATION/AUTH",
+      "destination_scope": "정확 패키지/문서 출력 작업 또는 오류 상세",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC05",
+        "COM-AC08",
+        "COM-AC11",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC05",
+        "ERR-AC06",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "필수 검증 실패, 미승인, 경로/출력 실패",
+        "expected": "이전 출력 보호, 승인·로그 삭제·실패 취소는 해결 아님, 패키지/문서 분리; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships",
+      "ui_design": {
+        "summary": "Home 유형별 count + 동일 A19/I12 projection revision의 상태바 총계; 미해결 ERROR만, WARNING 별도",
+        "row": "category, localized message, source/target ref, support, occurrence count, last seen, retryability, evidence/revision",
+        "click": "NM-109 context to exact target; unresolved/unavailable stays detail with reason; no auto mutation",
+        "resolution": "valid recheck/evidence only; no log delete/expiry/hide resolution"
+      }
+    }
+  ],
+  "trace_v3_v4": [
+    {
+      "id": "V3-AMM-003",
+      "source": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-AMM-AC03",
+          "active": [
+            "V3-AMM-TV03"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-AMM-AC26",
+          "active": [
+            "V3-AMM-TV03",
+            "V3-AMM-TV09"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-AMM-004",
+      "source": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-AMM-AC04",
+          "active": [
+            "V3-AMM-TV04",
+            "V3-AMM-TV05"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-AMM-AC27",
+          "active": [
+            "V3-AMM-TV04",
+            "V3-AMM-TV05",
+            "V3-AMM-TV06",
+            "V3-AMM-TV07"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-AMM-007",
+      "source": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-AMM-AC07",
+          "active": [
+            "V3-AMM-TV08"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-AMM-AC28",
+          "active": [
+            "V3-AMM-TV08",
+            "V3-AMM-TV09"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-AMM-008",
+      "source": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-AMM-AC08",
+          "active": [
+            "V3-AMM-TV03",
+            "V3-AMM-TV08"
+          ],
+          "conditional": [
+            "V3-AMM-TV08"
+          ],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-AMM-AC26",
+          "active": [
+            "V3-AMM-TV03",
+            "V3-AMM-TV09"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-AMM-011",
+      "source": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-AMM-AC11",
+          "active": [
+            "V3-AMM-TV10"
+          ],
+          "conditional": [
+            "V3-AMM-TV10"
+          ],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-AMM-AC29",
+          "active": [
+            "V3-AMM-TV10",
+            "V3-AMM-TV16"
+          ],
+          "conditional": [
+            "V3-AMM-TV10"
+          ],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-AMM-021",
+      "source": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-AMM-AC21",
+          "active": [
+            "V3-AMM-TV03",
+            "V3-AMM-TV07"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-AMM-022",
+      "source": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-AMM-AC22",
+          "active": [
+            "V3-AMM-TV15"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-AMM-AC33",
+          "active": [
+            "V3-AMM-TV15"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-AMM-024",
+      "source": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-AMM-AC24",
+          "active": [],
+          "conditional": [],
+          "context": [
+            "V3-AMM-TV10",
+            "V3-AMM-TV12"
+          ],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-AMM-AC34",
+          "active": [
+            "V3-AMM-TV15",
+            "V3-AMM-TV16"
+          ],
+          "conditional": [
+            "V3-AMM-TV16"
+          ],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-BAA-001",
+      "source": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-BAA-AC01",
+          "active": [
+            "V3-BAA-TV01"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-BAA-AC27",
+          "active": [
+            "V3-BAA-TV01"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-BAA-002",
+      "source": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-BAA-AC02",
+          "active": [
+            "V3-BAA-TV01"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-BAA-AC27",
+          "active": [
+            "V3-BAA-TV01"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-BAA-013",
+      "source": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-BAA-AC13",
+          "active": [
+            "V3-BAA-TV11"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-BAA-AC33",
+          "active": [
+            "V3-BAA-TV11",
+            "V3-BAA-TV13"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-BAA-018",
+      "source": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-BAA-AC18",
+          "active": [
+            "V3-BAA-TV13"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-BAA-AC33",
+          "active": [
+            "V3-BAA-TV11",
+            "V3-BAA-TV13"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-BAA-AC36",
+          "active": [
+            "V3-BAA-TV13"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-BAA-019",
+      "source": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-BAA-AC19",
+          "active": [
+            "V3-BAA-TV07",
+            "V3-BAA-TV13"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-BAA-AC36",
+          "active": [
+            "V3-BAA-TV13"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-BAA-020",
+      "source": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-BAA-AC20",
+          "active": [
+            "V3-BAA-TV14",
+            "V3-BAA-TV18"
+          ],
+          "conditional": [
+            "V3-BAA-TV18"
+          ],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-BAA-AC37",
+          "active": [
+            "V3-BAA-TV14",
+            "V3-BAA-TV18"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-BAA-022",
+      "source": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-BAA-AC22",
+          "active": [
+            "V3-BAA-TV16"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-BAA-AC38",
+          "active": [
+            "V3-BAA-TV15",
+            "V3-BAA-TV16"
+          ],
+          "conditional": [
+            "V3-BAA-TV15"
+          ],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V3-BAA-023",
+      "source": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+      "ac": [
+        {
+          "id": "V3-BAA-AC23",
+          "active": [
+            "V3-BAA-TV17"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        },
+        {
+          "id": "V3-BAA-AC39",
+          "active": [
+            "V3-BAA-TV17"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V4-AIC-007",
+      "source": "| V4-AIC-007 | 생성 결과 매핑 및 형식 검토 | P0 | 요청 식별자·대상 유형·반환 결과·기준 revision | 기존 반환 매핑/검증 흐름 확장; 누락·중복·잘못된 대상 및 형식 오류 확인 | 정상 후보 및 오류 목록 | V4-AIC-AC07 | MCP-014, V3-AL-016/AC35 |",
+      "ac": [
+        {
+          "id": "V4-AIC-AC07",
+          "active": [
+            "V4-AIC-TV02"
+          ],
+          "conditional": [],
+          "context": [
+            "V4-AIC-TV04"
+          ],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V4-AIC-009",
+      "source": "| V4-AIC-009 | 게임 데이터 및 밸런스 검증 연계 | P0 | 구조화 콘텐츠 후보·수치·참조·리소스 | 기존 파서/검증/밸런스 서비스에 전달하고 AI 제안과 실제 검증 결과 구분 | 오류·경고·미검증 및 수치 제안 | V4-AIC-AC09 | MCP-006/007/010, V4-COM-005 |",
+      "ac": [
+        {
+          "id": "V4-AIC-AC09",
+          "active": [
+            "V4-AIC-TV03"
+          ],
+          "conditional": [
+            "V4-AIC-TV05"
+          ],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "V4-AIC-012",
+      "source": "| V4-AIC-012 | 대량 생성 작업 및 실패 처리 | P1 | 대상 목록·분할 작업·반환 상태 | V3 대규모 작업 관리 재사용, 부분 성공/누락/실패/재시도 및 수동 작업 경로 구분 | 진행·반환·오류 및 검수 대기 목록 | V4-AIC-AC12 | MCP-014, V3-AL-016/017 |",
+      "ac": [
+        {
+          "id": "V4-AIC-AC12",
+          "active": [
+            "V4-AIC-TV02",
+            "V4-AIC-TV04"
+          ],
+          "conditional": [],
+          "context": [],
+          "deferred": [],
+          "execution": "NOT_RUN"
+        }
+      ],
+      "reciprocal": true,
+      "unknown_tv": [],
+      "status": "EXISTING_REFERENCE_ONLY_NOT_NEW_AC",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "trace_limit": "COM-V2-19 temporary, existing V2 LG/B/COM/ERR reference reuse not exact formal leaf mapping; V3/V4 canonical AC/TV roles retrieved, not new mapping or acceptance. V4 AIC-007 TV04 context only; AMM-024 TV10/12 context; V5/6 unchanged.",
+  "dtos": [
+    {
+      "name": "IssueTargetRef",
+      "fields": "typed exact source/file/record+field/Workspace/output/profile/addon refs; unknown operation/event scoped",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "IssueKey",
+      "fields": "version, semantic owner+cause predicate, exact target, field/occurrence discriminator; full tuple equality",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "IssueObservation",
+      "fields": "trusted producer, event id, operation/generation/seq, ErrorInfo, owner revisions, evidence, actionable/impact",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "IssueRecord",
+      "fields": "issue id+episode, key, OPEN/RESOLVED, first/last, occurrences, latest evidence/operation/revisions, state revision, receipt",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "DiagnosticQuery",
+      "fields": "scope, filters, page, snapshot revision",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "DiagnosticSummary",
+      "fields": "same snapshot revision, global ERROR count|null, warning separate, 8 exclusive categories and unclassified count|null, completeness/storage health",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "IssuePage",
+      "fields": "rows, total/cursor, snapshot revision, completeness",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "IssueRecheckIntent",
+      "fields": "exact issue/episode/key/state revision, owner capability and revision vector",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "IssueRecheckReceipt",
+      "fields": "trusted owner, exact predicate/scope/episode, actual checked revisions, coverage, PRESENT/ABSENT_VERIFIED/UNKNOWN, evidence, event watermark, actual effect",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "ResolutionCandidate",
+      "fields": "exact issues/targets, evidence, confidence, owner, action/preconditions, revision, risk; no approval",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "ResolutionComparison",
+      "fields": "before/after comparable predicate/scope and revisions, resolved/persisting/new/unknown",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "IssueNavigationIntent",
+      "fields": "exact refs, existing route capability, issue snapshot, origin/back; not write grant",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "DiagnosticsHealth",
+      "fields": "store health, completeness, last verified revision, overflow, fallback",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "DiagnosticLogQuery",
+      "fields": "time/level/category/source/status filters, safe sort",
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "name": "DiagnosticExportIntent",
+      "fields": "filter snapshot, TXT/CSV/JSON UTF8, redact default true, approved destination",
+      "status": "DESIGN_CANDIDATE"
+    }
+  ],
+  "ports": [
+    {
+      "owner": "A19",
+      "operation": "snapshot",
+      "signature": "DiagnosticQuery -> Result[DiagnosticSummary]",
+      "flow": "P01→A19→I12",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A19",
+      "operation": "list_errors",
+      "signature": "DiagnosticQuery -> Result[IssuePage]",
+      "flow": "P01→A19→I12",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A19",
+      "operation": "record_task",
+      "signature": "trusted TaskEvent + owner receipt -> Result[DiagnosticSnapshot]",
+      "flow": "P01→A19→I12",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A19",
+      "operation": "reconcile_issue",
+      "signature": "trusted IssueRecheckReceipt -> Result[IssueRecord]",
+      "flow": "P01→A19→I12",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A19",
+      "operation": "query_logs",
+      "signature": "DiagnosticLogQuery -> Result[Page]",
+      "flow": "P01→A19→I12",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A19",
+      "operation": "delete_logs",
+      "signature": "confirmed log IDs -> Result[DiagnosticSnapshot]",
+      "flow": "P01→A19→I12",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A19",
+      "operation": "prepare_log_export",
+      "signature": "DiagnosticExportIntent -> preview only; actual writer ownership open",
+      "flow": "P01→A19→I12",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A09",
+      "operation": "resolve_issue_target",
+      "signature": "IssueNavigationIntent -> RouteResolution",
+      "flow": "P01/P02→A09",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A15",
+      "operation": "analyze_issue",
+      "signature": "exact issue + scope -> ResolutionCandidate[] (P06 reuse)",
+      "flow": "P02→A15",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A13",
+      "operation": "preview_resolution",
+      "signature": "candidate + exact workspace -> ChangePreview (P03/P06 reuse)",
+      "flow": "P02→A13",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A14",
+      "operation": "recheck_validation",
+      "signature": "exact workspace + rule scope -> existing ValidationReport",
+      "flow": "P02→A14",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "owner": "A13/A17/P05",
+      "operation": "apply_or_export",
+      "signature": "existing owner-specific approved plan only; no generic effect endpoint",
+      "flow": "existing host paths only",
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "flows": [
+    [
+      "P01→A19",
+      "A19→I12"
+    ],
+    [
+      "P01→A09",
+      "P02→A09"
+    ],
+    [
+      "P01→A01",
+      "P01→A02"
+    ],
+    [
+      "P02→A05",
+      "P02→A06",
+      "P02→A07",
+      "P02→A08",
+      "P02→A12"
+    ],
+    [
+      "P02→A15",
+      "A15→A04",
+      "A15→A08"
+    ],
+    [
+      "P02→A13",
+      "A13→A14",
+      "A13→I08",
+      "A14→I08"
+    ],
+    [
+      "P02→A14",
+      "A14→D03",
+      "A14→I05"
+    ],
+    [
+      "P02→A17",
+      "A17→A14",
+      "A17→I08",
+      "A17→I09",
+      "P02→A18",
+      "A18→I10"
+    ]
+  ],
+  "state": {
+    "issue": [
+      "OPEN",
+      "RESOLVED"
+    ],
+    "work": [
+      "NOT_STARTED",
+      "ANALYZING",
+      "CANDIDATE_READY",
+      "AWAITING_APPROVAL",
+      "APPLYING",
+      "RECHECKING",
+      "FAILED",
+      "CANCELLED",
+      "RECOVERY_REQUIRED"
+    ],
+    "result": [
+      "OK",
+      "PARTIAL",
+      "ERROR",
+      "CANCELLED"
+    ],
+    "effect": [
+      "NO_EFFECT",
+      "PROPOSAL_ONLY",
+      "COMMITTED",
+      "RESTORED_VERIFIED",
+      "RECOVERY_REQUIRED",
+      "UNKNOWN"
+    ],
+    "guard": "axes separate; trusted current evidence alone resolves. Recurrence new episode. Workflow completion or cancel not issue resolution."
+  },
+  "identity": "Versioned typed semantic owner/cause predicate + exact target tuple + field/occurrence discriminator; hash index with full tuple equality. Stable key excludes message, language, operation/revision only when stable identity verified; unknown target operation/event scoped; no automatic merge or DataID-only matching. Missing reference includes referring target and absent reference discriminator; rule version if predicate changes. Track owner revisions and accepted event/generation/sequence, occurrence dedup, new episode after resolution. Current source identities not assumed equivalent after migration.",
+  "storage": {
+    "owner": "A19 policy/I12 sole diagnostics owner, one app-owned repository; separate logical open issue/history/logs/accepted-event/receipt/checkpoint collections, no parallel Home DB or I05/I08/I11 issue writer.",
+    "design": "Single writer transaction or durable journal plus verified replay; atomically update issue/event receipt/projection revision; logs independent retention; preserve open issues. Actual SQLite vs journal, DDL, path, durability Windows validation and log exporter owner binding remain open. Do not claim old memory sessions recoverable. Legacy ID and unknown/actionable warning retain until exact recheck; explicit backup/copy/validate/readback, failed migration preserve old.",
+    "overflow": "count null when incomplete; last known labelled; bounded fallback without recursion or changing original operation receipt. 30d default 7/30/90; 10MB/file and 100MB total candidate not tested; existing memory limits not durable policy."
+  },
+  "aggregation": "P01 shared immutable A19/I12 snapshot for Home/statusbar/log; global distinct unresolved ERROR only; WARNING separate; eight approved primary buckets assigned by owning feature, one issue counted once. Outside-eight unresolved errors remain in global total and log list; show unclassified count/notice candidate, no ninth official category; P09 review placement, legacy actionable warning needs review. All views same revision and scope. Filter/page counts separate, incomplete/overflow not zero.",
+  "workflow": [
+    "Trusted owner ErrorInfo + evidence → P01 fixed task bridge → A19/I12; no P02→A19 or A14→A19; no arbitrary producer. Redact and validate event provenance, update episode and publish revision.",
+    "V2 select exact issue→A09 existing route; no automatic choice/edit or dirty disposal. If unavailable show reason and preserve Back.",
+    "V3 A15 compares actual evidenced conflicts/dependencies/references/order; observed vs proposal separate, technical A05 load-order gate remains. Candidate evidence/support/affected targets, no assumed winner.",
+    "A13 preview + A14 validation exact selected scope/revisions; before/after comparable predicates; stale/excluded scope re-preview, revalidate, reapprove. A3/A4/A5 separate local approval via existing owner; source/Save read-only. A5 external manager unbound.",
+    "Owner recheck exact predicate, scope and current revision; reconcile only verified absent/precise cause removed, full coverage, accepted observation watermark and known effect, same issue episode. Partial, cancelled, stale, unknown, failed or skipped stay open. New errors separate. Batch recheck per-item resolved/present/unknown/skipped/cancelled/failed, no auto write, write failure affected plan stops.",
+    "SAVE_BLOCK actual safety/write vs EXPORT_BLOCK required game rules/references/format/rights; safe incomplete draft allowed if safe; not severity. Owner receipt wins after irreversible commit; unknown effect recovery required, never blind retry."
+  ],
+  "not_resolution": [
+    "log delete/expiry",
+    "hide/disable/unregister",
+    "approval",
+    "recommendation",
+    "draft/staging",
+    "unrelated success",
+    "partial/empty search",
+    "permission refusal",
+    "fallback",
+    "cancel",
+    "process exit",
+    "unverified rollback"
+  ],
+  "integration": {
+    "P04": "Save manual authorized RO; redact raw paths/content; unknown report metric not automatic error",
+    "P05": "unknown effect/restore recovery required, no A5 binding or blind retry",
+    "P07": "disabled/unregistered/unsupported/unknown normal states no issue; actual validated failure, crash, security violation candidate actionable only with trusted owner evidence; expected access refusal/approval required not persistent issue by itself. Quarantine not resolution, disable retains issue. P07 owner and OS containment unverified.",
+    "P09": "8 category Home, remaining count notice design, exact route/back/dirty, settings and statusbar; no menu increase"
+  },
+  "test_design": {
+    "model_source": {
+      "key": "function key(o){return JSON.stringify(o.known?[o.owner,o.cause,o.target,o.discriminator??\"\"]:[o.owner,o.cause,\"unknown\",o.operation,o.event])}",
+      "observe": "function observe(s,o){if(s.events.includes(o.event)||!o.trusted)return s;let n=JSON.parse(JSON.stringify(s));n.events.push(o.event);if(o.severity!==\"ERROR\"||!o.actionable)return n;let k=key(o),old=n.issues.find(i=>i.key===k&&i.state===\"OPEN\");if(old){old.count++;old.revision=Math.max(old.revision,o.revision);old.seq=Math.max(old.seq,o.seq)}else n.issues.push({key:k,id:o.event,state:\"OPEN\",count:1,revision:o.revision,seq:o.seq,category:o.category,episode:1+n.issues.filter(i=>i.key===k).length});return n}",
+      "reconcile": "function reconcile(s,r){let n=JSON.parse(JSON.stringify(s)),i=n.issues.find(i=>i.id===r.id&&i.state===\"OPEN\");if(!i||!r.trusted||!r.complete||r.verdict!==\"ABSENT_VERIFIED\"||r.key!==i.key||r.episode!==i.episode||r.checkedRevision!==r.currentRevision||r.currentRevision<i.revision||r.observedSeq!==i.seq||!r.exact||!r.coverage||r.unknownEffect||!r.predicateMatch)return n;i.state=\"RESOLVED\";return n}",
+      "summary": "function summary(s,complete=true){let open=s.issues.filter(i=>i.state===\"OPEN\"),b={};for(let x of open)b[x.category]=(b[x.category]??0)+1;return {count:complete?open.length:null,buckets:complete?b:null}}",
+      "effect": "function effect(r){if(r.receipt===\"COMMITTED\")return \"COMMITTED\";if(r.receipt===\"RESTORED_VERIFIED\")return \"RESTORED_VERIFIED\";if(r.effectStarted)return \"RECOVERY_REQUIRED\";if(r.cancel)return \"CANCELLED_NO_EFFECT\";return \"NO_EFFECT\"}",
+      "canApply": "function canApply(a){return a.hostOwner&&a.localApproval&&a.validated&&a.exact&&a.fresh&&!a.used&&!a.protected&&!a.auto&&a.gate&&a.permission===a.required&&(!a.external||a.externalVerified&&a.backup)}",
+      "classify": "function classify(kind){return [\"NOT_REGISTERED\",\"DISABLED\",\"UNSUPPORTED\",\"UNKNOWN\",\"CANCELLED\",\"EMPTY\",\"APPROVAL_REQUIRED\"].includes(kind)?\"NON_ERROR_STATE\":[\"VIOLATION\",\"CRASH\",\"RECOVERY_UNKNOWN\",\"VALIDATED_FAILURE\"].includes(kind)?\"ERROR_CANDIDATE\":\"REVIEW\"}",
+      "compare": "function compare(b,a){return b.complete&&a.complete&&b.scope===a.scope&&b.rule===a.rule?\"COMPARABLE\":\"NOT_COMPARABLE\"}"
+    },
+    "cases": [
+      {
+        "name": "dedup across op/revision",
+        "actual": 1,
+        "expected": 1,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "repeat count",
+        "actual": 2,
+        "expected": 2,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "replay",
+        "actual": {
+          "issues": [
+            {
+              "key": "[\"A14\",\"missing_reference\",[\"sourceA\",\"recordA\",\"fieldX\"],\"refY\"]",
+              "id": "event1",
+              "state": "OPEN",
+              "count": 2,
+              "revision": 2,
+              "seq": 2,
+              "category": "데이터",
+              "episode": 1
+            }
+          ],
+          "events": [
+            "event1",
+            "event2"
+          ],
+          "logs": [
+            "log1"
+          ]
+        },
+        "expected": {
+          "issues": [
+            {
+              "key": "[\"A14\",\"missing_reference\",[\"sourceA\",\"recordA\",\"fieldX\"],\"refY\"]",
+              "id": "event1",
+              "state": "OPEN",
+              "count": 2,
+              "revision": 2,
+              "seq": 2,
+              "category": "데이터",
+              "episode": 1
+            }
+          ],
+          "events": [
+            "event1",
+            "event2"
+          ],
+          "logs": [
+            "log1"
+          ]
+        },
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "distinct source",
+        "actual": 2,
+        "expected": 2,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "distinct field",
+        "actual": 2,
+        "expected": 2,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "distinct cause",
+        "actual": 2,
+        "expected": 2,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "distinct owner",
+        "actual": 2,
+        "expected": 2,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "unknown targets distinct",
+        "actual": 2,
+        "expected": 2,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "warning",
+        "actual": 0,
+        "expected": 0,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "not actionable",
+        "actual": 0,
+        "expected": 0,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "untrusted",
+        "actual": 0,
+        "expected": 0,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "verified resolution",
+        "actual": "RESOLVED",
+        "expected": "RESOLVED",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "recurrence episode",
+        "actual": [
+          1,
+          2
+        ],
+        "expected": [
+          1,
+          2
+        ],
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "recur active count",
+        "actual": 1,
+        "expected": 1,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt untrusted",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt incomplete",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt present",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt unknown",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt wrong key",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt wrong episode",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt stale",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt both old",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt new observation",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt wrong target",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt partial coverage",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt unknown effect",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt wrong predicate",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "receipt wrong id",
+        "actual": "OPEN",
+        "expected": "OPEN",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "delete logs independent",
+        "actual": {
+          "count": 1,
+          "buckets": {
+            "데이터": 1
+          }
+        },
+        "expected": {
+          "count": 1,
+          "buckets": {
+            "데이터": 1
+          }
+        },
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "unknown count overflow",
+        "actual": {
+          "count": null,
+          "buckets": null
+        },
+        "expected": {
+          "count": null,
+          "buckets": null
+        },
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "resolved excluded",
+        "actual": 0,
+        "expected": 0,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "category summary",
+        "actual": {
+          "데이터": 1
+        },
+        "expected": {
+          "데이터": 1
+        },
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "NOT_REGISTERED",
+        "actual": "NON_ERROR_STATE",
+        "expected": "NON_ERROR_STATE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "DISABLED",
+        "actual": "NON_ERROR_STATE",
+        "expected": "NON_ERROR_STATE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "UNSUPPORTED",
+        "actual": "NON_ERROR_STATE",
+        "expected": "NON_ERROR_STATE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "UNKNOWN",
+        "actual": "NON_ERROR_STATE",
+        "expected": "NON_ERROR_STATE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "CANCELLED",
+        "actual": "NON_ERROR_STATE",
+        "expected": "NON_ERROR_STATE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "EMPTY",
+        "actual": "NON_ERROR_STATE",
+        "expected": "NON_ERROR_STATE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "APPROVAL_REQUIRED",
+        "actual": "NON_ERROR_STATE",
+        "expected": "NON_ERROR_STATE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "VIOLATION",
+        "actual": "ERROR_CANDIDATE",
+        "expected": "ERROR_CANDIDATE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "CRASH",
+        "actual": "ERROR_CANDIDATE",
+        "expected": "ERROR_CANDIDATE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "RECOVERY_UNKNOWN",
+        "actual": "ERROR_CANDIDATE",
+        "expected": "ERROR_CANDIDATE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "VALIDATED_FAILURE",
+        "actual": "ERROR_CANDIDATE",
+        "expected": "ERROR_CANDIDATE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "commit wins cancel",
+        "actual": "COMMITTED",
+        "expected": "COMMITTED",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "unknown effect",
+        "actual": "RECOVERY_REQUIRED",
+        "expected": "RECOVERY_REQUIRED",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "verified restore",
+        "actual": "RESTORED_VERIFIED",
+        "expected": "RESTORED_VERIFIED",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "cancel before effect",
+        "actual": "CANCELLED_NO_EFFECT",
+        "expected": "CANCELLED_NO_EFFECT",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "approved synthetic host",
+        "actual": true,
+        "expected": true,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply not owner",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply no approval",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply unvalidated",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply target mismatch",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply stale",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply replay",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply protected",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply auto",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply gate missing",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply A3 not A4",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply A5 unverified",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "apply A5 no backup",
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "same comparison",
+        "actual": "COMPARABLE",
+        "expected": "COMPARABLE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "missing coverage",
+        "actual": "NOT_COMPARABLE",
+        "expected": "NOT_COMPARABLE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "changed scope",
+        "actual": "NOT_COMPARABLE",
+        "expected": "NOT_COMPARABLE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      },
+      {
+        "name": "changed rule",
+        "actual": "NOT_COMPARABLE",
+        "expected": "NOT_COMPARABLE",
+        "pass": true,
+        "scope": "PURE_SYNTHETIC_MODEL_ONLY"
+      }
+    ],
+    "limits": "Pure synthetic predicates with simplified scalar revision and boolean evidence; not product Python/DB/IPC/UI/authorization/OS/restart/actual game. Cases are model results, no actual product pass.",
+    "actual_fixtures": [
+      {
+        "scope": "경로",
+        "fixture": {
+          "input": "미등록/삭제/접근 권한/중첩 경로 A 및 정상 B",
+          "expected": "정상 B 유지, 원인/경로/접근 불가 구분, 유효 재검사 후에만 해결; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+          "execution": "NOT_RUN"
+        },
+        "execution": "NOT_RUN"
+      },
+      {
+        "scope": "데이터",
+        "fixture": {
+          "input": "손상/미지원/동일 ID 타 출처/누락 참조",
+          "expected": "정상 레코드 유지, 누락·미지원·파싱 실패·모호 구분, 임의 대상 금지; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+          "execution": "NOT_RUN"
+        },
+        "execution": "NOT_RUN"
+      },
+      {
+        "scope": "모드",
+        "fixture": {
+          "input": "메타 누락·잘못된 출처·읽기 오류, 동명 모드",
+          "expected": "정확 Source 유지, 정상 모드 격리, 미확인 실제 등록 추정 금지; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+          "execution": "NOT_RUN"
+        },
+        "execution": "NOT_RUN"
+      },
+      {
+        "scope": "모드 관리",
+        "fixture": {
+          "input": "누락 의존성·충돌/순서 근거 미확인",
+          "expected": "실제 오류와 후보/미확인 분리, 자동 순서 적용·원본 변경 없음; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+          "execution": "NOT_RUN"
+        },
+        "execution": "NOT_RUN"
+      },
+      {
+        "scope": "스킨",
+        "fixture": {
+          "input": "Atlas/PNG/참조 누락, 미지원 runtime, 같은 basename FX",
+          "expected": "실제 오류와 미지원 분리, 해당 리소스 정확 연결, 임의 자동 교체 금지; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+          "execution": "NOT_RUN"
+        },
+        "execution": "NOT_RUN"
+      },
+      {
+        "scope": "번역",
+        "fixture": {
+          "input": "누락 키/손상/토큰/동일 ID 다중 occurrence",
+          "expected": "번역 누락·빈 값·파싱 오류 구분, 보호 토큰/원문 유지, fallback 해결 아님; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+          "execution": "NOT_RUN"
+        },
+        "execution": "NOT_RUN"
+      },
+      {
+        "scope": "Workspace",
+        "fixture": {
+          "input": "stale revision, 실패 저장, SAVE_BLOCK, 복구 초안",
+          "expected": "dirty와 마지막 정상본 보호, 저장 차단과 Export 차단 구분, 실제 정상 재검사만 해결; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+          "execution": "NOT_RUN"
+        },
+        "execution": "NOT_RUN"
+      },
+      {
+        "scope": "Export",
+        "fixture": {
+          "input": "필수 검증 실패, 미승인, 경로/출력 실패",
+          "expected": "이전 출력 보호, 승인·로그 삭제·실패 취소는 해결 아님, 패키지/문서 분리; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+          "execution": "NOT_RUN"
+        },
+        "execution": "NOT_RUN"
+      },
+      {
+        "scope": "durability",
+        "fixture": "restart/power loss/overflow/corrupt store/legacy warnings/concurrency/event replay/log retention",
+        "execution": "NOT_RUN"
+      },
+      {
+        "scope": "V3 AMM/BAA",
+        "fixture": "actual dependency/order, comparable recheck, stale approval, partial batch, original hashes",
+        "execution": "NOT_RUN"
+      },
+      {
+        "scope": "P07/P05/MCP",
+        "fixture": "actual OFF/denial/violation/crash/unknown effect/recovery/redaction after gate",
+        "execution": "NOT_RUN"
+      },
+      {
+        "scope": "UI",
+        "fixture": "same snapshot count, eight buckets and remainder, exact route/back/dirty, localized stable key",
+        "execution": "NOT_RUN"
+      }
+    ]
+  },
+  "handoff": "P02 formal V2 leaf trace open; P03 I12 persistence/DI/schema and log export ownership open; P09 actual UI/route, residual category decision; final Master/technical gates and rights open, full Tasks NO-GO. No V1 code/main or new module/edge/REQ change."
+}

@@ -1,0 +1,492 @@
+{
+  "document_id": "B04-V2-V3-I11-EXTERNAL-ADAPTER-AND-EXCHANGE-OWNERSHIP-CONTRACT",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "SCOPED_OWNER_DESIGN_REVIEW_COMPLETE / OWNER_OVERLAY_APPROVAL_AND_ACTUAL_BINDINGS_OPEN / FULL_TASKS_NO_GO",
+  "scope": "Design only; no actual effects, code, main or new formal IDs. Conditional MINT approval not runtime grant.",
+  "pins": [
+    {
+      "path": "docs/architecture/B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json",
+      "ref": "52f64e3dd43174aa33e48d22188f513ce8fe470a",
+      "blob": "c37e5f5d692742e1e6be597c0f68064da4e86415"
+    },
+    {
+      "path": "docs/architecture/B02-V2-V3-PORT-AND-NESTED-DTO-CONSOLIDATION_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "384e580dc89c63b58a8bf903f9242a579f80fb7a"
+    },
+    {
+      "path": "docs/architecture/P05-V2-EXTERNAL-MANAGER-ADAPTER-PHYSICAL-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "e1cf1e2729b543e223da3e3a29f4c594389717c7"
+    },
+    {
+      "path": "docs/architecture/P04-V2-SAVE-REPORT-OWNERSHIP-AND-TRUST-CONTRACT_v0.1.json",
+      "ref": "abff9d3d708924fde87b94c71c493483a7810318",
+      "blob": "f150c4463eed9051e0098bb219a61261ff84b61a"
+    },
+    {
+      "path": "docs/architecture/MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "ref": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    }
+  ],
+  "notion_sources": [
+    "42cc68f5db4c817a829ce7e2fcdc9d80",
+    "42ec68f5db4c81539054f0075a3a7709",
+    "42fc68f5db4c814aa60ad247386e85f1",
+    "42ec68f5db4c815f98c8d7e0d23a7691"
+  ],
+  "code_observation": {
+    "ref": "87b3c575ecc4ec3ede4ba4012ab27b533a26797f",
+    "files": [
+      [
+        "src/dd_viewer/backend/settings/session_storage.py",
+        "30ac82290d4f4ca3f419bcd418bc5160433d4213"
+      ],
+      [
+        "src/dd_viewer/backend/settings/preferences.py",
+        "700ae7ca5225a3ccce910f2d094761092bf95374"
+      ],
+      [
+        "src/dd_viewer/backend/services/common/settings.py",
+        "7cdd44e266e0d4912211edd4a29db6bc1bbc7e8d"
+      ]
+    ],
+    "finding": "volatile settings/registration/preferences, bounded settings patch CAS; no production manager adapter established; static only"
+  },
+  "decision": {
+    "base": "MP02 I11 app-only remains binding; no game path writes.",
+    "overlay": "Select restricted I11 adapter and typed exchange target owner; Master explicit overlay approval and exact capabilities required before binding. No general IO.",
+    "alternatives": "A15 pure; A13/I08 Workspace; I09 packages; I10 reports; I12 trusted transport and diagnostics; I13 not exposed.",
+    "approval": "MINT-001..011 conditional scope approved 2026-12-05; individual formal AC/TV and actual effect permission not granted."
+  },
+  "authority": [
+    [
+      "I11 core",
+      "B03 7 collections unchanged; app CAS",
+      "no external effect"
+    ],
+    [
+      "I11 manager adapter",
+      "P05 private probe/read/preview/backup/apply/readback/restore",
+      "UNBOUND"
+    ],
+    [
+      "I11 exchange adapter",
+      "P04 challenge preset and P05 mod profile only",
+      "UNBOUND"
+    ],
+    [
+      "A15",
+      "pure compare/map/order/dependency; no direct A11 or external IO"
+    ],
+    [
+      "I12",
+      "trusted injection and redacted receipt projection; B05, no business writer"
+    ]
+  ],
+  "graph_check": {
+    "nodes": 40,
+    "edges": 97,
+    "checked_pairs": 9,
+    "invalid": [],
+    "new_edges": 0
+  },
+  "allowed_pairs": [
+    [
+      "P02",
+      "A11"
+    ],
+    [
+      "A11",
+      "I11"
+    ],
+    [
+      "P02",
+      "A15"
+    ],
+    [
+      "A15",
+      "A04"
+    ],
+    [
+      "A15",
+      "A08"
+    ],
+    [
+      "P01",
+      "A19"
+    ],
+    [
+      "A19",
+      "I12"
+    ],
+    [
+      "A10",
+      "I11"
+    ],
+    [
+      "A01",
+      "A11"
+    ]
+  ],
+  "state_axes": [
+    "Source priority",
+    "internal planned order",
+    "observed manager configuration",
+    "manager recognition",
+    "actual game runtime order/override UNKNOWN until A05",
+    "historical Save observation via P04 only"
+  ],
+  "profile": {
+    "reuse": "P05 ModProfile/ProfileMember/ProfileChangeRequest; B03 mod_profile_internal collection. CREATE/COPY/EDIT/IMPORT exact immutable revisions; copy/import new profile default, explicit update exact destination revision and approval. No auto active profile switch/apply/install/sync.",
+    "portability": "Foreign UUID/title/path not local identity; typed portable namespace/id/version hints and ordered enabled flags untrusted. Independent A15 exact map via trusted transport. Unresolved imports stay draft until mapping or explicit omission with new preview; no fabricated SourceRef or silent removal. Existing exact locally retired ref remains tombstone.",
+    "storage": "Distinct profile and collection revisions, CAS under lock with expected digest; previous versions immutable; no cross-store rollback.",
+    "dto_delta": "Separate candidate typed exchange envelope: schema_version, kind, profile metadata, ordered portable hints, provenance, digest. No absolute path/raw Save/config/secret/executable fields. Bounds and grammar approval before binding."
+  },
+  "exchange": {
+    "kinds": [
+      "MOD_PROFILE P05",
+      "CHALLENGE_PRESET P04 RPT26"
+    ],
+    "import": "Explicit selected regular file, bounded strict decode; duplicate keys, unknown schema, invalid types, executable content, links/traversal rejected. No network/path auto-resolution. Exact mapping/validation and collection revision preview; explicit grant, re-read file hash, CAS app-only. P04 finite grammar and default cloning.",
+    "export": "Exact immutable version, explicit canonical destination disjoint from protected roots and manager config; exclusive no-clobber creation or verified equivalent. Overwrite only same-kind supported output with explicit approval and verified backup/restore. Stage/validate/recheck/readback; uncertain effect recovery required. No implicit manager apply or mod/document/Save output.",
+    "receipt": "Reuse P04/P05 public ports; private binding metadata kind/direction, op id, codec/schema, input/collection/profile/destination fingerprints, target identity and approval scope. B02 review before binding.",
+    "namespace": "Separate app-owned exchange journals/receipts and manager private backup/journal namespace, no actual path chosen or secret grant persisted."
+  },
+  "manager": {
+    "reuse": "P05 15 ports, 7 adapter ports, 24 DTO and 13 states unchanged.",
+    "capability": "Exact version/build/schema/scope, read/write independently gated. No nearest parser fallback or auto launch. Protected game/mod/Workshop/Save/Workspace/output, ambiguous or linked target denies external write. Safe protected read only through existing approved owner, no generic access.",
+    "transaction": "OBSERVED→COMPARED→PREVIEW_READY→BACKUP_VERIFIED→APPROVED→PREPARED→APPLYING→READBACK→CONFIG_APPLIED. Exact backup/restore contract; one-use local grant binds base/proposed/comparison/backup/profile/index/adapter/schema/target/scope; verified exclusive quiescence or documented transaction, fresh handle/fingerprint recheck. Pre-effect abort; mismatch observe first; only exact own effect and authorized rollback; otherwise RECOVERY_REQUIRED. Separate restore preview/grant. CONFIG_APPLIED not game success. Same op and bound fingerprint returns known receipt; unknown effect no retry.",
+    "recovery": "Retain unresolved backup/journal, verify current target and backup before restore, no third-party overwrite; exact readback; no cross-store atomicity. Actual Windows crash/lock/power-loss/ACL tests required."
+  },
+  "trace": {
+    "mint": "001/002/010 environment; 003 identity; 004/005 observed state; 006 apply; 007 profile/exchange; 008 backup/restore; 009 compare; 011 legacy/Save; no new formal IDs",
+    "other": "MOD-003/004, RPT26; P05 MOD/ADV unchanged. V3 automatic optimization/sync not enabled."
+  },
+  "gates": [
+    [
+      "OWNER_OVERLAY",
+      "Master explicit narrow owner approval"
+    ],
+    [
+      "READ/IDENTITY/A05",
+      "actual manager version/API/schema, identity/order/scope"
+    ],
+    [
+      "WRITE/A01",
+      "Windows target/lock/no-clobber/replace/backup/readback/crash"
+    ],
+    [
+      "RIGHTS",
+      "interface use and redistribution"
+    ],
+    [
+      "B03",
+      "actual persistence and migration"
+    ],
+    [
+      "B05",
+      "trusted transport/grants/redacted diagnostics"
+    ],
+    [
+      "B01/B02/B07/B09",
+      "formal trace/types/routes/UAT/release"
+    ]
+  ],
+  "synthetic": {
+    "scope": "pure JS predicate/outcome model; hypothetical flags, not real authorization; no OS or product",
+    "gate_source": "x=>{if(x.protected||x.uncertainTarget||!x.localSelection||!x.ownerApproved||!x.versionVerified||!x.rights)return \"BLOCK\";if(x.kind===\"READ\")return x.schemaVerified?\"ALLOW_READ\":\"BLOCK\";if(x.kind===\"IMPORT\")return x.schemaVerified&&x.valid&&x.fresh&&x.grant?\"ALLOW_APP_IMPORT\":\"BLOCK\";if(x.kind===\"EXCHANGE_EXPORT\")return x.valid&&x.fresh&&x.grant&&x.safeWriter&&(x.newFile||x.backup)?\"ALLOW_FILE_EXPORT\":\"BLOCK\";if([\"MANAGER_APPLY\",\"MANAGER_RESTORE\"].includes(x.kind))return x.schemaVerified&&x.valid&&x.fresh&&x.grant&&x.backup&&x.lock&&x.safeWriter&&x.trustedInputs?\"ALLOW_EXTERNAL\":\"BLOCK\";return \"BLOCK\"}",
+    "outcome_source": "x=>x.replayed?(x.sameFingerprint&&x.known?\"RETURN_RECEIPT\":x.sameFingerprint?\"RECOVERY_REQUIRED\":\"CONFLICT\"):!x.effectAttempted?\"ABORTED\":x.readbackMatches?\"CONFIG_APPLIED\":x.ownEffectVerified&&x.rollbackGranted?\"ROLLBACK_REQUIRED\":\"RECOVERY_REQUIRED\"",
+    "base_fixture": {
+      "kind": "MANAGER_APPLY",
+      "localSelection": true,
+      "ownerApproved": true,
+      "versionVerified": true,
+      "rights": true,
+      "schemaVerified": true,
+      "valid": true,
+      "fresh": true,
+      "grant": true,
+      "backup": true,
+      "lock": true,
+      "safeWriter": true,
+      "trustedInputs": true,
+      "newFile": false
+    },
+    "cases": [
+      {
+        "name": "apply candidate",
+        "patch": {},
+        "expected": "ALLOW_EXTERNAL",
+        "actual": "ALLOW_EXTERNAL"
+      },
+      {
+        "name": "deny missing localSelection",
+        "patch": {
+          "localSelection": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "deny missing ownerApproved",
+        "patch": {
+          "ownerApproved": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "deny missing versionVerified",
+        "patch": {
+          "versionVerified": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "deny missing rights",
+        "patch": {
+          "rights": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "deny missing schemaVerified",
+        "patch": {
+          "schemaVerified": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "deny missing valid",
+        "patch": {
+          "valid": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "deny missing fresh",
+        "patch": {
+          "fresh": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "deny missing grant",
+        "patch": {
+          "grant": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "deny missing backup",
+        "patch": {
+          "backup": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "deny missing lock",
+        "patch": {
+          "lock": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "deny missing safeWriter",
+        "patch": {
+          "safeWriter": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "deny missing trustedInputs",
+        "patch": {
+          "trustedInputs": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "protected",
+        "patch": {
+          "protected": true
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "uncertain target",
+        "patch": {
+          "uncertainTarget": true
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "read without write prerequisites",
+        "patch": {
+          "kind": "READ",
+          "grant": false,
+          "backup": false,
+          "lock": false
+        },
+        "expected": "ALLOW_READ",
+        "actual": "ALLOW_READ"
+      },
+      {
+        "name": "unknown read schema",
+        "patch": {
+          "kind": "READ",
+          "schemaVerified": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "import app only",
+        "patch": {
+          "kind": "IMPORT",
+          "backup": false,
+          "lock": false
+        },
+        "expected": "ALLOW_APP_IMPORT",
+        "actual": "ALLOW_APP_IMPORT"
+      },
+      {
+        "name": "invalid import",
+        "patch": {
+          "kind": "IMPORT",
+          "valid": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "new export",
+        "patch": {
+          "kind": "EXCHANGE_EXPORT",
+          "newFile": true,
+          "backup": false
+        },
+        "expected": "ALLOW_FILE_EXPORT",
+        "actual": "ALLOW_FILE_EXPORT"
+      },
+      {
+        "name": "overwrite without backup",
+        "patch": {
+          "kind": "EXCHANGE_EXPORT",
+          "backup": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "stale restore",
+        "patch": {
+          "kind": "MANAGER_RESTORE",
+          "fresh": false
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "generic write",
+        "patch": {
+          "kind": "GENERIC_WRITE"
+        },
+        "expected": "BLOCK",
+        "actual": "BLOCK"
+      },
+      {
+        "name": "no effect",
+        "input": {
+          "effectAttempted": false
+        },
+        "expected": "ABORTED",
+        "actual": "ABORTED"
+      },
+      {
+        "name": "readback",
+        "input": {
+          "effectAttempted": true,
+          "readbackMatches": true
+        },
+        "expected": "CONFIG_APPLIED",
+        "actual": "CONFIG_APPLIED"
+      },
+      {
+        "name": "unknown effect",
+        "input": {
+          "effectAttempted": true
+        },
+        "expected": "RECOVERY_REQUIRED",
+        "actual": "RECOVERY_REQUIRED"
+      },
+      {
+        "name": "own rollback",
+        "input": {
+          "effectAttempted": true,
+          "ownEffectVerified": true,
+          "rollbackGranted": true
+        },
+        "expected": "ROLLBACK_REQUIRED",
+        "actual": "ROLLBACK_REQUIRED"
+      },
+      {
+        "name": "third party",
+        "input": {
+          "effectAttempted": true,
+          "rollbackGranted": true
+        },
+        "expected": "RECOVERY_REQUIRED",
+        "actual": "RECOVERY_REQUIRED"
+      },
+      {
+        "name": "same replay",
+        "input": {
+          "replayed": true,
+          "sameFingerprint": true,
+          "known": true
+        },
+        "expected": "RETURN_RECEIPT",
+        "actual": "RETURN_RECEIPT"
+      },
+      {
+        "name": "different replay",
+        "input": {
+          "replayed": true,
+          "sameFingerprint": false
+        },
+        "expected": "CONFLICT",
+        "actual": "CONFLICT"
+      },
+      {
+        "name": "unknown replay",
+        "input": {
+          "replayed": true,
+          "sameFingerprint": true
+        },
+        "expected": "RECOVERY_REQUIRED",
+        "actual": "RECOVERY_REQUIRED"
+      }
+    ],
+    "total": 31,
+    "passed": 31,
+    "actual_manager_runs": 0,
+    "actual_writes": 0,
+    "product_tests": 0
+  },
+  "handoff": "B04 scoped review complete, overall PARTIAL, owner overlay approval and actual binding/verification OPEN. B03/P03 PARTIAL; next B05 I12 trust/broker/diagnostics/external log writer; full Tasks NO-GO."
+}

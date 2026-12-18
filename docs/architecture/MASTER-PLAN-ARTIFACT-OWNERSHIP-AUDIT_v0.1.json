@@ -1,0 +1,4812 @@
+{
+  "document_id": "MASTER-PLAN-ARTIFACT-OWNERSHIP-AUDIT",
+  "revision": "v0.1",
+  "date": "2026-12-09 KST",
+  "status": "DISCOVERY_AND_OWNERSHIP_PROPOSAL / NOT_CANONICAL_MERGE",
+  "scope": "Specify/Clarify → Common Design/PLAN01~10 → MP01~12; V2/V3 상세와 B01~06 후속 연결; Tasks 경계",
+  "snapshot_refs": {
+    "master": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+    "v1arch": "b7279a1c7909a992e22e5c1017b8d059eca4f2ac",
+    "tech": "f2f2d0ba885b6c447ea6c5b2007bb0ab9b3bde6b",
+    "main": "e9852893a250fd8237a044a68aca328052c17550",
+    "v2": "e894373d46679ccf5578fb85605ae73c2ad13d4b",
+    "v3": "97fdcf42b14420bbcc82c8d9bbc964313bec8a3a",
+    "rem": "33cdc10793d6c0e86dc44fcc45ece67078321ae1"
+  },
+  "branch_counts": {
+    "master": 248,
+    "v1arch": 23,
+    "tech": 230,
+    "main": 70,
+    "v2": 91,
+    "v3": 74,
+    "rem": 97
+  },
+  "all_unique_paths": 609,
+  "candidate_path_count": 545,
+  "candidate_family_counts": {
+    "G13": 7,
+    "G05": 60,
+    "G08": 17,
+    "G10": 4,
+    "G15": 37,
+    "G14": 28,
+    "G01": 47,
+    "G09": 14,
+    "G11": 16,
+    "G12": 230,
+    "G03": 37,
+    "G06": 12,
+    "G07": 2,
+    "G04": 3,
+    "G02": 31
+  },
+  "groups": [
+    {
+      "id": "G01",
+      "artifact": "요구사항 원문·기준선·승인/Clarify",
+      "proposed_owner": "Requirements/SDD + MP01 참조",
+      "scope": "6개 baseline, V2 Specify12/12 Clarify14/14; 승인 원문 유지, 동결은 착수 범위. 역사 복구로 오인 금지.",
+      "status": "연결됨/현행 overlay 확인 필요"
+    },
+    {
+      "id": "G02",
+      "artifact": "원문 출처·인벤토리·계보",
+      "proposed_owner": "Master Inventory/MP01",
+      "scope": "REM06 원문 보존, 1340 최초 literal union; Source Manifest, Registry scans, prose index, 192 provenance, historical 503/Viewer33. 원문과 현행 색인 분리.",
+      "status": "계승/현행 통합 필요"
+    },
+    {
+      "id": "G03",
+      "artifact": "중복·충돌·누락·예외 처분",
+      "proposed_owner": "Master Inventory/MP01",
+      "scope": "GAP001~017, REM07~09, supersession, E04 54(50 제한/4 유지), IA/역사 예외; 자동 병합 금지.",
+      "status": "분산/통합 필요"
+    },
+    {
+      "id": "G04",
+      "artifact": "사용자 목표·대표 시나리오·업무 흐름",
+      "proposed_owner": "MP10/MP09 + 버전별 시나리오",
+      "scope": "네 목표 VIEW/MANAGE/CREATE/LOCALIZE, 25 단계, CASE 4개; 사용자 만족도 조사 아님.",
+      "status": "계승 확인 및 통합 필요"
+    },
+    {
+      "id": "G05",
+      "artifact": "REQ–AC–TV·설계 추적",
+      "proposed_owner": "Master Inventory/MP01/MP09",
+      "scope": "808 후보/805 활성/2 제외/1 공백, 69 overlay; V1 724 등록과 별개. V2 93 등록·16그룹1159 원문, V3 265/365/141·433 참조. B01/P02 연결.",
+      "status": "부분 연결/전수 의미 추적 미완"
+    },
+    {
+      "id": "G06",
+      "artifact": "모듈·책임·의존성·재사용/이관",
+      "proposed_owner": "MP02/MP04/MP05",
+      "scope": "40/97, D01~08, 금지 간선, 실제 import/dispatch 별도; PLAN02와 MP02/P/B overlay.",
+      "status": "통합됨/최신 계약·권위 색인 필요"
+    },
+    {
+      "id": "G07",
+      "artifact": "데이터 모델·Source·Parser·Index·리소스·LOC",
+      "proposed_owner": "MP03/MP04",
+      "scope": "PLAN03 10단계; MP03/04/B03. 실제 게임 문법·형식 실증 별도.",
+      "status": "통합됨/물리 계약·증거 미완"
+    },
+    {
+      "id": "G08",
+      "artifact": "공통 서비스·API·DTO·오류·권한·작업",
+      "proposed_owner": "MP05/MP07/MP11",
+      "scope": "API-COM 20 서비스, P04-I02~08 OPEN, B02/B04/B05 후보 및 승인. 외부 매니저/V3 Add-on 고유 기능은 버전별.",
+      "status": "통합됨/정본 우선순위 필요"
+    },
+    {
+      "id": "G09",
+      "artifact": "공통 UI·Design System·Route·컴포넌트",
+      "proposed_owner": "MP06/MP08 + UI/UX 자료실",
+      "scope": "PLAN05 9문서/60행(고유 수 아님), NAV 51/49/55; P09/B07. Figma 시각화와 설계·코드·시험 분리.",
+      "status": "분산/공통 컴포넌트·Route 현행 등록 필요"
+    },
+    {
+      "id": "G10",
+      "artifact": "Workspace·검증·안전·저장·복구",
+      "proposed_owner": "MP07/MP03/MP08",
+      "scope": "PLAN06 W/IMP/SAFE, D06/D07, B03; A01 실제 안전 게이트. 원본/Save RO, Workspace와 Export 분리.",
+      "status": "통합됨/물리 증거 미완"
+    },
+    {
+      "id": "G11",
+      "artifact": "도메인 고유 기능·전문 도구·출력 템플릿",
+      "proposed_owner": "Version Plan + Master 공통 계약",
+      "scope": "PLAN07 영웅6/스킨270·77AC·61TV; PLAN08 도구4/63 적용·2 제외; PLAN09 Export/MCP 공통 책임 Master, 버전 고유 동작/템플릿은 버전별.",
+      "status": "분리 필요"
+    },
+    {
+      "id": "G12",
+      "artifact": "기술 검증·권리·위험·원시 증거",
+      "proposed_owner": "MP09/MP11 + 검증/Research Library",
+      "scope": "7 위험/A01~06/RIGHTS/P04-I02~08. 정적·합성·실제·제품 시험 분리. PLAN06/B08.",
+      "status": "분산/공통 게이트 등록 필요"
+    },
+    {
+      "id": "G13",
+      "artifact": "환경·빌드·Git·CI·협업/배포 정책",
+      "proposed_owner": "공통 개발 정책 ENV/AGENTS/MP10/MP11",
+      "scope": "ENV06/07/08/10/12, 배포·권리; 실제 CI는 Tasks/Verify.",
+      "status": "공통 기준 연결 필요"
+    },
+    {
+      "id": "G14",
+      "artifact": "버전 호환·변경 영향·로드맵",
+      "proposed_owner": "MP08/MP10 + Roadmap/SDD Change",
+      "scope": "CR/MEDIA/RES/NAV/EXT/ERR/V4 변경, 적용 버전·공통 영향. Master12/12 logical≠제품 종료.",
+      "status": "통합됨/현행 개정 연결 필요"
+    },
+    {
+      "id": "G15",
+      "artifact": "통합 종료·미결·개발 인계/진입 조건",
+      "proposed_owner": "MP12 + 버전별 Plan/Tasks",
+      "scope": "PLAN01~10, H01~34, P/B; 기능별 게이트, 독립 범위 일괄 차단 금지.",
+      "status": "다중 등록부/통합 필요"
+    },
+    {
+      "id": "G16",
+      "artifact": "문서 Registry·자료실·역사/증거 위치",
+      "proposed_owner": "Document Registry/Design & Development Library",
+      "scope": "기존 DB를 사용. 문서 ID·revision·owner·대체관계·commit/blob·검증 단계. 요구사항 중복 DB 아님.",
+      "status": "관리 정리 필요"
+    }
+  ],
+  "notion_sources": [
+    {
+      "label": "Common Design",
+      "id": "42bc68f5db4c818fb930c7f3bee82241",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "V1 Plan",
+      "id": "42bc68f5db4c812490dfef16ad798921",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "PLAN01 independent",
+      "id": "42cc68f5db4c81f48330dab01f0eeb84",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "PLAN01 goal flow",
+      "id": "42cc68f5db4c81c3a0a8e18a5965eea8",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "PLAN02",
+      "id": "42cc68f5db4c81a09e92e89e1ba9928e",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "PLAN03",
+      "id": "42cc68f5db4c81bbbdfec29e96f46a4f",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "PLAN04",
+      "id": "42cc68f5db4c81fab52dffba322e70a9",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "PLAN05",
+      "id": "42dc68f5db4c8132be91cec79caa1b5c",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "PLAN06",
+      "id": "42dc68f5db4c8130ac1ce37734e80dc6",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "PLAN07",
+      "id": "42ec68f5db4c8182b30bc3cbf1b9e25d",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "PLAN08",
+      "id": "42ec68f5db4c81f194bbf180bc5ee91f",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "PLAN09",
+      "id": "42ec68f5db4c814f91d7e7786b864249",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "PLAN10",
+      "id": "42ec68f5db4c817b8452db66b5c4a160",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "Master",
+      "id": "42ec68f5db4c81539054f0075a3a7709",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "V2 detail",
+      "id": "42fc68f5db4c814aa60ad247386e85f1",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "V3 detail",
+      "id": "42ec68f5db4c815f98c8d7e0d23a7691",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "Project Home",
+      "id": "418c68f5db4c80329383d48c465b51e1",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "Roadmap",
+      "id": "42bc68f5db4c81fa949fc2e8a96e7897",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "label": "Tasks boundary",
+      "id": "42ec68f5db4c81b39cffe0071550cd8b",
+      "review_level": "PARENT_BODY_KEY_SECTIONS_REVIEWED"
+    }
+  ],
+  "baseline_sources": [
+    {
+      "version": "V1",
+      "id": "42bc68f5db4c81f6a45ce87311708a68",
+      "review_level": "BASELINE_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "version": "V2",
+      "id": "42dc68f5db4c81b7b706c6093105d2db",
+      "review_level": "BASELINE_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "version": "V3",
+      "id": "42ec68f5db4c81608d32f62b200981b0",
+      "review_level": "BASELINE_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "version": "V4",
+      "id": "42ec68f5db4c8130a0ead38b5901524c",
+      "review_level": "BASELINE_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "version": "V5",
+      "id": "42ec68f5db4c810987cee2117dcdb27b",
+      "review_level": "BASELINE_BODY_KEY_SECTIONS_REVIEWED"
+    },
+    {
+      "version": "V6",
+      "id": "42ec68f5db4c818f8b91c0aefd37b154",
+      "review_level": "BASELINE_BODY_KEY_SECTIONS_REVIEWED"
+    }
+  ],
+  "notion_registry_links": [
+    [
+      "Document Registry",
+      "419c68f5db4c80f889d1f3fc2d6c639d"
+    ],
+    [
+      "Design & Development Library",
+      "41ac68f5db4c8123be55f7c91432f5b1"
+    ],
+    [
+      "SDD requirements",
+      "41cc68f5db4c81b1aef2ec7cd7ba6808"
+    ]
+  ],
+  "content_review_pins": [
+    {
+      "ref": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+      "path": "docs/architecture/PLAN-01-REMEDIATION-REGISTRY.md",
+      "blob": "e2b9e3e015d395eb21d443599ae441539cc0815b",
+      "review_level": "CONTENT_REVIEWED_KEY_SECTIONS",
+      "matched_tree": true
+    },
+    {
+      "ref": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+      "path": "docs/architecture/PLAN-01-808-AC-TV-RECONCILIATION.md",
+      "blob": "734e23cb5cc717d394b01a6d25e6bac58233a98a",
+      "review_level": "CONTENT_REVIEWED_KEY_SECTIONS",
+      "matched_tree": true
+    },
+    {
+      "ref": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+      "path": "docs/architecture/PLAN-01-GOAL-FLOW-TRACEABILITY.md",
+      "blob": "a19a3590b033464ab5cc489267e9c2295e25578e",
+      "review_level": "CONTENT_REVIEWED_KEY_SECTIONS",
+      "matched_tree": true
+    },
+    {
+      "ref": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+      "path": "docs/architecture/MP-01-CROSS-VERSION-AUDIT_2026-12-06.json",
+      "blob": "b202db05b20bbdcf89773d93e714c74b72ed4b8f",
+      "review_level": "CONTENT_REVIEWED_KEY_SECTIONS",
+      "matched_tree": true
+    },
+    {
+      "ref": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+      "path": "docs/architecture/MP-12-OPEN-ITEM-OWNER-AND-HANDOFF-REGISTER_v0.1.json",
+      "blob": "65d737964491395c1462714ccb8147cfd1b7f489",
+      "review_level": "CONTENT_REVIEWED_KEY_SECTIONS",
+      "matched_tree": true
+    },
+    {
+      "ref": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+      "path": "docs/architecture/MASTER-PLAN-001_V1-V6_Integrated_Audit_and_Master_Plan_v0.1.md",
+      "blob": "eb3ad2827bf96f925470cff770f9df620ff36e20",
+      "review_level": "CONTENT_REVIEWED_KEY_SECTIONS",
+      "matched_tree": true
+    },
+    {
+      "ref": "b7279a1c7909a992e22e5c1017b8d059eca4f2ac",
+      "path": "docs/architecture/PLAN-02-10-FINAL-DESIGN-DECISIONS.md",
+      "blob": "67d39685435e45bd623882b2d1af8c32e6731610",
+      "review_level": "CONTENT_REVIEWED_KEY_SECTIONS",
+      "matched_tree": true
+    },
+    {
+      "ref": "33cdc10793d6c0e86dc44fcc45ece67078321ae1",
+      "path": "docs/architecture/V2-V3-MASTER-FINAL-INTEGRATED-REVIEW_v0.1.json",
+      "blob": "ebb896b3667f093fae61edc4b162cba45e76c007",
+      "review_level": "CONTENT_REVIEWED_KEY_SECTIONS",
+      "matched_tree": true
+    },
+    {
+      "ref": "81ee7516e9079dc459547370201fa3b86871a6e4",
+      "path": "docs/verification/plan-06/2026-12-06-final/REPORT.md",
+      "blob": "870894ef84c26b1fe1aee8d51a796bdb5f565535",
+      "review_level": "CONTENT_REVIEWED_KEY_SECTIONS_SEPARATE_PIN"
+    }
+  ],
+  "artifact_path_catalog": [
+    {
+      "path": "AGENTS.md",
+      "family_candidate": "G13",
+      "blobs_by_snapshot": {
+        "master": "c4657efdec9d202ace7226d7fcf36c91876f24a8",
+        "v1arch": "c4657efdec9d202ace7226d7fcf36c91876f24a8",
+        "tech": "c4657efdec9d202ace7226d7fcf36c91876f24a8",
+        "main": "c4657efdec9d202ace7226d7fcf36c91876f24a8",
+        "v2": "c4657efdec9d202ace7226d7fcf36c91876f24a8",
+        "v3": "c4657efdec9d202ace7226d7fcf36c91876f24a8",
+        "rem": "c4657efdec9d202ace7226d7fcf36c91876f24a8"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/B01-V2-REGISTERED-LEAF-TRACE-AND-AC-ROLE-REVIEW_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "rem": "8cd718cbbc46c0eee097159842e2ba5f2653d23e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/B02-V2-V3-PORT-AND-NESTED-DTO-CONSOLIDATION_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "rem": "384e580dc89c63b58a8bf903f9242a579f80fb7a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json",
+      "family_candidate": "G10",
+      "blobs_by_snapshot": {
+        "rem": "c37e5f5d692742e1e6be597c0f68064da4e86415"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/B04-V2-V3-I11-EXTERNAL-ADAPTER-AND-EXCHANGE-OWNERSHIP-CONTRACT_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "rem": "400e1d78cfffc497034edec0916025aa6801b403"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/B05-V2-V3-I12-TRUST-ADDON-DIAGNOSTICS-AND-LOG-WRITER-CONTRACT_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "rem": "1b931c0959262fabad6dda417e38aed79ae1ec22"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/B06-V2-V3-ACTUAL-PREDECESSOR-CAPABILITY-AUDIT_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "rem": "f32c2aeef05f8bcd9294a5f8b2cd26faffdc0929"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/CR-V2-ERR-001_R001_Change_Set.md",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "main": "6a297845e63e585d9adb89509752551a9be1a13a",
+        "v2": "6a297845e63e585d9adb89509752551a9be1a13a",
+        "v3": "6a297845e63e585d9adb89509752551a9be1a13a",
+        "rem": "6a297845e63e585d9adb89509752551a9be1a13a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DEC-DIST-001_Distribution_Licensing_Policy.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "8c578f319dadc6d3e931e908b7776048f67cd904"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-AC-DISPOSITION-AND-RESIDUAL-REVIEW_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "v2": "0f3da13a88d3b969239789b186feb4cc165150a9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-CANONICAL-TRACE-RECONCILIATION-INDEX_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "rem": "d26162cf32676588d028db05ba19d104d984f2f9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-CANONICAL-TRACE-ROWS_01-04_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "rem": "3c89403ea4325a30ec922597b91a3bbc569f18ef"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-CANONICAL-TRACE-ROWS_05-12_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "rem": "9daf621f916132c5bf5819f159bcd4cf1404c4cb"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-CANONICAL-TRACE-ROWS_13-16_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "rem": "69007eaac744df2d8ab7c31ca0087b690bf4fcef"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-COMMON-WORKSPACE-MCP-TRACE-SUPPLEMENT_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "rem": "5d9ea7b45da1f3c8632e68d01f39d854cf6f910d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-HERO-PARENT-SOURCE-DISPOSITION_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "rem": "f2ff629178d6613187acba52816b975bc584b913"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-REQ-AC-TV-TRACE_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "v2": "aa636c86959ea5e4449f9411f51d6b987cacb2a3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-RESIDUAL-CORE-SOURCE-AUDIT_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "v2": "fac28c61b1bee13a90dd1c0f99a0d43eefd11dac"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-RESIDUAL-DOMAIN-AND-AC-REVIEW_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "v2": "42fb8825d6cfe796953365aaa01cd0623ff00d24"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-RESIDUAL-SCOPE-REGISTER_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "v2": "d77bf9afa48249a8384ff88d124c4a26d225b306"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-RESOURCE-MOD-LOC-INDIVIDUAL-TRACE-SUPPLEMENT_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "rem": "7f3ebf9de0360c0018630b44c9b217a74f03af67"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-TRACE-RECONCILIATION_v0.1.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "v2": "b10359d3d42e2d043cd33ed3607c1d217ab6d2ad"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-UNMATCHED-LABEL-AND-EXCEPTION-DISPOSITION_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "rem": "bea5b202a4de925df7cc02d534174ae9c7b18d8a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-02-V1-INHERITANCE-AC-TV-CROSSWALK_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "rem": "1f9e5baf7bb3e721f47aefd4ad172bb93f34a501"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-03-COMMON-UI-NAV-ERR-COMPATIBILITY_v0.1.md",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "v2": "007402f553c78d2478bf02dab839016ab890fa07"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-03-SCREEN-NAV-ERR-MIGRATION-CONTRACT_v0.1.json",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "v2": "ee869a44f6d92b54751873a569f84e978891ec7a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-04-MON-CUR-SCREEN-DATA-TRACE_v0.1.json",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "aca321dc5bef4d90a61a58f46b98fe5e917d87dd"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-04-MONSTER-CURIO-DETAIL-DESIGN_v0.1.md",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "11c9496152e719efb33687d3bac081a48b9afaa9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-05-DUN-HAM-SCREEN-DATA-TRACE_v0.1.json",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "47c2337ccd64c1bcbced81e46f2303ad3a8da042"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-05-DUNGEON-HAMLET-DETAIL-DESIGN_v0.1.md",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "1689f5bc9ad1e3dacca54eef19b705f2dca5612f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-06-CODEX-EDITOR-FUNCTION-TRACE_v0.1.json",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "01921ee60a44b25d73e6cd28b95b52ac864502ce"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-06-CODEX-SHARED-EDITOR-DETAIL-DESIGN_v0.1.md",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "b094abda324e2b8fa37e76b43fa38245df6e4e6d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-07-08-TOOLS-REPORT-DETAIL-REVIEW_v0.1.json",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "dfbfb43da166b2b5e61ecf01da5656f4c018d348"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-07-08-TOOLS-REPORT-DETAIL-REVIEW_v0.1.md",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "fee65dbeeb7d4381d845d5393ecdc297b7ff6144"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-07-RESOURCE-MOD-LOC-DETAIL-CONTRACT_v0.1.json",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "0c568aafa85efc0a58b3918dd5f3a48e2f3c6d48"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-07-RESOURCE-MOD-MANAGEMENT-CREATION-DESIGN_v0.1.md",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "21af04b77ea1246e618df3e1c5f2a58cafddab83"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-08-REPORT-DOCUMENT-SAVE-CONTRACT_v0.1.json",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "2067cb8c5ec2e8b9e742f3eb3e3701b71adcf5bf"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-08-REPORT-DOCUMENT-SAVE-DETAIL-DESIGN_v0.1.md",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v2": "b879bc52b489aa790f547a7258d7bc4968848d32"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-09-10-SERVICE-GATE-AND-EXIT-REGISTER_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v2": "5532f2ca50061d1d8f16c4bcc20e7dccc73eb400"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-09-INTEGRATION-TECH-GATE-CONTRACT_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v2": "2b98f382cd9150cb95633d0189405258750901d1"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/DP2-09-INTEGRATION-TECH-GATE-DESIGN_v0.1.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v2": "adc8652ffca5cfb1fc2e22bcff25de8c35f9f846"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/ENV-06-LAYOUT.md",
+      "family_candidate": "G13",
+      "blobs_by_snapshot": {
+        "master": "660112c032fb5aea72ac09295ee190cba38961c5",
+        "v1arch": "660112c032fb5aea72ac09295ee190cba38961c5",
+        "tech": "660112c032fb5aea72ac09295ee190cba38961c5",
+        "main": "660112c032fb5aea72ac09295ee190cba38961c5",
+        "v2": "660112c032fb5aea72ac09295ee190cba38961c5",
+        "v3": "660112c032fb5aea72ac09295ee190cba38961c5",
+        "rem": "660112c032fb5aea72ac09295ee190cba38961c5"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/ENV-07-GIT-POLICY.md",
+      "family_candidate": "G13",
+      "blobs_by_snapshot": {
+        "master": "bc398f32cbdc521fb9678d13d931bc7e84c7a148",
+        "v1arch": "bc398f32cbdc521fb9678d13d931bc7e84c7a148",
+        "tech": "bc398f32cbdc521fb9678d13d931bc7e84c7a148",
+        "main": "bc398f32cbdc521fb9678d13d931bc7e84c7a148",
+        "v2": "bc398f32cbdc521fb9678d13d931bc7e84c7a148",
+        "v3": "bc398f32cbdc521fb9678d13d931bc7e84c7a148",
+        "rem": "bc398f32cbdc521fb9678d13d931bc7e84c7a148"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/ENV-08-SETUP.md",
+      "family_candidate": "G13",
+      "blobs_by_snapshot": {
+        "master": "7764112f5c20275c81bcdb5552c85be7b7e0205a",
+        "v1arch": "7764112f5c20275c81bcdb5552c85be7b7e0205a",
+        "tech": "7764112f5c20275c81bcdb5552c85be7b7e0205a",
+        "main": "7764112f5c20275c81bcdb5552c85be7b7e0205a",
+        "v2": "7764112f5c20275c81bcdb5552c85be7b7e0205a",
+        "v3": "7764112f5c20275c81bcdb5552c85be7b7e0205a",
+        "rem": "7764112f5c20275c81bcdb5552c85be7b7e0205a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/ENV-10-CI.md",
+      "family_candidate": "G13",
+      "blobs_by_snapshot": {
+        "master": "0ce572d6cd7c66342b6e3ed2414c20858fb7e866",
+        "v1arch": "0ce572d6cd7c66342b6e3ed2414c20858fb7e866",
+        "tech": "0ce572d6cd7c66342b6e3ed2414c20858fb7e866",
+        "main": "0ce572d6cd7c66342b6e3ed2414c20858fb7e866",
+        "v2": "0ce572d6cd7c66342b6e3ed2414c20858fb7e866",
+        "v3": "0ce572d6cd7c66342b6e3ed2414c20858fb7e866",
+        "rem": "0ce572d6cd7c66342b6e3ed2414c20858fb7e866"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/ENV-12-VERIFICATION.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "master": "34e36f865476278d240d99bde058c08694bedabd",
+        "v1arch": "34e36f865476278d240d99bde058c08694bedabd",
+        "tech": "34e36f865476278d240d99bde058c08694bedabd",
+        "main": "34e36f865476278d240d99bde058c08694bedabd",
+        "v2": "34e36f865476278d240d99bde058c08694bedabd",
+        "v3": "34e36f865476278d240d99bde058c08694bedabd",
+        "rem": "34e36f865476278d240d99bde058c08694bedabd"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-04-05_V3_COM_Review_Revision.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "713fb66ca769c06855520737449ed34760ed3380"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "79c7c6fb231f9555334f0dcbb0d57076c7026d01"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "d2d5dedcf5f4a73df7cb453d7c60ae01a27c4630"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-06-12_V3_BAA_Review_Revision.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "18c61b08b11e925624ea98a08b5eb91aaa7c6f45"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "457f647abe202e386c7b70b322a05db403177748"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "13be67f042ffd168746e9f0bc6267b2483cf5dae"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "e6a00a6ceaa8c6e880fc4406b8e261cc09ac305f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "6c4dc8f97c174ee102b3121290877dd054b95137"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "5e2909feca25f127c7bacc6ac03699a5cf3fa928"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "0440913800d1f312da7f8c8120f4e3cbe2504ec3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-12_V3_Cross_Domain_Audit_Review.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "4ac5420978c13a1dc9f13e5794b77c8c0eea7730"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-12_V3_D03_Source_Recovery_Check.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "4ae510a737e79f73f2fca918a2cf9627d7c69300"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-12_V3_D04_Residual_Gate_Reassessment.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "95e6492395031e1b141af509816d10ebacb33c59"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-12_V3_D05_Management_Sync_Check.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "8d369913239b74ec9354b25e4627d00a50351f09"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-12_V3_D06_Final_Review_Gate.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "ac68e4db6a0344368e015330a8027924ea87e4ad"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-12_V3_Predecessor_Semantic_Review.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "7b1784ee6a26a5dbcc104d383521c6e244680499"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-12_V3_Targeted_Relation_Remediation.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "7f1960728849d5ba30c76c6552317c44f1c4b553"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-13_V3_Conditional_Baseline_Revision_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "f7d7827f8232231f8981b741ad47f55942e28806"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-14_V3_E02_AC_TV_Contract_Adoption.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "1f835506dae86813506695b32423a0974f460d4e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-15_V1_V2_E03_Approved_Clause_Revision_Subset.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "5863c7580b5ff9053b58909a0170be364d9f018d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-15_V1_V2_E03_Clause_Revision_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "717d7a42436f2c1538f9a72a86dadb0a41f54efe"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "f5ecd58a6667bc7927c979121495516ffda77476"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "a79207c3af79db7bf7664681147df97067d3b752"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-16_V1_E03-1_Hero_Build_Approved_Clause_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "5ff10ac2eb7fa1a990cf76830293c6d9bddc9a0a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-17_V1_E03-1_Hero_Codex_Approved_Clause_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "2d0cb372bfd439a023038ec8487e73c7a13764e3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-18_V1_E03-1_Hero_Skin_Approved_Clause_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "b98b90e7206acbd7fdc673830075dce5599e785a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-19_V1_E03-1_Hero_List_Approved_Clause_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "64211726e09a1da44498f78664549f1d593a0783"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-20_V1_E03-1_Hero_Setting_Approved_Clause_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "1e2befdd684cb4f97ad2f070dc291009a62e4973"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-21_V1_E03-1_Hero_Viewer_Approved_Clause_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "3f6785219ac41e9f718e31c9dbe87bea6aa7c3a7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-22_V1_E03-1_Hero_Viewer_Group_and_Common_Contracts.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "cc8f10641f367a1f047cacbc56bccfc1078f5adf"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-23_V1_E03-1_Common_UI_Path_Search_Approved_Clause_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "f474d7c75678a95783df703e33bee4c04dfcc9ec"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-24_V1_E03_Common_Settings_and_Viewer_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "9d23e77512e33521bb6b5d240cdbbe347782c916"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-25_V1_V2_E03_Tools_Workspace_Report_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "781eeea3619ef735d78d43cf5b118cafe03d3bcf"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-26_V2_E04_54_Reference_Resolution.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "1d645cb32d59358cfcdf6660cfc4a207798f8223"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-27_V2_E05_Template_Contract_Pins.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "2b7b6ccec21c52f9a2595ee3e7fc13b41b984bfa"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-28_V1_V2_E03_Residual_Refinement_and_Disposition.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "cfb38cea12870c76c8a4f55bd86b7ab22431b5cc"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-29_V1_V2_V3_E03_E05_Cross_Audit.json",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "7e96cefba205fbc6d6053cda7f51fcbf2292ec7d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-30_V3_Final_Requirements_Baseline_v1.0.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "535fcba5b3465257e40e6d1f83ebd8531e075d26"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-31_V3_Final_Baseline_Sync_Check.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "e6077b1e3a348856f40640f7e893c03b23b237e5"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-PLAN-08_V3_AC-TV_ChangeSet_RC2.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "a86f40666f08d60f691fd712f56e9b6c8424cb15"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-PLAN-09_V3_Baseline_Manifest_RC2.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "8bc11a8c962221c96881e27867a8532cb6075cf7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V2-CR-MEDIA-001_R002_Change_Set.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "4eaeb08d737be12ca779765d423f08ab82042616"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V2-CR-MEDIA-001_R002_Sync_Check.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "4ae09c1d0e015e5aadb7585cf083ed73e5e2df4b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V2-CR-RES-001_Menu_Change_Set.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "562f068a096b3a41f4ed211909d9c9199f1762cf"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V2-CR-RES-001_R002_Change_Set.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "0e827c26264dbf145713d69adf0ef18ecb089024"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V2-CR-RES-001_R003_Change_Set.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "c0730d3b7fdbf30542a4838de2c9497eb21e49d1"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V2-CR-RES-001_R004_Change_Set.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "f5e7fb07b1a35089644570be642d340fa43058cf"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V2-CR-RES-001_R005_Change_Set.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "b91033d9dfcde024bc7250826ab5e12c85112b74"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V3-CR-EXT-001_R001_Change_Set.md",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "f37ae4a3d7fe3d3511aae3d0ce15dd6637903253"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V3-CR-EXT-001_R002_Formal_Baseline_Delta.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "e3a6a0f9db8ec70f51db1e735fc2c09aecae9c6b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V3-CR-NAV-001_R001_Change_Set.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "003ba7ecac108e87bebb8f8ced6839ade87d9358"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V4-CR-CM-001_R002_Change_Set.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "168f3882989b6d4d3e7158d3e8245e15457f3794"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V4-CR-CM-001_R002_Sync_Check.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "c749c4e7ef75009552b11cf96c472235ddf11c57"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V4-CR-THM-001_R002_Change_Set.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "ddefe8413a51c04d23fe8a7409605408eb9c1641"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V4-CR-THM-001_R002_Sync_Check.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "ebb2e9924f062812333c527de144f3ed47391353"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "d17c0ff665539015ca71050b4f289cb85ea30928"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V4-FINAL_Sync_Check.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "2cf7a0ac62efecf98f762837f462a3b49f4298e3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V5-FINAL_Requirements_Baseline_v1.0.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "4c33de77077ecb8383b3c7e21cbdc984ba0fcdf4"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V5-FINAL_Sync_Check.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "b5611ed687829fd210335567baf1aea306c9a89b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V5-Phase-H_AC-TV_Traceability_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "cc81a768ced20c13526e2de90798f1a769c1f1d6"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V6-FINAL_Requirements_Baseline_v1.0.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "aee5b0a567be5eb572e466c08b346c5be5eb656f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V6-FINAL_Sync_Check.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "e6be9507594f68a80d48e8de0b210520894ab456"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V6-Phase-D_Integrated_Audit_and_Traceability_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "52f53f5639c05a502175a57a10366786f3ec5111"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/INV-V6-Phase-E_Clarify_Impact_Review_v0.1.json",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "be9aa8b179c0187bff11eed3a5d3076d7d01cfd3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MASTER-PLAN-001_V1-V6_Integrated_Audit_and_Master_Plan_v0.1.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "eb3ad2827bf96f925470cff770f9df620ff36e20"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-01-AUDIT-CLOSURE_2026-12-06.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "7791f8d6f15e81f9ccfe7b3821b156598258a736"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-01-CROSS-VERSION-AUDIT_2026-12-06.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "b202db05b20bbdcf89773d93e714c74b72ed4b8f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-01-V2-TRACE-AUDIT_2026-12-06.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "407e649a8e3a11fe9078ad5ec5f68eb39b2d3eb6"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "master": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-02-INTEGRATED-ARCHITECTURE_v0.1.md",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "master": "0079c2d2cd345a8f7dce437195bc6e2225c0c941"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-03-DATA-CONTRACT-MAP_v0.1.json",
+      "family_candidate": "G07",
+      "blobs_by_snapshot": {
+        "master": "fa6f0db1b628c846a4bf8a4e48578f0207b21911"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-03-INTEGRATED-DATA-ARCHITECTURE_v0.1.md",
+      "family_candidate": "G07",
+      "blobs_by_snapshot": {
+        "master": "4ddab295fd242b035a26f01b98821ff32c6e49c4"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-04-INTEGRATED-RELATION-ARCHITECTURE_v0.1.md",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "master": "5b3ef340ef54f74991d929e49d5e2db2bc4dc305"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-04-RELATION-GRAPH-CONTRACT-MAP_v0.1.json",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "master": "ae98047dba0097b3b0e34f8f326ac5866f55e87e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-05-INTEGRATED-SERVICE-ARCHITECTURE_v0.1.md",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "master": "157ac997be72abfbe2d31359d14faa4ca4ef0d1e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-05-SERVICE-CONTRACT-MAP_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "master": "daad63c3a2dc3d2ee9df60e2911cd2ed49d3c915"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-06-INTEGRATED-UI-UX-ARCHITECTURE_v0.1.md",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "master": "ade2ebe8fba58c2af937ff9873276a3ac234403f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-06-UI-CONTRACT-MAP_v0.1.json",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "master": "7d720eb75ad7b2a45903fd4a915f6648ad01e18d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-07-INTEGRATED-WORKSPACE-ARCHITECTURE_v0.1.md",
+      "family_candidate": "G10",
+      "blobs_by_snapshot": {
+        "master": "ff4cee6ef07a9754d9f8ecc567048c79c7508a76"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-07-WORKSPACE-CONTRACT-MAP_v0.1.json",
+      "family_candidate": "G10",
+      "blobs_by_snapshot": {
+        "master": "0ae88112ddc1d4377c7e67016c4860768e97dd0e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-08-COMPATIBILITY-MIGRATION-MAP_v0.1.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "9c268711c80ae091fc89245dc12dd42eebdf5840"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-08-INTEGRATED-VERSION-COMPATIBILITY_v0.1.md",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "48df6322c7378c7ad5aedd6953a98e14a4aad755"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-09-G13-SCREEN-APPLICABILITY-APPROVED_v0.3.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "439c8156834780dc1d8f046035cff39442d0fd5a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-09-G13-SCREEN-APPLICABILITY-REVIEW_v0.2.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "7256421c9273b3cfd0b5d29c5f00167c97fd7022"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-09-G14-G15-V2-REGISTER-AC-REVIEW_v0.2.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "7cfdae1cb831cf9d29e6d8ded38e3599b7e3ea07"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-09-INTEGRATED-VERIFICATION-PLAN_v0.1.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "1ee640ca06f15a1079f4a73a26d555f00f5158ec"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-09-LOGICAL-DESIGN-CLOSURE_v0.3.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "b4d0e4520f17df4576ae8a1d691ab2b4084906a5"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-09-REMAINING-TRACE-VERIFICATION-DESIGN_v0.2.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "59a89332b14fb0cd9a40fe5cdb1df6f8d6a2bbff"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-09-V2-NAV-ERR-AC-REUSE-REVIEW_v0.2.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "c0e198aed64e315d2f7cfbf47f950108fc95f03b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-09-V2-NAV-ERR-TRACE-CROSSWALK_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "420b5d86e690f248f5b162e0699b51fc19d24ac0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-09-VERIFICATION-TRACE-AND-GATE-MAP_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "3a054e1cb40be224b149d0574b551e1947fd1160"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-10-INTEGRATED-DEVELOPMENT-ROADMAP_v0.1.md",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "b35c492cc434e0ede358e51ca3e8a29bbc645692"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-10-VERSION-ROADMAP-DEPENDENCY-MAP_v0.1.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "fc0023bf04596cddd6d2a13114d7f7d448a290aa"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-11-EXTENSION-BOUNDARY-CONTRACT-MAP_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "a1a0deaeddea2f3a1465e04a3470fc75fff5cabe"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-11-INTEGRATED-EXTENSIBILITY-DESIGN_v0.1.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "252cfafc9b424c1f29f5a556a3187b9b5bc017a8"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-12-BASELINE-TRACE-AUDIT_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "c3bf61809f9988cf3c516ef902424992becfb0d1"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-12-MASTER-PLAN-FINAL-AUDIT-AND-HANDOFF_v0.1.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "f982848a106d3dcac92bf20ce8a757151cc5c6d5"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-12-OPEN-ITEM-OWNER-AND-HANDOFF-REGISTER_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "65d737964491395c1462714ccb8147cfd1b7f489"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-12-STRUCTURAL-AND-MENU-AUDIT_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "e5b7e0cc26cfa1530db6ec19905da167f7ba601b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-CR-01-INTEGRATED-CHANGE-OVERLAY_v0.1.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "53f509df2b44c591e96d5baa6755e79cc75eaa4a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-CR-01-INTEGRATED-CHANGE-REVIEW_v0.1.md",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "10fe4123e680323c9082cf17c3d541a4ca2287ed"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-CR-02-AC-TV-IMPACT-REVIEW_v0.1.md",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "64140ef2805c367a20e744a4fa2fae773deb3bfc"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-CR-02-INHERITED-AC-REVIEW_v0.1.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "5ab93d7c74b9eacc16f642ada2a5eb56c3393dcc"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-CR-02-V3-AC-TV-IMPACT-MAP_v0.1.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "91d068dce48dc91148890bb4187dcb95d863083b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-CR-03-FREEZE-WITHDRAWAL-INTEGRATED-AUDIT_v0.2.md",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "79a0cb8121c22bedadf71010da1ad893908ec87b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-CR-03-NAV-EXT-ERR-INTEGRATION_v0.1.json",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "4c0859d0900acfc76c0792b145c754347f20e3fe"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP-CR-03-NAV-EXT-ERR-PLAN-SUPPLEMENT_v0.1.md",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "826a1b3f240264e0b71743cd60b71164e978ceb5"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/MP12-V2-V3-P02-HANDOFF-RECONCILIATION_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "rem": "eb09020fdfce989a0a5f3fa0c88a3bf7d0b79862"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/NAV-MATRIX-001_NM-A02_R001.md",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "master": "ef330b9cfa8b07b72a4bf9caf140aa89b7eb7144"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/NAV-MATRIX-001_NM-A02_R004.md",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "master": "20ebf49b625fd13c94e24b976af7bea98e1e8af9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/NAV-MATRIX-001_NM-A02_R005_NM-A04_R001.md",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "master": "25318b7caa3fbb8cf7ca0ead79f88de4a3cbd63f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/NAV-MATRIX-001_NM-A02_R006.md",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "master": "a3837eea423ff17830fd2f603a7ed4ad4e80136b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/NAV-MATRIX-001_NM-A04_R002.md",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "master": "f9c0e5fd62ec89f3096effb7f9cf8565a27c8190"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/NAV-MATRIX-001_NM-A05_R001_NM-A06_R001.md",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "master": "8f191d21601b09c25f2be1af5dd0827ad1e8bc5a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/NAV-MATRIX-001_NM-A06_R002_NM-A07_R001.json",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "master": "96e19af7471733e84f19bd2c03f20b810d85dce7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/NAV-MATRIX-001_NM-A07_R002_Sync_Check.json",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "master": "0f34849196fd3738afde1b3a7f06ec565f8567ec"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/NAV-MATRIX-001_v0.1.md",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "master": "badf13e7814fa5370df1bf19b7c15f0f719438b8"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-API-DTO-CONTRACT_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "rem": "fe9318fd30332acc242af78923c8cdcc5c59e480"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-CONTRACT-REVIEW-AND-HANDOFF_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "rem": "55d3efb555f44433cd7037c9ef7c191af1b6ac7b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-DI-DISPATCH-TRACE-CONTRACT_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "rem": "77935ad3e8e26334b1f5bea8eea0de39b18a3738"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P03-V2-PHYSICAL-STORAGE-AND-MIGRATION-CONTRACT_v0.1.json",
+      "family_candidate": "G10",
+      "blobs_by_snapshot": {
+        "rem": "506f81861315f2d2f851e2fa4339e1e12c93ed06"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P04-V2-REPORT-METRIC-CHALLENGE-TRACE-AND-REVIEW_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "rem": "601a0ba067f2399792fb4ca2a99efc5dfc725ef3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P04-V2-SAVE-REPORT-OWNERSHIP-AND-TRUST-CONTRACT_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "rem": "f150c4463eed9051e0098bb219a61261ff84b61a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P05-V2-EXTERNAL-MANAGER-ADAPTER-PHYSICAL-CONTRACT_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "rem": "e1cf1e2729b543e223da3e3a29f4c594389717c7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P05-V2-EXTERNAL-MANAGER-REVIEW-AND-HANDOFF_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "rem": "117137db63b3297faa731fc0df8f49aa080fa8f3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P06-V3-PHYSICAL-CONTRACT-AND-PREREQUISITE-REVIEW_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "rem": "479037fd604f1e6194a1f3f366e8ee034aef8815"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P07-V3-ADDON-PERMISSION-ISOLATION-CONTRACT_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "rem": "fbbc3135a9cb0697b8d2a31f76105e6d1f24b849"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P08-V2-V3-DIAGNOSTICS-AND-RESOLUTION-CONTRACT_v0.1.json",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "rem": "858f99e04faa942a3d0c97fe976b1e0661a3b5fe"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json",
+      "family_candidate": "G09",
+      "blobs_by_snapshot": {
+        "rem": "94bce4b0332b25365c6642762cf472fdf98f770f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-808-AC-TV-RECONCILIATION.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "734e23cb5cc717d394b01a6d25e6bac58233a98a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AC-COMMON-DATA.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "becfdac803aa4b1426a9b24406f771e74aba6a21"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AC-COMMON-UI.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "9230e90a06dfeaf0a17fa9bbb5d8872b68ab24e3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AC-HERO-NONSKIN-REFINEMENT.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "a0ff5bbea479971193fb73a660efdb82a491172f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AC-HERO-REFINEMENT.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "311360c4e57c99ebbecd2801c61c314aa7c9059a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AC-HERO-SKIN-GAPS.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "b67e4ce50c9010658231334510ff80eb65ea055f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AC-HERO-SKIN-INDIVIDUAL.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "21db584cf66a7f4f138d5964b33f46d7ed592f87"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "6c56b3ac8cddbfb19c6ff47f2eea1040fb786b03"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AC-HERO.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "7cf3c1a6f079b265fb652cbe89495f08f5f56966"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AC-INVENTORY.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "7f49f837bb94371a676838f378b97b3025dcb8ea"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-APPROVED-FUNCTION-PRESERVATION.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "77c702b1c59050a03fe953865b67088e7dbbb70e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AUDIT-AC-TV.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "380053d7a68584881c885f65d1cb26dd39a76e02"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AUDIT-CHECKLIST.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "6d9980fae071eb33cd58de67c39330cd135b1bcb"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AUDIT-DATA-API.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "1e94a2b5947706866f99e11b4c96d8599510cf5e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AUDIT-FEASIBILITY.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "2f8e5d39e12e3f3a213a4f1e765468ce1f07b767"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AUDIT-OMISSIONS-VERSIONS.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "c4b0165bf85e7e5849fd70291c5902f1c7a3ec38"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AUDIT-RESOLUTION.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "b21c8b391ee3226ac4857b78ecb6b1a2818f889d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-AUDIT-USER-REVIEW.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "29f233f45721b024b046456e4f66b6215f3a89e9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-CLOSURE-RECORD-2026-12-04.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "d18fcd721e80f7cc2d193e8de40936b1c12c5a64"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-CODEX-AUDIT-HANDOFF.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "0396a7683402934c64ce5d803e95711c0735acfe"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-CODEX-HANDOFF-2026-12-04.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "758776e5c2450a32c6f6b67fef60c1ee22f454c9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-CODEX-LOCAL-SCOPE-CORRECTION.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "8b3f1f9b747ad0a8afa01c311131648aeaf9482c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-CODEX-REVIEW-SUPPLEMENT-2026-12-04.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "fc9a2a60dee619a37c8fb4c1343af219964a62ca"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-COMMON-REQUIREMENT-RESTORATION.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "3569b85172a86483e9034aabb36acfec4f7680f8"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-FINAL-TRACEABILITY-REVIEW.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "0c7e99108bddc6ef3ca0d252b9cc367e82845f0b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-GOAL-FLOW-TRACEABILITY.md",
+      "family_candidate": "G04",
+      "blobs_by_snapshot": {
+        "master": "a19a3590b033464ab5cc489267e9c2295e25578e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-GOAL-REQUIREMENT-INDEX.md",
+      "family_candidate": "G04",
+      "blobs_by_snapshot": {
+        "master": "a582cf1b88b2d102a1b4894e99fbdef1016ab457"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-HISTORICAL-503-EFFECTIVE-CONDITIONS.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "f94a05330a599fd0d786e37605c2478ad3b8ce0b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-BUILD.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "b56de7490c9e6aba630cde25e9192b08f569ea32"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-CODEX.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "d4d3cfa4a671fd4c5952874e4cce37193659d3df"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-HERO.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "c841d73c226b31c837b337af3cd0fe00d1db69e3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-LOC.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "34d508c89bd451b8246ce6a7188fa6ccc608b6dc"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-SETTING.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "5582b2208f29db3d67e5ff0f1c3a6531f3536623"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-VIEW.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "9b6efbae7b1b204df7cd21a8c4ef1ab6f1431c89"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-INTEGRATED-REQUIREMENT-INVENTORY.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "f8f3c5468b873933217b4d3962dbce31c497e809"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-INVENTORY-CLASSIFICATION-REFINEMENT.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "7992505f958c203a2b85c1fcc8fd9da7f3393847"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-INVENTORY-CLASSIFICATION.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "21404a15b70df6f35b9607b17d7939c0f3eecd9c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-INVENTORY-HISTORICAL-PROSE-AUDIT.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "a6538c734792faf19e0a1536243515a36e1d9397"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-INVENTORY-REMAINING-CLAUSE-REVIEW.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "12d7e73da479af2e9ed519c7bd1d84768ab77855"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-INVENTORY-ROW-ENRICHMENT.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "b73ad9b583744f5c482a155eb978919911297905"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-INVENTORY-SEMANTIC-RELATION-INDEX.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "c830424a42739ad1ce3edc4012be346574bc2d02"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-INVENTORY-SKIN-UI-CLAUSE-REVIEW.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "38026eb9bc0b989848587acd4899200954fa1771"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-INVENTORY-SOURCE-RECOVERY.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "f701e3eb9caec15c9697f499c96dd1dfafe8cd45"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-LEGACY-VIEWER-33-CLAUSES.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "e3ee3b3d04aad73be360ac30406ea934baf86c76"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-NONSKIN-TV-SEMANTIC-REVIEW.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "da06f5b6432323eedcd4f73c16f7def12c62e83d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-PRESERVATION-AC-AMENDMENT.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "c7a5514934bebfac5b14f04367a0088ac537ac58"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-PROVENANCE-192-REVIEW.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "234896cd00461bd05e96cf74f546081918349268"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REM07-09-INTEGRATED-REVIEW.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "3206a8c136c71919e3e6506273974f5d0a727f5c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REM08-BODY-CROSSWALK.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "2c4863e7e8ec8434c0ab8f333ea03bb94a27676a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REM09-GATE-DEFINITIONS.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "b0151801b7885816304b581b6d5c18b8cc32fdb1"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REMEDIATION-EXIT-EVIDENCE.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "798bae508e36e196c7d68c182080bc4c06540f93"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REMEDIATION-REGISTRY.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "e2b9e3e015d395eb21d443599ae441539cc0815b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-COMMON-SOURCES-A.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "56ccec5d8d28743e63488b2877287fef437154a1"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-COMMON-SOURCES-B.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "8f1697e1868aa985fa315331689eaf703c2b4c3f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "79757ada7885440c610661262462860eca5f02fb"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-REGISTRY-LIBRARY-SCAN.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "c43d5aafc26dafd4e5ec9cb56e20e1414f3833b0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-REGISTRY-SCAN-B.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "68807a33c5aac4d05e79c08e2ed2277a6562a759"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-REGISTRY-SCAN-C.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "64794029bf2dd13127a31f4f7f8230e3afd5a491"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-REGISTRY-SCAN-D.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "054eef134e1dee088bdc0e7d2f1d206d28565963"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-REGISTRY-SCAN-E.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "81dda4cccf3f466651b0435a90e81896052ea8de"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-REGISTRY-SUMMARY.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "17d12e9abd8bdaff353d0129e6d8aaa6fe7d4ab8"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-SDD-SOURCES.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "b9eae008b00f4b688761611b5c1b6eb6cf743c9d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-SOURCE-MANIFEST.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "8c8e2adf8b4aac0f3a062ed413036f4309ac7135"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-REQUIREMENT-UNIQUE-INDEX.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "1dfb240f27b84639ee048b4dc047840bba4c0447"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-RESIDUAL-AC-SOURCE-REFINEMENT.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "62edea2757f90136fbcfda7934c2dcd21adf3172"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "7bf590652695196f9b43af4abb031f4e9de88cca"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-RESIDUAL-HERO-AC-SUPPLEMENT.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "c7047d546a22e51bfa8971b74e4fb8c0f89ef97a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-RESIDUAL-HERO-COMMON-NFR.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "ad779c1a5a9294fe5e596c98c41ed976988157e9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-RESIDUAL-PATH-POLICY.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "e9613892a6a4c96f4066d8db1f93fca312f6bcab"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-RESIDUAL-RESOLUTION-RECONCILIATION.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "4912fc525e2908b56e483d6de5e78449e2f6b60c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "835132ba7d2e1bd49218c2a9fee6226919349c75"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-RESIDUAL-SOURCE-RECOVERY.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "b43c546a6b61c21c8d802328830da322344cd6e3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-RESIDUAL-TOOLS-AC.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "4418e9b26ba9511a1fe746cdcf0309b4bdff750e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-RESIDUAL-VERSION-MATRIX.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "5e0dd00ad4af34587d174f3bb7a4dfa922245fc0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "547e74aead939ea4419a6d4dc1c4e3c154970140"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-SEMANTIC-CONTRACT-BASELINE.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "91ece52da7572ddf12da54b825a1a8659067db35"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "5f47e6998bde0eb4af9b508505e51f9af82e6da9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-SOURCE-SCOPE-RECONCILIATION.md",
+      "family_candidate": "G02",
+      "blobs_by_snapshot": {
+        "master": "1412790cffb6c0ae730faadcc1dbe35d3a2e45f1"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-SUPERSESSION-RECHECK.md",
+      "family_candidate": "G03",
+      "blobs_by_snapshot": {
+        "master": "c418aabd93c07b4d0d0b51905dcfb3ae2959ba4e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-TRACEABILITY-COMMON.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "7182ea3a4b087763eafad387ce3470080f2cdaa4"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-TRACEABILITY-HERO.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "70ec7717065dde97537a94101808c08c85816cd2"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-TRACEABILITY-MCP.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "b556376475a1b259b45b50771cb102bfc990cf28"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-TRACEABILITY-TOOLS.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "07712e06586c5667a74112b2fa82d7b6a9f994da"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-TRACEABILITY-WORKSPACE.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "5dd038f468625a4260d69ca2f97444e64130a636"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-TV-APPLICABILITY-808.md",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "master": "895a5611c6e0697a9af0eebc84571ed6cc9327db"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-01-USER-APPROVAL.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "6d1f83666dfbd21e440ffadc696de4cc71a87941"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-02-01-REFERENCE-SOURCE-AUDIT.md",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "v1arch": "2ff1537810ad9e86da8c090e5d2b176215adb890"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-02-09-AC-TV-REVIEW.md",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "v1arch": "836fd7d28897a94fc6dfbec17a8f3233595c501a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-02-09-SUPPLEMENTAL-TRACEABILITY.md",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "v1arch": "69e82638b41bb743b34e375e392b48cfaccf9d0b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-02-10-FINAL-DESIGN-DECISIONS.md",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "v1arch": "67d39685435e45bd623882b2d1af8c32e6731610"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-02-CLOSURE-RECORD.md",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "v1arch": "79a020c7e83c0cfc1f78dc9c0aae081c6064e71a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-02-FINAL-REVIEW.md",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "v1arch": "f57d6b4009e4a048f70a56605bae9b00ddd0499e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-02-REQUIREMENT-TRACEABILITY.md",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "v1arch": "902c166823224d3e1c55cf1c7c3a39db594229eb"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-02-REVIEW-SNAPSHOT-2026-12-04.md",
+      "family_candidate": "G06",
+      "blobs_by_snapshot": {
+        "v1arch": "76c87be2980444e7968b348d1a944242a724fb12"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-HANDOFF-001_NAV_EXT_ERR_v1.0.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "master": "22bfa8247e75af4b0396e91c8711e88d576a3f4f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/PLAN-RES-001_Reuse_Complexity_and_Requirements_Handoff.md",
+      "family_candidate": "G14",
+      "blobs_by_snapshot": {
+        "master": "b7deb1c1877effb40f651ced348fcca2c6cc3604"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/RESEARCH-G14-D06-001_Integrated_Technical_Research_Plan_v0.1.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "master": "20cfe0788ef42161353e7e509eabc778acbaf0a4"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/RESEARCH-G14-D06-R01-001_Candidate_Version_License_Build_Samples_v0.1.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "master": "9c0c3b72a4cc2583423850315a8318c64c172e94"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/RESEARCH-G14-D06-R02-001_Static_Engine_Event_Observation_Analysis_v0.1.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "master": "ae6dd2deebdf3b9dc77da60b335a2315e7e5817e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/RESEARCH-G14-D06-R03-001_Mock_Bridge_Design_v0.1.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "master": "d7ee011cff832974fe336f9366fe317299b7ec42"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/RESEARCH-G14-D06-R03-001_Mock_Bridge_Fixture_Contract_v0.1.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "master": "352bc95b2ebce9d3dbf2cc7d2728cccbf397d460"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/RESEARCH-G14-D06-R03-RUN-001_Mock_Bridge_Execution_Report_v0.2.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "master": "1dd8bdc961e0c6a1a68ecb8efc7d7db9a19890be"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/RESEARCH-G14-D06-R03-RUN-001_Mock_Bridge_Test_Results_v0.1.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "master": "163a96ca507ac30dbb79795a9400bee8e19e97f9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/RESEARCH-G14-D06-R03-RUN-001_Mock_Bridge_Test_Results_v0.2.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "master": "cb9e7a1a1d5b8e11b54689143f18545bc3e5c657"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/RESEARCH-G14-D06-R04-PREP-001_Sample_Intake_and_Isolation_Readiness_v0.1.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "master": "58dbe0a05415454a1b13fba34380aca58de32e41"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-ROADMAP-VERSION-REUSE-AND-DELIVERY-STRATEGY.md",
+      "family_candidate": "G04",
+      "blobs_by_snapshot": {
+        "master": "7bb3c727c354999f99872cc0d86f1bc731d0ff99"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V1-V3-BASELINE-FREEZE_AND_V3-PLAN-2026-12-06.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "69b5aaf7ad6b506220cbb7fc010362591a92c87a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V3-4-HANDOFF-2026-12-06.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "953889f5721b3bc46e82c96c99239bd982a690db"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V5-Phase-B_COM-ENG_Draft_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "f2f4dafbd3881b36606313473e0e6e5f12ad184b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V5-Phase-C_AI_Draft_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "26f1904f5083e21f8137ff5a5fc7f0861b96f74a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V5-Phase-D_SYS-GFX_Scope_Addendum_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "4d0117cec4f59fca1c2723e4d033844c0930c914"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V5-Phase-E_ECO_Draft_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "d0041066ea8bdd0e5e58f999414d22c851d88978"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V5-Phase-F_DUN_Draft_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "b0c13bfea471a1ea208727565d9d886da336c92d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V5-Phase-F-GFX_Draft_v0.2.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "24017c05f7ec429cf108f76a439ca9917d3472b3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V5-Phase-G_Integrated_Audit_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "3378493cf19e9540c435f71db1b4183353efb8f8"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V5-Phase-H_Traceability_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "4096cba4b19bcde90715ebbb5058a831fd1269df"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V5-Phase-I_Clarify_Review_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "c6b589f6c2b9423cbf6ff4b7e2cbd99aab5232bc"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V5-SCOPE-001_Draft_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "b08dfe8b1476b4db6123facdc05c371ca07f14d0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V6-Phase-A_Scope_and_Initial_Requirements_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "50af53af9416db94c775af503f6ff761c7545b81"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V6-Phase-B_COM_BRG_EVT_Detailed_Requirements_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "73864b4445ad84879c50ba56e719a1ab4aff0ec2"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V6-Phase-C_G2G_STR_DEV_OPS_Detailed_Requirements_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "7f61798ecfc7ca59cebdf3d74628d21158a54abf"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V6-Phase-D_Integrated_Audit_and_Traceability_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "4dc5c9b8d347d725897a7af9809a5c5776d56095"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/SDD-V6-Phase-E_Clarify_and_Impact_Review_v0.1.md",
+      "family_candidate": "G01",
+      "blobs_by_snapshot": {
+        "master": "803c87f01c838acfbeeee7776380579fa0f3eb75"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V2-DETAIL-PLAN-001_v0.1.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v2": "313641c03e6c0db6155051efcef33f40ef34dabe"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V2-DETAIL-PLAN-001-INPUT-REGISTER_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v2": "28b1abcafdd722be7e63a0b965d5a844511c573c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V2-DETAIL-PLAN-APPROVAL-BASIS-CORRECTION_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "rem": "adb5f410ad4fedec4ffe86bb28618e5e67562eee"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V2-DETAIL-PLAN-DP2-07-10-EXIT-REVIEW_v0.1.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v2": "156f011e9be5c6d6b267565ddb7e0424be9fa15d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V2-DETAIL-PLAN-FINAL-CLOSEOUT_v0.1.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v2": "3891e97d34831220b594cea9bfcaac01da8edeb0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V2-DETAIL-PLAN-LOGICAL-APPROVAL-AND-EXIT_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v2": "5a6892d23ecfb1c968c860b3c58c109475ed2d1a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V2-DETAIL-PLAN-TASKS-ENTRY-GATE_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v2": "3efb1b382eecb62742ca145c61c3db0e4e74f2ec"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V2-V3-MASTER-FINAL-INTEGRATED-REVIEW_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "rem": "ebb896b3667f093fae61edc4b162cba45e76c007"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-AMM-BAA-AL_v0.1.md",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v3": "075ea02824ca4dac5e7498cd398d22a336b8e15f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-CLOSURE-REGISTER_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v3": "44b2d2bf4b7bf29bdfec7306ac60fa78d49aefa0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-COM-NAV-CONTRACT-REVIEW_v0.2.md",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v3": "6573d9bfbe972db7a0fd308ade04f3b0fc917615"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-CS-BA-PH-PERF_v0.1.md",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v3": "b72a885c0eac9dd3c307b29a2666e0aee2be58ca"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-ENTRY-EVIDENCE-DELTA_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v3": "349261858666d19ab04d4621f1a662e5d8137010"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-MA-DRE-GSE-MTL_v0.1.md",
+      "family_candidate": "G11",
+      "blobs_by_snapshot": {
+        "v3": "2d7587d60d3ab819bcebb6cafd54dad552b6a3d5"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-PHYSICAL-RECONCILIATION-AND-ENTRY-GATE_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v3": "8e66edf9b3339f8f36d72a54df76723e8e6a1472"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-PLAN-CLOSURE_v0.1.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v3": "82435288e662e1d67d90ab050acb6e7c32d3680e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-PLAN-START-COM-NAV_v0.1.md",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v3": "09de9aabd5e8be13b584557b0dca64fd23b1a54d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-TRACE-001_v0.1.json",
+      "family_candidate": "G05",
+      "blobs_by_snapshot": {
+        "v3": "454a262b9f62cf25f54127c93b6bae53a342295a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-V2-PREREQUISITE-EVIDENCE-ADDENDUM_v0.1.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v3": "5cd96880fb1c8cd0dfa055571b900b38d4a33705"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-V2-PREREQUISITE-REVIEW-ADDENDUM_v0.2.json",
+      "family_candidate": "G15",
+      "blobs_by_snapshot": {
+        "v3": "af05892b91d49bfbd9e1ffd8951ff3f9c297242c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/audit/PLAN-04-CONTRACT-AUDIT.md",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "v1arch": "a21c11f5ebe47cdca1700ab741b26f3ff541831e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/audit/PLAN-04-REVIEW-HANDOFF.md",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "v1arch": "362dba7e5c8f433a6b6a3b6dc28b44707c9f6b6e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/audit/PLAN-04-SOURCE-GAP-AUDIT.md",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "v1arch": "996760cedbe005a4ef8bc61e065fa4435df7461f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/audit/PLAN-04-TECHNICAL-VERIFICATION.md",
+      "family_candidate": "G08",
+      "blobs_by_snapshot": {
+        "v1arch": "309ad806b123477ab7c1f6c7000923291f1202b7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/2026-12-09-a01-ci-probes.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "main": "e9d3c59722384ebde272ca81c0d77568a376f254"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/PLAN-06-EVIDENCE-SHA256.txt",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "f77100e0dc4d03352f4f969354b4aef56e4f09bc"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/PLAN-06-UNIFIED-CODEX-VERIFICATION.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "86a1ad563d078b3f9e069246fbad1f47ad634d89"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/PLAN-06-LOC2-LOADORDER-VERIFICATION-HANDOFF.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "2c1bb6432e990f83523ff9049febb484d1233881"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/PLAN-06-PACKAGE-VERIFICATION-HANDOFF.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "4641f48be8e99bec72239bbe577a4f1feb0785aa"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/PLAN-06-RUNTIME-SAVE-VERIFICATION-HANDOFF.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e307298bb5ab59ae4b2fbc86dec1918a28bfa015"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/PLAN-06-WINDOWS-VERIFICATION-HANDOFF.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "7713e9be99bcbae93cfeee554ee93725e28e2144"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/plan06_identity_write_probe.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "0ec0aa597ab5024266a1b8532ae8bd0c0a5afb97"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/plan06_identity_write_results.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "7d8dede365ade9896839ce3db1bbd663b9292431"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/plan06_loc2_loadorder_probe.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "8b56e3aa759f4e3cb8624eaae42b58fb73aa571d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/plan06_loc2_loadorder_results.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "3931cd79b337ca9cc964747a3eaccc4faeb22bc9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/plan06_package_probe.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "1d7e212fbd366494885835eaa61f4c6d5b696c2f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/plan06_package_results.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "152e8e4131e2420853aed0586b0bccca1319c305"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/plan06_runtime_save_probe.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "353da0ae895e75c3bd5b563b1e1ef272c081b120"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/prior/plan06_runtime_save_results.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "c50585a0994ac2f1e1e4f78a7c38232c8697d3d7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/asset-observations.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "126dbe36e350f6950b00030523c4aa52a4855c4e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/evidence-sha256.txt",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "d6d2bd4b4e9a61465deea007091b206494e99c88"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/executable-versions.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "24ee07fafb142d82d542a9f6927875ccd62c5752"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/execution-log.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "9465d68a4be20c49a03a8085d5df7b6fc094d30f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-01.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "fac651b002229e08a66601cb2fd89b41ab6b6901"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-02.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "b8b011b2aaa01fc9d65c54c11fa8513829ffded7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-03.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "6be7ce7e18bd31ca3dadf11da152c7712721d87c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-04.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "58f4fc9fb7960adc3b4b0dc26da1e3ab552711ad"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-05.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "dc52fb7472956b6078173ba4a22fe5479d8fb9f1"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-06.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "955db38c1d28397916d0e99fff37fb7783d3d115"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-07.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e2d6d3d8bcfc40156ae4d82f6e10317d8b4c5d6b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-08.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "08562674f101881a07aad1d9ddd040f97b020916"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-09.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "84a8f65e400765299136ad380791356cd7b31462"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-10.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e88902d8a768405632740e8b6aa869815589ed88"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-11.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ef81fea31aad9253e4817ffe07d7eab1d1f95693"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-12.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "6337ada103384a9684063a15bae3c71aa512a7d9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-13.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "32049a77f0867dcad4b1db04fc2b345a368a213e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-14.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "0990c5ca762572666f9f08edd65d844129263728"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-15.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e7d24638a8aef9827d201fce9002cf42b7ad2e89"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/input-fingerprints/part-16.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "abeb40bb6eefcf2792348947ada35fbe47efe418"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/observations.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "946de1bff4df70e05165c300cf239173f1de956f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/performance-observations.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e8096e9c6cd4788f88fd11a444d56a90e127b639"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/publication-validation.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "604b6fa624ea6cb15e7c070d1564cf9ac3ec46d0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/README.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "7de248bea40259eb4a10f7db59ec4520d007bc64"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/REVIEW-FOR-CHATGPT.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "d912a6f10aa6079fd5ec3533b2e7e617bed3b897"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/scripts/asset_probe.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "51af4b1aa338724562b66232277d7e7da71f3252"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/scripts/finalize.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "dfff796dad9746f4b42ac503d58098fd7d345f9e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/scripts/performance_probe.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "0126435f70a1708cdcf7044bab9032f9a464d3fb"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/scripts/probe.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "58acd1cd18616f4ea5f984c3a32f2398c50a3f29"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/verification-report.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "aa5cb05f375f968182fd572103b38eabffecffe6"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-2026-12-05/verification-results.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "7f6942028f34dee02006178347452c695b82270a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/blocker-register.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "65491ce43b963a1ddada8646f8fd87e1ab3e79c9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/blocker-register/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "3279cc8d558c6c3757e8ca3e31a1eb6d091ccdc0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/blocker-register/part-002.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "1596868f411c608282a29fda6a2409309eb3b641"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/blocker-register/part-003.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "bbc7a7791095ac8a0747cbe469eab085769eb0a4"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/blocker-register/part-004.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "9f8f8574d7a6cb32125a1dee410cf1ef55ac7a38"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/blocker-register/part-005.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "f61353b8b0077af7d97cd73416fc46651ab42c2f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/coverage-matrix.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ffee17ae7b23f3a035a45c2915c0be3e60207d65"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/evidence-sha256.txt",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ad5392739e1bce32ed5f511b6bb14931af360968"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/execution.log",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "6ca901d0bc9661512a144864694b83eea8ad2943"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/game-ab-matrix.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "411ccad0ae5cac2751fad8dd4023fd88358eba58"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/generator-evaluation.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "113474a2f6fd82b1cdac3c68747e37760b82df7e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/generator-final-observations.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ddf1a76a4e4fd2d6353d351985f83718a0b3b7a9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/generator-negative-tests.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "8542dbea6eba827ccee302175a9ba7b9d87b223c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/git-readonly-check.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "44236c63d1e737dde8809f10faf2100dccf831ed"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/independent-results.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "5ae0f505176388e74179cbca0b40ed7b452c9794"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-analysis.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "b65e7881eb0e484196eb3509ce064a788f28ec56"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "4404b8a5376fd8f3baf77e06fcc73b3f0e14103c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-002.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e65e5b2fbf578e044c833d5de1bef99cca94cec3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-003.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "1c32c646d553298811606df4d05d96b108d609a7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-004.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "42befcb22d5d2d04a62fd8bce22a6b86bc1925d7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-005.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "eccf48f45b1c07498737adae2824c010ba8a176f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-006.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "958b1a932b208ff49e379c840827a054a62f8d19"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-007.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "217c3a3a16d63e7f2cea655ba913e02e2acae261"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-008.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "885356fd077e2aff9652858006d72f3d142a76fc"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-009.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "16ef1213f2e972034e045836825180a16febda62"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-010.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "8ce2815b98a0758524834879e135eefe4fc170dd"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-011.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "01c0597062faa3ec95deb41ef48d38672719fc93"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-012.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "1ffd84076731c4e488147e5e18165073b54b2a21"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-013.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "4d82d1eb2a0a159095e9516e250bd7985fa18a09"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-014.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "2b0f05953c1f6eb13f08518329fc0e1b34b3e1f8"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-015.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "f416f96e8509c383b5655e13e1f79d2685f53e4e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-016.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "6d7f096edec2f799c45626eacb7b821354b00b39"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-01/part-017.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "4751f3f47ffc1713df7ce54f7d536c55c8b19808"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "2d16dfd133732d38a06ad0da6b8c3b201e292a4a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-002.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "a6969ac98e28beec8eaf1c88b7c6f803dca884c8"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-003.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "2444d099e0273b066cdd56892b4d9b2d547f05e7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-004.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e36ae4004b542120f84d5e1a7da055a60f0ad903"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-005.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "3b45016d45433202f86be96c35753a6a51bdbf76"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-006.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "c35ca49fc06c30288e8fd9de8efc834e59a7c9b9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-007.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "da9e297b82c0b2bf0760c279127353cc09dccf5d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-008.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "c1bde1a166db6ca33db8781b6e35f780e298b116"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-009.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "675f20581e53ae5ed9df9c2b690ada9b3bd84ff7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-010.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "1ce9c452c58464e186126ac6b296360455d58294"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-011.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "9d000a2136be05ff016349889989a56617c89d2e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-012.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "8caac9dc0b522c9417c32958dd491288917dde0b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-013.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "69b66d7b4a82a508c5caeb46ecafe16e0dbec0dc"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-014.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "4c75f8c658945b216dfa28e09c5508a693ec45aa"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-015.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "65e20c9e1c6a6a101718f24abe509791eaf81268"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-016.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "562983d9ecb1b2ff967b5a267bf33ae64e3aa6c6"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-02/part-017.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "3cbdbec60f55e054dc472bb0465c41c3a18d2c85"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-03/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "03d3ae42863bddec37c8a5440db7f853aab63461"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-04/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "742babce3d68f75f12bb96bbef0f613d27c10c71"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-05/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "b913a4bd3422d771497ef3b38f42ce4c93eb7931"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-06/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "c6f59a190402acb1b59ee221b561eeb42861ebc7"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-07/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "b0039b1532cdcdd6022dd78897a598a2afd2b44b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-08/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "fe69cd88736e0730571714dc3b5f7fe0b17c1397"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-09/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "2352db5ec7535000a2c2c076c78576a8273c33f1"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-10/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "5ed2b6f0420f8d3b0547a12e869bb11fdc535231"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-11/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ea31ce9d15d01708abdfaa00f2b1826892d16e78"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-12/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "9040a9e7fe1a31f8a6466e3d723d82527fe9ecaa"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-13/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "28602e2ef86b510ff28127c44809ed531f8681a2"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-14/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "90ce9a6fecbaa5633202869438e3544b8cb707bf"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-15/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "8f09748a9105a24572caccfc6a03ed987271c190"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-16/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "532c090e303e95df1836f147385fef3a1549a06b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-17/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "30d2e3241e79d803180847c6a21fde477ec7035b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-18/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "5ed2b6f0420f8d3b0547a12e869bb11fdc535231"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-19/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ade571afe3013d56eade50a08ff9680d8a6839ab"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-20/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "66ce354ee7b08dafb5c48787d1be2f70a218b927"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-21/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "a48373070e595f7cf32cd0c0aec835baf0fd8bc3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-22/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ef45c71aeadc445c03b7ec37983571da816c1ce2"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-23/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "18032decda32afed1577e2d4d4fb9049433a5edf"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-24/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "aee2757e9e6eb8a41a28366e5464c14fbe4a6b90"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-25/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "06d2930a5608c99afb713087b7ba0813a40f225b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-26/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "cd419f84a06c3dff2ad7136014c54c504110e8f0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-raw-digests/sample-27/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ba1694e6b9a4f49790a72f3f95cf89c834fdd00b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-xml-analysis/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "2411d7107ac6d50f3a12cbc64044f81866cd6c23"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-xml-analysis/part-002.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "86dd6abb8c275d82f63bb8f55839d290f76e9853"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/loc2-xml-analysis/part-003.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "cf16353210f54ccfb15541d1722b511b5f1ce706"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/LOCAL-ORIGINALS-SHA256.txt",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ed41fa4b86ea6167b90db0cbf05f14fb2e2375f5"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/metadata-comparison.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ca58b97de02bb035c81033562d8c861eb9e9bd1a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/original-preservation-check.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "83d6bd28723bb770b2511b7e74c64270882343d2"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/asset-inputs/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "76791c660300552909e29ae6386f03d39813bc1a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/asset-inputs/part-002.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "7b06561fa2609276c185b6ee033d7c3e40fea509"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/asset-inputs/part-003.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "8b1b0fd16423eb4917e858cd635109da047199a4"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/asset-inputs/part-004.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "76859973fff547623f0f702b51d08f65494f86f8"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/asset-inputs/part-005.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "16c61825ae9c1b9a9c2e938c2e017a2b878cd375"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/asset-inputs/part-006.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "a9d054552a056cc64b521e7f6999e87a139d7f9a"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/asset-inputs/part-007.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "b7212d7b47ab668961a70ef94bab658fedd8e318"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/asset-inputs/part-008.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "af9ef2c471eda283adff0ade7075ff3673f2db77"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/asset-inputs/part-009.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "bcbae7d65f36b048f28b0b81eba72d988e6a1ed1"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/asset-observations.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "a039fabdc06f1604d8d680ac59cd925ec2ecc3bb"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/finalize.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "cb99f08b6bf93591d6dfa742b43c299cdb9ebc35"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/input-integrity/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "7b51edd5b4bc5358dfb951ef0201bab03923918e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/input-integrity/part-002.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "d94a94c043b4e2618b9dd5f751a866c1112e34f9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/input-integrity/part-003.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "294113bb0a9d345e92d771d63b2d6d5779979cb9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/observations-final.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "3c82db701b106dcc7c93eba6faf3c08137f7f760"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/verification-report.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "1c298cc7041f48bbd776e746eb158870cb33d696"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/verification-results.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "a88a365862fe5c6eef8ed925a31f91a801d490b6"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/verification-results/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "cfe885edaa0f5674ff67239f400e9bfc6b021b85"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/verification-results/part-002.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "70dee2d88ae6d2ee93e72a6c1aa1b19c503a51cc"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/verification-results/part-003.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "c723bd732ff0eb6431a48891b12fd8f6eb35f0c5"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/verification-results/part-004.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "d33cd6c3b8d81c22990ccc552a99b5138740c201"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/verification-results/part-005.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ad7e6e7ef7313c15e5fe7c51e7b378a306d6f075"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/verification-results/part-006.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "c1bc9faea1abe2d29301f6a6a15b9b14eee04019"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/verification-results/part-007.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "4116acc77e8235e3707024f0a3d1d00a0550fa67"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/originals/verification-results/part-008.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "dda6105e180c8f0e9e3e119c34a4ad73c8470a54"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/package-analysis-manifests/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "cbe238e6184b8ed67245b7950fa5102096286f61"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/package-analysis-manifests/part-002.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "29dabd1ece6cb21648a1ebf02f1b8ac89d0d53c0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/package-analysis-manifests/part-003.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "79c04d95c07b508dda9e28155283de76dd92a2ee"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/package-analysis.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "073ffc807c21ae66733d25a43520f1986a3d6217"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/package-validation.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "fa4591d0072623c45e2e947740c384699ca69217"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/publication-index.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "3ea8c2d04dbc7237854c44fb9416f76546feec9d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/publication-validation.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "8ad804cb7303a1415d71f1ffcc6703faff27112f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/read-input-integrity.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "cd4344305f9d6a94531e68d95dbb82312bac4e9d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/read-input-integrity/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "976ac7590ac596fc98ffb939923a46f17113d4e9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/read-input-integrity/part-002.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "82ae4edb2c21d819f9b7166924e3db64d6111d2d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/read-input-integrity/part-003.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "6a36087dc427541a33637c343e6c4f31e2fb5743"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/read-input-integrity/part-004.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "607484540710dc1325084b2a96fdf700db139406"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/read-input-integrity/part-005.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "14babdbe0d80d6a283fdda90be90957ec4a0291e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/read-input-integrity/part-006.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "732c48dd9f6b031646986ae6f922f9144d6075e5"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/README.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "172e0e456de107ce6865cfcfb6f90d4e5d1c07d0"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/references/original-before.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "f1b821edb07137d1443c83d987af38ac0cef149b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/references/pinned-local-comparison.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "299dd570ab18ee92f0c176d35f7d590f4144c97e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/references/pinned-tree.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "3d11bd09c6b9b3532d5b28f8c81d704188190d1c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/review-corrections.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ed7e3bc50f42f20ed270450536103a755dc7b121"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/REVIEW-FOR-CHATGPT.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "1918a0afcff71f8b527b911b91159da601238855"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/runs/run01/execution.log",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "6ca901d0bc9661512a144864694b83eea8ad2943"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/runs/run01/independent-results.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "8e28aab06d777ae1d380ea45e48412fadb1920f4"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/scripts/build_reports.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "9a26701328f556e5043480dc90a552272c38e1a9"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/scripts/finalize_v2.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "dae3a1b2244b76ae4714be8a3a954173d6b8a5ee"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/scripts/prepare.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "2ff41a4c481d9b4b8fc4215ddc47b69cbf17c6f4"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/scripts/probes_v2.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "6e91212e16ca6883e3435ff8b5de9d1628a21d9c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/scripts/publication_builder.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "84903f7146fa68b73fc0cefe7bb48178ad8121e3"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/scripts/supplemental_probe.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "37b7efbbac34827c1be951a4dfe8101a96d71137"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/scripts/validate_package.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "c2cc2c61b32dd5bb9d00bff5433cbfeb29a12da2"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/scripts/webengine_probe.py",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "4fe228dd9cf32f354fd3828addc968f4e4a10c68"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/source-catalog.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "0b8d3bb01175573fb623cbb763973892b9d1a15f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/supplemental-results.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "4ab805e0e7c3a3683d4c074544c9e01a206d4c47"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/supplemental-stderr.log",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/traceability.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "5433cf8ee231187e30812a14633a50e40ce262e2"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-report-v2.md",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e40e4bb67f67d2e95e72e44c90c1f867fbe8b4a5"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "22a3f22c9a01e35341636741b05f21d85612965d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-001.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "32c38b98c30565e73acd4e3e4a4d7d67d9478fe6"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-002.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "196dee83e99c5f2dff0f0d054aa61515b67dd92e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-003.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "eca739f64b74628290015581e43a2bc2d9cb4f9b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-004.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "dfcc1210d45531405e78961558b044a3332c82f4"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-005.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "d0e8c7f1493c98bd5e6024d7c81f821dd1fcdc40"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-006.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ff9030ac1e83f7f03110989d052ccc738fe64723"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-007.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "84199116db1923e60dd721d700c4e3fc88b6fa8f"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-008.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "59e837c9fd98f1b79a30f023a588111a6f8da0ab"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-009.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "0111b5c0bc3fd9a8637058b2c3e0a6cd22788e95"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-010.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "045bf548473d3defaef5fd08ea2d1ed63307e3c2"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-011.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "6aa4ad9d75268cce1a6d8e7741f8835fa34d388b"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-012.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "fd974c2e787ee3d7a509b2637c860dc53d705bcc"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-013.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "fe1a3d48c76e8d6fb3e82c31393b3eac2fb39ba1"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-014.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "01a1edb884ed1c98e56868a90822ea42f61c863e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-015.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "c425448853165cdbb36aa594aff696a412e41ce2"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-016.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "db6ce6af520e714fbf3f3ef29e6525f5c414af2c"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-017.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "3e0e99b610408081225918ff550d8cd48c043d37"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-018.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "11af384ff8b5bef4d0ba2c1b7a5422cfa6e74128"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-019.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ed133208a5690f5f91ee63a62d0b666d3817c03e"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-020.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "b9b6f61e9bae754bd798e3c5b61d416039708144"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-021.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "29bd70f01728726f9a1e46f9fc6fb614aa52afab"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-022.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "9c76111a2f150185cc1592d7af0a420230a0abf8"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-023.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "15e55c0bcf65ff7e6b0ab66d5c86b60fbc84477d"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/verification-results-v2/part-024.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "182496fdee0d4d68191492477d5fdc4f7f0c7df2"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/webengine-attempt1-stderr.log",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/webengine-attempt1-stdout.log",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/webengine-attempt2-stderr.log",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/webengine-attempt2-stdout.log",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/webengine-attempt2.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "6950d0b6507511e760e9d9c0a8abf3b56b989e06"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/webengine-attempt3-stderr.log",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "ad31b7a543f59e7d7a4063a4472778afdf890476"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/webengine-attempt3-stdout.log",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "docs/verification/plan-06/windows-v2-2026-12-05/webengine-attempt3.json",
+      "family_candidate": "G12",
+      "blobs_by_snapshot": {
+        "tech": "3395ef770d666d65cfcec872a35c077a60cb3e05"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "LICENSE",
+      "family_candidate": "G13",
+      "blobs_by_snapshot": {
+        "master": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+        "v1arch": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+        "tech": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+        "main": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+        "v2": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+        "v3": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+        "rem": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    },
+    {
+      "path": "pyproject.toml",
+      "family_candidate": "G13",
+      "blobs_by_snapshot": {
+        "master": "80e87e31809168744f4f4aa4783e03630d0371d1",
+        "v1arch": "80e87e31809168744f4f4aa4783e03630d0371d1",
+        "tech": "80e87e31809168744f4f4aa4783e03630d0371d1",
+        "main": "80e87e31809168744f4f4aa4783e03630d0371d1",
+        "v2": "80e87e31809168744f4f4aa4783e03630d0371d1",
+        "v3": "80e87e31809168744f4f4aa4783e03630d0371d1",
+        "rem": "80e87e31809168744f4f4aa4783e03630d0371d1"
+      },
+      "review_level": "PATH_AND_BLOB_CATALOG_ONLY"
+    }
+  ],
+  "findings": [
+    "Master initial authority says single Master Inventory; original V1 prefix preserved at MP12 pin; absent in remediation branch; do not create duplicate requirements inventory.",
+    "Common Design is a navigation hub, preserves Registry/SDD source authority; reference not replace.",
+    "V1 frozen approved Tasks scope retained. Master logical 12/12 and actual semantic/physical/technical gates open.",
+    "Historic conflicting status prose must be resolved by effective approval and revision; file name or last edit not authority.",
+    "Exact commit/blob across branches; path identity does not establish semantic equivalence or recency."
+  ],
+  "next_work": [
+    [
+      "R1",
+      "Resolve current authority, revisions, exact Registry rows and unindexed links"
+    ],
+    [
+      "R2",
+      "Single current Master index and Master Inventory/trace integration; retain historical pins"
+    ],
+    [
+      "R3",
+      "Consolidate common MP03/05/06/07/08/11 P/B overlays and unapproved candidates"
+    ],
+    [
+      "R4",
+      "Separate version-specific Plans without retroactive V1 scope change"
+    ],
+    [
+      "R5",
+      "Unify risk, technical, acceptance and H01~34 gate references to Tasks/Verify"
+    ],
+    [
+      "R6",
+      "Check links, revisions, counts, owners and no changed approved IDs/Tasks; resume B07"
+    ]
+  ],
+  "limits": "Seven selected trees; 609 path count includes post-Tasks/research/config. Candidate file metadata and heuristic grouping only, not full body audit. Notion parent links and key sections, not exhaustive child/DB rows or Figma reinspection. G01~16 and R1~6 are audit proposals, not official IDs or Tasks. No renamed/deleted sources, code/main/requirements/baseline/Tasks/automation changes."
+}
