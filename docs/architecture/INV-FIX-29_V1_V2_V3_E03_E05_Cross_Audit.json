@@ -1,0 +1,78 @@
+{
+  "document_id": "INV-FIX-29",
+  "date_kst": "2026-12-06",
+  "status": "E03_E04_E05_SCOPED_CROSS_AUDIT_COMPLETE_WITH_OPEN_GATES",
+  "inventory_blob": "6d639fcc4da08850f5def659f7d9988725451c41",
+  "sources": [
+    {
+      "path": "docs/architecture/INV-FIX-13_V3_Conditional_Baseline_Revision_Pins.json",
+      "commit": "de95e3e9c8c5485ef605ca06da7ad49e7898b666",
+      "blob": "f7d7827f8232231f8981b741ad47f55942e28806"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-14_V3_E02_AC_TV_Contract_Adoption.json",
+      "commit": "7abf98490eb8c518b6eecf7ffb74ada367bbe313",
+      "blob": "1f835506dae86813506695b32423a0974f460d4e"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-15_V1_V2_E03_Clause_Revision_Pins.json",
+      "commit": "7f11f59cef893d455a18550b49aee6785ea726dd",
+      "blob": "717d7a42436f2c1538f9a72a86dadb0a41f54efe"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-26_V2_E04_54_Reference_Resolution.json",
+      "commit": "99b213ee6caa347a9b7b4d74c7df89bcfcc118c6",
+      "blob": "1d645cb32d59358cfcdf6660cfc4a207798f8223"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-27_V2_E05_Template_Contract_Pins.json",
+      "commit": "e2aefd97785c03a2e81afc4f5c8dd755ee3a1a9d",
+      "blob": "2b7b6ccec21c52f9a2595ee3e7fc13b41b984bfa"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-28_V1_V2_E03_Residual_Refinement_and_Disposition.json",
+      "commit": "ae55791e0f743f786aaeca6aac6b2a835b7735de",
+      "blob": "cfb38cea12870c76c8a4f55bd86b7ab22431b5cc"
+    }
+  ],
+  "checks": {
+    "v1_v2_formal_unique": true,
+    "v3_req": true,
+    "v3_ac": true,
+    "v3_tv": true,
+    "e03_candidate_complete": true,
+    "e03_refinement_complete": true,
+    "legacy": true,
+    "e04": true,
+    "e05": true,
+    "residual_new": true
+  },
+  "counts": {
+    "current_v1": 724,
+    "current_v2": 93,
+    "followup": 4,
+    "current_series": 821,
+    "historical": 33,
+    "v1_v2_formal_total": 854,
+    "duplicate_formal_ids": 0,
+    "v3_requirement": 259,
+    "v3_ac": 359,
+    "v3_tv": 136,
+    "v3_active_tv": 135,
+    "v3_deferred_tv": 1,
+    "e03_candidate_covered": 808,
+    "e03_candidate_nonformal": 91,
+    "e03_refinement_covered": 146,
+    "e03_refinement_nonformal": 45,
+    "e04_records": 54,
+    "e04_nonleaf_or_insufficient": 50,
+    "e05_document_contracts": 5
+  },
+  "limitations": [
+    "This is a cross-audit of frozen register IDs and dispositions, not a rerun of all original-source/semantic or technical tests.",
+    "BL-R04 remains PARTIAL: 91 candidate and 45 refinement nonformal references (sets not additive unique feature counts); E04 50 non-leaf/title/group refs, individual definitions insufficient where marked.",
+    "Historical 82 unverified and 16 individual predecessor source insufficiencies retained; no invented closure.",
+    "Technical risks (7) and rights OPEN; all product tests NOT_RUN. V1 first; V2/V3 actual Plan or implementation requires separate approval. No source status change, code changes or merge."
+  ],
+  "next": "Use pinned approved clauses as conditional planning inputs; only reopen missing originals on evidence or user direction. Do not repeatedly promote group references."
+}

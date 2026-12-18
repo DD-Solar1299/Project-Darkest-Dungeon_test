@@ -1,0 +1,4525 @@
+{
+  "document_id": "MP-CR-01-INTEGRATED-CHANGE-OVERLAY",
+  "date_kst": "2026-12-07",
+  "status": "SCOPED_LOGICAL_CHANGE_REVIEW_COMPLETE_DETAIL_TRACE_AND_VERIFY_OPEN",
+  "source_pins": [
+    {
+      "key": "oldUI",
+      "path": "MP-06-UI-CONTRACT-MAP_v0.1.json",
+      "commit": "219366f354bfa6d20c5d85db70c099f13b30a1cb",
+      "blob": "7d720eb75ad7b2a45903fd4a915f6648ad01e18d"
+    },
+    {
+      "key": "oldSvc",
+      "path": "MP-05-SERVICE-CONTRACT-MAP_v0.1.json",
+      "commit": "eb78b92d491a95f6dfc147995c6a4b8412172e2c",
+      "blob": "daad63c3a2dc3d2ee9df60e2911cd2ed49d3c915"
+    },
+    {
+      "key": "oldAudit",
+      "path": "MP-01-V2-TRACE-AUDIT_2026-12-06.json",
+      "commit": "e71adee8b129cda915f9f83db652f01e46c7bf5b",
+      "blob": "407e649a8e3a11fe9078ad5ec5f68eb39b2d3eb6"
+    },
+    {
+      "key": "r2",
+      "path": "INV-V2-CR-RES-001_R002_Change_Set.json",
+      "commit": "12d3df93512b6fe160d5ae82ba517cd3bb72aa56",
+      "blob": "0e827c26264dbf145713d69adf0ef18ecb089024"
+    },
+    {
+      "key": "r3",
+      "path": "INV-V2-CR-RES-001_R003_Change_Set.json",
+      "commit": "f9c6e08a1dda78ba3da486b8f72fa2cf5c629bc1",
+      "blob": "c0730d3b7fdbf30542a4838de2c9497eb21e49d1"
+    },
+    {
+      "key": "r4",
+      "path": "INV-V2-CR-RES-001_R004_Change_Set.json",
+      "commit": "583110d195a8d7392ac39fac1fe0cd6093a13b7c",
+      "blob": "f5e7fb07b1a35089644570be642d340fa43058cf"
+    },
+    {
+      "key": "r5",
+      "path": "INV-V2-CR-RES-001_R005_Change_Set.json",
+      "commit": "898059f0e1c1796b676f249f4db68ff648b39e23",
+      "blob": "b91033d9dfcde024bc7250826ab5e12c85112b74"
+    },
+    {
+      "key": "nav",
+      "path": "INV-V3-CR-NAV-001_R001_Change_Set.json",
+      "commit": "f3d3b1420f40ac32bf49cecd9c3b41463d41b173",
+      "blob": "003ba7ecac108e87bebb8f8ced6839ade87d9358"
+    },
+    {
+      "key": "v3",
+      "path": "INV-FIX-30_V3_Final_Requirements_Baseline_v1.0.json",
+      "commit": "878498e61c8598ddeaf5533e02a68b434d3272f9",
+      "blob": "535fcba5b3465257e40e6d1f83ebd8531e075d26"
+    },
+    {
+      "key": "ma",
+      "path": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+      "blob": "e6a00a6ceaa8c6e880fc4406b8e261cc09ac305f"
+    },
+    {
+      "key": "dist",
+      "path": "DEC-DIST-001_Distribution_Licensing_Policy.md",
+      "commit": "241223c9593b8a94b6a3382ab3960b783d3db88e",
+      "blob": "8c578f319dadc6d3e931e908b7776048f67cd904"
+    },
+    {
+      "key": "plan",
+      "path": "PLAN-RES-001_Reuse_Complexity_and_Requirements_Handoff.md",
+      "commit": "cee946d16e56e29dff9a75a4eaa6000bde602dc7",
+      "blob": "b7deb1c1877effb40f651ced348fcca2c6cc3604"
+    }
+  ],
+  "precedence": [
+    "V2 RES R002 S04/S06 standalone translation superseded by R003 N02; R002 remaining compatible goals preserved",
+    "R003 N01~04 scope and six internal grouping; R004 auxiliary/professional limits; R005 guide G01~04",
+    "NAV R001 supersedes R005 only V3 MTL location and V3 counts; latest PLAN-RES estimates not new functional approval",
+    "DEC-DIST-001 policy independent; final license/dependency selection not approved"
+  ],
+  "menus": [
+    {
+      "version": "V1",
+      "major": 9,
+      "minor": 51,
+      "categories": [
+        {
+          "name": "데이터 파일",
+          "items": [
+            "기본 게임",
+            "로컬 모드",
+            "Steam Workshop Mods",
+            "사용자 커스텀 모드",
+            "Workspace Copy",
+            "모드 내보내기"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "즐겨찾기",
+          "items": [],
+          "independent_screen": true
+        },
+        {
+          "name": "영웅",
+          "items": [
+            "영웅 목록",
+            "영웅 뷰어",
+            "영웅 구성",
+            "영웅 도감",
+            "영웅 스킨",
+            "영웅 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "몬스터",
+          "items": [
+            "몬스터 목록",
+            "몬스터 뷰어",
+            "몬스터 구성",
+            "몬스터 도감",
+            "몬스터 스킨",
+            "몬스터 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "골동품",
+          "items": [
+            "골동품 목록",
+            "골동품 뷰어",
+            "골동품 도감",
+            "골동품 스킨",
+            "골동품 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "던전",
+          "items": [
+            "던전 목록",
+            "던전 뷰어",
+            "던전 구성",
+            "던전 도감",
+            "던전 스킨",
+            "던전 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "마을",
+          "items": [
+            "마을 모습",
+            "마을 뷰어",
+            "마을 구성",
+            "마을 도감",
+            "마을 스킨",
+            "마을 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "도감",
+          "items": [
+            "기벽",
+            "질병",
+            "장신구",
+            "스킬",
+            "버프 / 디버프",
+            "효과",
+            "영웅의 기상 / 절망",
+            "아이템",
+            "나레이션",
+            "일지",
+            "사운드 / 영상",
+            "설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "도구",
+          "items": [
+            "번역 도구",
+            "모드 관리",
+            "모드 생성",
+            "내보내기"
+          ],
+          "independent_screen": false
+        }
+      ],
+      "route_ids": "UNVERIFIED; labels not IDs"
+    },
+    {
+      "version": "V2",
+      "major": 9,
+      "minor": 49,
+      "categories": [
+        {
+          "name": "데이터 파일",
+          "items": [
+            "기본 게임",
+            "로컬 모드",
+            "Steam Workshop Mods",
+            "사용자 커스텀 모드",
+            "Workspace Copy",
+            "모드 내보내기"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "즐겨찾기",
+          "items": [],
+          "independent_screen": true
+        },
+        {
+          "name": "영웅",
+          "items": [
+            "영웅 목록",
+            "영웅 뷰어",
+            "영웅 구성",
+            "영웅 도감",
+            "영웅 스킨",
+            "영웅 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "몬스터",
+          "items": [
+            "몬스터 목록",
+            "몬스터 뷰어",
+            "몬스터 구성",
+            "몬스터 도감",
+            "몬스터 스킨",
+            "몬스터 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "골동품",
+          "items": [
+            "골동품 목록",
+            "골동품 뷰어",
+            "골동품 도감",
+            "골동품 스킨",
+            "골동품 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "던전",
+          "items": [
+            "던전 목록",
+            "던전 뷰어",
+            "던전 구성",
+            "던전 도감",
+            "던전 스킨",
+            "던전 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "마을",
+          "items": [
+            "마을 모습",
+            "마을 뷰어",
+            "마을 구성",
+            "마을 도감",
+            "마을 스킨",
+            "마을 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "도감",
+          "items": [
+            "기벽 / 질병",
+            "버프 / 디버프",
+            "장신구",
+            "아이템 / 자원",
+            "효과 / 효과검색기",
+            "영웅의 기상 / 절망",
+            "일지",
+            "원본 데이터 조회",
+            "설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "도구",
+          "items": [
+            "모드 관리",
+            "모드 생성",
+            "내보내기",
+            "리포트",
+            "자원 관리자"
+          ],
+          "independent_screen": false
+        }
+      ],
+      "route_ids": "UNVERIFIED; labels not IDs"
+    },
+    {
+      "version": "V3",
+      "major": 10,
+      "minor": 55,
+      "categories": [
+        {
+          "name": "데이터 파일",
+          "items": [
+            "기본 게임",
+            "로컬 모드",
+            "Steam Workshop Mods",
+            "사용자 커스텀 모드",
+            "Workspace Copy",
+            "모드 내보내기"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "즐겨찾기",
+          "items": [],
+          "independent_screen": true
+        },
+        {
+          "name": "영웅",
+          "items": [
+            "영웅 목록",
+            "영웅 뷰어",
+            "영웅 구성",
+            "영웅 도감",
+            "영웅 스킨",
+            "영웅 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "몬스터",
+          "items": [
+            "몬스터 목록",
+            "몬스터 뷰어",
+            "몬스터 구성",
+            "몬스터 도감",
+            "몬스터 스킨",
+            "몬스터 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "골동품",
+          "items": [
+            "골동품 목록",
+            "골동품 뷰어",
+            "골동품 도감",
+            "골동품 스킨",
+            "골동품 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "던전",
+          "items": [
+            "던전 목록",
+            "던전 뷰어",
+            "던전 구성",
+            "던전 도감",
+            "던전 스킨",
+            "던전 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "마을",
+          "items": [
+            "마을 모습",
+            "마을 뷰어",
+            "마을 구성",
+            "마을 도감",
+            "마을 스킨",
+            "마을 설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "도감",
+          "items": [
+            "기벽 / 질병",
+            "버프 / 디버프",
+            "장신구",
+            "아이템 / 자원",
+            "효과 / 효과검색기",
+            "영웅의 기상 / 절망",
+            "일지",
+            "원본 데이터 조회",
+            "설정"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "분석 및 연구",
+          "items": [
+            "데이터 관계 탐색기",
+            "게임 시스템 탐색기",
+            "전투 시뮬레이션",
+            "밸런스 분석",
+            "성능 분석 및 최적화",
+            "리포트"
+          ],
+          "independent_screen": false
+        },
+        {
+          "name": "도구",
+          "items": [
+            "모드 관리",
+            "모드 생성",
+            "일괄 조정 및 자동화",
+            "내보내기",
+            "자원 관리자"
+          ],
+          "independent_screen": false
+        }
+      ],
+      "route_ids": "UNVERIFIED; labels not IDs"
+    }
+  ],
+  "resource_grouping": {
+    "status": "design direction; exact tabs and supported edit operations remain Plan candidates",
+    "areas": [
+      "자원 탐색 및 관리",
+      "이미지 및 스킨",
+      "애니메이션 및 시각 효과",
+      "미디어 (Audio & Video)",
+      "번역 및 폰트 (Localization & Font)",
+      "게임 UI 구성 (UI Composer)"
+    ]
+  },
+  "resource_scope": [
+    {
+      "area": "자원 탐색 및 관리",
+      "base": "탐색/추가/교체/참조/비교/중복 검사",
+      "recommended": "수동 일괄 처리 및 검증된 단순 변환/최적화",
+      "external_guide": "고급 자동 변환, 미확인 등록",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "이미지 및 스킨",
+      "base": "기존 스킨 승인 전체 유지; 조회/교체/크기/자르기",
+      "recommended": "색상/투명도/간단한 합성/팔레트 조정",
+      "external_guide": "전문 일러스트 및 스킨 원화 제작",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "애니메이션 및 FX",
+      "base": "기존 재생/연결/교체/호환 검사; Runtime 권리·2.1.x 호환 게이트",
+      "recommended": "배속/프레임 미리보기 및 지원 위치/크기/타이밍/기존 FX 조합",
+      "external_guide": "신규 skeleton/mesh/animation/particle 제작, 미지원 binary 수정",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "미디어",
+      "base": "완성 파일/Bank 가져오기·미리 듣기/보기·교체·연결",
+      "recommended": "지원 메타/참조 및 검증된 게임 설정값 조정",
+      "external_guide": "음원 파일 자르기/믹싱/인코딩, 영상 편집, Bank 제작",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "번역 및 폰트",
+      "base": "기존 LOC 승인 전체 및 완성 폰트 가져오기/교체/글리프 검사",
+      "recommended": "폰트·번역 통합 미리보기, 지원 텍스트 스타일",
+      "external_guide": "폰트/글리프 제작, 기존 LOC 보류 유지",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "게임 UI 구성",
+      "base": "조회/교체/미리보기",
+      "recommended": "지원 위치/크기/색상/정렬 설정",
+      "external_guide": "새 UI 시스템, 런타임 확장 V5 연구",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "Scene Composer",
+      "base": "모드 생성 내부 종합 미리보기",
+      "recommended": "검증된 기존 구성 및 지원 속성 조정",
+      "external_guide": "게임 엔진 재현, 새로운 장면 엔진, V4/V5 기존 경계 유지",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    }
+  ],
+  "guide": [
+    {
+      "id": "G01",
+      "scope": "Mod Creation provides primary guide entry and categorized navigation for modding introduction, content, resources, external tools, localization, composition, validation, distribution/application, licensing.",
+      "acceptance": "User can find end-to-end instructions for relevant content including external authoring to compatible Import/Workspace/Mod Creation/Export."
+    },
+    {
+      "id": "G02",
+      "scope": "Resource Manager and Mod Export display context-specific links into same guide.",
+      "acceptance": "Open relevant article with operation/error context; return without losing workspace selection/revision/dirty state; no duplicate guide source or new standalone service."
+    },
+    {
+      "id": "G03",
+      "scope": "Guide distinguishes supported, external authoring, unknown and rights-restricted procedures; records external tool version/license and verified DD1 compatibility/evidence.",
+      "acceptance": "No unsupported procedure is represented as verified; no guide bypasses mandatory import/validation/export or rights gates. Existing R004 external professional authoring boundary retained."
+    },
+    {
+      "id": "G04",
+      "scope": "V3 Modding Technique Library (MTL) remains research/evidence/technique/case authority; reference applicable entries in guide rather than duplicate technical findings.",
+      "acceptance": "V2 guide usable independently of V3 features; V3 links verified technique entries where available, no new dependency or MTL menu/ID/priority change."
+    }
+  ],
+  "nav_changes": [
+    {
+      "id": "C01",
+      "refs": [
+        "V3-MA-001~013",
+        "V3-AMM-001~024",
+        "V3-NAV-002/003/006/007/008/009"
+      ],
+      "decision": "모드 분석기 독립 소분류 제거, 13개 요구사항 보존. 모드 관리: 구성·변경점·의존성·충돌·호환성·업데이트/로드 순서 분석. 모드 생성: 구현 방식·특수 기능·기법 분류·유사 구현·미인식 데이터·자동 탐색·연구 결과 등록/연계. 공통 엔진/결과 재사용; MA-011 요약은 각 담당 화면 및 리포트 연계. 공식 매니저는 검증된 호환/연동, 내부 계획·외부 적용·실제 게임 로드 분리. 복제/무단 적용 금지.",
+      "ac": "기존 MA 13개 모두 접근 가능한 담당 기능/문맥과 연결; MA-002 Added/Modified/Removed/Replaced/Referenced/Unchanged/Unknown 및 근거, MA-012 세분 우선순위 유지. 중복 엔진 금지."
+    },
+    {
+      "id": "C02",
+      "refs": [
+        "V3-MTL-001~016",
+        "V3-NAV-002/003/006/007",
+        "CR-V2-RES-001 R005"
+      ],
+      "decision": "모딩 기법 도감 독립 연구 소분류 제거; 도구 > 모드 생성 내부 대표 진입점. 제작자 가이드와 별도 목적(기법/검증/근거/권리 관리), 상호 문맥 연결. R005의 연구 독립 메뉴 위치만 V3 이후 대체, 제작자 가이드 및 권리 정책 보존.",
+      "ac": "16개 MTL 요구사항과 28 AC/10 TV, 기법 ID/revision/검증/권리/Import/Export 보존. 가이드와 도감 중복 데이터 관리 금지."
+    },
+    {
+      "id": "C03",
+      "refs": [
+        "V3-NAV-002/003/006/007/008/009",
+        "RPT-01~26",
+        "V3-PH-001~026"
+      ],
+      "decision": "리포트(플레이 이력 포함) V3부터 분석 및 연구로 이동. V2 도구 > 리포트 유지. 집계/비교/통계/시각화 담당, Viewer 및 도구 직접 출력 유지, 내보내기 및 Custom Mod Export 분리.",
+      "ac": "기존 8개 리포트 유형, Save RO·수동 갱신/챌린지 조건부, 기존 DocumentExportService, 출처/revision/분모/권한 유지."
+    },
+    {
+      "id": "C04",
+      "refs": [
+        "V3-PERF-001~024",
+        "V3-AMM-009",
+        "V3-NAV-006/007"
+      ],
+      "decision": "프로그램 성능 분석 및 최적화는 분석 및 연구 유지(별도 설정 대분류 금지). 모드 용량/구조/중복·미사용 후보 및 실제 게임 성능(PERF-015~018) 사용자 진입점은 모드 관리, 최적화 제안/벤치마크/이력은 공통 분석 및 리포트 문맥 연계. 로드 순서 최적화는 AMM. 공식 매니저의 실제 지원은 검증 후 연동.",
+      "ac": "PERF 24개 전부 보존; 프로그램 측정/정적 모드 분석/실제 게임 측정 구분. PERF-018 P2 및 기술/권한 게이트, 미사용 후보 자동 삭제 금지."
+    },
+    {
+      "id": "C05",
+      "refs": [
+        "V3-CS-002/004/005/006/007/022",
+        "HV-RANGE-001~003",
+        "HV-RESULT-001/002",
+        "HV-PARTY-001",
+        "HB-001/002/006/009/010"
+      ],
+      "decision": "V3부터 영웅 뷰어의 독립 전투 확장 화면 제거; 전투 시뮬레이션이 스킬 사용/대상 위치 표시·유효 대상 판정·피해/회복·잔여 HP·파티 배치/이름 판정 및 전투 실행을 전담. 영웅 뷰어 정보/애니메이션/관련 데이터 링크, 영웅 구성 가상 설정 및 능력치 계산은 유지. V1/V2 기존 기능은 변경하지 않고 V3 이전/호환으로 처리.",
+      "ac": "HV-RANGE/HV-RESULT/HV-PARTY의 기존 수락 조건 유실 없이 V3 CS 연결. 기존 영웅 구성의 스킬 원본 정보 조회 및 구성 입력은 유지, 전투 범위 UI/판정 독립 중복 금지. CS-017 단계별 지원 유지."
+    },
+    {
+      "id": "C06",
+      "refs": [
+        "V3-CS-001/002/003/004/005/006/007/022",
+        "V3-CS-AC02/03/04/05/06/07",
+        "SDD-V2-MON-ENCOUNTER-001",
+        "MON-004/005",
+        "HB-006/009/010"
+      ],
+      "decision": "전투 시뮬레이션에서 영웅 구성 및 몬스터 구성의 선택 데이터를 가져와 각 1~4열에 배치. 원본/모드/사용자 가상 구성 및 임시 구성 선택, 동일 클래스/개체·출처·revision 구분, 몬스터 점유 크기·출현/조건 정보 및 관련 정의 연결. 기존 몬스터 구성은 출현 조회 및 던전 편집 책임 유지; 전투용 가상 상태는 CS 소유. 전투 변경은 입력 구성/Save/원본에 역전파 금지. 기본 대상은 방어력(PROT) 0%인 시뮬레이션 전용 허수아비로 채택(사용자의 허수아비 또는 스켈레톤 제안 중 권장 기본값). 스켈레톤은 실제 데이터 확인 후 선택 프리셋 후보.",
+      "ac": "영웅/몬스터 구성 선택→출처/revision 및 능력치/스킬/상태/점유 전달→유효 배치·범위 판정→가상 실행→입력 불변. PROT 0% 허수아비 식별 및 원본 몬스터와 분리. 누락/지원 불명/오래된 revision 표시. 피해와 회복 독립 검증. HP 무제한/유한, DODGE/저항 0, 무행동, 1칸, 편집/초기화 세부는 Plan 후보(검증 전 확정하지 않음)."
+    }
+  ],
+  "bindings": [
+    {
+      "id": "RESOURCE_LOCALIZATION",
+      "caller": "P02",
+      "service_reference_candidates": [
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "runtime_reference": "P03",
+      "boundary": "V2+ six internal areas; all LOC including advanced AL retained; independent A11 and A07; P03 playback; no new service",
+      "status": "LOGICAL_EXISTING_BINDING_CANDIDATE_NOT_APPROVED_NEW_CALL"
+    },
+    {
+      "id": "MOD_CREATION_SCENE_GUIDE_MTL",
+      "caller": "P02",
+      "service_reference_candidates": [
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A12",
+        "A13",
+        "A14",
+        "A16",
+        "A17"
+      ],
+      "runtime_reference": "P03",
+      "boundary": "same committed Workspace, Scene Composer and Guide; MTL V3+, distinct research authority; physical research service open",
+      "status": "LOGICAL_EXISTING_BINDING_CANDIDATE_NOT_APPROVED_NEW_CALL"
+    },
+    {
+      "id": "MOD_MANAGER_ANALYSIS",
+      "caller": "P02",
+      "service_reference_candidates": [
+        "A06",
+        "A08",
+        "A09",
+        "A11",
+        "A12",
+        "A15",
+        "A18"
+      ],
+      "runtime_reference": null,
+      "boundary": "MA/AMM/PERF entry; trusted non-A06 report projection open; no A15→A16",
+      "status": "LOGICAL_EXISTING_BINDING_CANDIDATE_NOT_APPROVED_NEW_CALL"
+    },
+    {
+      "id": "ANALYSIS_REPORT_COMBAT",
+      "caller": "P02",
+      "service_reference_candidates": [
+        "A05",
+        "A06",
+        "A08",
+        "A09",
+        "A11",
+        "A12",
+        "A18"
+      ],
+      "runtime_reference": "P03",
+      "boundary": "V3 CS owns combat, virtual selected BuildSnapshot and Monster input; Report/Save/analysis physical placement open; no write",
+      "status": "LOGICAL_EXISTING_BINDING_CANDIDATE_NOT_APPROVED_NEW_CALL"
+    },
+    {
+      "id": "MOD_EXPORT_GUIDE",
+      "caller": "P02",
+      "service_reference_candidates": [
+        "A09",
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "runtime_reference": null,
+      "boundary": "validation and explicit export; contextual guide, no install",
+      "status": "LOGICAL_EXISTING_BINDING_CANDIDATE_NOT_APPROVED_NEW_CALL"
+    },
+    {
+      "id": "DOCUMENT_EXPORT",
+      "caller": "P02",
+      "service_reference_candidates": [
+        "A06",
+        "A09",
+        "A18"
+      ],
+      "runtime_reference": null,
+      "boundary": "unchanged output responsibility; report trust contract open",
+      "status": "LOGICAL_EXISTING_BINDING_CANDIDATE_NOT_APPROVED_NEW_CALL"
+    }
+  ],
+  "trace_crosswalk": [
+    {
+      "id": "V3-MA-001",
+      "ac_refs": [
+        "V3-MA-AC01"
+      ],
+      "tv_refs": [
+        "P1-TV-SOURCE"
+      ],
+      "source_pointer": "/requirements/0",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-002",
+      "ac_refs": [
+        "V3-MA-AC02"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "source_pointer": "/requirements/1",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-003",
+      "ac_refs": [
+        "V3-MA-AC03"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME"
+      ],
+      "source_pointer": "/requirements/2",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / GSE handoff (candidate; cross-link from manager)",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-004",
+      "ac_refs": [
+        "V3-MA-AC04"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME"
+      ],
+      "source_pointer": "/requirements/3",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-005",
+      "ac_refs": [
+        "V3-MA-AC05"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "source_pointer": "/requirements/4",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-006",
+      "ac_refs": [
+        "V3-MA-AC06"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME"
+      ],
+      "source_pointer": "/requirements/5",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-007",
+      "ac_refs": [
+        "V3-MA-AC07"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "source_pointer": "/requirements/6",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-008",
+      "ac_refs": [
+        "V3-MA-AC08"
+      ],
+      "tv_refs": [
+        "P1-TV-LINK",
+        "P1-TV-SOURCE"
+      ],
+      "source_pointer": "/requirements/7",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER / DRE",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-009",
+      "ac_refs": [
+        "V3-MA-AC09"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "source_pointer": "/requirements/8",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER / DRE",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-010",
+      "ac_refs": [
+        "V3-MA-AC10"
+      ],
+      "tv_refs": [
+        "P1-TV-SOURCE"
+      ],
+      "source_pointer": "/requirements/9",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-011",
+      "ac_refs": [
+        "V3-MA-AC11"
+      ],
+      "tv_refs": [
+        "P1-TV-UI"
+      ],
+      "source_pointer": "/requirements/10",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER / MOD_CREATION / REPORT shared result",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-012",
+      "ac_refs": [
+        "V3-MA-AC12"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME"
+      ],
+      "source_pointer": "/requirements/11",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MA-013",
+      "ac_refs": [
+        "V3-MA-AC13"
+      ],
+      "tv_refs": [
+        "P1-TV-CONFIG",
+        "P1-TV-LINK"
+      ],
+      "source_pointer": "/requirements/12",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL / DRE / GSE / REPORT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-001",
+      "ac_refs": [
+        "V3-MTL-AC01",
+        "V3-MTL-AC21"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV05",
+        "V3-MTL-TV09"
+      ],
+      "source_pointer": "/requirements/16",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-002",
+      "ac_refs": [
+        "V3-MTL-AC02",
+        "V3-MTL-AC18"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV01",
+        "V3-MTL-TV04",
+        "V3-MTL-TV07"
+      ],
+      "source_pointer": "/requirements/17",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-003",
+      "ac_refs": [
+        "V3-MTL-AC03"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV02",
+        "V3-MTL-TV03",
+        "V3-MTL-TV06"
+      ],
+      "source_pointer": "/requirements/18",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-004",
+      "ac_refs": [
+        "V3-MTL-AC04",
+        "V3-MTL-AC17",
+        "V3-MTL-AC24",
+        "V3-MTL-AC25"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV02",
+        "V3-MTL-TV03",
+        "V3-MTL-TV09"
+      ],
+      "source_pointer": "/requirements/19",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-005",
+      "ac_refs": [
+        "V3-MTL-AC05",
+        "V3-MTL-AC21"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV05",
+        "V3-MTL-TV09"
+      ],
+      "source_pointer": "/requirements/20",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-006",
+      "ac_refs": [
+        "V3-MTL-AC06",
+        "V3-MTL-AC19",
+        "V3-MTL-AC22"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV01"
+      ],
+      "source_pointer": "/requirements/21",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-007",
+      "ac_refs": [
+        "V3-MTL-AC07",
+        "V3-MTL-AC17",
+        "V3-MTL-AC18",
+        "V3-MTL-AC19",
+        "V3-MTL-AC22",
+        "V3-MTL-AC23",
+        "V3-MTL-AC25"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV01",
+        "V3-MTL-TV02",
+        "V3-MTL-TV03",
+        "V3-MTL-TV04",
+        "V3-MTL-TV07",
+        "V3-MTL-TV09"
+      ],
+      "source_pointer": "/requirements/22",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-008",
+      "ac_refs": [
+        "V3-MTL-AC08"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV04",
+        "V3-MTL-TV09"
+      ],
+      "source_pointer": "/requirements/23",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-009",
+      "ac_refs": [
+        "V3-MTL-AC09",
+        "V3-MTL-AC18",
+        "V3-MTL-AC20",
+        "V3-MTL-AC26",
+        "V3-MTL-AC28"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV04",
+        "V3-MTL-TV05",
+        "V3-MTL-TV06",
+        "V3-MTL-TV07"
+      ],
+      "source_pointer": "/requirements/24",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-010",
+      "ac_refs": [
+        "V3-MTL-AC10"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV05"
+      ],
+      "source_pointer": "/requirements/25",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-011",
+      "ac_refs": [
+        "V3-MTL-AC11",
+        "V3-MTL-AC23"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV04"
+      ],
+      "source_pointer": "/requirements/26",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-012",
+      "ac_refs": [
+        "V3-MTL-AC12"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV05",
+        "V3-MTL-TV06"
+      ],
+      "source_pointer": "/requirements/27",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-013",
+      "ac_refs": [
+        "V3-MTL-AC13"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV09"
+      ],
+      "source_pointer": "/requirements/28",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-014",
+      "ac_refs": [
+        "V3-MTL-AC14",
+        "V3-MTL-AC24",
+        "V3-MTL-AC25",
+        "V3-MTL-AC27"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV08",
+        "V3-MTL-TV09",
+        "V3-MTL-TV10"
+      ],
+      "source_pointer": "/requirements/29",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-015",
+      "ac_refs": [
+        "V3-MTL-AC15",
+        "V3-MTL-AC20",
+        "V3-MTL-AC26",
+        "V3-MTL-AC27"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV07",
+        "V3-MTL-TV08",
+        "V3-MTL-TV10"
+      ],
+      "source_pointer": "/requirements/30",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-MTL-016",
+      "ac_refs": [
+        "V3-MTL-AC16",
+        "V3-MTL-AC28"
+      ],
+      "tv_refs": [
+        "V3-MTL-TV05",
+        "V3-MTL-TV06",
+        "V3-MTL-TV07"
+      ],
+      "source_pointer": "/requirements/31",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "destination_candidate": "MOD_CREATION / MTL",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-001",
+      "ac_refs": [
+        "V3-CS-AC01"
+      ],
+      "tv_refs": [
+        "V3-CS-TV01",
+        "V3-CS-TV12"
+      ],
+      "source_pointer": "/requirements/0",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-002",
+      "ac_refs": [
+        "V3-CS-AC02"
+      ],
+      "tv_refs": [
+        "V3-CS-TV01",
+        "V3-CS-TV03"
+      ],
+      "source_pointer": "/requirements/1",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-003",
+      "ac_refs": [
+        "V3-CS-AC03"
+      ],
+      "tv_refs": [
+        "V3-CS-TV03",
+        "V3-CS-TV09"
+      ],
+      "source_pointer": "/requirements/2",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-004",
+      "ac_refs": [
+        "V3-CS-AC04",
+        "V3-CS-AC23"
+      ],
+      "tv_refs": [
+        "V3-CS-TV03"
+      ],
+      "source_pointer": "/requirements/3",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-005",
+      "ac_refs": [
+        "V3-CS-AC05",
+        "V3-CS-AC24"
+      ],
+      "tv_refs": [
+        "V3-CS-TV01",
+        "V3-CS-TV02"
+      ],
+      "source_pointer": "/requirements/4",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-006",
+      "ac_refs": [
+        "V3-CS-AC06",
+        "V3-CS-AC23"
+      ],
+      "tv_refs": [
+        "V3-CS-TV03",
+        "V3-CS-TV04"
+      ],
+      "source_pointer": "/requirements/5",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-007",
+      "ac_refs": [
+        "V3-CS-AC07",
+        "V3-CS-AC24"
+      ],
+      "tv_refs": [
+        "V3-CS-TV01",
+        "V3-CS-TV02"
+      ],
+      "source_pointer": "/requirements/6",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-008",
+      "ac_refs": [
+        "V3-CS-AC08",
+        "V3-CS-AC25"
+      ],
+      "tv_refs": [
+        "V3-CS-TV04",
+        "V3-CS-TV05"
+      ],
+      "source_pointer": "/requirements/7",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-009",
+      "ac_refs": [
+        "V3-CS-AC09",
+        "V3-CS-AC25"
+      ],
+      "tv_refs": [
+        "V3-CS-TV04",
+        "V3-CS-TV05"
+      ],
+      "source_pointer": "/requirements/8",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-010",
+      "ac_refs": [
+        "V3-CS-AC10",
+        "V3-CS-AC25"
+      ],
+      "tv_refs": [
+        "V3-CS-TV04",
+        "V3-CS-TV05",
+        "V3-CS-TV06"
+      ],
+      "source_pointer": "/requirements/9",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-011",
+      "ac_refs": [
+        "V3-CS-AC11",
+        "V3-CS-AC26"
+      ],
+      "tv_refs": [
+        "V3-CS-TV06",
+        "V3-CS-TV08"
+      ],
+      "source_pointer": "/requirements/10",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-012",
+      "ac_refs": [
+        "V3-CS-AC12"
+      ],
+      "tv_refs": [
+        "V3-CS-TV07"
+      ],
+      "source_pointer": "/requirements/11",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-013",
+      "ac_refs": [
+        "V3-CS-AC13",
+        "V3-CS-AC26"
+      ],
+      "tv_refs": [
+        "V3-CS-TV06",
+        "V3-CS-TV08"
+      ],
+      "source_pointer": "/requirements/12",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-014",
+      "ac_refs": [
+        "V3-CS-AC14"
+      ],
+      "tv_refs": [
+        "V3-CS-TV09"
+      ],
+      "source_pointer": "/requirements/13",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-015",
+      "ac_refs": [
+        "V3-CS-AC15"
+      ],
+      "tv_refs": [
+        "V3-CS-TV01",
+        "V3-CS-TV11"
+      ],
+      "source_pointer": "/requirements/14",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-016",
+      "ac_refs": [
+        "V3-CS-AC16",
+        "V3-CS-AC27"
+      ],
+      "tv_refs": [
+        "V3-CS-TV10",
+        "V3-CS-TV13",
+        "V3-CS-TV14"
+      ],
+      "source_pointer": "/requirements/15",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-017",
+      "ac_refs": [
+        "V3-CS-AC17"
+      ],
+      "tv_refs": [
+        "V3-CS-TV06",
+        "V3-CS-TV12",
+        "V3-CS-TV13"
+      ],
+      "source_pointer": "/requirements/16",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-018",
+      "ac_refs": [
+        "V3-CS-AC18",
+        "V3-CS-AC27"
+      ],
+      "tv_refs": [
+        "V3-CS-TV10",
+        "V3-CS-TV13",
+        "V3-CS-TV14"
+      ],
+      "source_pointer": "/requirements/17",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-019",
+      "ac_refs": [
+        "V3-CS-AC19",
+        "V3-CS-AC28"
+      ],
+      "tv_refs": [
+        "V3-CS-TV04",
+        "V3-CS-TV06",
+        "V3-CS-TV11",
+        "V3-CS-TV12",
+        "V3-CS-TV14"
+      ],
+      "source_pointer": "/requirements/18",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-020",
+      "ac_refs": [
+        "V3-CS-AC20"
+      ],
+      "tv_refs": [
+        "V3-CS-TV12",
+        "V3-CS-TV14"
+      ],
+      "source_pointer": "/requirements/19",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-021",
+      "ac_refs": [
+        "V3-CS-AC21",
+        "V3-CS-AC28"
+      ],
+      "tv_refs": [
+        "V3-CS-TV11",
+        "V3-CS-TV12"
+      ],
+      "source_pointer": "/requirements/20",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-CS-022",
+      "ac_refs": [
+        "V3-CS-AC22"
+      ],
+      "tv_refs": [
+        "V3-CS-TV14"
+      ],
+      "source_pointer": "/requirements/21",
+      "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / COMBAT_SIMULATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-001",
+      "ac_refs": [
+        "V3-AMM-AC01",
+        "V3-AMM-AC25"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV01",
+        "V3-AMM-TV02"
+      ],
+      "source_pointer": "/requirements/0",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-002",
+      "ac_refs": [
+        "V3-AMM-AC02",
+        "V3-AMM-AC25"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV01",
+        "V3-AMM-TV02"
+      ],
+      "source_pointer": "/requirements/1",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-003",
+      "ac_refs": [
+        "V3-AMM-AC03",
+        "V3-AMM-AC26"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV03",
+        "V3-AMM-TV09"
+      ],
+      "source_pointer": "/requirements/2",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-004",
+      "ac_refs": [
+        "V3-AMM-AC04",
+        "V3-AMM-AC27"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV04",
+        "V3-AMM-TV05",
+        "V3-AMM-TV06",
+        "V3-AMM-TV07"
+      ],
+      "source_pointer": "/requirements/3",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-005",
+      "ac_refs": [
+        "V3-AMM-AC05",
+        "V3-AMM-AC27"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV04",
+        "V3-AMM-TV05",
+        "V3-AMM-TV06",
+        "V3-AMM-TV07"
+      ],
+      "source_pointer": "/requirements/4",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-006",
+      "ac_refs": [
+        "V3-AMM-AC06",
+        "V3-AMM-AC27"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV04",
+        "V3-AMM-TV05",
+        "V3-AMM-TV06",
+        "V3-AMM-TV07"
+      ],
+      "source_pointer": "/requirements/5",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-007",
+      "ac_refs": [
+        "V3-AMM-AC07",
+        "V3-AMM-AC28"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV08",
+        "V3-AMM-TV09"
+      ],
+      "source_pointer": "/requirements/6",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-008",
+      "ac_refs": [
+        "V3-AMM-AC08",
+        "V3-AMM-AC26"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV03",
+        "V3-AMM-TV08",
+        "V3-AMM-TV09"
+      ],
+      "source_pointer": "/requirements/7",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-009",
+      "ac_refs": [
+        "V3-AMM-AC09",
+        "V3-AMM-AC28"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV08",
+        "V3-AMM-TV09"
+      ],
+      "source_pointer": "/requirements/8",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-010",
+      "ac_refs": [
+        "V3-AMM-AC10",
+        "V3-AMM-AC26"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV03",
+        "V3-AMM-TV09"
+      ],
+      "source_pointer": "/requirements/9",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-011",
+      "ac_refs": [
+        "V3-AMM-AC11",
+        "V3-AMM-AC29"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV10",
+        "V3-AMM-TV16"
+      ],
+      "source_pointer": "/requirements/10",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-012",
+      "ac_refs": [
+        "V3-AMM-AC12",
+        "V3-AMM-AC29"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV10",
+        "V3-AMM-TV16"
+      ],
+      "source_pointer": "/requirements/11",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-013",
+      "ac_refs": [
+        "V3-AMM-AC13",
+        "V3-AMM-AC29"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV10",
+        "V3-AMM-TV16"
+      ],
+      "source_pointer": "/requirements/12",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-014",
+      "ac_refs": [
+        "V3-AMM-AC14",
+        "V3-AMM-AC30"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV03",
+        "V3-AMM-TV08",
+        "V3-AMM-TV09",
+        "V3-AMM-TV14"
+      ],
+      "source_pointer": "/requirements/13",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-015",
+      "ac_refs": [
+        "V3-AMM-AC15",
+        "V3-AMM-AC30"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV09",
+        "V3-AMM-TV14"
+      ],
+      "source_pointer": "/requirements/14",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-016",
+      "ac_refs": [
+        "V3-AMM-AC16",
+        "V3-AMM-AC33"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV15"
+      ],
+      "source_pointer": "/requirements/15",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-017",
+      "ac_refs": [
+        "V3-AMM-AC17",
+        "V3-AMM-AC31",
+        "V3-AMM-AC32"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV11",
+        "V3-AMM-TV12",
+        "V3-AMM-TV13"
+      ],
+      "source_pointer": "/requirements/16",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-018",
+      "ac_refs": [
+        "V3-AMM-AC18",
+        "V3-AMM-AC31",
+        "V3-AMM-AC32"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV11",
+        "V3-AMM-TV12",
+        "V3-AMM-TV13"
+      ],
+      "source_pointer": "/requirements/17",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-019",
+      "ac_refs": [
+        "V3-AMM-AC19",
+        "V3-AMM-AC30"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV04",
+        "V3-AMM-TV08",
+        "V3-AMM-TV09",
+        "V3-AMM-TV10",
+        "V3-AMM-TV14"
+      ],
+      "source_pointer": "/requirements/18",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-020",
+      "ac_refs": [
+        "V3-AMM-AC20"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV06",
+        "V3-AMM-TV10"
+      ],
+      "source_pointer": "/requirements/19",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-021",
+      "ac_refs": [
+        "V3-AMM-AC21"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV03",
+        "V3-AMM-TV07"
+      ],
+      "source_pointer": "/requirements/20",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-022",
+      "ac_refs": [
+        "V3-AMM-AC22",
+        "V3-AMM-AC33"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV15"
+      ],
+      "source_pointer": "/requirements/21",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-023",
+      "ac_refs": [
+        "V3-AMM-AC23",
+        "V3-AMM-AC34"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV15",
+        "V3-AMM-TV16"
+      ],
+      "source_pointer": "/requirements/22",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AMM-024",
+      "ac_refs": [
+        "V3-AMM-AC24",
+        "V3-AMM-AC34"
+      ],
+      "tv_refs": [
+        "V3-AMM-TV10",
+        "V3-AMM-TV12",
+        "V3-AMM-TV15",
+        "V3-AMM-TV16"
+      ],
+      "source_pointer": "/requirements/23",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-001",
+      "ac_refs": [
+        "V3-AL-AC01",
+        "V3-AL-AC27"
+      ],
+      "tv_refs": [
+        "V3-AL-TV01",
+        "V3-AL-TV02",
+        "V3-AL-TV03"
+      ],
+      "source_pointer": "/requirements/0",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-002",
+      "ac_refs": [
+        "V3-AL-AC02",
+        "V3-AL-AC27"
+      ],
+      "tv_refs": [
+        "V3-AL-TV01",
+        "V3-AL-TV02",
+        "V3-AL-TV03"
+      ],
+      "source_pointer": "/requirements/1",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-003",
+      "ac_refs": [
+        "V3-AL-AC03",
+        "V3-AL-AC28"
+      ],
+      "tv_refs": [
+        "V3-AL-TV04",
+        "V3-AL-TV18"
+      ],
+      "source_pointer": "/requirements/2",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-004",
+      "ac_refs": [
+        "V3-AL-AC04",
+        "V3-AL-AC28"
+      ],
+      "tv_refs": [
+        "V3-AL-TV04",
+        "V3-AL-TV18"
+      ],
+      "source_pointer": "/requirements/3",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-005",
+      "ac_refs": [
+        "V3-AL-AC05",
+        "V3-AL-AC27"
+      ],
+      "tv_refs": [
+        "V3-AL-TV01",
+        "V3-AL-TV02",
+        "V3-AL-TV03"
+      ],
+      "source_pointer": "/requirements/4",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-006",
+      "ac_refs": [
+        "V3-AL-AC06",
+        "V3-AL-AC29"
+      ],
+      "tv_refs": [
+        "V3-AL-TV06",
+        "V3-AL-TV07"
+      ],
+      "source_pointer": "/requirements/5",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-007",
+      "ac_refs": [
+        "V3-AL-AC07",
+        "V3-AL-AC29"
+      ],
+      "tv_refs": [
+        "V3-AL-TV04",
+        "V3-AL-TV07"
+      ],
+      "source_pointer": "/requirements/6",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-008",
+      "ac_refs": [
+        "V3-AL-AC08",
+        "V3-AL-AC30"
+      ],
+      "tv_refs": [
+        "V3-AL-TV06",
+        "V3-AL-TV07"
+      ],
+      "source_pointer": "/requirements/7",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-009",
+      "ac_refs": [
+        "V3-AL-AC09",
+        "V3-AL-AC29"
+      ],
+      "tv_refs": [
+        "V3-AL-TV07"
+      ],
+      "source_pointer": "/requirements/8",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-010",
+      "ac_refs": [
+        "V3-AL-AC10",
+        "V3-AL-AC31"
+      ],
+      "tv_refs": [
+        "V3-AL-TV05"
+      ],
+      "source_pointer": "/requirements/9",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-011",
+      "ac_refs": [
+        "V3-AL-AC11",
+        "V3-AL-AC31"
+      ],
+      "tv_refs": [
+        "V3-AL-TV03",
+        "V3-AL-TV05"
+      ],
+      "source_pointer": "/requirements/10",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-012",
+      "ac_refs": [
+        "V3-AL-AC12",
+        "V3-AL-AC32"
+      ],
+      "tv_refs": [
+        "V3-AL-TV08",
+        "V3-AL-TV09",
+        "V3-AL-TV16"
+      ],
+      "source_pointer": "/requirements/11",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-013",
+      "ac_refs": [
+        "V3-AL-AC13",
+        "V3-AL-AC32",
+        "V3-AL-AC33"
+      ],
+      "tv_refs": [
+        "V3-AL-TV08",
+        "V3-AL-TV09",
+        "V3-AL-TV11",
+        "V3-AL-TV16"
+      ],
+      "source_pointer": "/requirements/12",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-014",
+      "ac_refs": [
+        "V3-AL-AC14",
+        "V3-AL-AC30"
+      ],
+      "tv_refs": [
+        "V3-AL-TV06",
+        "V3-AL-TV07"
+      ],
+      "source_pointer": "/requirements/13",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-015",
+      "ac_refs": [
+        "V3-AL-AC15",
+        "V3-AL-AC34",
+        "V3-AL-AC41"
+      ],
+      "tv_refs": [
+        "V3-AL-TV13",
+        "V3-AL-TV18"
+      ],
+      "source_pointer": "/requirements/14",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-016",
+      "ac_refs": [
+        "V3-AL-AC16",
+        "V3-AL-AC34",
+        "V3-AL-AC35"
+      ],
+      "tv_refs": [
+        "V3-AL-TV13",
+        "V3-AL-TV14",
+        "V3-AL-TV18"
+      ],
+      "source_pointer": "/requirements/15",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-017",
+      "ac_refs": [
+        "V3-AL-AC17",
+        "V3-AL-AC35"
+      ],
+      "tv_refs": [
+        "V3-AL-TV13",
+        "V3-AL-TV14"
+      ],
+      "source_pointer": "/requirements/16",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-018",
+      "ac_refs": [
+        "V3-AL-AC18",
+        "V3-AL-AC36"
+      ],
+      "tv_refs": [
+        "V3-AL-TV11",
+        "V3-AL-TV17"
+      ],
+      "source_pointer": "/requirements/17",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-019",
+      "ac_refs": [
+        "V3-AL-AC19",
+        "V3-AL-AC36"
+      ],
+      "tv_refs": [
+        "V3-AL-TV07",
+        "V3-AL-TV11",
+        "V3-AL-TV16",
+        "V3-AL-TV17"
+      ],
+      "source_pointer": "/requirements/18",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-020",
+      "ac_refs": [
+        "V3-AL-AC20",
+        "V3-AL-AC37"
+      ],
+      "tv_refs": [
+        "V3-AL-TV08",
+        "V3-AL-TV10",
+        "V3-AL-TV12"
+      ],
+      "source_pointer": "/requirements/19",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-021",
+      "ac_refs": [
+        "V3-AL-AC21",
+        "V3-AL-AC33",
+        "V3-AL-AC38"
+      ],
+      "tv_refs": [
+        "V3-AL-TV07",
+        "V3-AL-TV09",
+        "V3-AL-TV11",
+        "V3-AL-TV13"
+      ],
+      "source_pointer": "/requirements/20",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-022",
+      "ac_refs": [
+        "V3-AL-AC22",
+        "V3-AL-AC39"
+      ],
+      "tv_refs": [
+        "V3-AL-TV16"
+      ],
+      "source_pointer": "/requirements/21",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-023",
+      "ac_refs": [
+        "V3-AL-AC23",
+        "V3-AL-AC40"
+      ],
+      "tv_refs": [
+        "V3-AL-TV15"
+      ],
+      "source_pointer": "/requirements/22",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-024",
+      "ac_refs": [
+        "V3-AL-AC24",
+        "V3-AL-AC40"
+      ],
+      "tv_refs": [
+        "V3-AL-TV15"
+      ],
+      "source_pointer": "/requirements/23",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-025",
+      "ac_refs": [
+        "V3-AL-AC25",
+        "V3-AL-AC41"
+      ],
+      "tv_refs": [
+        "V3-AL-TV03",
+        "V3-AL-TV16",
+        "V3-AL-TV18"
+      ],
+      "source_pointer": "/requirements/24",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-AL-026",
+      "ac_refs": [
+        "V3-AL-AC26",
+        "V3-AL-AC38",
+        "V3-AL-AC42"
+      ],
+      "tv_refs": [
+        "V3-AL-TV10",
+        "V3-AL-TV11",
+        "V3-AL-TV13",
+        "V3-AL-TV15"
+      ],
+      "source_pointer": "/requirements/25",
+      "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+      "destination_candidate": "RESOURCE / LOCALIZATION_FONT",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-001",
+      "ac_refs": [
+        "V3-PH-AC01",
+        "V3-PH-AC27"
+      ],
+      "tv_refs": [
+        "V3-PH-TV01",
+        "V3-PH-TV02",
+        "V3-PH-TV13"
+      ],
+      "source_pointer": "/requirements/0",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-002",
+      "ac_refs": [
+        "V3-PH-AC02",
+        "V3-PH-AC27"
+      ],
+      "tv_refs": [
+        "V3-PH-TV01",
+        "V3-PH-TV02",
+        "V3-PH-TV13"
+      ],
+      "source_pointer": "/requirements/1",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-003",
+      "ac_refs": [
+        "V3-PH-AC03",
+        "V3-PH-AC28"
+      ],
+      "tv_refs": [
+        "V3-PH-TV03",
+        "V3-PH-TV04",
+        "V3-PH-TV14"
+      ],
+      "source_pointer": "/requirements/2",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-004",
+      "ac_refs": [
+        "V3-PH-AC04",
+        "V3-PH-AC28"
+      ],
+      "tv_refs": [
+        "V3-PH-TV03",
+        "V3-PH-TV04"
+      ],
+      "source_pointer": "/requirements/3",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-005",
+      "ac_refs": [
+        "V3-PH-AC05"
+      ],
+      "tv_refs": [
+        "V3-PH-TV03",
+        "V3-PH-TV04"
+      ],
+      "source_pointer": "/requirements/4",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-006",
+      "ac_refs": [
+        "V3-PH-AC06",
+        "V3-PH-AC29"
+      ],
+      "tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "source_pointer": "/requirements/5",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-007",
+      "ac_refs": [
+        "V3-PH-AC07",
+        "V3-PH-AC29"
+      ],
+      "tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "source_pointer": "/requirements/6",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-008",
+      "ac_refs": [
+        "V3-PH-AC08",
+        "V3-PH-AC29"
+      ],
+      "tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "source_pointer": "/requirements/7",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-009",
+      "ac_refs": [
+        "V3-PH-AC09",
+        "V3-PH-AC30"
+      ],
+      "tv_refs": [
+        "V3-PH-TV06",
+        "V3-PH-TV07"
+      ],
+      "source_pointer": "/requirements/8",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-010",
+      "ac_refs": [
+        "V3-PH-AC10",
+        "V3-PH-AC30"
+      ],
+      "tv_refs": [
+        "V3-PH-TV06",
+        "V3-PH-TV07"
+      ],
+      "source_pointer": "/requirements/9",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-011",
+      "ac_refs": [
+        "V3-PH-AC11",
+        "V3-PH-AC30"
+      ],
+      "tv_refs": [
+        "V3-PH-TV06",
+        "V3-PH-TV07"
+      ],
+      "source_pointer": "/requirements/10",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-012",
+      "ac_refs": [
+        "V3-PH-AC12",
+        "V3-PH-AC30"
+      ],
+      "tv_refs": [
+        "V3-PH-TV06",
+        "V3-PH-TV07"
+      ],
+      "source_pointer": "/requirements/11",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-013",
+      "ac_refs": [
+        "V3-PH-AC13",
+        "V3-PH-AC31"
+      ],
+      "tv_refs": [
+        "V3-PH-TV08"
+      ],
+      "source_pointer": "/requirements/12",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-014",
+      "ac_refs": [
+        "V3-PH-AC14",
+        "V3-PH-AC31"
+      ],
+      "tv_refs": [
+        "V3-PH-TV08"
+      ],
+      "source_pointer": "/requirements/13",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-015",
+      "ac_refs": [
+        "V3-PH-AC15",
+        "V3-PH-AC31"
+      ],
+      "tv_refs": [
+        "V3-PH-TV08"
+      ],
+      "source_pointer": "/requirements/14",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-016",
+      "ac_refs": [
+        "V3-PH-AC16"
+      ],
+      "tv_refs": [
+        "V3-PH-TV05"
+      ],
+      "source_pointer": "/requirements/15",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-017",
+      "ac_refs": [
+        "V3-PH-AC17",
+        "V3-PH-AC32"
+      ],
+      "tv_refs": [
+        "V3-PH-TV09"
+      ],
+      "source_pointer": "/requirements/16",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-018",
+      "ac_refs": [
+        "V3-PH-AC18",
+        "V3-PH-AC33"
+      ],
+      "tv_refs": [
+        "V3-PH-TV10"
+      ],
+      "source_pointer": "/requirements/17",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-019",
+      "ac_refs": [
+        "V3-PH-AC19",
+        "V3-PH-AC34"
+      ],
+      "tv_refs": [
+        "V3-PH-TV11",
+        "V3-PH-TV12"
+      ],
+      "source_pointer": "/requirements/18",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-020",
+      "ac_refs": [
+        "V3-PH-AC20",
+        "V3-PH-AC34",
+        "V3-PH-AC35"
+      ],
+      "tv_refs": [
+        "V3-PH-TV11",
+        "V3-PH-TV12",
+        "V3-PH-TV16"
+      ],
+      "source_pointer": "/requirements/19",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-021",
+      "ac_refs": [
+        "V3-PH-AC21",
+        "V3-PH-AC35"
+      ],
+      "tv_refs": [
+        "V3-PH-TV12",
+        "V3-PH-TV16"
+      ],
+      "source_pointer": "/requirements/20",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-022",
+      "ac_refs": [
+        "V3-PH-AC22",
+        "V3-PH-AC35"
+      ],
+      "tv_refs": [
+        "V3-PH-TV12",
+        "V3-PH-TV16"
+      ],
+      "source_pointer": "/requirements/21",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-023",
+      "ac_refs": [
+        "V3-PH-AC23",
+        "V3-PH-AC38"
+      ],
+      "tv_refs": [
+        "V3-PH-TV12",
+        "V3-PH-TV18"
+      ],
+      "source_pointer": "/requirements/22",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-024",
+      "ac_refs": [
+        "V3-PH-AC24",
+        "V3-PH-AC38"
+      ],
+      "tv_refs": [
+        "V3-PH-TV18"
+      ],
+      "source_pointer": "/requirements/23",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-025",
+      "ac_refs": [
+        "V3-PH-AC25",
+        "V3-PH-AC36",
+        "V3-PH-AC37"
+      ],
+      "tv_refs": [
+        "V3-PH-TV13",
+        "V3-PH-TV14",
+        "V3-PH-TV17"
+      ],
+      "source_pointer": "/requirements/24",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PH-026",
+      "ac_refs": [
+        "V3-PH-AC26",
+        "V3-PH-AC37",
+        "V3-PH-AC38"
+      ],
+      "tv_refs": [
+        "V3-PH-TV17",
+        "V3-PH-TV18"
+      ],
+      "source_pointer": "/requirements/25",
+      "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT / PLAY_HISTORY",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-001",
+      "ac_refs": [
+        "V3-PERF-AC01",
+        "V3-PERF-AC02"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV01"
+      ],
+      "source_pointer": "/requirements/0",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-002",
+      "ac_refs": [
+        "V3-PERF-AC03",
+        "V3-PERF-AC04"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV01",
+        "V3-PERF-TV02"
+      ],
+      "source_pointer": "/requirements/1",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-003",
+      "ac_refs": [
+        "V3-PERF-AC05"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV03"
+      ],
+      "source_pointer": "/requirements/2",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-004",
+      "ac_refs": [
+        "V3-PERF-AC06"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV04"
+      ],
+      "source_pointer": "/requirements/3",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-005",
+      "ac_refs": [
+        "V3-PERF-AC07",
+        "V3-PERF-AC08"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV05"
+      ],
+      "source_pointer": "/requirements/4",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-006",
+      "ac_refs": [
+        "V3-PERF-AC09",
+        "V3-PERF-AC10"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV06"
+      ],
+      "source_pointer": "/requirements/5",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-007",
+      "ac_refs": [
+        "V3-PERF-AC11",
+        "V3-PERF-AC12"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV07"
+      ],
+      "source_pointer": "/requirements/6",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-008",
+      "ac_refs": [
+        "V3-PERF-AC13",
+        "V3-PERF-AC14",
+        "V3-PERF-AC15"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV08"
+      ],
+      "source_pointer": "/requirements/7",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-009",
+      "ac_refs": [
+        "V3-PERF-AC16"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV09"
+      ],
+      "source_pointer": "/requirements/8",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-010",
+      "ac_refs": [
+        "V3-PERF-AC17"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV10"
+      ],
+      "source_pointer": "/requirements/9",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-011",
+      "ac_refs": [
+        "V3-PERF-AC18",
+        "V3-PERF-AC19"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV11"
+      ],
+      "source_pointer": "/requirements/10",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-012",
+      "ac_refs": [
+        "V3-PERF-AC20",
+        "V3-PERF-AC21"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV12"
+      ],
+      "source_pointer": "/requirements/11",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-013",
+      "ac_refs": [
+        "V3-PERF-AC21",
+        "V3-PERF-AC22"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV12"
+      ],
+      "source_pointer": "/requirements/12",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-014",
+      "ac_refs": [
+        "V3-PERF-AC23"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV12"
+      ],
+      "source_pointer": "/requirements/13",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-015",
+      "ac_refs": [
+        "V3-PERF-AC24"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV13"
+      ],
+      "source_pointer": "/requirements/14",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER (program/game measurement boundaries)",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-016",
+      "ac_refs": [
+        "V3-PERF-AC25",
+        "V3-PERF-AC26"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV13"
+      ],
+      "source_pointer": "/requirements/15",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER (program/game measurement boundaries)",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-017",
+      "ac_refs": [
+        "V3-PERF-AC27"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV15"
+      ],
+      "source_pointer": "/requirements/16",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER (program/game measurement boundaries)",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-018",
+      "ac_refs": [
+        "V3-PERF-AC28"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV14",
+        "V3-PERF-TV15"
+      ],
+      "source_pointer": "/requirements/17",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "MOD_MANAGER (program/game measurement boundaries)",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-019",
+      "ac_refs": [
+        "V3-PERF-AC29"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV15",
+        "V3-PERF-TV16"
+      ],
+      "source_pointer": "/requirements/18",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-020",
+      "ac_refs": [
+        "V3-PERF-AC30",
+        "V3-PERF-AC35"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV15",
+        "V3-PERF-TV16",
+        "V3-PERF-TV17",
+        "V3-PERF-TV18"
+      ],
+      "source_pointer": "/requirements/19",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-021",
+      "ac_refs": [
+        "V3-PERF-AC31",
+        "V3-PERF-AC32"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV16",
+        "V3-PERF-TV17"
+      ],
+      "source_pointer": "/requirements/20",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-022",
+      "ac_refs": [
+        "V3-PERF-AC32",
+        "V3-PERF-AC33",
+        "V3-PERF-AC35"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV16",
+        "V3-PERF-TV17",
+        "V3-PERF-TV18"
+      ],
+      "source_pointer": "/requirements/21",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-023",
+      "ac_refs": [
+        "V3-PERF-AC34",
+        "V3-PERF-AC35"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV17",
+        "V3-PERF-TV18"
+      ],
+      "source_pointer": "/requirements/22",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-PERF-024",
+      "ac_refs": [
+        "V3-PERF-AC36"
+      ],
+      "tv_refs": [
+        "V3-PERF-TV18"
+      ],
+      "source_pointer": "/requirements/23",
+      "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+      "destination_candidate": "ANALYSIS / REPORT shared context; exact per-function placement review",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-001",
+      "ac_refs": [
+        "V3-NAV-AC01",
+        "V3-NAV-AC02"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV01"
+      ],
+      "source_pointer": "/requirements/0",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-002",
+      "ac_refs": [
+        "V3-NAV-AC03",
+        "V3-NAV-AC04"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV02"
+      ],
+      "source_pointer": "/requirements/1",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-003",
+      "ac_refs": [
+        "V3-NAV-AC03",
+        "V3-NAV-AC05"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV02"
+      ],
+      "source_pointer": "/requirements/2",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-004",
+      "ac_refs": [
+        "V3-NAV-AC06",
+        "V3-NAV-AC07"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV02",
+        "V3-NAV-TV03"
+      ],
+      "source_pointer": "/requirements/3",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-005",
+      "ac_refs": [
+        "V3-NAV-AC08",
+        "V3-NAV-AC09"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV07"
+      ],
+      "source_pointer": "/requirements/4",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-006",
+      "ac_refs": [
+        "V3-NAV-AC10"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV07"
+      ],
+      "source_pointer": "/requirements/5",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-007",
+      "ac_refs": [
+        "V3-NAV-AC11"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV07"
+      ],
+      "source_pointer": "/requirements/6",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-008",
+      "ac_refs": [
+        "V3-NAV-AC12",
+        "V3-NAV-AC13"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV01",
+        "V3-NAV-TV04"
+      ],
+      "source_pointer": "/requirements/7",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-009",
+      "ac_refs": [
+        "V3-NAV-AC14",
+        "V3-NAV-AC15",
+        "V3-NAV-AC16"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV04",
+        "V3-NAV-TV06"
+      ],
+      "source_pointer": "/requirements/8",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-010",
+      "ac_refs": [
+        "V3-NAV-AC17",
+        "V3-NAV-AC18"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV04",
+        "V3-NAV-TV05"
+      ],
+      "source_pointer": "/requirements/9",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-011",
+      "ac_refs": [
+        "V3-NAV-AC19",
+        "V3-NAV-AC20"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV06"
+      ],
+      "source_pointer": "/requirements/10",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-012",
+      "ac_refs": [
+        "V3-NAV-AC21"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV09"
+      ],
+      "source_pointer": "/requirements/11",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-013",
+      "ac_refs": [
+        "V3-NAV-AC02",
+        "V3-NAV-AC22",
+        "V3-NAV-AC23"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV01",
+        "V3-NAV-TV08"
+      ],
+      "source_pointer": "/requirements/12",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-014",
+      "ac_refs": [
+        "V3-NAV-AC24"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV09"
+      ],
+      "source_pointer": "/requirements/13",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-015",
+      "ac_refs": [
+        "V3-NAV-AC25"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV10"
+      ],
+      "source_pointer": "/requirements/14",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    },
+    {
+      "id": "V3-NAV-016",
+      "ac_refs": [
+        "V3-NAV-AC26"
+      ],
+      "tv_refs": [
+        "V3-NAV-TV10"
+      ],
+      "source_pointer": "/requirements/15",
+      "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "destination_candidate": "CROSS_SCREEN_NAVIGATION",
+      "disposition": "PRESERVE_EXISTING_REQUIREMENT_PRIORITY_AND_TRACE; ENTRYPOINT_CROSSWALK_NOT_PHYSICAL_API"
+    }
+  ],
+  "g13": {
+    "status": "OPEN_CANDIDATE_NOT_FINAL",
+    "dimensions": [
+      "검색",
+      "정렬",
+      "필터",
+      "목록",
+      "카드",
+      "상세",
+      "Raw",
+      "Related",
+      "Source",
+      "LOC",
+      "Pin",
+      "Favorite",
+      "Compare",
+      "편집진입",
+      "Validation",
+      "Export"
+    ],
+    "rows": [
+      {
+        "major": "데이터 파일",
+        "name": "기본 게임",
+        "mode": "source",
+        "source_menu_row": "| 데이터 파일 | 기본 게임 / 로컬 모드 / Steam Workshop Mods / 사용자 커스텀 모드 / Workspace Copy / 모드 내보내기 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "REVIEW",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "REVIEW",
+          "편집진입": "RO_COPY_OR_HANDOFF_ONLY",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "데이터 파일",
+        "name": "로컬 모드",
+        "mode": "source",
+        "source_menu_row": "| 데이터 파일 | 기본 게임 / 로컬 모드 / Steam Workshop Mods / 사용자 커스텀 모드 / Workspace Copy / 모드 내보내기 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "REVIEW",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "REVIEW",
+          "편집진입": "RO_COPY_OR_HANDOFF_ONLY",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "데이터 파일",
+        "name": "Steam Workshop Mods",
+        "mode": "source",
+        "source_menu_row": "| 데이터 파일 | 기본 게임 / 로컬 모드 / Steam Workshop Mods / 사용자 커스텀 모드 / Workspace Copy / 모드 내보내기 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "REVIEW",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "REVIEW",
+          "편집진입": "RO_COPY_OR_HANDOFF_ONLY",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "데이터 파일",
+        "name": "사용자 커스텀 모드",
+        "mode": "source",
+        "source_menu_row": "| 데이터 파일 | 기본 게임 / 로컬 모드 / Steam Workshop Mods / 사용자 커스텀 모드 / Workspace Copy / 모드 내보내기 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "REVIEW",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "REVIEW",
+          "편집진입": "RO_COPY_OR_HANDOFF_ONLY",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "데이터 파일",
+        "name": "Workspace Copy",
+        "mode": "workspace",
+        "source_menu_row": "| 데이터 파일 | 기본 게임 / 로컬 모드 / Steam Workshop Mods / 사용자 커스텀 모드 / Workspace Copy / 모드 내보내기 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "COMMON_APPLICABILITY_CANDIDATE",
+          "편집진입": "COMMON_APPLICABILITY_CANDIDATE",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "COMMON_APPLICABILITY_CANDIDATE"
+        }
+      },
+      {
+        "major": "데이터 파일",
+        "name": "모드 내보내기",
+        "mode": "package_export",
+        "source_menu_row": "| 데이터 파일 | 기본 게임 / 로컬 모드 / Steam Workshop Mods / 사용자 커스텀 모드 / Workspace Copy / 모드 내보내기 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "REVIEW",
+          "편집진입": "NO_EDIT_IN_EXPORT_BOUNDARY",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "COMMON_APPLICABILITY_CANDIDATE"
+        }
+      },
+      {
+        "major": "영웅",
+        "name": "영웅 목록",
+        "mode": "list",
+        "source_menu_row": "| 영웅 | 영웅 목록 / 영웅 뷰어 / 영웅 구성 / 영웅 도감 / 영웅 스킨 / 영웅 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "영웅",
+        "name": "영웅 뷰어",
+        "mode": "viewer",
+        "source_menu_row": "| 영웅 | 영웅 목록 / 영웅 뷰어 / 영웅 구성 / 영웅 도감 / 영웅 스킨 / 영웅 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "영웅",
+        "name": "영웅 구성",
+        "mode": "composition",
+        "source_menu_row": "| 영웅 | 영웅 목록 / 영웅 뷰어 / 영웅 구성 / 영웅 도감 / 영웅 스킨 / 영웅 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "CONDITIONAL_CANDIDATE",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "VIRTUAL_BUILD_ONLY_NO_GAME_WRITE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "영웅",
+        "name": "영웅 도감",
+        "mode": "viewer",
+        "source_menu_row": "| 영웅 | 영웅 목록 / 영웅 뷰어 / 영웅 구성 / 영웅 도감 / 영웅 스킨 / 영웅 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "영웅",
+        "name": "영웅 스킨",
+        "mode": "skin",
+        "source_menu_row": "| 영웅 | 영웅 목록 / 영웅 뷰어 / 영웅 구성 / 영웅 도감 / 영웅 스킨 / 영웅 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "영웅",
+        "name": "영웅 설정",
+        "mode": "editor",
+        "source_menu_row": "| 영웅 | 영웅 목록 / 영웅 뷰어 / 영웅 구성 / 영웅 도감 / 영웅 스킨 / 영웅 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "COMMON_APPLICABILITY_CANDIDATE",
+          "편집진입": "COMMON_APPLICABILITY_CANDIDATE",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "COMMON_APPLICABILITY_CANDIDATE"
+        }
+      },
+      {
+        "major": "몬스터",
+        "name": "몬스터 목록",
+        "mode": "list",
+        "source_menu_row": "| 몬스터 | 몬스터 목록 / 몬스터 뷰어 / 몬스터 구성 / 몬스터 도감 / 몬스터 스킨 / 몬스터 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "몬스터",
+        "name": "몬스터 뷰어",
+        "mode": "viewer",
+        "source_menu_row": "| 몬스터 | 몬스터 목록 / 몬스터 뷰어 / 몬스터 구성 / 몬스터 도감 / 몬스터 스킨 / 몬스터 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "몬스터",
+        "name": "몬스터 구성",
+        "mode": "composition",
+        "source_menu_row": "| 몬스터 | 몬스터 목록 / 몬스터 뷰어 / 몬스터 구성 / 몬스터 도감 / 몬스터 스킨 / 몬스터 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "CONDITIONAL_CANDIDATE",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "몬스터",
+        "name": "몬스터 도감",
+        "mode": "viewer",
+        "source_menu_row": "| 몬스터 | 몬스터 목록 / 몬스터 뷰어 / 몬스터 구성 / 몬스터 도감 / 몬스터 스킨 / 몬스터 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "몬스터",
+        "name": "몬스터 스킨",
+        "mode": "skin",
+        "source_menu_row": "| 몬스터 | 몬스터 목록 / 몬스터 뷰어 / 몬스터 구성 / 몬스터 도감 / 몬스터 스킨 / 몬스터 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "몬스터",
+        "name": "몬스터 설정",
+        "mode": "editor",
+        "source_menu_row": "| 몬스터 | 몬스터 목록 / 몬스터 뷰어 / 몬스터 구성 / 몬스터 도감 / 몬스터 스킨 / 몬스터 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "COMMON_APPLICABILITY_CANDIDATE",
+          "편집진입": "COMMON_APPLICABILITY_CANDIDATE",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "COMMON_APPLICABILITY_CANDIDATE"
+        }
+      },
+      {
+        "major": "골동품",
+        "name": "골동품 목록",
+        "mode": "list",
+        "source_menu_row": "| 골동품 | 골동품 목록 / 골동품 뷰어 / 골동품 도감 / 골동품 스킨 / 골동품 설정 | 5 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "골동품",
+        "name": "골동품 뷰어",
+        "mode": "viewer",
+        "source_menu_row": "| 골동품 | 골동품 목록 / 골동품 뷰어 / 골동품 도감 / 골동품 스킨 / 골동품 설정 | 5 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "골동품",
+        "name": "골동품 도감",
+        "mode": "viewer",
+        "source_menu_row": "| 골동품 | 골동품 목록 / 골동품 뷰어 / 골동품 도감 / 골동품 스킨 / 골동품 설정 | 5 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "골동품",
+        "name": "골동품 스킨",
+        "mode": "skin",
+        "source_menu_row": "| 골동품 | 골동품 목록 / 골동품 뷰어 / 골동품 도감 / 골동품 스킨 / 골동품 설정 | 5 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "골동품",
+        "name": "골동품 설정",
+        "mode": "editor",
+        "source_menu_row": "| 골동품 | 골동품 목록 / 골동품 뷰어 / 골동품 도감 / 골동품 스킨 / 골동품 설정 | 5 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "COMMON_APPLICABILITY_CANDIDATE",
+          "편집진입": "COMMON_APPLICABILITY_CANDIDATE",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "COMMON_APPLICABILITY_CANDIDATE"
+        }
+      },
+      {
+        "major": "던전",
+        "name": "던전 목록",
+        "mode": "list",
+        "source_menu_row": "| 던전 | 던전 목록 / 던전 뷰어 / 던전 구성 / 던전 도감 / 던전 스킨 / 던전 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "던전",
+        "name": "던전 뷰어",
+        "mode": "viewer",
+        "source_menu_row": "| 던전 | 던전 목록 / 던전 뷰어 / 던전 구성 / 던전 도감 / 던전 스킨 / 던전 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "던전",
+        "name": "던전 구성",
+        "mode": "composition",
+        "source_menu_row": "| 던전 | 던전 목록 / 던전 뷰어 / 던전 구성 / 던전 도감 / 던전 스킨 / 던전 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "CONDITIONAL_CANDIDATE",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "던전",
+        "name": "던전 도감",
+        "mode": "viewer",
+        "source_menu_row": "| 던전 | 던전 목록 / 던전 뷰어 / 던전 구성 / 던전 도감 / 던전 스킨 / 던전 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "던전",
+        "name": "던전 스킨",
+        "mode": "skin",
+        "source_menu_row": "| 던전 | 던전 목록 / 던전 뷰어 / 던전 구성 / 던전 도감 / 던전 스킨 / 던전 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "던전",
+        "name": "던전 설정",
+        "mode": "editor",
+        "source_menu_row": "| 던전 | 던전 목록 / 던전 뷰어 / 던전 구성 / 던전 도감 / 던전 스킨 / 던전 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "COMMON_APPLICABILITY_CANDIDATE",
+          "편집진입": "COMMON_APPLICABILITY_CANDIDATE",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "COMMON_APPLICABILITY_CANDIDATE"
+        }
+      },
+      {
+        "major": "마을",
+        "name": "마을 모습",
+        "mode": "viewer",
+        "source_menu_row": "| 마을 | 마을 모습 / 마을 뷰어 / 마을 구성 / 마을 도감 / 마을 스킨 / 마을 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "마을",
+        "name": "마을 뷰어",
+        "mode": "viewer",
+        "source_menu_row": "| 마을 | 마을 모습 / 마을 뷰어 / 마을 구성 / 마을 도감 / 마을 스킨 / 마을 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "마을",
+        "name": "마을 구성",
+        "mode": "composition",
+        "source_menu_row": "| 마을 | 마을 모습 / 마을 뷰어 / 마을 구성 / 마을 도감 / 마을 스킨 / 마을 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "CONDITIONAL_CANDIDATE",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "마을",
+        "name": "마을 도감",
+        "mode": "viewer",
+        "source_menu_row": "| 마을 | 마을 모습 / 마을 뷰어 / 마을 구성 / 마을 도감 / 마을 스킨 / 마을 설정 | 6 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "마을",
+        "name": "마을 스킨",
+        "mode": "skin",
+        "source_menu_row": "| 마을 | 마을 모습 / 마을 뷰어 / 마을 구성 / 마을 도감 / 마을 스킨 / 마을 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "REVIEW"
+        }
+      },
+      {
+        "major": "마을",
+        "name": "마을 설정",
+        "mode": "editor",
+        "source_menu_row": "| 마을 | 마을 모습 / 마을 뷰어 / 마을 구성 / 마을 도감 / 마을 스킨 / 마을 설정 | 6 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "COMMON_APPLICABILITY_CANDIDATE",
+          "편집진입": "COMMON_APPLICABILITY_CANDIDATE",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "COMMON_APPLICABILITY_CANDIDATE"
+        }
+      },
+      {
+        "major": "도감",
+        "name": "기벽 / 질병",
+        "mode": "viewer",
+        "source_menu_row": "| 도감 | 기벽 / 질병(한 메뉴); 버프 / 디버프(한 메뉴); 장신구; 아이템 / 자원(한 메뉴); 효과 / 효과검색기(한 메뉴); 영웅의 기상 / 절망(한 메뉴); 일지; 원본 데이터 조회; 설정 | 9 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도감",
+        "name": "버프 / 디버프",
+        "mode": "viewer",
+        "source_menu_row": "| 도감 | 기벽 / 질병(한 메뉴); 버프 / 디버프(한 메뉴); 장신구; 아이템 / 자원(한 메뉴); 효과 / 효과검색기(한 메뉴); 영웅의 기상 / 절망(한 메뉴); 일지; 원본 데이터 조회; 설정 | 9 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도감",
+        "name": "장신구",
+        "mode": "viewer",
+        "source_menu_row": "| 도감 | 기벽 / 질병(한 메뉴); 버프 / 디버프(한 메뉴); 장신구; 아이템 / 자원(한 메뉴); 효과 / 효과검색기(한 메뉴); 영웅의 기상 / 절망(한 메뉴); 일지; 원본 데이터 조회; 설정 | 9 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도감",
+        "name": "아이템 / 자원",
+        "mode": "viewer",
+        "source_menu_row": "| 도감 | 기벽 / 질병(한 메뉴); 버프 / 디버프(한 메뉴); 장신구; 아이템 / 자원(한 메뉴); 효과 / 효과검색기(한 메뉴); 영웅의 기상 / 절망(한 메뉴); 일지; 원본 데이터 조회; 설정 | 9 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도감",
+        "name": "효과 / 효과검색기",
+        "mode": "viewer",
+        "source_menu_row": "| 도감 | 기벽 / 질병(한 메뉴); 버프 / 디버프(한 메뉴); 장신구; 아이템 / 자원(한 메뉴); 효과 / 효과검색기(한 메뉴); 영웅의 기상 / 절망(한 메뉴); 일지; 원본 데이터 조회; 설정 | 9 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도감",
+        "name": "영웅의 기상 / 절망",
+        "mode": "viewer",
+        "source_menu_row": "| 도감 | 기벽 / 질병(한 메뉴); 버프 / 디버프(한 메뉴); 장신구; 아이템 / 자원(한 메뉴); 효과 / 효과검색기(한 메뉴); 영웅의 기상 / 절망(한 메뉴); 일지; 원본 데이터 조회; 설정 | 9 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도감",
+        "name": "일지",
+        "mode": "viewer",
+        "source_menu_row": "| 도감 | 기벽 / 질병(한 메뉴); 버프 / 디버프(한 메뉴); 장신구; 아이템 / 자원(한 메뉴); 효과 / 효과검색기(한 메뉴); 영웅의 기상 / 절망(한 메뉴); 일지; 원본 데이터 조회; 설정 | 9 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도감",
+        "name": "원본 데이터 조회",
+        "mode": "raw_view",
+        "source_menu_row": "| 도감 | 기벽 / 질병(한 메뉴); 버프 / 디버프(한 메뉴); 장신구; 아이템 / 자원(한 메뉴); 효과 / 효과검색기(한 메뉴); 영웅의 기상 / 절망(한 메뉴); 일지; 원본 데이터 조회; 설정 | 9 |",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "COMMON_APPLICABILITY_CANDIDATE",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "CONDITIONAL_CANDIDATE",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "COMMON_APPLICABILITY_CANDIDATE",
+          "Favorite": "COMMON_APPLICABILITY_CANDIDATE",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "CONDITIONAL_CANDIDATE",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도감",
+        "name": "설정",
+        "mode": "editor",
+        "source_menu_row": "| 도감 | 기벽 / 질병(한 메뉴); 버프 / 디버프(한 메뉴); 장신구; 아이템 / 자원(한 메뉴); 효과 / 효과검색기(한 메뉴); 영웅의 기상 / 절망(한 메뉴); 일지; 원본 데이터 조회; 설정 | 9 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "COMMON_APPLICABILITY_CANDIDATE",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "COMMON_APPLICABILITY_CANDIDATE",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "COMMON_APPLICABILITY_CANDIDATE",
+          "편집진입": "COMMON_APPLICABILITY_CANDIDATE",
+          "Validation": "COMMON_APPLICABILITY_CANDIDATE",
+          "Export": "COMMON_APPLICABILITY_CANDIDATE"
+        }
+      },
+      {
+        "major": "도구",
+        "name": "모드 관리",
+        "mode": "tool",
+        "source_menu_row": "| 도구 | 번역 도구 / 모드 관리 / 모드 생성 / 내보내기 / 리포트 | 5 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "REVIEW",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도구",
+        "name": "모드 생성",
+        "mode": "tool",
+        "source_menu_row": "| 도구 | 번역 도구 / 모드 관리 / 모드 생성 / 내보내기 / 리포트 | 5 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "REVIEW",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도구",
+        "name": "내보내기",
+        "mode": "tool",
+        "source_menu_row": "| 도구 | 번역 도구 / 모드 관리 / 모드 생성 / 내보내기 / 리포트 | 5 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "DOCUMENT_ONLY",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도구",
+        "name": "리포트",
+        "mode": "tool",
+        "source_menu_row": "| 도구 | 번역 도구 / 모드 관리 / 모드 생성 / 내보내기 / 리포트 | 5 |",
+        "cells": {
+          "검색": "REVIEW",
+          "정렬": "REVIEW",
+          "필터": "REVIEW",
+          "목록": "REVIEW",
+          "카드": "REVIEW",
+          "상세": "REVIEW",
+          "Raw": "REVIEW",
+          "Related": "REVIEW",
+          "Source": "CONDITIONAL_CANDIDATE",
+          "LOC": "REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_CANDIDATE",
+          "편집진입": "NO_GAME_DATA_EDIT",
+          "Validation": "CONDITIONAL_CANDIDATE",
+          "Export": "CONDITIONAL_CANDIDATE"
+        }
+      },
+      {
+        "major": "도구",
+        "name": "자원 관리자",
+        "mode": "resource_localization",
+        "cells": {
+          "검색": "COMMON_APPLICABILITY_CANDIDATE",
+          "정렬": "REVIEW",
+          "필터": "COMMON_APPLICABILITY_CANDIDATE",
+          "목록": "COMMON_APPLICABILITY_CANDIDATE",
+          "카드": "REVIEW",
+          "상세": "COMMON_APPLICABILITY_CANDIDATE",
+          "Raw": "REVIEW",
+          "Related": "COMMON_APPLICABILITY_CANDIDATE",
+          "Source": "COMMON_APPLICABILITY_CANDIDATE",
+          "LOC": "INHERITED_FULL_LOCALIZATION_SCOPE_REVIEW",
+          "Pin": "REVIEW",
+          "Favorite": "REVIEW",
+          "Compare": "CONDITIONAL_VERSION_AND_SUPPORT",
+          "편집진입": "SPECIALIST_OR_APPROVED_WORKSPACE_HANDOFF_ONLY",
+          "Validation": "CONDITIONAL_SUPPORTED_FORMAT",
+          "Export": "REVIEW"
+        },
+        "source": "R003/R004/R005",
+        "inherited_translation_row": {
+          "major": "도구",
+          "name": "번역 도구",
+          "mode": "tool",
+          "source_menu_row": "| 도구 | 번역 도구 / 모드 관리 / 모드 생성 / 내보내기 / 리포트 | 5 |",
+          "cells": {
+            "검색": "REVIEW",
+            "정렬": "REVIEW",
+            "필터": "REVIEW",
+            "목록": "REVIEW",
+            "카드": "REVIEW",
+            "상세": "REVIEW",
+            "Raw": "REVIEW",
+            "Related": "REVIEW",
+            "Source": "CONDITIONAL_CANDIDATE",
+            "LOC": "REVIEW",
+            "Pin": "REVIEW",
+            "Favorite": "REVIEW",
+            "Compare": "CONDITIONAL_CANDIDATE",
+            "편집진입": "REVIEW",
+            "Validation": "CONDITIONAL_CANDIDATE",
+            "Export": "CONDITIONAL_CANDIDATE"
+          }
+        },
+        "condition": "Existing localization requirements and prior applicability candidates retained as internal scope, not deleted or merged into false N/A; all cells candidate, G13 OPEN"
+      }
+    ],
+    "prior_49_row_source": "e71adee8b129cda915f9f83db652f01e46c7bf5b",
+    "historical_50_row_overlay": "219366f354bfa6d20c5d85db70c099f13b30a1cb",
+    "replacement": "translation row replaced by Resource Manager, translation row preserved nested as inherited scope",
+    "cells": 784
+  },
+  "migration_candidates": [
+    {
+      "version": "V2+",
+      "from": "도구 > 번역 도구",
+      "to": "도구 > 자원 관리자 > 번역 및 폰트",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V2+",
+      "from": "리소스 관리자",
+      "to": "자원 관리자",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V3+",
+      "from": "분석 및 연구 > 모드 분석기",
+      "to": "모드 관리 or 모드 생성; use exact historical intent, unresolved prompt if ambiguous",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V3+",
+      "from": "분석 및 연구 > 모딩 기법 도감",
+      "to": "도구 > 모드 생성 > 모딩 기법 도감",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V3+",
+      "from": "도구 > 리포트",
+      "to": "분석 및 연구 > 리포트",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V3+",
+      "from": "영웅 뷰어 > 전투 확장",
+      "to": "분석 및 연구 > 전투 시뮬레이션; retain input context",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    },
+    {
+      "version": "V3+",
+      "from": "성능 분석 및 최적화 / mod metrics",
+      "to": "모드 관리; program metrics stay analysis",
+      "status": "SEMANTIC_MIGRATION_CANDIDATE_NOT_REAL_ROUTE_ID"
+    }
+  ],
+  "impacts": [
+    [
+      "MP-01",
+      "CR-local S/N/G/C conditions and release policy tracked without formal IDs; G13/14/15 and full trace remain open"
+    ],
+    [
+      "MP-02",
+      "no new authority/engine/DB/service, reassign logical entry point not physical ownership; release dependency rights gate"
+    ],
+    [
+      "MP-03",
+      "Resource/LOC same identity+revision, Scene/Guide/MTL references distinct; CS virtual input and instance data separate; PROT 0 synthetic only"
+    ],
+    [
+      "MP-04",
+      "MA/DRE/MTL/GSE/Report shared evidence and relationships; guide link distinct from evidence authority; CS ranges not execution proof"
+    ],
+    [
+      "MP-05",
+      "six binding groups checked against P02 allowlist; Report/Save/CS/MTL/MA physical contracts open"
+    ],
+    [
+      "MP-06",
+      "current menu trees, semantic migration, G13 replacement row, Guide/MTL/Scene internal entry; component/route final open"
+    ],
+    [
+      "MP-07",
+      "same workspace expected revision, draft excluded, A16→A13 committed registry, preview/validation/explicit A17; CS input immutable"
+    ],
+    [
+      "MP-08",
+      "route/favorite/pin and stored localization migration backup/validate; V4~V6 inheritance, no exact future counts"
+    ],
+    [
+      "MP-09",
+      "CR-local test scenarios + existing AC/TV, technical/rights PoCs and release tests"
+    ],
+    [
+      "MP-10",
+      "V1 first; PLAN-RES latest relative complexity and code reuse gates; no effort estimate"
+    ],
+    [
+      "MP-11",
+      "licensed adapters and shared components, no new unsupported editor; release dependency policy"
+    ],
+    [
+      "MP-12",
+      "SBOM/notices/corresponding source/free-paid separation; full trace and technical gates retained"
+    ]
+  ],
+  "checks": {
+    "counts": {
+      "V1": [
+        9,
+        51
+      ],
+      "V2": [
+        9,
+        49
+      ],
+      "V3": [
+        10,
+        55
+      ]
+    },
+    "menu_occurrences": 155,
+    "domainCounts": {
+      "MA": 13,
+      "MTL": 16,
+      "PERF": 24,
+      "CS": 22,
+      "AMM": 24,
+      "AL": 26,
+      "PH": 26,
+      "NAV": 16
+    },
+    "trace_rows": 167,
+    "unique_trace_ids": 167,
+    "g13_rows": 49,
+    "g13_cells": 784,
+    "invalid_binding_refs": [],
+    "new_formal_req_ac_tv": 0,
+    "new_approved_edges": 0
+  },
+  "limitations": [
+    "scoped review of current master/inventory CRs, not exhaustive semantics audit",
+    "Crosswalk is domain/entrypoint review, not approved exact screen/API; MA-003/011 and individual PERF placement review.",
+    "no product tests, no repo code/main/LICENSE/visibility changes",
+    "no real route IDs, no final G13 matrix, no final dependency/license decision; V1 frozen"
+  ]
+}

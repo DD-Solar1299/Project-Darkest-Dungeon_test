@@ -1,0 +1,2614 @@
+{
+  "document_id": "MP-06-UI-CONTRACT-MAP",
+  "version": "v0.1",
+  "date_kst": "2026-12-07",
+  "status": "LOGICAL_DESIGN_REVIEW",
+  "source_pins": [
+    {
+      "key": "nav",
+      "path": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "commit": "b3ccd13fee827efe6b969209727423f699d5a91d",
+      "blob": "6c4dc8f97c174ee102b3121290877dd054b95137"
+    },
+    {
+      "key": "audit",
+      "path": "MP-01-V2-TRACE-AUDIT_2026-12-06.json",
+      "commit": "e71adee8b129cda915f9f83db652f01e46c7bf5b",
+      "blob": "407e649a8e3a11fe9078ad5ec5f68eb39b2d3eb6"
+    },
+    {
+      "key": "service",
+      "path": "MP-05-SERVICE-CONTRACT-MAP_v0.1.json",
+      "commit": "eb78b92d491a95f6dfc147995c6a4b8412172e2c",
+      "blob": "daad63c3a2dc3d2ee9df60e2911cd2ed49d3c915"
+    }
+  ],
+  "notion_sources": {
+    "design": "42dc68f5db4c8162bb01d09ad6744b5d",
+    "shell": "42dc68f5db4c815a9714d1caf1302d26",
+    "sidebar": "42dc68f5db4c8157beb0cde4c3ed1f7a",
+    "home": "42dc68f5db4c81be8f3df625dd5a16ed",
+    "files": "42dc68f5db4c81f98216d022ec80473e",
+    "search": "42dc68f5db4c81b2b160f25465e2436c",
+    "settings": "42dc68f5db4c81fcb477fa95c7da9738",
+    "components": "42dc68f5db4c817fb630e77269f74003",
+    "final": "42dc68f5db4c813eac68e15fe0ab83a3",
+    "v2_menu": "42dc68f5db4c81ffad86d1ac9de85584",
+    "v3_nav": "42ec68f5db4c8129ae7bdd2addd4d5ce",
+    "resource_manager": "42ec68f5db4c81fd8f4ad90fe4165673",
+    "v4_nav": "42ec68f5db4c81d19dc1ea1d6baad862",
+    "v5": "42ec68f5db4c810987cee2117dcdb27b",
+    "v6": "42ec68f5db4c818f8b91c0aefd37b154",
+    "navigation": "42cc68f5db4c8135a13bdb214eefc8a8"
+  },
+  "menus": [
+    {
+      "version": "V1",
+      "major": 9,
+      "minor": 51,
+      "categories": [
+        {
+          "name": "데이터 파일",
+          "order": 1,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "기본 게임",
+              "order": 1,
+              "design_key": "V1:0:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "로컬 모드",
+              "order": 2,
+              "design_key": "V1:0:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "Steam Workshop Mods",
+              "order": 3,
+              "design_key": "V1:0:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "사용자 커스텀 모드",
+              "order": 4,
+              "design_key": "V1:0:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "Workspace Copy",
+              "order": 5,
+              "design_key": "V1:0:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            },
+            {
+              "label": "모드 내보내기",
+              "order": 6,
+              "design_key": "V1:0:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "MOD_EXPORT"
+            }
+          ]
+        },
+        {
+          "name": "즐겨찾기",
+          "order": 2,
+          "independent_screen": true,
+          "items": []
+        },
+        {
+          "name": "영웅",
+          "order": 3,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "영웅 목록",
+              "order": 1,
+              "design_key": "V1:2:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅 뷰어",
+              "order": 2,
+              "design_key": "V1:2:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅 구성",
+              "order": 3,
+              "design_key": "V1:2:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "BUILD"
+            },
+            {
+              "label": "영웅 도감",
+              "order": 4,
+              "design_key": "V1:2:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅 스킨",
+              "order": 5,
+              "design_key": "V1:2:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "영웅 설정",
+              "order": 6,
+              "design_key": "V1:2:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "몬스터",
+          "order": 4,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "몬스터 목록",
+              "order": 1,
+              "design_key": "V1:3:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 뷰어",
+              "order": 2,
+              "design_key": "V1:3:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 구성",
+              "order": 3,
+              "design_key": "V1:3:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 도감",
+              "order": 4,
+              "design_key": "V1:3:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 스킨",
+              "order": 5,
+              "design_key": "V1:3:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "몬스터 설정",
+              "order": 6,
+              "design_key": "V1:3:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "골동품",
+          "order": 5,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "골동품 목록",
+              "order": 1,
+              "design_key": "V1:4:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "골동품 뷰어",
+              "order": 2,
+              "design_key": "V1:4:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "골동품 도감",
+              "order": 3,
+              "design_key": "V1:4:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "골동품 스킨",
+              "order": 4,
+              "design_key": "V1:4:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "골동품 설정",
+              "order": 5,
+              "design_key": "V1:4:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "던전",
+          "order": 6,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "던전 목록",
+              "order": 1,
+              "design_key": "V1:5:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 뷰어",
+              "order": 2,
+              "design_key": "V1:5:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 구성",
+              "order": 3,
+              "design_key": "V1:5:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 도감",
+              "order": 4,
+              "design_key": "V1:5:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 스킨",
+              "order": 5,
+              "design_key": "V1:5:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "던전 설정",
+              "order": 6,
+              "design_key": "V1:5:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "마을",
+          "order": 7,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "마을 모습",
+              "order": 1,
+              "design_key": "V1:6:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 뷰어",
+              "order": 2,
+              "design_key": "V1:6:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 구성",
+              "order": 3,
+              "design_key": "V1:6:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 도감",
+              "order": 4,
+              "design_key": "V1:6:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 스킨",
+              "order": 5,
+              "design_key": "V1:6:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "마을 설정",
+              "order": 6,
+              "design_key": "V1:6:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "도감",
+          "order": 8,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "기벽",
+              "order": 1,
+              "design_key": "V1:7:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "질병",
+              "order": 2,
+              "design_key": "V1:7:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "장신구",
+              "order": 3,
+              "design_key": "V1:7:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "스킬",
+              "order": 4,
+              "design_key": "V1:7:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "버프 / 디버프",
+              "order": 5,
+              "design_key": "V1:7:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "효과",
+              "order": 6,
+              "design_key": "V1:7:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅의 기상 / 절망",
+              "order": 7,
+              "design_key": "V1:7:6",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "아이템",
+              "order": 8,
+              "design_key": "V1:7:7",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "나레이션",
+              "order": 9,
+              "design_key": "V1:7:8",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "일지",
+              "order": 10,
+              "design_key": "V1:7:9",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "사운드 / 영상",
+              "order": 11,
+              "design_key": "V1:7:10",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "설정",
+              "order": 12,
+              "design_key": "V1:7:11",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "SIDEBAR_ONLY",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "도구",
+          "order": 9,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "번역 도구",
+              "order": 1,
+              "design_key": "V1:8:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "TRANSLATION"
+            },
+            {
+              "label": "모드 관리",
+              "order": 2,
+              "design_key": "V1:8:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "MOD_MANAGER"
+            },
+            {
+              "label": "모드 생성",
+              "order": 3,
+              "design_key": "V1:8:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "MOD_CREATION"
+            },
+            {
+              "label": "내보내기",
+              "order": 4,
+              "design_key": "V1:8:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "DOCUMENT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "major": 9,
+      "minor": 50,
+      "categories": [
+        {
+          "name": "데이터 파일",
+          "order": 1,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "기본 게임",
+              "order": 1,
+              "design_key": "V2:0:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "로컬 모드",
+              "order": 2,
+              "design_key": "V2:0:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "Steam Workshop Mods",
+              "order": 3,
+              "design_key": "V2:0:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "사용자 커스텀 모드",
+              "order": 4,
+              "design_key": "V2:0:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "Workspace Copy",
+              "order": 5,
+              "design_key": "V2:0:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            },
+            {
+              "label": "모드 내보내기",
+              "order": 6,
+              "design_key": "V2:0:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "MOD_EXPORT"
+            }
+          ]
+        },
+        {
+          "name": "즐겨찾기",
+          "order": 2,
+          "independent_screen": true,
+          "items": []
+        },
+        {
+          "name": "영웅",
+          "order": 3,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "영웅 목록",
+              "order": 1,
+              "design_key": "V2:2:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅 뷰어",
+              "order": 2,
+              "design_key": "V2:2:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅 구성",
+              "order": 3,
+              "design_key": "V2:2:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "BUILD"
+            },
+            {
+              "label": "영웅 도감",
+              "order": 4,
+              "design_key": "V2:2:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅 스킨",
+              "order": 5,
+              "design_key": "V2:2:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "영웅 설정",
+              "order": 6,
+              "design_key": "V2:2:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "몬스터",
+          "order": 4,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "몬스터 목록",
+              "order": 1,
+              "design_key": "V2:3:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 뷰어",
+              "order": 2,
+              "design_key": "V2:3:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 구성",
+              "order": 3,
+              "design_key": "V2:3:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 도감",
+              "order": 4,
+              "design_key": "V2:3:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 스킨",
+              "order": 5,
+              "design_key": "V2:3:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "몬스터 설정",
+              "order": 6,
+              "design_key": "V2:3:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "골동품",
+          "order": 5,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "골동품 목록",
+              "order": 1,
+              "design_key": "V2:4:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "골동품 뷰어",
+              "order": 2,
+              "design_key": "V2:4:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "골동품 도감",
+              "order": 3,
+              "design_key": "V2:4:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "골동품 스킨",
+              "order": 4,
+              "design_key": "V2:4:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "골동품 설정",
+              "order": 5,
+              "design_key": "V2:4:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "던전",
+          "order": 6,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "던전 목록",
+              "order": 1,
+              "design_key": "V2:5:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 뷰어",
+              "order": 2,
+              "design_key": "V2:5:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 구성",
+              "order": 3,
+              "design_key": "V2:5:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 도감",
+              "order": 4,
+              "design_key": "V2:5:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 스킨",
+              "order": 5,
+              "design_key": "V2:5:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "던전 설정",
+              "order": 6,
+              "design_key": "V2:5:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "마을",
+          "order": 7,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "마을 모습",
+              "order": 1,
+              "design_key": "V2:6:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 뷰어",
+              "order": 2,
+              "design_key": "V2:6:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 구성",
+              "order": 3,
+              "design_key": "V2:6:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 도감",
+              "order": 4,
+              "design_key": "V2:6:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 스킨",
+              "order": 5,
+              "design_key": "V2:6:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "마을 설정",
+              "order": 6,
+              "design_key": "V2:6:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "도감",
+          "order": 8,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "기벽 / 질병",
+              "order": 1,
+              "design_key": "V2:7:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "버프 / 디버프",
+              "order": 2,
+              "design_key": "V2:7:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "장신구",
+              "order": 3,
+              "design_key": "V2:7:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "아이템 / 자원",
+              "order": 4,
+              "design_key": "V2:7:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "효과 / 효과검색기",
+              "order": 5,
+              "design_key": "V2:7:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅의 기상 / 절망",
+              "order": 6,
+              "design_key": "V2:7:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "일지",
+              "order": 7,
+              "design_key": "V2:7:6",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "원본 데이터 조회",
+              "order": 8,
+              "design_key": "V2:7:7",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "설정",
+              "order": 9,
+              "design_key": "V2:7:8",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "도구",
+          "order": 9,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "번역 도구",
+              "order": 1,
+              "design_key": "V2:8:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "TRANSLATION"
+            },
+            {
+              "label": "모드 관리",
+              "order": 2,
+              "design_key": "V2:8:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "MOD_MANAGER"
+            },
+            {
+              "label": "모드 생성",
+              "order": 3,
+              "design_key": "V2:8:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "MOD_CREATION"
+            },
+            {
+              "label": "내보내기",
+              "order": 4,
+              "design_key": "V2:8:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "DOCUMENT"
+            },
+            {
+              "label": "리포트",
+              "order": 5,
+              "design_key": "V2:8:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "REPORT"
+            },
+            {
+              "label": "리소스 관리자",
+              "order": 6,
+              "design_key": "V2:8:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "major": 10,
+      "minor": 58,
+      "categories": [
+        {
+          "name": "데이터 파일",
+          "order": 1,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "기본 게임",
+              "order": 1,
+              "design_key": "V3:0:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "로컬 모드",
+              "order": 2,
+              "design_key": "V3:0:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "Steam Workshop Mods",
+              "order": 3,
+              "design_key": "V3:0:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "사용자 커스텀 모드",
+              "order": 4,
+              "design_key": "V3:0:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "SOURCE"
+            },
+            {
+              "label": "Workspace Copy",
+              "order": 5,
+              "design_key": "V3:0:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            },
+            {
+              "label": "모드 내보내기",
+              "order": 6,
+              "design_key": "V3:0:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "MOD_EXPORT"
+            }
+          ]
+        },
+        {
+          "name": "즐겨찾기",
+          "order": 2,
+          "independent_screen": true,
+          "items": []
+        },
+        {
+          "name": "영웅",
+          "order": 3,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "영웅 목록",
+              "order": 1,
+              "design_key": "V3:2:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅 뷰어",
+              "order": 2,
+              "design_key": "V3:2:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅 구성",
+              "order": 3,
+              "design_key": "V3:2:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "BUILD"
+            },
+            {
+              "label": "영웅 도감",
+              "order": 4,
+              "design_key": "V3:2:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅 스킨",
+              "order": 5,
+              "design_key": "V3:2:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "영웅 설정",
+              "order": 6,
+              "design_key": "V3:2:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "몬스터",
+          "order": 4,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "몬스터 목록",
+              "order": 1,
+              "design_key": "V3:3:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 뷰어",
+              "order": 2,
+              "design_key": "V3:3:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 구성",
+              "order": 3,
+              "design_key": "V3:3:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 도감",
+              "order": 4,
+              "design_key": "V3:3:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "몬스터 스킨",
+              "order": 5,
+              "design_key": "V3:3:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "몬스터 설정",
+              "order": 6,
+              "design_key": "V3:3:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "골동품",
+          "order": 5,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "골동품 목록",
+              "order": 1,
+              "design_key": "V3:4:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "골동품 뷰어",
+              "order": 2,
+              "design_key": "V3:4:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "골동품 도감",
+              "order": 3,
+              "design_key": "V3:4:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "골동품 스킨",
+              "order": 4,
+              "design_key": "V3:4:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "골동품 설정",
+              "order": 5,
+              "design_key": "V3:4:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "던전",
+          "order": 6,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "던전 목록",
+              "order": 1,
+              "design_key": "V3:5:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 뷰어",
+              "order": 2,
+              "design_key": "V3:5:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 구성",
+              "order": 3,
+              "design_key": "V3:5:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 도감",
+              "order": 4,
+              "design_key": "V3:5:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "던전 스킨",
+              "order": 5,
+              "design_key": "V3:5:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "던전 설정",
+              "order": 6,
+              "design_key": "V3:5:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "마을",
+          "order": 7,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "마을 모습",
+              "order": 1,
+              "design_key": "V3:6:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 뷰어",
+              "order": 2,
+              "design_key": "V3:6:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 구성",
+              "order": 3,
+              "design_key": "V3:6:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 도감",
+              "order": 4,
+              "design_key": "V3:6:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "마을 스킨",
+              "order": 5,
+              "design_key": "V3:6:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            },
+            {
+              "label": "마을 설정",
+              "order": 6,
+              "design_key": "V3:6:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "도감",
+          "order": 8,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "기벽 / 질병",
+              "order": 1,
+              "design_key": "V3:7:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "버프 / 디버프",
+              "order": 2,
+              "design_key": "V3:7:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "장신구",
+              "order": 3,
+              "design_key": "V3:7:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "아이템 / 자원",
+              "order": 4,
+              "design_key": "V3:7:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "효과 / 효과검색기",
+              "order": 5,
+              "design_key": "V3:7:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "영웅의 기상 / 절망",
+              "order": 6,
+              "design_key": "V3:7:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "일지",
+              "order": 7,
+              "design_key": "V3:7:6",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "원본 데이터 조회",
+              "order": 8,
+              "design_key": "V3:7:7",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "VIEWER"
+            },
+            {
+              "label": "설정",
+              "order": 9,
+              "design_key": "V3:7:8",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "EDITOR"
+            }
+          ]
+        },
+        {
+          "name": "분석 및 연구",
+          "order": 9,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "모드 분석기",
+              "order": 1,
+              "design_key": "V3:8:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "ANALYSIS"
+            },
+            {
+              "label": "데이터 관계 탐색기",
+              "order": 2,
+              "design_key": "V3:8:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "ANALYSIS"
+            },
+            {
+              "label": "게임 시스템 탐색기",
+              "order": 3,
+              "design_key": "V3:8:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "ANALYSIS"
+            },
+            {
+              "label": "모딩 기법 도감",
+              "order": 4,
+              "design_key": "V3:8:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "ANALYSIS"
+            },
+            {
+              "label": "전투 시뮬레이션",
+              "order": 5,
+              "design_key": "V3:8:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "ANALYSIS"
+            },
+            {
+              "label": "밸런스 분석",
+              "order": 6,
+              "design_key": "V3:8:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "ANALYSIS"
+            },
+            {
+              "label": "성능 분석 및 최적화",
+              "order": 7,
+              "design_key": "V3:8:6",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "ANALYSIS"
+            }
+          ]
+        },
+        {
+          "name": "도구",
+          "order": 10,
+          "independent_screen": false,
+          "items": [
+            {
+              "label": "번역 도구",
+              "order": 1,
+              "design_key": "V3:9:0",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "TRANSLATION"
+            },
+            {
+              "label": "모드 관리",
+              "order": 2,
+              "design_key": "V3:9:1",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "MOD_MANAGER"
+            },
+            {
+              "label": "모드 생성",
+              "order": 3,
+              "design_key": "V3:9:2",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "MOD_CREATION"
+            },
+            {
+              "label": "일괄 조정 및 자동화",
+              "order": 4,
+              "design_key": "V3:9:3",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "BATCH"
+            },
+            {
+              "label": "내보내기",
+              "order": 5,
+              "design_key": "V3:9:4",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "DOCUMENT"
+            },
+            {
+              "label": "리포트",
+              "order": 6,
+              "design_key": "V3:9:5",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "REPORT"
+            },
+            {
+              "label": "리소스 관리자",
+              "order": 7,
+              "design_key": "V3:9:6",
+              "route_id": null,
+              "route_status": "EXISTING_PHYSICAL_ID_UNVERIFIED",
+              "scope": "APPROVED_SCOPE_NOT_IMPLEMENTATION_STATUS",
+              "binding_family": "RESOURCE"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "document": "design",
+      "source_id": "42dc68f5db4c8162bb01d09ad6744b5d",
+      "id": "P05-C-BTN",
+      "source_row": "| P05-C-BTN Button | Button / 공통 / 명령 | T09\\~11,K37 | label/icon/role/permission | clicked, Enter/Space, tooltip | Controller 해당 서비스; 승인 필요 작업은 dialog | default/hover/pressed/focus/disabled/loading; 폭 부족 icon+tooltip | 7:2 / QPushButton,QToolButton | 02-A,02-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "design",
+      "source_id": "42dc68f5db4c8162bb01d09ad6744b5d",
+      "id": "P05-C-FIELD",
+      "source_row": "| P05-C-FIELD Field/Search | Input / Form | Q01\\~21,P06,L06 | text/validation/mode | edited/committed/cleared/drop; IME | A05/A11/A01 via controller | invalid/error/readOnly; 가변 폭 | 7:8 / QLineEdit,QCompleter | 02-A,02-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "design",
+      "source_id": "42dc68f5db4c8162bb01d09ad6744b5d",
+      "id": "P05-C-SELECT",
+      "source_row": "| P05-C-SELECT Select/MultiSelect | Dropdown / Form | B01\\~04,T06\\~08,Q15\\~17 | options/selectedIds/draft | select/apply/cancel; keyboard | A11 또는 view query; RO/settings | empty/disabled/error; 팝업 화면 안 | 21:42 / QComboBox, QMenu+check actions 후보 | 02-A,02-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "design",
+      "source_id": "42dc68f5db4c8162bb01d09ad6744b5d",
+      "id": "P05-C-TAB",
+      "source_row": "| P05-C-TAB Tabs/Segment | Tab / View | FAV005,R08 | tabs/activeId | changed; 방향키 | local state, 필요 시 A05/A06 | selected/focus/disabled; scroll/ellipsis | 7:4 / QTabBar,QStackedWidget | 02-A,02-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "design",
+      "source_id": "42dc68f5db4c8162bb01d09ad6744b5d",
+      "id": "P05-C-CHOICE",
+      "source_row": "| P05-C-CHOICE Check/Radio/Switch | Input / Form | G,K,Q,B | bool/enum | toggle/select | A11 적용 또는 local draft | mixed/disabled/focus; 텍스트 병행 | 미확인 / QCheckBox,QRadioButton,QButtonGroup | 02-A,02-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "design",
+      "source_id": "42dc68f5db4c8162bb01d09ad6744b5d",
+      "id": "P05-C-CARD",
+      "source_row": "| P05-C-CARD Card | Composite / Home/List | H04\\~09,VIEW-COM | summary/ref/status | activate/favorite | A06/A10/A09 또는 home projection | loading/partial/unavailable; wrap | 26:38 / QFrame+Layout | 02-A,02-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "design",
+      "source_id": "42dc68f5db4c8162bb01d09ad6744b5d",
+      "id": "P05-C-COLLECTION",
+      "source_row": "| P05-C-COLLECTION List/Table/Tree | Model/View / Content | VIEW-COM,Q29 | Page, RecordRef/FileRef, columns, selection | select/sort/filter/pin/activate | A05/A06/A10; read | empty/partial/stale; lazy model, scroll | 21:48 / QListView,QTableView,QTreeView+QAbstractItemModel | 02-A,02-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "design",
+      "source_id": "42dc68f5db4c8162bb01d09ad6744b5d",
+      "id": "P05-C-OVERLAY",
+      "source_row": "| P05-C-OVERLAY Tooltip/Popover/Dialog | Overlay / Shell | S12,T11,B04,K18 | anchor/message/options/approval | open/dismiss/confirm; Esc | UI-only, confirmation delegates service | modal/focus/error; clamp viewport | 21:44 / QToolTip,QDialog,QMenu | 02-A,02-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "design",
+      "source_id": "42dc68f5db4c8162bb01d09ad6744b5d",
+      "id": "P05-C-STATUS",
+      "source_row": "| P05-C-STATUS State/Progress | Indicator / shared | B05\\~07,Q45\\~50 | Result,TaskRef,TaskEvent,ErrorInfo | cancel/retry/details | 04-09/A19; capability | unknown/indeterminate/partial/error; text+icon | 21:42,21:44 / QLabel,QProgressBar | 02-A,02-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "design",
+      "source_id": "42dc68f5db4c8162bb01d09ad6744b5d",
+      "id": "P05-C-SCROLL",
+      "source_row": "| P05-C-SCROLL ScrollArea | Container / Shell | S03,S12,Q29 | viewport/scroll anchor | scroll/restore | local UI | focus/overflow, nested scroll 최소 | 7:24 / QScrollArea,ModelView viewport | 02-A,02-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "shell",
+      "source_id": "42dc68f5db4c815a9714d1caf1302d26",
+      "id": "P05-SHELL",
+      "source_row": "| P05-SHELL AppShell | Container / root / route host | S01\\~12,B01\\~09 | route/context/task/settings snapshot | routeChanged, closeRequested, dropIntent | A09,A11,A13; read/UI prefs/작업 | initial/loading/error, 정상 독립; body stretch | 7:10 / QMainWindow,QStackedWidget | 03-A,03-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "shell",
+      "source_id": "42dc68f5db4c815a9714d1caf1302d26",
+      "id": "P05-T-LOGO",
+      "source_row": "| P05-T-LOGO ProgramLogo | Button / Toolbar / Home | H01,S11 | app name/icon/version | navigate(home) click/keyboard | A09 route metadata; read | focus, fallback icon; 축소 | 7:11 / QToolButton | 03-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "shell",
+      "source_id": "42dc68f5db4c815a9714d1caf1302d26",
+      "id": "P05-T-CURRENT",
+      "source_row": "| P05-T-CURRENT CurrentMenu | Label / Toolbar | S11\\~12 | route\\_id,labelKey | tooltip full path | local route; read | ellipsis, home/category name only | 21:40 / QLabel | 03-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "shell",
+      "source_id": "42dc68f5db4c815a9714d1caf1302d26",
+      "id": "P05-T-SEARCH",
+      "source_row": "| P05-T-SEARCH GlobalSearch | Search / Toolbar | T01\\~05,Q01\\~52 | Query,Page\\<SearchHit>,scope | submit/cancel/select result | A05,A09; read | IME/loading/stale, popup width | 7:13,21:45 / QLineEdit+QListView | 03-A,03-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "shell",
+      "source_id": "42dc68f5db4c815a9714d1caf1302d26",
+      "id": "P05-T-LANG",
+      "source_row": "| P05-T-LANG UILanguage | Select/Drop / Toolbar | T06\\~08,L01\\~12,DEC | SettingsSnapshot, language IDs | select/import, confirm tie | A11 settings, validated app-owned resource; no game writes | invalid fallback; icon/short label | 21:40 / QComboBox | 03-A,03-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "shell",
+      "source_id": "42dc68f5db4c815a9714d1caf1302d26",
+      "id": "P05-T-FAV",
+      "source_row": "| P05-T-FAV PageFavorite | Toggle / Toolbar | T09,FAV001\\~005 | FavoriteTarget MENU\\_ROUTE, state | add/remove intent | A10; preference write | selected, failure revert; icon | 7:11 / QToolButton | 03-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "shell",
+      "source_id": "42dc68f5db4c815a9714d1caf1302d26",
+      "id": "P05-T-SET",
+      "source_row": "| P05-T-SET Settings | Button / Toolbar | CFG01\\~09 | route, dirty settings | navigate settings | A09; read | icon/tooltip, always accessible | 21:46 / QToolButton | 03-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "shell",
+      "source_id": "42dc68f5db4c815a9714d1caf1302d26",
+      "id": "P05-T-EXIT",
+      "source_row": "| P05-T-EXIT Exit | Button / Toolbar | T11,W20 | dirty workspaces/tasks | close/save/discard/cancel | A13 save, 04-09 task; explicit approval as required | saving/exporting/error, no unsafe close | 21:40 / QToolButton+QDialog | 03-A,03-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "shell",
+      "source_id": "42dc68f5db4c815a9714d1caf1302d26",
+      "id": "P05-S-DROP",
+      "source_row": "| P05-S-DROP ContentDrop | Drop target / MainContent | IMP001\\~007 | paths, target context | import intent | A13; acquisition approval boundary | preview/conflict/partial/error; no path write from UI | 7:23 / QWidget dropEvent | 03-A,03-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "sidebar",
+      "source_id": "42dc68f5db4c8157beb0cde4c3ed1f7a",
+      "id": "P05-N-SIDEBAR",
+      "source_row": "| P05-N-SIDEBAR Sidebar | Container / Shell | C06,S01\\~05 | route tree, pinned/hover/collapse | toggle, resize, navigate intent | A09 metadata, local state | expanded/collapsed/auto, unavailable; 240/56 후보 | 7:24,21:41 / QWidget,QScrollArea | 04-A,04-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "sidebar",
+      "source_id": "42dc68f5db4c8157beb0cde4c3ed1f7a",
+      "id": "P05-N-GROUP",
+      "source_row": "| P05-N-GROUP CategoryGroup | Accordion / Sidebar | UI-SB001,S05 | groupId,labelKey,children,pinned | hover/click/pin | local; read | hover/pinned/active independent | 8:36\\~64 / QToolButton+QVBoxLayout | 04-A,04-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "sidebar",
+      "source_id": "42dc68f5db4c8157beb0cde4c3ed1f7a",
+      "id": "P05-N-ITEM",
+      "source_row": "| P05-N-ITEM SubmenuItem | Nav item / Group | R01\\~09,S11 | RouteRegistry entry | activate/focus | A09 resolve; read | selected/unsupported reason, ellipsis | 7:6 / QToolButton | 04-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "sidebar",
+      "source_id": "42dc68f5db4c8157beb0cde4c3ed1f7a",
+      "id": "P05-N-HISTORY",
+      "source_row": "| P05-N-HISTORY RouteController | UI controller / Shell | Q30/31,B08/09,W19 | NavigationContext, RestorePlan | push/back/restore | A09 resolve/back, A05/A06 refresh; no storage | stale/dirty guard/unavailable | 21:44 / QObject+stack | 04-A,04-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "home",
+      "source_id": "42dc68f5db4c81be8f3df625dd5a16ed",
+      "id": "P05-H-IMAGE",
+      "source_row": "| P05-H-IMAGE CampImage | Image / Home | H01\\~02,CG-R03 | validated app ResourceRef, aspect | image replacement settings intent | A11 app-owned resource config; read | missing/load failure→background/log; contain | 26:38 / QLabel/QPixmap candidate | 05-A,05-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "home",
+      "source_id": "42dc68f5db4c81be8f3df625dd5a16ed",
+      "id": "P05-H-VER",
+      "source_row": "| P05-H-VER VersionPanel | Info / Home | H03,LG02\\~03 | build metadata, game version evidence/status | open info | Bootstrap app metadata, A01 game version projection gap | unknown vs build ID, responsive wrap | 26:38 / QLabel,QFrame | 05-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "home",
+      "source_id": "42dc68f5db4c81be8f3df625dd5a16ed",
+      "id": "P05-H-SOURCE",
+      "source_row": "| P05-H-SOURCE SourceSummary | Card list / Home | P29\\~31,B01\\~04 | SourceRef/status, active scope | open data/settings | A01 list/validate, A09; read | empty/partial/missing, normal sources remain | 26:38 / QFrame | 05-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "home",
+      "source_id": "42dc68f5db4c81be8f3df625dd5a16ed",
+      "id": "P05-H-MODS",
+      "source_row": "| P05-H-MODS ModSummary | Cards / Home | H04\\~06,C07 | source-scoped mod/project/export history projection | activate card(filter context) | A15 list, A13 registry, A17 result history gap; read | unknown count not zero; wrap | 26:38 / QFrame+button | 05-A,05-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "home",
+      "source_id": "42dc68f5db4c81be8f3df625dd5a16ed",
+      "id": "P05-H-LINK",
+      "source_row": "| P05-H-LINK ExternalLink | Link list / Home | H07\\~08,EL01\\~15 | validated URL/name/group/order/enabled | open browser/copy fallback | A11 link snapshot; OS URL adapter | hidden invalid/unregistered; error nonblocking | 26:38 / QToolButton,QDesktopServices candidate | 05-A,05-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "files",
+      "source_id": "42dc68f5db4c81f98216d022ec80473e",
+      "id": "P05-D-SOURCE",
+      "source_row": "| P05-D-SOURCE SourceSelector | List/Select / DataFile | SRC001\\~004,P07,C05 | SourceRef,root\\_ref,source\\_revision,status | select/reveal/settings | A01 list, A09, trusted OS reveal; read | missing/access denied/stale, root list wrap | 21:48\\~51 / QComboBox,QListView | 06-A,06-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "files",
+      "source_id": "42dc68f5db4c81f98216d022ec80473e",
+      "id": "P05-D-TREE",
+      "source_row": "| P05-D-TREE FileTree | Tree / DataFile | SRC,C09 | FileEntry/FileRef, coverage, revision | expand/select | file listing projection gap, A04/A06 approved contract check; read | lazy, unsupported/partial, no direct FS | 21:48\\~51 / QTreeView,QAbstractItemModel | 06-A,06-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "files",
+      "source_id": "42dc68f5db4c81f98216d022ec80473e",
+      "id": "P05-D-LIST",
+      "source_row": "| P05-D-LIST FileList | Table / DataFile | C08,Q14/29 | FileRef/Page, name/type/filter | search/filter/open | A05/A06 or file projection gap; read | empty vs failed, scroll | 21:48 / QTableView | 06-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "files",
+      "source_id": "42dc68f5db4c81f98216d022ec80473e",
+      "id": "P05-D-DETAIL",
+      "source_row": "| P05-D-DETAIL FileDetail | Panel / DataFile | VIEW-COM004,C09 | FileRef, raw/evidence/read\\_status | copy path/reveal/internal viewer | A06/A12 contract; read | RO, unsupported/no parser vs absent | 21:48 / QPlainTextEdit readOnly | 06-A,06-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "files",
+      "source_id": "42dc68f5db4c81f98216d022ec80473e",
+      "id": "P05-D-SCAN",
+      "source_row": "| P05-D-SCAN ScanControls | Toolbar / DataFile | Q40\\~52,P20 | validated scope/revision, TaskRef | check/refresh/full confirm/cancel | A02 scan, A04 publish via explicit RefreshSource/I12; work permission | queued/running/partial/stale, preserve prior snapshot | 21:48 / QToolButton,QProgressBar | 06-A,06-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "files",
+      "source_id": "42dc68f5db4c81f98216d022ec80473e",
+      "id": "P05-D-WORK",
+      "source_row": "| P05-D-WORK WorkspaceEntry | Nav/Action / DataFile | C04/09,W01\\~26 | RecordRef,WorkspaceRef,ChangePreview | copy/open intent | A13; edit only copy | RO→editable, conflict/locked, no auto overwrite | 21:52 / QPushButton | 06-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "files",
+      "source_id": "42dc68f5db4c81f98216d022ec80473e",
+      "id": "P05-D-EXPORT",
+      "source_row": "| P05-D-EXPORT ModExportEntry | Nav/Action / DataFile | C03/10,W23/24 | saved WorkspaceRef,ValidationReport,approval state | navigate export/preview intent | A14/A17; distinct approval | dirty/unknown mandatory rules block | 21:53 / QPushButton | 06-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "search",
+      "source_id": "42dc68f5db4c81b2b160f25465e2436c",
+      "id": "P05-Q-INPUT",
+      "source_row": "| P05-Q-INPUT SearchInput | Input / Toolbar/View | Q01\\~11,Q32\\~39 | Query draft,history,suggestions | compose/commit/clear/submit/cancel | A05 search/suggest, A11 history; read/prefs | IME/loading/invalid; width adaptive | 7:8,21:45 / QLineEdit,QCompleter,QTimer | 07-A,07-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "search",
+      "source_id": "42dc68f5db4c81b2b160f25465e2436c",
+      "id": "P05-Q-OPTIONS",
+      "source_row": "| P05-Q-OPTIONS SearchOptions | Filter form / Search | Q12\\~21,Q23\\~25 | field/type/source/lang/match/exclude/options | apply/reset | A05 Query/A11 defaults; read/prefs | invalid regex, filter empty; collapsible | 21:45 / QComboBox,QCheckBox | 07-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "search",
+      "source_id": "42dc68f5db4c81b2b160f25465e2436c",
+      "id": "P05-Q-RESULT",
+      "source_row": "| P05-Q-RESULT ResultList | Model/View / Search | T01\\~04,Q22\\~31 | Page\\<SearchHit>,evidence,highlight\\_spans | activate/preview/next/cancel | A05/A09; read | empty/partial/stale/error, virtual/page | 21:45 / QListView,QStyledItemDelegate | 07-A,07-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "search",
+      "source_id": "42dc68f5db4c81b2b160f25465e2436c",
+      "id": "P05-F-TABS",
+      "source_row": "| P05-F-TABS FavoritesTabs | Segment / Favorites | FAV005 | kind All/Menu/Record | tabChanged | A10 list | empty/unavailable, keyboard | 21:55\\~57 / QTabBar | 07-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "search",
+      "source_id": "42dc68f5db4c81b2b160f25465e2436c",
+      "id": "P05-F-LIST",
+      "source_row": "| P05-F-LIST FavoritesList | List / Favorites | FAV001\\~003/005,T09/10 | FavoriteTarget, RecordRef, route\\_id | open/remove/filter | A10,A06,A05,A09; prefs/read | unavailable kept, source labels | 21:55 / QListView | 07-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "search",
+      "source_id": "42dc68f5db4c81b2b160f25465e2436c",
+      "id": "P05-F-TOGGLE",
+      "source_row": "| P05-F-TOGGLE FavoriteToggle | Toggle / Toolbar/List/Detail | T09/10 | target kind/exact ref, state | add/remove | A10; prefs | pending/error rollback; selected | 7:2 / QToolButton | 07-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "search",
+      "source_id": "42dc68f5db4c81b2b160f25465e2436c",
+      "id": "P05-F-PIN",
+      "source_row": "| P05-F-PIN PinControl | Toggle / Viewer List | VIEW-COM002 | view,record\\_id,pinned | setPin | A10 listPins/setPin; prefs | independent, filtered out not deleted | 7:6 / QToolButton | 07-A,07-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "settings",
+      "source_id": "42dc68f5db4c81fcb477fa95c7da9738",
+      "id": "P05-CFG-NAV",
+      "source_row": "| P05-CFG-NAV SettingsNav | List / Settings | CFG01\\~09 | section IDs, active, dirty badges | select section | A11 get; read | focus/dirty, scroll | 21:46 / QListView,QStackedWidget | 08-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "settings",
+      "source_id": "42dc68f5db4c81fcb477fa95c7da9738",
+      "id": "P05-CFG-FORM",
+      "source_row": "| P05-CFG-FORM SettingsForm | Form / Settings | G,L,Q,K,W,LG,EL,MCP | SettingsSnapshot,patch,revision | edit/validate | A11 validate; UI settings | invalid/draft/dirty, section scroll | 21:46 / QWidget+QFormLayout | 08-A,08-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "settings",
+      "source_id": "42dc68f5db4c81fcb477fa95c7da9738",
+      "id": "P05-CFG-PATH",
+      "source_row": "| P05-CFG-PATH PathManager | Table+Form / CFG02 | P01\\~32 | SourceRef,path candidates, permissions | discover/browse/drop/validate/remove | A01/A11, explicit task submission; settings permission | missing/duplicate/overlap/locked, no delete source | 21:46 / QTableView,QFileDialog | 08-A,08-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "settings",
+      "source_id": "42dc68f5db4c81fcb477fa95c7da9738",
+      "id": "P05-CFG-LANG",
+      "source_row": "| P05-CFG-LANG LanguageManager | Form / CFG03 | L01\\~27,T06\\~08 | UI language metadata, game LocalizedValue | register/delete/choose/refresh | A11 UI, A07 read game, PLAN08 edit | invalid/fallback/duplicate | 21:46 / QComboBox,QTableView | 08-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "settings",
+      "source_id": "42dc68f5db4c81fcb477fa95c7da9738",
+      "id": "P05-CFG-KEY",
+      "source_row": "| P05-CFG-KEY ShortcutEditor | Table / CFG05 | K01\\~37,CG-R04 | action/capability/context/key pairs | capture/resolve/reset/import | A11 settings; no privileged bypass | conflict/disabled, keyboard capture | 21:46 / QKeySequenceEdit,QTableView | 08-A,08-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "settings",
+      "source_id": "42dc68f5db4c81fcb477fa95c7da9738",
+      "id": "P05-CFG-DIAG",
+      "source_row": "| P05-CFG-DIAG DiagnosticsPanel | Table/Detail / CFG07 | LG01\\~22,B06/07 | ErrorInfo/log query, safe context | filter/copy/export/recheck | A19, log operation projection gap; export approval as applicable | error/partial, no auto transmit | 21:46 / QTableView,QPlainTextEdit | 08-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "settings",
+      "source_id": "42dc68f5db4c81fcb477fa95c7da9738",
+      "id": "P05-CFG-APPLY",
+      "source_row": "| P05-CFG-APPLY ApplyBar | Actions / Settings | G12\\~14,P09,K28/29,W26,EL15 | patch, expected\\_settings\\_revision | validate/apply/cancel/reset | A11 apply/reset, A01 coordination | pending/conflict/error preserves current | 21:46 / QPushButton,QDialog | 08-A,08-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "components",
+      "source_id": "42dc68f5db4c817fb630e77269f74003",
+      "id": "P05-B-VER",
+      "source_row": "| P05-B-VER Version | Link / StatusBar | LG22 | app version | open CFG07 info | A09, app metadata; read | unknown label, compact | 21:42 / QLabel,QToolButton | 09-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "components",
+      "source_id": "42dc68f5db4c817fb630e77269f74003",
+      "id": "P05-B-SOURCES",
+      "source_row": "| P05-B-SOURCES SourceMultiSelect | Popover / StatusBar | B01\\~04,C07 | applied/draft SourceIDs/types, SettingsSnapshot | check/select all/clear/apply/cancel | A11 prefs; UI Query consumers | first all, empty valid, pending/error revert; compact count | 21:42 / QMenu+QCheckBox | 09-A,09-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "components",
+      "source_id": "42dc68f5db4c817fb630e77269f74003",
+      "id": "P05-B-PATH",
+      "source_row": "| P05-B-PATH Path | Label/Popover / StatusBar | C10,P27 | active FileRef/SourceRef/path kind | hover reveal, click pin/unpin, path click OS reveal | validated service ref; read | missing/denied, truncated tooltip; no edit | 21:42 / QToolButton,QToolTip | 09-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "components",
+      "source_id": "42dc68f5db4c817fb630e77269f74003",
+      "id": "P05-B-RECORD",
+      "source_row": "| P05-B-RECORD Records | Label / StatusBar | C08,Q26/29 | result\\_count,total\\_scope\\_count, record type, revision | tooltip counts/scope | A05/A06 Page or projection, MOD independent | unknown vs zero, stale/partial; compact | 21:42 / QLabel | 09-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "components",
+      "source_id": "42dc68f5db4c817fb630e77269f74003",
+      "id": "P05-B-WORK",
+      "source_row": "| P05-B-WORK Workspace | Indicator / StatusBar | B05,W07\\~09,H05/06 | workspace/project state, TaskRef | open workspace/details | A13 projection; read | error>working>dirty>completed>idle, RO separate | 21:42 / QToolButton | 09-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "components",
+      "source_id": "42dc68f5db4c817fb630e77269f74003",
+      "id": "P05-B-ERR",
+      "source_row": "| P05-B-ERR Error | Indicator / StatusBar | B06/07,LG10\\~12/22 | unresolved issue count/ErrorInfo | open unresolved list | A19 list\\_errors; read | dedup count, unknown error not zero | 21:42 / QToolButton | 09-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "components",
+      "source_id": "42dc68f5db4c817fb630e77269f74003",
+      "id": "P05-B-BACK",
+      "source_row": "| P05-B-BACK Back | Button / StatusBar | B08/09,Q30/31 | history/NavigationContext | back | A09 back, UI restore | disabled if none, deleted fallback | 21:42 / QPushButton | 09-A |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "components",
+      "source_id": "42dc68f5db4c817fb630e77269f74003",
+      "id": "P05-STATE",
+      "source_row": "| P05-STATE ViewStatePresenter | Panel / Content | COM-AC12 | Result,verification,permission,revision | retry/details/settings/nav | appropriate service, permission checked | state matrix below; responsive | 21:44 / QWidget stack | 09-A,09-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "components",
+      "source_id": "42dc68f5db4c817fb630e77269f74003",
+      "id": "P05-TASK",
+      "source_row": "| P05-TASK TaskProgress | Progress / Shell/Dialog | Q49/50,T11 | TaskRef/Event/Result | cancel/retry/close details | 04-09 task contract; capability | queued/running/terminal/indeterminate | 21:44 / QProgressBar,QObject | 09-A,09-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "components",
+      "source_id": "42dc68f5db4c817fb630e77269f74003",
+      "id": "P05-DIALOG",
+      "source_row": "| P05-DIALOG DialogHost | Modal / Overlay | T11,W19/20,K18,K37 | target, action, ChangePreview, revision, reason | confirm/cancel/close | service owns approval; no direct writes | blocked/stale/working, modal focus | 21:44 / QDialog | 09-A,09-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    },
+    {
+      "document": "components",
+      "source_id": "42dc68f5db4c817fb630e77269f74003",
+      "id": "P05-WINDOW",
+      "source_row": "| P05-WINDOW WindowLifecycle | Controller / Shell | S01\\~12,G04\\~11 | geometry,DPI,minimized,playback state | resize/minimize/restore | local UI/runtime adapter; task continues | manual vs auto, restore state | 7:10 / QMainWindow,QEvent | 09-A,09-T |",
+      "status": "EXISTING_COMPONENT_CANDIDATE_NOT_VISUAL_OR_IMPLEMENTATION_APPROVAL"
+    }
+  ],
+  "ui_families": [
+    {
+      "id": "SHELL",
+      "caller": "P01",
+      "services": [
+        "A01",
+        "A02",
+        "A05",
+        "A09",
+        "A10",
+        "A11",
+        "A19"
+      ],
+      "viewmodel": "shell settings, source/task/diagnostic state, search, route metadata",
+      "boundary": "P02 consumes public frontend projection; no direct A01/A02/A19",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "SOURCE",
+      "caller": "P02",
+      "services": [
+        "A06",
+        "A09",
+        "A12",
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "viewmodel": "FileEntry/Page, coverage, SourceRef, raw, workspace/export",
+      "boundary": "P01 owns registration/scan; A06→A04 inventory projection candidate",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "HOME",
+      "caller": "P02",
+      "services": [
+        "A09",
+        "A11",
+        "A13",
+        "A15",
+        "A17"
+      ],
+      "viewmodel": "committed registry, first-success history, list, app links",
+      "boundary": "P01 source/build projection; independent calls no aggregate service",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "FAVORITES",
+      "caller": "P02",
+      "services": [
+        "A05",
+        "A06",
+        "A09",
+        "A10"
+      ],
+      "viewmodel": "route/record exact refs, Page, pin/favorite state",
+      "boundary": "unresolved retained; Pin separate",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "VIEWER",
+      "caller": "P02",
+      "services": [
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A12"
+      ],
+      "viewmodel": "query/page, exact refs, detail/raw/related/LOC/resource",
+      "boundary": "A07 read for viewing; P03 playback; edit only handoff",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "BUILD",
+      "caller": "P02",
+      "services": [
+        "A06",
+        "A09",
+        "A11"
+      ],
+      "viewmodel": "virtual BuildRef, stats, app collection",
+      "boundary": "independent A06/A11; no Save/Workspace changes",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "EDITOR",
+      "caller": "P02",
+      "services": [
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "viewmodel": "ChangePreview, WorkspaceRef, ValidationReport",
+      "boundary": "source read only; owner route; approval",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "RESOURCE",
+      "caller": "P02",
+      "services": [
+        "A06",
+        "A08",
+        "A09",
+        "A12",
+        "A13",
+        "A14",
+        "A17",
+        "A07"
+      ],
+      "viewmodel": "resource/compatibility/preview refs, context",
+      "boundary": "P03 playback; specialist editing; new menu V2+, no new engine",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "TRANSLATION",
+      "caller": "P02",
+      "services": [
+        "A07",
+        "A09",
+        "A11",
+        "A13",
+        "A14",
+        "A17"
+      ],
+      "viewmodel": "LocalizedValue, candidate, approved reference materials",
+      "boundary": "separate UI language, A07/A11 independently; LOC014 excluded V1",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "MOD_MANAGER",
+      "caller": "P02",
+      "services": [
+        "A09",
+        "A11",
+        "A15",
+        "A14"
+      ],
+      "viewmodel": "mod list, load context, diff, internal plan",
+      "boundary": "external apply gated; A15/A11 independent",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "MOD_CREATION",
+      "caller": "P02",
+      "services": [
+        "A09",
+        "A13",
+        "A14",
+        "A16",
+        "A17",
+        "A08"
+      ],
+      "viewmodel": "committed composition, merge/split/patch preview",
+      "boundary": "A16→A13; no draft auto-register",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "MOD_EXPORT",
+      "caller": "P02",
+      "services": [
+        "A13",
+        "A14",
+        "A17",
+        "A09"
+      ],
+      "viewmodel": "PackagePlan, ApprovalRef, ExportReceipt",
+      "boundary": "separate destination and approval; no install",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "DOCUMENT",
+      "caller": "P02",
+      "services": [
+        "A06",
+        "A18",
+        "A09"
+      ],
+      "viewmodel": "DocumentDataset/RenderPlan/Receipt",
+      "boundary": "non-A06 trusted projection unresolved; separate document output",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "SETTINGS",
+      "caller": "P02",
+      "services": [
+        "A09",
+        "A11",
+        "A07"
+      ],
+      "viewmodel": "settings snapshot, patch, language",
+      "boundary": "P01 registration/diagnostic projections and intents; no P02 A01/A19",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "REPORT",
+      "caller": "P02",
+      "services": [
+        "A06",
+        "A18",
+        "A09"
+      ],
+      "viewmodel": "ReportDataset, scope, comparison evidence",
+      "boundary": "V2 logical Report/Save responsibility placement open; manual RO",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "ANALYSIS",
+      "caller": "P02",
+      "services": [
+        "A05",
+        "A06",
+        "A08",
+        "A09",
+        "A12",
+        "A18"
+      ],
+      "viewmodel": "AnalysisSnapshot, graph, comparison, virtual context",
+      "boundary": "V3 new logical responsibilities; service binding candidate only",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "BATCH",
+      "caller": "P02",
+      "services": [
+        "A09",
+        "A13",
+        "A14",
+        "A15",
+        "A16"
+      ],
+      "viewmodel": "target set, dry run, approval, progress",
+      "boundary": "V3 logical BAA; A0~A5; no unattended",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "CREATIVE",
+      "caller": "P02",
+      "services": [
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A12",
+        "A13",
+        "A14",
+        "A16",
+        "A17",
+        "A18"
+      ],
+      "viewmodel": "CreativePlan, technique refs, candidates, review",
+      "boundary": "V4 inside mod creation; physical service placement open",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    },
+    {
+      "id": "RESEARCH",
+      "caller": "P02",
+      "services": [
+        "A09"
+      ],
+      "viewmodel": "isolated capability/support and evidence projections",
+      "boundary": "V5/V6 no actual engine/external binding approval; existing entries first",
+      "status": "LOGICAL_UI_BINDING_CANDIDATE_NOT_ACTUAL_DI"
+    }
+  ],
+  "nav_refs": [
+    {
+      "id": "V3-NAV-001",
+      "title": "기존 메뉴 및 식별자 계승",
+      "ac_refs": [
+        "V3-NAV-AC01",
+        "V3-NAV-AC02"
+      ],
+      "design_area": "route/version/trace"
+    },
+    {
+      "id": "V3-NAV-002",
+      "title": "V3 신규 대분류 및 소분류 구성",
+      "ac_refs": [
+        "V3-NAV-AC03",
+        "V3-NAV-AC04"
+      ],
+      "design_area": "menu/placement"
+    },
+    {
+      "id": "V3-NAV-003",
+      "title": "기존 도구 메뉴 확장",
+      "ac_refs": [
+        "V3-NAV-AC03",
+        "V3-NAV-AC05"
+      ],
+      "design_area": "menu/placement"
+    },
+    {
+      "id": "V3-NAV-004",
+      "title": "메뉴·탭·패널 구분",
+      "ac_refs": [
+        "V3-NAV-AC06",
+        "V3-NAV-AC07"
+      ],
+      "design_area": "menu/placement"
+    },
+    {
+      "id": "V3-NAV-005",
+      "title": "공통 UI 컴포넌트 재사용",
+      "ac_refs": [
+        "V3-NAV-AC08",
+        "V3-NAV-AC09"
+      ],
+      "design_area": "component/ownership"
+    },
+    {
+      "id": "V3-NAV-006",
+      "title": "기능별 책임 및 소유권 관리",
+      "ac_refs": [
+        "V3-NAV-AC10"
+      ],
+      "design_area": "component/ownership"
+    },
+    {
+      "id": "V3-NAV-007",
+      "title": "공통 기능 중복 방지",
+      "ac_refs": [
+        "V3-NAV-AC11"
+      ],
+      "design_area": "component/ownership"
+    },
+    {
+      "id": "V3-NAV-008",
+      "title": "기능 간 직접 이동",
+      "ac_refs": [
+        "V3-NAV-AC12",
+        "V3-NAV-AC13"
+      ],
+      "design_area": "navigation/context"
+    },
+    {
+      "id": "V3-NAV-009",
+      "title": "화면 및 작업 문맥 유지",
+      "ac_refs": [
+        "V3-NAV-AC14",
+        "V3-NAV-AC15",
+        "V3-NAV-AC16"
+      ],
+      "design_area": "navigation/context"
+    },
+    {
+      "id": "V3-NAV-010",
+      "title": "분석 결과 및 대상 전달",
+      "ac_refs": [
+        "V3-NAV-AC17",
+        "V3-NAV-AC18"
+      ],
+      "design_area": "navigation/context"
+    },
+    {
+      "id": "V3-NAV-011",
+      "title": "읽기·분석·편집 모드 구분",
+      "ac_refs": [
+        "V3-NAV-AC19",
+        "V3-NAV-AC20"
+      ],
+      "design_area": "state/capability"
+    },
+    {
+      "id": "V3-NAV-012",
+      "title": "공통 작업 상태 및 알림 연계",
+      "ac_refs": [
+        "V3-NAV-AC21"
+      ],
+      "design_area": "state/capability"
+    },
+    {
+      "id": "V3-NAV-013",
+      "title": "메뉴 설정 및 사용자 데이터 호환",
+      "ac_refs": [
+        "V3-NAV-AC02",
+        "V3-NAV-AC22",
+        "V3-NAV-AC23"
+      ],
+      "design_area": "route/version/trace"
+    },
+    {
+      "id": "V3-NAV-014",
+      "title": "미지원 및 미확정 기능 표시",
+      "ac_refs": [
+        "V3-NAV-AC24"
+      ],
+      "design_area": "state/capability"
+    },
+    {
+      "id": "V3-NAV-015",
+      "title": "버전별 메뉴 및 확장 관리",
+      "ac_refs": [
+        "V3-NAV-AC25"
+      ],
+      "design_area": "route/version/trace"
+    },
+    {
+      "id": "V3-NAV-016",
+      "title": "메뉴·기능·요구사항 추적 관리",
+      "ac_refs": [
+        "V3-NAV-AC26"
+      ],
+      "design_area": "route/version/trace"
+    }
+  ],
+  "common_application_matrix": {
+    "source_pin": "e71adee8b129cda915f9f83db652f01e46c7bf5b",
+    "base_rows": 49,
+    "dimensions": [
+      "검색",
+      "정렬",
+      "필터",
+      "목록",
+      "카드",
+      "상세",
+      "Raw",
+      "Related",
+      "Source",
+      "LOC",
+      "Pin",
+      "Favorite",
+      "Compare",
+      "편집진입",
+      "Validation",
+      "Export"
+    ],
+    "base_cells": 784,
+    "overlay_row": {
+      "major": "도구",
+      "name": "리소스 관리자",
+      "cells": {
+        "검색": "COMMON_APPLICABILITY_CANDIDATE",
+        "정렬": "REVIEW",
+        "필터": "COMMON_APPLICABILITY_CANDIDATE",
+        "목록": "COMMON_APPLICABILITY_CANDIDATE",
+        "카드": "REVIEW",
+        "상세": "COMMON_APPLICABILITY_CANDIDATE",
+        "Raw": "REVIEW",
+        "Related": "COMMON_APPLICABILITY_CANDIDATE",
+        "Source": "COMMON_APPLICABILITY_CANDIDATE",
+        "LOC": "REVIEW",
+        "Pin": "REVIEW",
+        "Favorite": "REVIEW",
+        "Compare": "CONDITIONAL_VERSION_AND_SUPPORT",
+        "편집진입": "SPECIALIST_HANDOFF_ONLY",
+        "Validation": "CONDITIONAL_SUPPORTED_FORMAT",
+        "Export": "REVIEW"
+      },
+      "source": "CR-V2-RES-001",
+      "status": "CANDIDATE_NOT_APPROVED_APPLICABILITY"
+    },
+    "current_rows": 50,
+    "current_cells": 800,
+    "base_matrix_retained_by_reference": true,
+    "status": "G13_OPEN"
+  },
+  "future": {
+    "V4": "existing Tools > Mod Creation internal creative entry; exact counts/routes open",
+    "V5": "existing tools/research/creation preferred; isolated research, exact counts/routes open",
+    "V6": "existing tools/research/settings preferred; isolated external I/O, exact counts/routes open"
+  },
+  "checks": {
+    "counts": {
+      "V1": [
+        9,
+        51
+      ],
+      "V2": [
+        9,
+        50
+      ],
+      "V3": [
+        10,
+        58
+      ]
+    },
+    "component_rows": 60,
+    "unique_component_ids": 60,
+    "ui_families": 19,
+    "invalid_binding_edges": [],
+    "unmapped_menu_items": [],
+    "nav_refs": 16,
+    "g13_candidate_cells": 800,
+    "formal_new_routes": 0,
+    "new_approved_edges": 0
+  },
+  "limitations": [
+    "Design keys are temporary crosswalk row keys, never persisted Route IDs; actual repo route registry not inspected",
+    "60 source component rows include historical binding wording; current overlays and normalized UI families take precedence; no actual Figma/Qt execution",
+    "G13 49x16 existing candidate cells plus new 16 candidate cells, not approved final applicability",
+    "V3 NAV original frozen 10/57 plus CR overlay 10/58; no AC rewrite",
+    "V4~V6 exact menu/route/component details unapproved; 27 resource types/9 categories candidates; actual service/API/DI and tests open"
+  ]
+}
