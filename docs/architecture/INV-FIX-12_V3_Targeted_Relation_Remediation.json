@@ -1,0 +1,320 @@
+{
+  "document_id": "INV-FIX-12_V3_Targeted_Relation_Remediation",
+  "version": "R001-REVIEW",
+  "status": "TARGETED_REVIEW_COMPLETE_WITH_SOURCE_LIMITATIONS",
+  "source_blobs": {
+    "predecessor_review": "7b1784ee6a26a5dbcc104d383521c6e244680499",
+    "manifest": "8bc11a8c962221c96881e27867a8532cb6075cf7",
+    "changeset": "a86f40666f08d60f691fd712f56e9b6c8424cb15",
+    "inventory": "064cc648dff61d4d69ab555fc1557d217ae4aea2"
+  },
+  "entries": [
+    {
+      "v3_id": "V3-COM-10",
+      "legacy_id": "CFG-01",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "GROUP_REFERENCE_ONLY",
+      "reason": "일반 설정 CFG-01은 UI 일반 설정 그룹. 분석 프로필 자체 근거 아님; 공통 설정 저장 정책 참고만.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-GSE-001",
+      "legacy_id": "CV-01",
+      "previous_review_relation": "WEAK_MAPPING_REVIEW_REQUIRED",
+      "review_disposition": "WEAK_MAPPING_RECLASSIFIED",
+      "reason": "CV-01은 기벽 조회에 한정. 기존 CSET-001 유형 탐색을 직접 선행 후보로 유지하고 CV-01은 한 가지 시스템 사례로만 참고. 전체 시스템 분류는 GSE 독립 범위.",
+      "candidate_refs": [
+        "CSET-001"
+      ],
+      "sources": [
+        "https://app.notion.com/p/42dc68f5db4c814ab865c9cddf93abd5"
+      ],
+      "individual_original_status": "NOT_REQUIRED_FOR_CONTEXT_RECLASSIFICATION_BUT_EQUIVALENCE_UNPROVEN",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-MTL-015",
+      "legacy_id": "IMP-001",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "GROUP_REFERENCE_ONLY",
+      "reason": "IMP-001~005는 게임 콘텐츠 Drop/보관/편집 복사 그룹. 연구 자료 이관의 직접 선행이 아니라 검사·안전 보존 정책만 참고. AC-G13은 문서 출력 검증 참고.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-BA-011",
+      "legacy_id": "DUN-001",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "GROUP_REFERENCE_ONLY",
+      "reason": "DUN-001~004 개별 매핑 미확정. V2 DUN의 Encounter/Mash/Battle 구성 조회는 데이터 입력 근거, 난이도 계산 자체 아님; MON-004 기존 참조 유지.",
+      "candidate_refs": [
+        "MON-004"
+      ],
+      "sources": [
+        "https://app.notion.com/p/42dc68f5db4c8120a3bccb0609965c3e"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-BA-012",
+      "legacy_id": "CV-01",
+      "previous_review_relation": "WEAK_MAPPING_REVIEW_REQUIRED",
+      "review_disposition": "WEAK_MAPPING_RECLASSIFIED",
+      "reason": "CV-01 기벽은 직접 선행 아님. CV-08 아이템/보급품/사용 조건·획득 경로 및 CUR-005 골동품 상호작용·Loot 등 결과를 입력 후보로 추가. Loot 전체 조회는 V2 CDX-VIEW, 편집은 소유 대분류, 공용 Loot 편집기 보류. 기존 CUR-001 유지.",
+      "candidate_refs": [
+        "CV-08",
+        "CUR-005"
+      ],
+      "sources": [
+        "https://app.notion.com/p/42dc68f5db4c814ab865c9cddf93abd5",
+        "https://app.notion.com/p/42dc68f5db4c816686a6d4af60d0d778"
+      ],
+      "individual_original_status": "NOT_REQUIRED_FOR_CONTEXT_RECLASSIFICATION_BUT_EQUIVALENCE_UNPROVEN",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-AMM-007",
+      "legacy_id": "MINT-005",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "TITLE_PLUS_GROUP_CONTRACT_REVIEW",
+      "reason": "MINT-005 적용 순서 가져오기. 가져온 순서는 외부 설정 근거이며 실제 게임 로드 증거가 아님. MOD-004와 계획/실제 구분 유지.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80",
+        "https://app.notion.com/p/42dc68f5db4c81369085f5a1116449ee"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-AMM-008",
+      "legacy_id": "MINT-009",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "TITLE_PLUS_GROUP_CONTRACT_REVIEW",
+      "reason": "MINT-009 변경점 비교 및 적용 전 검증은 제약 검사 입력/검증 계약. 순서 제약 자체 정의는 AMM-008 및 MB-11 범위.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-AMM-014",
+      "legacy_id": "MINT-007",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "TITLE_PLUS_GROUP_CONTRACT_REVIEW",
+      "reason": "MINT-007 프로필 관리: 생성/복사/비교/활성화/순서/버전/Import·Export. AMM-014는 호환성 분석 확장.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80",
+        "https://app.notion.com/p/42dc68f5db4c8129b965dce77597db5c"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-AMM-014",
+      "legacy_id": "MINT-009",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "TITLE_PLUS_GROUP_CONTRACT_REVIEW",
+      "reason": "MINT-009 비교 및 적용 전 검증: 식별자/버전/누락/순서 검증을 호환성 분석의 공통 계약 후보로 계승; 개별 AC 미확정.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-AMM-015",
+      "legacy_id": "MINT-007",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "TITLE_PLUS_GROUP_CONTRACT_REVIEW",
+      "reason": "MINT-007 프로필 관리 입력 및 저장 계약을 사용; AMM-015 최적화는 별도 후보 제안, 외부 적용 아님.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80",
+        "https://app.notion.com/p/42dc68f5db4c81369085f5a1116449ee"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-AMM-017",
+      "legacy_id": "MINT-004",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "TITLE_PLUS_GROUP_CONTRACT_REVIEW",
+      "reason": "MINT-004 활성화 상태 가져오기: 외부 읽기 방향; 승인된 양방향 동기화 전체와 동일하지 않음.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-AMM-017",
+      "legacy_id": "MINT-005",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "TITLE_PLUS_GROUP_CONTRACT_REVIEW",
+      "reason": "MINT-005 적용 순서 가져오기: 외부 읽기 방향; 실제 게임 인식 확인 별도.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-AMM-017",
+      "legacy_id": "MINT-006",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "TITLE_PLUS_GROUP_CONTRACT_REVIEW",
+      "reason": "MINT-006 설정 내보내기 및 명시 적용: 검증된 인터페이스·백업·별도 승인·재읽기, 보호 대상 중첩 시 RO. 무인 쓰기 허용 아님.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-AMM-018",
+      "legacy_id": "MINT-008",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "TITLE_PLUS_GROUP_CONTRACT_REVIEW",
+      "reason": "MINT-008 설정 백업·복구: 적용 전 백업, 실패 시 복구, 복구 상태 표시. 백업 실패/미지원은 적용 차단.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-AMM-018",
+      "legacy_id": "MINT-009",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "TITLE_PLUS_GROUP_CONTRACT_REVIEW",
+      "reason": "MINT-009 변경점 비교·적용 전 검증: stale preview 및 변경된 현재 설정 재검증, 승인 전 변경 금지.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-PERF-023",
+      "legacy_id": "CFG-01",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "GROUP_REFERENCE_ONLY",
+      "reason": "CFG-01 일반 UI 설정 그룹은 성능 프로필 개별 근거가 아님. 설정 지속성 참고만; PERF-023 신규 상세와 공통 사용자 데이터 이관 계약 독립.",
+      "candidate_refs": [],
+      "sources": [
+        "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-NAV-001",
+      "legacy_id": "FAV-001",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "GROUP_REFERENCE_ONLY",
+      "reason": "FAV-001~003 메뉴/화면/개별 데이터 즐겨찾기 그룹. Route 호환 자체는 COM-X07, FAV는 사용자 참조 보존. 개별 ID 분해 금지.",
+      "candidate_refs": [
+        "COM-X07"
+      ],
+      "sources": [
+        "https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "v3_id": "V3-NAV-013",
+      "legacy_id": "FAV-001",
+      "previous_review_relation": "SOURCE_DETAIL_INSUFFICIENT",
+      "review_disposition": "GROUP_REFERENCE_ONLY",
+      "reason": "FAV-001~003 그룹은 즐겨찾기 보존 대상 참고. FAV-004 공백 유지, W-26 설정 초기화/삭제 금지, COM-X07 경로 계약 계승.",
+      "candidate_refs": [
+        "W-26",
+        "COM-X07"
+      ],
+      "sources": [
+        "https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8"
+      ],
+      "individual_original_status": "INDIVIDUAL_FULL_TEXT_AC_REVISION_NOT_RECOVERED",
+      "equivalence": "NOT_ESTABLISHED",
+      "historical_relation": "PRESERVE",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "checks": {
+    "reviewed": 18,
+    "weak_reclassified": 2,
+    "group_reference_only": 6,
+    "title_plus_group_contract": 10,
+    "individual_equivalence_confirmed": 0,
+    "individual_source_recovery": 0,
+    "rc2_change": false
+  },
+  "perf_guard": {
+    "id": "V3-PERF-018",
+    "source": "게임 프로세스 외부 안전 계측만 조건부. 엔진 수정·주입·런타임 후킹은 V5 범위, 신규 시스템 창작은 V4, 외부 I/O는 V6.",
+    "review_revision": "R002-REVIEW",
+    "commit": "25a37319eb982be352d8d032c465017a08062874",
+    "blob": "5e2909feca25f127c7bacc6ac03699a5cf3fa928"
+  },
+  "remaining": [
+    "16개 개별 원문/AC/Revision 부족 유지; 2개 매핑 정정은 검토 후보이며 기존 RC2 보존.",
+    "82개 기존 이슈 원본 미확보 및 종료 0 유지.",
+    "BL-R01~07 재평가 및 전수 동기화; 실제 시험 NOT_RUN."
+  ]
+}

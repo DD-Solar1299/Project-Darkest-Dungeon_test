@@ -1,0 +1,412 @@
+{
+  "document_id": "CR-V4-CM-001",
+  "decision_id": "V4-CR-CM-APPROVE-20261206",
+  "date_kst": "2026-12-06",
+  "status": "APPROVED_BOUNDED_AMENDMENT",
+  "user_direction": "다음 작업: C01·C02 변경 승인 및 Notion·GitHub 동기화.",
+  "base": {
+    "version": "v1.0",
+    "r001": {
+      "commit": "e30d3aa3274569713a2521044056cb7f5d86404f",
+      "blob": "d17c0ff665539015ca71050b4f289cb85ea30928",
+      "path": "docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json"
+    },
+    "prior_thm_r002": {
+      "commit": "5a0b2a7bd1738f742d06624e5b0e5aacbba83f0b",
+      "blob": "ddefe8413a51c04d23fe8a7409605408eb9c1641",
+      "path": "docs/architecture/INV-V4-CR-THM-001_R002_Change_Set.json"
+    },
+    "master_prior_blob": "2ca6d13cb90727ab9523dd48ebf16d76e0508206",
+    "branch": "docs/plan-01-traceability"
+  },
+  "effective_revision_policy": "Frozen R001 + approved THM R002 overlay + CM R002 overlay on two disjoint STY IDs. Retain existing priorities and D/G roles, source definitions and original AC, all prior references and prior changes. No new formal ID or original edge edits. Related references and scenarios are separate context/conditional mappings; not equivalence or mandatory dependency.",
+  "revisions": [
+    {
+      "change_id": "C01",
+      "id": "V4-STY-002",
+      "previous_revision": "R001",
+      "revision": "R002",
+      "approval": "APPROVED_BOUNDED_SCENE_COMPOSITION",
+      "priority": "P0",
+      "disposition": "D",
+      "baseline_definition": {
+        "title": "사건 및 장면 구성",
+        "input": "사건·장면·참여 인물·설명·참조",
+        "process": "스토리 단위 및 순서 정의, 기존/신규 콘텐츠 후보 구분",
+        "output": "사건·장면 목록과 연결",
+        "original_related_contracts": "THM-003/004, V2 HAM/DUN"
+      },
+      "baseline_ac_id": "V4-STY-AC02",
+      "baseline_ac_condition": "독립 장면 및 연결 관계를 구분하고 누락 참조를 표시한다; 특정 게임 이벤트 구조로 자동 단정하지 않는다.",
+      "baseline_ac_supplement": null,
+      "additional_requirement": "현행 사건/장면 및 콘텐츠 참조 목록에 영상 재생 후보와 회고록 항목 후보를 명시적으로 연계한다. 장면별 목표/발동 계기(보스 처치/퀘스트 완료/시작·중간·종료 등)/영상 참조/회고록 참조·신규 등록 또는 기존 항목 교체 의도/표시명·썸네일·자막·음원·폰트·Localization 연결/후속 장면 및 검증 근거를 구성한다. 계기는 실제 지원 확인된 기존 데이터 규칙만 게임용으로 연결; 미확인은 기획에만 남긴다. 직접 미디어 편집·퀘스트 정의·회고록 정의는 기존 소유 기능으로 전달, 소유 불명 편집 제한. 데이터 모델·메뉴는 Plan.",
+      "additional_acceptance_condition": "AC-CM01: 하나의 장면에서 영상/회고록 항목/보스·퀘스트 참조를 별도로 선택하고 신규 등록·기존 슬롯 교체·참조만 유지·해당 없음·미확인을 구분한다. 필수 참조 누락/ID·출처 불일치/지원 불명 계기 또는 등록 방식은 표시하고 실제 적용·출력 제한을 기존 정책으로 전달한다. 기획 변경만으로 원본/Workspace 데이터가 바뀌지 않으며 기존 R001 AC(독립 장면 및 연결 관계, 누락, 이벤트 구조 단정 금지) 보존.",
+      "related_requirement_reference_candidates": [
+        "V4-THM-008",
+        "V4-THM-009",
+        "V4-DUN-005",
+        "V4-DUN-007",
+        "V4-SYS-002"
+      ],
+      "related_ac_reference_candidates": [
+        "V4-STY-AC02",
+        "V4-COM-AC04",
+        "V4-COM-AC05",
+        "V4-COM-AC08"
+      ],
+      "related_tv_reference_candidates": [
+        "V4-STY-TV01",
+        "V4-STY-TV04",
+        "V4-THM-TV01",
+        "V4-THM-TV02"
+      ],
+      "source_row": "| C01 | V4-STY-002 R001→R002 후보 | P0 유지 / D 유지 | 시네마틱·회고록을 포함하는 장면 구성 | 현행 사건/장면 및 콘텐츠 참조 목록에 영상 재생 후보와 회고록 항목 후보를 명시적으로 연계한다. 장면별 목표/발동 계기(보스 처치/퀘스트 완료/시작·중간·종료 등)/영상 참조/회고록 참조·신규 등록 또는 기존 항목 교체 의도/표시명·썸네일·자막·음원·폰트·Localization 연결/후속 장면 및 검증 근거를 구성한다. 계기는 실제 지원 확인된 기존 데이터 규칙만 게임용으로 연결; 미확인은 기획에만 남긴다. 직접 미디어 편집·퀘스트 정의·회고록 정의는 기존 소유 기능으로 전달, 소유 불명 편집 제한. 데이터 모델·메뉴는 Plan. | AC-CM01: 하나의 장면에서 영상/회고록 항목/보스·퀘스트 참조를 별도로 선택하고 신규 등록·기존 슬롯 교체·참조만 유지·해당 없음·미확인을 구분한다. 필수 참조 누락/ID·출처 불일치/지원 불명 계기 또는 등록 방식은 표시하고 실제 적용·출력 제한을 기존 정책으로 전달한다. 기획 변경만으로 원본/Workspace 데이터가 바뀌지 않으며 기존 R001 AC(독립 장면 및 연결 관계, 누락, 이벤트 구조 단정 금지) 보존. | V4-STY-AC02; V4-THM-008/009 R002; V4-COM-AC04/05/08; V4-DUN-005/007; V4-SYS-002; V4-STY-TV01/04; V4-THM-TV01/02 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "change_id": "C02",
+      "id": "V4-STY-005",
+      "previous_revision": "R001",
+      "revision": "R002",
+      "approval": "APPROVED_RESEARCH_AND_SUPPORT_CLASSIFICATION_ONLY",
+      "priority": "P0",
+      "disposition": "G",
+      "baseline_definition": {
+        "title": "진행 상태 및 재발동 조건 연계",
+        "input": "사건 상태·완료 조건·검증된 상태 표현 기법",
+        "process": "SYS의 상태 모델에 진행 조건을 연결하고 초기/완료/재발동·실패 전환 정의",
+        "output": "서사 상태 매핑과 지속성 검증 목록",
+        "original_related_contracts": "V4-COM-008, SYS-003 후보"
+      },
+      "baseline_ac_id": "V4-STY-AC05",
+      "baseline_ac_condition": "스토리 기획 상태와 실제 게임 상태 구분; 저장·재로드 유지 미확인 시 지속성 보장 금지, 원본 Save 쓰기 금지.",
+      "baseline_ac_supplement": null,
+      "additional_requirement": "SYS의 기존 상태 표현을 소비하여 장면별 최초 재생 조건, 재생 완료/건너뛰기/실패 결과, 회고록 잠김·해금, 재감상 가능 조건·반복 여부, 마을 복귀/저장·재로드/재도전 조건을 독립적인 기획 상태와 실제 관측 결과로 연결한다. 보스 처치와 퀘스트 완료를 동치로 보지 않으며 실제 순서/지속성/반복 정책은 기술 근거에 따라 판정한다. 새로운 Save 변수·런타임 상태 구현은 제외. 신규 등록·임의 트리거/재감상 기능은 지원 불명 또는 엔진 의존 분류 유지.",
+      "additional_acceptance_condition": "AC-CM02: 정상 완료·보스 처치 후 실패/철수·재도전·건너뛰기·해금 전후·게임 재시작 fixture에서 최초 재생/해금/재감상/지속 여부의 기대와 실제를 각각 기록하고 비교 가능하다. 기획 상태, 정적 근거, 실제 게임 관측 및 미실행을 구분하고 지원 불명/불일치 상태를 PASS로 표시하지 않는다. 해금과 재생의 순서를 추정 확정하지 않으며 Save RO·기존 안전 초안/실제 적용/출력 구분 유지. 기존 R001 AC 보존.",
+      "related_requirement_reference_candidates": [
+        "V4-SYS-003",
+        "V4-SYS-010",
+        "V4-SYS-011",
+        "V4-DUN-005",
+        "V4-DUN-006",
+        "V4-DUN-007"
+      ],
+      "related_ac_reference_candidates": [
+        "V4-STY-AC05",
+        "V4-COM-AC07",
+        "V4-COM-AC08"
+      ],
+      "related_tv_reference_candidates": [
+        "V4-STY-TV01",
+        "V4-STY-TV02",
+        "V4-STY-TV05",
+        "V4-SYS-TV01",
+        "V4-DUN-TV01",
+        "V4-DUN-TV04"
+      ],
+      "source_row": "| C02 | V4-STY-005 R001→R002 후보 | P0 유지 / G 유지 | 최초 재생·회고록 해금·재감상 상태 연결 | SYS의 기존 상태 표현을 소비하여 장면별 최초 재생 조건, 재생 완료/건너뛰기/실패 결과, 회고록 잠김·해금, 재감상 가능 조건·반복 여부, 마을 복귀/저장·재로드/재도전 조건을 독립적인 기획 상태와 실제 관측 결과로 연결한다. 보스 처치와 퀘스트 완료를 동치로 보지 않으며 실제 순서/지속성/반복 정책은 기술 근거에 따라 판정한다. 새로운 Save 변수·런타임 상태 구현은 제외. 신규 등록·임의 트리거/재감상 기능은 지원 불명 또는 엔진 의존 분류 유지. | AC-CM02: 정상 완료·보스 처치 후 실패/철수·재도전·건너뛰기·해금 전후·게임 재시작 fixture에서 최초 재생/해금/재감상/지속 여부의 기대와 실제를 각각 기록하고 비교 가능하다. 기획 상태, 정적 근거, 실제 게임 관측 및 미실행을 구분하고 지원 불명/불일치 상태를 PASS로 표시하지 않는다. 해금과 재생의 순서를 추정 확정하지 않으며 Save RO·기존 안전 초안/실제 적용/출력 구분 유지. 기존 R001 AC 보존. | V4-STY-AC05; V4-SYS-003/010/011; V4-DUN-005/006/007; V4-COM-AC07/08; V4-STY-TV01/02/05; V4-SYS-TV01; V4-DUN-TV01/04 |",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "recommendation_dispositions": [
+    {
+      "id": "CM-01",
+      "source_row": "| CM-01 | 재사용 / Plan·Verify | CV-11 (개별 원문 미확보, V2 CDX 그룹 범위 확인), V4-THM-008 R001+R002, V4-COM-004/005, V2 RESP/MC | 영상 미리보기/형식 검사/사용자 제공 미디어 참조·교체/신규 등록 후보와 썸네일·폰트·자막·음원 연결은 기존 Resource/Localization/Validation/Creator의 지원 형식으로 제한. 별도 편집기/새 REQ 없음. 도구 재생과 게임 재생 독립, 영상 명시 포함은 Plan 상세화. | CM-E2E-01; CT01/03 |"
+    },
+    {
+      "id": "CM-02",
+      "source_row": "| CM-02 | 확장 + 기존 조건 재사용 | V4-STY-002/003, DUN-005/007, SYS-002, COM-008 | 장면과 시네마틱·회고록 연결을 STY-002의 명시적 구성 대상으로 보완. 보스 처치/퀘스트 완료/복귀를 구분. 인트로/중간/엔딩은 지원되는 발동 계기 확인 시만 연결. 순서·분기·실패 경로 기존 SYS/STY/DUN 계약 재사용. | C01; CM-E2E-02; CT02 |"
+    },
+    {
+      "id": "CM-03",
+      "source_row": "| CM-03 | 확장 + 기존 미디어 편집 재사용 | V4-STY-002/005, THM-008 R002, V2 HAM/CDX/RESP | 시네마틱과 회고록 항목을 각각의 후보 참조로 구성하며 신규 항목 등록과 기존 슬롯 교체를 분리. 영상 ID/표시명/썸네일/Localization/해금 참조·재감상 경로를 명시, 기존 담당 편집 연결. 신규 슬롯/등록 능력 미확인. | C01/02; CM-E2E-03; CT01/04 |"
+    },
+    {
+      "id": "CM-04",
+      "source_row": "| CM-04 | 확장 / 기술 의존 | V4-STY-005 (G), SYS-003/010/011, DUN-006, COM-008 | 최초 재생·재생 완료·해금·재감상·저장/재로드 상태의 독립적 관측 및 조건 연결을 STY-005에 명시. 서로의 자동 전이/실제 순서/저장 필드 추정 금지. 건너뛰기·실패·철수·재도전 조건 연구. | C02; CM-E2E-02/03/04; CT02/04/05 |"
+    },
+    {
+      "id": "CM-05",
+      "source_row": "| CM-05 | 재사용 / Plan·Verify | V4-THM-009/011 R002, THM-012, COM-005/007/008, V3-MA-002/005/008, DRE-008/009, AMM-004/007/014/016, GSE/MTL | 퀘스트/회고록/영상 ID·경로·전역 폰트·로드 충돌은 기존 Diff/Relation/AMM과 환경/Revision 검수, 승인 Workspace/Export 재사용. 실제 충돌/등록 규칙을 구체 fixture로 검증, 원본 직접 교체 금지. | CM-E2E-05/06; CT06/07 |"
+    }
+  ],
+  "e2e": [
+    {
+      "id": "CM-E2E-01",
+      "condition": "지원/손상/누락/미지원 영상·참조·썸네일·자막/글리프/음원 검사, 도구 미리보기와 게임 재생 결과 독립. 해상도/코덱은 확인된 조건만.",
+      "existing_ac_reference_candidates": [
+        "V4-THM-AC08",
+        "V4-COM-AC05",
+        "V4-COM-AC08"
+      ],
+      "scenario_refs": [
+        "CT01",
+        "CT03"
+      ],
+      "source_row": "| CM-E2E-01 | 재사용/시험 구체화 | 지원/손상/누락/미지원 영상·참조·썸네일·자막/글리프/음원 검사, 도구 미리보기와 게임 재생 결과 독립. 해상도/코덱은 확인된 조건만. | CV-11 그룹, V4-THM-AC08 R002, COM-AC05/08 | CT01/03 |",
+      "execution": "NOT_RUN",
+      "note": "CV-11 is a historical group/context reference, not an individually verified definition."
+    },
+    {
+      "id": "CM-E2E-02",
+      "condition": "보스 처치만/퀘스트 완료/복귀/실패·철수·재도전/중복 조건의 실제 최초 재생 및 해금 시점 독립 관측. 조건 불충족 시 기대하지 않은 재생/해금 없음(확인된 규칙 기준).",
+      "existing_ac_reference_candidates": [
+        "V4-STY-AC02",
+        "V4-STY-AC03",
+        "V4-STY-AC05",
+        "V4-DUN-AC05",
+        "V4-DUN-AC07",
+        "V4-SYS-AC02"
+      ],
+      "scenario_refs": [
+        "CT02",
+        "CT04"
+      ],
+      "source_row": "| CM-E2E-02 | C01/02 | 보스 처치만/퀘스트 완료/복귀/실패·철수·재도전/중복 조건의 실제 최초 재생 및 해금 시점 독립 관측. 조건 불충족 시 기대하지 않은 재생/해금 없음(확인된 규칙 기준). | V4-STY-AC02/03/05, DUN-AC05/07, SYS-AC02 | CT02/04 |",
+      "execution": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "id": "CM-E2E-03",
+      "condition": "신규 항목 등록과 기존 항목 교체 별도 검증, 해금 전후 표시·썸네일·표시명·자막·재감상·반복 재생, 기존 회고록 보존. 지원 불명 신규 항목은 게임용 출력 제한.",
+      "existing_ac_reference_candidates": [
+        "V4-STY-AC02",
+        "V4-STY-AC05",
+        "V4-THM-AC08",
+        "V4-THM-AC09",
+        "V4-COM-AC08"
+      ],
+      "scenario_refs": [
+        "CT01",
+        "CT03",
+        "CT04"
+      ],
+      "source_row": "| CM-E2E-03 | C01/02 | 신규 항목 등록과 기존 항목 교체 별도 검증, 해금 전후 표시·썸네일·표시명·자막·재감상·반복 재생, 기존 회고록 보존. 지원 불명 신규 항목은 게임용 출력 제한. | V4-STY-AC02/05, THM-AC08/09 R002, COM-AC08 | CT01/03/04 |",
+      "execution": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "id": "CM-E2E-04",
+      "condition": "신규/기존 격리 캠페인의 마을 복귀·저장·재시작 후 해금/재감상 결과 독립 관측; 원본 Save 직접 수정 금지.",
+      "existing_ac_reference_candidates": [
+        "V4-STY-AC05",
+        "V4-DUN-AC06",
+        "V4-SYS-AC03"
+      ],
+      "scenario_refs": [
+        "CT05"
+      ],
+      "source_row": "| CM-E2E-04 | C02 | 신규/기존 격리 캠페인의 마을 복귀·저장·재시작 후 해금/재감상 결과 독립 관측; 원본 Save 직접 수정 금지. | V4-STY-AC05, DUN-AC06, SYS-AC03 | CT05 |",
+      "execution": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "id": "CM-E2E-05",
+      "condition": "두 모드의 동일 퀘스트/회고록/영상 ID·경로·공용 폰트 충돌 및 서로 다른 로드 순서, 실제 결과/미확인 구분. 스캔 실패=삭제 아님.",
+      "existing_ac_reference_candidates": [
+        "V4-THM-AC09",
+        "V4-THM-AC11",
+        "V3-MA-AC02",
+        "V3-AMM-AC04",
+        "V3-AMM-AC07"
+      ],
+      "scenario_refs": [
+        "CT06"
+      ],
+      "source_row": "| CM-E2E-05 | 재사용/시험 구체화 | 두 모드의 동일 퀘스트/회고록/영상 ID·경로·공용 폰트 충돌 및 서로 다른 로드 순서, 실제 결과/미확인 구분. 스캔 실패=삭제 아님. | V4-THM-AC09/11 R002, V3-MA-AC02, V3-AMM-AC04/07 | CT06 |",
+      "execution": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "id": "CM-E2E-06",
+      "condition": "권리 확인된 리소스·검증된 등록 방식에 한해 승인 범위만 Workspace·별도 Export, Manifest/재탐색/게임 인식 분리; 원본/정상본 보호 및 필수 오류 차단.",
+      "existing_ac_reference_candidates": [
+        "V4-COM-AC04",
+        "V4-COM-AC05",
+        "V4-COM-AC07",
+        "V4-COM-AC08",
+        "V4-THM-AC12",
+        "V4-NAV-AC04"
+      ],
+      "scenario_refs": [
+        "CT07"
+      ],
+      "source_row": "| CM-E2E-06 | 재사용/시험 구체화 | 권리 확인된 리소스·검증된 등록 방식에 한해 승인 범위만 Workspace·별도 Export, Manifest/재탐색/게임 인식 분리; 원본/정상본 보호 및 필수 오류 차단. | V4-COM-AC04/05/07/08, THM-AC12, NAV-AC04 | CT07 |",
+      "execution": "NOT_RUN",
+      "note": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "CT01",
+      "topic": "정적 등록·파일 형식 및 재생",
+      "condition": "원본 및 BM12의 정의/미디어 파일 인벤토리·해시·실제 키·경로, 신규 ID/기존 슬롯 교체/누락/중복, 영상 컨테이너·코덱·해상도·프레임레이트·오디오 트랙·길이의 확인값; 손상/미지원 및 도구 미리보기/게임 재생 독립. 1920x1080은 제작자 사례이지 전체 지원 상한 아님.",
+      "original_reference": "V4-THM-TV01/02; V4-STY-TV04; COM-AC05/08; CM-E2E-01/03",
+      "method": "정적 및 게임 별도",
+      "existing_tv_reference_candidates": [
+        "V4-THM-TV01",
+        "V4-THM-TV02",
+        "V4-STY-TV04"
+      ],
+      "existing_ac_reference_candidates": [
+        "V4-COM-AC05",
+        "V4-COM-AC08"
+      ],
+      "existing_requirement_reference_candidates": [],
+      "source_row": "| CT01 | 정적 등록·파일 형식 및 재생 | 원본 및 BM12의 정의/미디어 파일 인벤토리·해시·실제 키·경로, 신규 ID/기존 슬롯 교체/누락/중복, 영상 컨테이너·코덱·해상도·프레임레이트·오디오 트랙·길이의 확인값; 손상/미지원 및 도구 미리보기/게임 재생 독립. 1920x1080은 제작자 사례이지 전체 지원 상한 아님. | V4-THM-TV01/02; V4-STY-TV04; COM-AC05/08; CM-E2E-01/03 | 정적 및 게임 별도 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CT02",
+      "topic": "발동 계기·순서",
+      "condition": "보스 처치 후 미완료/정상 퀘스트 완료/마을 복귀/패배·철수·재도전 및 가능한 인트로·중간·엔딩 후보, 중복 조건/다중 영상. 이벤트별 시간/발동 근거 및 첫 재생·해금 관측 독립; 실제 지원 근거 없는 조건은 기획 유지.",
+      "original_reference": "V4-STY-TV01/04/05; V4-DUN-TV01/03; CM-E2E-02",
+      "method": "실게임",
+      "existing_tv_reference_candidates": [
+        "V4-STY-TV01",
+        "V4-STY-TV04",
+        "V4-STY-TV05",
+        "V4-DUN-TV01",
+        "V4-DUN-TV03"
+      ],
+      "existing_ac_reference_candidates": [],
+      "existing_requirement_reference_candidates": [],
+      "source_row": "| CT02 | 발동 계기·순서 | 보스 처치 후 미완료/정상 퀘스트 완료/마을 복귀/패배·철수·재도전 및 가능한 인트로·중간·엔딩 후보, 중복 조건/다중 영상. 이벤트별 시간/발동 근거 및 첫 재생·해금 관측 독립; 실제 지원 근거 없는 조건은 기획 유지. | V4-STY-TV01/04/05; V4-DUN-TV01/03; CM-E2E-02 | 실게임 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CT03",
+      "topic": "썸네일·자막·폰트·음원·Localization",
+      "condition": "영상 내장 자막/별도 자막 데이터/Localization ID의 실제 방식 확인, 한국어 포함 지원 언어, 보호 토큰/글리프·가독성·동기화·대체 음원/트랙 지원 검증, 전역 폰트 영향(다른 UI). 제작자 설명만으로 자막 방식/형식 확정 금지.",
+      "original_reference": "V4-THM-TV02/03/05; V4-STY-TV04; RISK-LOC2; CM-E2E-01/03",
+      "method": "정적·게임 표시/재생",
+      "existing_tv_reference_candidates": [
+        "V4-THM-TV02",
+        "V4-THM-TV03",
+        "V4-THM-TV05",
+        "V4-STY-TV04"
+      ],
+      "existing_ac_reference_candidates": [],
+      "existing_requirement_reference_candidates": [],
+      "source_row": "| CT03 | 썸네일·자막·폰트·음원·Localization | 영상 내장 자막/별도 자막 데이터/Localization ID의 실제 방식 확인, 한국어 포함 지원 언어, 보호 토큰/글리프·가독성·동기화·대체 음원/트랙 지원 검증, 전역 폰트 영향(다른 UI). 제작자 설명만으로 자막 방식/형식 확정 금지. | V4-THM-TV02/03/05; V4-STY-TV04; RISK-LOC2; CM-E2E-01/03 | 정적·게임 표시/재생 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CT04",
+      "topic": "회고록 신규/교체·해금·재감상",
+      "condition": "정상 BM12와 제작자 테스트용 cheat 정의는 별도 fixture. 실제 항목 ID/종류/정렬·슬롯 제한·잠김 표시·썸네일·재생 참조, 해금/최초 재생/건너뛰기/반복 재생·기존 항목 보존 비교. 테스트용 강제 공개를 정상 해금의 증거로 사용 금지.",
+      "original_reference": "V4-STY-TV01/02/04; V4-DUN-TV01; V4-THM-TV01; CM-E2E-02/03",
+      "method": "정적 및 실게임",
+      "existing_tv_reference_candidates": [
+        "V4-STY-TV01",
+        "V4-STY-TV02",
+        "V4-STY-TV04",
+        "V4-DUN-TV01",
+        "V4-THM-TV01"
+      ],
+      "existing_ac_reference_candidates": [],
+      "existing_requirement_reference_candidates": [],
+      "source_row": "| CT04 | 회고록 신규/교체·해금·재감상 | 정상 BM12와 제작자 테스트용 cheat 정의는 별도 fixture. 실제 항목 ID/종류/정렬·슬롯 제한·잠김 표시·썸네일·재생 참조, 해금/최초 재생/건너뛰기/반복 재생·기존 항목 보존 비교. 테스트용 강제 공개를 정상 해금의 증거로 사용 금지. | V4-STY-TV01/02/04; V4-DUN-TV01; V4-THM-TV01; CM-E2E-02/03 | 정적 및 실게임 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CT05",
+      "topic": "캠페인 상태 지속",
+      "condition": "신규 및 기존 격리 캠페인(시험용), 성공/실패/재진입/마을 복귀/정상 저장·재시작, 해금 전후와 재감상 관측, 필요한 경우 읽기 전용 Save 파싱/상태 비교. 사용자 Save 또는 직접 상태 패치 없음.",
+      "original_reference": "V4-STY-TV02; V4-SYS-TV01; V4-DUN-TV04; RISK-SAVE; CM-E2E-04",
+      "method": "실게임/읽기 전용",
+      "existing_tv_reference_candidates": [
+        "V4-STY-TV02",
+        "V4-SYS-TV01",
+        "V4-DUN-TV04"
+      ],
+      "existing_ac_reference_candidates": [],
+      "existing_requirement_reference_candidates": [],
+      "source_row": "| CT05 | 캠페인 상태 지속 | 신규 및 기존 격리 캠페인(시험용), 성공/실패/재진입/마을 복귀/정상 저장·재시작, 해금 전후와 재감상 관측, 필요한 경우 읽기 전용 Save 파싱/상태 비교. 사용자 Save 또는 직접 상태 패치 없음. | V4-STY-TV02; V4-SYS-TV01; V4-DUN-TV04; RISK-SAVE; CM-E2E-04 | 실게임/읽기 전용 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CT06",
+      "topic": "로드·충돌·전역 자원",
+      "condition": "원본+DLC+BM12 및 두 모드 fixture, 동일 퀘스트/회고록 ID·영상 경로·폰트 변경, normal/lore/cheat 분리, Discovery/Configured/Game/Effective 구분, 파일 통째 대체/레코드 병합/Override 규칙의 증거, 기존 영상/회고록 및 다른 UI 회귀. 권리/실제 로드 미확인 독립.",
+      "original_reference": "V4-THM-TV02/04; V4-DUN-TV06; V3-AMM-004/007/016; V3-MA-002; RISK-LOADORDER; CM-E2E-05",
+      "method": "정적 및 실게임",
+      "existing_tv_reference_candidates": [
+        "V4-THM-TV02",
+        "V4-THM-TV04",
+        "V4-DUN-TV06"
+      ],
+      "existing_ac_reference_candidates": [],
+      "existing_requirement_reference_candidates": [
+        "V3-AMM-004",
+        "V3-AMM-007",
+        "V3-AMM-016",
+        "V3-MA-002"
+      ],
+      "source_row": "| CT06 | 로드·충돌·전역 자원 | 원본+DLC+BM12 및 두 모드 fixture, 동일 퀘스트/회고록 ID·영상 경로·폰트 변경, normal/lore/cheat 분리, Discovery/Configured/Game/Effective 구분, 파일 통째 대체/레코드 병합/Override 규칙의 증거, 기존 영상/회고록 및 다른 UI 회귀. 권리/실제 로드 미확인 독립. | V4-THM-TV02/04; V4-DUN-TV06; V3-AMM-004/007/016; V3-MA-002; RISK-LOADORDER; CM-E2E-05 | 정적 및 실게임 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "CT07",
+      "topic": "안전 저장·권리·패키징",
+      "condition": "권리 있는 사용자 리소스, 필수 참조/등록/출력 규칙, 승인 범위 및 revision, 실패/복구/정상본 보호, 원본/Save 전후 해시, Custom Mod Manifest·재탐색·게임 인식·실제 재생 독립. 제작자 원본 fonts 교체 지침은 분석 근거만; 일반 모드 출력으로 지원 불명 시 차단.",
+      "original_reference": "V4-THM-TV04/05; V4-SYS-TV06; V4-DUN-TV06; RISK-WRITE/PACKAGE/RIGHTS; CM-E2E-06",
+      "method": "기존 출력 시험 재사용",
+      "existing_tv_reference_candidates": [
+        "V4-THM-TV04",
+        "V4-THM-TV05",
+        "V4-SYS-TV06",
+        "V4-DUN-TV06"
+      ],
+      "existing_ac_reference_candidates": [],
+      "existing_requirement_reference_candidates": [],
+      "source_row": "| CT07 | 안전 저장·권리·패키징 | 권리 있는 사용자 리소스, 필수 참조/등록/출력 규칙, 승인 범위 및 revision, 실패/복구/정상본 보호, 원본/Save 전후 해시, Custom Mod Manifest·재탐색·게임 인식·실제 재생 독립. 제작자 원본 fonts 교체 지침은 분석 근거만; 일반 모드 출력으로 지원 불명 시 차단. | V4-THM-TV04/05; V4-SYS-TV06; V4-DUN-TV06; RISK-WRITE/PACKAGE/RIGHTS; CM-E2E-06 | 기존 출력 시험 재사용 |",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "benchmark": {
+    "id": "BM12",
+    "name": "Lore Video",
+    "source_url": "https://www.nexusmods.com/darkestdungeon/mods/997",
+    "evidence": "PUBLIC_DESCRIPTION_ONLY",
+    "actual_package": "NOT_ACQUIRED",
+    "execution": "NOT_RUN",
+    "analysis_targets": [
+      {
+        "source_row": "| quest | campaign/quest/quest.plot\\_quests.json | Nexus 설명 + SteamDB 경로 목록 | 실제 plot quest ID·완료 판정·영상 참조·정의 병합/대체 여부; 보스 처치와 완료 동일시 금지. |"
+      },
+      {
+        "source_row": "| memoir | campaign/town/buildings/statue/statue\\_media\\_info.json | Nexus 설명 + SteamDB 경로 목록 | 회고록 항목·해금 표현·미디어/썸네일·기존 항목과 신규 등록 구분. normal/cheat/lore 버전 비교. |"
+      },
+      {
+        "source_row": "| font | fonts/fonts.darkest (BM12 설명상 subtitle/fonts.darkest 후보) | Nexus 설명 + SteamDB 원본 경로 | 폰트 정의/실제 자막 연결 방식, 범위·다른 UI 영향. 원본 직접 교체 금지. |"
+      },
+      {
+        "source_row": "| media | 영상·썸네일·자막·음원·Localization 및 관련 리소스 | Nexus 설명 + SteamDB statue 이미지 목록 | 실제 경로·확장자·코덱·파일 메타·ID 참조·권리·지원 여부. 자막/음원 구현 형태 미확인, 추정 필드 생성 금지. |"
+      }
+    ]
+  },
+  "counts": {
+    "req": 96,
+    "ac": 96,
+    "tv": 40,
+    "revised_req": 2,
+    "revised_ac": 2,
+    "cumulative_revised_req": 8,
+    "cumulative_revised_ac": 8,
+    "new_formal_ids": 0,
+    "scenarios": 7,
+    "e2e": 6,
+    "reference_occurrences_checked": 89,
+    "unique_references_checked": 48,
+    "invalid": 0,
+    "prior_overlay_overlap": 0
+  },
+  "guards": [
+    "C01 scene references and verified existing format only; C02 G research/planning and actual support classification only; actual engine support, new slot or registration, trigger, unlock, repeat, persistence and game output not guaranteed.",
+    "No new video engine, independent editor/encoder, new runtime/Save variables or direct Save changes. V5 engine dependencies and V6 external runtime excluded.",
+    "Original four sources/Save RO, WorkspaceService only, separate explicit Export, SAVE_BLOCK/EXPORT_BLOCK, independent permissions, rights and technical risks OPEN, tests NOT_RUN.",
+    "V1–V3 unchanged; V1 first; V4 Plan/implementation separate. No game data or code changes. CV-11 original individual scope not verified; historical group references remain context."
+  ],
+  "source_notion": "https://app.notion.com/p/42ec68f5db4c81519ebbd2093daad672"
+}

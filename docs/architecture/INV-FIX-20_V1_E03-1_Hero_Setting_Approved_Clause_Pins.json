@@ -1,0 +1,610 @@
+{
+  "document_id": "INV-FIX-20_V1_E03-1_Hero_Setting_Approved_Clause_Pins",
+  "date_kst": "2026-12-06",
+  "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+  "source_page": "https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc",
+  "source_version": "v1.0",
+  "source_status": "Confirmed",
+  "approval_summary": "SET-01\\~10 Clarify 완료; SET-01/02 직접 승인, SET-03\\~10 위임 결정. 기술 검증 및 Plan 후속.",
+  "approval_and_overlays": [
+    "HSET-009 및 HD-U01/U02 사용자 등록 만화/관계 관리에서 A11/I11 앱 전용 저장 계약 사용 승인. P02→A11 독립 요청, 실제 게임 대사·일지·파티/콘텐츠 편집은 기존 A13 Workspace 등 해당 계약 유지. 앱 만화/관계 저장은 A13 commit/모드 생성 registry 자동 등록/Custom Mod 출력 대상 아님. 내부 저장/정확 Hero 매칭, 공식 원본 불변, 자동 관계 생성 금지. 상세 UI/API/형식/권한/삭제 복구는 07-08, A1 안전 실증 별도.",
+    "사용자 승인 원문: “A안 승인. HD-U01/U02의 A11/I11 제한 책임 확장을 기존 문서에 반영하고 다음 작업 진행해.” <mention url=\"https://app.notion.com/p/42ec68f5db4c8182b30bc3cbf1b9e25d\">PLAN-07 — 영웅 상세 설계 작업 계획</mention> 결정 기록. 제품 AC/TV NOT\\_RUN, 7 위험 OPEN, 기존 ID·버전·승인 이력 보존. 실제 쓰기/실행 승인 아님.",
+    "현행 단일 기준 문서. 기존 영웅 수정 및 신규 영웅 제작을 위한 요구사항. SET-01/02 사용자 개별 승인, SET-03\\~10 사용자 위임에 따른 권장안 채택. Confirmed는 요구사항 결정 상태이며 구현/게임 검증 완료가 아니다.<br />원본: <mention url=\"https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24\">REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0</mention><br />공통: <mention url=\"https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049\">REQ-HERO-001 — 영웅 공통 요구사항 — v1.1</mention>",
+    "HSET-001\\~014 전부 승인. 영웅 설정은 영웅 데이터/리소스 편집, 영웅 단위 검증 및 제작용 기본 메타데이터. 영웅 스킨은 동일 영웅의 팔레트/슬롯/Spine/FX 병합. 모드 생성은 복수 모드/영웅 통합, 의존성/충돌 및 최종 메타데이터 구성. 모드 내보내기는 최종 검증 및 Custom Mod 출력. 영웅 설정은 직접 패키징하지 않는다. 영웅 구성의 가상 변경과 실제 Workspace 편집 구분. 도감은 조회, 설정은 편집·번역·구성.",
+    "NEW-001\\~014 구성 체크리스트: ID, 폴더, 기본 정보, 능력치, 전투, 야영, 장비, Art, 스킨, 애니메이션, Localization, 메타데이터, 가이드, Validation. 중복 요구 ID로 관리하지 않는다. 실제 필수 여부·기본값·파일 구조는 기술 검증.",
+    "2026-12-03 KST: 기존 영웅 설정 문서의 승인 사항 및 위임 결정을 통합하여 SDD 단일 기준으로 이관. 기존 문서는 이력 보존. SET-01/02 직접 승인, SET-03\\~10 위임 결정. 기술 검증 미완료. 기존 HERO/HERO-VIS 공통 추적 매핑은 공통 문서 유지; HERO-VIS 개별 원본 매핑 미확인.",
+    "RES-01/02/03: 공용 Effect/Buff는 v1 지원 공통 편집기 재사용, 도감 설정 강제 이동 금지. 미지원 이슈는 문맥 유지 및 안내. HSET-001 실제 모드 메타데이터 편집은 Workspace에서만; Build HB-U01/U02 사용자 역할군/태그 관리는 가상 구성/프로그램 데이터로 분리. 세부 필드 및 저장 계약은 Plan.<br />기존 원문 및 승인 이력 보존. 구현/검증 완료 아님.",
+    "| AC-REM-GAP-007 | Edit에서는 경계·Hover 발동 영역을 표시하고 설명 팝업이 편집 입력을 가로막지 않게 한다. Preview에서는 편집 보조 표시를 제거하고 변수·Hover·지원 클릭 동작을 확인한다. | Preview 입력이 편집 값을 변경하지 않음; 게임 미지원 이벤트는 지원한다고 표시하지 않음 |",
+    "| AC-REM-GAP-008 | 편집기 그룹과 실제 DD1 파일 계층·좌표·속성·변수·이벤트 매핑을 별도로 관리하고 지원 필드만 출력한다. | 내부 그룹을 게임 계층으로 가정하지 않음. 매핑 미확인 필수 속성은 출력 차단 |",
+    "| AC-REM-GAP-011 | 공용 UI와 영웅별 UI의 대상·변경 출처·적용 범위·충돌 근거를 표시하고 영웅 전용 변경과 공용 변경의 영향을 구분한다. | 동일 파일명만으로 실제 적용 충돌을 확정하지 않음. 지원 범위 미확인 필수 규칙은 출력 차단 |",
+    "| AC-REM-GAP-012 | Isolation, 이름·ID·유형 검색 및 문자/이미지/변수/Tooltip 유형 필터를 제공하고 결과 변경 후 유효 선택을 유지한다. | 일치 없음과 탐색 실패를 구분. 숨겨진 요소에 편집 입력을 오적용하지 않음 |",
+    "| AC-REM-GAP-015 | 프로그램별 소스 버전·호환성·자체 라이선스와 제3자 고지를 확인한 뒤 재사용 범위를 결정한다. Save 파서의 필드별 추출·누락·개체 식별은 별도 검증한다. | 제3자 고지 존재를 자체 코드 사용 허가로 추론하지 않음. 코드 이관·배포 전 RIGHTS 게이트, Save 기능 수락 전 SAVE 게이트 |"
+  ],
+  "pins": [
+    {
+      "id": "HSET-001",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/2"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-002",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/3"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-003",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/4"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-004",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/5"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-005",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/6"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-006",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/7"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-007",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/8"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P1"
+    },
+    {
+      "id": "HSET-008",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/9"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P1"
+    },
+    {
+      "id": "HSET-009",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/10"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P1"
+    },
+    {
+      "id": "HSET-010",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/11"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P1"
+    },
+    {
+      "id": "HSET-011",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/12"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-012",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/13"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-013",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/14"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-014",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/15"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "P1"
+    },
+    {
+      "id": "SET-02-01",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/25"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "SOURCE_GROUP_POLICY_RETAINED"
+    },
+    {
+      "id": "SET-02-02",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/26"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "SOURCE_GROUP_POLICY_RETAINED"
+    },
+    {
+      "id": "SET-02-03",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/27"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "SOURCE_GROUP_POLICY_RETAINED"
+    },
+    {
+      "id": "SET-02-04",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/28"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "SOURCE_GROUP_POLICY_RETAINED"
+    },
+    {
+      "id": "SET-02-05",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/29"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "SOURCE_GROUP_POLICY_RETAINED"
+    },
+    {
+      "id": "SET-02-06",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/30"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "SOURCE_GROUP_POLICY_RETAINED"
+    },
+    {
+      "id": "SET-02-07",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/31"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "SOURCE_GROUP_POLICY_RETAINED"
+    },
+    {
+      "id": "SET-02-08",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/32"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "SOURCE_GROUP_POLICY_RETAINED"
+    },
+    {
+      "id": "SET-02-09",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/33"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "SOURCE_GROUP_POLICY_RETAINED"
+    },
+    {
+      "id": "SET-02-10",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/34"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "priority": "SOURCE_GROUP_POLICY_RETAINED"
+    }
+  ],
+  "tracking_contracts": [
+    {
+      "id": "HSET-CORE-001",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/16"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "TRACKING_CONTRACT_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-CORE-002",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/17"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "TRACKING_CONTRACT_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-CORE-003",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/18"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "TRACKING_CONTRACT_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "priority": "P0/P1"
+    },
+    {
+      "id": "HSET-CORE-004",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/19"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "TRACKING_CONTRACT_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "priority": "P1"
+    },
+    {
+      "id": "HSET-CORE-005",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/20"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "TRACKING_CONTRACT_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "priority": "P1"
+    },
+    {
+      "id": "HSET-CORE-006",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/21"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "TRACKING_CONTRACT_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "priority": "P0"
+    },
+    {
+      "id": "HSET-CORE-007",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/22"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "TRACKING_CONTRACT_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "priority": "P1"
+    },
+    {
+      "id": "HSET-CORE-008",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/23"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "TRACKING_CONTRACT_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "priority": "P1"
+    },
+    {
+      "id": "HSET-CORE-009",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/24"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "TRACKING_CONTRACT_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "priority": "P0"
+    }
+  ],
+  "approved_group_decisions": [
+    {
+      "id": "SET-03",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/35"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "APPROVED_GROUP_DECISION_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "decision_text": "### SET-03 — 추가 콘텐츠\n\nHSET-007\\~011 및 HSET-014 관련 콘텐츠를 선택 옵션으로 제공. 기본 필수와 선택 구분, 미선택 빈 파일 임의 생성 금지. 추가/제거 시 의존성·참조 검사. 독립 콘텐츠 편집기는 공통 도구 호출. 마을 이벤트(영입/전용)와 특수 이벤트(야영/전투/던전)를 별도 유형으로 유지하고 이름·설명·조건·진행·결과·보상 및 관련 몬스터/인카운터/일지/효과를 실제 근거로 구성. 특수 스킬/메커니즘과 이벤트 구분.\n"
+    },
+    {
+      "id": "SET-04",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/36"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "APPROVED_GROUP_DECISION_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "decision_text": "### SET-04 — 중복 및 충돌\n\n단일/복수/조건부 복수/미확인 분류. ID·필드·언어·경로·팔레트·공용 Spine/FX·참조 검사. 위치·출처·원본/변경값·영향·해결 선택지 표시. 지원되는 유지/교체/ID 변경/병합/제외 후 참조 재검증. 자동 덮어쓰기 금지. 오류 및 필수 규칙 미확인 시 전달 차단, 비차단 경고 사용자 확인. 모드 간 충돌은 모드 생성, 스킨 병합은 영웅 스킨 담당.\n"
+    },
+    {
+      "id": "SET-05",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/37"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "APPROVED_GROUP_DECISION_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "decision_text": "### SET-05 — 의존성\n\n원본 읽기 전용 참조/Workspace 복사/Import/외부 모드 구분. 소스·경로·ID·필요 여부·존재/호환성·관계 기록. 지원되는 참조만 유지, 수정은 복사. 누락·순환·경로 이탈·파일 충돌 검사, 독립 출력 가능 여부와 필요 모드 표시. 재배포 권한 불명확 리소스 자동 포함 금지.\n"
+    },
+    {
+      "id": "SET-06",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/38"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "APPROVED_GROUP_DECISION_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "decision_text": "### SET-06 — 제작 가이드\n\n필드 의미·게임 동작·형식/버전·허용값·기본값·필수 여부·중복·의존성·파일명/경로·도구·검증 예시·오류 해결. 문맥 도움말 및 전체 체크리스트. 누락 리소스 외부 제작/등록 안내. 미검증 명시.\n"
+    },
+    {
+      "id": "SET-07",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/39"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "APPROVED_GROUP_DECISION_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "decision_text": "### SET-07 — 출력 목적\n\nRework, Rebalance, Localization, Skin Pack, Addon, Compatibility Patch, Integrated Mod, New Hero Mod. 작업 목적 분류이며 DD1 고유 형식으로 가정하지 않는다. 목적·변경 데이터·리소스·의존성·검증 결과 전달. 최종 메타데이터/패키징은 담당 도구에서 설계.\n"
+    },
+    {
+      "id": "SET-08",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/40"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "APPROVED_GROUP_DECISION_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "decision_text": "### SET-08 — 흐름\n\n기존 선택/신규 생성 → Workspace → 데이터/번역/리소스/콘텐츠 → User Changes → 저장 → 영웅 Validation → 제작 완료 → 기본 모드 내보내기(추가 통합·관리 시 모드 생성 경유) → 최종 검증/출력. 중간 저장·재개·취소·원본 복원, 저장 실패 기존 저장본 보호, 검증 실패 해당 항목 복귀, 전달 후 변경 시 재검증·재전달.\n"
+    },
+    {
+      "id": "SET-09",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/41"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "APPROVED_GROUP_DECISION_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "decision_text": "### SET-09 — 공통 편집 엔진\n\n영웅 설정은 대상·규격·참조·Workspace 전달 및 결과 수신. 별도 엔진 중복 구현 금지.\n\n- Game UI Editor: 문자/Localization 위치·색상, 이미지 위치·크기, 능력치 변수, Tooltip 영역, 지원되는 Interaction. Screen→Group→Element→Properties. 영웅 상태창 이름/초상화/배경/기벽/질병/장신구/장비/능력치/저항력/스킬/설명 그룹.\n- Toolbar, Layer Tree, Canvas, Properties, Status Bar는 화면 설계안. 직접 선택/이동/Resize 핸들/정밀 좌표·크기, Group/Ungroup, Collapse/Expand, Visibility/Lock, Isolation, 검색/유형 필터, Multi/Box Selection, Outline/Focus/Color Label, Align/Distribute, Grid/Snap/Guide, Pan/Zoom, Undo/Redo/복원, Edit/Preview. 편집 보조 속성과 실제 출력 구분. Anchor/Layer/Tooltip/Interaction은 게임 지원 범위만 출력. 단축키 및 최종 배치는 후속 설계.\n- Image Editor: Import/Drag & Drop, Crop/Resize/Fit/Fill/Zoom/Rotate/Flip/투명도/여백/위치/비율/원본 비교/미리보기, 대상 프로파일 기반 규격·파일명·경로·출력 크기 변환. 스킬 아이콘/영웅 배경/초상화 등 적용. 원본 이미지 크기를 필수 규격으로 가정 금지. Spine/FX Atlas 임의 변형 금지.\n"
+    },
+    {
+      "id": "SET-10",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/4/records/42"
+      },
+      "source_document_version": "v1.0",
+      "execution": "NOT_RUN",
+      "status": "APPROVED_GROUP_DECISION_PINNED_NOT_INDEPENDENT_FUNCTION",
+      "decision_text": "### SET-10 — GIF\n\n프로그램 내부 재생/정지/프레임 선택, 선택 프레임 PNG 변환, 전체 프레임 추출, 순서·타이밍 정보 관리. 원본 보존/Workspace 저장/대상 규격 검증. 게임 직접 GIF 적용 및 자동 Spine 변환 제외.\n"
+    }
+  ],
+  "excluded": [
+    "HB-U01 and HD-U02 cross references already pinned in owning documents",
+    "NEW-001~014 checklist not independent requirements",
+    "SET-01/02 parent decisions not counted separately",
+    "HSET-CORE and SET-03~10 separately tracked not counted as additional formal requirement revisions"
+  ],
+  "guards": [
+    "App-only cartoon and user relationships A11/I11 separate from game Workspace/registry/Custom Mod export",
+    "V1 supported shared editor reused; no V2 Codex Settings dependency",
+    "Game edits Workspace only; original/Save RO; no direct packaging",
+    "No invented per-ID priority or actual tests"
+  ],
+  "counts": {
+    "new_v1": 24,
+    "tracking_contracts": 9,
+    "group_decisions": 8,
+    "prior_formal": 386,
+    "cumulative_formal": 410,
+    "V1": 382,
+    "V2": 24,
+    "followup": 4
+  },
+  "execution": "NOT_RUN",
+  "remaining": "BL-R04 PARTIAL; Hero Viewer/common and other domains remain."
+}

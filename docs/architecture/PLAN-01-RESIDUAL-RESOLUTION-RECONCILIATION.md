@@ -1,0 +1,7 @@
+# REM-01 source reconciliation
+2026-12-04. Previously accepted planning directions; historical text retained.
+- https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def — RES-01: 최신 승인 문단 우선. 공용 Effect/Buff 편집은 공통 편집 기능으로 지원 범위 내 호출, 영웅 설정은 영웅 소유 정의/연결 편집, WorkspaceService만 쓰기. 과거 도감 설정 강제 라우팅은 v2 이력이며 v1 적용 금지. 미지원은 사유 안내.
+- https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351 — RES-02: MB-19 및 AC-MB-19의 과거 도감 설정 fallback을 v1에서 적용하지 않는다. 지원되는 담당 설정으로 이슈/Workspace 문맥 전달, 미지원이면 사유 표시 및 이슈 문맥 유지, 성공 처리 금지. v2 라우팅은 이력 보존.
+- https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc — RES-01/02/03: 공용 Effect/Buff는 v1 지원 공통 편집기 재사용, 도감 설정 강제 이동 금지. 미지원 이슈는 문맥 유지 및 안내. HSET-001 실제 모드 메타데이터 편집은 Workspace에서만; Build HB-U01/U02 사용자 역할군/태그 관리는 가상 구성/프로그램 데이터로 분리. 세부 필드 및 저장 계약은 Plan.
+- https://app.notion.com/p/42ac68f5db4c816b8767deef19534586 — RES-05: HS-12-27의 4개 호환 분류는 유지. HS-12-32 UNKNOWN은 비교 불가/정보 부족의 별도 상태로 취급하며 호환 판정으로 간주하지 않는다. 자동 병합 제외 및 재검사, Runtime/Merge/Verification 독립 유지. 실제 기술 검증 미완료.
+RES-04 path historical ENV06 comparison remains open. RES-03 Build HB-U01/U02 existing approved source preserved; exact field ownership pending. RES-06 individual originals unavailable. RES-07 user disposition closed. No tests, no main or Figma changes.

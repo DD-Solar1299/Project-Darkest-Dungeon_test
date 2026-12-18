@@ -1,0 +1,207 @@
+{
+  "document_id": "INV-FIX-22_V1_E03-1_Hero_Viewer_Group_and_Common_Contracts",
+  "date_kst": "2026-12-06",
+  "source_commit": "e4ceecfda784f6b6d0c483fdce814cbac7ab6563",
+  "status": "APPROVED_GROUP_CONTRACTS_AND_CROSSWALK_PINNED_INDIVIDUAL_DEFINITIONS_OPEN",
+  "viewer": {
+    "source": "https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926?pvs=204",
+    "source_version": "v1.1",
+    "approval": "FIN-04: 현행 v1.1 기능 및 추천안 사용자 위임 승인. 기술 검증 및 Plan 보류 유지.",
+    "phase_policy": "## 7. 우선순위 및 단계\n\n기존 Phase 1 범위 보존. 아래 단계 배정은 위임 추천안이며 기존 범위에 추가된 항목을 구분한다.\n\n| 단계 | 범위 |\n| --- | --- |\n| P0 / Phase 1 | 기존 기본 뷰어·원본 보호; 스킬 범위 표시·설명은 추가 추천 배정 |\n| P1 / Phase 2 | 모드 전환, 구성·몬스터·세이브 연동, 배치·범위 판정·파티 이름 |\n| P2 / Phase 3 | 검증된 피해·HP·회복·명중·치명타·효과·저항·FX |\n| 후속 / Phase 4 | 연속 행동·턴·Vector 검토 |\n\n",
+    "group_contracts": [
+      {
+        "range": "HV-MODE-001~003",
+        "source_row": "| HV-MODE-001\\~003 | 공통 | 최초 기본 진입, 버튼으로 독립 확장 화면 전환 및 복귀 | 사용자 결정 |",
+        "id_mentions": 3,
+        "management_revision": "GROUP-R001",
+        "individual_revision": null,
+        "priority_group": "P1",
+        "design_reference_not_new_requirement": "P02 Viewer mode orchestration; existing FE-HERO ModeSwitchButton",
+        "execution": "NOT_RUN"
+      },
+      {
+        "range": "HV-MODE-004~005",
+        "source_row": "| HV-MODE-004\\~005 | 공통 | 유효 영웅·스킨·스킬 및 속도·반복·표시 설정 유지, 전환 시 재생 정지, 확장 데이터 지연 로드 | 추천 |",
+        "id_mentions": 2,
+        "management_revision": "GROUP-R001",
+        "individual_revision": null,
+        "priority_group": "P1",
+        "design_reference_not_new_requirement": "P02 Viewer mode orchestration; existing FE-HERO ModeSwitchButton",
+        "execution": "NOT_RUN"
+      },
+      {
+        "range": "HV-DESC-001~008",
+        "source_row": "| HV-DESC-001\\~008 | 공통 | Hover Toggle, Tooltip/Rich Tooltip, 클릭 Popover 또는 상세 패널, 이탈 닫기, Pin, ESC, Hover OFF에서도 클릭 가능 | 기존 |",
+        "id_mentions": 8,
+        "management_revision": "GROUP-R001",
+        "individual_revision": null,
+        "priority_group": "P0",
+        "design_reference_not_new_requirement": "shared description components, Viewer consumer",
+        "execution": "NOT_RUN"
+      },
+      {
+        "range": "HV-BUILD-001~008",
+        "source_row": "| HV-BUILD-001\\~008 | 확장 | Hero Build 기본/사용자/세이브 구성, 최종 능력치·스킬 레벨·장비·장신구·기벽·질병·효과 참조 | 기존 연동 |",
+        "id_mentions": 8,
+        "management_revision": "GROUP-R001",
+        "individual_revision": null,
+        "priority_group": "P1",
+        "design_reference_not_new_requirement": "Hero Build owns BuildSnapshot, Viewer consumes",
+        "execution": "NOT_RUN"
+      },
+      {
+        "range": "HV-FORMATION-001~010",
+        "source_row": "| HV-FORMATION-001\\~010 | 확장 | 아군/적군 최대 4열, 슬롯 선택·Drag & Drop, 실제 점유 크기, 중복 클래스·개체 ID, 빈 슬롯, 초기화, 유효성 검사, 행동 영웅 선택 | 추천 |",
+        "id_mentions": 10,
+        "management_revision": "GROUP-R001",
+        "individual_revision": null,
+        "priority_group": "P1",
+        "design_reference_not_new_requirement": "Viewer temporary battle state, verified occupancy rules",
+        "execution": "NOT_RUN"
+      },
+      {
+        "range": "HV-TARGET-001~008",
+        "source_row": "| HV-TARGET-001\\~008 | 확장 | 실제 몬스터 선택, HP/PROT, Dodge/저항/효과 조회, 확인된 대기·피격·사망 애니메이션/FX, 관련 링크 | 기존 HP/PROT·링크; 나머지 추천 |",
+        "id_mentions": 8,
+        "management_revision": "GROUP-R001",
+        "individual_revision": null,
+        "priority_group": "P1/P2 source phase boundary retained",
+        "design_reference_not_new_requirement": "Monster data reference, verified rendering; no Monster editor ownership",
+        "execution": "NOT_RUN"
+      },
+      {
+        "range": "HV-RESULT-003~011",
+        "source_row": "| HV-RESULT-003\\~011 | 확장 | 명중/회피, 치명타, HP·스트레스 회복, 버프, 디버프, 상태 이상, 이동, 저항, 다중 대상 및 조건부 효과 결과 | 추천, 기술 검증 필요 |",
+        "id_mentions": 9,
+        "management_revision": "GROUP-R001",
+        "individual_revision": null,
+        "priority_group": "P2",
+        "design_reference_not_new_requirement": "verified combat rules only; expected/execution separation",
+        "execution": "NOT_RUN"
+      }
+    ],
+    "followup": {
+      "source_row": "| HV-RESULT-012\\~013 | 후속 | 연속 행동·상태 누적·턴 진행 | 후속 검토 |",
+      "status": "REVIEW_ONLY",
+      "individual_revision": null
+    },
+    "plan_guard": "- Viewer 33개 Phase1 개별 원문은 <mention url=\"https://app.notion.com/p/42cc68f5db4c815986bfe8ef3b19299a\">PLAN-01 역사503행 및 Viewer33조항 보존</mention>의 고유 33행 재확인. 001/002/003 보호·실제 데이터·직접 파싱 금지→HV-NFR001\\~003/AC-G01/HV-AC032\\~034, 010/011/012/030\\~033→HV-AC005\\~008 및 GAP002/003/009, 020→기본 정보 및 HV-NFR002/007, 040\\~043/050\\~052→HV-AC009\\~011, 060\\~061/070/071/073/080\\~082→HV-AC012\\~014, 072는 Phase1 Vector 제외(HV-C09), 090\\~092/100\\~102→HV-AC018\\~020 및 IMP007. 번호가 정의되지 않은 범위 내부 ID를 생성하지 않음. HV-AC의 개별 순번별 원문 의미 불명인 묶음은 묶음 그대로 유지. 신규 HV 범위의 대응은 07-04와 TEST-001의 16개 그룹, HV-TECH14개 연결, P0/P1/P2 및 후속 분리.",
+    "additional_guards": [
+      "No invented ordered correspondence between IDs and enumerated functions. Existing HV-AC grouped ranges and NFR/US references remain; no per-ID acceptance assignment.",
+      "No auto-write to saved Build or game; single-skill temporary execution only, unsupported rules block affected execution."
+    ]
+  },
+  "hero_common": {
+    "source": "https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049?pvs=204",
+    "source_version": "v1.1",
+    "common_rows": [
+      {
+        "id": "HERO-001",
+        "historical_row": "| HERO-001 | 기본정보 | 뷰어 REQ-HERO-020, 구성 HB-001, 카드 HC-004\\~005 | 대응 |",
+        "status": "CROSSWALK_REFERENCE_RETAINED",
+        "management_revision": "TRACE-R001",
+        "independent_requirement": false,
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "HERO-002",
+        "historical_row": "| HERO-002 | Skill | 구성 HB-002, 뷰어 REQ-HERO-040\\~043/HV-RANGE-001\\~003 | 대응 |",
+        "status": "CROSSWALK_REFERENCE_RETAINED",
+        "management_revision": "TRACE-R001",
+        "independent_requirement": false,
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "HERO-003",
+        "historical_row": "| HERO-003 | 전용 장신구 | 구성 HB-003 | 대응 |",
+        "status": "CROSSWALK_REFERENCE_RETAINED",
+        "management_revision": "TRACE-R001",
+        "independent_requirement": false,
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "HERO-004",
+        "historical_row": "| HERO-004 | 세트 | 구성 HB-004 | 대응 |",
+        "status": "CROSSWALK_REFERENCE_RETAINED",
+        "management_revision": "TRACE-R001",
+        "independent_requirement": false,
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "HERO-005",
+        "historical_row": "| HERO-005 | 이벤트 | 도감 HD-004\\~005, 설정 HSET-CORE-004 | 대응 |",
+        "status": "CROSSWALK_GROUP_REFERENCE_RETAINED",
+        "management_revision": "TRACE-R001",
+        "independent_requirement": false,
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "HERO-006",
+        "historical_row": "| HERO-006 | 대사 | 도감 HD-001, 설정 HSET-009 후보 | 대응 |",
+        "status": "CROSSWALK_READ_AND_EDIT_OWNERS_DISTINCT",
+        "management_revision": "TRACE-R001",
+        "independent_requirement": false,
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "HERO-007",
+        "historical_row": "| HERO-007 | Skin | 스킨 HS-01, 뷰어 REQ-HERO-030\\~033 | 대응 |",
+        "status": "CROSSWALK_GROUP_REFERENCE_RETAINED",
+        "management_revision": "TRACE-R001",
+        "independent_requirement": false,
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "HERO-008",
+        "historical_row": "| HERO-008 | Skin 적용 | 스킨 HS-06\\~07/20, 뷰어 REQ-HERO-031/050 | 대응 |",
+        "status": "CROSSWALK_GROUP_REFERENCE_RETAINED",
+        "management_revision": "TRACE-R001",
+        "independent_requirement": false,
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "HERO-009",
+        "historical_row": "| HERO-009 | 전용 몬스터 | 도감 HD-007 | 대응 |",
+        "status": "CROSSWALK_REFERENCE_RETAINED",
+        "management_revision": "TRACE-R001",
+        "independent_requirement": false,
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "HERO-010",
+        "historical_row": "| HERO-010 | 역할군 메타 | 구성 HB-011 후보, 설정 HSET-001 후보 | 담당 미확정 |",
+        "status": "OWNER_RESOLVED_LATEST_DECISION",
+        "management_revision": "TRACE-R001",
+        "independent_requirement": false,
+        "execution": "NOT_RUN"
+      }
+    ],
+    "latest_HERO_010": "## 2026-12-05 — HERO-010 필드 책임 확정 (사용자 승인)\n\n사용자 결정: HERO-010 추천 분리안을 승인한다. 현행 HB-U01/U02 및 SM-001\\~012 연결과 우선순위를 유지한다. 이 결정은 이전 HERO-010 담당 미확정 기록보다 우선하며 다른 미확정 후보를 승인하지 않는다.\n\n| 책임 | 모듈 | 경계 |\n| --- | --- | --- |\n| 영웅 가상 구성·조회·계산 | A06 ViewerService | 확인된 원본·분석·사용자 분류 구분 |\n| 사용자 지정 역할군·태그 | A11 Settings | 프로그램 전용 메타데이터, 게임 원본과 분리 |\n| 사용자 메타데이터 저장 | I11 Settings Store | A11을 통해 저장 및 재조회 |\n| 실제 모드 데이터 태그 편집 | A13 Workspace | 원본 불변, 승인된 Workspace Copy에서만 수정 |\n\nP02는 A06/A11/A13의 독립 계약을 호출하고 A11은 I11을 사용한다. A06→A11 직접 의존성 추가 없음. 추천 역할은 공식 원본 데이터가 아니며 앱 분류 변경은 실제 게임 태그 변경을 일으키지 않는다. 저장 스키마·revision·실제 기술 검증은 후속 PLAN에서 결정한다. 이번 승인은 구현 및 시험 완료가 아니다.\n\n",
+    "hero_vis_disposition": "사용자 결정 ‘그건 없는 걸로 처리하자’에 따라 HERO-VIS-001\\~005를 개별 정의가 없는 역사적 참조로 처분한다. 복원·번호별 기능 배정 대상에서 제외하고 원문 이력은 보존한다. 확인된 Dropdown/Portrait/Skin/Pan/Zoom/Focus/Flip/Bone/Background/Playback/Action/Related Files/Import 및 Vector 제외 조건은 현행 Viewer 요구사항과 기존 AC에서 계속 추적한다. 실제 기술 검증 상태는 미검증이다. RES-06 원문 복원 항목은 사용자 처분으로 종료한다.",
+    "hero_name_policy": [
+      "- HERO-NAME-001: 클래스별 한글/영어 명칭과 기본 이름 원문 및 한글 표기 관리.",
+      "- HERO-NAME-002\\~003: 프로그램 언어 설정에서 기본 이름 한글 발음 표기 수정 가능. 표시 번역과 원문 이름은 분리.",
+      "- HERO-NAME-004: 기본 이름 원문·언어별 표시 이름을 통합 검색 인덱스에 포함."
+    ],
+    "hero_name_status": "Existing approved name policy, grouped mapping 002~003 retained; individual R001 not assigned by this pass.",
+    "guards": [
+      "HERO-006 HD-001 read and HSET-009 supported actual game dialogue/translation edit; app-only cartoon/relations A11/I11 separate. Historical candidate wording not standalone new approval.",
+      "HERO-005 HSET-CORE-004 tracking not independent; HERO-007/008 HS group references retained without converting to individual mapping. Actual application/export remains gated.",
+      "HERO-010 HB-U01/U02 and SM-001~012 existing approved owner mappings; HSET-001 actual game tags only within approved Workspace. No A06→A11 dependency."
+    ]
+  },
+  "counts": {
+    "viewer_approved_group_contracts": 7,
+    "viewer_id_mentions": 48,
+    "viewer_followup_id_mentions": 2,
+    "hero_common_crosswalks": 10,
+    "hero_vis_excluded_id_mentions": 5,
+    "hero_name_source_groups": 3,
+    "new_individual_formal": 0,
+    "current_series": 416,
+    "legacy_separate": 33,
+    "total_formal": 449
+  },
+  "execution": "NOT_RUN",
+  "remaining": "BL-R04 PARTIAL: group member individual definitions unavailable; program common next. No code, scope or technical gate change."
+}
