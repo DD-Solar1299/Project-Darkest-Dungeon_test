@@ -1,0 +1,128 @@
+{
+  "change_id": "CR-V2-RES-001",
+  "revision": "R003",
+  "date": "2026-12-07 KST",
+  "decision": "USER_APPROVED_NAV_AND_OWNERSHIP_CORRECTION",
+  "prior": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/12d3df93512b6fe160d5ae82ba517cd3bb72aa56/docs/architecture/INV-V2-CR-RES-001_R002_Change_Set.json",
+  "notion": "https://app.notion.com/p/42ec68f5db4c81fd8f4ad90fe4165673",
+  "scope": "V2 introduction and V3-V6 inheritance; V1 frozen and unchanged",
+  "changes": [
+    {
+      "key": "N01",
+      "decision": "Rename Korean sidebar label 리소스 관리자 to 자원 관리자; English Resource Manager unchanged."
+    },
+    {
+      "key": "N02",
+      "decision": "Remove standalone translation tool sidebar in V2 onward; move all existing localization capabilities, including V3 Advanced Localization, to Tools > 자원 관리자 > 번역 및 폰트. No feature/priority/ID removal, preserve protected translation data and migration; old links resolve to equivalent context with no duplicate sidebar."
+    },
+    {
+      "key": "N03",
+      "decision": "Move Scene Composer to Tools > 모드 생성 for integrated scene preview and supported adjustment while creating a mod; use exact existing content/resource references and existing owner/editor for changes. V2 preview/verified existing composition, V4 supported creative expansion, V5 runtime research only; exact operations/coverage design candidates."
+    },
+    {
+      "key": "N04",
+      "decision": "Mod Creation, not Mod Export, is shared integration/composition/editing/validation workspace. Shared committed Workspace references; no independent authority or copied unsynchronized data; edits only via WorkspaceService, stale revision reject, dirty drafts not included, revalidate after changes. ModExport owns explicit package output and mandatory final validation gate; existing direct export preserved."
+    }
+  ],
+  "menu": {
+    "V1": {
+      "counts": [
+        9,
+        51
+      ],
+      "unchanged": true
+    },
+    "V2": {
+      "prior_overlay": [
+        9,
+        50
+      ],
+      "counts": [
+        9,
+        49
+      ],
+      "tools": [
+        "모드 관리",
+        "모드 생성",
+        "내보내기",
+        "리포트",
+        "자원 관리자"
+      ]
+    },
+    "V3": {
+      "prior_overlay": [
+        10,
+        58
+      ],
+      "counts": [
+        10,
+        57
+      ],
+      "tools": [
+        "모드 관리",
+        "모드 생성",
+        "일괄 조정 및 자동화",
+        "내보내기",
+        "리포트",
+        "자원 관리자"
+      ]
+    },
+    "V4_V6": "inherit; exact later totals not approved"
+  },
+  "resource_internal_grouping": {
+    "status": "design direction; exact tabs and supported edit operations remain Plan candidates",
+    "areas": [
+      "자원 탐색 및 관리",
+      "이미지 및 스킨",
+      "애니메이션 및 시각 효과",
+      "미디어 (Audio & Video)",
+      "번역 및 폰트 (Localization & Font)",
+      "게임 UI 구성 (UI Composer)"
+    ]
+  },
+  "mod_creation": {
+    "existing": [
+      "MB-01~20",
+      "AC-MB-01~20",
+      "MB-AC01~10"
+    ],
+    "reuse": [
+      "A16 ModCreationService",
+      "A13 WorkspaceService",
+      "A14 ValidationService",
+      "A12 ResourceService",
+      "A07 LocalizationService",
+      "A08 RelationService",
+      "A09 NavigationService",
+      "P03 RuntimeAdapter",
+      "A17 ModExportService"
+    ],
+    "acceptance": [
+      "committed workspace/revision identity and changes visible across entry points",
+      "specialist edits through existing owner, same project/revision; stale results invalidated",
+      "scene preview distinct from verified game application, unsupported operation cannot be exported",
+      "integrated validation before handoff, final mandatory gate at explicit export; original sources and Save unchanged"
+    ]
+  },
+  "localization": {
+    "reuse": [
+      "LOC-001~027",
+      "LOCALIZE-01~07",
+      "V3 AL group",
+      "CR-V2-MEDIA-001 R002"
+    ],
+    "font": "completed compatible fonts, glyph checks, existing approved constraints; no font authoring"
+  },
+  "trace": [
+    "V2 MENU/BASELINE/LOC/MC/RESP",
+    "REQ-LOC-001 V2 extension",
+    "V3 NAV/AL/BASELINE",
+    "V4 NAV existing A option",
+    "Master Plan MP06/07/09 and G13"
+  ],
+  "pre_plan_gate": "review impacted menu/route mappings incl old bookmark migration; G13 49x16=784 candidate cells (resource row replaces translation row, not loss of capabilities); review affected service/Workspace/validation/scene coverage before close; no new formal IDs or actual tests; original snapshots preserved",
+  "new_formal_req_ac_tv": 0,
+  "test": "NOT_RUN",
+  "rights_technical_gates": "OPEN",
+  "code_changes": false
+}

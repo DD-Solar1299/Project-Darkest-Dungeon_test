@@ -1,0 +1,1483 @@
+{
+  "document_id": "SDD-V3-COM-001",
+  "version": "v0.1",
+  "product_version": "V3",
+  "status": "REVIEW",
+  "date": "2026-12-06",
+  "parent_baseline": "SDD-V3-BASELINE-001 v1.0-RC2",
+  "source_blobs": {
+    "manifest": "8bc11a8c962221c96881e27867a8532cb6075cf7",
+    "changeset": "a86f40666f08d60f691fd712f56e9b6c8424cb15",
+    "inventory": "beb076ef522cd44247d9b0b251ddc98afae123cf",
+    "parent_tv": "da06f5b6432323eedcd4f73c16f7def12c62e83d"
+  },
+  "source_documents": [
+    "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+    "https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def",
+    "https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c"
+  ],
+  "scope": "13 COM definitions and 10 existing reconstructed ACs; existing scope, no new functional IDs or TV IDs; no physical API or architecture decision",
+  "requirements": [
+    {
+      "id": "V3-COM-01",
+      "domain": "COM",
+      "title": "공통 데이터 구조",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC01"
+      ],
+      "tv_refs": [
+        "P1-TV-SOURCE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-01"
+      ],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "COM-X01",
+        "COM-X02",
+        "COM-X03",
+        "COM-X12"
+      ],
+      "predecessor_refs_status": {
+        "COM-X01": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "COM-X02": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "COM-X03": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "COM-X12": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "b6c2d0e3b6c414ed2118311a5d4fb7f129c8848bb5a1bf29bb507e3d7515834f",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "공통 식별 및 근거의 기반",
+      "definition": {
+        "input": "출처·레코드·파일·참조·조건·상태·행동·결과·근거·Revision과 기존 RecordRef/SourceRef/FileRef",
+        "process": "Source, Record, Reference, Resource, Condition, State, Action, Result, Evidence, Revision의 의미와 관계를 유지하고 원문·정규화·사용자 변경·가상값을 분리한다. 동일 Data ID라도 Source/RecordRef별 독립 유지.",
+        "output": "출처·Revision·근거로 추적할 수 있는 공통 분석 데이터",
+        "exception": "미인식 필드와 누락은 원문/상태로 보존; 임의 병합·기본값 추정 금지",
+        "constraint": "기존 DTO/저장 스키마 변경은 Plan; 원본/Save RO"
+      },
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AND_V1_V2_CONTRACTS",
+      "existing_contract_refs": [
+        "COM-X01",
+        "COM-X02",
+        "COM-X03",
+        "COM-X12"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-001",
+        "AC-B-002",
+        "AC-B-003",
+        "AC-B-004",
+        "AC-B-012",
+        "AC-B-018",
+        "AC-B-022"
+      ],
+      "tv_review_refs": [
+        "P1-TV-SOURCE"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-02",
+      "domain": "COM",
+      "title": "분석 대상 및 범위",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC02"
+      ],
+      "tv_refs": [
+        "P1-TV-SEARCH",
+        "P1-TV-SOURCE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "COM-X06",
+        "VIEW-COM-001",
+        "VIEW-COM-003"
+      ],
+      "predecessor_refs_status": {
+        "COM-X06": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "VIEW-COM-001": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "VIEW-COM-003": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "dc3a249ae992628fe8362be0006672e625f44d86b67f97b591b11bf40ac74242",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "분석 범위 오류 방지",
+      "definition": {
+        "input": "단일/복수 콘텐츠·모드, 활성 프로필, 전체, Workspace, 가상 대상; 검색·필터·정렬",
+        "process": "명시한 출처와 대상 범위를 고정하고 검색·필터·다중 선택 결과를 반영; 포함·제외·접근 실패를 구분한다. 필터 미지정과 빈 선택을 구분한다.",
+        "output": "대상 목록·선택 범위·제외 사유·데이터 Revision",
+        "exception": "빈 선택을 전체 조회로 변환하지 않음; 실패 출처 제외 상태 표시",
+        "constraint": "Discovery/Configured/Game/Effective 구분; 실제 적용 순서 미확인 시 단정 금지"
+      },
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AND_V1_V2_CONTRACTS",
+      "existing_contract_refs": [
+        "COM-X06",
+        "VIEW-COM-001",
+        "VIEW-COM-003"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-007",
+        "AC-B-025",
+        "AC-B-038",
+        "AC-B-040"
+      ],
+      "tv_review_refs": [
+        "P1-TV-SEARCH",
+        "P1-TV-SOURCE"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-03",
+      "domain": "COM",
+      "title": "관계 및 영향 분석",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC03"
+      ],
+      "tv_refs": [
+        "P1-TV-LINK",
+        "P1-TV-SOURCE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "COM-X04",
+        "MB-06"
+      ],
+      "predecessor_refs_status": {
+        "COM-X04": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "MB-06": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "bc286d453d4a2ffba0d365e11d5298afe1edb6c804e0cf9d62ade0a8ee066fa8",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "MA·DRE·GSE·AMM 공통 의존",
+      "definition": {
+        "input": "RecordRef, Reference, 출처·Revision, 분석 방향 및 범위",
+        "process": "정방향·역방향·다단계·교차 모드 관계, 변경 영향, 순환 및 미해결 참조를 탐색; 직접 근거와 추정/사용자 제안을 구분한다.",
+        "output": "근거·방향·경로·영향 대상·미해결 관계",
+        "exception": "순환·누락에서 무한 탐색하지 않음; 관계가 실행 순서를 증명하지 않음",
+        "constraint": "공통 Relation 계약 사용, 상세 알고리즘은 DRE/Plan"
+      },
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AND_V1_V2_CONTRACTS",
+      "existing_contract_refs": [
+        "COM-X04",
+        "MB-06"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-023",
+        "AC-B-037"
+      ],
+      "tv_review_refs": [
+        "P1-TV-SOURCE",
+        "P1-TV-LINK"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-04",
+      "domain": "COM",
+      "title": "분석 수준 및 신뢰성",
+      "priority": "P0",
+      "change_type": "SUP",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC04"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-04"
+      ],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "COM-X08",
+        "COM-X12"
+      ],
+      "predecessor_refs_status": {
+        "COM-X08": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "COM-X12": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "SUPPLEMENTS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "b93cc2fc7156b9edde8b38ea0a9572762d8ed7f3b6030ab2f2e7b4a4cccb40f8",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "신뢰성 오판 방지",
+      "definition": {
+        "input": "분석 결과·근거 유형·규칙·검증 기록",
+        "process": "L1 원문, L2 참조, L3 의미 해석, L4 조건부 추정, L5 검증된 규칙 재현을 구분; 분석 수준과 검증 상태를 독립 표시한다.",
+        "output": "분석 수준·검증 상태·조건·제한·근거",
+        "exception": "L5라도 실제 게임 일치가 별도 검증되지 않으면 단정 금지; 추정/부분 결과를 사실로 승격 금지",
+        "constraint": "게임 규칙의 진위는 별도 기술 검증; 구현 상태와 독립"
+      },
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AND_V1_V2_CONTRACTS",
+      "existing_contract_refs": [
+        "COM-X08",
+        "COM-X12"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-012",
+        "AC-B-027",
+        "AC-B-031"
+      ],
+      "tv_review_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE",
+        "P1-TV-LOG"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-05",
+      "domain": "COM",
+      "title": "가상 분석 환경",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC05"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-03"
+      ],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "HB-001",
+        "HB-006"
+      ],
+      "predecessor_refs_status": {
+        "HB-001": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "HB-006": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "3d0492c685ad340b5d7eed45388fbd84fa777aaf63b3f7e8f8d333860b1561b0",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "시뮬레이션과 변경 미리보기 기반",
+      "definition": {
+        "input": "난이도·영웅 레벨·HP·Buff/Debuff·장비·장신구·기벽·질병·위치·종족·스트레스·횃불·순서 등 지원 조건 및 데이터 Revision",
+        "process": "가상 조건을 실제 데이터와 분리하여 분석에 전달; 적용 가능한 범위와 미지원 조건을 기록하고 규칙·입력·필요 난수 설정을 재현할 수 있게 한다.",
+        "output": "가상 환경과 조건별 결과·재현에 필요한 정보",
+        "exception": "미지원/불명 규칙 표시, 실제 게임 결과로 오인 금지",
+        "constraint": "원본·Save·Workspace 자동 변경 금지; 실제 공식은 CS/GSE 검증"
+      },
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AND_V1_V2_CONTRACTS",
+      "existing_contract_refs": [
+        "HB-001",
+        "HB-006",
+        "COM-X09"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-003",
+        "AC-B-031"
+      ],
+      "tv_review_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE",
+        "P1-TV-CONFIG"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-06",
+      "domain": "COM",
+      "title": "비교 분석",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC05"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-03"
+      ],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-015",
+        "MOD-005"
+      ],
+      "predecessor_refs_status": {
+        "CSET-015": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "MOD-005": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "d44e83d0ba9b141ad69f27a07a4cc4ab35cfb013d4f044988b483abc440493d0",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "밸런스·호환성·이력 분석 기반",
+      "definition": {
+        "input": "원본/모드, 모드/모드, 버전, Workspace 전후, 조건·구성, 예상/실제 결과",
+        "process": "비교 대상의 출처·Revision·조건·단위/범위를 표시; 동일 기준에서 차이를 산출하고 비교 불가 항목을 구분한다.",
+        "output": "추가/삭제/변경·차이·조건·비교 가능 여부",
+        "exception": "누락/실패를 0 또는 삭제로 단정하지 않고 비교 불가 값은 차이 계산 금지",
+        "constraint": "비교는 병합/편집과 별개; 기존 Diff 재사용"
+      },
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AND_V1_V2_CONTRACTS",
+      "existing_contract_refs": [
+        "CSET-015",
+        "MOD-005"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-049",
+        "AC-B-008"
+      ],
+      "tv_review_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE",
+        "P1-TV-CONFIG"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-07",
+      "domain": "COM",
+      "title": "분석 근거 및 검증 상태",
+      "priority": "P0",
+      "change_type": "SUP",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC04"
+      ],
+      "tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-04"
+      ],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "COM-X12",
+        "AC-G15"
+      ],
+      "predecessor_refs_status": {
+        "COM-X12": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "AC-G15": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "SUPPLEMENTS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "fa207b31aabad1b39accc6960a12a9177ba4ff830a8a8b9007e4082ca444dc54",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "전체 분석의 증거 계약",
+      "definition": {
+        "input": "분석 입력·출처·파일·ID·Revision·조건·규칙·시험 결과",
+        "process": "미분석/미확인/추정/부분 검증/검증 완료/검증 실패/재검증 필요를 구별하며 근거와 제한을 연결; 데이터/규칙 변경 시 기존 증거 보존 및 적용 가능성 재평가.",
+        "output": "추적 가능한 증거·상태·검증 범위·제한",
+        "exception": "근거 누락/불일치/오래된 결과는 경고; 미실행 PASS 금지",
+        "constraint": "분석 수준(COM-04), 실행 상태, 실제 시험 결과와 독립"
+      },
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AND_V1_V2_CONTRACTS",
+      "existing_contract_refs": [
+        "COM-X12",
+        "AC-G15",
+        "COM-X11"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-012",
+        "AC-B-031",
+        "AC-B-030"
+      ],
+      "tv_review_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE",
+        "P1-TV-LOG"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-08",
+      "domain": "COM",
+      "title": "연구 이력",
+      "priority": "P1",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC06"
+      ],
+      "tv_refs": [
+        "P1-TV-CONFIG",
+        "P1-TV-SOURCE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-02"
+      ],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "COM-X12",
+        "MB-13"
+      ],
+      "predecessor_refs_status": {
+        "COM-X12": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "MB-13": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "3705e40b3979af2952e6a66fa1d3bdcedd6bcafc5f1d29d8579e0e11b7e073c0",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "기록 영속화, 분석 기능 선행 가능",
+      "definition": {
+        "input": "분석 결과·조건·Revision·변경·노트·태그·근거",
+        "process": "연구 결과와 실행 조건/변경 기록을 저장하고 다시 조회·재실행; 관련 데이터/규칙 변경 시 과거 결과 보존 및 재검증 표시.",
+        "output": "연구 기록·변경 이력·재실행 참조",
+        "exception": "출처 삭제/변경 시 기록을 임의 삭제/재연결하지 않음; 저장 실패 이전 정상본 보호",
+        "constraint": "사용자 데이터와 파생 Cache 구분; 게임 변경과 독립"
+      },
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AND_V1_V2_CONTRACTS",
+      "existing_contract_refs": [
+        "COM-X12",
+        "MB-13",
+        "COM-X11"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-030",
+        "AC-B-031"
+      ],
+      "tv_review_refs": [
+        "P1-TV-CONFIG",
+        "P1-TV-SOURCE",
+        "P1-TV-WRITE"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-09",
+      "domain": "COM",
+      "title": "분석 시각화",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC07"
+      ],
+      "tv_refs": [
+        "P1-TV-UI"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "MB-14"
+      ],
+      "predecessor_refs_status": {
+        "MB-14": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "24b2db2eca65eb375cdcfb805f955b7b4c87decd1e80ccbd4e249f6be747cb13",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "고급 표현; 기본 결과와 근거 표시는 P0 상속",
+      "definition": {
+        "input": "분석 Dataset·범위·관계·집계 기준·근거",
+        "process": "그래프·추세·히트맵·흐름·비교·타임라인 등 해당 데이터에 적합한 유형을 표시; 원 데이터·집계와 일치하도록 한다.",
+        "output": "시각화·범례·조건·근거·미확인 표시",
+        "exception": "누락을 0으로 표시하지 않음; 미확인 관계 및 부분 결과 구분",
+        "constraint": "기존 Report와 관계 시각화 재사용; 레이아웃·구현 Plan"
+      },
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AND_V1_V2_CONTRACTS",
+      "existing_contract_refs": [
+        "MB-14",
+        "COM-X08"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-027",
+        "AC-B-023"
+      ],
+      "tv_review_refs": [
+        "P1-TV-UI",
+        "P1-TV-SOURCE"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-10",
+      "domain": "COM",
+      "title": "분석 프로필 및 프리셋",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC06"
+      ],
+      "tv_refs": [
+        "P1-TV-CONFIG",
+        "P1-TV-SOURCE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CFG-01"
+      ],
+      "predecessor_refs_status": {
+        "CFG-01": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "eddffa9bebc44520a018afd7c001639758073a8bc30b1a984e0cb9623e692ea6",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "분석 편의; 영구 데이터 보호는 P0 상속",
+      "definition": {
+        "input": "기본/사용자/모드 프로필, 분석 조건·선택 범위·Revision",
+        "process": "프로필을 선택·저장·복사·Import/Export·버전 관리; 기존 사용자 값을 보존하고 미해결 참조와 호환성을 표시한다.",
+        "output": "재사용 가능한 설정 및 프로필·이관 결과",
+        "exception": "변환/가져오기 실패 시 이전 정상본 유지, 미해결 참조 임의 삭제 금지",
+        "constraint": "CL-06 계승; 신규 외부 권한 자동 승인 금지; 문서/모드 Export와 구분"
+      },
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AND_V1_V2_CONTRACTS",
+      "existing_contract_refs": [
+        "CFG-01",
+        "COM-X03"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-045",
+        "AC-B-004"
+      ],
+      "tv_review_refs": [
+        "P1-TV-CONFIG",
+        "P1-TV-SOURCE",
+        "P1-TV-WRITE"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-11",
+      "domain": "COM",
+      "title": "분석 결과 활용 및 기능 연계",
+      "priority": "P1",
+      "change_type": "REF",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "USER_PROVIDED_COM_11_13",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC08"
+      ],
+      "tv_refs": [
+        "P1-TV-LINK",
+        "P1-TV-WRITE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "COM-X07",
+        "COM-X09"
+      ],
+      "predecessor_refs_status": {
+        "COM-X07": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "COM-X09": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "REUSES_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "9d1af576dfa99b5f3e11f8f1b421c3d7b2cd67f0038dda40a42296d34410c5e4",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "고급 연계 P1; 기본 이동·보호는 기존 P0",
+      "definition": {
+        "input": "분석 대상·결과·출처·Revision·조건·근거·검증 상태",
+        "process": "Viewer 상세, Mod Manager 충돌/호환, Mod Creator 제작, Editor 조정 검토/적용, Localization 문맥, Report 집계/문서, MTL 검증 기법 등록, V4 재사용에 전달한다. 수신 기능의 책임과 보호 정책을 유지.",
+        "output": "대상 기능으로 연결된 분석 결과/변경 후보 및 복귀 문맥",
+        "exception": "미지원 대상·stale 결과 표시; 화면 이동/결과 전달만으로 저장·폐기·변경 금지",
+        "constraint": "원본·Workspace 자동 변경 금지; 적용은 수신 기능의 명시 승인·검증; V4 창작 자체는 V3 범위 아님"
+      },
+      "definition_review_source": "SUPPLEMENTED_FROM_RC2_RETAINED_USER_CONTENT_NOT_VERBATIM",
+      "existing_contract_refs": [
+        "COM-X07",
+        "COM-X09",
+        "COM-X10"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-026",
+        "AC-B-028",
+        "AC-B-029",
+        "AC-B-010"
+      ],
+      "tv_review_refs": [
+        "P1-TV-LINK",
+        "P1-TV-SOURCE",
+        "P1-TV-WRITE"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-12",
+      "domain": "COM",
+      "title": "자동화 및 실행 제어",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "USER_PROVIDED_COM_11_13",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC09"
+      ],
+      "tv_refs": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-005",
+        "LOC-023",
+        "W-08"
+      ],
+      "predecessor_refs_status": {
+        "CSET-005": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "LOC-023": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "W-08": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "635a8da3c95061f019cacf33356212c88f17e426ca6706cbe442afaeba8fddc1",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "고급 자동화 P1; 적용 보호는 기존 P0",
+      "definition": {
+        "input": "사용자 요청·대상·조건·반복/복합 작업 정의·현재 Revision",
+        "process": "수동 분석·동일 분석 일괄·조건부 분석·반복/복합 실행을 지원; 자동 조정은 미리보기→검증→명시 승인→Workspace 적용. 지원 작업 취소 및 결과/오류 이력 관리.",
+        "output": "분석 결과·미리보기·검증·승인/실행 상태 및 이력",
+        "exception": "조건 불일치·stale 승인·권한 부족은 적용 거부; 취소 시 안전 범위와 부분 결과 표시",
+        "constraint": "예약/상주/무인 적용 보류. 원본/Save 쓰기 금지; Export·공식 매니저 적용 별도 승인"
+      },
+      "definition_review_source": "SUPPLEMENTED_FROM_RC2_RETAINED_USER_CONTENT_NOT_VERBATIM",
+      "existing_contract_refs": [
+        "CSET-005",
+        "LOC-023",
+        "W-08",
+        "COM-X09",
+        "COM-X10"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-010",
+        "AC-B-028",
+        "AC-B-029",
+        "AC-B-052"
+      ],
+      "tv_review_refs": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE",
+        "P1-TV-LOG"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "id": "V3-COM-13",
+      "domain": "COM",
+      "title": "분석 작업 상태 및 성능",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "PREVIOUS_SCOPE_APPROVED",
+      "definition_source": "USER_PROVIDED_COM_11_13",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-COM-AC10"
+      ],
+      "tv_refs": [
+        "P1-TV-CONFIG",
+        "P1-TV-LOG",
+        "P1-TV-SOURCE"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-05",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-04",
+        "SUP-06"
+      ],
+      "priority_source": "DELEGATED_WORKING_ASSIGNMENT_NOT_RECOVERED_ORIGINAL",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "COM-X11",
+        "AC-G06"
+      ],
+      "predecessor_refs_status": {
+        "COM-X11": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "AC-G06": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "717fe70f5635fd15840690760e4afb7a7fc2648678468c3285c605c21b92d037",
+      "review_revision": "R001-REVIEW",
+      "priority_reason": "공통 작업의 안전성과 가시성",
+      "definition": {
+        "input": "작업 ID·대상 규모·입력 Revision·캐시·진행 및 오류",
+        "process": "작업 진행·대기열·지원 작업 취소·실패 원인·부분 완료 범위·캐시 재사용·원본 변경 시 무효화·처리 시간/규모를 표시하고 정상 기록을 보존한다.",
+        "output": "작업 상태·결과·오류·성능 지표·캐시 유효성",
+        "exception": "부분 실패를 전체 성공으로 표시하지 않음; 실패/취소 시 정상 데이터 보존; 미측정은 0이 아님",
+        "constraint": "실제 성능 목표·큐 구현·벤치마크 방법은 Plan; PERF는 상세 측정/분석 담당"
+      },
+      "definition_review_source": "SUPPLEMENTED_FROM_RC2_RETAINED_USER_CONTENT_NOT_VERBATIM",
+      "existing_contract_refs": [
+        "COM-X11",
+        "AC-G06",
+        "COM-X12"
+      ],
+      "existing_fixture_candidate_refs": [
+        "AC-B-030",
+        "AC-B-031",
+        "AC-B-052"
+      ],
+      "tv_review_refs": [
+        "P1-TV-LOG",
+        "P1-TV-SOURCE",
+        "P1-TV-CONFIG",
+        "P1-TV-UI"
+      ],
+      "relation_disposition": "REUSE_OR_EXTENSION_AT_CONTRACT_LEVEL_NOT_ID_MERGE",
+      "scope_change": false,
+      "review_status": "DELEGATED_SCOPE_PRESERVING_REVIEW"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "domain": "COM",
+      "ac": "V3-COM-AC01",
+      "req": [
+        "V3-COM-01"
+      ],
+      "tv": [
+        "P1-TV-SOURCE"
+      ],
+      "condition": "동일 Data ID의 서로 다른 출처, 원문, Revision과 미인식 필드를 분리 보존하며 누락값을 추정으로 채우지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "P1-TV-SOURCE"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G02",
+        "AC-G03"
+      ],
+      "proposed_additional_condition": "공통 모델 Source·Record·Reference·Resource·Condition·State·Action·Result·Evidence·Revision의 의미와 연결을 보존한다.",
+      "additional_tv_candidates": [
+        "P1-TV-SOURCE"
+      ],
+      "supplement_status": "REVIEW_NOT_REPLACEMENT",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "동일 Data ID/서로 다른 Source 2개 및 미인식 필드가 있는 레코드 입력",
+        "expected": "RecordRef별 원문·정규화·가상값·변경값과 10개 논리 구성요소의 관계를 추적; 누락을 0으로 만들지 않음",
+        "parent_tv_review_refs": [
+          "P1-TV-SOURCE"
+        ],
+        "legacy_ac_refs": [
+          "COM-AC01",
+          "COM-AC05",
+          "COM-AC12"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "review_status": "SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "domain": "COM",
+      "ac": "V3-COM-AC02",
+      "req": [
+        "V3-COM-02"
+      ],
+      "tv": [
+        "P1-TV-SEARCH",
+        "P1-TV-SOURCE"
+      ],
+      "condition": "단일·복수 대상, 활성 프로필, 전체, Workspace 및 가상 범위를 선택하고 선택 범위와 제외 대상을 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "P1-TV-SEARCH",
+        "P1-TV-SOURCE"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SEARCH",
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G04"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "다중 모드, 빈 선택, 필터 미지정, 실패 출처를 각각 입력",
+        "expected": "선택/제외/오류 범위 및 Revision 유지, 빈 선택을 전체로 해석하지 않음",
+        "parent_tv_review_refs": [
+          "P1-TV-SEARCH",
+          "P1-TV-SOURCE"
+        ],
+        "legacy_ac_refs": [
+          "COM-AC02",
+          "COM-AC03"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "review_status": "SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "domain": "COM",
+      "ac": "V3-COM-AC03",
+      "req": [
+        "V3-COM-03"
+      ],
+      "tv": [
+        "P1-TV-SOURCE",
+        "P1-TV-LINK"
+      ],
+      "condition": "직접·역방향·다단계·교차 모드 관계와 변경 영향의 근거를 표시하며 순환 및 미해결 참조를 구분한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "P1-TV-SOURCE",
+        "P1-TV-LINK"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-LINK",
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G05"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "직접·역방향·다단계·교차 모드·순환·미해결 관계 표본",
+        "expected": "각 경로 및 근거를 구분, 순환 종료, 추정 관계로 자동 이동하거나 실제 실행을 단정하지 않음",
+        "parent_tv_review_refs": [
+          "P1-TV-SOURCE",
+          "P1-TV-LINK"
+        ],
+        "legacy_ac_refs": [
+          "COM-AC04",
+          "COM-AC12"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "review_status": "SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "domain": "COM",
+      "ac": "V3-COM-AC04",
+      "req": [
+        "V3-COM-04",
+        "V3-COM-07"
+      ],
+      "tv": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "condition": "L1~L5 분석 수준과 검증 상태를 독립 표시하고 추정·미확인·부분 결과를 확인된 게임 동작으로 표시하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "COM-04: L1~L5 및 별도 검증 상태를 가진 결과; COM-07: 출처/규칙 변경 및 근거 누락",
+        "expected": "04: 수준과 검증 상태 독립 및 L5 실제 게임 일치 과장 금지; 07: 근거/조건/Revision/제한 표시, 변경 시 stale 및 기존 증거 보존",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SOURCE",
+          "P1-TV-LOG"
+        ],
+        "legacy_ac_refs": [
+          "COM-AC07",
+          "COM-AC12"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "review_status": "SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "domain": "COM",
+      "ac": "V3-COM-AC05",
+      "req": [
+        "V3-COM-05",
+        "V3-COM-06"
+      ],
+      "tv": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "condition": "가상 환경의 조건을 저장하고 비교 대상의 출처·버전·조건 차이를 표시하며 비교 불가 항목의 차이를 계산하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G11",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": "동일 데이터·규칙 Revision·분석 조건 및 필요한 난수 설정으로 재실행할 수 있는 범위를 기록하며 미지원 조건을 구분한다.",
+      "additional_tv_candidates": [
+        "P1-TV-CONFIG"
+      ],
+      "supplement_status": "REVIEW_NOT_REPLACEMENT",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "COM-05: 동일 가상 입력·규칙·필요 난수 설정 반복; COM-06: 동일 조건과 상이/누락 조건 비교",
+        "expected": "05: 재현 가능한 범위의 결과 일치 및 가상/실제 분리; 06: 비교 기준 일치 여부 표시, 비교 불가 차이 산출 금지",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SOURCE",
+          "P1-TV-CONFIG"
+        ],
+        "legacy_ac_refs": [
+          "COM-AC05",
+          "COM-AC12"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "review_status": "SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "domain": "COM",
+      "ac": "V3-COM-AC06",
+      "req": [
+        "V3-COM-08",
+        "V3-COM-10"
+      ],
+      "tv": [
+        "P1-TV-CONFIG",
+        "P1-TV-SOURCE"
+      ],
+      "condition": "연구 이력과 프로필에 데이터 및 규칙 Revision, 조건, 근거를 저장하고 변경 시 기존 결과를 보존하며 재검증 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "P1-TV-CONFIG",
+        "P1-TV-SOURCE"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-SOURCE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G02",
+        "AC-G03",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": "프리셋의 기본/사용자/모드 프로필, 복사·Import/Export 및 Revision을 구분하고 실패 시 이전 정상본을 보호한다.",
+      "additional_tv_candidates": [
+        "P1-TV-WRITE"
+      ],
+      "supplement_status": "REVIEW_NOT_REPLACEMENT",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "COM-08: 연구 결과 저장 후 원본 변경/삭제 및 재실행; COM-10: 기본/사용자/모드 프로필 복사·Import/Export와 실패",
+        "expected": "08: 이전 기록 보존 및 재검증 표시; 10: 조건·버전·미해결 참조 보존, 실패 시 이전 정상본 유지",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-SOURCE",
+          "P1-TV-WRITE"
+        ],
+        "legacy_ac_refs": [
+          "COM-AC06",
+          "COM-AC07"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "review_status": "SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "domain": "COM",
+      "ac": "V3-COM-AC07",
+      "req": [
+        "V3-COM-09"
+      ],
+      "tv": [
+        "P1-TV-UI"
+      ],
+      "condition": "그래프·추세·흐름·비교 결과는 원 데이터의 범위와 일치하며 미확인 관계와 누락 수치를 구분한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "P1-TV-UI"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-UI"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G06"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "그래프/추세/히트맵/흐름/비교/타임라인의 지원 Dataset과 누락값·미확인 관계",
+        "expected": "표시 값·범위·집계가 근거 데이터와 일치하고 누락과 실제 0을 구분; 지원되지 않는 유형 표시",
+        "parent_tv_review_refs": [
+          "P1-TV-UI",
+          "P1-TV-SOURCE"
+        ],
+        "legacy_ac_refs": [
+          "COM-AC12"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "review_status": "SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "domain": "COM",
+      "ac": "V3-COM-AC08",
+      "req": [
+        "V3-COM-11"
+      ],
+      "tv": [
+        "P1-TV-LINK",
+        "P1-TV-WRITE"
+      ],
+      "condition": "Viewer·관리·제작·편집·번역·Report·MTL 및 V4에 근거와 조건을 전달하되 자동 변경하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "P1-TV-LINK",
+        "P1-TV-WRITE"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-LINK",
+        "P1-TV-SOURCE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G02",
+        "AC-G03",
+        "AC-G05",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": "전달한 결과는 대상 출처, Revision, 분석 조건, 검증 상태를 유지하며 수신 화면의 편집 책임을 우회하지 않는다.",
+      "additional_tv_candidates": [
+        "P1-TV-SOURCE"
+      ],
+      "supplement_status": "REVIEW_NOT_REPLACEMENT",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "8개 연계 대상에 분석 결과 전달, 미지원/오래된 Revision 및 미저장 문맥 포함",
+        "expected": "각 기능에 출처·Revision·조건·근거·검증 상태 전달, 실패 이유 표시, 자동 저장/변경 없음; V4는 자료 참조만",
+        "parent_tv_review_refs": [
+          "P1-TV-LINK",
+          "P1-TV-SOURCE",
+          "P1-TV-WRITE"
+        ],
+        "legacy_ac_refs": [
+          "COM-AC04",
+          "COM-AC05",
+          "COM-AC07"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "review_status": "SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "domain": "COM",
+      "ac": "V3-COM-AC09",
+      "req": [
+        "V3-COM-12"
+      ],
+      "tv": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "condition": "수동·일괄·조건부·복합 작업의 미리보기와 검증·명시 승인 후에만 Workspace 변경을 허용하며 예약·상주·무인 적용은 보류한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-LOG",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G14",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": "지원 가능한 작업의 실행 취소와 오류·승인·실행 이력을 기록하며 취소가 무단 롤백이나 추가 쓰기를 유발하지 않는다.",
+      "additional_tv_candidates": [
+        "P1-TV-LOG"
+      ],
+      "supplement_status": "REVIEW_NOT_REPLACEMENT",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "수동/일괄/조건부/반복/복합 실행, 승인 전/후, 변경된 Revision, 취소/실패 입력",
+        "expected": "분석은 변경 없이 수행, 실제 쓰기는 미리보기·검증·유효 승인 후 Workspace 경계에서만; stale 거부, 결과/오류 기록; 예약·상주·무인 적용 없음",
+        "parent_tv_review_refs": [
+          "P1-TV-AUTH",
+          "P1-TV-WRITE",
+          "P1-TV-LOG"
+        ],
+        "legacy_ac_refs": [
+          "COM-AC05",
+          "COM-AC06",
+          "COM-AC07",
+          "COM-AC08"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "review_status": "SCOPE_PRESERVING_REVIEW"
+    },
+    {
+      "domain": "COM",
+      "ac": "V3-COM-AC10",
+      "req": [
+        "V3-COM-13"
+      ],
+      "tv": [
+        "P1-TV-LOG",
+        "P1-TV-SOURCE",
+        "P1-TV-CONFIG"
+      ],
+      "condition": "대기·진행·취소·실패·부분 완료를 구분하며 변경된 캐시를 무효화하고 정상 연구 기록과 영구 데이터를 보존한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "P1-TV-LOG",
+        "P1-TV-SOURCE",
+        "P1-TV-CONFIG"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-CONFIG",
+        "P1-TV-LOG",
+        "P1-TV-SOURCE",
+        "P1-TV-UI"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G06",
+        "AC-G11",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": "전체 진행률, 대기열, 처리 시간, 대상 규모를 표시하며 부분 완료·캐시 무효화와 영구 기록을 구분한다. 성능 목표는 Plan에서 확정한다.",
+      "additional_tv_candidates": [
+        "P1-TV-UI"
+      ],
+      "supplement_status": "REVIEW_NOT_REPLACEMENT",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "대기·실행·취소·실패·부분 결과 작업과 source Revision 변경, 캐시·영구 기록 표본",
+        "expected": "상태/진행/규모/시간/실패 원인·완료 범위 표시, 캐시만 무효화, 영구 기록/정상본 보존; 미측정과 0 구분",
+        "parent_tv_review_refs": [
+          "P1-TV-LOG",
+          "P1-TV-SOURCE",
+          "P1-TV-CONFIG",
+          "P1-TV-UI"
+        ],
+        "legacy_ac_refs": [
+          "COM-AC02",
+          "COM-AC06",
+          "COM-AC12"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "review_status": "SCOPE_PRESERVING_REVIEW"
+    }
+  ],
+  "global_contracts": [
+    "AC-G01 and AC-G15 apply across all domains",
+    "WorkspaceService sole game-data mutation; Save/original read only; explicit separate Custom Mod Export",
+    "User records/research/profile writes separate from game-data mutation; prior valid state retained",
+    "External MCP authority does not authorize local modifications or external apply; explicit approval by operation and revision",
+    "Actual game rule, Windows, performance, rights verification remains Plan/Verify"
+  ],
+  "gates": {
+    "source": "10 summary-based definitions reconstructed; 3 user-content retained in RC2, verbatim unavailable",
+    "priority": "8 P0 / 5 P1 working assignment; original priority not recovered",
+    "relations": "existing contract links verified by ID and inspected excerpts; no equivalence or implementation merge asserted",
+    "ac": "10 AC preserved with 10 grouped verification conditions; all 13 requirements covered",
+    "tv": "existing field gates only; affected capability blocked until test, no new numbered TV",
+    "execution": "NOT_RUN",
+    "baseline": "REVIEW; immutable review revision only; final confirmation pending"
+  },
+  "review_checks": {
+    "requirements": 13,
+    "ac": 10,
+    "priorities": {
+      "P0": 8,
+      "P1": 5
+    },
+    "requirement_coverage": 13,
+    "missing_ids": 0,
+    "missing_tv": 0,
+    "missing_fixtures": 0
+  }
+}
