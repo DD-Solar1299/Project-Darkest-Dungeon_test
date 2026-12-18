@@ -1,0 +1,84 @@
+{
+  "change_id": "CR-V2-RES-001",
+  "revision": "R005",
+  "date": "2026-12-07 KST",
+  "prior": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/583110d195a8d7392ac39fac1fe0cd6093a13b7c/docs/architecture/INV-V2-CR-RES-001_R004_Change_Set.json",
+  "decision": "USER_APPROVED_MODDING_GUIDE_PLACEMENT",
+  "scope": "V2 and later; V1 frozen",
+  "menu": {
+    "primary": "도구 > 모드 생성 > 제작자 가이드 (Modding Guide)",
+    "contextual": [
+      "도구 > 자원 관리자 > 해당 자원별 가이드 연결",
+      "데이터 파일 > 모드 내보내기 > 출력·검증 오류·설치/게임 적용 가이드 연결"
+    ],
+    "document_export": "도구 > 내보내기 unchanged",
+    "counts": {
+      "V1": [
+        9,
+        51
+      ],
+      "V2": [
+        9,
+        49
+      ],
+      "V3": [
+        10,
+        57
+      ]
+    },
+    "note": "Internal navigation only, no new sidebar subcategory; V4-V6 inherit."
+  },
+  "requirements": [
+    {
+      "id": "G01",
+      "scope": "Mod Creation provides primary guide entry and categorized navigation for modding introduction, content, resources, external tools, localization, composition, validation, distribution/application, licensing.",
+      "acceptance": "User can find end-to-end instructions for relevant content including external authoring to compatible Import/Workspace/Mod Creation/Export."
+    },
+    {
+      "id": "G02",
+      "scope": "Resource Manager and Mod Export display context-specific links into same guide.",
+      "acceptance": "Open relevant article with operation/error context; return without losing workspace selection/revision/dirty state; no duplicate guide source or new standalone service."
+    },
+    {
+      "id": "G03",
+      "scope": "Guide distinguishes supported, external authoring, unknown and rights-restricted procedures; records external tool version/license and verified DD1 compatibility/evidence.",
+      "acceptance": "No unsupported procedure is represented as verified; no guide bypasses mandatory import/validation/export or rights gates. Existing R004 external professional authoring boundary retained."
+    },
+    {
+      "id": "G04",
+      "scope": "V3 Modding Technique Library (MTL) remains research/evidence/technique/case authority; reference applicable entries in guide rather than duplicate technical findings.",
+      "acceptance": "V2 guide usable independently of V3 features; V3 links verified technique entries where available, no new dependency or MTL menu/ID/priority change."
+    }
+  ],
+  "difficulty": {
+    "status": "planning_estimate_not_measured",
+    "scale": "1 low, 2 moderate, 3 medium, 4 high, 5 very high",
+    "with_public_source": {
+      "resource_explorer": 2,
+      "image_skin": 3,
+      "animation_fx": 4,
+      "media": 3,
+      "localization_font": 3,
+      "ui_composer": 4,
+      "scene_composer": 4,
+      "common_editing": 3,
+      "modding_guide": "2-3"
+    },
+    "conditions": "Verified compatible libraries, license/rights approval, reuse shared components, retain R004 limited professional scope. Re-estimate after proof of concept; unsupported or very high new operations guide/research, existing approved scope unchanged."
+  },
+  "license_policy": "DEC-DIST-001 free program/source; version/transitive/license compatibility and distribution review before adoption; no final project license or repository visibility change",
+  "trace": [
+    "R004",
+    "V2 MC/MENU/BASELINE/RESP",
+    "REQ-EDIT-001",
+    "V3 NAV/MTL/BASELINE",
+    "Master Plan MP06/07/09 G13",
+    "DEC-DIST-001"
+  ],
+  "new_formal_req_ac_tv": 0,
+  "cr_local_conditions": 4,
+  "test": "NOT_RUN",
+  "rights_technical_gates": "OPEN",
+  "code_changes": false,
+  "plan_gate": "Review internal navigation/route context and guide coverage/mapping, feature support and evidence before Master Plan closure; actual route IDs, articles and implementation/verification remain pending."
+}

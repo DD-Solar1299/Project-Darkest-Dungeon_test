@@ -1,0 +1,93 @@
+{
+  "change_id": "CR-V2-RES-001",
+  "revision": "R004",
+  "date": "2026-12-07 KST",
+  "prior": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f9c6e08a1dda78ba3da486b8f72fa2cf5c629bc1/docs/architecture/INV-V2-CR-RES-001_R003_Change_Set.json",
+  "decision": "User approved common components, feasible recommended simple editing with medium-to-high complexity target, authorized public source reuse, external modding guide for professional/unsupported operations. No professional authoring replacement.",
+  "scope": [
+    {
+      "area": "자원 탐색 및 관리",
+      "base": "탐색/추가/교체/참조/비교/중복 검사",
+      "recommended": "수동 일괄 처리 및 검증된 단순 변환/최적화",
+      "external_guide": "고급 자동 변환, 미확인 등록",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "이미지 및 스킨",
+      "base": "기존 스킨 승인 전체 유지; 조회/교체/크기/자르기",
+      "recommended": "색상/투명도/간단한 합성/팔레트 조정",
+      "external_guide": "전문 일러스트 및 스킨 원화 제작",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "애니메이션 및 FX",
+      "base": "기존 재생/연결/교체/호환 검사; Runtime 권리·2.1.x 호환 게이트",
+      "recommended": "배속/프레임 미리보기 및 지원 위치/크기/타이밍/기존 FX 조합",
+      "external_guide": "신규 skeleton/mesh/animation/particle 제작, 미지원 binary 수정",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "미디어",
+      "base": "완성 파일/Bank 가져오기·미리 듣기/보기·교체·연결",
+      "recommended": "지원 메타/참조 및 검증된 게임 설정값 조정",
+      "external_guide": "음원 파일 자르기/믹싱/인코딩, 영상 편집, Bank 제작",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "번역 및 폰트",
+      "base": "기존 LOC 승인 전체 및 완성 폰트 가져오기/교체/글리프 검사",
+      "recommended": "폰트·번역 통합 미리보기, 지원 텍스트 스타일",
+      "external_guide": "폰트/글리프 제작, 기존 LOC 보류 유지",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "게임 UI 구성",
+      "base": "조회/교체/미리보기",
+      "recommended": "지원 위치/크기/색상/정렬 설정",
+      "external_guide": "새 UI 시스템, 런타임 확장 V5 연구",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    },
+    {
+      "area": "Scene Composer",
+      "base": "모드 생성 내부 종합 미리보기",
+      "recommended": "검증된 기존 구성 및 지원 속성 조정",
+      "external_guide": "게임 엔진 재현, 새로운 장면 엔진, V4/V5 기존 경계 유지",
+      "status": "scope direction; exact operation feasibility and acceptance mapping NOT_RUN"
+    }
+  ],
+  "policy": [
+    "Existing approved requirements, IDs and priority preserved. V1 frozen; V2+ overlay. Medium/high target is a planning estimate, not implementation verification. Very-high or rights/compatibility unresolved operation goes to external guide/research without claiming support. Existing MEDIA R002 excludes actual audio waveform editing/encoding, video production, Bank building and font creation; previous volume/trim proposal is not treated as approval to overturn MEDIA. Game-supported parameter adjustments only. Existing advanced LOC remains intact.",
+    "Reusable common UI components and existing A12/A07/A13/A14/A16/P03; separate format adapters as needed, no duplicate authority. Public source may be used only after exact version, direct/transitive license, distribution obligations, compatibility and asset rights review. MIT/BSD/Apache preference not automatic permission. DDTools/SkinPacker direct copying remains prohibited under existing user decision; Spine Runtime separate license and legacy compatibility require confirmation, no circumvention.",
+    "Guide is support/documentation for mod authors; do not add new sidebar menu or standalone service. Include context-sensitive link/help proposal, official sources, prerequisites/licensing, verified target format/version/path/reference, external production procedure, import/replacement/validation/workspace/mod creation/export and troubleshooting; unverified items explicitly marked. No promise that external output works with DD1."
+  ],
+  "guide_acceptance": [
+    "For an unsupported or out-of-scope operation show reason and appropriate guide; no false success or silent conversion.",
+    "Guide distinguishes supported, externally authored, unknown and rights-restricted steps; exact tool version and DD1 compatibility tracked with evidence.",
+    "Re-import finished compatible resource through existing Import and validation; no direct original write; final Export gate maintained."
+  ],
+  "sources": [
+    "https://esotericsoftware.com/spine-editor-license",
+    "https://en.esotericsoftware.com/spine-runtimes-license",
+    "https://app.notion.com/p/42ec68f5db4c818d8b89e2869f5a64ff",
+    "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586"
+  ],
+  "menus_unchanged": {
+    "V1": [
+      9,
+      51
+    ],
+    "V2": [
+      9,
+      49
+    ],
+    "V3": [
+      10,
+      57
+    ]
+  },
+  "new_formal_req_ac_tv": 0,
+  "plan_gate": "Review feature matrix and guide coverage, exact support/licensing evidence and candidate mapping before Master Plan close; technical product tests remain NOT_RUN; V1 priority unchanged.",
+  "test": "NOT_RUN",
+  "rights_technical_gates": "OPEN",
+  "code_changes": false
+}

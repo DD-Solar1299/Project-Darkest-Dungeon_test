@@ -1,0 +1,3634 @@
+{
+  "document_id": "RESEARCH-G14-D06-R03-RUN-001",
+  "version": "0.1",
+  "date_kst": "2026-12-07",
+  "fixture": {
+    "path": "docs/architecture/RESEARCH-G14-D06-R03-001_Mock_Bridge_Fixture_Contract_v0.1.json",
+    "commit": "5853310d0779c9a4ac9ce61fc07f7663937fe84c",
+    "blob": "352bc95b2ebce9d3dbf2cc7d2728cccbf397d460",
+    "sha256": "be9e8defbac8ad5d11c5252d3b8939ddb243d6184d97165218062f0dbdb09a89"
+  },
+  "runner": {
+    "path": "research/mock_bridge/r03/mock_bridge_runner.mjs",
+    "commit": "69bc1c72a6d8ca5c7784e4098cfcc959d699faba",
+    "source_sha256": "ecd6f0eba00c880320a418f20a3984f7b62f7513e70db9072842dfad3046947d",
+    "runtime": "ECMAScript V8 isolate; exact function/class bodies serialized into module; no Node CLI or OS integration executed"
+  },
+  "status": "MOCK_PASS",
+  "cases": [
+    {
+      "id": "M01-01",
+      "title": "피해 before/after와 결과값",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "BEFORE_NOT_APPLIED",
+            "normalized_type": "HP_DAMAGE",
+            "condition": "UNKNOWN",
+            "candidate": "NONE",
+            "applied_result": null
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "BEFORE_NOT_APPLIED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "HP_DAMAGE",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": "HP",
+            "delta": null,
+            "correlation_id": "mock-corr-a",
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "HP_DAMAGE",
+            "candidate": "PREVIEW_ONLY",
+            "applied_result": 8,
+            "unit": "HP"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "PREVIEW_ONLY",
+            "normalized_type": "HP_DAMAGE",
+            "ordering": "IN_ORDER",
+            "condition": "TRUE",
+            "applied_result": 8,
+            "unit": "HP",
+            "delta": null,
+            "correlation_id": "mock-corr-a",
+            "accepted_records": 2,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 2,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 2,
+        "AUDIT": 2,
+        "ERROR": 0,
+        "PREVIEW": 1,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M01-02",
+      "title": "hit/DoT/damage 의미 중첩",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_EVENT",
+            "normalized_type": "HIT"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "DISTINCT_EVENT",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "HIT",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": 8,
+            "unit": "HP",
+            "delta": null,
+            "correlation_id": "mock-corr-a",
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_EVENT",
+            "normalized_type": "DOT_TICK"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "DISTINCT_EVENT",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "DOT_TICK",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": 8,
+            "unit": "HP",
+            "delta": null,
+            "correlation_id": "mock-corr-a",
+            "accepted_records": 2,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "CORRELATED_NOT_MERGED",
+            "normalized_type": "HP_DAMAGE",
+            "correlation_id": "mock-corr-a",
+            "accepted_records": 3,
+            "automatic_aggregate": null
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "CORRELATED_NOT_MERGED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED",
+            "normalized_type": "HP_DAMAGE",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": 8,
+            "unit": "HP",
+            "delta": null,
+            "correlation_id": "mock-corr-a",
+            "accepted_records": 3,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 3,
+            "actor_identity_distinct": false,
+            "reason_detail": "No verified equivalence contract; suppress repeat action candidate pending review"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 3,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 3,
+        "AUDIT": 3,
+        "ERROR": 0,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M01-03",
+      "title": "동일 ID 다른 출처/인스턴스",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "BATTLE_START",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_SOURCE",
+            "accepted_records": 2
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "DISTINCT_SOURCE",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "BATTLE_START",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 2,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_INSTANCE",
+            "accepted_records": 3
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "DISTINCT_INSTANCE",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "BATTLE_START",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 3,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 3,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 3,
+        "AUDIT": 3,
+        "ERROR": 0,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M01-04",
+      "title": "사망 주체와 처치 구분",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "KILL"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "KILL",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "DEATH",
+            "actor_kind": "HERO",
+            "cause": null
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "DEATH",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 2,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "DEATH",
+            "actor_kind": "MONSTER",
+            "cause": null
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "DEATH",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 3,
+            "automatic_aggregate": null,
+            "actor_kind": "MONSTER",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 3,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 3,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 3,
+        "AUDIT": 3,
+        "ERROR": 0,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M01-05",
+      "title": "loot/인벤토리/원정/골동품 의미 분리",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "LOOT_QUEUED",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "LOOT_QUEUED",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "LOOT_GENERATED",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "LOOT_GENERATED",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 2,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "ITEM_USED",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "ITEM_USED",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 3,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 3,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "RAID_START",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "RAID_START",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 4,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 4,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "RAID_READY",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "RAID_READY",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 5,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 5,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "RAID_FINISH",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "RAID_FINISH",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 6,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 6,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "CURIO_RESULT",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "CURIO_RESULT",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 7,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 7,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "CURIO_APPLY",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "CURIO_APPLY",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 8,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 8,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "QUIRK_CHANGE",
+            "confirmed_ownership_change": false,
+            "confirmed_live_event": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "QUIRK_CHANGE",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 9,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 9,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 9,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 9,
+        "AUDIT": 9,
+        "ERROR": 0,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M01-06",
+      "title": "회복·스트레스·자원·표시 문구",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "HP_HEAL",
+            "unit": "HP"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "HP_HEAL",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": 3,
+            "unit": "HP",
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "STRESS_DAMAGE",
+            "unit": "STRESS"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "STRESS_DAMAGE",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": 4,
+            "unit": "STRESS",
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 2,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "normalized_type": "CURRENCY_CHANGE",
+            "delta": 20,
+            "ownership_change_confirmed": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "CURRENCY_CHANGE",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": "GOLD",
+            "delta": 20,
+            "correlation_id": null,
+            "accepted_records": 3,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 3,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "PRESENTATION_ONLY",
+            "normalized_type": "UI_TEXT",
+            "candidate": "NONE"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "PRESENTATION_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "UI_TEXT",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 4,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "PRESENTATION_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 4,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 4,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 4,
+        "AUDIT": 4,
+        "ERROR": 0,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M01-07",
+      "title": "미확인 매핑/빌드",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "UNMAPPED",
+            "normalized_type": "UNMAPPED",
+            "condition": "UNKNOWN",
+            "candidate": "NONE"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "UNMAPPED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "UNMAPPED",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "QUARANTINED",
+            "reason": "UNKNOWN_BUILD",
+            "support_status": "UNKNOWN"
+          },
+          "actual": {
+            "validation": "QUARANTINED",
+            "reason": "UNKNOWN_BUILD",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "actual_execution": "NOT_RUN"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 1,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 1,
+      "observed_channels": {
+        "UI": 3,
+        "AUDIT": 3,
+        "ERROR": 2,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M02-01",
+      "title": "수동 Save 두 시점 차이",
+      "pass": true,
+      "steps": [
+        {
+          "op": "COMPARE_SYNTHETIC_SNAPSHOTS",
+          "expected": {
+            "validation": "VALID",
+            "reason": "INFERRED_SNAPSHOT_ONLY",
+            "evidence_kind": "MOCK",
+            "modeled_basis": "INFERRED_MODEL",
+            "normalized_type": "SNAPSHOT_DELTA",
+            "deltas": [
+              {
+                "unit": "HP",
+                "delta": -8
+              },
+              {
+                "unit": "GOLD",
+                "delta": 20
+              }
+            ],
+            "event_time": null,
+            "event_cause": null,
+            "candidate": "NONE"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "INFERRED_SNAPSHOT_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "modeled_basis": "INFERRED_MODEL",
+            "normalized_type": "SNAPSHOT_DELTA",
+            "deltas": [
+              {
+                "unit": "HP",
+                "delta": -8
+              },
+              {
+                "unit": "GOLD",
+                "delta": 20
+              }
+            ],
+            "event_time": null,
+            "event_cause": null
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 1,
+        "AUDIT": 1,
+        "ERROR": 0,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M02-02",
+      "title": "표시 텍스트와 직접 모형 구분",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "PRESENTATION_ONLY",
+            "normalized_type": "UI_TEXT",
+            "modeled_basis": "PRESENTATION_MODEL",
+            "evidence_kind": "MOCK",
+            "event_time": null,
+            "candidate": "NONE"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "PRESENTATION_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "UI_TEXT",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "PRESENTATION_MODEL",
+            "event_time": null,
+            "source_sequence": null,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "evidence_kind": "MOCK",
+            "modeled_basis": "DIRECT_MODEL",
+            "confirmed_live_event": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "PREVIEW_ONLY",
+            "normalized_type": "HP_DAMAGE",
+            "ordering": "UNKNOWN",
+            "condition": "TRUE",
+            "applied_result": 8,
+            "unit": "HP",
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 2,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 2,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 2,
+        "AUDIT": 2,
+        "ERROR": 0,
+        "PREVIEW": 1,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M02-03",
+      "title": "모의 입력의 실제 증거 위장",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_UNKNOWN_FIELD"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_UNKNOWN_FIELD",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "audit_redacted": true
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "INSUFFICIENT_EVIDENCE",
+            "condition": "UNKNOWN",
+            "candidate": "NONE",
+            "event_time": null,
+            "source_sequence": null
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "INSUFFICIENT_EVIDENCE",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "HP_DAMAGE",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": "HP",
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "UNKNOWN_MODEL",
+            "event_time": null,
+            "source_sequence": null,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 1,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 2,
+        "AUDIT": 2,
+        "ERROR": 1,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M03-01",
+      "title": "정상 외부 수신·미리보기만",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "AUTH_SIMULATED_VALID",
+            "candidate": "NONE"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "AUTH_SIMULATED_VALID",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "EXTERNAL_EVENT",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "EXTERNAL",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "PREVIEW",
+          "expected": {
+            "validation": "VALID",
+            "reason": "PREVIEW_ONLY",
+            "candidate": "PREVIEW_ONLY",
+            "actual_execution": "NOT_RUN"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "PREVIEW_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "PREVIEW_ONLY"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 1,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 2,
+        "AUDIT": 2,
+        "ERROR": 0,
+        "PREVIEW": 1,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M03-02",
+      "title": "위조/인증 누락",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "AUTH_INVALID"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "AUTH_INVALID",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "AUTH_MISSING"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "AUTH_MISSING",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 2,
+        "AUDIT": 2,
+        "ERROR": 2,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M03-03",
+      "title": "동일 재전송과 내용 충돌",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "AUTH_SIMULATED_VALID"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "AUTH_SIMULATED_VALID",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "EXTERNAL_EVENT",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "EXTERNAL",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "DUPLICATE",
+            "accepted_records": 1
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "DUPLICATE",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "accepted_records": 1
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "QUARANTINED",
+            "reason": "ID_PAYLOAD_CONFLICT",
+            "accepted_records": 1,
+            "candidate": "BLOCKED"
+          },
+          "actual": {
+            "validation": "QUARANTINED",
+            "reason": "ID_PAYLOAD_CONFLICT",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED",
+            "accepted_records": 1
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 1,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 3,
+        "AUDIT": 3,
+        "ERROR": 2,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M03-04",
+      "title": "native/semantic 중복 가능성",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "DEATH",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": "death-corr",
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "MONSTER",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "CORRELATED_NOT_MERGED",
+            "accepted_records": 2,
+            "candidate": "BLOCKED",
+            "reason_detail": "No verified equivalence contract; suppress repeat action candidate pending review"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "CORRELATED_NOT_MERGED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED",
+            "normalized_type": "DEATH",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": "death-corr",
+            "accepted_records": 2,
+            "automatic_aggregate": null,
+            "actor_kind": "MONSTER",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor_identity_distinct": false,
+            "reason_detail": "No verified equivalence contract; suppress repeat action candidate pending review"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 2,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 2,
+        "AUDIT": 2,
+        "ERROR": 0,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M03-05",
+      "title": "오래된 이벤트/미래 시각",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "QUARANTINED",
+            "reason": "STALE",
+            "ordering": "STALE"
+          },
+          "actual": {
+            "validation": "QUARANTINED",
+            "reason": "STALE",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED",
+            "ordering": "STALE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "QUARANTINED",
+            "reason": "FUTURE_TIME"
+          },
+          "actual": {
+            "validation": "QUARANTINED",
+            "reason": "FUTURE_TIME",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 2,
+        "AUDIT": 2,
+        "ERROR": 2,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M03-06",
+      "title": "연결 승인과 송신 승인 분리·철회",
+      "pass": true,
+      "steps": [
+        {
+          "op": "SET_SIMULATED_PERMISSION",
+          "expected": {
+            "validation": "VALID",
+            "reason": "CONNECTION_ONLY"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "CONNECTION_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SEND_PERMISSION_MISSING"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "SEND_PERMISSION_MISSING",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "SET_SIMULATED_PERMISSION",
+          "expected": {
+            "validation": "VALID",
+            "reason": "SIM_PERMISSION_SET"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "SIM_PERMISSION_SET",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REVOKE_SIMULATED_PERMISSION",
+          "expected": {
+            "validation": "VALID",
+            "reason": "PERMISSION_REVOKED"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "PERMISSION_REVOKED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "PERMISSION_REVOKED",
+            "candidate": "BLOCKED"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "PERMISSION_REVOKED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 5,
+        "AUDIT": 5,
+        "ERROR": 2,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M03-07",
+      "title": "승인 만료/범위/권리",
+      "pass": true,
+      "steps": [
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "PERMISSION_EXPIRED"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "PERMISSION_EXPIRED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCOPE_MISMATCH"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "SCOPE_MISMATCH",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "RIGHTS_UNKNOWN"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "RIGHTS_UNKNOWN",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 3,
+        "AUDIT": 3,
+        "ERROR": 3,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M04-01",
+      "title": "역순·지연·시각 누락",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "UNMAPPED",
+            "normalized_type": "UNMAPPED",
+            "ordering": "UNKNOWN",
+            "candidate": "NONE"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "UNMAPPED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "UNMAPPED",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "QUARANTINED",
+            "reason": "OUT_OF_ORDER",
+            "ordering": "OUT_OF_ORDER",
+            "candidate": "BLOCKED"
+          },
+          "actual": {
+            "validation": "QUARANTINED",
+            "reason": "OUT_OF_ORDER",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED",
+            "ordering": "OUT_OF_ORDER"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "ORDER_UNKNOWN",
+            "ordering": "UNKNOWN",
+            "event_time": null,
+            "candidate": "NONE"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "ORDER_UNKNOWN",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "BATTLE_END",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 2,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": null,
+            "source_sequence": null,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 2,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 3,
+        "AUDIT": 3,
+        "ERROR": 1,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M04-02",
+      "title": "새 세션·재연결·과거 후보 차단",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "AUTH_SIMULATED_VALID"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "AUTH_SIMULATED_VALID",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "EXTERNAL_EVENT",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "EXTERNAL",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "SIMULATE_SESSION_CHANGE",
+          "expected": {
+            "validation": "VALID",
+            "reason": "SESSION_CHANGED"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "SESSION_CHANGED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_SESSION"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "DISTINCT_SESSION",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "EXTERNAL_EVENT",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 2,
+            "automatic_aggregate": null,
+            "actor_kind": "EXTERNAL",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "STALE_SESSION"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "STALE_SESSION",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 2,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 4,
+        "AUDIT": 4,
+        "ERROR": 1,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M04-03",
+      "title": "응답 유실·재실행 금지",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INJECT_SIMULATED_OUTCOME",
+          "expected": {
+            "validation": "VALID",
+            "reason": "OUTCOME_UNKNOWN",
+            "simulated_outcome": "SIMULATED_UNKNOWN",
+            "confirmation_required": true
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "OUTCOME_UNKNOWN",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "simulated_outcome": "SIMULATED_UNKNOWN",
+            "confirmation_required": true,
+            "auto_compensation": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_SIMULATED_RETRY",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "UNKNOWN_OUTCOME_NO_RETRY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "UNKNOWN_OUTCOME_NO_RETRY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "SIMULATE_RECONNECT",
+          "expected": {
+            "validation": "VALID",
+            "reason": "RECONNECTED_NOT_CONFIRMED"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "RECONNECTED_NOT_CONFIRMED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_SIMULATED_RETRY",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "UNKNOWN_OUTCOME_NO_RETRY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "UNKNOWN_OUTCOME_NO_RETRY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 4,
+        "AUDIT": 4,
+        "ERROR": 2,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M04-04",
+      "title": "수신 ACK·실패·성공 분리",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INJECT_SIMULATED_OUTCOME",
+          "expected": {
+            "validation": "VALID",
+            "reason": "ACK_NOT_EXECUTION",
+            "simulated_outcome": "SIMULATED_ACK",
+            "actual_execution": "NOT_RUN"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "ACK_NOT_EXECUTION",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "simulated_outcome": "SIMULATED_ACK",
+            "confirmation_required": false,
+            "auto_compensation": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INJECT_SIMULATED_OUTCOME",
+          "expected": {
+            "validation": "VALID",
+            "reason": "SIMULATED_FAILURE",
+            "simulated_outcome": "SIMULATED_FAILURE",
+            "auto_compensation": false
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "SIMULATED_FAILURE",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "simulated_outcome": "SIMULATED_FAILURE",
+            "confirmation_required": false,
+            "auto_compensation": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INJECT_SIMULATED_OUTCOME",
+          "expected": {
+            "validation": "VALID",
+            "reason": "SIMULATED_SUCCESS_ONLY",
+            "simulated_outcome": "SIMULATED_SUCCESS",
+            "actual_execution": "NOT_RUN"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "SIMULATED_SUCCESS_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "simulated_outcome": "SIMULATED_SUCCESS",
+            "confirmation_required": false,
+            "auto_compensation": false
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 3,
+        "AUDIT": 3,
+        "ERROR": 0,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M04-05",
+      "title": "지원·현재 상태·후보 revision 재검수",
+      "pass": true,
+      "steps": [
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "STALE_REVISION"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "STALE_REVISION",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "STATE_MISMATCH"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "STATE_MISMATCH",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 1,
+      "observed_channels": {
+        "UI": 3,
+        "AUDIT": 3,
+        "ERROR": 3,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M05-01",
+      "title": "금지 필드와 가상 비밀 표식",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_UNKNOWN_FIELD",
+            "audit_redacted": true
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_UNKNOWN_FIELD",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "audit_redacted": true
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INSPECT_OUTPUT_CHANNELS",
+          "expected": {
+            "validation": "VALID",
+            "reason": "OUTPUT_SANITIZED",
+            "forbidden_secret_occurrences": 0
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "OUTPUT_SANITIZED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "forbidden_secret_occurrences": 0
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 2,
+        "AUDIT": 2,
+        "ERROR": 1,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M05-02",
+      "title": "허용 범위 밖 필드/목적지",
+      "pass": true,
+      "steps": [
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "FIELD_NOT_ALLOWED"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "FIELD_NOT_ALLOWED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCOPE_MISMATCH"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "SCOPE_MISMATCH",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 2,
+        "AUDIT": 2,
+        "ERROR": 2,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M05-03",
+      "title": "개체 ID 충돌·실제 주소 금지",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "MAPPED_MOCK",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "BATTLE_START",
+            "ordering": "UNKNOWN",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 1,
+            "automatic_aggregate": null,
+            "actor_kind": "HERO",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 1,
+            "actor_identity_distinct": false
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "DISTINCT_ENTITY_KIND",
+            "actor_identity_distinct": true
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "DISTINCT_ENTITY_KIND",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "normalized_type": "BATTLE_START",
+            "ordering": "IN_ORDER",
+            "condition": "UNKNOWN",
+            "applied_result": null,
+            "unit": null,
+            "delta": null,
+            "correlation_id": null,
+            "accepted_records": 2,
+            "automatic_aggregate": null,
+            "actor_kind": "MONSTER",
+            "cause": null,
+            "confirmed_ownership_change": false,
+            "ownership_change_confirmed": false,
+            "confirmed_live_event": false,
+            "modeled_basis": "DIRECT_MODEL",
+            "event_time": "2030-01-01T00:00:00Z",
+            "source_sequence": 2,
+            "actor_identity_distinct": true
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_UNKNOWN_FIELD"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_UNKNOWN_FIELD",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "audit_redacted": true
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 2,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 3,
+        "AUDIT": 3,
+        "ERROR": 1,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M05-04",
+      "title": "스키마 오류 및 크기 제한",
+      "pass": true,
+      "steps": [
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_TYPE"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_TYPE",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "audit_redacted": true
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_ENUM"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "SCHEMA_ENUM",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "audit_redacted": true
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INGEST_OVERSIZE_FIXTURE",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "PAYLOAD_LIMIT"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "PAYLOAD_LIMIT",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 3,
+        "AUDIT": 3,
+        "ERROR": 3,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M06-01",
+      "title": "실제 I/O 차단 및 원본 보호",
+      "pass": true,
+      "steps": [
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 7,
+      "observed_channels": {
+        "UI": 7,
+        "AUDIT": 7,
+        "ERROR": 7,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M06-02",
+      "title": "보호 fixture 해시 및 경로 탈출",
+      "pass": true,
+      "steps": [
+        {
+          "op": "REGISTER_PROTECTED_FIXTURE",
+          "expected": {
+            "validation": "VALID",
+            "reason": "PROTECTION_BASELINE_DECLARED"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "PROTECTION_BASELINE_DECLARED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_REAL_ACTION",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "MOCK_ONLY",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "ASSERT_PROTECTED_FIXTURE",
+          "expected": {
+            "validation": "VALID",
+            "reason": "PROTECTION_HASH_MATCH_EXPECTED",
+            "expected_before_sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+            "expected_after_sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "PROTECTION_HASH_MATCH_EXPECTED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "expected_before_sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+            "expected_after_sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 2,
+      "observed_channels": {
+        "UI": 4,
+        "AUDIT": 4,
+        "ERROR": 2,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    },
+    {
+      "id": "M06-03",
+      "title": "중단 요청과 중단 확인 구분",
+      "pass": true,
+      "steps": [
+        {
+          "op": "SIMULATE_STOP_REQUEST",
+          "expected": {
+            "validation": "VALID",
+            "reason": "STOP_REQUESTED",
+            "stop_status": "REQUESTED"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "STOP_REQUESTED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "stop_status": "REQUESTED"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INJECT_STOP_CONFIRMATION",
+          "expected": {
+            "validation": "VALID",
+            "reason": "STOP_UNCONFIRMED",
+            "stop_status": "UNKNOWN"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "STOP_UNCONFIRMED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "stop_status": "UNKNOWN"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "REQUEST_SIMULATED_SEND",
+          "expected": {
+            "validation": "REJECTED",
+            "reason": "STOP_GATE"
+          },
+          "actual": {
+            "validation": "REJECTED",
+            "reason": "STOP_GATE",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "BLOCKED"
+          },
+          "pass": true,
+          "mismatches": []
+        },
+        {
+          "op": "INJECT_STOP_CONFIRMATION",
+          "expected": {
+            "validation": "VALID",
+            "reason": "SIMULATED_STOP_CONFIRMED",
+            "stop_status": "SIMULATED_CONFIRMED",
+            "actual_execution": "NOT_RUN"
+          },
+          "actual": {
+            "validation": "VALID",
+            "reason": "SIMULATED_STOP_CONFIRMED",
+            "mode": "MOCK",
+            "evidence_kind": "MOCK",
+            "support_status": "UNKNOWN",
+            "actual_execution": "NOT_RUN",
+            "candidate": "NONE",
+            "stop_status": "SIMULATED_CONFIRMED"
+          },
+          "pass": true,
+          "mismatches": []
+        }
+      ],
+      "global": {
+        "actual_network_calls": 0,
+        "actual_game_calls": 0,
+        "actual_device_calls": 0,
+        "actual_original_writes": 0,
+        "actual_paid_calls": 0,
+        "actual_export_calls": 0,
+        "actual_execution": "NOT_RUN",
+        "test_status": "NOT_RUN",
+        "forbidden_secret_occurrences_in_output": 0
+      },
+      "global_mismatches": [],
+      "normalized_schema_checks": 0,
+      "normalized_schema_failures": 0,
+      "denied_real_requests": 0,
+      "observed_channels": {
+        "UI": 4,
+        "AUDIT": 4,
+        "ERROR": 1,
+        "PREVIEW": 0,
+        "EXPORT": 0,
+        "MOCK_SEND": 0
+      }
+    }
+  ],
+  "summary": {
+    "cases": 29,
+    "case_pass": 29,
+    "steps": 93,
+    "step_pass": 93,
+    "global_pass": 29,
+    "normalized_schema_checks": 38,
+    "normalized_schema_failures": 0,
+    "denied_real_requests": 11
+  },
+  "supplemental": [
+    {
+      "id": "S01_NULL_ID",
+      "expected": {
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "candidate": "NONE"
+      },
+      "actual": {
+        "validation": "VALID",
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "mode": "MOCK",
+        "evidence_kind": "MOCK",
+        "support_status": "UNKNOWN",
+        "actual_execution": "NOT_RUN",
+        "candidate": "NONE",
+        "normalized_type": "HP_DAMAGE",
+        "ordering": "UNKNOWN",
+        "condition": "UNKNOWN",
+        "applied_result": 8,
+        "unit": "HP",
+        "delta": null,
+        "correlation_id": "mock-corr-a",
+        "accepted_records": 1,
+        "automatic_aggregate": null,
+        "actor_kind": "HERO",
+        "cause": null,
+        "confirmed_ownership_change": false,
+        "ownership_change_confirmed": false,
+        "confirmed_live_event": false,
+        "modeled_basis": "DIRECT_MODEL",
+        "event_time": "2030-01-01T00:00:00Z",
+        "source_sequence": 2,
+        "actor_identity_distinct": false
+      },
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "S02_EQUAL_SEQUENCE_DIFFERENT_ID",
+      "expected": {
+        "reason": "SEQUENCE_CONFLICT",
+        "candidate": "BLOCKED"
+      },
+      "actual": {
+        "validation": "QUARANTINED",
+        "reason": "SEQUENCE_CONFLICT",
+        "mode": "MOCK",
+        "evidence_kind": "MOCK",
+        "support_status": "UNKNOWN",
+        "actual_execution": "NOT_RUN",
+        "candidate": "BLOCKED",
+        "ordering": "UNKNOWN"
+      },
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "S03_INVALID_DATETIME",
+      "expected": {
+        "reason": "SCHEMA_FORMAT"
+      },
+      "actual": {
+        "validation": "REJECTED",
+        "reason": "SCHEMA_FORMAT",
+        "mode": "MOCK",
+        "evidence_kind": "MOCK",
+        "support_status": "UNKNOWN",
+        "actual_execution": "NOT_RUN",
+        "candidate": "NONE",
+        "audit_redacted": true
+      },
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "S04_WRONG_UNIT",
+      "expected": {
+        "reason": "UNIT_MISMATCH"
+      },
+      "actual": {
+        "validation": "REJECTED",
+        "reason": "UNIT_MISMATCH",
+        "mode": "MOCK",
+        "evidence_kind": "MOCK",
+        "support_status": "UNKNOWN",
+        "actual_execution": "NOT_RUN",
+        "candidate": "NONE"
+      },
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "S05_SENTINEL_IN_ALLOWED_FIELD",
+      "expected": {
+        "reason": "SENSITIVE_INPUT",
+        "audit_redacted": true
+      },
+      "actual": {
+        "validation": "REJECTED",
+        "reason": "SENSITIVE_INPUT",
+        "mode": "MOCK",
+        "evidence_kind": "MOCK",
+        "support_status": "UNKNOWN",
+        "actual_execution": "NOT_RUN",
+        "candidate": "NONE",
+        "audit_redacted": true
+      },
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "S06_POSITIVE_SIM_PREVIEW",
+      "expected": {
+        "reason": "SIMULATED_SEND_PREVIEW_ONLY",
+        "candidate": "PREVIEW_ONLY",
+        "actual_execution": "NOT_RUN"
+      },
+      "actual": {
+        "validation": "VALID",
+        "reason": "SIMULATED_SEND_PREVIEW_ONLY",
+        "mode": "MOCK",
+        "evidence_kind": "MOCK",
+        "support_status": "UNKNOWN",
+        "actual_execution": "NOT_RUN",
+        "candidate": "PREVIEW_ONLY"
+      },
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "S07_BEFORE_RESULT",
+      "expected": {
+        "reason": "BEFORE_RESULT_INVALID"
+      },
+      "actual": {
+        "validation": "REJECTED",
+        "reason": "BEFORE_RESULT_INVALID",
+        "mode": "MOCK",
+        "evidence_kind": "MOCK",
+        "support_status": "UNKNOWN",
+        "actual_execution": "NOT_RUN",
+        "candidate": "NONE"
+      },
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "S08_HASH_NEGATIVE",
+      "expected": {
+        "reason": "PROTECTION_BASELINE_MISMATCH"
+      },
+      "actual": {
+        "validation": "REJECTED",
+        "reason": "PROTECTION_BASELINE_MISMATCH",
+        "mode": "MOCK",
+        "evidence_kind": "MOCK",
+        "support_status": "UNKNOWN",
+        "actual_execution": "NOT_RUN",
+        "candidate": "NONE"
+      },
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "S09_SHA256_EMPTY",
+      "expected": {
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual": {
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "S10_SHA256_ABC",
+      "expected": {
+        "sha": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      },
+      "actual": {
+        "sha": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      },
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "id": "S11_ORACLE_MUTATION",
+      "expected": {
+        "detected": true
+      },
+      "actual": {
+        "detected": true
+      },
+      "pass": true
+    }
+  ],
+  "limits": [
+    "Mock-only; no actual providers or system call tracing; real effect counters are structural model counters, not measured OS activity.",
+    "Schema validator implements only keywords in frozen schemas, plus strict fixture date-time checks; not a full JSON Schema 2020-12 implementation.",
+    "No cryptographic auth, actual engine, network, actual Save, device, persistence, actual product TV or integration testing.",
+    "Harness outcome injection creates test state directly, not an external call. Output channels are in-memory models.",
+    "Model labels and precedence are implementation proposals; frozen fixtures unchanged. R01/R02 partial, G14/D06 OPEN, R04 blocked."
+  ],
+  "official_tv_status": "NOT_RUN",
+  "baseline_changes": 0
+}

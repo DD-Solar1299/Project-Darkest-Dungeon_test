@@ -1,0 +1,5 @@
+# PLAN-01 — user approval checkpoint (2026-12-04)
+
+User statement: 지금가지 내용최종 승인
+
+Approval applies to work produced through 9ab13f084aab495e8cae2020827b2724dd6dff3f, including existing traceability documents and drafted acceptance scenarios. Skin unified 270 rows (4ff8f9894319ad629c2548b65e9aa69591d728fc), including 95 new AC candidates, and non-skin 44 rows accepted as planning baseline. Approval does not establish correctness of unverified game rules or resolve explicitly open decisions. PLAN-01 remains partially complete: remaining non-skin individual scenarios, exact AC/TV semantic mapping, tools/workspace individual refinement, semantic deduplication and historical omission/conflict review, final coverage denominator and PLAN-01-09/10 remain open. No implementation tests executed. Original protection, v1 scope and change control remain unchanged. No main merge authorized by this checkpoint; no Figma change. PLAN-001 overall remains Draft until remaining plan stages are completed. Existing source documents not rewritten.

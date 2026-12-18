@@ -1,0 +1,598 @@
+{
+  "document_id": "CR-V4-THM-001",
+  "decision_id": "V4-CR-THM-APPROVE-20261206",
+  "date_kst": "2026-12-06",
+  "status": "APPROVED_BOUNDED_AMENDMENT",
+  "user_direction": "변경하고 다음 작업 진행하자",
+  "interpretation": "Adopt preceding recommended C01–C05 bounded scope amendments; C06 research/support classification only. No implementation or actual support approval.",
+  "base": {
+    "version": "v1.0",
+    "commit": "e30d3aa3274569713a2521044056cb7f5d86404f",
+    "blob": "d17c0ff665539015ca71050b4f289cb85ea30928",
+    "path": "docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json",
+    "master_prior_blob": "f83ddf039ee71372d7c6e88e0053a85d06d694f6",
+    "branch": "docs/plan-01-traceability"
+  },
+  "effective_revision_policy": "Apply this immutable overlay to six existing R001 IDs and same AC IDs; original baseline and all other R001 definitions remain. The baseline counts remain 96/96/40. No new formal IDs, no change to existing 407 related-reference and 277 AC-TV role edges; additional scenario/reference mappings kept separately, reference candidates only.",
+  "clarify_amendment": {
+    "id": "CL-V4-01",
+    "revision": "R002",
+    "scope": "6 content domains as classification/selection links; existing 9 types retained; hero definitions, regions/quests and diseases explicitly selectable in theme plans subject to existing owner/support/rights. Prior exclusion of theme integration is superseded only for this bounded scope. Separate project DB/multi-mod export remain deferred."
+  },
+  "revisions": [
+    {
+      "change_id": "C01",
+      "id": "V4-THM-003",
+      "previous_revision": "R001",
+      "revision": "R002",
+      "approval": "APPROVED_BOUNDED_SPECIFICATION",
+      "priority": "P0",
+      "priority_policy": "Existing formal priority retained; CR P1 is candidate change scheduling only",
+      "disposition": "D",
+      "baseline_definition": {
+        "title": "대상 콘텐츠 구성",
+        "input": "대사·기벽·골동품·장신구·장비·몬스터·이벤트·구역 건물·건물 선택",
+        "process": "기존 레코드/신규 후보를 테마의 구성원으로 연결하고 유형 및 상태를 구분; 질병·퀘스트는 별도 확장 후보",
+        "output": "콘텐츠 구성표",
+        "original_related_contracts": "V2 MC, CREATE-01\\~07, V4-COM-004"
+      },
+      "baseline_ac_id": "V4-THM-AC03",
+      "baseline_ac_condition": "9개 기본 후보 유형을 구분하고 존재하는 레코드와 신규 후보 및 미지원 유형을 혼동하지 않는다.",
+      "baseline_ac_supplement": null,
+      "additional_requirement": "6개 콘텐츠 대분류를 테마 계획의 분류·선택·연결 대상으로 추가한다. 기존 9종은 기능 유형으로 유지하고 영웅 정의, 던전/지역·퀘스트 및 질병을 명시적 포함 후보로 확대한다. 데이터 유형/대분류는 서로 다른 분류 축. 실제 데이터 편집은 기존 소유 기능에 연결하고 미지원 표시. 6개 전부 포함 강제 금지.",
+      "additional_acceptance_condition": "AC-C01: 6개 대분류 및 9종 기존 유형을 매핑할 수 있고 신규 영웅·지역/퀘스트·질병 후보가 기존 담당 기능으로 연결된다. 동일 Source/ID 중복 계산 금지; 해당 없음/미지원/미확인 분리, 단순 계획 수정으로 원본/Workspace 불변.",
+      "scope_limit": "Existing supported contracts only; no new editing/analysis engine. Actual game support subject to gates.",
+      "related_ac_reference_candidates": [
+        "V4-THM-AC03",
+        "V4-COM-AC01",
+        "V4-COM-AC04"
+      ],
+      "tv_scenario_reference_candidates": [
+        "V4-THM-TV01"
+      ],
+      "source_row": "| C01 | THM-003 R002 검토 | 콘텐츠 범위 통합 | 현행 THM-003 기본 9종 및 질병/퀘스트 확장 보류 | 6개 콘텐츠 대분류를 테마 계획의 분류·선택·연결 대상으로 추가한다. 기존 9종은 기능 유형으로 유지하고 영웅 정의, 던전/지역·퀘스트 및 질병을 명시적 포함 후보로 확대한다. 데이터 유형/대분류는 서로 다른 분류 축. 실제 데이터 편집은 기존 소유 기능에 연결하고 미지원 표시. 6개 전부 포함 강제 금지. | AC-C01: 6개 대분류 및 9종 기존 유형을 매핑할 수 있고 신규 영웅·지역/퀘스트·질병 후보가 기존 담당 기능으로 연결된다. 동일 Source/ID 중복 계산 금지; 해당 없음/미지원/미확인 분리, 단순 계획 수정으로 원본/Workspace 불변. | THM-AC03, COM-AC01/04, THM-TV01; C01 범위 승인은 CL-V4-01의 질병/퀘스트 테마 확장 보류 부분만 개정 후보. SYS/STY/DUN 기존 기능 유지. | P1 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "change_id": "C02",
+      "id": "V4-THM-004",
+      "previous_revision": "R001",
+      "revision": "R002",
+      "approval": "APPROVED_BOUNDED_SPECIFICATION",
+      "priority": "P0",
+      "priority_policy": "Existing formal priority retained; CR P1 is candidate change scheduling only",
+      "disposition": "L",
+      "baseline_definition": {
+        "title": "신규 콘텐츠 및 기존 콘텐츠 응용",
+        "input": "테마 구성원·템플릿·참조 원본",
+        "process": "기존 전문 설정 및 ModCreationService로 생성/복사/편집 후보를 전달",
+        "output": "기존 편집 기능과 연결된 제작 후보",
+        "original_related_contracts": "MB-01\\~20, CREATE-01\\~07, V4-COM-004"
+      },
+      "baseline_ac_id": "V4-THM-AC04",
+      "baseline_ac_condition": "미확인 필드·등록 방식은 추측해 쓰지 않으며 편집 및 원본 보호 계약을 우회하지 않는다.",
+      "baseline_ac_supplement": null,
+      "additional_requirement": "테마 구성원별 의도(신규/수정/교체/확장/원본 유지)와 V3 MA 관측 결과를 분리 연결한다. 의도한 확장은 실제 여러 추가/수정 관계로 매핑 가능. 제거 의도는 기존 지원 범위·명시 승인 필요; 누락/실패만으로 삭제·대체 단정 금지. 변경 후보는 기존 Creator/BAA/전문 편집 책임에 전달.",
+      "additional_acceptance_condition": "AC-C02: 기준/비교 Source·Revision과 의도/관측을 동시에 표시한다. 확장 의도는 기존 MA 분류를 변경하지 않으며 실제 근거 없는 Removed/Replaced는 Unknown. 원본 유지 항목·충돌·stale·승인 범위 확인, 자동 쓰기/병합 없음.",
+      "scope_limit": "Existing supported contracts only; no new editing/analysis engine. Actual game support subject to gates.",
+      "related_ac_reference_candidates": [
+        "V4-THM-AC04",
+        "V4-THM-AC09",
+        "V4-COM-AC04",
+        "V4-COM-AC07",
+        "V3-MA-AC02",
+        "V3-BAA-AC14"
+      ],
+      "tv_scenario_reference_candidates": [
+        "V4-THM-TV01",
+        "V4-THM-TV02",
+        "V4-THM-TV04"
+      ],
+      "source_row": "| C02 | THM-004 R002 검토 | 제작 의도와 관측 변경의 연결 | 현행 THM-004 L + V3-MA-002 Added/Modified/Removed/Replaced/Referenced/Unchanged/Unknown | 테마 구성원별 의도(신규/수정/교체/확장/원본 유지)와 V3 MA 관측 결과를 분리 연결한다. 의도한 확장은 실제 여러 추가/수정 관계로 매핑 가능. 제거 의도는 기존 지원 범위·명시 승인 필요; 누락/실패만으로 삭제·대체 단정 금지. 변경 후보는 기존 Creator/BAA/전문 편집 책임에 전달. | AC-C02: 기준/비교 Source·Revision과 의도/관측을 동시에 표시한다. 확장 의도는 기존 MA 분류를 변경하지 않으며 실제 근거 없는 Removed/Replaced는 Unknown. 원본 유지 항목·충돌·stale·승인 범위 확인, 자동 쓰기/병합 없음. | THM-AC04/09, COM-AC04/07, V3-MA-AC02, V3-BAA-AC14; THM-TV01/02/04. L 유지(새 Diff 엔진 금지). | P1 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "change_id": "C03",
+      "id": "V4-THM-008",
+      "previous_revision": "R001",
+      "revision": "R002",
+      "approval": "APPROVED_BOUNDED_SPECIFICATION",
+      "priority": "P1",
+      "priority_policy": "Existing formal priority retained; CR P1 is candidate change scheduling only",
+      "disposition": "D",
+      "baseline_definition": {
+        "title": "테마 표현 및 리소스 일관성 검토",
+        "input": "기존/사용자 제공 이미지·FX·텍스트·출처",
+        "process": "기존 미리보기/리소스 검증과 테마 설정 비교; 권리 및 호환성 확인",
+        "output": "시각·설정 불일치 목록",
+        "original_related_contracts": "V4-COM-005, 기존 리소스 계약"
+      },
+      "baseline_ac_id": "V4-THM-AC08",
+      "baseline_ac_condition": "누락 리소스·권리 불명·호환 미검증 구분; AI 이미지/음성/Spine 생성은 포함하지 않는다.",
+      "baseline_ac_supplement": null,
+      "additional_requirement": "테마 계획의 기존 리소스 연결 범위를 스킨/이미지/Spine/FX/배경/UI/사운드/BGM/내레이션 등 확인된 타입까지 명시한다. 경로·파일 형식·참조·대체 의도·권리·로드/전역 슬롯 충돌 근거를 기존 Resource/Validation/AMM에서 연결. 신규 오디오/Spine 바이너리 편집기·전역 슬롯 증설은 아님. 실제 기존 지원 형식 확인 전 읽기/기획 한정.",
+      "additional_acceptance_condition": "AC-C03: 지원 리소스 유형·출처·실제 참조·권리·호환 상태, 해당 없음/미확인 및 경쟁 슬롯/로드 영향(증거 있을 때)을 표시한다. 확인된 기존 교체만 기존 편집기 전달; 권리 불명 복제/전송/배포 차단, 미지원 바이너리 임의 편집 금지.",
+      "scope_limit": "Existing supported contracts only; no new editing/analysis engine. Actual game support subject to gates.",
+      "related_ac_reference_candidates": [
+        "V4-THM-AC08",
+        "V4-THM-AC09",
+        "V4-COM-AC02",
+        "V4-COM-AC05",
+        "V4-COM-AC08"
+      ],
+      "tv_scenario_reference_candidates": [
+        "V4-THM-TV02",
+        "V4-THM-TV05",
+        "V4-SYS-TV02",
+        "V4-DUN-TV06"
+      ],
+      "source_row": "| C03 | THM-008 R002 검토 | 시각·UI·오디오·미디어 통합 검토 | 현행 이미지/FX/텍스트 기반 테마 일관성; V2 CDX 원본 조회/검증된 편집 및 공용 이미지/인벤토리 UI, 기존 전문 스킨/Resource, V3 BAA-011/AMM | 테마 계획의 기존 리소스 연결 범위를 스킨/이미지/Spine/FX/배경/UI/사운드/BGM/내레이션 등 확인된 타입까지 명시한다. 경로·파일 형식·참조·대체 의도·권리·로드/전역 슬롯 충돌 근거를 기존 Resource/Validation/AMM에서 연결. 신규 오디오/Spine 바이너리 편집기·전역 슬롯 증설은 아님. 실제 기존 지원 형식 확인 전 읽기/기획 한정. | AC-C03: 지원 리소스 유형·출처·실제 참조·권리·호환 상태, 해당 없음/미확인 및 경쟁 슬롯/로드 영향(증거 있을 때)을 표시한다. 확인된 기존 교체만 기존 편집기 전달; 권리 불명 복제/전송/배포 차단, 미지원 바이너리 임의 편집 금지. | THM-AC08/09, COM-AC02/05/08; THM-TV02/05, SYS-TV02, DUN-TV06; V2 CDX/RESP, V3-AMM-004/007. | P1 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "change_id": "C04",
+      "id": "V4-THM-011",
+      "previous_revision": "R001",
+      "revision": "R002",
+      "approval": "APPROVED_BOUNDED_SPECIFICATION",
+      "priority": "P0",
+      "priority_policy": "Existing formal priority retained; CR P1 is candidate change scheduling only",
+      "disposition": "D",
+      "baseline_definition": {
+        "title": "테마 변경 영향 및 검수",
+        "input": "테마 기준 revision·수정 후보·검수 상태",
+        "process": "설정 변경이 영향을 주는 구성원과 승인 후보를 추적하고 재검수 대상으로 표시",
+        "output": "변경 영향표·검수 기록",
+        "original_related_contracts": "V4-COM-001/005, V3-AL-023"
+      },
+      "baseline_ac_id": "V4-THM-AC11",
+      "baseline_ac_condition": "변경된 기준에 과거 승인을 자동 승계하지 않으며 무관한 구성원은 유지한다.",
+      "baseline_ac_supplement": null,
+      "additional_requirement": "테마 구성원·목표별 진행 및 검수/기술 검증/실게임 시험/적용/Export 상태를 독립 연결한다. 대상으로 선정한 항목/제외/해당 없음/미확인 분모를 명시하고, 이전 테마/Workspace revision과 변경 영향·기존 콘텐츠 보존 및 재검증 범위를 표시한다. 기존 보고서/작업 상태·검증 결과 소비; 별도 시험 실행기/저장소 없음.",
+      "additional_acceptance_condition": "AC-C04: 부분 실패/미확인/해당 없음이 섞인 계획에서 분자·분모와 상태별 근거를 표시한다. 편집 완료가 검수/PASS/출력 완료로 자동 전이되지 않고 revision·대상 변화 시 해당 증거 stale 처리; 무관한 정상 기록 유지. 비교 실패는 회귀 PASS 아님.",
+      "scope_limit": "Existing supported contracts only; no new editing/analysis engine. Actual game support subject to gates.",
+      "related_ac_reference_candidates": [
+        "V4-THM-AC11",
+        "V4-THM-AC12",
+        "V4-COM-AC05",
+        "V4-COM-AC07",
+        "V3-BAA-AC21",
+        "V3-BAA-AC23",
+        "V3-AMM-AC16",
+        "V3-DRE-AC08"
+      ],
+      "tv_scenario_reference_candidates": [
+        "V4-THM-TV04"
+      ],
+      "source_row": "| C04 | THM-011 R002 검토 | 테마 제작 범위·검수·회귀 증거 관리 | 현행 THM-011 변경 영향/재검수, V3 BAA-021/023 및 AMM-016, MB-15/20 | 테마 구성원·목표별 진행 및 검수/기술 검증/실게임 시험/적용/Export 상태를 독립 연결한다. 대상으로 선정한 항목/제외/해당 없음/미확인 분모를 명시하고, 이전 테마/Workspace revision과 변경 영향·기존 콘텐츠 보존 및 재검증 범위를 표시한다. 기존 보고서/작업 상태·검증 결과 소비; 별도 시험 실행기/저장소 없음. | AC-C04: 부분 실패/미확인/해당 없음이 섞인 계획에서 분자·분모와 상태별 근거를 표시한다. 편집 완료가 검수/PASS/출력 완료로 자동 전이되지 않고 revision·대상 변화 시 해당 증거 stale 처리; 무관한 정상 기록 유지. 비교 실패는 회귀 PASS 아님. | THM-AC11/12, COM-AC05/07, V3-BAA-AC21/23, V3-AMM-AC16, V3-DRE-AC08; THM-TV04 및 기존 A16/Validation/Report. UI/집계 기준 상세 Plan. | P1 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "change_id": "C05",
+      "id": "V4-THM-009",
+      "previous_revision": "R001",
+      "revision": "R002",
+      "approval": "APPROVED_BOUNDED_SPECIFICATION",
+      "priority": "P0",
+      "priority_policy": "Existing formal priority retained; CR P1 is candidate change scheduling only",
+      "disposition": "D",
+      "baseline_definition": {
+        "title": "테마 전체 관계 및 의존성 검토",
+        "input": "테마 구성표·ID/출처·관계·로드 문맥",
+        "process": "기존 Relation/Validation/모드 분석 결과를 테마 단위로 집계",
+        "output": "누락·충돌·미검증 관계 및 영향 범위",
+        "original_related_contracts": "V4-COM-005, V3 DRE/MA"
+      },
+      "baseline_ac_id": "V4-THM-AC09",
+      "baseline_ac_condition": "참조의 실제 근거와 가정/제안을 분리하고 필수 참조 누락 시 기존 출력 게이트 적용.",
+      "baseline_ac_supplement": null,
+      "additional_requirement": "테마의 검증/출력 목표 환경을 기존 프로필에 연결한다. 게임 빌드·모드 ID/버전/해시·DLC 요구/확보/설치/활성/미확인·로드 순서/실제 적용·신규/기존 Save 시험 조건을 구분한다. DLC 실제 검출/API는 기존 지원 확인 범위만; 별도 DLC 관리자·Steam 설치/소유 인증·Save 수정 없음. 독립 Steam 배포는 일반 Export 대상 아님.",
+      "additional_acceptance_condition": "AC-C05: 필수 DLC/모드가 누락·비활성·미확인 또는 빌드/로드가 다른 fixture에서 환경 불일치와 해당 필수 적용/출력 차단을 표시한다. 프로필 검사 통과≠실게임 호환, 환경 달라진 시험 증거 자동 승계 금지. 안전 기획/초안 및 권리 조건 독립.",
+      "scope_limit": "Existing supported contracts only; no new editing/analysis engine. Actual game support subject to gates.",
+      "related_ac_reference_candidates": [
+        "V4-THM-AC09",
+        "V4-COM-AC02",
+        "V4-COM-AC05",
+        "V4-COM-AC07",
+        "V4-COM-AC08",
+        "V3-MA-AC08",
+        "V3-AMM-AC05",
+        "V3-AMM-AC07",
+        "V3-AMM-AC14",
+        "V3-AMM-AC16"
+      ],
+      "tv_scenario_reference_candidates": [
+        "V4-THM-TV02",
+        "V4-THM-TV04",
+        "V4-THM-TV05",
+        "V4-DUN-TV06"
+      ],
+      "source_row": "| C05 | THM-009 R002 검토 | 테마 릴리스 환경·의존성 조건 연결 | 현행 THM-009 관계/의존 검토 및 COM-008, V3 AMM-014/007/005, MA-008, 기존 Source/프로필 | 테마의 검증/출력 목표 환경을 기존 프로필에 연결한다. 게임 빌드·모드 ID/버전/해시·DLC 요구/확보/설치/활성/미확인·로드 순서/실제 적용·신규/기존 Save 시험 조건을 구분한다. DLC 실제 검출/API는 기존 지원 확인 범위만; 별도 DLC 관리자·Steam 설치/소유 인증·Save 수정 없음. 독립 Steam 배포는 일반 Export 대상 아님. | AC-C05: 필수 DLC/모드가 누락·비활성·미확인 또는 빌드/로드가 다른 fixture에서 환경 불일치와 해당 필수 적용/출력 차단을 표시한다. 프로필 검사 통과≠실게임 호환, 환경 달라진 시험 증거 자동 승계 금지. 안전 기획/초안 및 권리 조건 독립. | THM-AC09, COM-AC02/05/07/08, V3-MA-AC08, V3-AMM-AC05/07/14/16; THM-TV02/04/05, DUN-TV06. 프로필 연결 변경만; 기존 분석기 재사용. | P1 |",
+      "execution": "NOT_RUN"
+    },
+    {
+      "change_id": "C06",
+      "id": "V4-DUN-008",
+      "previous_revision": "R001",
+      "revision": "R002",
+      "approval": "APPROVED_RESEARCH_AND_SUPPORT_CLASSIFICATION_ONLY",
+      "priority": "P1",
+      "priority_policy": "Existing formal priority retained; CR P1 is candidate change scheduling only",
+      "disposition": "D",
+      "baseline_definition": {
+        "title": "난이도·성장·보상 곡선 구성",
+        "input": "단계별 몬스터/인카운터·비용·보상·목표 난이도",
+        "process": "V3 BA의 확인된 지표·분석으로 단계별 난이도/보상 후보 비교 및 변경안 도출",
+        "output": "난이도·성장·보상 조정 후보",
+        "original_related_contracts": "V3-BA-011/012/013/018/021, V2 DUN/CDX"
+      },
+      "baseline_ac_id": "V4-DUN-AC08",
+      "baseline_ac_condition": "실측과 추정·가상값 구분; 보상 편집은 기존 소유 책임에 따라 수행하고 공용 Loot 전용 편집기 보류 유지.",
+      "baseline_ac_supplement": null,
+      "additional_requirement": "기존 형식이 신규 난이도 정의/등록/해금/퀘스트·출현·보상·UI/Localization·상태와의 연결을 지원하는지 기획 후보로 표현하고 지원 분류를 기록한다. 기존 난이도 조정은 기존 기능 재사용. 신규 난이도 엔진/Save 필드가 필요하면 V5 검토, 해당 V4 적용/출력 차단.",
+      "additional_acceptance_condition": "AC-C06: 기존 단계 조정과 신규 단계 후보가 독립 표시된다. 실제 등록 규칙/참조·UI/해금·출현·보상 및 기존/신규 Save 재진입 증거 없는 경우 지원 미확인/엔진 의존으로 표시하고 실제 게임 지원/출력 PASS 부여 금지. 검증된 형식만 기존 담당 기능으로 전달.",
+      "scope_limit": "Research/planning expression and support classification only; actual new difficulty registration/edit/export not approved until evidence and separate scope decision. No new runtime or Save fields.",
+      "related_ac_reference_candidates": [
+        "V4-DUN-AC02",
+        "V4-DUN-AC04",
+        "V4-DUN-AC05",
+        "V4-DUN-AC06",
+        "V4-DUN-AC08",
+        "V4-DUN-AC11",
+        "V4-COM-AC08",
+        "V3-BA-AC13"
+      ],
+      "tv_scenario_reference_candidates": [
+        "V4-DUN-TV01",
+        "V4-DUN-TV03",
+        "V4-DUN-TV04",
+        "V4-DUN-TV05",
+        "V4-SYS-TV01",
+        "V4-SYS-TV05"
+      ],
+      "source_row": "| C06 | DUN-008 R002 검토 | 신규 난이도 단계 표현 및 검증 | 현행 단계별 난이도/성장/보상 곡선; V3 BA-013, BAA-006 기존 단계 분석/조정. The Nightmare 공개 레벨 7 주장은 실제 등록 증거 아님 | 기존 형식이 신규 난이도 정의/등록/해금/퀘스트·출현·보상·UI/Localization·상태와의 연결을 지원하는지 기획 후보로 표현하고 지원 분류를 기록한다. 기존 난이도 조정은 기존 기능 재사용. 신규 난이도 엔진/Save 필드가 필요하면 V5 검토, 해당 V4 적용/출력 차단. | AC-C06: 기존 단계 조정과 신규 단계 후보가 독립 표시된다. 실제 등록 규칙/참조·UI/해금·출현·보상 및 기존/신규 Save 재진입 증거 없는 경우 지원 미확인/엔진 의존으로 표시하고 실제 게임 지원/출력 PASS 부여 금지. 검증된 형식만 기존 담당 기능으로 전달. | DUN-AC02/04/05/06/08/11, COM-AC08, V3-BA-AC13; DUN-TV01/03/04/05 및 SYS-TV01/05. 신규 런타임은 승인 대상 아님. | P1 |",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "e2e": [
+    {
+      "id": "THM-E2E-01",
+      "source_row": "| THM-E2E-01 | C01 | 동일 테마에서 적용 가능한 6대분류 구성원·기존 9 유형 선택; 미지원/해당 없음 구분 | THM-AC01/03, COM-AC01/04 | T01 |",
+      "status": "NOT_RUN",
+      "kind": "INTEGRATED_SCENARIO_NOT_NEW_AC"
+    },
+    {
+      "id": "THM-E2E-02",
+      "source_row": "| THM-E2E-02 | C02 | 기준 및 비교 Snapshot으로 제작 의도와 실제 MA 변경 종류 분리; 기존 유지 및 참조/미확인 보존 | THM-AC04/09/11, V3-MA-AC02 | T02 |",
+      "status": "NOT_RUN",
+      "kind": "INTEGRATED_SCENARIO_NOT_NEW_AC"
+    },
+    {
+      "id": "THM-E2E-03",
+      "source_row": "| THM-E2E-03 | 기존+기술 | 검증된 조건/상태/대상/효과/후속 조합의 실제 게임 동작; 미확인 후보는 제외/차단 | COM-AC03/08, SYS-AC02/03/04/10 | T04/06/07 |",
+      "status": "NOT_RUN",
+      "kind": "INTEGRATED_SCENARIO_NOT_NEW_AC"
+    },
+    {
+      "id": "THM-E2E-04",
+      "source_row": "| THM-E2E-04 | 재사용 | 기존 대사 수정/신규 창작, 용어·어투·설정·다국어·토큰·정상 복수 문자열 및 실제 발동 검증 | THM-AC02/05, AIC-AC04/08, STY-AC09 | T03 |",
+      "status": "NOT_RUN",
+      "kind": "INTEGRATED_SCENARIO_NOT_NEW_AC"
+    },
+    {
+      "id": "THM-E2E-05",
+      "source_row": "| THM-E2E-05 | C03 | 기존 리소스 참조·형식·권리·충돌/실제 표시·재생 확인 | THM-AC08/09, COM-AC02/05 | T05 |",
+      "status": "NOT_RUN",
+      "kind": "INTEGRATED_SCENARIO_NOT_NEW_AC"
+    },
+    {
+      "id": "THM-E2E-06",
+      "source_row": "| THM-E2E-06 | C05 | 복수 출처/빌드/DLC/로드 기준의 필수 참조 누락/충돌/미확인 및 대규모 스캔 실패 검출 | COM-AC04/05, THM-AC09, V3-MA-AC08 | T01/02/05/08/10 |",
+      "status": "NOT_RUN",
+      "kind": "INTEGRATED_SCENARIO_NOT_NEW_AC"
+    },
+    {
+      "id": "THM-E2E-07",
+      "source_row": "| THM-E2E-07 | 재사용 | 승인 Workspace 변경/Manifest 및 기존 명시 Custom Mod Export, 재탐색/게임 인식/실제 동작 별도; 독립 배포 별도 | COM-AC07/08, THM-AC12, NAV-AC04 | T09 |",
+      "status": "NOT_RUN",
+      "kind": "INTEGRATED_SCENARIO_NOT_NEW_AC"
+    },
+    {
+      "id": "THM-E2E-08",
+      "source_row": "| THM-E2E-08 | C04 | 이전/현재 테마·모드/환경·Revision 차이와 직접/간접 영향, 재검증, 기존 정상본 보호 | THM-AC11, V3-AMM-AC16, V3-BAA-AC23 | T02/07/08 |",
+      "status": "NOT_RUN",
+      "kind": "INTEGRATED_SCENARIO_NOT_NEW_AC"
+    },
+    {
+      "id": "THM-E2E-09",
+      "source_row": "| THM-E2E-09 | 재사용 | 원본 4종/Save RO, 승인 범위, stale/실패/권리/정상본 보호 및 안전 초안 분리 | COM-AC06/07, THM-AC12, UCT-AC12 | T08/09/10 |",
+      "status": "NOT_RUN",
+      "kind": "INTEGRATED_SCENARIO_NOT_NEW_AC"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "T01",
+      "topic": "대상 범위/등록",
+      "sample_ids": "BM01/02/03/04/07/09",
+      "condition": "6대분류 및 9 기존 유형, 영웅/지역/질병/퀘스트 포함/제외, 동일 ID/다른 Source, 참조·등록 및 실제 인식. 표본에 없는 유형 N/A. 신규 유형 불명은 후보 유지.",
+      "original_reference": "THM-TV01; COM-AC01/04; C01",
+      "method": "정적→게임 인식 별도",
+      "existing_tv_reference_candidates": [
+        "V4-THM-TV01"
+      ],
+      "source_row": "| T01 | 대상 범위/등록 | BM01/02/03/04/07/09 | 6대분류 및 9 기존 유형, 영웅/지역/질병/퀘스트 포함/제외, 동일 ID/다른 Source, 참조·등록 및 실제 인식. 표본에 없는 유형 N/A. 신규 유형 불명은 후보 유지. | THM-TV01; COM-AC01/04; C01 | 정적→게임 인식 별도 |",
+      "status": "NOT_RUN",
+      "note": "Scenario refinement only; not new formal TV or unconditional edge. Existing contract coverage and fixture applicability independently checked."
+    },
+    {
+      "id": "T02",
+      "topic": "변경 의도/관측 차이",
+      "sample_ids": "BM01/04/05/08/09",
+      "condition": "Base+동일 build vs mod snapshot, 이전/현재 mod, 삭제/대체 증거와 스캔 실패·순서 불명·확장·유지 구분. 원문/ID 보호 및 기존 Diff 결과 일치.",
+      "original_reference": "THM-TV01/02/04; V3-MA-AC02, AMM-016; C02",
+      "method": "정적/실제 Override 별도",
+      "existing_tv_reference_candidates": [
+        "V4-THM-TV01",
+        "V4-THM-TV02",
+        "V4-THM-TV04"
+      ],
+      "source_row": "| T02 | 변경 의도/관측 차이 | BM01/04/05/08/09 | Base+동일 build vs mod snapshot, 이전/현재 mod, 삭제/대체 증거와 스캔 실패·순서 불명·확장·유지 구분. 원문/ID 보호 및 기존 Diff 결과 일치. | THM-TV01/02/04; V3-MA-AC02, AMM-016; C02 | 정적/실제 Override 별도 |",
+      "status": "NOT_RUN",
+      "note": "Scenario refinement only; not new formal TV or unconditional edge. Existing contract coverage and fixture applicability independently checked."
+    },
+    {
+      "id": "T03",
+      "topic": "Localization/대사",
+      "sample_ids": "BM01/02/03/04/05/09",
+      "condition": "다국어·보호 토큰·정상 복수 대사·대상/실제 발동, 기존/신규/삭제 대사·LOC2 출력. OFF/권리 불명 전송 금지, AI 선택적.",
+      "original_reference": "THM-TV03, AIC-TV01/03, STY-TV04; RISK-LOC2",
+      "method": "정적→게임 표시 별도",
+      "existing_tv_reference_candidates": [
+        "V4-THM-TV03",
+        "V4-AIC-TV01",
+        "V4-AIC-TV03",
+        "V4-STY-TV04"
+      ],
+      "source_row": "| T03 | Localization/대사 | BM01/02/03/04/05/09 | 다국어·보호 토큰·정상 복수 대사·대상/실제 발동, 기존/신규/삭제 대사·LOC2 출력. OFF/권리 불명 전송 금지, AI 선택적. | THM-TV03, AIC-TV01/03, STY-TV04; RISK-LOC2 | 정적→게임 표시 별도 |",
+      "status": "NOT_RUN",
+      "note": "Scenario refinement only; not new formal TV or unconditional edge. Existing contract coverage and fixture applicability independently checked."
+    },
+    {
+      "id": "T04",
+      "topic": "복합 조건/상태/연쇄",
+      "sample_ids": "BM02/03/06/07/08/10/11",
+      "condition": "지역/퀘스트 해금, 전투·보상·시설·질병 치료/변신 등 개별/조합 및 정상/실패/중복/원복. Trigger 표현과 실제 필드·실행 순서 분리.",
+      "original_reference": "SYS-TV01\\~05, STY-TV01\\~04, DUN-TV01/03/04; RISK-RUNTIME",
+      "method": "실제 게임 조건별",
+      "existing_tv_reference_candidates": [
+        "V4-SYS-TV01",
+        "V4-SYS-TV02",
+        "V4-SYS-TV03",
+        "V4-SYS-TV04",
+        "V4-SYS-TV05",
+        "V4-STY-TV01",
+        "V4-STY-TV02",
+        "V4-STY-TV03",
+        "V4-STY-TV04",
+        "V4-DUN-TV01",
+        "V4-DUN-TV03",
+        "V4-DUN-TV04"
+      ],
+      "source_row": "| T04 | 복합 조건/상태/연쇄 | BM02/03/06/07/08/10/11 | 지역/퀘스트 해금, 전투·보상·시설·질병 치료/변신 등 개별/조합 및 정상/실패/중복/원복. Trigger 표현과 실제 필드·실행 순서 분리. | SYS-TV01\\~05, STY-TV01\\~04, DUN-TV01/03/04; RISK-RUNTIME | 실제 게임 조건별 |",
+      "status": "NOT_RUN",
+      "note": "Scenario refinement only; not new formal TV or unconditional edge. Existing contract coverage and fixture applicability independently checked."
+    },
+    {
+      "id": "T05",
+      "topic": "리소스·전역 슬롯/로드",
+      "sample_ids": "BM02/03/04/05/07/08/10/11",
+      "condition": "기존/지원 미디어 형식, 권리·참조·UI 시각/논리 차이, 두 로드 순서 및 실제 게임 BGM/FX/마을 렌더/보급 UI 관측. 제작자 주장만으로 단일 슬롯 확정 금지; 충돌을 패치로 해결 가능 여부 별도.",
+      "original_reference": "THM-TV02/05, SYS-TV02, DUN-TV06; V3-AMM-AC04/07; C03/05",
+      "method": "정적/실제 재생/권리 독립",
+      "existing_tv_reference_candidates": [
+        "V4-THM-TV02",
+        "V4-THM-TV05",
+        "V4-SYS-TV02",
+        "V4-DUN-TV06"
+      ],
+      "source_row": "| T05 | 리소스·전역 슬롯/로드 | BM02/03/04/05/07/08/10/11 | 기존/지원 미디어 형식, 권리·참조·UI 시각/논리 차이, 두 로드 순서 및 실제 게임 BGM/FX/마을 렌더/보급 UI 관측. 제작자 주장만으로 단일 슬롯 확정 금지; 충돌을 패치로 해결 가능 여부 별도. | THM-TV02/05, SYS-TV02, DUN-TV06; V3-AMM-AC04/07; C03/05 | 정적/실제 재생/권리 독립 |",
+      "status": "NOT_RUN",
+      "note": "Scenario refinement only; not new formal TV or unconditional edge. Existing contract coverage and fixture applicability independently checked."
+    },
+    {
+      "id": "T06",
+      "topic": "신규 난이도 및 규칙",
+      "sample_ids": "BM05/06",
+      "condition": "기존 단계 조정 vs 신규 단계 등록, 퀘스트·무작위 출현/가중치·난이도·UI/보상 및 기존/신규 Save. 지원 확인 전 신규 엔진 기능 확정 금지.",
+      "original_reference": "DUN-TV01/03/05, SYS-TV05; C06",
+      "method": "실게임 별도",
+      "existing_tv_reference_candidates": [
+        "V4-DUN-TV01",
+        "V4-DUN-TV03",
+        "V4-DUN-TV05",
+        "V4-SYS-TV05"
+      ],
+      "source_row": "| T06 | 신규 난이도 및 규칙 | BM05/06 | 기존 단계 조정 vs 신규 단계 등록, 퀘스트·무작위 출현/가중치·난이도·UI/보상 및 기존/신규 Save. 지원 확인 전 신규 엔진 기능 확정 금지. | DUN-TV01/03/05, SYS-TV05; C06 | 실게임 별도 |",
+      "status": "NOT_RUN",
+      "note": "Scenario refinement only; not new formal TV or unconditional edge. Existing contract coverage and fixture applicability independently checked."
+    },
+    {
+      "id": "T07",
+      "topic": "DLC/Save 및 진행",
+      "sample_ids": "BM02/03/06/07/08/09/10/11",
+      "condition": "DLC 소유/설치/활성/미확인 및 모드 요구·로드, 신규/기존 시험 Save 재진입/해금/상태 유지. 권한 있는 격리된 시험 환경의 게임 생성 Save 관측만; 도구 직접 수정 금지.",
+      "original_reference": "DUN-TV01/04/06, SYS-TV01, STY-TV02; C05; RISK-SAVE",
+      "method": "실제 게임·읽기 전용 관측",
+      "existing_tv_reference_candidates": [
+        "V4-DUN-TV01",
+        "V4-DUN-TV04",
+        "V4-DUN-TV06",
+        "V4-SYS-TV01",
+        "V4-STY-TV02"
+      ],
+      "source_row": "| T07 | DLC/Save 및 진행 | BM02/03/06/07/08/09/10/11 | DLC 소유/설치/활성/미확인 및 모드 요구·로드, 신규/기존 시험 Save 재진입/해금/상태 유지. 권한 있는 격리된 시험 환경의 게임 생성 Save 관측만; 도구 직접 수정 금지. | DUN-TV01/04/06, SYS-TV01, STY-TV02; C05; RISK-SAVE | 실제 게임·읽기 전용 관측 |",
+      "status": "NOT_RUN",
+      "note": "Scenario refinement only; not new formal TV or unconditional edge. Existing contract coverage and fixture applicability independently checked."
+    },
+    {
+      "id": "T08",
+      "topic": "진행/회귀/Revision",
+      "sample_ids": "전체 BM",
+      "condition": "선정/제외/해당 없음/미확인, 부분 실패·기존/새 환경·stale revision, 대상별 검수/실제 게임/출력 별도 분모 및 원문 유지. 업데이트 영향을 기존 AMM/DRE로 연결.",
+      "original_reference": "THM-TV04, AIC-TV04, UCT-TV04/05; C04",
+      "method": "정적/실패 fixture + 실제 회귀",
+      "existing_tv_reference_candidates": [
+        "V4-THM-TV04",
+        "V4-AIC-TV04",
+        "V4-UCT-TV04",
+        "V4-UCT-TV05"
+      ],
+      "source_row": "| T08 | 진행/회귀/Revision | 전체 BM | 선정/제외/해당 없음/미확인, 부분 실패·기존/새 환경·stale revision, 대상별 검수/실제 게임/출력 별도 분모 및 원문 유지. 업데이트 영향을 기존 AMM/DRE로 연결. | THM-TV04, AIC-TV04, UCT-TV04/05; C04 | 정적/실패 fixture + 실제 회귀 |",
+      "status": "NOT_RUN",
+      "note": "Scenario refinement only; not new formal TV or unconditional edge. Existing contract coverage and fixture applicability independently checked."
+    },
+    {
+      "id": "T09",
+      "topic": "패키지·배포 경계",
+      "sample_ids": "BM01/04/05/07/09/10/11",
+      "condition": "기존 DD1 Custom Mod Export 및 Manifest/재탐색/실제 인식, 일반 모드와 독립 Steam 배포 구분. 원본/Save 해시·승인·권리·실패 정상본 확인. 독립 배포 구조는 조사만.",
+      "original_reference": "THM-TV01/02/04/05, SYS-TV06, DUN-TV06; RISK-PACKAGE/WRITE/RIGHTS",
+      "method": "기존 패키지 시험; 독립 배포 보류",
+      "existing_tv_reference_candidates": [
+        "V4-THM-TV01",
+        "V4-THM-TV02",
+        "V4-THM-TV04",
+        "V4-THM-TV05",
+        "V4-SYS-TV06",
+        "V4-DUN-TV06"
+      ],
+      "source_row": "| T09 | 패키지·배포 경계 | BM01/04/05/07/09/10/11 | 기존 DD1 Custom Mod Export 및 Manifest/재탐색/실제 인식, 일반 모드와 독립 Steam 배포 구분. 원본/Save 해시·승인·권리·실패 정상본 확인. 독립 배포 구조는 조사만. | THM-TV01/02/04/05, SYS-TV06, DUN-TV06; RISK-PACKAGE/WRITE/RIGHTS | 기존 패키지 시험; 독립 배포 보류 |",
+      "status": "NOT_RUN",
+      "note": "Scenario refinement only; not new formal TV or unconditional edge. Existing contract coverage and fixture applicability independently checked."
+    },
+    {
+      "id": "T10",
+      "topic": "대규모 성능/실패",
+      "sample_ids": "BM01/04/05/07 및 혼합 환경",
+      "condition": "표본 규모/파일 수/기기·build·실측 시간/메모리·실패/취소/캐시 무효화·정상 데이터 보호, 필수 참조 누락 및 미측정≠0. 목표치는 V3 PERF Plan/Verify에서 정함.",
+      "original_reference": "COM-AC05/07, THM-TV04; V3 PERF/BAA-021/022; RISK-IDENTITY/WRITE",
+      "method": "기존 PERF/복구 시험 재사용",
+      "existing_tv_reference_candidates": [
+        "V4-THM-TV04"
+      ],
+      "source_row": "| T10 | 대규모 성능/실패 | BM01/04/05/07 및 혼합 환경 | 표본 규모/파일 수/기기·build·실측 시간/메모리·실패/취소/캐시 무효화·정상 데이터 보호, 필수 참조 누락 및 미측정≠0. 목표치는 V3 PERF Plan/Verify에서 정함. | COM-AC05/07, THM-TV04; V3 PERF/BAA-021/022; RISK-IDENTITY/WRITE | 기존 PERF/복구 시험 재사용 |",
+      "status": "NOT_RUN",
+      "note": "Scenario refinement only; not new formal TV or unconditional edge. Existing contract coverage and fixture applicability independently checked."
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "BM01",
+      "name": "LLE 1.8.7",
+      "source_row": "| BM01 | LLE 1.8.7 | [1.8.7 제작자 릴리스 소개](https://www.patreon.com/ancestress/posts/lustiest-lair-v1-173016435) | 테마 오버홀. 공개 검색 색인 릴리스 소개: 기존 영웅 대사·스킬명·UI 용어 재정의, 신규/교체 적·장신구·애니메이션·마을 이벤트, 기벽 제거 및 기존 클래스 참조 변경. 1.8.7 테스트 릴리스; 후속 1.8.8은 분석 범위 제외. | THM-001/002/003/004/005/008/011, SYS-002/004/008, AIC, V3-MA-002/BAA-010/012/014/AMM-016 | C01/02/03/04. 기존 ID vs 대체 클래스/실제 참조, 삭제와 스캔 누락, 현행 게임 빌드 및 기존 Save 회귀. 권한 있는 1.8.7 패키지 미확보·유료 원문/실파일 직접 확인 없음. |",
+      "evidence": "PUBLIC_DESCRIPTION_ONLY",
+      "actual_package": "NOT_ACQUIRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "BM02",
+      "name": "The Sunward Isles",
+      "source_row": "| BM02 | The Sunward Isles | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=1689234891) | 신규 지역. 6주차 마을 이벤트 진입, 신규 적·미니보스·보스·퀘스트 진행·골동품·위험·기벽·질병·보급품·구역 건물 및 확장 모드. | V2 DUN/HAM/CDX/MC; V4-STY-003/008, DUN-002/004/005/007/009, SYS-006; V3-MA-008/AMM-004/007 | C01/03/05. 주차 해금, 퀘스트→시설/보상, 실제 Region 등록, 별도 확장 의존 및 BGM 충돌. 음악 범위는 제작자 사례의 검증 질문. |",
+      "evidence": "PUBLIC_DESCRIPTION_ONLY",
+      "actual_package": "NOT_ACQUIRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "BM03",
+      "name": "Koala's Creature Collection (KCC)",
+      "source_row": "| BM03 | Koala's Creature Collection (KCC) | [Workshop](https://steamcommunity.com/workshop/filedetails/?id=2044162110) | 기존 지역 확장. 신규 적/미니보스, 전투 조합, 장신구·기벽·질병, 마을 이벤트, 일지·보급품 UI, 질병 치료 및 특수 변신 관련 설명. | V2 CDX/DUN/HAM; V4-THM-006/007/008, SYS-005/006/009, DUN-004, V3-MA-002/DRE-008/AMM-005 | C01/03/05. 변신/치료 및 지역·보상 관계, 신규/기존 Save·제거 후 영향, UI 배치와 논리 용량 분리. |",
+      "evidence": "PUBLIC_DESCRIPTION_ONLY",
+      "actual_package": "NOT_ACQUIRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "BM04",
+      "name": "Black Reliquary",
+      "source_row": "| BM04 | Black Reliquary | [Steam Store](https://store.steampowered.com/app/2119270/Black_Reliquary/) | 전면 개편. 독립 Steam 상품 배포, 신규 세계관·캠페인·지역·영웅·적·보스·내레이션·음악·게임플레이. DD1 및 Shieldbreaker/Crimson Court 소유 요구를 제작자 설명에 명시. | V4-THM-001/003/008, STY, SYS, DUN, COM-008/NAV-004; V2 MC; V3-MA-003/005/008/AMM-014 | C01/02/03/05. 기존 형식 기반 변경과 별도 배포/엔진 변경의 경계 독립 조사. 일반 Custom Mod Export로 동일 Steam 배포 보장 금지; 별도 배포 승인 없음. 엔진 수정이 확인될 경우 V5. |",
+      "evidence": "PUBLIC_DESCRIPTION_ONLY",
+      "actual_package": "NOT_ACQUIRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "BM05",
+      "name": "Pitch Black Dungeon (PBD)",
+      "source_row": "| BM05 | Pitch Black Dungeon (PBD) | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=824200473) · [Nexus](https://www.nexusmods.com/darkestdungeon/mods/57) | 규칙/밸런스 전면 개편. 공개 설명의 6.436 및 특정 구버전 빌드 표기; 대량 적 변종·능력·퀘스트·골동품·기벽·질병·경제/보상·UI·지역 생성 변경. 클래스/인벤토리/UI/DLC 패치 호환 제약을 명시. | V3-BAA-004/005/006/007/009/011/012/014, BA-011/012/013/015/017, AMM-004/014; V4-SYS-002/004/008/009, ECO-010, THM-010 | C02/03/04/05. 일괄 변형은 기존 BAA, 정적 경제 조정은 기존 V2/V3. 새 런타임 규칙은 별도 시험. 표시된 호환 범위는 제작자 주장/해당 버전 한정. |",
+      "evidence": "PUBLIC_DESCRIPTION_ONLY",
+      "actual_package": "NOT_ACQUIRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "BM06",
+      "name": "The Nightmare",
+      "source_row": "| BM06 | The Nightmare | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=953578540) | 엔드게임 확장. 추가 난이도 레벨 7, 조건별 무작위 보스/버프, 마을 전투 퀘스트, 장신구 및 별도 DLC 확장. 제작자 설명에 기존 Save 유지·특정 시설 상태 잔류 관련 주의. | V4-DUN-004/005/006/007/008, SYS-003/008/009, COM-008; V3-BA-013/BAA-006/GSE-008/014/AMM-005 | C05/06. 기존 난이도 값 조정과 신규 단계 정의/해금/등록의 차이, 보상·출현·UI·Save 지속성 실제 재현. 현행 호환 미검증. |",
+      "evidence": "PUBLIC_DESCRIPTION_ONLY",
+      "actual_package": "NOT_ACQUIRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "BM07",
+      "name": "Vermintide",
+      "source_row": "| BM07 | Vermintide | [Workshop](https://steamcommunity.com/workshop/filedetails/?id=2683922974) · [제작자 위키](https://github.com/ShallowIris/Vermintide-wiki/wiki) | 신규 지역 Warpstone Mines, 8주차 튜토리얼, 적·보스·기벽·질병·장신구·구역 건물 및 확장. 제작자 설명에 퀘스트-이벤트 누락, 마을 렌더·보급/인벤토리·BGM 로드 충돌, 대용량 주의. | V2 DUN/HAM/CDX; V4-DUN-002/004/007/009, THM-008/009/011, V3-AMM-004/007/014/016/PERF | C01/03/04/05. 두 로드 순서에서 참조/렌더/BGM/보급 화면 확인, 대형 스캔/검증/Export 성능. 정확한 충돌 규칙은 원문+실험 필요. |",
+      "evidence": "PUBLIC_DESCRIPTION_ONLY",
+      "actual_package": "NOT_ACQUIRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "BM08",
+      "name": "The Mountain — Updated Version",
+      "source_row": "| BM08 | The Mountain — Updated Version | [Workshop](https://steamcommunity.com/workshop/filedetails/?id=2279458041) | 신규 지역/상태 확장. 5주차 마을 이벤트, 신규 적/보스/골동품/기벽/질병·아이템, 특정 챔피언 보스 이후 질병 치료. 제작자가 구판 동시 사용 금지 및 타 지역 음악 충돌을 명시. | V4-STY-003/005/008, SYS-003/006, DUN-002/007, THM-008/011; V3-AMM-002/004/016 | C03/04/05. 구/개정판 실제 식별과 파일 대체, 보스 완료→치료 조건, 다중 지역 BGM 슬롯. 제작자 재배포 제한 준수. |",
+      "evidence": "PUBLIC_DESCRIPTION_ONLY",
+      "actual_package": "NOT_ACQUIRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "BM09",
+      "name": "Here Be Monsters 계열",
+      "source_row": "| BM09 | Here Be Monsters 계열 | [Full Release](https://steamcommunity.com/sharedfiles/filedetails/?id=2433996706) · [The New Shadow](https://steamcommunity.com/sharedfiles/filedetails/?id=2615050801) | 기존 지역 및 DLC 지역 적/미니보스·지역별 전투 출현·고유 장신구 드롭·로딩 팁/후속 확장. 두 페이지를 한 표본 계열로 비교. | V2 DUN/CDX/MC; V4-THM-006/007, DUN-004/008, SYS-009; V3-MA-002/008/AMM-014 | C01/02/05. 기존 레코드 추가와 대체 구분, 보상 소유, 확장 간 관계/지원 DLC 구분. 두 패키지의 필수 의존 관계 단정 금지. 재배포 제한 준수. |",
+      "evidence": "PUBLIC_DESCRIPTION_ONLY",
+      "actual_package": "NOT_ACQUIRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "BM10",
+      "name": "Farmstead Plus",
+      "source_row": "| BM10 | Farmstead Plus | [Workshop](https://steamcommunity.com/workshop/filedetails/?id=2271257412) | Color of Madness DLC 확장. 첫 농장 퀘스트 후 해금, 신규 보스/골동품·기존 엔드리스 요소 응용, 수정된 던전 배치·보상/파편 상점. 제작자 알려진 음악 충돌/전투 생성 예외. | V2 DUN/CDX; V4-DUN-002/003/004/005/008, SYS-009/ECO-010; V3-AMM-005/007/014 | C03/05. DLC 활성·원본 정의, 엔드리스와 일반 던전 데이터/배치·해금·보상 차이, 실제 게임 예외 및 Save 재진입. 일반 난이도/기본 모드와 별도 fixture. |",
+      "evidence": "PUBLIC_DESCRIPTION_ONLY",
+      "actual_package": "NOT_ACQUIRED",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "BM11",
+      "name": "Courtyard Plus",
+      "source_row": "| BM11 | Courtyard Plus | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=1419429961) | Crimson Court DLC 확장. 신규 퀘스트 유형·적/보스/보상·배경, 기존 스토리 퀘스트 유지, 감염/출현/AI 규칙과 특정 전투 배경 변화. | V2 DUN/CDX; V4-DUN-002/003/004/005/007, SYS-003/005/008/009; V3-GSE-003/008/AMM-004/014 | C01/03/05. DLC 원본 참조와 변경, 기존 스토리 보존 및 감염/조건부 출현, 전투 FX와 배경, 로드 순서·Save 재로드. 제작자 설명은 실제 엔진 증거 아님. |",
+      "evidence": "PUBLIC_DESCRIPTION_ONLY",
+      "actual_package": "NOT_ACQUIRED",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "counts": {
+    "req": 96,
+    "ac": 96,
+    "tv": 40,
+    "revised_req": 6,
+    "revised_ac": 6,
+    "new_formal_ids": 0,
+    "scenarios": 10,
+    "e2e": 9,
+    "reference_presence_checks": 103,
+    "invalid": 0
+  },
+  "guards": [
+    "V1–V3 frozen, V1 first. V4 Plan/implementation separate.",
+    "Seven inherited risks and rights OPEN; actual tests NOT_RUN; original four sources and Save read-only, single WorkspaceService, independent explicit Export, existing SAVE_BLOCK/EXPORT_BLOCK, A0–A5, committed registry, existing ownership/loot boundary.",
+    "No standalone Steam distribution, new SDK/runtime/engine, arbitrary scripts, or V6 external runtime I/O approved.",
+    "No actual package/version/hash or file-level analysis verified; no compatibility or game feature PASS."
+  ],
+  "source_notion": "https://app.notion.com/p/42ec68f5db4c819c86cdd03a9328f04c"
+}

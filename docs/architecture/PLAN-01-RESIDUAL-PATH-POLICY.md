@@ -1,0 +1,4 @@
+# RES-04 path comparison
+RES-04: CFG-02/P07/P14/P18/P26 및 W01 기본 프로그램 폴더 Workspace/, Export/ 유지. ENV-06 local data boundary는 저장소 외부 실제 사용자 데이터 분리 및 %LOCALAPPDATA% 앱 데이터 후보로 해석; 기본 Workspace/Export 경로 변경 승인으로 간주하지 않는다. 사용자 지정 가능, 원본 네 출처 RO, Workspace/Export RW, 실제 경로 중첩 차단, 미존재 폴더 확인 후 생성. 설치 폴더 쓰기 불가 시 안내 및 경로 변경 후보, 자동 무단 fallback 금지 후보. 개발 저장소 실제 데이터 커밋 금지. 권한/경로 이동/실제 경로 검증 NOT_RUN.
+Sources: https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1 ; https://app.notion.com/p/41cc68f5db4c815dad90f2931cf3eb83 ; https://app.notion.com/p/42bc68f5db4c8158ae79f95e10bb220a ; https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/chore/env-04-codex-review/docs/architecture/ENV-06-LAYOUT.md
+App data exact root and write failure policy remain design candidates. No code changes.

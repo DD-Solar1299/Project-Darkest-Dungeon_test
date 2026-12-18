@@ -1,0 +1,827 @@
+{
+  "document_id": "MP-04-RELATION-GRAPH-CONTRACT-MAP",
+  "version": "v0.1",
+  "date_kst": "2026-12-07",
+  "status": "LOGICAL_DESIGN_REVIEW",
+  "source_pins": [
+    {
+      "key": "mp02",
+      "path": "MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "commit": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    },
+    {
+      "key": "mp03",
+      "path": "MP-03-DATA-CONTRACT-MAP_v0.1.json",
+      "commit": "aa76e9f2ca02767734d6a9fd62a76f09e46d79a2",
+      "blob": "fa6f0db1b628c846a4bf8a4e48578f0207b21911"
+    },
+    {
+      "key": "v3",
+      "path": "INV-FIX-30_V3_Final_Requirements_Baseline_v1.0.json",
+      "commit": "878498e61c8598ddeaf5533e02a68b434d3272f9",
+      "blob": "535fcba5b3465257e40e6d1f83ebd8531e075d26"
+    },
+    {
+      "key": "dre",
+      "path": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+      "blob": "e6a00a6ceaa8c6e880fc4406b8e261cc09ac305f"
+    },
+    {
+      "key": "gse",
+      "path": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+      "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+      "blob": "13be67f042ffd168746e9f0bc6267b2483cf5dae"
+    },
+    {
+      "key": "amm",
+      "path": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+      "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+      "blob": "d2d5dedcf5f4a73df7cb453d7c60ae01a27c4630"
+    },
+    {
+      "key": "com",
+      "path": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+      "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+      "blob": "713fb66ca769c06855520737449ed34760ed3380"
+    },
+    {
+      "key": "v4",
+      "path": "INV-V4-FINAL_Requirements_Baseline_v1.0.json",
+      "commit": "e30d3aa3274569713a2521044056cb7f5d86404f",
+      "blob": "d17c0ff665539015ca71050b4f289cb85ea30928"
+    },
+    {
+      "key": "v5",
+      "path": "INV-V5-FINAL_Requirements_Baseline_v1.0.json",
+      "commit": "a7f92fff58cab4aa1d06dd2661123f4dc49c6f9b",
+      "blob": "4c33de77077ecb8383b3c7e21cbdc984ba0fcdf4"
+    },
+    {
+      "key": "v6",
+      "path": "INV-V6-FINAL_Requirements_Baseline_v1.0.json",
+      "commit": "8c9d96841c8d473ee3717d68a3e1c4d885fa2571",
+      "blob": "aee5b0a567be5eb572e466c08b346c5be5eb656f"
+    },
+    {
+      "key": "cross",
+      "path": "MP-01-CROSS-VERSION-AUDIT_2026-12-06.json",
+      "commit": "596bdc2c51ae23d6dd9caec01f4277eb3c6469aa",
+      "blob": "b202db05b20bbdcf89773d93e714c74b72ed4b8f"
+    },
+    {
+      "key": "closure",
+      "path": "MP-01-AUDIT-CLOSURE_2026-12-06.md",
+      "commit": "829a3ce92ef8728689a7a1c28443433e4aedf360",
+      "blob": "7791f8d6f15e81f9ccfe7b3821b156598258a736"
+    }
+  ],
+  "notion_sources": {
+    "v1_relation": "42cc68f5db4c818481adf62cc9a361ec",
+    "v2_relation": "42cc68f5db4c81cea4b0d9ca3d37e420",
+    "v2_mm": "42dc68f5db4c8129b965dce77597db5c",
+    "v2_mc": "42dc68f5db4c81c18e6cd91993b40f3e",
+    "dep": "42cc68f5db4c81caa96ae875a181ecb7"
+  },
+  "graphs": [
+    {
+      "id": "CONTENT",
+      "version": "V1/V2/V3",
+      "owner": "A08/I05; D02; I04 extraction",
+      "data_family_refs": [
+        "RELATION",
+        "EVIDENCE",
+        "RECORD",
+        "IDENTITY",
+        "LOC",
+        "RESOURCE",
+        "INDEX"
+      ],
+      "nodes": "RecordRef / target selector / resource ref",
+      "edges": "definition, reference, ownership, modifier, restriction, reward, interaction, localization, resource",
+      "rule": "exact source+context; unresolved selector retained; same edge reverse query",
+      "cycle": "data cycles may be valid; bounded traversal",
+      "classification": "LOGICAL_GRAPH_VIEW_NOT_NEW_STORAGE_OR_CALL_PERMISSION"
+    },
+    {
+      "id": "MOD_DEP",
+      "version": "V1/V2/V3",
+      "owner": "A15/A16/A08 references",
+      "data_family_refs": [
+        "EFFECTIVE",
+        "RELATION",
+        "EVIDENCE",
+        "SOURCE"
+      ],
+      "nodes": "source-qualified mod/version",
+      "edges": "required, optional, external, unknown; containment separate",
+      "rule": "declared dependency plus version/target/coverage; no name-based hard edges",
+      "cycle": "required confirmed edges only SCC; missing/unknown separate",
+      "classification": "LOGICAL_GRAPH_VIEW_NOT_NEW_STORAGE_OR_CALL_PERMISSION"
+    },
+    {
+      "id": "ORDER",
+      "version": "V1/V2/V3",
+      "owner": "A15; A08 reference",
+      "data_family_refs": [
+        "EFFECTIVE",
+        "EVIDENCE",
+        "SOURCE",
+        "INDEX"
+      ],
+      "nodes": "mod/provider/profile",
+      "edges": "configured order, verified game order, proposed precedence",
+      "rule": "discovery order not engine order; hard precedence only verified/approved rule",
+      "cycle": "contradictory constraints separate from dependencies; no actual apply",
+      "classification": "LOGICAL_GRAPH_VIEW_NOT_NEW_STORAGE_OR_CALL_PERMISSION"
+    },
+    {
+      "id": "FLOW",
+      "version": "V2/V3",
+      "owner": "D03 reference; GSE logical responsibility",
+      "data_family_refs": [
+        "RULE",
+        "RELATION",
+        "EVIDENCE",
+        "ANALYSIS"
+      ],
+      "nodes": "trigger, condition, target, action, effect, state, resource, result",
+      "edges": "condition/transition/effect; explicit order only",
+      "rule": "static ref != actual execution; true/false/unknown",
+      "cycle": "loops/retrigger can be valid; no termination or causality claim",
+      "classification": "LOGICAL_GRAPH_VIEW_NOT_NEW_STORAGE_OR_CALL_PERMISSION"
+    },
+    {
+      "id": "IMPACT",
+      "version": "V3",
+      "owner": "DRE logical responsibility; A08 reference",
+      "data_family_refs": [
+        "ANALYSIS",
+        "RELATION",
+        "EVIDENCE",
+        "WORK",
+        "INDEX"
+      ],
+      "nodes": "fixed snapshot refs or virtual overlay",
+      "edges": "forward prerequisites/reverse consumers/multi-hop paths",
+      "rule": "direction, evidence, path, condition, coverage, stale reason",
+      "cycle": "visited set/depth/node/edge limits; no auto-edit",
+      "classification": "LOGICAL_GRAPH_VIEW_NOT_NEW_STORAGE_OR_CALL_PERMISSION"
+    },
+    {
+      "id": "CREATIVE",
+      "version": "V4",
+      "owner": "A16/A13/A14 references; logical creation",
+      "data_family_refs": [
+        "CREATIVE",
+        "RULE",
+        "RELATION",
+        "WORK",
+        "EVIDENCE"
+      ],
+      "nodes": "plan/member/technique/scene/state candidates",
+      "edges": "plan membership, technique use, scene order, proposed dependencies",
+      "rule": "R002 affected revision/review; plans not runtime facts",
+      "cycle": "plan cycles not engine proof; validate supported format",
+      "classification": "LOGICAL_GRAPH_VIEW_NOT_NEW_STORAGE_OR_CALL_PERMISSION"
+    },
+    {
+      "id": "RUNTIME",
+      "version": "V5",
+      "owner": "isolated research",
+      "data_family_refs": [
+        "OBSERVE",
+        "RULE",
+        "EVIDENCE",
+        "RESOURCE"
+      ],
+      "nodes": "session instance, state definition, observed event",
+      "edges": "observed state/transition, inference, scope",
+      "rule": "build/session/time/identity/evidence; separate actual vs simulated",
+      "cycle": "repeated state not necessarily error; no write/persistence approval",
+      "classification": "LOGICAL_GRAPH_VIEW_NOT_NEW_STORAGE_OR_CALL_PERMISSION"
+    },
+    {
+      "id": "EXTERNAL",
+      "version": "V6",
+      "owner": "isolated research",
+      "data_family_refs": [
+        "EXTERNAL",
+        "OBSERVE",
+        "RULE",
+        "EVIDENCE"
+      ],
+      "nodes": "source authority/event/action candidates",
+      "edges": "direction, authority, mapping, acknowledgment, result",
+      "rule": "auth, event identity, version, units, permission; mock first",
+      "cycle": "feedback/dedup guard, no automatic retry/payout/action",
+      "classification": "LOGICAL_GRAPH_VIEW_NOT_NEW_STORAGE_OR_CALL_PERMISSION"
+    },
+    {
+      "id": "TRACE",
+      "version": "V1~V6",
+      "owner": "design management only",
+      "data_family_refs": [
+        "EVIDENCE",
+        "IDENTITY"
+      ],
+      "nodes": "REQ/AC/TV/qualified prior refs",
+      "edges": "direct/active, conditional, context, regression, deferred, prior reference",
+      "rule": "retain native role vocabulary and revision; no semantic equivalence",
+      "cycle": "reference cycles not hard implementation dependency",
+      "classification": "LOGICAL_GRAPH_VIEW_NOT_NEW_STORAGE_OR_CALL_PERMISSION"
+    },
+    {
+      "id": "ARCH",
+      "version": "V1~V6",
+      "owner": "PLAN-02-04/10; MP-02",
+      "data_family_refs": [
+        "EVIDENCE"
+      ],
+      "nodes": "module/call/import/dispatch node",
+      "edges": "approved direct allowlist, actual import, dispatch, candidate refs separately",
+      "rule": "40/97 approved only; A05 A04-only; X01 split in actual code graph",
+      "cycle": "approved direct graph acyclic; actual graph not tested",
+      "classification": "LOGICAL_GRAPH_VIEW_NOT_NEW_STORAGE_OR_CALL_PERMISSION"
+    }
+  ],
+  "dre_mapping": [
+    {
+      "id": "V3-DRE-001",
+      "title": "관계 유형 분류",
+      "source_pointer": "/requirements/13",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "CONTENT"
+      ],
+      "design": "typed classification; multiple meanings retained",
+      "ac_refs": [
+        "V3-DRE-AC01"
+      ]
+    },
+    {
+      "id": "V3-DRE-002",
+      "title": "정방향 참조 분석",
+      "source_pointer": "/requirements/14",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "CONTENT"
+      ],
+      "design": "forward exact candidate lookup",
+      "ac_refs": [
+        "V3-DRE-AC02"
+      ]
+    },
+    {
+      "id": "V3-DRE-003",
+      "title": "역방향 참조 분석",
+      "source_pointer": "/requirements/15",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "CONTENT"
+      ],
+      "design": "reverse same edge",
+      "ac_refs": [
+        "V3-DRE-AC03"
+      ]
+    },
+    {
+      "id": "V3-DRE-004",
+      "title": "다단계 관계 추적",
+      "source_pointer": "/requirements/16",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "IMPACT"
+      ],
+      "design": "bounded traversal",
+      "ac_refs": [
+        "V3-DRE-AC04",
+        "V3-DRE-AC16"
+      ]
+    },
+    {
+      "id": "V3-DRE-005",
+      "title": "연쇄 효과 분석",
+      "source_pointer": "/requirements/17",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "FLOW",
+        "IMPACT"
+      ],
+      "design": "conditional effect chain; no execution proof",
+      "ac_refs": [
+        "V3-DRE-AC05"
+      ]
+    },
+    {
+      "id": "V3-DRE-006",
+      "title": "교차 모드 관계 분석",
+      "source_pointer": "/requirements/18",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "CONTENT",
+        "MOD_DEP",
+        "ORDER"
+      ],
+      "design": "cross-source candidates; effective separate",
+      "ac_refs": [
+        "V3-DRE-AC06"
+      ]
+    },
+    {
+      "id": "V3-DRE-007",
+      "title": "조건부 관계 분석",
+      "source_pointer": "/requirements/19",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "FLOW",
+        "IMPACT"
+      ],
+      "design": "three-valued conditions",
+      "ac_refs": [
+        "V3-DRE-AC07"
+      ]
+    },
+    {
+      "id": "V3-DRE-008",
+      "title": "변경 영향 범위 분석",
+      "source_pointer": "/requirements/20",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "IMPACT"
+      ],
+      "design": "direct/indirect affected candidates",
+      "ac_refs": [
+        "V3-DRE-AC08",
+        "V3-DRE-AC16"
+      ]
+    },
+    {
+      "id": "V3-DRE-009",
+      "title": "관계 오류 및 순환 참조 분석",
+      "source_pointer": "/requirements/21",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "CONTENT",
+        "MOD_DEP",
+        "FLOW"
+      ],
+      "design": "cycle type distinction",
+      "ac_refs": [
+        "V3-DRE-AC09",
+        "V3-DRE-AC16"
+      ]
+    },
+    {
+      "id": "V3-DRE-010",
+      "title": "관계 그래프 시각화",
+      "source_pointer": "/requirements/22",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "CONTENT",
+        "IMPACT"
+      ],
+      "design": "graph projection with hidden/partial scope",
+      "ac_refs": [
+        "V3-DRE-AC10"
+      ]
+    },
+    {
+      "id": "V3-DRE-011",
+      "title": "관계 검색 및 필터",
+      "source_pointer": "/requirements/23",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "CONTENT",
+        "IMPACT"
+      ],
+      "design": "scope/filter/search",
+      "ac_refs": [
+        "V3-DRE-AC11"
+      ]
+    },
+    {
+      "id": "V3-DRE-012",
+      "title": "관계 비교 분석",
+      "source_pointer": "/requirements/24",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "CONTENT",
+        "IMPACT"
+      ],
+      "design": "comparable revision diff",
+      "ac_refs": [
+        "V3-DRE-AC12"
+      ]
+    },
+    {
+      "id": "V3-DRE-013",
+      "title": "가상 변경 영향 분석",
+      "source_pointer": "/requirements/25",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "IMPACT"
+      ],
+      "design": "virtual overlay only",
+      "ac_refs": [
+        "V3-DRE-AC13"
+      ]
+    },
+    {
+      "id": "V3-DRE-014",
+      "title": "관계 패턴 탐색",
+      "source_pointer": "/requirements/26",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "CONTENT",
+        "IMPACT"
+      ],
+      "design": "pattern candidate",
+      "ac_refs": [
+        "V3-DRE-AC14"
+      ]
+    },
+    {
+      "id": "V3-DRE-015",
+      "title": "분석 결과 저장 및 연계",
+      "source_pointer": "/requirements/27",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+      "graphs": [
+        "IMPACT"
+      ],
+      "design": "history/handoff, no write",
+      "ac_refs": [
+        "V3-DRE-AC15"
+      ]
+    }
+  ],
+  "selected_support_refs": [
+    {
+      "id": "V3-COM-02",
+      "title": "분석 대상 및 범위",
+      "process": "명시한 출처와 대상 범위를 고정하고 검색·필터·다중 선택 결과를 반영; 포함·제외·접근 실패를 구분한다. 필터 미지정과 빈 선택을 구분한다.",
+      "exception": "빈 선택을 전체 조회로 변환하지 않음; 실패 출처 제외 상태 표시",
+      "source_pointer": "/requirements/1",
+      "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json"
+    },
+    {
+      "id": "V3-COM-03",
+      "title": "관계 및 영향 분석",
+      "process": "정방향·역방향·다단계·교차 모드 관계, 변경 영향, 순환 및 미해결 참조를 탐색; 직접 근거와 추정/사용자 제안을 구분한다.",
+      "exception": "순환·누락에서 무한 탐색하지 않음; 관계가 실행 순서를 증명하지 않음",
+      "source_pointer": "/requirements/2",
+      "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json"
+    },
+    {
+      "id": "V3-COM-04",
+      "title": "분석 수준 및 신뢰성",
+      "process": "L1 원문, L2 참조, L3 의미 해석, L4 조건부 추정, L5 검증된 규칙 재현을 구분; 분석 수준과 검증 상태를 독립 표시한다.",
+      "exception": "L5라도 실제 게임 일치가 별도 검증되지 않으면 단정 금지; 추정/부분 결과를 사실로 승격 금지",
+      "source_pointer": "/requirements/3",
+      "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json"
+    },
+    {
+      "id": "V3-COM-06",
+      "title": "비교 분석",
+      "process": "비교 대상의 출처·Revision·조건·단위/범위를 표시; 동일 기준에서 차이를 산출하고 비교 불가 항목을 구분한다.",
+      "exception": "누락/실패를 0 또는 삭제로 단정하지 않고 비교 불가 값은 차이 계산 금지",
+      "source_pointer": "/requirements/5",
+      "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json"
+    },
+    {
+      "id": "V3-COM-07",
+      "title": "분석 근거 및 검증 상태",
+      "process": "미분석/미확인/추정/부분 검증/검증 완료/검증 실패/재검증 필요를 구별하며 근거와 제한을 연결; 데이터/규칙 변경 시 기존 증거 보존 및 적용 가능성 재평가.",
+      "exception": "근거 누락/불일치/오래된 결과는 경고; 미실행 PASS 금지",
+      "source_pointer": "/requirements/6",
+      "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json"
+    },
+    {
+      "id": "V3-MA-002",
+      "title": "변경 사항 분석",
+      "process": "같은 비교 기준으로 Added/Modified/Removed/Replaced/Referenced/Unchanged/Unknown 분류; Removed는 확인 근거 필요, Replaced는 확인된 대체 규칙 또는 명시 정의와 연결",
+      "exception": "단순 파일 부재/스캔 실패를 삭제로 확정하지 않음; actual override 미확인 표시",
+      "source_pointer": "/requirements/1",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json"
+    },
+    {
+      "id": "V3-MA-008",
+      "title": "모드 의존성 분석",
+      "process": "필수/선택/외부/미확인 의존성을 구분하고 대상 존재·버전 조건·순환 후보를 DRE 관계에서 확인",
+      "exception": "탐색 실패와 실제 누락 분리; 부모/자식만으로 필수 단정 금지",
+      "source_pointer": "/requirements/7",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json"
+    },
+    {
+      "id": "V3-MA-009",
+      "title": "고급 충돌 분석",
+      "process": "파일·ID·리소스·규칙 수준 충돌 후보와 중복/Override 후보 분리, DRE 영향 연결",
+      "exception": "순서/규칙 미확인 시 실제 충돌 또는 승자 단정 금지",
+      "source_pointer": "/requirements/8",
+      "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json"
+    },
+    {
+      "id": "V3-GSE-002",
+      "title": "시스템 구성 분석",
+      "process": "정의·조건·행동·결과·참조·리소스 연결을 구성별 분석",
+      "exception": "누락/모호 관계 표시, 구성 연결만으로 실행 순서 확정 금지",
+      "source_pointer": "/requirements/1",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json"
+    },
+    {
+      "id": "V3-GSE-003",
+      "title": "발동 조건 분석",
+      "process": "명시 조건을 만족/불만족/판정 불가로 분석",
+      "exception": "미지원 조건을 false로 치환 금지, 실제 동작은 검증 범위만",
+      "source_pointer": "/requirements/2",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json"
+    },
+    {
+      "id": "V3-GSE-004",
+      "title": "실행 순서 분석",
+      "process": "확인된 실행 순서와 추정 순서 분리, 조건과 순서의 근거 기록",
+      "exception": "파일/그래프 순서를 엔진 실행 순서로 간주 금지",
+      "source_pointer": "/requirements/3",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json"
+    },
+    {
+      "id": "V3-GSE-005",
+      "title": "상태 전환 분석",
+      "process": "상태 전환 전후 및 조건·결과 근거 분석",
+      "exception": "불명 전환은 후보, 동시 발생만으로 전환 원인 확정 금지",
+      "source_pointer": "/requirements/4",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json"
+    },
+    {
+      "id": "V3-GSE-006",
+      "title": "시스템 상호작용 분석",
+      "process": "상호작용·연쇄 영향과 조건을 분석하고 인과 확인 범위 구분",
+      "exception": "상관/동시 발생과 인과 구분",
+      "source_pointer": "/requirements/5",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json"
+    },
+    {
+      "id": "V3-GSE-007",
+      "title": "게임 규칙 및 계산 방식 분석",
+      "process": "확인된 식·연산 순서·반올림·상하한·조건을 규칙 버전과 기록; 변경 시 기존 결과 보존 및 재검증",
+      "exception": "미검증 공식/값은 후보, 구체 수치나 엔진 동작 임의 확정 금지",
+      "source_pointer": "/requirements/6",
+      "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json"
+    },
+    {
+      "id": "V3-AMM-003",
+      "title": "모드 의존성 자동 분석",
+      "process": "필수/선택/외부/미확인 의존성과 누락·순환·버전 조건 분석",
+      "exception": "탐색 실패를 실제 누락으로 단정 금지; 사용자 규칙과 확인된 필수 조건 구분",
+      "source_pointer": "/requirements/2",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json"
+    },
+    {
+      "id": "V3-AMM-004",
+      "title": "고급 충돌 분석",
+      "process": "파일/ID/리소스/정의 겹침과 실제 충돌을 근거별 분석",
+      "exception": "겹침을 실제 충돌 또는 Override 승자로 단정 금지",
+      "source_pointer": "/requirements/3",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json"
+    },
+    {
+      "id": "V3-AMM-005",
+      "title": "게임 동작 호환성 분석",
+      "process": "확인된 동작 규칙과 환경에서 호환 범위를 판정",
+      "exception": "정적 분석만으로 실제 호환 확정 금지",
+      "source_pointer": "/requirements/4",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json"
+    },
+    {
+      "id": "V3-AMM-006",
+      "title": "복합 모드 충돌 분석",
+      "process": "다중 모드의 연쇄·복합 충돌 및 참여 범위 분석",
+      "exception": "쌍별 호환만으로 전체 호환 확정 금지, 부분 탐색 표시",
+      "source_pointer": "/requirements/5",
+      "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json"
+    }
+  ],
+  "edge_contract_candidate": {
+    "identity": "graph namespace + source-qualified from RecordRef + raw declaration occurrence + kind + target selector; exact physical key open",
+    "resolution": [
+      "RESOLVED",
+      "AMBIGUOUS",
+      "MISSING",
+      "UNKNOWN",
+      "UNSUPPORTED"
+    ],
+    "native_v1_kinds": [
+      "REFERENCES",
+      "USES",
+      "EXCLUSIVE_TO"
+    ],
+    "native_v3_kinds": [
+      "Definition",
+      "Reference",
+      "Ownership",
+      "Requirement",
+      "Trigger",
+      "Modifier",
+      "Resource",
+      "Localization",
+      "Reward",
+      "Restriction",
+      "Interaction",
+      "Dependency",
+      "Conflict",
+      "Unknown"
+    ],
+    "evidence": "raw declaration evidence != verified target resolution != verified execution",
+    "revision": "index_revision + source/record revisions + rule/context version; same published snapshot",
+    "reverse": "same edge reverse query; unresolved candidate index separately",
+    "condition": "satisfied / unsatisfied / unknown; not forced false",
+    "direction": "consumer -> referenced target for content/mod dependency; precedence -> later for order; separate trace roles; explicit direction per graph"
+  },
+  "fixtures": {
+    "nodes": [
+      "base:skill",
+      "base:effect",
+      "base:buff",
+      "mod:buff",
+      "mod:skill",
+      "base:cycle"
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "base:skill",
+        "to": "base:effect",
+        "resolution": "RESOLVED"
+      },
+      {
+        "id": "e2",
+        "from": "base:effect",
+        "to": "base:buff",
+        "resolution": "RESOLVED"
+      },
+      {
+        "id": "e3",
+        "from": "mod:skill",
+        "to": null,
+        "selector": "buff",
+        "candidates": [
+          "base:buff",
+          "mod:buff"
+        ],
+        "resolution": "AMBIGUOUS"
+      },
+      {
+        "id": "e4",
+        "from": "base:buff",
+        "to": "base:cycle",
+        "resolution": "RESOLVED"
+      },
+      {
+        "id": "e5",
+        "from": "base:cycle",
+        "to": "base:buff",
+        "resolution": "RESOLVED"
+      }
+    ],
+    "results": [
+      {
+        "id": "SYN-01",
+        "scenario": "forward cycle terminates",
+        "pass": true,
+        "result": {
+          "nodes": [
+            "base:skill",
+            "base:effect",
+            "base:buff",
+            "base:cycle"
+          ],
+          "edges": [
+            "e1",
+            "e2",
+            "e4",
+            "e5"
+          ],
+          "frontier": [],
+          "partial": false
+        },
+        "scope": "SYNTHETIC_REFERENCE_ALGORITHM_ONLY_NOT_PRODUCT_AC_TV"
+      },
+      {
+        "id": "SYN-02",
+        "scenario": "reverse uses same edge IDs and excludes unresolved",
+        "pass": true,
+        "result": {
+          "nodes": [
+            "base:buff",
+            "base:effect",
+            "base:cycle",
+            "base:skill"
+          ],
+          "edges": [
+            "e2",
+            "e5",
+            "e1",
+            "e4"
+          ],
+          "frontier": [],
+          "partial": false
+        },
+        "scope": "SYNTHETIC_REFERENCE_ALGORITHM_ONLY_NOT_PRODUCT_AC_TV"
+      },
+      {
+        "id": "SYN-03",
+        "scenario": "depth limit yields partial",
+        "pass": true,
+        "result": {
+          "nodes": [
+            "base:skill",
+            "base:effect"
+          ],
+          "edges": [
+            "e1"
+          ],
+          "frontier": [
+            "e2"
+          ],
+          "partial": true
+        },
+        "scope": "SYNTHETIC_REFERENCE_ALGORITHM_ONLY_NOT_PRODUCT_AC_TV"
+      },
+      {
+        "id": "SYN-04",
+        "scenario": "same DataID cross-source is ambiguous, no selected target",
+        "pass": true,
+        "result": {
+          "id": "e3",
+          "from": "mod:skill",
+          "to": null,
+          "selector": "buff",
+          "candidates": [
+            "base:buff",
+            "mod:buff"
+          ],
+          "resolution": "AMBIGUOUS"
+        },
+        "scope": "SYNTHETIC_REFERENCE_ALGORITHM_ONLY_NOT_PRODUCT_AC_TV"
+      },
+      {
+        "id": "SYN-05",
+        "scenario": "confirmed hard dependency cycle distinct from optional edge",
+        "pass": true,
+        "result": {
+          "hard": {
+            "nodes": 2,
+            "edges": 2,
+            "visited": 0,
+            "acyclic": false
+          },
+          "optionalExcluded": {
+            "nodes": 2,
+            "edges": 1,
+            "visited": 2,
+            "acyclic": true
+          }
+        },
+        "scope": "SYNTHETIC_REFERENCE_ALGORITHM_ONLY_NOT_PRODUCT_AC_TV"
+      }
+    ]
+  },
+  "checks": {
+    "graphs": 10,
+    "dre_mapped": 15,
+    "dre_unique": 15,
+    "selected_support_refs": 18,
+    "invalid_data_family": [],
+    "invalid_graph_refs": [],
+    "arch": {
+      "nodes": 40,
+      "edges": 97,
+      "visited": 40,
+      "acyclic": true
+    },
+    "v5_selected": {
+      "nodes": 35,
+      "edges": 37,
+      "visited": 35,
+      "acyclic": true
+    },
+    "v6_selected": {
+      "nodes": 24,
+      "edges": 28,
+      "visited": 24,
+      "acyclic": true
+    },
+    "synthetic_pass": 5,
+    "synthetic_total": 5,
+    "new_approved_modules": 0,
+    "new_approved_edges": 0
+  },
+  "limitations": [
+    "graph names are logical views, no new graph DB, DDL, service or mandatory dependency approval",
+    "DRE 15 exact references plus selected 18 supporting refs; not all V1~V6 requirement semantics or 507 IDs individually verified",
+    "V1 allowlist and V5/V6 selected candidate DAG only; actual import/dispatch/runtime/load order graph NOT_RUN",
+    "synthetic checks are not REL-AC or product tests; actual file mapping/engine/graph performance open",
+    "BL-R04/05, G13~15, IA-15, PH-TV15, V5 G14/V6 D06/D18, seven risks/RIGHTS unchanged"
+  ]
+}
