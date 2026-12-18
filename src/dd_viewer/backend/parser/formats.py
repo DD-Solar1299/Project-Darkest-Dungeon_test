@@ -1,0 +1,194 @@
+"""I03. Strict input; preserve duplicate fields, raw bytes and lexical values."""
+import hashlib
+import json
+import re
+import xml.etree.ElementTree as ET
+
+from dd_viewer.shared.models.parsed import Token, Field, Node, JsonObject, ParseResult, ParseStatus
+from dd_viewer.shared.models.inventory import FileKind
+from dd_viewer.shared.models.identity import Fingerprint
+
+PARSER_VERSION = "4"
+MAX_BYTES = 8 * 1024 * 1024
+MAX_TOKENS = 250_000
+MAX_DEPTH = 64
+_HEADER = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*:")
+_FIELD = re.compile(r"\.[A-Za-z_][A-Za-z0-9_.-]*")
+_TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|[^\s"]+')
+
+
+# Narrow ambiguity detector, not a new DD1 grammar. Only inspect unquoted
+# numeric/position values in observed value fields and known suffix names.
+# Unknown/dotted identifiers and quoted content are not split or reinterpreted.
+_ATTACHED_VALUE_FIELDS = frozenset((
+    "hp", "spd", "atk", "dmg", "crit", "def", "prot", "level",
+    "chance", "duration", "launch", "target",
+))
+_ATTACHED_FIELD_NAMES = _ATTACHED_VALUE_FIELDS | frozenset((
+    "is_user_selected_targets", "on_hit", "on_miss", "queue",
+))
+_ATTACHED_NUMERIC_FIELD = re.compile(
+    r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)%?\.([A-Za-z_][A-Za-z0-9_]*)"
+)
+
+
+def _ambiguous_attached_field(field, raw):
+    if field not in _ATTACHED_VALUE_FIELDS:
+        return False
+    match = _ATTACHED_NUMERIC_FIELD.fullmatch(raw)
+    return match is not None and match.group(1) in _ATTACHED_FIELD_NAMES
+
+
+def parse_darkest(text):
+    nodes, errors = [], []
+    count = 0
+    # The currently evidenced grammar is one record per nonblank line.
+    # Unsupported lines are preserved in raw bytes and reported, not silently merged.
+    for number, line in enumerate(text.splitlines(), 1):
+        pos = len(line) - len(line.lstrip())
+        if pos == len(line) or line[pos:].startswith("//"):
+            continue
+        header = _HEADER.match(line, pos)
+        if not header or (header.end() < len(line) and not line[header.end()].isspace()):
+            errors.append(f"line {number}: unsupported header")
+            continue
+        pos = header.end()
+        fields = []
+        current = None
+        values = []
+        valid = True
+        diagnostic_count = len(errors)
+        while pos < len(line):
+            if line[pos].isspace():
+                pos += 1
+                continue
+            if line[pos:].startswith("//"):
+                break
+            m = _TOKEN.match(line, pos)
+            if not m:
+                valid = False
+                break
+            raw = m.group()
+            if m.end() < len(line) and not line[m.end()].isspace():
+                valid = False
+                break
+            count += 1
+            if count > MAX_TOKENS:
+                raise ValueError("token limit")
+            if _FIELD.fullmatch(raw):
+                if current is not None:
+                    fields.append(Field(current[0], tuple(values), number, current[1]))
+                current, values = (raw[1:], pos + 1), []
+            elif current is None:
+                valid = False
+                break
+            else:
+                quoted = raw.startswith('"')
+                if not quoted and _ambiguous_attached_field(current[0], raw):
+                    # Discard the entire uncertain record; retain raw bytes via ParseResult.
+                    # Other valid lines remain available as PARTIAL, never normalized as OK.
+                    errors.append(f"line {number}: ambiguous attached field at column {pos + 1}")
+                    valid = False
+                    break
+                value = raw[1:-1] if quoted else raw
+                # Preserve escape spelling; no unverified unescape rules.
+                values.append(Token(raw, value, number, pos + 1, quoted))
+            pos = m.end()
+        if not valid:
+            if len(errors) == diagnostic_count:
+                errors.append(f"line {number}: unsupported field/token")
+            continue
+        if current is not None:
+            fields.append(Field(current[0], tuple(values), number, current[1]))
+        nodes.append(Node(header.group()[:-1], tuple(fields), number))
+    return tuple(nodes), tuple(errors)
+
+
+def _depth(value, level=0):
+    if level > MAX_DEPTH:
+        raise ValueError("structure depth limit")
+    if isinstance(value, str):
+        # Escaped lone UTF-16 surrogates cannot be represented in UTF-8 storage.
+        value.encode("utf-8", errors="strict")
+    elif isinstance(value, JsonObject):
+        for key, child in value.pairs:
+            key.encode("utf-8", errors="strict")
+            _depth(child, level + 1)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            _depth(item, level + 1)
+
+
+def parse_json(text):
+    # Mark objects explicitly, preserve key order and duplicates, distinguish arrays.
+    def pairs(rows):
+        return JsonObject(tuple((k, v) for k, v in rows))
+    def reject(_):
+        raise ValueError("nonstandard JSON numeric constant")
+    data = json.loads(text, object_pairs_hook=pairs, parse_constant=reject)
+    _depth(data)
+    return data
+
+
+def parse_xml(text):
+    if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", text, re.IGNORECASE):
+        raise ValueError("DTD/entities disabled")
+    root = ET.fromstring(text)
+    def convert(node, level=0):
+        if level > MAX_DEPTH:
+            raise ValueError("XML depth limit")
+        return {"tag": node.tag, "attributes": dict(node.attrib), "text": node.text,
+            "tail": node.tail, "children": tuple(convert(child, level + 1) for child in node)}
+    return convert(root)
+
+
+def parse_bytes(ref, kind, raw, *, expected=None):
+    ref.require_exact()
+    if not isinstance(raw, bytes):
+        raise TypeError("immutable bytes required")
+    if len(raw) > MAX_BYTES:
+        return ParseResult(ref, kind, None, PARSER_VERSION, ParseStatus.ERROR, b"", diagnostics=("input limit",))
+    actual = Fingerprint(hashlib.sha256(raw).hexdigest())
+    wanted = expected if expected is not None else ref.fingerprint
+    if wanted is not None and wanted != actual:
+        return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.STALE, raw, diagnostics=("fingerprint changed",))
+    if kind not in (FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.DARKEST,
+                    FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT, FileKind.JSON, FileKind.MOD_METADATA, FileKind.XML):
+        return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.UNSUPPORTED, raw, diagnostics=("dedicated adapter or unsupported",))
+    try:
+        text = raw.decode("utf-8-sig")
+        if kind in (FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.DARKEST):
+            nodes, errors = parse_darkest(text)
+            status = ParseStatus.PARTIAL if errors and nodes else ParseStatus.ERROR if errors else ParseStatus.OK
+            return ParseResult(ref, kind, actual, PARSER_VERSION, status, raw, nodes, diagnostics=errors)
+        data = parse_json(text) if kind in (FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT, FileKind.JSON) else parse_xml(text)
+        return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.OK, raw, structured=data)
+    except (UnicodeError, ValueError, ET.ParseError, RecursionError):
+        return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.ERROR, raw, diagnostics=("encoding, syntax or structure limit",))
+
+
+def parse_entry(scope, entry):
+    """I03 owns actual bounded reads, A03 only coordinates."""
+    from dd_viewer.backend.io_readonly import read_scope
+    if entry.ref.fingerprint is None:
+        return ParseResult(entry.ref, entry.kind, None, PARSER_VERSION, ParseStatus.STALE, b"", diagnostics=("fingerprint missing",))
+    try:
+        data = read_scope(scope, entry.ref, max_bytes=MAX_BYTES)
+    except (OSError, ValueError):
+        return ParseResult(entry.ref, entry.kind, None, PARSER_VERSION, ParseStatus.ERROR, b"", diagnostics=("read failure",))
+    return parse_bytes(entry.ref, entry.kind, data, expected=entry.ref.fingerprint)
+
+
+def scalar_candidate(token):
+    """Lexical type hint only; callers retain original spelling and schema context."""
+    if token.quoted:
+        return "STRING", token.value
+    if token.value.casefold() in ("true", "false"):
+        return "BOOLEAN", token.value.casefold() == "true"
+    if re.fullmatch(r"[+-]?\d+(?:\.\d+)?%", token.value):
+        return "PERCENT", token.value
+    if re.fullmatch(r"[+-]?\d+", token.value):
+        return "INTEGER", token.value
+    if re.fullmatch(r"[+-]?(?:\d+\.\d*|\.\d+)", token.value):
+        return "DECIMAL", token.value
+    return "SYMBOL", token.value
