@@ -1,0 +1,196 @@
+name: DD Viewer portable persistence candidate probe
+on:
+  push:
+    branches: [docs/env-cross-platform]
+    paths: ['.github/workflows/persistence-cross-platform-probe.yml', 'scripts/persistence_cross_platform_probe.py']
+permissions:
+  contents: read
+concurrency:
+  group: dd-viewer-persistence-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  matrix:
+    name: Persistence matrix ${{ matrix.slug }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: windows-x64
+            runner: windows-latest
+            arch: x64
+          - slug: linux-x64
+            runner: ubuntu-24.04
+            arch: x64
+          - slug: macos-arm64
+            runner: macos-15
+            arch: arm64
+          - slug: macos-intel
+            runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5a2a952eee9b9166584828a86d9c673998c317a2
+          path: probe-i05
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e1458f8dc919c022104f896d55b600bc85ba4ac9
+          path: probe-i08
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: fb99917a9477d1cbda14ef6b6a77afc04e5400c8
+          path: probe-i11
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: ${{ matrix.arch }}
+      - name: Bind exact owner candidate paths
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess, shutil,sys
+          assert sys.version_info[:3]==(3,14,10)
+          groups={
+          'probe-i05':('5a2a952eee9b9166584828a86d9c673998c317a2',[
+              'src/dd_viewer/backend/index/inventory_tree.py','src/dd_viewer/backend/index/persistence.py',
+              'src/dd_viewer/backend/index/protected_storage.py','src/dd_viewer/backend/index/search.py',
+              'src/dd_viewer/backend/index/store.py','src/dd_viewer/backend/localization/key_lookup.py',
+              'src/dd_viewer/backend/normalization/hero_class.py','src/dd_viewer/backend/normalization/normalize.py',
+              'src/dd_viewer/backend/parser/formats.py','src/dd_viewer/backend/resources/hero_binding.py',
+              'tests/unit/test_index_persistence.py']),
+          'probe-i08':('e1458f8dc919c022104f896d55b600bc85ba4ac9',[
+              'src/dd_viewer/backend/workspace/durable_metadata.py','src/dd_viewer/backend/workspace/durable_staging.py',
+              'tests/unit/test_workspace_durable_metadata.py','tests/unit/test_workspace_durable_staging.py']),
+          'probe-i11':('fb99917a9477d1cbda14ef6b6a77afc04e5400c8',[
+              'src/dd_viewer/backend/settings/durable_preferences.py','src/dd_viewer/backend/settings/preferences_codec.py',
+              'src/dd_viewer/backend/settings/preferences_journal.py','src/dd_viewer/backend/settings/preferences_retention.py',
+              'src/dd_viewer/backend/settings/registration_fixture.py','tests/integration/test_i11_durable_preferences.py'])}
+          seen=set()
+          for folder,(commit,paths) in groups.items():
+              assert subprocess.check_output(['git','-C',folder,'rev-parse','HEAD'],text=True).strip()==commit
+              for p in paths:
+                  assert p not in seen
+                  seen.add(p); Path(p).parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(Path(folder)/p,p)
+          print('Exact owner overlay',len(seen),'paths')
+          PY
+      - name: Test dependency
+        run: python -m pip install pytest==9.2.0
+      - name: Canonical CI-only temp on macOS
+        if: runner.os == 'macOS'
+        run: |
+          python -c "import os,tempfile; from pathlib import Path; from dd_viewer.backend.io_readonly import checked_path; p=Path(tempfile.mkdtemp(prefix='dd-persistence-ci-',dir=Path(os.environ['RUNNER_TEMP']).resolve(strict=True))); checked_path(p,directory=True); open(os.environ['GITHUB_ENV'],'a',encoding='utf-8').write('TMPDIR='+str(p)+'\n')"
+      - name: Generate actual isolated owner artifacts and verify
+        run: python scripts/persistence_cross_platform_probe.py emit persistence-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: persistence-${{ matrix.slug }}
+          path: persistence-output/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Existing owner targeted regressions
+        run: python -m pytest -q tests/unit/test_index_persistence.py tests/unit/test_workspace_durable_metadata.py tests/unit/test_workspace_durable_staging.py tests/integration/test_i11_durable_preferences.py -k 'roundtrip or migration_preserves or migration_failure or schema_v1_v2 or disk_readback_restore or disk_publish_two or stale_cas or registration_repository or unreadable or corrupt or backup_rejects'
+  consume:
+    name: Persistence consumer ${{ matrix.slug }}
+    needs: matrix
+    if: always() && !cancelled()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: windows-x64
+            runner: windows-latest
+            arch: x64
+          - slug: linux-x64
+            runner: ubuntu-24.04
+            arch: x64
+          - slug: macos-arm64
+            runner: macos-15
+            arch: arm64
+          - slug: macos-intel
+            runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5a2a952eee9b9166584828a86d9c673998c317a2
+          path: probe-i05
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e1458f8dc919c022104f896d55b600bc85ba4ac9
+          path: probe-i08
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: fb99917a9477d1cbda14ef6b6a77afc04e5400c8
+          path: probe-i11
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: ${{ matrix.arch }}
+      - name: Bind exact owner candidate paths
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess, shutil,sys
+          assert sys.version_info[:3]==(3,14,10)
+          groups={
+          'probe-i05':('5a2a952eee9b9166584828a86d9c673998c317a2',[
+              'src/dd_viewer/backend/index/inventory_tree.py','src/dd_viewer/backend/index/persistence.py',
+              'src/dd_viewer/backend/index/protected_storage.py','src/dd_viewer/backend/index/search.py',
+              'src/dd_viewer/backend/index/store.py','src/dd_viewer/backend/localization/key_lookup.py',
+              'src/dd_viewer/backend/normalization/hero_class.py','src/dd_viewer/backend/normalization/normalize.py',
+              'src/dd_viewer/backend/parser/formats.py','src/dd_viewer/backend/resources/hero_binding.py']),
+          'probe-i08':('e1458f8dc919c022104f896d55b600bc85ba4ac9',[
+              'src/dd_viewer/backend/workspace/durable_metadata.py','src/dd_viewer/backend/workspace/durable_staging.py']),
+          'probe-i11':('fb99917a9477d1cbda14ef6b6a77afc04e5400c8',[
+              'src/dd_viewer/backend/settings/durable_preferences.py','src/dd_viewer/backend/settings/preferences_codec.py',
+              'src/dd_viewer/backend/settings/preferences_journal.py','src/dd_viewer/backend/settings/preferences_retention.py',
+              'src/dd_viewer/backend/settings/registration_fixture.py'])}
+          seen=set()
+          for folder,(commit,paths) in groups.items():
+              assert subprocess.check_output(['git','-C',folder,'rev-parse','HEAD'],text=True).strip()==commit
+              for p in paths:
+                  assert p not in seen
+                  seen.add(p); Path(p).parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(Path(folder)/p,p)
+          print('Exact owner overlay',len(seen),'paths')
+          PY
+      - name: Canonical CI-only temp on macOS
+        if: runner.os == 'macOS'
+        run: |
+          python -c "import os,tempfile; from pathlib import Path; from dd_viewer.backend.io_readonly import checked_path; p=Path(tempfile.mkdtemp(prefix='dd-persistence-ci-',dir=Path(os.environ['RUNNER_TEMP']).resolve(strict=True))); checked_path(p,directory=True); open(os.environ['GITHUB_ENV'],'a',encoding='utf-8').write('TMPDIR='+str(p)+'\n')"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: persistence-*
+          path: persistence-inputs
+      - name: Reopen every transferred owner bundle without activation
+        run: python scripts/persistence_cross_platform_probe.py consume persistence-inputs

@@ -1,0 +1,46 @@
+name: DD Viewer local real-data probe kit
+on:
+  push:
+    branches: [docs/env-cross-platform]
+    paths: ['.github/workflows/local-real-probe-kit.yml', 'scripts/local_real_export_probe.py']
+permissions:
+  contents: read
+jobs:
+  kit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 911d158e82045cb67a882b707f604e0606b2e946
+          path: probe-i09
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+      - name: Assemble source-only local probe kit
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil, subprocess, hashlib, json
+          assert subprocess.check_output(['git','-C','probe-i09','rev-parse','HEAD'],text=True).strip() == '911d158e82045cb67a882b707f604e0606b2e946'
+          kit=Path('kit')
+          shutil.copytree('src',kit/'src')
+          common=Path('src/dd_viewer/backend/services/common')
+          for name in ('export_destination.py','export_journal.py','export_package.py','export_staging.py'):
+              shutil.copyfile(Path('probe-i09')/common/name,kit/common/name)
+          shutil.copyfile('scripts/local_real_export_probe.py',kit/'local_real_export_probe.py')
+          for name in ('pyproject.toml','requirements.txt','requirements-windows.lock'):
+              shutil.copyfile(name,kit/name)
+          hashes={p.relative_to(kit).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(kit.rglob('*')) if p.is_file()}
+          (kit/'CODE-MANIFEST.json').write_text(json.dumps({'base':'81e21c07e6b7ed2a9e4f441281ff7e138d186443','i09':'911d158e82045cb67a882b707f604e0606b2e946','probe_head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'files':hashes},sort_keys=True),encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-real-probe-code-only
+          path: kit/
+          if-no-files-found: error
+          retention-days: 7

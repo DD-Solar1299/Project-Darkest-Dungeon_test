@@ -1,0 +1,128 @@
+name: DD Viewer Alpha review install packages
+on:
+  push:
+    branches: [docs/env-cross-platform]
+    paths: ['.github/workflows/alpha-review-package.yml','scripts/build_alpha_review_package.py']
+permissions:
+  contents: read
+concurrency:
+  group: dd-alpha-package-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: Package producer ${{ matrix.slug }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: windows-x64
+            runner: windows-latest
+            arch: x64
+          - slug: linux-x64
+            runner: ubuntu-24.04
+            arch: x64
+          - slug: macos-arm64
+            runner: macos-15
+            arch: arm64
+          - slug: macos-intel
+            runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 22de7112d7c45b0f5148e7740747308bbf6e8406
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: ${{ matrix.arch }}
+      - name: Build exact approved-for-review candidate wheel
+        run: |
+          python -c "import sys,subprocess; assert sys.version_info[:3]==(3,14,10); assert subprocess.check_output(['git','-C','candidate','rev-parse','HEAD'],text=True).strip()=='22de7112d7c45b0f5148e7740747308bbf6e8406'"
+          python -m pip wheel --no-deps ./candidate --wheel-dir dist
+      - name: Create target-specific review package and validate resources
+        run: python scripts/build_alpha_review_package.py ${{ matrix.slug }} candidate dist alpha-package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dd1-alpha-review-${{ matrix.slug }}
+          path: alpha-package/
+          if-no-files-found: error
+          retention-days: 14
+  install:
+    name: Independent install ${{ matrix.slug }}
+    needs: build
+    if: always() && !cancelled()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: windows-x64
+            runner: windows-latest
+            arch: x64
+          - slug: linux-x64
+            runner: ubuntu-24.04
+            arch: x64
+          - slug: macos-arm64
+            runner: macos-15
+            arch: arm64
+          - slug: macos-intel
+            runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      # Deliberately no checkout: only transferred package, Python and system libraries.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: ${{ matrix.arch }}
+      - name: Linux Qt runtime prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libdbus-1-3
+      - uses: actions/download-artifact@v4
+        with:
+          name: dd1-alpha-review-${{ matrix.slug }}
+          path: alpha-install
+      - name: Canonical CI-only temp on macOS
+        if: runner.os == 'macOS'
+        run: |
+          python -c "import os,tempfile; from pathlib import Path; p=Path(tempfile.mkdtemp(prefix='dd-alpha-ci-',dir=Path(os.environ['RUNNER_TEMP']).resolve(strict=True))); open(os.environ['GITHUB_ENV'],'a',encoding='utf-8').write('TMPDIR='+str(p)+'\n')"
+      - name: Verify package manifest and pristine environment
+        run: |
+          cd alpha-install
+          python -I -c "from pathlib import Path; import json,hashlib; p=Path('.'); m=json.loads((p/'manifest.json').read_bytes()); assert m['target']=='${{ matrix.slug }}' and len(m['files'])==8; assert set(x.name for x in p.iterdir())==set(m['files'])|{'manifest.json'}; assert all((p/n).stat().st_size==v['bytes'] and hashlib.sha256((p/n).read_bytes()).hexdigest()==v['sha256'] for n,v in m['files'].items()); assert not (p/'.venv').exists(); print('Transferred package exact member/hash checks PASS')"
+      - name: Windows actual package setup and smoke launcher
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Set-Location alpha-install
+          cmd.exe /d /c setup-alpha.cmd
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmd.exe /d /c smoke-alpha.cmd
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: POSIX actual package setup and smoke launcher
+        if: runner.os != 'Windows'
+        run: |
+          cd alpha-install
+          sh setup-alpha.sh
+          sh smoke-alpha.sh
+      - name: Verify existing venv cannot be overwritten and package unchanged
+        run: |
+          cd alpha-install
+          python -I -c "import subprocess,sys,json,hashlib; from pathlib import Path; m=json.loads(Path('manifest.json').read_bytes()); p=subprocess.run([sys.executable,'-I','alpha_package.py','setup'],capture_output=True,text=True); assert p.returncode!=0 and 'existing .venv is not overwritten' in p.stderr; assert all(hashlib.sha256(Path(n).read_bytes()).hexdigest()==v['sha256'] for n,v in m['files'].items()); print('Existing environment rejected; transferred package unchanged')"
