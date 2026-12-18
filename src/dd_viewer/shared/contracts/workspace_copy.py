@@ -1,0 +1,89 @@
+"""Local copy intent and redacted project projections; never a write grant."""
+from dataclasses import dataclass
+from enum import Enum
+from uuid import UUID
+from dd_viewer.shared.models.identity import SourceRef, Fingerprint, require_uuid, require_revision
+from dd_viewer.shared.models.workspace import WorkspaceRef
+
+class CopyOperation(str, Enum):
+    LIST = "LIST"
+    PREVIEW = "PREVIEW"
+    APPLY = "APPLY"
+    CANCEL = "CANCEL"
+    IMPORT_STATUS = "IMPORT_STATUS"
+
+@dataclass(frozen=True, slots=True)
+class CopyIntent:
+    operation: CopyOperation
+    selections: tuple[UUID,...] = ()
+    target_id: UUID | None = None
+    target_generation: int | None = None
+    plan_id: UUID | None = None
+    confirmed: bool = False
+
+    def __post_init__(self):
+        if not isinstance(self.operation, CopyOperation) or type(self.confirmed) is not bool:
+            raise ValueError("typed local copy intent required")
+        if type(self.selections) is not tuple or len(self.selections)>16:
+            raise ValueError("at most 16 selected independent text files")
+        for key in self.selections:
+            require_uuid(key,"selection")
+        if len(set(self.selections))!=len(self.selections):
+            raise ValueError("duplicate selection")
+        if self.operation is CopyOperation.PREVIEW:
+            if not self.selections:
+                raise ValueError("explicit selection required")
+            if self.target_id is not None:
+                require_uuid(self.target_id,"target project")
+                require_revision(self.target_generation,"target generation")
+            elif self.target_generation is not None:
+                raise ValueError("new draft has no generation")
+        elif self.selections or self.target_id is not None or self.target_generation is not None:
+            raise ValueError("unexpected selection or target")
+        if self.operation in (CopyOperation.APPLY,CopyOperation.CANCEL):
+            require_uuid(self.plan_id,"plan")
+        elif self.plan_id is not None:
+            raise ValueError("unexpected plan")
+        if self.confirmed != (self.operation is CopyOperation.APPLY):
+            raise ValueError("explicit copy approval required")
+
+@dataclass(frozen=True, slots=True)
+class CopySourceRow:
+    selection_id: UUID
+    source: SourceRef
+    path: str
+    fingerprint: Fingerprint
+    size: int
+
+@dataclass(frozen=True, slots=True)
+class DraftFileRow:
+    path: str
+    source: SourceRef
+    source_path: str
+    fingerprint: Fingerprint
+
+@dataclass(frozen=True, slots=True)
+class DraftProjectRow:
+    workspace_id: UUID
+    generation: int
+    dirty: bool
+    files: tuple[DraftFileRow,...]
+
+@dataclass(frozen=True, slots=True)
+class CopyResultRow:
+    path: str
+    source_id: UUID
+    status: str
+    reason: str
+
+@dataclass(frozen=True, slots=True)
+class CopyProjectsView:
+    index_revision: int
+    sources: tuple[CopySourceRow,...] = ()
+    drafts: tuple[DraftProjectRow,...] = ()
+    registered: tuple[WorkspaceRef,...] = ()
+    truncated: bool = False
+    plan_id: UUID | None = None
+    results: tuple[CopyResultRow,...] = ()
+    outcome: str = "NOT_RUN"
+    import_blocker: str = "A01_UNVERIFIED: archive creation / RO registration / external import disabled"

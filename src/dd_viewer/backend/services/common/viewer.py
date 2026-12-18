@@ -1,0 +1,76 @@
+"""A06 only calls approved A04/A08 read contracts; no direct storage or UI.
+No record-to-localization key binding is established yet, so do not guess one.
+"""
+from dataclasses import replace
+from dd_viewer.shared.contracts.query import Query,PageRequest
+from dd_viewer.shared.contracts.result import Result,ResultStatus
+from dd_viewer.shared.models.identity import RecordRef
+from dd_viewer.shared.models.viewer import ViewerDetail,RawPreview
+from dd_viewer.shared.models.localization import LocalizedValue,LocalizationStatus
+from dd_viewer.shared.models.snapshot import Verification
+from dd_viewer.shared.errors import ErrorCode,ErrorCategory,Severity,ErrorInfo
+
+
+def failure(code,key,revision=None):
+    return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.IDENTITY,Severity.ERROR,key),),revision=revision)
+
+
+class ViewerService:
+    def __init__(self,index,relations):
+        self._index=index
+        self._relations=relations
+
+    def get_data_list(self,query,*,allowed_sources):
+        if not isinstance(query,Query):
+            return failure(ErrorCode.INVALID_INPUT,"viewer.list_query")
+        allowed=tuple(allowed_sources)
+        if query.source_filter is not None and not set(query.source_filter)<=set(allowed):
+            return failure(ErrorCode.ACCESS_DENIED,"viewer.scope_denied")
+        return self._index.query(replace(query,source_filter=allowed if query.source_filter is None else query.source_filter))
+
+    def get_data(self,ref,*,allowed_sources,expected_index_revision=None):
+        result=self._index.get_record(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
+        if result.status is ResultStatus.ERROR:
+            return result
+        record=result.data
+        revision=result.revision
+        warnings=list(result.warnings)
+        previews=[]
+        for file_ref in record.related_files:
+            if file_ref.source_id!=ref.source_id or file_ref.source_id not in allowed_sources:
+                return failure(ErrorCode.ACCESS_DENIED,"viewer.scope_denied",revision)
+            raw=self._index.file_snapshot(file_ref)
+            if raw.revision!=revision:
+                return failure(ErrorCode.STALE_REVISION,"viewer.index_stale",revision)
+            if raw.status is ResultStatus.ERROR or raw.data.parsed is None:
+                previews.append(RawPreview(file_ref,None,None,None,None,False))
+                warnings.append(ErrorInfo(ErrorCode.NOT_FOUND,ErrorCategory.IO,Severity.WARNING,"viewer.raw_unavailable",file_ref=file_ref))
+                continue
+            parsed=raw.data.parsed
+            data=parsed.raw
+            # Decode a bounded text prefix without silently replacing invalid bytes.
+            prefix=data[:131072]
+            text=None
+            try:
+                import codecs
+                decoder=codecs.getincrementaldecoder("utf-8-sig")("strict")
+                text=decoder.decode(prefix,final=len(prefix)==len(data))
+            except UnicodeError:
+                warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,"viewer.raw_encoding",file_ref=file_ref))
+            previews.append(RawPreview(file_ref,parsed.status,parsed.parser_version,text,len(data),len(prefix)<len(data)))
+            warnings.extend(raw.warnings)
+            if len(prefix)<len(data):
+                warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,"viewer.raw_preview_limited",file_ref=file_ref))
+        related=self._relations.get_relations(ref,allowed_sources=allowed_sources,page_request=PageRequest(100),
+            expected_index_revision=revision.index_revision)
+        if related.status is ResultStatus.ERROR:
+            return related
+        if related.revision!=revision:
+            return failure(ErrorCode.STALE_REVISION,"viewer.index_stale",revision)
+        warnings.extend(related.warnings)
+        if related.data.next_cursor is not None:
+            warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RELATION,Severity.WARNING,"viewer.relation_preview_limited",record_ref=ref))
+        localization=LocalizedValue(LocalizationStatus.UNKNOWN,display_id=ref.data_id)
+        warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.LOC,Severity.WARNING,"viewer.localization_binding_unknown",record_ref=ref))
+        return Result(ResultStatus.PARTIAL,ViewerDetail(record,tuple(previews),localization,related.data),
+            warnings=tuple(warnings),evidence=record.evidence,revision=revision,verification=Verification.UNVERIFIED)
