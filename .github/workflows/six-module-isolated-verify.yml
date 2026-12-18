@@ -1,0 +1,42 @@
+name: Six-module isolated extended verification
+on:
+  push:
+    branches: ['verify/six-module-84fa4c2']
+permissions:
+  contents: read
+jobs:
+  windows-test-build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: x64
+      - name: Install selected dependencies
+        run: python -m pip install -r requirements-windows.lock
+      - name: Check dependencies and imports
+        run: |
+          python -m pip check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import sys, PySide6, pytest, sqlite3, dd_viewer; assert sys.version_info[:3] == (3,14,10); assert PySide6.__version__ == '6.11.3'; assert pytest.__version__ == '9.2.0'; print(sys.version, PySide6.__version__, pytest.__version__, sqlite3.sqlite_version)"
+      - name: Compile sources
+        run: python -m compileall -q src backend tests
+      - name: Run tests
+        run: python -m pytest -vv -ra --durations=30 --junitxml=verify-six-module.xml
+      - name: Preserve test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: six-module-junit
+          path: verify-six-module.xml
+          if-no-files-found: warn
+      - name: Qt smoke
+        run: python -m dd_viewer --smoke
+      - name: Build Python wheel
+        run: python -m pip wheel --no-deps . --wheel-dir dist
+      - name: Verify installed Python wheel
+        run: python scripts/verify_installed_wheel.py dist
