@@ -1,0 +1,190 @@
+name: DD Viewer CI
+on:
+  pull_request:
+    branches: [main, chore/sdd-v1-environment]
+    paths:
+      - 'src/**'
+      - 'backend/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'packaging-windows.lock'
+      - 'pyproject.toml'
+      - 'requirements*.txt'
+      - 'requirements-windows.lock'
+      - '.python-version'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dd-viewer-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows-test-build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: x64
+      - name: Install selected dependencies
+        run: python -m pip install -r requirements-windows.lock
+      - name: Build exact checkout wheel before regression
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -m pip wheel --no-deps . --wheel-dir dist
+          if ($LASTEXITCODE -ne 0) { throw 'Wheel build failed' }
+          $wheels = @(Get-ChildItem dist -Filter 'dd_viewer-*.whl')
+          if ($wheels.Count -ne 1) { throw 'Expected exactly one wheel' }
+          python -m pip install --no-deps --force-reinstall $wheels[0].FullName
+          if ($LASTEXITCODE -ne 0) { throw 'Exact wheel installation failed' }
+          python -I -c "from pathlib import Path; import sys, dd_viewer.shared.models as m; assert Path(m.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()); print('Isolated import uses installed wheel')"
+          if ($LASTEXITCODE -ne 0) { throw 'Isolated wheel import failed' }
+      - name: Check dependencies and imports
+        run: |
+          python -m pip check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import sys, PySide6, pytest, sqlite3, dd_viewer; assert sys.version_info[:3] == (3,14,10); assert PySide6.__version__ == '6.11.3'; assert pytest.__version__ == '9.2.0'; print(sys.version, PySide6.__version__, pytest.__version__, sqlite3.sqlite_version)"
+      - name: Compile sources
+        run: python -m compileall -q src backend tests
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Qt smoke
+        run: python -m dd_viewer --smoke
+      - name: Verify installed Python wheel
+        run: python scripts/verify_installed_wheel.py dist
+
+      - name: Build and smoke Windows GUI review executable
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.ref == 'fix/fa08-release-feedback-20261214' || github.event.pull_request.head.ref == 'integration/v1-alpha-ci-20261214'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $wheels = @(Get-ChildItem dist -Filter 'dd_viewer-*.whl')
+          if ($wheels.Count -ne 1) { throw 'Expected exactly one verified wheel' }
+          $root = Join-Path $env:RUNNER_TEMP 'dd-alpha-gui'
+          if (Test-Path $root) { throw 'Expected a fresh GUI build directory' }
+          New-Item -ItemType Directory -Path $root | Out-Null
+          python -m venv (Join-Path $root 'venv')
+          if ($LASTEXITCODE -ne 0) { throw 'Build venv creation failed' }
+          $buildPython = Join-Path $root 'venv/Scripts/python.exe'
+          & $buildPython -I -m pip install -r requirements-windows.lock -r packaging-windows.lock
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned build dependency installation failed' }
+          & $buildPython -I -m pip install --no-deps --force-reinstall $wheels[0].FullName
+          if ($LASTEXITCODE -ne 0) { throw 'Verified wheel installation failed' }
+          & $buildPython -I -m pip check
+          if ($LASTEXITCODE -ne 0) { throw 'Build dependency check failed' }
+          & $buildPython -I scripts/build_windows_gui.py --output (Join-Path $root 'build')
+          if ($LASTEXITCODE -ne 0) { throw 'GUI executable build failed' }
+          $package = Join-Path $root 'build/dist/DD Viewer'
+          $exe = Join-Path $package 'DD Viewer.exe'
+          if (!(Test-Path $exe -PathType Leaf) -or !(Test-Path (Join-Path $package '_internal') -PathType Container)) {
+            throw 'Incomplete GUI folder distribution'
+          }
+          $savedLocalAppData = $env:LOCALAPPDATA
+          try {
+            $env:LOCALAPPDATA = Join-Path $root 'isolated-appdata'
+            New-Item -ItemType Directory -Path $env:LOCALAPPDATA | Out-Null
+            $process = Start-Process -FilePath $exe -ArgumentList '--smoke' -WorkingDirectory $package -PassThru
+            try {
+              if (!$process.WaitForExit(120000)) {
+                $process.Kill()
+                throw 'GUI smoke timed out'
+              }
+              if ($process.ExitCode -ne 0) { throw "GUI smoke exit $($process.ExitCode)" }
+            } finally {
+              $process.Dispose()
+            }
+            $log = Join-Path $env:LOCALAPPDATA 'DDViewer/logs/dd-viewer.log'
+            if (!(Test-Path $log -PathType Leaf)) { throw 'GUI lifecycle log missing' }
+            if (!(Select-String -Path $log -SimpleMatch 'Application starting' -Quiet) -or
+                !(Select-String -Path $log -SimpleMatch 'Application stopped' -Quiet)) {
+              throw 'GUI lifecycle markers missing'
+            }
+          } finally {
+            $env:LOCALAPPDATA = $savedLocalAppData
+          }
+          $hash = (Get-FileHash -Algorithm SHA256 $exe).Hash.ToLowerInvariant()
+          $count = @(Get-ChildItem $package -Recurse -File).Count
+          Write-Host "Windows GUI offscreen smoke PASS; executable SHA256=$hash; package files=$count"
+          Write-Host 'Review build only; no release artifact upload, signing or product acceptance.'
+ 
+      - name: Prepare isolated FA-08 reviewer package
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'integration/v1-alpha-verify-20261211'
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $wheels = @(Get-ChildItem dist -Filter '*.whl')
+          if ($wheels.Count -ne 1) { throw 'Expected exactly one verified wheel' }
+          $wheel = $wheels[0]
+          $folder = Join-Path $PWD 'fa08-package'
+          New-Item -ItemType Directory -Path $folder -ErrorAction Stop | Out-Null
+          Copy-Item $wheel.FullName $folder
+          $hash = (Get-FileHash -Algorithm SHA256 $wheel.FullName).Hash.ToLowerInvariant()
+          $checkout = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot identify tested checkout' }
+          $name = $wheel.Name
+          @"
+          @echo off
+          setlocal
+          cd /d "%~dp0"
+          py -3.14 -c "import sys; assert sys.version_info[:3] == (3,14,10)" || exit /b 1
+          py -3.14 -c "import hashlib,pathlib; assert hashlib.sha256(pathlib.Path('$name').read_bytes()).hexdigest() == '$hash'" || exit /b 1
+          if exist .venv (
+            echo Existing .venv detected. Use a fresh extracted package folder.
+            exit /b 1
+          )
+          py -3.14 -m venv .venv || exit /b 1
+          .venv\Scripts\python.exe -m pip install "PySide6==6.11.3" || exit /b 1
+          .venv\Scripts\python.exe -m pip install --no-deps "$name" || exit /b 1
+          .venv\Scripts\python.exe -m pip check || exit /b 1
+          echo Setup complete. Run start-alpha.cmd.
+          "@ | Set-Content -Encoding ascii (Join-Path $folder 'setup-alpha.cmd')
+          @'
+          @echo off
+          setlocal
+          cd /d "%~dp0"
+          if not exist .venv\Scripts\python.exe exit /b 1
+          set QT_QPA_PLATFORM=
+          .venv\Scripts\python.exe -I -m dd_viewer
+          '@ | Set-Content -Encoding ascii (Join-Path $folder 'start-alpha.cmd')
+          @"
+          DD1 Alpha FA-08 review candidate -- NOT A RELEASE
+          Candidate head: $env:CANDIDATE_SHA
+          Tested merge checkout: $checkout
+          Wheel: $name
+          SHA256: $hash
+          Requirements: Windows x64, CPython 3.14.10 with py launcher, Internet for pinned PySide6 6.11.3.
+          Extract into a new folder, run setup-alpha.cmd once, then start-alpha.cmd.
+          No administrator privileges, game files, mod files, or saved games are included.
+          Use a disposable approved read-only fixture; original game/mod/save data remain read-only.
+          Workspace preview and safe gates remain unchanged; physical write/export and unsupported features remain blocked.
+          CI verifies offscreen UI and synthetic data, not native monitor DPI, IME, full AC/TV or user acceptance.
+          Do not use this package as a release or merge approval.
+          "@ | Set-Content -Encoding utf8 (Join-Path $folder 'README-FA08.txt')
+          "$hash  $name" | Set-Content -Encoding ascii (Join-Path $folder 'SHA256SUMS.txt')
+          # Verify the distributed copy and exercise the same setup and native launcher entry point offscreen.
+          Push-Location $folder
+          try {
+            cmd.exe /d /c setup-alpha.cmd
+            if ($LASTEXITCODE -ne 0) { throw 'Reviewer package setup failed' }
+            .\.venv\Scripts\python.exe -I -m dd_viewer --smoke
+            if ($LASTEXITCODE -ne 0) { throw 'Reviewer package installed GUI smoke failed' }
+          } finally {
+            Pop-Location
+          }
+          Remove-Item (Join-Path $folder '.venv') -Recurse -Force
+      - name: Upload FA-08 reviewer package
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'integration/v1-alpha-verify-20261211'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dd1-alpha-fa08-windows-review
+          path: fa08-package/
+          if-no-files-found: error
+          retention-days: 14
