@@ -1,0 +1,2531 @@
+{
+  "version": "2026-12-12-r26",
+  "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
+  "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
+  "notion": {
+    "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
+    "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
+    "gr_master": "https://app.notion.com/p/42fc68f5db4c81ec9a5fc73288685fb1",
+    "creation_spec": "https://app.notion.com/p/430c68f5db4c814daceec23df4348b12",
+    "official": "https://app.notion.com/p/430c68f5db4c81c39322ea88209e460a",
+    "licenses": "https://app.notion.com/p/431c68f5db4c81b98211cf8ddc44907f"
+  },
+  "documents": [
+    {
+      "id": "BM01",
+      "commit": "4da365b3bbe2cae078845015ab92668e201136c3",
+      "path": "docs/architecture/BM01-LLE-20261207-Evidence_Integration.json",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/4da365b3bbe2cae078845015ab92668e201136c3/docs/architecture/BM01-LLE-20261207-Evidence_Integration.json",
+      "status": "main static integrated; FX/evolution source follow-up blocked"
+    },
+    {
+      "id": "BM01 FX",
+      "commit": "d024cb307dc9b9a663c5b10d9cb62fea584baba3",
+      "path": "docs/architecture/BM01-LLE-Spectre-Status-Linked-Hero-FX-Evidence.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/d024cb307dc9b9a663c5b10d9cb62fea584baba3/docs/architecture/BM01-LLE-Spectre-Status-Linked-Hero-FX-Evidence.md",
+      "status": "partial projected evidence"
+    },
+    {
+      "id": "BM01 evolution",
+      "commit": "2071efe403055a2fdd91bd22c6db2694ac795773",
+      "path": "docs/architecture/BM01-LLE-State-Evolution-Exclusion-FX-Followup.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/2071efe403055a2fdd91bd22c6db2694ac795773/docs/architecture/BM01-LLE-State-Evolution-Exclusion-FX-Followup.md",
+      "status": "historical 5-state source; Dec source not verified"
+    },
+    {
+      "id": "BM02",
+      "commit": "46506375a92904027b106e5b0545861fd64b50e3",
+      "path": "docs/architecture/BM02-Sunward-Isles-20261208-Evidence_Integration.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/46506375a92904027b106e5b0545861fd64b50e3/docs/architecture/BM02-Sunward-Isles-20261208-Evidence_Integration.md",
+      "status": "main static integrated"
+    },
+    {
+      "id": "BM03",
+      "commit": "bd152c208fb8b96d43c6abd53b6d7d1a9a8cbc96",
+      "path": "docs/architecture/BM03-KCC-20261209-Evidence_Integration.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/bd152c208fb8b96d43c6abd53b6d7d1a9a8cbc96/docs/architecture/BM03-KCC-20261209-Evidence_Integration.md",
+      "status": "main static integrated"
+    },
+    {
+      "id": "BM04",
+      "commit": "e85222b1a71fcebfb4fdd7919e12623645692c69",
+      "path": "docs/architecture/BM04-Black-Reliquary-20261118-Captains-Log-Documentary-Evidence.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e85222b1a71fcebfb4fdd7919e12623645692c69/docs/architecture/BM04-Black-Reliquary-20261118-Captains-Log-Documentary-Evidence.md",
+      "status": "main deferred; documentary only"
+    },
+    {
+      "id": "BM05",
+      "commit": "068ae7af4cd03f615175ff180710f15bcb1264e4",
+      "path": "docs/architecture/BM05-Pitch-Black-Dungeon-20261209-Evidence_Integration.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/068ae7af4cd03f615175ff180710f15bcb1264e4/docs/architecture/BM05-Pitch-Black-Dungeon-20261209-Evidence_Integration.md",
+      "status": "main static integrated; historical source drift"
+    },
+    {
+      "id": "BM06",
+      "commit": "faa71033c2bfdb648feac62d716bfbe80d5b86ea",
+      "path": "docs/architecture/BM06-The-Nightmare-GRLAB-20261209-Evidence_Integration.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/faa71033c2bfdb648feac62d716bfbe80d5b86ea/docs/architecture/BM06-The-Nightmare-GRLAB-20261209-Evidence_Integration.md",
+      "status": "main static integrated; historical source drift; GRLAB runtime separate"
+    },
+    {
+      "id": "BM07",
+      "commit": "9c729dfaea84e0fe38b5eeb79d6b536d99798e88",
+      "path": "docs/architecture/BM07-Vermintide-20261209-Evidence_Integration.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c729dfaea84e0fe38b5eeb79d6b536d99798e88/docs/architecture/BM07-Vermintide-20261209-Evidence_Integration.md",
+      "status": "main static integrated; reference/reuse partial"
+    },
+    {
+      "id": "BM07 Rev4",
+      "commit": "f5e590e94fc71e63e7316b9bf7ce92c888e4eb00",
+      "path": "docs/architecture/BM07-Vermintide-Analysis-Handoff.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f5e590e94fc71e63e7316b9bf7ce92c888e4eb00/docs/architecture/BM07-Vermintide-Analysis-Handoff.md",
+      "status": "current reusable evidence contract"
+    },
+    {
+      "id": "GR",
+      "commit": "0ce83a53e782e692b7674e7fd265f5ec89dd4630",
+      "path": "docs/architecture/DD1-GAME-RULES-DATA-DICTIONARY_v1.0.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0ce83a53e782e692b7674e7fd265f5ec89dd4630/docs/architecture/DD1-GAME-RULES-DATA-DICTIONARY_v1.0.md",
+      "status": "static reference baseline with exceptions"
+    },
+    {
+      "id": "Creation spec",
+      "commit": "e5e26b4e176e1e24f9af72666c9f462fad0769c2",
+      "path": "docs/architecture/DD1-MOD-CREATION-DATA-SPEC_v0.3-TRINKET-QUIRK-LAB.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e5e26b4e176e1e24f9af72666c9f462fad0769c2/docs/architecture/DD1-MOD-CREATION-DATA-SPEC_v0.3-TRINKET-QUIRK-LAB.md",
+      "status": "v0.3; runtime 39 NOT_RUN"
+    },
+    {
+      "id": "Ode",
+      "commit": "e33e12121ee195b856923133d897e366c1f64f5d",
+      "path": "docs/architecture/DD1-MODDING-RESEARCH-ACQUISITION-AND-ODE-DELTA_v0.2.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e33e12121ee195b856923133d897e366c1f64f5d/docs/architecture/DD1-MODDING-RESEARCH-ACQUISITION-AND-ODE-DELTA_v0.2.md",
+      "status": "pinned historical v0.2; latest Notion official master"
+    },
+    {
+      "id": "Feature List",
+      "commit": "0bc5ebf252ab8bad8dd665e7921544de6a88e913",
+      "path": "docs/architecture/DD1-MODDING-UPDATE-FEATURE-LIST-2026-REVIEW.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0bc5ebf252ab8bad8dd665e7921544de6a88e913/docs/architecture/DD1-MODDING-UPDATE-FEATURE-LIST-2026-REVIEW.md",
+      "status": "documentary reference"
+    },
+    {
+      "id": "Specialist",
+      "commit": "93abdd451cb4f134aee940e8abdff15dfedf4564",
+      "path": "docs/architecture/DD1-MODDING-SPECIALIST-REFERENCES_v0.1.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/93abdd451cb4f134aee940e8abdff15dfedf4564/docs/architecture/DD1-MODDING-SPECIALIST-REFERENCES_v0.1.md",
+      "status": "MR18–35 mixed access"
+    },
+    {
+      "id": "License",
+      "commit": "96df79e121256c2121c348a4238ae163ae09bc8b",
+      "path": "docs/architecture/DD1-DISTRIBUTION-RESOURCE-LICENSE-REGISTER_v0.2.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/96df79e121256c2121c348a4238ae163ae09bc8b/docs/architecture/DD1-DISTRIBUTION-RESOURCE-LICENSE-REGISTER_v0.2.md",
+      "status": "rights/adoption separate"
+    },
+    {
+      "id": "CMT",
+      "commit": "560cfb5f1158b9ed54329fce5c3a77e84bd63975",
+      "path": "docs/architecture/DD1-CROSS-MOD-TECHNIQUE-CATALOG_v0.1.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/560cfb5f1158b9ed54329fce5c3a77e84bd63975/docs/architecture/DD1-CROSS-MOD-TECHNIQUE-CATALOG_v0.1.md",
+      "status": "18 technique families; no full synthesis yet"
+    },
+    {
+      "id": "Storage",
+      "commit": "489a3bb036c5b170437d7562371877e7abac46f8",
+      "path": "docs/architecture/DD1-RESEARCH-ARTIFACT-STORAGE-POLICY_v1.0.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/489a3bb036c5b170437d7562371877e7abac46f8/docs/architecture/DD1-RESEARCH-ARTIFACT-STORAGE-POLICY_v1.0.md",
+      "status": "project-wide preservation policy"
+    }
+  ],
+  "archives": [
+    {
+      "scope": "BM01",
+      "name": "DD1_LLE_GPT_Review_20261207.zip",
+      "bytes": 3534987,
+      "sha256": "f6352a3a9dd4e23dee51e47d359ff7244cf5d3d49c538a523d802e054259b240",
+      "hash_evidence": "HISTORICAL_PINNED_REPORT_AND_LIBRARY_SIZE_ONLY",
+      "local_bytes_verified": false,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM01",
+      "name": "DD1_LLE_Analysis_Full_20261207.zip",
+      "bytes": 303947297,
+      "sha256": "344cd34dcb4353e63d92df12eab74e0cdffeb79216b716e7ca092ed23e9371fc",
+      "hash_evidence": "HISTORICAL_PINNED_REPORT_AND_LIBRARY_SIZE_ONLY",
+      "local_bytes_verified": false,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM02",
+      "name": "BM02_Sunward_Isles_GPT_Review_20261208.zip",
+      "bytes": 2151519,
+      "sha256": "bbd5624d24ba4efb419b1ef9ce3924d9b8f4dec1be026597e34dd19c21dcac71",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM02",
+      "name": "BM02_Sunward_Isles_Full_Analysis_20261208.zip",
+      "bytes": 63627474,
+      "sha256": "5a9c1f3ca424b20d9612fa7c44249902a39fa7f9d716f21b9192ca6c435c1b5b",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM03",
+      "name": "BM03_KCC_GPT_Review_20261209.zip",
+      "bytes": 2288883,
+      "sha256": "a72913170a4e0bdffea558e31c4be3c5cdfb9cb4bc2d8720fb480847150b71d9",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM03",
+      "name": "BM03_KCC_Full_Analysis_20261209.zip",
+      "bytes": 71958302,
+      "sha256": "71ddbd83b8dc5ea41992b55f7211c1ac96bcb7a9783153c7f6c845b8822f4390",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM05",
+      "name": "BM05_Pitch_Black_Dungeon_GPT_Review_20261209.zip",
+      "bytes": 3189217,
+      "sha256": "1022389687eded87f6e6b993c734c08177ef8cada90ecd4b87a59ae2b8c37e52",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM05",
+      "name": "BM05_Pitch_Black_Dungeon_Full_Analysis_20261209.zip",
+      "bytes": 149383817,
+      "sha256": "ddb767ee2a9aded8e1e6f9dbf3a41797d5ba692961be800a2510dcdab86c7505",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM06",
+      "name": "BM06_The_Nightmare_GPT_Review_20261209.zip",
+      "bytes": 2544190,
+      "sha256": "881658ea8d933ff4f9d793a875dd254c13c6d2860277b9cd061feb678c0a8fe0",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM06",
+      "name": "BM06_The_Nightmare_Full_Analysis_20261209.zip",
+      "bytes": 69839893,
+      "sha256": "d2c1cb860c83b27dac606af41e51f99d2ae4238cbffa0f18a8acc481d16299e6",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM07",
+      "name": "BM07_Vermintide_GPT_Review_20261209.zip",
+      "bytes": 6277478,
+      "sha256": "164978bbc494009feef601ebbd0b62ca5407a9d4c94c64494a39f1f877d2fefd",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM07",
+      "name": "BM07_Vermintide_Full_Analysis_20261209.zip",
+      "bytes": 149148854,
+      "sha256": "5a113e564e4cce9af150fc2d7743eae79282f39bc75e1bf6e48102af45f2ecee",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM07",
+      "name": "BM07_Reference_Reuse_Supplement_20261209.zip",
+      "bytes": 178160,
+      "sha256": "933c17c5622b21cfaff4587af0042176a4f364db9548fe81b06d4d41caf32f68",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "GR",
+      "name": "DD1_GR_Mod_Research_Archive_20261209.zip",
+      "bytes": 1658253,
+      "sha256": "a27141bc81fe5e4666ef40292b3035848056adae0cf22d3f31ae18c0ab170ad6",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "Ode",
+      "name": "DD1_Ode_to_Mods_Delta_v0.1.csv",
+      "bytes": 17791,
+      "sha256": "a8a9cebd8dc49b47d2c35cdd0275f4ea47cab5fb6811fd35c4f6f67c069da2b7",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "TQ",
+      "name": "DD1_TQ_Creation_Lab_v0.1.zip",
+      "bytes": 20031,
+      "sha256": "1328d06e78f45dc8d4d6741a51b7851c8db30a8a277c3d97782e1a189ef010cf",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    }
+  ],
+  "counts": {
+    "files": 16,
+    "zips": 15,
+    "total_bytes": 829766146,
+    "rehash_verified": 14,
+    "uploaded_zip_count": 0
+  },
+  "other_library_candidates": {
+    "status": "METADATA_ONLY_REVIEW_PENDING",
+    "names": [
+      "GR03_04_06_07_Preserved_Evidence_Recheck_20261209.zip",
+      "GR03_04_06_07_Source_Reconciliation_20261209.zip",
+      "DD1_OSS_R08_Lab_v0.1.zip",
+      "DD1_OSS_R06_R07_Lab_v0.1.zip",
+      "DD1_OSS_R02_R05_Lab_v0.1.zip",
+      "DD1_OSS_R01_R03_R04_Lab_v0.1.zip",
+      "Sherin_Modding_Resources_20261209.zip",
+      "DD1_Workshop_262060_Review_v0.1.zip",
+      "GR-01_12_Dictionary_v1.0.zip",
+      "DD1_Mod_Creation_Spec_v0.1.zip",
+      "DD1_GR_Test_Lab_v0.1.zip",
+      "DD1_GR_Test_Lab_v0.2.zip"
+    ],
+    "notes": "Library listing only; check actual contents/rights/hash and nested duplicate identity before transfer. Raw game/mod ZIPs (including 262060.zip), executables and personal Saves are outside upload scope by default."
+  },
+  "resume": {
+    "main_integrated": [
+      "BM01",
+      "BM02",
+      "BM03",
+      "BM05",
+      "BM06",
+      "BM07"
+    ],
+    "deferred": [
+      "BM04"
+    ],
+    "next": "BM08 The Mountain; Workshop2279458041",
+    "remaining": [
+      "BM08",
+      "BM09",
+      "BM10",
+      "BM11",
+      "BM12 (special video)"
+    ],
+    "bm07": {
+      "review_payloads": 80,
+      "full_payloads": 125,
+      "common": 80,
+      "files": 1824,
+      "records": 23903,
+      "technique_cases": 14,
+      "comparison_rows": 70,
+      "conflict_candidates": 20,
+      "GR": "117 table hashes verified; 776/777 reported Base hashes; 8919 provisional rows,1270 no selected-table ID,7649 scope only",
+      "Ode": "73/87 linked to prior searches;14 targeted scope review",
+      "TQ": "11 fixture hashes;30 exact omission keys;39 runtime NOT_RUN",
+      "reusable": "599 technical evidence +795 relation rows; partial Rev4",
+      "runtime": "NOT_RUN"
+    },
+    "guard": "Finish remaining specimens before broad technique synthesis. BM01 FX/evolution missing original values and BM04 not dependencies. No approved SDD/code/GR changes. Research archive private target proposed, not visible to current connector. Do not pretend ZIP can be opened from index; use actual authorized bytes when necessary."
+  },
+  "current_bm_audit": {
+    "date_kst": "2026-12-11",
+    "scope": "BM01–12 provided-scope review; independent compatibility research unchanged",
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/5bc2abd6dcfde65f1b749d9e3fde37a3c7317abb/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "storage_folder": "https://drive.google.com/drive/folders/1z1y9MVktClWiUaJQytnP1RGAwDsIN3zY",
+    "audit_artifact": {
+      "name": "BM01-12_Integration_Audit_And_Related_Mods_20261211.zip",
+      "url": "https://drive.google.com/file/d/13ZT_iJdLDzuMeqz9Tau85Rr_b2DF01tW/view",
+      "bytes": 812656,
+      "sha256": "3cebef704ac9d6ed82707169a2c9140c11f70bb5620abff8e0531415201b5163",
+      "manifest_verified": 5,
+      "drive_metadata_verified": true,
+      "readback": "not separately tested in this operation",
+      "members": [
+        "Artifact_Integrity_Audit.json",
+        "Common_Base_Reported_Hash_Audit.csv",
+        "Schema_Reuse_Coverage.csv",
+        "Related_Mod_Registry.csv",
+        "README_Audit_KO.md",
+        "MANIFEST.json"
+      ]
+    },
+    "coverage": {
+      "provided_scope_static_complete": 11,
+      "total": 12,
+      "deferred": [
+        "BM04",
+        "SFM Video (separate specimen)"
+      ],
+      "drive_zip_count": 28,
+      "bytes": 836059307,
+      "local_rehash_crc_manifest_zip_count": 27,
+      "drive_sha_match": 27,
+      "manifest_rows_match": 1294,
+      "common_payload_match": 423,
+      "full_review_pairs_verified": 11,
+      "historical_base_common_paths_reported_sha_equal": 17036,
+      "related_workshop_candidates": 32,
+      "priority_first": 11,
+      "priority_second": 11,
+      "version_hold": 7,
+      "later_local": 2,
+      "low": 1,
+      "related_files_acquired": 0
+    },
+    "limitations": [
+      "BM01 Full 303947297 bytes exceeds current 268435456 byte connector limit; metadata matches historical, no current local rehash",
+      "BM08 report listing visible but metadata/fetch 404; local report and verified ZIP summary accessible",
+      "BM07 reconstructed supplement distinct from recovered original; reconstruction README outside source_files manifest",
+      "No runtime, actual loader, original source current build or complete Rev4 conformance claim",
+      "Archive status in earlier archives array is historical; current 28-entry Drive locations and byte checks in Artifact_Integrity_Audit.json",
+      "SFM deferred by user; no effect on BM12 provided-scope closure"
+    ],
+    "next": "Acquire selected addon/expansion/compatibility specimens, compare deltas, normalize schema and then finalize existing Codex handoff draft. Do not run Codex yet; no new REQ/AC/TV or main merge."
+  },
+  "current_bm_followup": {
+    "scope": "individual-mod analysis under hierarchical Hive Mind",
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/c013891c20a2ea7b20ebd1e7727343e8ac47bdac/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "preflight": {
+      "url": "https://drive.google.com/file/d/10dHLC_mqnHGD-8c0prKs-6u-mrTbmSOh/view",
+      "sha256": "5e3a4b2c50a09912cca206e140360fe2a33252dfecfaceca3fcb2a1d33abea63",
+      "bytes": 90655,
+      "source_acquired": 0,
+      "source_expected": 11,
+      "delta_status": "BLOCKED_INPUT",
+      "historical_parent_target_rows": 2198
+    },
+    "bm09_2_reference_linkage": {
+      "evidence": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/351c35f1422f75e54c1f12c48942a5d67dd498ad/docs/architecture/BM09-HBM-Full-Release-20261211-Evidence_Integration.md",
+      "url": "https://drive.google.com/file/d/1b_sJV7m6NsZ_Tmdtjsc5jpjU0ck6WNvT/view",
+      "sha256": "8710573261a059c0f2b92445b906088920e5b42019a839e3c96b50bb7da6e285",
+      "bytes": 20206,
+      "manifest_verified": 6,
+      "drive_metadata_verified": true,
+      "readback": "NOT_RUN"
+    },
+    "bm12_latest": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/dca272ed5252e3b1f4aae01a107ff744e501e89e/docs/architecture/BM12-Lore-Video-HD-20261211-Evidence_Integration.md",
+    "ownership": "BM individual-source evidence; GR/MOD-SPEC dictionary owner; compatibility cross-mod policy owner; DA-06 adoption and revision owner",
+    "product_adoption": "UNCHANGED_NOT_CONFIRMED",
+    "handoff": "HOLD"
+  },
+  "current_bm_quality_followup": {
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f6f554513806643f24a3ea68903948c001e624b9/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "artifact": {
+      "name": "BM_Research_Linkage_Quality_Followup_20261211.zip",
+      "url": "https://drive.google.com/file/d/17WDW2GTdHSsPy91CEBE8t_grdqy5A3uf/view",
+      "bytes": 126941,
+      "sha256": "cd76716dcabdaa898d98b9dbf5a3c22e423cd02aa5d47c455dedacd8bfb49ea1",
+      "crc": "PASS",
+      "manifest_verified": 14,
+      "drive_metadata_sha_match": true,
+      "raw_fetch_returned": true,
+      "mounted_readback_sha_crc_manifest": "PASS"
+    },
+    "effect_scope": {
+      "specimens": [
+        "BM08",
+        "BM09-1",
+        "BM10",
+        "BM11"
+      ],
+      "declarations": 565,
+      "attribute_occurrences": 5050,
+      "gr_name_match": 4834,
+      "gr_name_absent": 216,
+      "absent_distinct_names": 22,
+      "gr_tables_hash_row_count_verified": 3,
+      "raw_effect_files_hash_match": 5,
+      "raw_line_field_literal_match": 5050,
+      "earlier_bm_catalog_distinct_name_match": 18,
+      "earlier_catalog_rows": 55,
+      "remaining_names": [
+        "riposte_effects",
+        "dotBurn",
+        "dot_irresistible",
+        "remove_vampire"
+      ],
+      "remaining_occurrences": 13,
+      "ode_exact_effect_field_rows": 2,
+      "existing_modspec_reference_rows": 1822,
+      "limits": "Name and literal occurrence comparison only; no value/type/default/engine support or novel mechanism claim."
+    },
+    "requested_evidence": {
+      "bm01": "Review inventory SHA for two requested paths and 11/11 historical BM02 LLE region/plot/event source hashes match; scalar projection blocked by Full size 413. No invented values.",
+      "bm02": "Preserved ship.quest.types.json goal_lists references kill_lions; plot_lions explicit quest.type and goal_ids use kill_mushfloor; actual goal definition activate/ship_mushfloor/aqua_regia. Eight provider occurrences including item usage/definition, DM path candidate; do not auto-repair.",
+      "bm09_2": "Latest supplement Drive raw fetch + mounted SHA/CRC/manifest6/6; previous 26/9 GR gaps retained. Previous preflight manifest3/3 and original owner's Resource Coverage Delta SHA/CRC verified; owner tests not rerun."
+    },
+    "engine": {
+      "inventory_specimens": 12,
+      "binary_extension_candidates": 6,
+      "scope": "BM01 localization five DLL and one EXE reported metadata only; zero such extensions in other selected inventory, no independence/engine modification inference; G14/ENG gates retained."
+    },
+    "extension": {
+      "actual_sources": 0,
+      "expected": 11,
+      "scope": "designated folder listing checked; no new supplied archives observed, local Steam unavailable",
+      "status": "BLOCKED_INPUT"
+    },
+    "handoff": {
+      "revision_member": "Codex_Existing_Handoff_Revision.md",
+      "scope": "current supplied base specimen quality gaps reviewed; existing historical draft retained, full handoff HOLD until extension inputs/overall review; no Codex execution"
+    },
+    "product_adoption": "UNCHANGED_NOT_CONFIRMED",
+    "ownership": "BM evidence only; GR/MOD-SPEC dictionary and rules to original owner; compatibility r6/r7 to existing owner; DA-06 review to DA owner. No source/Save/code/approved contract/main change."
+  },
+  "current_extension_stage1": {
+    "date_kst": "2026-12-11",
+    "scope": "Existing 11 candidates in fixed order; independent compatibility owner unchanged",
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/ba771dd058351a024870424f9d5d44d335b97d44/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "acquired": 11,
+    "provided_scope_static_complete": 9,
+    "total": 11,
+    "first": {
+      "parent": "BM03",
+      "workshop_id": "2205584144",
+      "version": "1.3 declared",
+      "source_bytes": 118909,
+      "source_sha256": "c15f0e6aef432a1e5e9b8920240fecbcf2b0cb5af8c1c4da9b831f6f890d467a",
+      "files": 8,
+      "manifest_match": 7,
+      "game_files": 5,
+      "declarations": 386,
+      "ordinary_mash": 351,
+      "ordinary_actor_refs": 1143,
+      "ordinary_distinct_actor_ids": 65,
+      "ordinary_kcc_ids": 16,
+      "all_actor_refs": 1228,
+      "all_actor_ids": 110,
+      "all_kcc_ids": 19,
+      "nonactor_refs": 51,
+      "parent_order_match": 182,
+      "parent_order_and_numeric_chance_match": 6,
+      "parent_order_not_observed": 169,
+      "repeated_declarations": 3,
+      "parent_selected_members_manifest_match": 7,
+      "artifact": {
+        "url": "https://drive.google.com/file/d/10I29HzcRnlBhiAjr57IrUQThZWb84rMX/view",
+        "bytes": 43042,
+        "sha256": "5ee83bf8690ffb849ae77ae60c84f9e894c5c91511939518e79654e2af2d5907",
+        "manifest": 12,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Historical KCC/base provider inventory and actor order comparisons, actual active provider and engine order unknown",
+        "Original same-region CoM suffix6 wave values not reread",
+        "Farmstead Plus three wave source hashes verified, separate region/path; compatibility not proven",
+        "One compact delta ZIP with report and full evidence rather than duplicate Full/Review",
+        "A05/RIGHTS/runtime/full Rev4 gates retained"
+      ]
+    },
+    "next": "Receive Arduous_Static_Delta_20261212.zip in shared private research storage, verify CRC/manifest, link evidence; Codex completes remaining static scope and existing isolated runtime plan separately.",
+    "handoff": "Independent verification delta r21 verified; Arduous partial report received r23, local evidence ZIP not accessible; consolidated HOLD.",
+    "gr_owner_response": {
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
+      "bm_r4_dlc_name_candidates": 191,
+      "bm_r4_residual_occurrences": 25,
+      "bm09_2_dlc_name_candidates": 10,
+      "bm09_2_residual_occurrences": 16,
+      "status": "RECEIVED; no semantic or product adoption"
+    },
+    "second": {
+      "parents": [
+        "BM02",
+        "BM06"
+      ],
+      "workshop_id": "2121246993",
+      "version": "0.0 declared",
+      "source_bytes": 321314,
+      "source_sha256": "0c5e69a63508d13b5c1e2eab90e3d8fe205ebe9c5f58d455fe49d9b6e9079fe3",
+      "files": 79,
+      "manifest_entries": 80,
+      "manifest_matches": 79,
+      "missing_manifest": [
+        "Thumbs.db"
+      ],
+      "dsl_parsed": 1085,
+      "dsl_anomaly": 1,
+      "info": 17,
+      "art": 20,
+      "info_skill": 56,
+      "info_riposte": 13,
+      "stat_comparison": {
+        "actors": 12,
+        "fields": 108,
+        "same": 107,
+        "changed": 1
+      },
+      "skill_comparison": {
+        "same": 51,
+        "changed": 3,
+        "no_unique_parent": 15
+      },
+      "ordinary_mash": 331,
+      "ordered_N_to_C_type_and_chance_equal": 331,
+      "repeated_mash": 18,
+      "conditional_hall": 6,
+      "actor_refs": 1198,
+      "actor_ids": 20,
+      "local_refs": 1138,
+      "historical_refs": 60,
+      "effect_refs": 498,
+      "loot_refs": 44,
+      "brain_refs": 17,
+      "spawn_effect_refs": 417,
+      "spawn_unique_ids": 45,
+      "nightmare_spawn_refs": 407,
+      "sunward_spawn_refs": 10,
+      "random_groups": 132,
+      "random_actors": 11,
+      "random_effect_ids": 36,
+      "unique_effect_chain_buff_refs": 57,
+      "quest_count_array": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "same_hash_nightmare_quest_count": true,
+      "loot_selectors": [
+        [
+          "H",
+          7,
+          "ship"
+        ],
+        [
+          "G_S",
+          7,
+          ""
+        ]
+      ],
+      "same_path_art_changed": 3,
+      "loc_languages": 14,
+      "loc_entries": 406,
+      "loc2_identical": true,
+      "parent_selected_members_manifest_match": 8,
+      "artifact": {
+        "url": "https://drive.google.com/file/d/1gYR2kObNxWdhJyo7_NC_7Dp_mja0w92s/view",
+        "bytes": 65157,
+        "sha256": "a647df6ae8f58828ffcac24c6408a7e4d2c1c5e758b32ac82c0a5dbfe11517d4",
+        "manifest": 17,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Historical projections, no current parent byte rehash",
+        "17 local info vs 12 comparable C; 5 missing historical C variants",
+        "Hyakume art quote anomaly; combat attributes in art on three same-path files; no repair",
+        "Declared chances not normalized probabilities; selection of difficulty7 in ship and Night Parade compatibility unverified",
+        "GR domain linkage only, exact Rev4 and rights/runtime remain"
+      ]
+    },
+    "third": {
+      "parents": [
+        "BM02",
+        "BM07"
+      ],
+      "workshop_id": "2926834466",
+      "version": "0.0 declared",
+      "source_bytes": 1557111,
+      "source_sha256": "316083daf81acab381af974978fd32afddb23969ab23aa2532e6acb7b0ef5f3e",
+      "files": 4,
+      "manifest_entries": 4,
+      "manifest_size_matches": 3,
+      "manifest_self_size": {
+        "listed": 102,
+        "observed": 119
+      },
+      "game_files": 1,
+      "background": {
+        "path": "campaign/town/quest_select/quest_select.background.png",
+        "bytes": 1208503,
+        "sha256": "da0021331f8b81de7cc29a9c7739e20fdee2cc492296da088e03de38b5d3c3cf",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA"
+      },
+      "png_verified": 2,
+      "prior_specimens": 12,
+      "historical_same_path_rows": 12,
+      "distinct_historical_hashes": 7,
+      "matching_patch_hashes": 0,
+      "parent_layout_records": 5,
+      "selected_members_verified": 14,
+      "artifact": {
+        "url": "https://drive.google.com/file/d/1izIadVTpqxWTVl1Ujv6bvtRoISVJgfcE/view",
+        "bytes": 6280,
+        "sha256": "34fc46c144b99d2051cd9f8b5e1c2427b5ef9e32757f34a8cc5120fa59f08b3a",
+        "manifest": 7,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Original BM02/BM07 PNG bytes absent from preserved analysis packages; no pixel merge comparison",
+        "Patch only replaces background; no region registration or coordinate change",
+        "Five historical layout declarations, no runtime UI hitbox or loader validation",
+        "Rights and actual game test open"
+      ]
+    },
+    "fourth": {
+      "parents": [
+        "BM02",
+        "BM07"
+      ],
+      "workshop_id": "3136100640",
+      "version": "0.0 declared",
+      "source_bytes": 28503618,
+      "source_sha256": "f3416fc87e65312b4f6b7674720855473a721dbc2e07288c183ca082abf9e189",
+      "files": 10,
+      "manifest_matches": 10,
+      "game_files": 7,
+      "changed_parent_paths": 4,
+      "new_paths_in_selected_parents": 3,
+      "generated_quest_torch_additions": 49,
+      "plot_quest_torch_additions_last_key_projection": 4,
+      "duplicate_key": {
+        "record": "plot_bozu1",
+        "lines": [
+          310,
+          315
+        ],
+        "key": "torch_setting",
+        "values": [
+          "sunward_light",
+          "umi_torch"
+        ],
+        "effective": "UNKNOWN"
+      },
+      "torch_keys": 6,
+      "json_delta_rows": 59,
+      "typed_candidate_relations": 57,
+      "bank": {
+        "bytes": 28294016,
+        "sha256": "ef753890911908853fad3b2469ce4a2cb9021af8f156356adfbb331363da9bb1",
+        "format": 64,
+        "minimum": 63,
+        "reader": "audio-static-4.2",
+        "chunks": 832,
+        "objects": 201,
+        "events": 1,
+        "samples": 60,
+        "bank_guid_preserved": true,
+        "event_guid_preserved": true,
+        "sample_rate": 48000,
+        "channels": 2,
+        "codec_candidate": "Vorbis"
+      },
+      "parent_selected_members_manifest_match": 12,
+      "artifact": {
+        "url": "https://drive.google.com/file/d/1Dot_CbZuItJYTltPXR6YbaaKRFsVtQur/view",
+        "bytes": 70145,
+        "sha256": "1398a58d3006885fca0c12e3040692481b7dd2458b2cb763bafb0e012e653e16",
+        "manifest": 11,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Historical parent projections, no current parent raw audio bytes",
+        "Sample metadata matches do not establish audio identity",
+        "Duplicate-key engine handling, event:/ routing scope, parameter behavior, idle crash unverified",
+        "No original audio copied; rights/runtime/full Rev4 gates remain"
+      ]
+    },
+    "fifth": {
+      "parents": [
+        "BM03",
+        "BM10"
+      ],
+      "workshop_id": "3456026751",
+      "version": "1.0 declared",
+      "source_bytes": 23370032,
+      "source_sha256": "ad33b26294021ce51ba0cd3047ff8b8b21840788edd394573fa346a2c21c9d80",
+      "files": 493,
+      "manifest_matches": 493,
+      "shared_kcc_game_paths_identical": 19,
+      "shared_farmstead_game_paths": 0,
+      "historical_dlc_projection_rows": 44,
+      "historical_dlc_projection_different": 2,
+      "info": 19,
+      "families": 9,
+      "info_skill": 105,
+      "effect": 179,
+      "buff": 229,
+      "brain": 9,
+      "trinkets": 5,
+      "disease": 1,
+      "loot_tables": 42,
+      "dsl_declarations": 1378,
+      "json_scalar_or_empty_array": 5762,
+      "encounter_related": 536,
+      "encounter_actor_refs": 1760,
+      "conditioned_encounters": 203,
+      "parent_order_matches": {
+        "KCC": 0,
+        "Farmstead": 1
+      },
+      "typed_refs": {
+        "local": 1488,
+        "historical": 984,
+        "unresolved": 9,
+        "resource_not_resolved": 36
+      },
+      "ai_owner_matches": 754,
+      "duplicate_effect_payloads": 11,
+      "repeated_dsl_attributes": 4,
+      "png_verified": 154,
+      "spine_triplets": 113,
+      "localization_entries": 2110,
+      "localization_languages": 13,
+      "audio": {
+        "banks": 2,
+        "events": 92,
+        "samples": 201,
+        "guid_candidates": 203,
+        "mute_bank_explicit_load": false
+      },
+      "gr_effect_fields": {
+        "total": 1403,
+        "observed_name": 1354,
+        "absent_selected_base": 49
+      },
+      "parent_members_verified": 11,
+      "artifact": {
+        "url": "https://drive.google.com/file/d/1zX3pmEcNJx1T3jUdPT08nJOqwQfHTcxK/view",
+        "bytes": 597338,
+        "sha256": "f0e3a185dc6ac0d7b0f01eaf5be7fa062b5bf551f934a43bc95a5716721f3184",
+        "manifest": 20,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Selected historical parent projections, not latest raw parents",
+        "Nine scoped unresolved references, 36 unclassified resource references, duplicate Effect ID and crit_2_effects occurrences preserved",
+        "FMOD GUID header matches not effective load, mute bank not named in provided load list",
+        "LOC2 and Spine runtime not tested; rights and full Rev4 remain"
+      ]
+    },
+    "sixth": {
+      "parents": [
+        "BM02",
+        "BM10"
+      ],
+      "workshop_id": "2115544857",
+      "version": "1.0 declared",
+      "source_bytes": 79194403,
+      "source_sha256": "05272eb8f3f1e8bef0dbe508f3c5411711d085d12d9b43cb72f33314c0a03657",
+      "files": 527,
+      "manifest_matches": 527,
+      "info": 47,
+      "families": 26,
+      "new_family_path_candidates": 16,
+      "skills": 113,
+      "ripostes": 46,
+      "effects": 120,
+      "buffs": 87,
+      "brains": 28,
+      "trinkets": 7,
+      "plot_quests": 4,
+      "goals": 4,
+      "town_events": 3,
+      "curio_prop_rows": 12,
+      "dsl_declarations": 8913,
+      "dsl_anomalies": 1,
+      "json_scalars_or_empty_arrays": 3466,
+      "encounter_declarations": 7767,
+      "ordinary_wave_mash": 4430,
+      "repeated_encounter_signatures": 511,
+      "actor_refs": {
+        "local": 21583,
+        "historical": 8131,
+        "unresolved": 2
+      },
+      "parent_encounter_delta": [
+        {
+          "level": 1,
+          "parent": 220,
+          "extension": 792,
+          "matching_order_chance": 156,
+          "matching_order_only": 64
+        },
+        {
+          "level": 3,
+          "parent": 290,
+          "extension": 1217,
+          "matching_order_chance": 290
+        },
+        {
+          "level": 5,
+          "parent": 338,
+          "extension": 1280,
+          "matching_order_chance": 338
+        }
+      ],
+      "parent_shared_paths": {
+        "same": 3,
+        "different": 6
+      },
+      "raid_torch": {
+        "same": 2,
+        "changed_transition": 4,
+        "absent_parent_keys": [
+          "umi_torch",
+          "raiju_torch"
+        ]
+      },
+      "ai_owner_refs": {
+        "all_local_owners_match": 119,
+        "no_local_owner": 10
+      },
+      "png_verified": 170,
+      "atlas_pages_present": 105,
+      "loc_entries": 2956,
+      "loc_languages": 14,
+      "audio": {
+        "banks": 2,
+        "events": 115,
+        "samples": 184,
+        "guid_refs": 172,
+        "local_candidates": 170,
+        "historical_parent_candidates": 2
+      },
+      "gr_effect_fields": {
+        "total": 1030,
+        "observed_name": 963,
+        "absent_selected_base": 67
+      },
+      "artifact": {
+        "url": "https://drive.google.com/file/d/14iuj9FBUKfOngjewiDEvVdobbHoCwVlY/view",
+        "bytes": 604191,
+        "sha256": "ea0fa383605695ebbae4a8d993cf1adf7f0370315ffc055cc0c8dfb0cb4cdfcf",
+        "manifest": 22,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Bounded DSL header/token research parser, not full Codex parser equivalence",
+        "Historical parent projections not latest raw parents",
+        "onamazu_B/C unresolved, 10 brain references without local owner; Hyakume_D quote anomaly",
+        "No active loader/engine/UI/audio/Spine/DM/LOC2 runtime validation; rights and full Rev4 remain"
+      ]
+    },
+    "seventh": {
+      "parents": [
+        "BM02",
+        "Night Parade"
+      ],
+      "workshop_id": "3022161159",
+      "version": "0.0 declared",
+      "source_bytes": 7040284,
+      "source_sha256": "c59def0c7a2b274efbb62290223f1e76eab19bac3394f1a09cda563557142c8f",
+      "files": 212,
+      "manifest_matches": 211,
+      "excluded_packaging_log": 1,
+      "game_files": 208,
+      "info": 76,
+      "families": 25,
+      "skills": 241,
+      "ripostes": 73,
+      "effects": 57,
+      "buffs": 189,
+      "brains": 12,
+      "quirks": 70,
+      "trinkets": 75,
+      "dsl_declarations": 1544,
+      "json_files": 29,
+      "shared_paths": {
+        "BM02": {
+          "same": 7,
+          "changed": 45
+        },
+        "Night_Parade": {
+          "same": 56,
+          "changed": 35
+        }
+      },
+      "stats": {
+        "compared": 72,
+        "changed": 20
+      },
+      "skill_projection": {
+        "compared": 290,
+        "differing_fields": 207
+      },
+      "trinket_comparison": {
+        "compared": 50,
+        "changed_observed": 41,
+        "same": 9
+      },
+      "quirk_comparison": {
+        "compared": 70,
+        "changed_observed": 19,
+        "partial": 51
+      },
+      "hp_reactions": 200,
+      "named_mash": 6,
+      "typed_refs": {
+        "local": 602,
+        "historical": 986,
+        "unresolved": 79
+      },
+      "png_verified": 29,
+      "spine_atlas_sets": 17,
+      "loc_entries": 640,
+      "loc_languages": 8,
+      "techniques": [
+        "Inherited HP threshold reactions with changed damage Effect",
+        "Antiquarian trinket kill trigger→reward actor summon→spawn self-kill→loot",
+        "50 torch-threshold buffs linked to one trinket",
+        "Difficulty-specific named mash"
+      ],
+      "artifact": {
+        "url": "https://drive.google.com/file/d/15DLjBiGge88DPShyK2mSgFqgeWmlyUgw/view?usp=drivesdk",
+        "bytes": 100237,
+        "sha256": "f1f4b3a7f4ed9cbf1b43e0bfc39044f966e5114979eb43fe0625be9efbfd94dd",
+        "manifest": 17,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "BM02 historical projections, redacted parent values excluded from confirmed differences; Night Parade source ZIP matches r10",
+        "79 unresolved occurrences in companion trinket/set files; not proven loader errors",
+        "GR exact/full Rev4/rights/runtime remain; no parent exact curio table delta",
+        "No inferred summon success, loot timing, threshold stacking or load winner"
+      ]
+    },
+    "eighth": {
+      "parents": [
+        "BM02",
+        "BM07",
+        "Night Parade",
+        "3136100640"
+      ],
+      "workshop_id": "3136101611",
+      "version": "0.0 declared",
+      "source_bytes": 279736,
+      "source_sha256": "d59ee01c95d7284b39ebb447ae1b7eccca506d6e34d15ac772ac531aa0081325",
+      "files": 4,
+      "game_files": 1,
+      "manifest_entries": 3,
+      "manifest_matches": 3,
+      "manifest_self_unlisted": true,
+      "required_resupply": {
+        "sha256": "5f700f61ad20ab8bd5d4e0d5abd46679fe61c950718ac7a008bdccc3ba2b5858",
+        "member_hash_matches": 10,
+        "original_r8_source_sha256": "f3416fc87e65312b4f6b7674720855473a721dbc2e07288c183ca082abf9e189",
+        "reuse": true
+      },
+      "quest_count": 4,
+      "scalar_or_empty_container_leaves": 301,
+      "unchanged": 299,
+      "changed": 2,
+      "changed_quests": [
+        "plot_wave_sunward_0",
+        "plot_wave_nura_1"
+      ],
+      "explicit_torch_candidates": 3,
+      "duplicate_json_keys": 0,
+      "parent_source_sha_matches": [
+        "Night Parade r10",
+        "Refreshed r11"
+      ],
+      "artifact": {
+        "url": "https://drive.google.com/file/d/1FRJIT5WEmh1oDAAzxk6oOCjZpbsHLYvE/view?usp=drivesdk",
+        "bytes": 6021,
+        "sha256": "2bde11838adb1cb9087442539565bb4fd2db2fe7795da48e4bb735ff4e04aae8",
+        "manifest": 7,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Two torch changes only in structural delta, not proof music-only gameplay; sunward_light burn_down and overlays may differ from engine-resolved default",
+        "Raid/campaign bank scope, event:/ routing, effective precedence and playback not tested",
+        "r8 plot_bozu1 duplicate remains; rights/full Rev4/runtime pending"
+      ]
+    },
+    "partial": 2,
+    "ninth": {
+      "workshop_id": "2435263236",
+      "files": 72,
+      "encounter_declarations": 2047,
+      "actor_refs": 7734,
+      "actor_ids": 163,
+      "mixed_provider_membership": 1901,
+      "unresolved_actor_occurrences": 10,
+      "changed_hbm_info_paths": 11,
+      "selected_declaration_diffs": 46,
+      "status": "SCOPED_STATIC_COMPLETE_WITH_LIMITATIONS"
+    },
+    "tenth": {
+      "workshop_id": "1443535842",
+      "declared_version": "0.0",
+      "description_version": "29.6d",
+      "files": 6849,
+      "manifest_matches": 6606,
+      "unlisted": 243,
+      "dsl": 495056,
+      "json": 163,
+      "monster_info": 762,
+      "effects": 4182,
+      "buffs": 5541,
+      "fire_edge_paths": 10,
+      "status": "PARTIAL_STATIC_CODEX_REPORT_RECEIVED_EVIDENCE_PENDING",
+      "remaining": "full typed refs, resource body, baseline/GR, Rev4/runtime/rights",
+      "remaining_owner": "Codex; execution reported, detailed artifact verification pending"
+    },
+    "eleventh": {
+      "workshop_id": "3176516267",
+      "files": 171,
+      "exact_parent_path_candidates": 69,
+      "identical_to_at_least_one": 16,
+      "different_from_all": 53,
+      "no_exact_parent": 98,
+      "dlc_relative_candidates": 8,
+      "hero_upgrade_paths": 93,
+      "empty_dsl_paths": 3,
+      "status": "PARTIAL_STATIC_CODEX_REPORT_RECEIVED_EVIDENCE_PENDING",
+      "remaining": "semantic provider/feature preservation audit and current parent version compatibility",
+      "remaining_owner": "Codex; execution reported, detailed artifact verification pending"
+    },
+    "latest_supplement": {
+      "url": "https://drive.google.com/file/d/1Eoe54YlxAjtxGLokDIiC7Gec_QLz1rur/view",
+      "bytes": 612567,
+      "sha256": "a00311cca21fce2a385eb2d3681bb563158d2d1f87f564e4219ada1183fdc0c2",
+      "manifest": 17,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN",
+      "scope": "Derived inventory and selected comparisons; private Drive, no raw assets"
+    },
+    "arduous_codex_report": {
+      "status": "REPORTED_PARTIAL_STATIC_EVIDENCE_PENDING",
+      "date_kst": "2026-12-12",
+      "source_baseline": "r14",
+      "reported": {
+        "base_file_hash_matches": 6849,
+        "patch_file_hash_matches": 171,
+        "png_integrity_pass": 2645,
+        "musketeer_atlas_image_missing_candidates": 1,
+        "more_quests_generation_and_sewer_unlock": "reconfirmed",
+        "music_torch_setting_absent": 49,
+        "zip_crc": "PASS",
+        "payload_hash_matches": 31,
+        "raw_assets_and_save_excluded": true
+      },
+      "artifact": {
+        "file_name": "Arduous_Static_Delta_20261212.zip",
+        "availability": "LOCAL_ONLY_REPORTED; not accessible in GPT; Drive/Project/Library search no match",
+        "sha256": "NOT_RECEIVED",
+        "gpt_verification": "NOT_RUN"
+      },
+      "remaining": [
+        "Full typed relations",
+        "Exact GR/Ode row linking",
+        "Spine/LOC2/audio body",
+        "Actual game and effective loader/feature preservation verification",
+        "Artifact intake and integrity verification",
+        "Rights and full Rev4"
+      ],
+      "runtime": "NOT_RUN",
+      "product_adoption": "NOT_ADOPTED"
+    }
+  },
+  "additional_spider_nests_2": {
+    "workshop_id": "1717651804",
+    "classification": "additional specialist monster and combat-system specimen; not full overhaul; existing BM and extension numbering retained",
+    "version": "2.4 declared",
+    "target_build": 24787,
+    "source_bytes": 32054806,
+    "source_sha256": "8b18767be6355e3c427a366db4e73ddfc88eb68a4f97fcd316212a69bcb76e18",
+    "files": 583,
+    "manifest_matches": 582,
+    "excluded_log": 1,
+    "info": 55,
+    "info_skills": 222,
+    "effects": 598,
+    "distinct_effect_ids": 593,
+    "buffs": 151,
+    "brains": 11,
+    "trinkets": 35,
+    "summon_trinkets": 25,
+    "summon_declarations": 71,
+    "plot_quests": 12,
+    "encounter_declarations": 820,
+    "dsl": 2671,
+    "json_fields": 3503,
+    "refs": {
+      "local": 3495,
+      "historical": 1129,
+      "unresolved": 2
+    },
+    "ai_owner": {
+      "matched": 417,
+      "total": 442
+    },
+    "png_verified": 202,
+    "spine_atlas_pages": 78,
+    "xml": {
+      "success": 4,
+      "failed": 10
+    },
+    "audio": {
+      "banks": 6,
+      "event_headers": 94,
+      "samples": 93,
+      "guid_matches": 135,
+      "guid_total": 138
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1z-2IoeKVD30I9oAkESpOZToK1oPXMpnN/view",
+      "bytes": 401754,
+      "sha256": "c2af52960aab483ca0afa3ae3eb676821f7c2474d2d0de4e72e05a5e54eda791",
+      "manifest": 15,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "Historical BM03/base comparison only, full Rev4 and GR exact not certified",
+      "Faction conversion not proven; explicit target selectors and independent AI/lifetime observed",
+      "DM12 unsupported, LOC2 14 metadata only, XML10 failure, AI25 gaps, GUID3 gaps, mash tokens2",
+      "Actual game, rights and load order unverified"
+    ],
+    "status": "SCOPED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "next": "Resume existing extension #9 2435263236; Spider Patch1739294836 candidate"
+  },
+  "additional_extension_delta": {
+    "spider_patch": {
+      "workshop_id": "1739294836",
+      "version": "1.1",
+      "target_build": 24787,
+      "files": 6,
+      "manifest_matches": 6,
+      "game_files": 3,
+      "source_sha256": "eb4dc2a88644c42d9beabe89bffd0001baee9a7b5589c3752bce0b1e375f7230",
+      "declarations": 39,
+      "changed": 6,
+      "changes": [
+        "beast to spider, spectral retained",
+        "def 20/31/42 to 17/28/39 percent"
+      ],
+      "spider_buff_candidates": 17,
+      "set_buff_links": 5,
+      "limitations": "historical BM02 comparison; original release-time parent not available; intent and runtime unknown"
+    },
+    "more_quests": {
+      "workshop_id": "3383065087",
+      "version": "0.0",
+      "files": 8,
+      "manifest_matches": 8,
+      "game_json": 5,
+      "source_sha256": "06d30e7102bd04552470cd2f6d763a409c0001c672d18cfd3f444379b310f5ee",
+      "parent_path_comparisons": 9,
+      "delta_rows": 104,
+      "threshold": 4,
+      "number": [
+        2,
+        6,
+        10,
+        14,
+        20,
+        40,
+        60,
+        80
+      ],
+      "vermin_sewer_unlock": "corruption_2 to corruption_5 in 9 fields",
+      "sewer_type_changes": 5,
+      "ext04_torch_absent": 49,
+      "pet_cemetery_parent": "NOT_ACQUIRED"
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1e270aT0v-YZEY8IYH-cMvqOGx27p63ce/view",
+      "bytes": 10201,
+      "sha256": "0419f52603eb60167f69d3fb5f05af90ee74d8cefd8699167c55f9d01f95d3e2",
+      "manifest": 8,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "parent_members_verified": 8,
+    "runtime": "NOT_RUN",
+    "rights": "REVIEW_REQUIRED"
+  },
+  "additional_bristle_and_bone_candidate": {
+    "workshop_id": "2955643906",
+    "classification": "regional monster content extension, not full overhaul",
+    "status": "SCOPED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "research": "per-monster unique loot, enemy expansion, cross-mod compatibility",
+    "addon": "3435624844",
+    "version": "1.9 declared",
+    "visibility": "unlisted",
+    "source_bytes": 47406623,
+    "source_sha256": "5dea760b832cd8ba701735a6e00ddc8802376955b8b3a3555393ed9bf24d297a",
+    "files": 484,
+    "manifest_entries": 483,
+    "manifest_matches": 482,
+    "info": 19,
+    "skills": 90,
+    "riposte": 12,
+    "effect": 105,
+    "buff": 112,
+    "brain": 11,
+    "actor_dot": 2,
+    "trinkets": 9,
+    "sets": 2,
+    "loot": 9,
+    "dsl": 811,
+    "json_fields": 2355,
+    "encounters": 213,
+    "actor_refs": 661,
+    "typed": {
+      "local": 701,
+      "historical": 416,
+      "unresolved": 2
+    },
+    "ai_match": 206,
+    "png": 148,
+    "spine": 123,
+    "loc_entries": 1283,
+    "audio": {
+      "banks": 8,
+      "event_headers": 159,
+      "samples": 179,
+      "guid_local": 135,
+      "guid_total": 147
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/19amRHbF3ytDtdbQbVBP01tHWx6B5r0OB/view",
+      "bytes": 452032,
+      "sha256": "f1371a0f316511e6832055174bd9894458df8cbf39ba6ca18581203da91cc21c",
+      "manifest": 16,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "LOF Buff2 unresolved and 14 LOF/LOTF effect declarations already in parent; compare addon separately",
+      "12 GUID occurrences/2 unique GUIDs not local; historical bounty hunter bank path only",
+      "Duplicate spinal_prot_t_1 payload, localization repeated bark IDs, Spanish missing key",
+      "GR exact/Rev4/runtime/rights remain; historical candidate resolution only"
+    ],
+    "next": "Lord of Flies and user-supplied compatibility patches",
+    "usage_policy": {
+      "status": "RESEARCH_ONLY",
+      "decision_date_kst": "2026-12-12",
+      "authority": "user-directed project restriction; based on supplied author notice, not independent legal clearance",
+      "author_notice_summary": "Steam posting restricted to JelloSkeleton account; art and animation non-profit use with original artist and animator credit; Darkest Dungeon property of Red Hook Studios.",
+      "allowed_project_scope": [
+        "internal static analysis",
+        "internal engine research",
+        "private derived evidence storage subject to existing storage rules",
+        "independent implementation design reference; separate rights and adoption review"
+      ],
+      "excluded": [
+        "direct asset or game-data reuse in product",
+        "original or modified mod redistribution",
+        "supporter product or public research archive distribution of mod content",
+        "commercial use without separate explicit permission and project approval"
+      ],
+      "related_assets": "Apply same restriction to B&B-derived material in addons and compatibility patches, including 2973837331; independently sourced content retains separate rights review.",
+      "product_adoption": "NOT_ADOPTED",
+      "external_release": "HOLD",
+      "rights_clearance": "NOT_ESTABLISHED",
+      "existing_artifact": "Preserve private research package; public release not authorized. No historical package deletion or modification."
+    }
+  },
+  "additional_ten_mod_research": {
+    "date_kst": "2026-12-12",
+    "status": "SCOPED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "source_files": 1003,
+    "archives": 10,
+    "source_bytes": 77828755,
+    "manifest_entries": 994,
+    "manifest_size_matches": 989,
+    "dsl": 2544,
+    "json": 70,
+    "json_leaves": 5560,
+    "mash": 330,
+    "actor_refs": 1040,
+    "actor_unresolved": 0,
+    "selected_typed": {
+      "local": 1306,
+      "candidate": 114,
+      "unresolved": 1
+    },
+    "png": 332,
+    "atlas_same_dir": 127,
+    "hero_shared_atlas": 14,
+    "hero_skin_candidates_each": 4,
+    "loc_xml": 41,
+    "loc_entries": 6282,
+    "audio": {
+      "banks": 8,
+      "events": 169,
+      "samples": 256,
+      "local_guid_occurrences": 212
+    },
+    "samples": [
+      {
+        "id": "2883854306",
+        "name": "Hallowed Harvester",
+        "files": 142,
+        "dsl": 136,
+        "mash": 3,
+        "tech": "week25 unique event and life_link4"
+      },
+      {
+        "id": "2839967665",
+        "name": "DD2 Warrens Enemies",
+        "files": 133,
+        "dsl": 418,
+        "mash": 201,
+        "tech": "mode/instant/block"
+      },
+      {
+        "id": "2641994534",
+        "name": "Bonebranch Smackdown 2",
+        "files": 110,
+        "dsl": 174,
+        "mash": 3,
+        "tech": "summon3 life_link3"
+      },
+      {
+        "id": "2574286049",
+        "name": "Mimic Miniboss",
+        "files": 116,
+        "dsl": 228,
+        "mash": 20,
+        "tech": "curio summon and four props paths"
+      },
+      {
+        "id": "2928040397",
+        "name": "Spookier Skeletons",
+        "files": 20,
+        "dsl": 0,
+        "mash": 0,
+        "tech": "historical base image path differences14"
+      },
+      {
+        "id": "2932129715",
+        "name": "McSkelly's Torch Rework",
+        "files": 17,
+        "dsl": 75,
+        "mash": 64,
+        "tech": "darkness_range 0 25, chance .01, no ambush"
+      },
+      {
+        "id": "2937204043",
+        "name": "The Kraken - CC Addon",
+        "files": 159,
+        "dsl": 452,
+        "mash": 6,
+        "tech": "plot3 summon28 duplicate effect IDs3"
+      },
+      {
+        "id": "2955427995",
+        "name": "The Hedgeknight",
+        "files": 209,
+        "dsl": 934,
+        "mash": 0,
+        "tech": "hero hp reaction100 skill_instant48; skin-relative candidates"
+      },
+      {
+        "id": "2956138798",
+        "name": "Swine Scavenger Miniboss",
+        "files": 83,
+        "dsl": 97,
+        "mash": 3,
+        "tech": "gem sell3500, loot weight1000"
+      },
+      {
+        "id": "2973837331",
+        "name": "Bristle and Bone HBM Warrens Patch",
+        "files": 14,
+        "dsl": 30,
+        "mash": 30,
+        "tech": "all mixed parent membership, 103 actor occurrences,33 IDs; 4 Atlas/SKEL same hash as B&B, PNG pair identical to each other not B&B",
+        "usage_policy": {
+          "status": "RESEARCH_ONLY_FOR_BNB_DERIVED_CONTENT",
+          "parent": "2955643906",
+          "external_release": "HOLD",
+          "other_content_rights": "REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1rSV3i-MLYPdWaaqMjk1HRHQ79GExIZAO/view?usp=drivesdk",
+      "bytes": 579722,
+      "sha256": "734a149a55241a404eaeb0d91dbdffd83b96d142444ae66668a862bc7474aa1e",
+      "manifest": 17,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "Selected reference scope not full semantic audit or active provider",
+      "One quote anomaly Hedgeknight, one unresolved buff, five manifest size mismatches and nine unlisted paths",
+      "Historical base not current install; full GR/Rev4/LOC2/runtime/rights unverified",
+      "Lord of Flies and B&B KCC patch not supplied"
+    ],
+    "next": "Additional B&B addon and compatibility inputs if supplied; integration audit; Arduous remains Codex assigned"
+  },
+  "additional_bnb_dd2_patch": {
+    "workshop_id": "2972510681",
+    "version": "1.0 declared",
+    "source_bytes": 797404,
+    "source_sha256": "497e498dbd0410ce0d23d2a6c24305e452d6193d94b667bcbaeee9dce59cc6cc",
+    "files": 15,
+    "manifest_matches": 14,
+    "manifest_self_unlisted": true,
+    "dd2_resupply": {
+      "sha256": "c2cdeddf3387f1b4ada85c054338cc9659f35b9cff344757e6eb4015b9ecba47",
+      "original_sha256": "6b87f70ffd2bec3135fe0545d1ec83f8297beb805f19f8d26b8ec8c6e86f1007",
+      "member_matches": 133,
+      "r17_inventory_matches": 133,
+      "reused": true
+    },
+    "encounters": 158,
+    "mixed": 153,
+    "actor_refs": 501,
+    "actor_ids": 52,
+    "providers": {
+      "bnb": 215,
+      "dd2": 180,
+      "historical_base": 106,
+      "unresolved": 0
+    },
+    "chance_counts": {
+      "1": 145,
+      "0.4": 13
+    },
+    "deathknight_weight_point4": 11,
+    "duplicate_records": 1,
+    "parent_order_matches": {
+      "bnb": 0,
+      "dd2": 0,
+      "hbm_patch": 0
+    },
+    "fx": {
+      "new_paths": 9,
+      "distinct_payloads": 3,
+      "bb_equal": 6,
+      "hbm_patch_equal": 9,
+      "atlas_page_matches": 3,
+      "png_dimensions": [
+        187,
+        607
+      ]
+    },
+    "technique": "Additional deployment evidence of existing cross-mod bone_buff FX binding, not newly established engine feature; parent bone_cage→Effect→Buff→FX with no patch skill/effect/buff changes",
+    "rights": "RESEARCH_ONLY for B&B-derived content; other content REVIEW_REQUIRED",
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1_ohVkgAtnU5vjt6kAp_t4IU8dw7wb3rY/view",
+      "bytes": 12549,
+      "sha256": "8afce0385c0b358d5c1565adcc9d0bc115f9a3288b4d5c3bd1740fe86a471b32",
+      "manifest": 7,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "parent_members_verified": 5,
+    "status": "SCOPED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "runtime": "NOT_RUN",
+    "limitations": [
+      "Historical base provider candidates, no actual active loader or game test",
+      "Same FX technique as 2973837331; no new engine semantics claimed",
+      "Rights and full Rev4 not certified"
+    ]
+  },
+  "jelloskeleton_related_technique_triage": {
+    "status": "TARGETED_STATIC_SUPPLEMENT_AND_PUBLIC_CANDIDATES",
+    "source_profile": "https://steamcommunity.com/profiles/76561198268657749/myworkshopfiles/?appid=262060",
+    "coverage": "55 entries reported by profile, first page 9 entries accessible; additional targeted public source lookups, not full census. Coauthorship and code credit distinguished.",
+    "verified_existing": {
+      "workshop_id": "2955427995",
+      "name": "The Hedgeknight",
+      "source_sha256": "ff5f0f22bbadd55cdc370408980cfbb75f0b3cebefeb7decafbedf410b477244",
+      "reused_inventory_manifest_match": true,
+      "raw_member_matches": 6,
+      "tooltip_buffs": 59,
+      "stat_type_counts": {
+        "upgrade_discount": 39,
+        "quirk_tag_evolution_duration": 20
+      },
+      "english_locale_occurrence_matches": 59,
+      "unique_locale_keys": 43,
+      "zero_width_occurrences": 23,
+      "unique_zero_width_keys": 19,
+      "example": [
+        {
+          "path": "heroes/hedgeknight/hedgeknight.info.darkest",
+          "line": 119,
+          "sha256": "047c20630b8c128a83ce4ea05ec57fc5bbd3ae536133b0f813657c4c2edbc20b"
+        },
+        {
+          "path": "effects/hedgeknight.effects.darkest",
+          "lines": [
+            8,
+            20
+          ],
+          "sha256": "0fb0af8a7d1941f983cd28ffee66243f513a410c5629f967e0ed334982720398"
+        },
+        {
+          "path": "shared/buffs/hedgeknight_tt.buffs.json",
+          "pointer": "/buffs/1",
+          "stat_type": "quirk_tag_evolution_duration",
+          "stat_sub_type": "hedgeknight_splitman_tt3",
+          "amount": 5,
+          "sha256": "f8b8020d6f3e93b4ef350da6461ed10ef0d3fe33faa23a8360ba37c569db37cf"
+        },
+        {
+          "path": "shared/buffs/hedgeknight.buffs.json",
+          "pointer": "/buffs/20",
+          "stat_type": "combat_stat_add",
+          "stat_sub_type": "crit_chance",
+          "amount": 0.05,
+          "rule_type": "target_hpbelow",
+          "rule_float": 0.4,
+          "has_description": false,
+          "sha256": "fed6dbb6b71f9c2202eca5429d2102ea6e0d466e32ee598f9c3557059bdcfcdd"
+        },
+        {
+          "path": "localization/hedgeknight_english.string_table.xml",
+          "line": 104,
+          "key": "buff_stat_tooltip_quirk_tag_evolution_duration_hedgeknight_splitman_tt3",
+          "sha256": "27148282ad7d043657b65771d625ffe36d3f0fff6b36862ef284138bdaf87b91"
+        },
+        {
+          "path": "colours/hedgeknight.colours.darkest",
+          "line": 1,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sha256": "186d3be8c1308b5a8688f5874d5d0003b32f3dc6677d7524227763d16d6e89d0"
+        }
+      ],
+      "interpretation": "Display-oriented stat reuse and localization linkage candidate; not proof of no gameplay effect. Missing roundswing buff remains unresolved. Not asserted novel relative to all GR research. Runtime NOT_RUN."
+    },
+    "candidates": [
+      {
+        "priority": "A",
+        "ids": [
+          "3435624844"
+        ],
+        "topic": "Lord of Flies: conditional quest/after-boss enemy unlock and existing parent LOF refs",
+        "credit": "Stingu listing; Chogex code, JelloSkeleton additional code/art/sound"
+      },
+      {
+        "priority": "A",
+        "ids": [
+          "3409701879"
+        ],
+        "topic": "Aesthete: stress skill silence, cross-class Bird condition, transfer Mark/Blight and custom tooltip",
+        "credit": "Vintage code, JelloSkeleton artwork/sound"
+      },
+      {
+        "priority": "A",
+        "ids": [
+          "3045881665"
+        ],
+        "topic": "Trophy Hunter: kill counter 0..3, sprite feedback, skill consumption/reset, custom move and cross-class bark",
+        "credit": "Vintage lead, coauthors including JelloSkeleton"
+      },
+      {
+        "priority": "A",
+        "ids": [
+          "2984123915",
+          "3020888476",
+          "3020881770"
+        ],
+        "topic": "Dreamer manual boss target choice, campaign-limited camping encounter, standalone roaming and remover",
+        "credit": "Dreamer and roaming coauthorship; remover related, not attributed to JelloSkeleton; remover description access failed"
+      },
+      {
+        "priority": "A",
+        "ids": [
+          "2998367658",
+          "3001906175",
+          "3001886690"
+        ],
+        "topic": "Exanimate forced custom affliction, hit-only riposte, Death roaming independent and safe uninstall transition",
+        "credit": "Vintage code/coauthor; Death remover Vintage"
+      },
+      {
+        "priority": "B",
+        "ids": [
+          "3208766507",
+          "3565405787"
+        ],
+        "topic": "Swine Scavenger loot addon and damage backfire; merged version comparison optional",
+        "credit": "Zotlan code, JelloSkeleton art; all-in-one description unavailable"
+      },
+      {
+        "priority": "B",
+        "ids": [
+          "3416185615"
+        ],
+        "topic": "Wusheng class-selected curio and combat reward; five camp skills UI limitation",
+        "credit": "Neogulyi code, JelloSkeleton SFX"
+      },
+      {
+        "priority": "B",
+        "ids": [
+          "3636094667"
+        ],
+        "topic": "Marchioness trinket support for SI/Vermintide",
+        "credit": "Void Slime/Zot coding, JelloSkeleton sound"
+      },
+      {
+        "priority": "C",
+        "ids": [
+          "3531639558",
+          "3531634639"
+        ],
+        "topic": "Ruin/Courtyard Sentinels regional variants and loot, lower incremental value"
+      },
+      {
+        "priority": "HOLD",
+        "ids": [
+          "3440294120"
+        ],
+        "topic": "Aesthete BR port cross-engine differences; BM04 hold retained"
+      }
+    ],
+    "candidate_status": "12 requested source archives acquired; targeted static audit r22; not full GR novelty or game validation",
+    "rights": "B&B-derived RESEARCH_ONLY; all other assets review independently; use internal analysis only pending clearance",
+    "product_adoption": "NOT_ADOPTED",
+    "next": "Request only high priority related archives; existing BM01-12 and stage1 9/11 plus two Arduous Codex handoffs unchanged"
+  },
+  "independent_codex_verification_delta": {
+    "date_kst": "2026-12-12",
+    "status": "RECEIVED_AND_ARTIFACT_INTEGRITY_VERIFIED",
+    "source_baseline": "r13; historical extension 8/11, not current progress",
+    "current_baseline": "r20; extension 9/11, 2 partial assigned Codex retained",
+    "artifact": {
+      "url": "https://drive.google.com/file/d/11QxTiWwN_QXAt6ZxUfdyUfcumon3bJHi/view",
+      "bytes": 976692,
+      "sha256": "1ab39ea1a8b7915badb3236df46638b939d2ca3fa9f46196eccb53dd0d7aeb6c",
+      "manifest": 58,
+      "crc": "PASS",
+      "gpt_readback": "58/58 byte lengths and SHA256 matched"
+    },
+    "evidence": {
+      "reported_checks": 11,
+      "baseline": {
+        "rows": 777,
+        "match": 776,
+        "unique_paths": 773,
+        "historical_quirk_difference": 1,
+        "source_pre_post": "reported unchanged"
+      },
+      "grlab": {
+        "v01_match": 21,
+        "v02_match": 8,
+        "total_per_version": 21
+      },
+      "bm01": {
+        "full_archive_sha256": "344cd34dcb4353e63d92df12eab74e0cdffeb79216b716e7ca092ed23e9371fc",
+        "selected_members": 6,
+        "source_matches": 81,
+        "actor_dot_fx_ai": "literal gaps restored; active FX/performer/order unknown",
+        "state_count": 5
+      },
+      "dm": {
+        "bm07": 9,
+        "spider": 12,
+        "offset_rows": 29880,
+        "synthetic_controls": 7,
+        "primitive_geometry": "UNKNOWN"
+      },
+      "spider_xml": {
+        "files": 14,
+        "failed": 10,
+        "raw_less_than_in_id": 20,
+        "attribute_escape_memory_parse": 10,
+        "original_modified": false,
+        "loc2_compile": "NOT_RUN"
+      },
+      "bm06_png": {
+        "level": "RUNTIME_VERIFIED_HOST_CODEC_ONLY",
+        "width": 72,
+        "height": 144,
+        "rgba_bytes": 41472,
+        "decoder": "Python3.12.16/Pillow13.0.0"
+      },
+      "bm07_identity_reused": 377,
+      "environment": {
+        "steam_build": 27064903,
+        "manager_version": "0.9.22.0",
+        "provider_candidates": [
+          "winmm.dll",
+          "TownRules.dll"
+        ],
+        "selected_binary_hashes_stable": 7,
+        "actual_module_load": "NOT_RUN"
+      }
+    },
+    "pending_engine_groups": {
+      "not_run": 14,
+      "deferred": 1,
+      "game_verified": 0
+    },
+    "runtime_blocker": "BLOCKED_RUNTIME_ISOLATION; existing Save and Steam Cloud boundary unproven",
+    "limits": [
+      "GPT verified delivered evidence files, not independent replay of Windows tests or original source bytes",
+      "Retain historical BM05/BM06 drift, GR/MOD-SPEC owner review, rights/Rev4 gates",
+      "No Arduous detailed results in this ZIP; assignment and consolidated handoff HOLD retained",
+      "Do not auto-fix XML or treat DM topology as full decoder"
+    ],
+    "product_adoption": "NOT_ADOPTED"
+  },
+  "jelloskeleton_five_techniques": {
+    "status": "TARGETED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "date_kst": "2026-12-12",
+    "inputs": [
+      "3045881665",
+      "2984123915",
+      "2998367658",
+      "3208766507",
+      "3416185615",
+      "3636094667",
+      "3409701879",
+      "3001886690",
+      "3020881770",
+      "3001906175",
+      "3020888476",
+      "3435624844"
+    ],
+    "files": 2242,
+    "source_bytes": 188639645,
+    "manifest_entries": 2209,
+    "manifest_size_matches": 2206,
+    "unlisted": 33,
+    "dsl_line_start": 5803,
+    "dsl_continuation_unparsed": 30,
+    "dsl_standalone_dot": 4,
+    "repeated_field_groups": 17,
+    "json": 182,
+    "json_leaves": 21199,
+    "duplicate_json_keys": 0,
+    "effect": 1106,
+    "buff": 1155,
+    "xml_valid": 62,
+    "loc_entries": 22347,
+    "png_verified": 932,
+    "atlas_same_dir": 184,
+    "atlas_other_filename_candidates": 92,
+    "selected_quoted_refs": {
+      "total": 3000,
+      "local": 2845,
+      "parent": 44,
+      "unresolved_scope": 111
+    },
+    "reuse": {
+      "bnb_inventory": 484,
+      "swine_inventory": 83,
+      "hedgeknight_inventory": 209,
+      "verified_artifact_members": 2
+    },
+    "techniques": {
+      "tooltip": {
+        "candidate": 397,
+        "normal_english_key_matches": 189,
+        "additional_memory_repair_matches": 187,
+        "unresolved": 21,
+        "malformed_xml": 14,
+        "memory_parse": 14,
+        "loc2_compile": "NOT_RUN"
+      },
+      "counter": {
+        "source": "3045881665",
+        "modes": [
+          "croc0kills",
+          "croc1kills",
+          "croc2kills",
+          "croc3kills",
+          "crocfaker",
+          "crocfaker2"
+        ],
+        "attack_skill_ids": 5,
+        "riposte_mode_pairs": true,
+        "consume": "TOcroc0kills",
+        "initial_mode_ambiguity": "all four is_raid_default true",
+        "kill_branch_and_sprite": "NOT_RUN"
+      },
+      "user_selected_targets": {
+        "hero": 36,
+        "standalone": 36,
+        "remover": 36,
+        "distinct_skill_ids": 4,
+        "variants": 9,
+        "flashback_limits": [
+          1,
+          1,
+          1
+        ],
+        "adjacent_marker_syntax": "retained; engine parse unverified"
+      },
+      "class_link": {
+        "ids": [
+          "anoint",
+          "eagle",
+          "prefect",
+          "resonant",
+          "uncrownedS",
+          "devilbird"
+        ],
+        "rule": "actor_base_class",
+        "paired_guard_and_heal_buffs": 24,
+        "disable_attributes": [
+          "heal",
+          "stress"
+        ],
+        "transfer": [
+          "tag",
+          "hp_dot_poison"
+        ]
+      },
+      "removers": {
+        "standalone_mash_paths_each": 12,
+        "remover_mash_paths_each": 1,
+        "missing_paths_each": 11,
+        "roaming_ids": [
+          "dreambeastMover",
+          "deathMover"
+        ],
+        "weight": "0.5 to 1",
+        "replacement_actor_occurrences_each": 5,
+        "dream_retains_attacks": true,
+        "death_tombstone_turns": 0,
+        "save_edit": "NOT_RUN",
+        "game": "BLOCKED_RUNTIME_ISOLATION"
+      }
+    },
+    "supplement": {
+      "backfire": {
+        "parent_info_paths": 3,
+        "attack_effects": 10,
+        "reflect_amount_pair": [
+          1,
+          -1
+        ]
+      },
+      "wusheng": {
+        "extra_loot_fields": [
+          "extra_battle_loot",
+          "extra_curio_loot"
+        ],
+        "dungeon_selectors": 3,
+        "camp_skills": 7,
+        "summon_effects": 7
+      },
+      "marchioness": {
+        "trinkets": 9,
+        "si_origin": "ship",
+        "vermin_rarity": "trinket_vermintide"
+      },
+      "exanimate": {
+        "trait": "toxic",
+        "chance": 1,
+        "flashback_campaign_limits": [
+          1,
+          1,
+          3
+        ],
+        "flashback_raid_limits": [
+          1,
+          2,
+          1
+        ],
+        "riposte_hit_miss": [
+          100,
+          0
+        ]
+      },
+      "lof": {
+        "conditional_encounters": 27,
+        "minimum_week": 50,
+        "required_level5_heroes": 4,
+        "shared_paths": 44,
+        "identical": 40,
+        "changed_packaging": 4,
+        "unresolved_buffs": [
+          "LOF_SELFBLIGHTRESIST",
+          "LOF_SELFBLEEDRESIST"
+        ]
+      }
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1rsXvFuRyuaD54FpLuFCnTdoWEfaGDzf2/view",
+      "bytes": 1834659,
+      "sha256": "4f1d7f397dee1c7f259b2465c7e49a5cfca205003898e1f2c45e951d6d26b501",
+      "manifest": 16,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "rights": "B&B-derived RESEARCH_ONLY, remover metadata private; other assets REVIEW_REQUIRED; internal derived evidence only",
+    "limits": [
+      "No actual gameplay or Save safety claim; 30 layout continuation lines not parsed, 4 standalone dots",
+      "LOC2/FMOD/DM body and full GR/Rev4 novelty not verified",
+      "111 quoted references unresolved within limited local/selected-parent provider scope; not loader failures",
+      "No full author attribution; product not adopted"
+    ],
+    "next": "Existing isolated Codex engine trial plan; merge evidence, not requirements; Arduous assigned Codex remains separate"
+  },
+  "additional_district_estate_expansion": {
+    "status": "TARGETED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "date_kst": "2026-12-12",
+    "sources": [
+      {
+        "id": "1487041709",
+        "files": 171,
+        "districts": 13
+      },
+      {
+        "id": "1487042047",
+        "files": 109,
+        "districts": 51
+      },
+      {
+        "id": "1487042170",
+        "files": 71,
+        "districts": 16
+      },
+      {
+        "id": "1487051163",
+        "files": 42,
+        "districts": 11
+      },
+      {
+        "id": "1946867676",
+        "files": 29,
+        "districts": 6
+      },
+      {
+        "id": "1947116527",
+        "files": 5
+      },
+      {
+        "id": "1512560077",
+        "files": 8
+      },
+      {
+        "id": "1424558045",
+        "files": 8
+      },
+      {
+        "id": "1297695661",
+        "files": 5
+      },
+      {
+        "id": "1306362954",
+        "files": 4
+      }
+    ],
+    "files": 452,
+    "source_bytes": 9831366,
+    "manifest_matches": 448,
+    "json": 26,
+    "json_leaves": 15087,
+    "district_records": 97,
+    "unique_district_ids": 85,
+    "effect_records": 191,
+    "effect_types": 11,
+    "buff_declarations": 1070,
+    "unique_buffs": 1041,
+    "duplicate_buff_ids": 28,
+    "duplicate_distinct_payload_ids": 9,
+    "typed_refs": {
+      "local": 1080,
+      "other_supplied": 3,
+      "unobserved": 0
+    },
+    "sprite_refs": {
+      "local": 45,
+      "historical_exact": 97,
+      "historical_dlc_relative": 52
+    },
+    "png": 83,
+    "atlas_page_refs": 45,
+    "xml": 7,
+    "xml_entries": 219,
+    "historical_base": {
+      "verified_member": "analysis/03_File_Inventory.csv",
+      "sha256": "919c9690ae54a95dcc208b807b0e4bc917897079db2e050925b6ec596fda8257",
+      "exact_paths": 83,
+      "identical": 0
+    },
+    "techniques": {
+      "district_hero_tag": {
+        "shared_hero_paths_equal": 53,
+        "override_files": 50,
+        "new_selectors": 5,
+        "selector_folder_counts": [
+          3,
+          6,
+          6,
+          9,
+          7
+        ]
+      },
+      "replacement_inventory_effect": {
+        "count": 5,
+        "items": [
+          "holy_water",
+          "laudanum",
+          "medicinal_herbs",
+          "antivenom",
+          "bandage"
+        ]
+      },
+      "disable_hunger": "the_mill",
+      "estate_interest": 0.03,
+      "light_range_count": 5,
+      "blueprint": {
+        "shared_selectors_identical": 4,
+        "base_only": "BLUEPRINT_ONE",
+        "stack_limit": 5
+      },
+      "coach": {
+        "major_recruit_cap": 16,
+        "minor_recruit_cap": 8,
+        "major_roster": 64,
+        "minor_roster": 38,
+        "shard_recruits": [
+          8,
+          6
+        ],
+        "shared_different_json_paths": 3
+      },
+      "prisoner": {
+        "map_declarations": 55,
+        "chance_point33": 47,
+        "chance_zero": 8,
+        "difficulties": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "recruit_levels": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "cc_intro_minimum_week": 20
+    },
+    "conflict_candidates": {
+      "common_ui_paths_identical": 4,
+      "hero_expansion_museum_absent": true,
+      "hero_expansion_changed_district_ids": 4,
+      "base_only_stack_ids": 7,
+      "library_relic_1_amount": [
+        4,
+        3
+      ],
+      "district_expansion_cc_added_ids": 4,
+      "cc_blood_bank_identical": true
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1nQ2A87kCCX_NMHimzfDVXOKtAfazrKfA/view",
+      "bytes": 139960,
+      "sha256": "2756ead72933062d3a56b899718f3e448541694f93b89e915bbbe5b4aa6a36bf",
+      "manifest": 18,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "Counts are declarations, not simultaneously active districts",
+      "Historical DLC relative provider candidates not current runtime resolution",
+      "No actual game, Save, UI, loader, full GR/Ode/Rev4 or rights validation",
+      "No automatic merging or product adoption"
+    ],
+    "rights": "REVIEW_REQUIRED; internal derived research only",
+    "product_adoption": "NOT_ADOPTED",
+    "runtime": "NOT_RUN"
+  },
+  "additional_marvin_seo_modular": {
+    "date_kst": "2026-12-12",
+    "status": "TARGETED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "scope": "Six supplied modules, not complete collection",
+    "sources": [
+      {
+        "id": "1907321071",
+        "files": 59,
+        "sha256": "88ca5b86e0a7c2935915edb047b9b8521be7690a0f938073c2d75d74d9221a02"
+      },
+      {
+        "id": "1655294502",
+        "files": 330,
+        "sha256": "cbc9d4be4646d179064504e4fb2845db737629dc94f8abab2b7bc4d94d9ef2c4"
+      },
+      {
+        "id": "1130844712",
+        "files": 25,
+        "sha256": "acc5e57b008868cbc5cf71ae10139191d0f8c89c293dbba0d9e461f1ecebe225"
+      },
+      {
+        "id": "1416418524",
+        "files": 6,
+        "sha256": "61bec5efda796fc3e81ee3dadcdbefb0f9c6401e463a2cb2ee3a8b2947e66ab9"
+      },
+      {
+        "id": "1440851204",
+        "files": 5,
+        "sha256": "1fb43d84556ce34d37adb69d9058835623c0825a5acbda8fc783ea978d57ebb7"
+      },
+      {
+        "id": "1130829365",
+        "files": 193,
+        "sha256": "86678dbd51c50a65e9121a4d5a0d4157381f213b63f961973e5d4c66a8357234"
+      }
+    ],
+    "files": 618,
+    "source_bytes": 87794860,
+    "crc": "6/6 PASS",
+    "manifest_matches": 610,
+    "manifest_unlisted": 5,
+    "manifest_size_mismatch": 3,
+    "dsl_line_start": 846,
+    "json_files": 37,
+    "json_leaves": 12194,
+    "effects": 207,
+    "shared_paths": {
+      "game": 3,
+      "identical": 1,
+      "different": 2,
+      "trait_ids": 13,
+      "prior_combat_rows_retained": 455,
+      "prior_class_attack_rows": 286,
+      "shared_class_attack_rows": 442,
+      "added_class_ids": 12,
+      "town_display_states": 18,
+      "prior_states_retained": 8
+    },
+    "class_actout": {
+      "rows": 908,
+      "local_or_supplied_effect_provider": 51,
+      "not_observed_in_six": 797,
+      "empty_effect": 60,
+      "shared_effect_ids": 3,
+      "com_class_rows": 36,
+      "cc_class_rows": 144,
+      "cc_chances": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "com_store_display": 99
+    },
+    "amphitheater": {
+      "hero_tag": "amphitheater",
+      "buffs": 3,
+      "normal_gold": 3500,
+      "radiant_gold": 750,
+      "portrait": 35,
+      "blueprint": 1
+    },
+    "banshee": {
+      "curio": "mass_grave",
+      "named_mash": "banshee_mash",
+      "modes": [
+        "normal",
+        "sad",
+        "angry",
+        "scared"
+      ],
+      "bonus_initiative_thresholds": [
+        0.67,
+        0.34
+      ],
+      "direct_damage": false,
+      "death_from_damage": false,
+      "actual_threshold_subject_and_order": "UNKNOWN"
+    },
+    "lamia": {
+      "modes": [
+        "human",
+        "beast",
+        "lamia_tooltip_1",
+        "lamia_tooltip_2"
+      ],
+      "beast_stress_per_turn": 5,
+      "affliction_and_battle_complete_skill": "the_veil",
+      "town_event_min_week": 6
+    },
+    "resources": {
+      "png": 224,
+      "atlas_page_refs": 103,
+      "atlas_same_dir": 89,
+      "atlas_alternate_candidates": 14,
+      "xml_valid": 14,
+      "xml_entries": 22223,
+      "xml_failed": 2,
+      "guid_declarations": 100
+    },
+    "historical_base": {
+      "verified_inventory_sha256": "919c9690ae54a95dcc208b807b0e4bc917897079db2e050925b6ec596fda8257",
+      "exact_paths": 5,
+      "identical": 0
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1CwGWI1yrAYdPecadP-gvTlc_fJoFUb-U/view?usp=drivesdk",
+      "bytes": 305152,
+      "sha256": "4dbc55b92e47ca2047cf5a6c11e7acfe552def80ffd8e1a9507e30b527743fd3",
+      "manifest": 14,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "Selected source coverage only; 797 unobserved effect occurrences not established errors",
+      "Line-start DSL only; no full typed closure or current loader",
+      "LOC2/FM0D body, full GR/Ode/Rev4, runtime and rights unverified",
+      "No automatic adoption or merge"
+    ],
+    "rights": "REVIEW_REQUIRED; internal derived evidence only",
+    "product_adoption": "NOT_ADOPTED",
+    "runtime": "NOT_RUN"
+  },
+  "additional_swf_kcc": {
+    "status": "TARGETED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "date_kst": "2026-12-12",
+    "sources": [
+      {
+        "id": "3364490971",
+        "title_version": "V0.4",
+        "declared_version": "0.0",
+        "files": 603,
+        "bytes": 42749914,
+        "sha256": "a1802d695d100569504e7cdea364da66b5d63b6e72878ffed12815b4e402b7cc"
+      },
+      {
+        "id": "3364997523",
+        "files": 8,
+        "bytes": 975743,
+        "sha256": "fea4fc7438a798ee5aed7023d688f87ff8208c9fbeaafb380d4cec9112b8164c"
+      }
+    ],
+    "files": 611,
+    "manifest_matches": 606,
+    "unlisted": 5,
+    "dsl_line_start": 5544,
+    "json": 60,
+    "json_leaves_last_key_view": 18654,
+    "duplicate_json_keys": 1,
+    "effects": 410,
+    "buffs": 254,
+    "monster_info_paths": 281,
+    "quest": {
+      "goals": 21,
+      "types": 14,
+      "dual_goal_types": 13,
+      "goal_refs": 80,
+      "exact_missing": "IA_CA_l vs IA_CA_L",
+      "generated_rows": 792,
+      "map_matches": 792,
+      "map_profiles": 196,
+      "map_profiles_without_local_type": 36,
+      "plot": 18,
+      "dual_goal_plot": 9,
+      "global_generation_array": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "regional_threshold": 5,
+      "prisoner_chances": [
+        0.16,
+        0.25,
+        0.34
+      ]
+    },
+    "rules": {
+      "stun_onset_resistance": 3,
+      "stun_recovery_amounts": [
+        0.4,
+        0.2,
+        0.1
+      ],
+      "stun_recovery_durations": [
+        2,
+        3,
+        "combat_end"
+      ],
+      "dots_can_deathblow": false,
+      "affliction_base_onset_chance": 0.85,
+      "heal_buff_percent_max": 100,
+      "retreat_chance": 0.8
+    },
+    "starting_save": {
+      "templates": 4,
+      "hero_count": 4,
+      "purchases": 29,
+      "live_save": "NOT_READ_OR_MODIFIED"
+    },
+    "kcc_comparison": {
+      "source": "BM03 historical root JSON and inventory; 2 members verified",
+      "source_raw": "NOT_ACQUIRED",
+      "loot_records": 29,
+      "quirk_records": 15,
+      "observed_deltas": 3,
+      "omitted_value_not_comparable": 53,
+      "quest_remap": [
+        "fishman_disease: plot_kill_siren_2 -> plot_kill_siren",
+        "fishman_quirk: plot_kill_siren_3 -> plot_kill_siren"
+      ],
+      "loot": "KOALALORE is_auto_open true",
+      "provision": "SWF alternate layout path; patch standard layout adds name_pos 104 126; two PNG identical to historical base; actual winner unknown",
+      "swf_kcc_exact_paths": 16,
+      "identical": 6
+    },
+    "resources": {
+      "png": 129,
+      "atlas": 26,
+      "atlas_same_dir": 25,
+      "atlas_alternate_candidates": 1,
+      "english_xml_entries": 741
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1VRFROqHpIMbUWPYWpj3RPnlNsHOytDpi/view",
+      "bytes": 238091,
+      "sha256": "42b3a731045048b91dfd71200c9e939d57230d976d58c236a1e1bf66e59a2e9f",
+      "manifest": 16,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "Historical KCC comparison not source byte equivalence; omitted markers not changed fields",
+      "Full typed graph, GR/Ode, Rev4, LOC2/FM0D body, actual loader/game and rights remain",
+      "Duplicate comment key retained in source; no auto correction",
+      "Internal research, no product adoption"
+    ],
+    "runtime": "NOT_RUN",
+    "rights": "REVIEW_REQUIRED",
+    "product_adoption": "NOT_ADOPTED"
+  }
+}
