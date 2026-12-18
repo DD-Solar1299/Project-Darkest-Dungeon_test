@@ -1,0 +1,85 @@
+"""Local UI command envelopes for the first read-only session.
+Not a public API, MCP capability, durable settings or arbitrary task dispatcher.
+"""
+from dataclasses import dataclass, field
+from enum import Enum
+from uuid import UUID
+from typing import Protocol, Callable
+from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus, require_uuid, require_revision
+from dd_viewer.shared.contracts.query import Query
+from dd_viewer.shared.contracts.result import Result
+
+SOURCE_TYPES=(SourceType.BASE_GAME,SourceType.LOCAL_MOD,SourceType.STEAM_MOD,SourceType.USER_CUSTOM)
+
+
+class ReadOperation(str,Enum):
+    LIST="LIST"
+    PREVIEW="PREVIEW"
+    REGISTER="REGISTER"
+    REFRESH="REFRESH"
+    REMOVE="REMOVE"
+    SEARCH="SEARCH"
+
+
+@dataclass(frozen=True,slots=True)
+class SourceRow:
+    ref: SourceRef
+    path: str = field(repr=False)
+    observation: SourceStatus
+    scan_state: str
+    committed_files: int | None = None
+
+
+@dataclass(frozen=True,slots=True)
+class CandidateView:
+    token: UUID
+    source_type: SourceType
+    path: str = field(repr=False)
+    status: SourceStatus
+    reasons: tuple[str,...] = ()
+
+
+@dataclass(frozen=True,slots=True)
+class SourceUpdate:
+    rows: tuple[SourceRow,...]
+    refresh_ref: SourceRef | None = None
+    message_key: str = "source.list"
+
+
+@dataclass(frozen=True,slots=True)
+class ReadCommand:
+    operation: ReadOperation
+    path: str | None = field(default=None,repr=False)
+    source_type: SourceType | None = None
+    token: UUID | None = None
+    source_id: UUID | None = None
+    source_revision: int | None = None
+    query: Query | None = None
+    source_types: tuple[SourceType,...] = ()
+    confirmed: bool = False
+
+    def __post_init__(self):
+        if not isinstance(self.operation,ReadOperation) or type(self.confirmed) is not bool:
+            raise ValueError("invalid operation")
+        if self.operation is ReadOperation.PREVIEW:
+            if not isinstance(self.path,str) or not self.path.strip() or not isinstance(self.source_type,SourceType) or self.source_type not in SOURCE_TYPES:
+                raise ValueError("explicit source path/type required")
+        elif self.operation is ReadOperation.REGISTER:
+            require_uuid(self.token,"candidate token")
+            if not self.confirmed:
+                raise ValueError("explicit registration confirmation required")
+        elif self.operation in (ReadOperation.REFRESH,ReadOperation.REMOVE):
+            require_uuid(self.source_id,"source_id")
+            require_revision(self.source_revision,"source_revision")
+            if not self.confirmed:
+                raise ValueError("explicit confirmation required")
+        elif self.operation is ReadOperation.SEARCH:
+            if not isinstance(self.query,Query) or self.query.scope!="GLOBAL" or self.query.source_filter is not None:
+                raise ValueError("local global query with derived scope required")
+            if not isinstance(self.source_types,tuple) or any(not isinstance(t,SourceType) or t not in SOURCE_TYPES for t in self.source_types) or len(set(self.source_types))!=len(self.source_types):
+                raise ValueError("invalid source filter")
+
+
+class ReadSession(Protocol):
+    def execute(self,command: ReadCommand,cancelled: Callable[[],bool]) -> Result: ...
+    def close(self) -> None: ...
