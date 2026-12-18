@@ -1,0 +1,115 @@
+"""Composition root: UI and fixed local read-session adapters."""
+import sys
+import os
+from pathlib import Path
+from importlib.metadata import version,PackageNotFoundError
+from PySide6.QtCore import QTimer,QLocale
+from PySide6.QtWidgets import QApplication
+from dd_viewer.backend.services.common.navigation import RouteRegistry
+from dd_viewer.backend.services.common.source import SourceService
+from dd_viewer.backend.services.common.scanner import ScannerService
+from dd_viewer.backend.services.common.parser import ParserService
+from dd_viewer.backend.services.common.index import IndexService
+from dd_viewer.backend.services.common.search import SearchService
+from dd_viewer.backend.services.common.viewer import ViewerService
+from dd_viewer.backend.services.common.relations import RelationService
+from dd_viewer.backend.settings.registration import RegistrationRepository
+from dd_viewer.backend.settings.session_storage import SessionRegistrationStorage
+from dd_viewer.backend.index.store import IndexStore
+from dd_viewer.backend.runtime.read_session import LocalReadSession
+from dd_viewer.frontend.app.shell import AppShell
+from dd_viewer.frontend.app.task_bridge import TaskBridge
+from dd_viewer.backend.settings.preferences import SessionPreferencesStorage
+from dd_viewer.backend.services.common.favorites import FavoriteService
+from dd_viewer.backend.services.common.settings import SettingsService
+from dd_viewer.shared.models.preferences import SettingsSnapshot
+from dd_viewer.backend.runtime.diagnostic_storage import SessionDiagnosticStorage
+from dd_viewer.backend.services.common.diagnostics import DiagnosticService
+
+READ_ROUTES=("settings","data","data.base","data.local","data.steam","data.custom","data.workspace")
+
+
+def create_read_session(*, protected_roots=()):
+    """Called on the owning worker thread; all settings/index state is volatile."""
+    registry=RegistrationRepository(SessionRegistrationStorage())
+    source=SourceService(registry,protected_roots=protected_roots)
+    store=IndexStore()
+    index=IndexService(ScannerService(),ParserService(),store)
+    from dd_viewer.backend.runtime.workspace_session import LocalWorkspaceSession
+    from dd_viewer.backend.services.common.localization import LocalizationService
+    from dd_viewer.backend.services.common.resources import ResourceService
+    from dd_viewer.backend.workspace.transaction import MemoryTransactionStore
+    from dd_viewer.backend.runtime.workspace_copy_session import WorkspaceCopySession
+    from dd_viewer.backend.io_readonly import read_scope
+    from dd_viewer.backend.discovery.scanner import classify
+    from dd_viewer.backend.parser.formats import parse_bytes
+    from dd_viewer.backend.workspace.serializer import LexicalSerializer
+    memory = MemoryTransactionStore()
+    factory=lambda draft,**callbacks:create_isolated_workspace_service(draft,workspace_store=memory,index_store=store,**callbacks)
+    workspace = LocalWorkspaceSession(factory)
+    return LocalReadSession(source,registry,index,SearchService(index),store.close,protected_roots=protected_roots,
+        viewer=ViewerService(index,RelationService(store),LocalizationService(store),ResourceService()),workspace=workspace,
+        workspace_copy=WorkspaceCopySession(store,memory,read_scope,editor_factory=factory,
+            serializer=LexicalSerializer(classify=classify,parse=parse_bytes)))
+
+
+def create_frozen_validator(workspace_store,index_store):
+    """Explicit isolated validation composition; not enabled by app startup."""
+    from dd_viewer.backend.discovery.scanner import classify
+    from dd_viewer.backend.parser.formats import parse_bytes
+    from dd_viewer.backend.workspace.serializer import LexicalSerializer
+    from dd_viewer.backend.services.common.validation import FrozenValidationService
+    return FrozenValidationService(workspace_store,index_store,LexicalSerializer(classify=classify,parse=parse_bytes))
+
+
+def create_isolated_workspace_service(draft, *, workspace_store, index_store, session_id,
+                                      authorize, confirm_edit, confirm_commit, authorize_autosave,
+                                      observe_original=None):
+    """Explicit synthetic composition; only the local sample adapter uses it in the UI."""
+    from dd_viewer.backend.discovery.scanner import classify
+    from dd_viewer.backend.parser.formats import parse_bytes
+    from dd_viewer.backend.workspace.serializer import LexicalSerializer
+    from dd_viewer.backend.services.common.validation import FrozenValidationService, RULESET_VERSION
+    from dd_viewer.backend.services.common.workspace import IsolatedWorkspaceService
+    serializer = LexicalSerializer(classify=classify, parse=parse_bytes)
+    validator = FrozenValidationService(workspace_store, index_store, serializer)
+    return IsolatedWorkspaceService(draft, store=workspace_store, serializer=serializer, validator=validator,
+        index_revision=lambda:index_store.revision, ruleset_version=RULESET_VERSION, session_id=session_id,
+        authorize=authorize, confirm_edit=confirm_edit, confirm_commit=confirm_commit,
+        authorize_autosave=authorize_autosave, observe_original=observe_original)
+
+
+def create_preferences(navigation,*,ui_language="english"):
+    storage=SessionPreferencesStorage(SettingsSnapshot(ui_language=ui_language,game_language=ui_language))
+    routes=["home","settings"]
+    for group in navigation.groups():
+        routes.append(group.group_id)
+        routes.extend(r.route_id for r in group.routes)
+    return FavoriteService(storage,menu_routes=tuple(routes)),SettingsService(storage)
+
+
+def create_diagnostics():
+    return DiagnosticService(SessionDiagnosticStorage())
+
+
+def main(argv=None):
+    args=list(sys.argv[1:] if argv is None else argv)
+    app=QApplication([sys.argv[0]])
+    try:
+        app_version=version("dd-viewer")
+    except PackageNotFoundError:
+        app_version="unknown"
+    protected=[Path(__file__).absolute().parent,Path(sys.prefix).absolute()]
+    local=os.environ.get("LOCALAPPDATA")
+    if local and Path(local).is_absolute():
+        protected.append(Path(local)/"DDViewer")
+    diagnostics=create_diagnostics()
+    bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected)),diagnostics=diagnostics)
+    navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','hero.list','hero.viewer','hero.build','hero.codex'))
+    ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
+    favorites,settings=create_preferences(navigation,ui_language=ui_language)
+    window=AppShell(navigation,app_version,bridge,favorites=favorites,settings_service=settings)
+    window.show()
+    if "--smoke" in args:
+        QTimer.singleShot(0,window.close)
+    return app.exec()
