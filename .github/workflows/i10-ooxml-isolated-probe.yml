@@ -1,0 +1,44 @@
+name: I10 isolated OOXML verification only
+on:
+  push:
+    branches:
+      - verify/i10-ooxml-c0425fe
+permissions:
+  contents: read
+jobs:
+  ooxml:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact product baseline
+        run: |
+          python -c "import subprocess; base='c0425fefdb1821569f75cba46116123c42d76c5d'; assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==base; assert set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())=={ '.github/workflows/i10-ooxml-isolated-probe.yml', 'scripts/i10_ooxml_probe.py' }; print('PRODUCT_SOURCE='+base)"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: x64
+      - name: Install isolated test dependencies
+        run: |
+          python -m pip install -r requirements-windows.lock python-pptx==1.0.2 openpyxl==3.1.5 python-docx==1.2.0
+          python -m pip check
+      - name: Run all regression tests including optional OOXML
+        run: |
+          python -m pytest -q --junitxml=i10-ooxml-junit.xml
+      - name: Generate fifteen synthetic files and independently reopen
+        run: python scripts/i10_ooxml_probe.py
+      - name: Upload verified files and manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: i10-ooxml-c0425fe
+          path: |
+            i10-ooxml-probe-output/
+            i10-ooxml-junit.xml
+          if-no-files-found: error
+          retention-days: 30
