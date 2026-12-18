@@ -1,0 +1,306 @@
+"""P01 AppShell functional first slice, using shared navigation contract only."""
+from PySide6.QtCore import Qt,QTimer
+from PySide6.QtGui import QColor,QIcon,QPainter,QPen,QPixmap,QPolygonF
+from PySide6.QtCore import QPointF,QRectF
+from PySide6.QtWidgets import (QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabel,QToolButton,
+    QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy,QStyle)
+from dd_viewer.frontend.app.navigation_state import NavigationState
+from dd_viewer.shared.models.navigation import RouteSupport
+
+
+def _icon(key):
+    # Original simple vector symbols, not extracted Figma/game assets.
+    pix=QPixmap(24,24)
+    pix.fill(Qt.GlobalColor.transparent)
+    p=QPainter(pix)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    p.setPen(QPen(QColor("#b0b7c5"),1.8,Qt.PenStyle.SolidLine,Qt.PenCapStyle.RoundCap,Qt.PenJoinStyle.RoundJoin))
+    def line(x,y,a,b): p.drawLine(QPointF(x,y),QPointF(a,b))
+    def poly(points): p.drawPolyline(QPolygonF([QPointF(x,y) for x,y in points]))
+    if key=="folder":
+        poly([(3,19),(3,5),(10,5),(12,8),(21,8),(21,19),(3,19)])
+    elif key=="star":
+        poly([(12,3),(15,9),(21,10),(17,15),(18,21),(12,18),(6,21),(7,15),(3,10),(9,9),(12,3)])
+    elif key=="shield":
+        poly([(4,5),(12,2),(20,5),(20,13),(16,19),(12,22),(8,19),(4,13),(4,5)])
+    elif key=="skull":
+        p.drawEllipse(QRectF(4,3,16,15));p.drawEllipse(QRectF(7,8,3,3));p.drawEllipse(QRectF(14,8,3,3))
+        poly([(8,16),(8,21),(16,21),(16,16)]);line(12,17,12,21)
+    elif key=="box":
+        poly([(3,7),(12,3),(21,7),(21,17),(12,21),(3,17),(3,7),(12,11),(21,7)]);line(12,11,12,21)
+    elif key=="map":
+        poly([(3,5),(9,3),(15,6),(21,4),(21,19),(15,21),(9,18),(3,20),(3,5)]);line(9,3,9,18);line(15,6,15,21)
+    elif key=="home":
+        poly([(2,11),(12,3),(22,11),(19,11),(19,21),(5,21),(5,11),(2,11)]);poly([(10,21),(10,15),(14,15),(14,21)])
+    elif key=="book":
+        poly([(3,4),(9,4),(12,7),(15,4),(21,4),(21,19),(15,19),(12,22),(9,19),(3,19),(3,4)]);line(12,7,12,22)
+    else:
+        poly([(4,21),(2,19),(12,9),(12,5),(17,2),(16,7),(21,6),(18,11),(14,12),(4,21)])
+    p.end()
+    return QIcon(pix)
+
+
+class GroupWidget(QFrame):
+    def __init__(self,shell,group):
+        super().__init__()
+        self.shell,self.group=shell,group
+        layout=QVBoxLayout(self)
+        layout.setContentsMargins(0,0,0,0)
+        layout.setSpacing(0)
+        self.button=QToolButton()
+        self.button.setObjectName("group_"+group.group_id)
+        self.button.setIcon(_icon(group.icon_key))
+        self.button.setFixedHeight(36)
+        self.button.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Fixed)
+        self.button.clicked.connect(lambda: shell.group_clicked(group))
+        layout.addWidget(self.button)
+        self.sub=QWidget()
+        children=QVBoxLayout(self.sub)
+        children.setContentsMargins(18,0,0,0)
+        children.setSpacing(0)
+        self.items=[]
+        for route in group.routes:
+            button=QToolButton()
+            button.setObjectName("route_"+route.route_id)
+            button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+            button.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Fixed)
+            button.setFixedHeight(32)
+            button.clicked.connect(lambda checked=False,r=route: shell.open_route(r.route_id))
+            children.addWidget(button)
+            self.items.append((route,button))
+        layout.addWidget(self.sub)
+        self.enter_timer=QTimer(self)
+        self.enter_timer.setSingleShot(True)
+        self.enter_timer.timeout.connect(lambda: shell.hover_enter(group.group_id))
+        self.leave_timer=QTimer(self)
+        self.leave_timer.setSingleShot(True)
+        self.leave_timer.timeout.connect(lambda: shell.hover_leave(group.group_id))
+
+    def enterEvent(self,event):
+        self.leave_timer.stop()
+        if self.group.routes and not self.shell.state.collapsed:
+            self.enter_timer.start(200)
+        super().enterEvent(event)
+
+    def leaveEvent(self,event):
+        self.enter_timer.stop()
+        self.leave_timer.start(150)
+        super().leaveEvent(event)
+
+    def update_view(self):
+        state=self.shell.state
+        name=self.group.label(self.shell.language)
+        self.button.setText("" if state.collapsed else name)
+        self.button.setAccessibleName(name)
+        self.button.setToolTip(name)
+        self.button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly if state.collapsed else Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.sub.setVisible(bool(self.group.routes) and state.expanded(self.group.group_id))
+        for route,button in self.items:
+            label=route.label(self.shell.language)
+            button.setText(label)
+            button.setAccessibleName(label)
+            # Deferred routes remain visible but cannot open V2 screens.
+            button.setEnabled(route.support is not RouteSupport.DEFERRED)
+            button.setToolTip(label if route.support is RouteSupport.READY else self.shell.reason(route.support))
+
+
+class AppShell(QMainWindow):
+    def __init__(self,navigation,version):
+        super().__init__()
+        self.state=NavigationState(navigation)
+        self.language="koreana"
+        self.version=version
+        self.setWindowTitle("DD Viewer")
+        self.setMinimumSize(800,600)
+        central=QWidget()
+        root=QVBoxLayout(central)
+        root.setContentsMargins(0,0,0,0)
+        root.setSpacing(0)
+        self.setCentralWidget(central)
+        self.toolbar=QFrame()
+        self.toolbar.setObjectName("toolbar")
+        self.toolbar.setFixedHeight(56)
+        top=QHBoxLayout(self.toolbar)
+        top.setContentsMargins(8,4,8,4)
+        self.logo=self._button("DD Viewer",lambda:self.open_route("home"))
+        self.current=QLabel()
+        self.current.setMaximumWidth(135)
+        self.search=QLineEdit()
+        self.search.setEnabled(False)
+        self.lang=QComboBox()
+        self.lang.addItem("한국어","koreana")
+        self.lang.addItem("English","english")
+        self.lang.currentIndexChanged.connect(self.change_language)
+        self.favorite=self._button("★",lambda:None)
+        self.favorite.setEnabled(False)
+        self.settings=self._button("⚙",lambda:self.open_route("settings"))
+        self.exit=self._button("×",self.close)
+        for widget in (self.logo,self.current):
+            top.addWidget(widget)
+        top.addWidget(self.search,1)
+        for widget in (self.lang,self.favorite,self.settings,self.exit):
+            top.addWidget(widget)
+        root.addWidget(self.toolbar)
+        body=QHBoxLayout()
+        body.setSpacing(0)
+        self.sidebar=QFrame()
+        self.sidebar.setObjectName("sidebar")
+        side=QVBoxLayout(self.sidebar)
+        side.setContentsMargins(4,4,4,4)
+        self.hamburger=self._button("☰",self.toggle_sidebar)
+        side.addWidget(self.hamburger)
+        self.scroll=QScrollArea()
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        content=QWidget()
+        rows=QVBoxLayout(content)
+        rows.setContentsMargins(0,0,0,0)
+        rows.setSpacing(0)
+        self.groups=[]
+        for group in navigation.groups():
+            widget=GroupWidget(self,group)
+            rows.addWidget(widget)
+            self.groups.append(widget)
+        rows.addStretch(1)
+        self.scroll.setWidget(content)
+        side.addWidget(self.scroll,1)
+        body.addWidget(self.sidebar)
+        main_scroll=QScrollArea()
+        main_scroll.setWidgetResizable(True)
+        main_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        page=QWidget()
+        self.page_layout=QVBoxLayout(page)
+        self.page_layout.setContentsMargins(24,24,24,24)
+        self.page_title=QLabel()
+        self.page_title.setObjectName("pageTitle")
+        self.page_title.setWordWrap(True)
+        self.camp=QLabel()
+        self.camp.setObjectName("camp")
+        self.camp.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.camp.setWordWrap(True)
+        self.camp.setMinimumHeight(160)
+        self.summary=QLabel()
+        self.summary.setWordWrap(True)
+        self.notice=QLabel()
+        self.notice.setWordWrap(True)
+        self.notice.setObjectName("notice")
+        for w in (self.page_title,self.camp,self.summary,self.notice):
+            self.page_layout.addWidget(w)
+        self.page_layout.addStretch()
+        main_scroll.setWidget(page)
+        body.addWidget(main_scroll,1)
+        root.addLayout(body,1)
+        self.bottom=QFrame()
+        self.bottom.setObjectName("statusbar")
+        self.bottom.setFixedHeight(36)
+        status=QHBoxLayout(self.bottom)
+        status.setContentsMargins(8,0,8,0)
+        self.labels=[QLabel() for _ in range(5)]
+        for label in self.labels:
+            status.addWidget(label)
+        status.addStretch()
+        self.back_button=self._button("←",self.go_back)
+        status.addWidget(self.back_button)
+        root.addWidget(self.bottom)
+        self.setStyleSheet("""
+            QMainWindow,QWidget { background:#20242b; color:#e0e4eb; }
+            QFrame#toolbar,QFrame#statusbar { background:#292e36; }
+            QFrame#sidebar { background:#242932; }
+            QToolButton { padding:4px; border:0; }
+            QToolButton:hover { background:#39424f; }
+            QToolButton:focus { border:1px solid #87a9df; }
+            QToolButton:disabled,QLineEdit:disabled { color:#a0a6b0; }
+            QLabel#pageTitle { font-size:20px; font-weight:bold; }
+            QLabel#camp { background:#292e36; border:1px solid #444b55; }
+            QLabel#notice { color:#e0b978; }
+            QLineEdit,QComboBox { border:1px solid #525a66; padding:4px; }
+        """)
+        self.resize(1280,800)
+        self.retranslate()
+        self.update_sidebar()
+
+    def _button(self,text,slot):
+        b=QToolButton()
+        b.setText(text)
+        b.clicked.connect(slot)
+        return b
+
+    def tr_pair(self,ko,en):
+        return ko if self.language=="koreana" else en
+
+    def reason(self,support):
+        return self.tr_pair("V2 예정 — 현재 미지원","V2 — unsupported in V1") if support is RouteSupport.DEFERRED else self.tr_pair("기능 구현 대기","Implementation pending")
+
+    def change_language(self,*_):
+        self.language=self.lang.currentData()
+        self.retranslate()
+        self.update_sidebar()
+
+    def retranslate(self):
+        t=self.tr_pair
+        self.current.setText(t("홈","Home"))
+        self.current.setToolTip(self.current.text())
+        self.search.setPlaceholderText(t("통합검색 — 연결 대기","Global search — pending"))
+        self.search.setAccessibleName(t("통합검색","Global search"))
+        for b,ko,en in ((self.logo,"홈","Home"),(self.favorite,"페이지 즐겨찾기","Page favorite"),
+                       (self.settings,"설정","Settings"),(self.exit,"종료","Exit"),(self.hamburger,"사이드바 접기/펼치기","Toggle sidebar"),
+                       (self.back_button,"뒤로","Back")):
+            b.setToolTip(t(ko,en));b.setAccessibleName(t(ko,en))
+        self.lang.setAccessibleName(t("UI 언어","UI language"))
+        self.page_title.setText(t("홈","Home"))
+        self.camp.setText(t("야영지 이미지 미제공","Camp image not supplied"))
+        self.summary.setText(t(f"프로그램 {self.version} · 게임 버전 미확인\n출처 미조회 · 모드 집계 미조회",
+            f"Application {self.version} · Game version unknown\nSources not queried · Mod counts unknown"))
+        self.notice.clear()
+        values=(self.version,t("출처: 미조회","Sources: unknown"),t("레코드: —","Records: —"),
+                t("읽기 전용","READ ONLY"),t("진단: —","Diagnostics: —"))
+        for label,value in zip(self.labels,values):
+            label.setText(value)
+        self.back_button.setEnabled(bool(self.state.history))
+
+    def update_sidebar(self):
+        self.sidebar.setFixedWidth(56 if self.state.collapsed else 240)
+        for group in self.groups:
+            group.update_view()
+
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if hasattr(self,"sidebar"):
+            self.state.set_width(event.size().width())
+            self.update_sidebar()
+
+    def toggle_sidebar(self):
+        self.state.toggle_manual()
+        self.update_sidebar()
+
+    def group_clicked(self,group):
+        if self.state.collapsed or not group.routes:
+            self.open_route(group.group_id)
+        else:
+            self.state.toggle_group(group.group_id)
+            self.update_sidebar()
+
+    def hover_enter(self,key):
+        self.state.enter(key)
+        self.update_sidebar()
+
+    def hover_leave(self,key):
+        self.state.leave(key)
+        self.update_sidebar()
+
+    def open_route(self,key):
+        result=self.state.navigate(key)
+        if result.supported:
+            self.notice.clear()
+        else:
+            route=self.state.service.route(key)
+            self.notice.setText((route.label(self.language)+": "+self.reason(route.support)) if route else
+                self.tr_pair("알 수 없는 메뉴","Unknown menu"))
+        self.back_button.setEnabled(bool(self.state.history))
+        return result
+
+    def go_back(self):
+        if self.state.back():
+            self.notice.clear()
+        self.back_button.setEnabled(bool(self.state.history))
