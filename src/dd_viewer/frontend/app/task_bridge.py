@@ -1,0 +1,198 @@
+"""Qt queued single-flight bridge; exact task lifecycle and diagnostic isolation."""
+from queue import Queue
+from threading import Event
+from dataclasses import replace
+from uuid import uuid4
+from PySide6.QtCore import QObject,QThread,Signal,Slot,Qt
+from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
+from dd_viewer.shared.contracts.task import TaskRef,TaskEvent,TaskState,is_current,accept_transition
+from dd_viewer.shared.contracts.result import Result,ResultStatus
+from dd_viewer.shared.models.identity import RevisionContext
+from dd_viewer.shared.errors import ErrorInfo,ErrorCategory,ErrorCode,Severity
+
+TERMINAL={ResultStatus.OK:TaskState.SUCCEEDED,ResultStatus.PARTIAL:TaskState.PARTIAL,
+    ResultStatus.ERROR:TaskState.FAILED,ResultStatus.CANCELLED:TaskState.CANCELLED}
+
+
+def failed(key="worker.failed"):
+    return Result(ResultStatus.ERROR,errors=(ErrorInfo(ErrorCode.INTERNAL_ERROR,ErrorCategory.TASK,Severity.ERROR,key),))
+
+
+class _Thread(QThread):
+    delivered=Signal(object,object)
+    close_failed=Signal()
+
+    def __init__(self,factory,parent):
+        super().__init__(parent)
+        self.factory=factory
+        self.queue=Queue(maxsize=1)
+
+    def run(self):
+        session=None
+        try:
+            try:
+                session=self.factory()
+            except Exception:
+                session=None
+            while True:
+                job=self.queue.get()
+                if job is None:
+                    break
+                task,command,cancel=job
+                self.delivered.emit(TaskEvent(replace(task,state=TaskState.RUNNING),1,"task.running"),None)
+                try:
+                    result=session.execute(command,cancel.is_set) if session is not None else failed("worker.start_failed")
+                    if not isinstance(result,Result):
+                        result=failed()
+                except Exception:
+                    result=failed()
+                result=replace(result,operation_id=task.operation_id)
+                self.delivered.emit(TaskEvent(replace(task,state=TERMINAL[result.status]),3,
+                    "task."+TERMINAL[result.status].value.lower(),result_ref=task.operation_id),result)
+        finally:
+            if session is not None:
+                try:
+                    session.close()
+                except Exception:
+                    self.close_failed.emit()
+
+
+class TaskBridge(QObject):
+    event=Signal(object)
+    completed=Signal(object,object)
+    diagnostics_changed=Signal()
+
+    def __init__(self,factory,parent=None,*,diagnostics=None):
+        super().__init__(parent)
+        self.diagnostics=diagnostics
+        self.diagnostics_available=diagnostics is not None
+        self._thread=_Thread(factory,self)
+        self._thread.delivered.connect(self._receive,Qt.ConnectionType.QueuedConnection)
+        self._thread.close_failed.connect(self._close_failed,Qt.ConnectionType.QueuedConnection)
+        self._thread.finished.connect(self._finished,Qt.ConnectionType.QueuedConnection)
+        self._active=None
+        self._command=None
+        self._cancel=None
+        self._sequence=-1
+        self._generation=0
+        self._closing=False
+        self._delivering_terminal=False
+        self._thread.start()
+
+    @property
+    def busy(self):
+        return self._active is not None
+
+    @property
+    def active(self):
+        return self._active
+
+    @property
+    def cancellable(self):
+        return (self.busy and self._command.operation in (ReadOperation.REFRESH,ReadOperation.SEARCH,ReadOperation.DETAIL,ReadOperation.VIEW_LIST)
+            and self._active.state is not TaskState.CANCEL_REQUESTED)
+
+    @property
+    def accepting(self):
+        return not self._closing and not self._delivering_terminal and self._thread.isRunning() and not self.busy
+
+    def _diagnostic(self,event,result=None):
+        if self.diagnostics is None:
+            return
+        try:
+            source_id=self._command.source_id if self._command.operation in (ReadOperation.REFRESH,ReadOperation.REMOVE) else None
+            response=self.diagnostics.record_task(event,self._command.operation,source_id,result)
+            if response.status is not ResultStatus.OK:
+                self.diagnostics_available=False
+        except Exception:
+            self.diagnostics_available=False
+        self.diagnostics_changed.emit()
+
+    def submit(self,command):
+        if not isinstance(command,ReadCommand) or not self.accepting:
+            raise ValueError("worker unavailable or busy")
+        source_revision=command.source_revision if command.operation in (ReadOperation.REFRESH,ReadOperation.REMOVE) else None
+        task=TaskRef(uuid4(),TaskState.QUEUED,self._generation,RevisionContext(source_revision=source_revision,index_revision=command.expected_index_revision if command.operation is ReadOperation.DETAIL else None,
+            record_revision=command.record_ref.record_revision if command.operation is ReadOperation.DETAIL else None))
+        self._generation+=1
+        self._active=task
+        self._command=command
+        self._cancel=Event()
+        self._sequence=0
+        event=TaskEvent(task,0,"task.queued")
+        # Queue before emitting synchronous UI events, while still on the UI thread.
+        self._thread.queue.put_nowait((task,command,self._cancel))
+        self._diagnostic(event)
+        self.event.emit(event)
+        return task
+
+    def cancel(self,operation_id=None):
+        if not self.busy or (operation_id is not None and operation_id!=self._active.operation_id):
+            return False
+        if self._active.state is TaskState.CANCEL_REQUESTED:
+            return True
+        if not self.cancellable:
+            return False
+        self._cancel.set()
+        self._sequence=2
+        self._active=replace(self._active,state=TaskState.CANCEL_REQUESTED)
+        event=TaskEvent(self._active,2,"task.cancel_requested")
+        self._diagnostic(event)
+        self.event.emit(event)
+        return True
+
+    @Slot(object,object)
+    def _receive(self,event,result):
+        if not isinstance(event,TaskEvent) or self._active is None or not is_current(event.task,self._active):
+            return
+        if event.sequence<=self._sequence or not accept_transition(self._active.state,event.task.state):
+            return
+        if event.task.state.terminal:
+            if (not isinstance(result,Result) or result.operation_id!=event.task.operation_id
+                or TERMINAL[result.status] is not event.task.state or event.result_ref!=event.task.operation_id):
+                return
+        elif result is not None:
+            return
+        self._sequence=event.sequence
+        self._active=event.task
+        self._diagnostic(event,result)
+        if not event.task.state.terminal:
+            self.event.emit(event)
+            return
+        self._delivering_terminal=True
+        self._active=None
+        self._command=None
+        self._cancel=None
+        try:
+            self.event.emit(event)
+        finally:
+            self._delivering_terminal=False
+        self.completed.emit(event,result)
+
+    @Slot()
+    def _close_failed(self):
+        if self.diagnostics is not None:
+            try:
+                if self.diagnostics.lifecycle_failure().status is not ResultStatus.OK:
+                    self.diagnostics_available=False
+            except Exception:
+                self.diagnostics_available=False
+            self.diagnostics_changed.emit()
+
+    @Slot()
+    def _finished(self):
+        # Unexpected thread loss must release active UI intent with actual failure.
+        if self._active is not None and not self._active.state.terminal:
+            task=replace(self._active,state=TaskState.FAILED)
+            result=replace(failed(),operation_id=task.operation_id)
+            self._receive(TaskEvent(task,self._sequence+1,"task.failed",result_ref=task.operation_id),result)
+
+    def shutdown(self):
+        # Never destroy an active worker, force-stop or claim a cancelled commit.
+        if self.busy or self._delivering_terminal:
+            return False
+        if not self._closing:
+            self._closing=True
+            if self._thread.isRunning():
+                self._thread.queue.put_nowait(None)
+        return self._thread.wait(1000)
