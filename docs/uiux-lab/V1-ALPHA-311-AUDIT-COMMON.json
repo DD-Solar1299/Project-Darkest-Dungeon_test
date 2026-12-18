@@ -1,0 +1,931 @@
+{
+  "base": "6be696d441df33c6dd4b5cbfeb5b67f7764a4a70",
+  "scope": "Historical 82 candidate lines, exact original blob aligned to current source. Existing common actions and dynamic templates bound. Raw IDs are not translated; dynamic message producers and rebased rows remain open.",
+  "counts": {
+    "RAW_EVIDENCE_OR_DATA": 9,
+    "INTERNAL_OPERATION": 7,
+    "DYNAMIC_REVIEW": 14,
+    "PREVIOUS_KEY_PRESENT": 32,
+    "EXISTING_KEY_OR_TEMPLATE_BOUND": 15,
+    "REBASE_REVIEW": 2,
+    "STATIC_REVIEW": 2,
+    "UPDATED_BLOCK_REVIEW": 1
+  },
+  "rows": [
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 73,
+      "prechange_line": 73,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.kind.addItem(kind.value,kind.value)",
+      "source_after": "self.kind.addItem(kind.value,kind.value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 154,
+      "prechange_line": 154,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.field.addItem(value,value)",
+      "source_after": "self.field.addItem(value,value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 157,
+      "prechange_line": 157,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.match.addItem(value,value)",
+      "source_after": "self.match.addItem(value,value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 208,
+      "prechange_line": 208,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "def t(self,ko,en):",
+      "source_after": "def t(self,ko,en):"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 209,
+      "prechange_line": 209,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "return self.shell.tr_pair(ko,en)",
+      "source_after": "return self.shell.tr_pair(ko,en)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 212,
+      "prechange_line": 212,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "return self.t(*TYPES[kind])",
+      "source_after": "return self.t(*TYPES[kind])"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 216,
+      "prechange_line": 216,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.session_note.setText(self.shell.ui(\"label.session_only_registration_cleared_on_exit_read_only_originals\"))",
+      "source_after": "self.session_note.setText(self.shell.ui(\"label.session_only_registration_cleared_on_exit_read_only_originals\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 217,
+      "prechange_line": 217,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.path.setPlaceholderText(self.shell.ui(\"hint.absolute_path_of_selected_source_folder\"))",
+      "source_after": "self.path.setPlaceholderText(self.shell.ui(\"hint.absolute_path_of_selected_source_folder\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 218,
+      "prechange_line": 218,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.path.setAccessibleName(self.shell.ui(\"hint.source_path\"))",
+      "source_after": "self.path.setAccessibleName(self.shell.ui(\"hint.source_path\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 219,
+      "prechange_line": 219,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.kind.setAccessibleName(self.shell.ui(\"hint.source_type\"))",
+      "source_after": "self.kind.setAccessibleName(self.shell.ui(\"hint.source_type\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 220,
+      "prechange_line": 220,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.field.setAccessibleName(self.shell.ui(\"hint.search_field\"))",
+      "source_after": "self.field.setAccessibleName(self.shell.ui(\"hint.search_field\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 221,
+      "prechange_line": 221,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.match.setAccessibleName(self.shell.ui(\"hint.match_mode\"))",
+      "source_after": "self.match.setAccessibleName(self.shell.ui(\"hint.match_mode\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 222,
+      "prechange_line": 222,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.results.setAccessibleName(self.shell.ui(\"hint.search_results\"))",
+      "source_after": "self.results.setAccessibleName(self.shell.ui(\"hint.search_results\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 223,
+      "prechange_line": 223,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.source_list.setAccessibleName(self.shell.ui(\"hint.registered_sources\"))",
+      "source_after": "self.source_list.setAccessibleName(self.shell.ui(\"hint.registered_sources\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 227,
+      "prechange_line": 227,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.field.setItemText(i,t(*pair))",
+      "source_after": "self.field.setItemText(i,self.shell.ui(key) if key else \"ID\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 229,
+      "prechange_line": 229,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.match.setItemText(i,t(*pair))",
+      "source_after": "self.match.setItemText(i,self.shell.ui(key))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 234,
+      "prechange_line": 234,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "widget.setText(t(ko,en))",
+      "source_after": "widget.setText(self.shell.ui(key))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 235,
+      "prechange_line": 235,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "widget.setAccessibleName(t(ko,en))",
+      "source_after": "widget.setAccessibleName(self.shell.ui(key))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 236,
+      "prechange_line": 236,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.loc_load.setText(self.shell.ui(\"alpha.loc.diagnostics_files\"))",
+      "source_after": "self.loc_load.setText(self.shell.ui(\"alpha.loc.diagnostics_files\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 237,
+      "prechange_line": 237,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.loc_run.setText(self.shell.ui(\"alpha.loc.read_only_check\"))",
+      "source_after": "self.loc_run.setText(self.shell.ui(\"alpha.loc.read_only_check\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 238,
+      "prechange_line": 238,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.loc_files.setAccessibleName(self.shell.ui(\"alpha.loc.file\"))",
+      "source_after": "self.loc_files.setAccessibleName(self.shell.ui(\"alpha.loc.file\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 239,
+      "prechange_line": 239,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.loc_source.setPlaceholderText(self.shell.ui(\"alpha.loc.source_language_id\"))",
+      "source_after": "self.loc_source.setPlaceholderText(self.shell.ui(\"alpha.loc.source_language_id\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 240,
+      "prechange_line": 240,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.loc_target.setPlaceholderText(self.shell.ui(\"alpha.loc.target_language_id\"))",
+      "source_after": "self.loc_target.setPlaceholderText(self.shell.ui(\"alpha.loc.target_language_id\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 241,
+      "prechange_line": 241,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.loc_result.setAccessibleName(self.shell.ui(\"alpha.loc.diagnostic_result\"))",
+      "source_after": "self.loc_result.setAccessibleName(self.shell.ui(\"alpha.loc.diagnostic_result\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 273,
+      "prechange_line": 273,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.shell.search.setText(context.text)",
+      "source_after": "self.shell.search.setText(context.text)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 293,
+      "prechange_line": 293,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.path.setText(path)",
+      "source_after": "self.path.setText(path)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 355,
+      "prechange_line": 355,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.shell.labels[1].setText(self.t(f\"출처: {selected_text}/{registered}\",f\"Sources: {selected_text}/{registered}\"))",
+      "source_after": "self.shell.labels[1].setText(self.shell.ui(\"label.sources_value_value\").format(selected_text=selected_text,registered=registered))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 440,
+      "prechange_line": 440,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for choice in data.items:self.loc_files.addItem(choice.file_ref.path+\" | \"+choice.status.value,choice)",
+      "source_after": "for choice in data.items:self.loc_files.addItem(choice.file_ref.path+\" | \"+choice.status.value,choice)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 442,
+      "prechange_line": 442,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.loc_summary.setText(self.shell.ui(\"alpha.loc.files_read_only\")+f\" | revision {data.index_revision} | {len(data.items)}\"",
+      "source_after": "self.loc_summary.setText(self.shell.ui(\"alpha.loc.files_read_only\")+f\" | revision {data.index_revision} | {len(data.items)}\""
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 451,
+      "prechange_line": 451,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.loc_summary.setText(\"STALE — \"+self.shell.ui(\"alpha.loc.reload_files\"))",
+      "source_after": "self.loc_summary.setText(\"STALE — \"+self.shell.ui(\"alpha.loc.reload_files\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 469,
+      "prechange_line": 469,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.task_status.setText(self.t('작업 처리기 사용 불가 또는 진행 중','Worker unavailable or busy'))",
+      "source_after": "self.task_status.setText(self.shell.ui(\"status.worker_unavailable_or_busy\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 476,
+      "prechange_line": 476,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.task_status.setText(self.t('작업 요청 거부','Task request rejected'))",
+      "source_after": "self.task_status.setText(self.shell.ui(\"status.task_request_rejected\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 489,
+      "prechange_line": 489,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.task_status.setText(self.shell.ui(\"status.cancel_requested_waiting_for_safe_boundary\"))",
+      "source_after": "self.task_status.setText(self.shell.ui(\"status.cancel_requested_waiting_for_safe_boundary\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 494,
+      "prechange_line": 494,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.task_status.setText(self.t(*STATE_LABELS[self.last_state]))",
+      "source_after": "self.task_status.setText(self.t(*STATE_LABELS[self.last_state]))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 514,
+      "prechange_line": 514,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.shell.labels[2].setText(self.shell.ui(\"label.records.ece84ae1\"))",
+      "source_after": "self.shell.labels[2].setText(self.shell.ui(\"label.records.ece84ae1\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 515,
+      "prechange_line": 515,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.shell.labels[2].setToolTip(self.shell.ui(\"hint.query_scope_unknown\"))",
+      "source_after": "self.shell.labels[2].setToolTip(self.shell.ui(\"hint.query_scope_unknown\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 573,
+      "prechange_line": 573,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.menu_results.addItem(item)",
+      "source_after": "self.menu_results.addItem(item)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 589,
+      "prechange_line": 589,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.task_status.setText(data.message_key+\" · \"+event.task.state.value)",
+      "source_after": "self.task_status.setText(data.message_key+\" · \"+event.task.state.value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 606,
+      "prechange_line": 606,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_note.setText(data.status.value+\" · \"+\", \".join(data.reasons))",
+      "source_after": "self.preview_note.setText(data.status.value+\" · \"+\", \".join(data.reasons))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 636,
+      "prechange_line": 636,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "detail=f\"{self.t('현재 페이지','Page')}: {len(data.items)} · {self.t('전체 일치','Total')}: {total}\"",
+      "source_after": "detail=f\"{self.t('현재 페이지','Page')}: {len(data.items)} · {self.t('전체 일치','Total')}: {total}\""
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 639,
+      "prechange_line": 639,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.shell.labels[2].setText(self.t(f\"레코드: {total}/—\",f\"Records: {total}/—\"))",
+      "source_after": "self.shell.labels[2].setText(self.shell.ui(\"label.records_value\").format(total=total))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 640,
+      "prechange_line": 640,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.shell.labels[2].setToolTip(self.t(f\"일치: {total} · 전체 범위: 미확인 · 페이지: {len(data.items)}\",f\"Matched: {total} · Scope total: unknown · Page: {len(data.items)}\"))",
+      "source_after": "self.shell.labels[2].setToolTip(self.shell.ui(\"hint.matched_value_scope_total_unknown_page_value\").format(total=total,data_items_count=len(data.items)))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 645,
+      "prechange_line": 645,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.task_status.setText(history_result.errors[0].message_key)",
+      "source_after": "self.task_status.setText(history_result.errors[0].message_key)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 659,
+      "prechange_line": 659,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.task_status.setText(result.errors[0].message_key)",
+      "source_after": "self.task_status.setText(result.errors[0].message_key)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 679,
+      "prechange_line": 679,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.detail.setText(f\"{ref.data_id}\\n{ref.record_id}\\n{ref.source_id}\\n{hit.file_ref.path}\\n{matches}\")",
+      "source_after": "self.detail.setText(f\"{ref.data_id}\\n{ref.record_id}\\n{ref.source_id}\\n{hit.file_ref.path}\\n{matches}\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 697,
+      "prechange_line": 697,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.record_favorite.setText(self.shell.ui(\"label.remove_record_favorite\") if self.shell.is_favorite(target) else self.shell.ui(\"label.add_record_favorite\"))",
+      "source_after": "self.record_favorite.setText(self.shell.ui(\"label.remove_record_favorite\") if self.shell.is_favorite(target) else self.shell.ui(\"label.add_record_favorite\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "original_blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "original_line": 710,
+      "prechange_line": 710,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.task_status.setText(self.shell.ui(\"status.task_busy\"))",
+      "source_after": "self.task_status.setText(self.shell.ui(\"status.task_busy\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "original_blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "original_line": 61,
+      "prechange_line": 61,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "def t(self, ko, en):",
+      "source_after": "def t(self, ko, en):"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "original_blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "original_line": 62,
+      "prechange_line": 62,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "return self.shell.tr_pair(ko,en)",
+      "source_after": "return self.shell.tr_pair(ko,en)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "original_blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "original_line": 65,
+      "classification": "REBASE_REVIEW",
+      "source_before": "        self.note.setText(self.t(\"임시 샘플 전용 · 실제 Workspace 등록/저장 없음 · 종료 시 소실\",",
+      "status": "OPEN"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "original_blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "original_line": 67,
+      "classification": "REBASE_REVIEW",
+      "source_before": "        self.input.setPlaceholderText(self.t(\"샘플 문자열 변경\", \"Change sample string\"))",
+      "status": "OPEN"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "original_blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "original_line": 68,
+      "prechange_line": 67,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.input.setAccessibleName(self.input.placeholderText())",
+      "source_after": "self.input.setAccessibleName(self.input.placeholderText())"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "original_blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "original_line": 74,
+      "prechange_line": 73,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "b.setText(self.t(*labels[op]))",
+      "source_after": "b.setText(self.shell.ui(labels[op]))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "original_blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "original_line": 96,
+      "prechange_line": 95,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.current.setText(text)",
+      "source_after": "self.current.setText(text)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "original_blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "original_line": 147,
+      "prechange_line": 146,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.message.setText(self.shell.ui(\"label.task_running\"))",
+      "source_after": "self.message.setText(self.shell.ui(\"label.task_running\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "original_blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "original_line": 149,
+      "prechange_line": 148,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.message.setText(self.shell.ui(\"status.request_rejected\"))",
+      "source_after": "self.message.setText(self.shell.ui(\"status.request_rejected\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "original_blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "original_line": 168,
+      "prechange_line": 167,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.message.setText(self.shell.ui(\"label.task_finished_volatile_memory_only\"))",
+      "source_after": "self.message.setText(self.shell.ui(\"label.task_finished_volatile_memory_only\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "original_blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "original_line": 171,
+      "prechange_line": 170,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.message.setText(self.shell.ui(\"error.task_failed_refresh_required\"))",
+      "source_after": "self.message.setText(self.shell.ui(\"error.task_failed_refresh_required\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 41,
+      "prechange_line": 41,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.tabs.addTab(name)",
+      "source_after": "self.tabs.addTab(name)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 49,
+      "prechange_line": 49,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.level.addItem(\"All\",\"ALL\")",
+      "source_after": "self.level.addItem(\"All\",\"ALL\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 51,
+      "prechange_line": 51,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.level.addItem(severity.value,severity.value)",
+      "source_after": "self.level.addItem(severity.value,severity.value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 83,
+      "prechange_line": 83,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "def t(self,ko,en):",
+      "source_after": "def t(self,ko,en):"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 84,
+      "prechange_line": 84,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "return self.shell.tr_pair(ko,en)",
+      "source_after": "return self.shell.tr_pair(ko,en)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 88,
+      "prechange_line": 88,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "return self.t(*STATE_LABELS[key[5:].upper()])",
+      "source_after": "return self.t(*STATE_LABELS[key[5:].upper()])"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 89,
+      "prechange_line": 89,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "return self.t(*KEY_LABELS[key]) if key in KEY_LABELS else key",
+      "source_after": "return self.t(*KEY_LABELS[key]) if key in KEY_LABELS else key"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 92,
+      "prechange_line": 92,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "return self.t(*OP_LABELS[value.value]) if value is not None else \"—\"",
+      "source_after": "return self.t(*OP_LABELS[value.value]) if value is not None else \"—\""
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 96,
+      "prechange_line": 96,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.setTabText(i,self.t(*pair))",
+      "source_after": "self.tabs.setTabText(i,self.shell.ui(key))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 97,
+      "prechange_line": 97,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.filter.setPlaceholderText(self.shell.ui(\"hint.filter_safe_diagnostics\"))",
+      "source_after": "self.filter.setPlaceholderText(self.shell.ui(\"hint.filter_safe_diagnostics\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 98,
+      "prechange_line": 98,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.filter.setAccessibleName(self.shell.ui(\"hint.diagnostic_filter\"))",
+      "source_after": "self.filter.setAccessibleName(self.shell.ui(\"hint.diagnostic_filter\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 99,
+      "prechange_line": 99,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.level.setAccessibleName(self.shell.ui(\"hint.log_level\"))",
+      "source_after": "self.level.setAccessibleName(self.shell.ui(\"hint.log_level\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 100,
+      "prechange_line": 100,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.items.setAccessibleName(self.shell.ui(\"hint.diagnostic_items\"))",
+      "source_after": "self.items.setAccessibleName(self.shell.ui(\"hint.diagnostic_items\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 104,
+      "prechange_line": 104,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "w.setText(self.t(ko,en));w.setAccessibleName(self.t(ko,en))",
+      "source_after": "w.setText(self.shell.ui(key));w.setAccessibleName(self.shell.ui(key))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 128,
+      "prechange_line": 128,
+      "classification": "UPDATED_BLOCK_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.info.setText(self.t(f\"DD Viewer {self.shell.version}\\n게임 버전: 미확인\\n진단은 세션 메모리에만 보관. 파일 내보내기 및 영속 로그 미지원.\",",
+      "source_after": null
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 131,
+      "prechange_line": 131,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.info.setText(self.info.text()+\"\\n\"+self.shell.ui(\"label.diagnostic_recording_incomplete\"))",
+      "source_after": "self.info.setText(self.info.text()+\"\\n\"+self.shell.ui(\"label.diagnostic_recording_incomplete\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 137,
+      "prechange_line": 137,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "label=f\"{obj.code.value} | {self.message(obj.message_key)} | {self.t('반복','Count')} {obj.occurrences} | {str(obj.source_id)[:8] if obj.source_id else '—'}\"",
+      "source_after": "label=f\"{obj.code.value} | {self.message(obj.message_key)} | {self.t('반복','Count')} {obj.occurrences} | {str(obj.source_id)[:8] if obj.source_id else '—'}\""
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 143,
+      "prechange_line": 143,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "label=f\"{self.op(obj.operation)} | {self.t(*STATE_LABELS[obj.task.state.value])} | {str(obj.task.operation_id)[:8]}\"",
+      "source_after": "label=f\"{self.op(obj.operation)} | {self.t(*STATE_LABELS[obj.task.state.value])} | {str(obj.task.operation_id)[:8]}\""
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 156,
+      "prechange_line": 156,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.detail.setText(self.detail.text()+\"\\n\"+self.shell.ui(\"label.older_logs_removed_by_memory_limit\"))",
+      "source_after": "self.detail.setText(self.detail.text()+\"\\n\"+self.shell.ui(\"label.older_logs_removed_by_memory_limit\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 174,
+      "prechange_line": 174,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.detail.setText(self.shell.ui(\"label.no_displayed_items\"))",
+      "source_after": "self.detail.setText(self.shell.ui(\"label.no_displayed_items\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 176,
+      "prechange_line": 176,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.detail.setText(f\"{obj.code.value} / {obj.category.value}\\n{self.message(obj.message_key)}\\n{obj.first_at} → {obj.last_at}\\nSourceID: {obj.source_id or '—'}\\nOperationID: {obj.last_operation_id or '—'}\")",
+      "source_after": "self.detail.setText(self.shell.ui(\"label.value_value_value_value_value_sourceid_value_operationid_value\").format(code_value=obj.code.value,category_value=obj.category.value,value_1=self.message(obj.message_key),obj_first_at=obj.first_at,obj_last_at=obj.last_at,value_2=obj.source_id or \"—\",value_3=obj.last_operation_id or \"—\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 178,
+      "prechange_line": 178,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.detail.setText(f\"{obj.timestamp} / {obj.severity.value}\\n{obj.code.value if obj.code else '—'} / {obj.category.value if obj.category else '—'}\\n{self.message(obj.message_key)}\\nSourceID: {obj.source_id or '—'}\\nOperationID: {obj.operation_id or '—'}\")",
+      "source_after": "self.detail.setText(self.shell.ui(\"label.value_value_value_value_value_sourceid_value_operationid_value.b34f5833\").format(obj_timestamp=obj.timestamp,severity_value=obj.severity.value,code_value=obj.code.value if obj.code else \"—\",category_value=obj.category.value if obj.category else \"—\",value_1=self.message(obj.message_key),value_2=obj.source_id or \"—\",value_3=obj.operation_id or \"—\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 180,
+      "prechange_line": 180,
+      "classification": "EXISTING_KEY_OR_TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.detail.setText(f\"{self.op(obj.operation)} / {self.t(*STATE_LABELS[obj.task.state.value])}\\nOperationID: {obj.task.operation_id}\\nGeneration: {obj.task.generation}\\nSourceID: {obj.source_id or '—'}\\n{obj.updated_at}\")",
+      "source_after": "self.detail.setText(self.shell.ui(\"status.value_value_operationid_value_generation_value_sourceid_value_value\").format(value_1=self.op(obj.operation),localized_label=self.t(*STATE_LABELS[obj.task.state.value]),task_operation_id=obj.task.operation_id,task_generation=obj.task.generation,value_2=obj.source_id or \"—\",obj_updated_at=obj.updated_at))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "original_blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "original_line": 194,
+      "prechange_line": 194,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "QApplication.clipboard().setText(self.detail.text())",
+      "source_after": "QApplication.clipboard().setText(self.detail.text())"
+    }
+  ],
+  "applied": [
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "line": 469,
+      "before": "self.t('작업 처리기 사용 불가 또는 진행 중','Worker unavailable or busy')",
+      "after": "self.shell.ui(\"status.worker_unavailable_or_busy\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "line": 476,
+      "before": "self.t('작업 요청 거부','Task request rejected')",
+      "after": "self.shell.ui(\"status.task_request_rejected\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "line": 355,
+      "before": "self.t(f\"출처: {selected_text}/{registered}\",f\"Sources: {selected_text}/{registered}\")",
+      "after": "self.shell.ui(\"label.sources_value_value\").format(selected_text=selected_text,registered=registered)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "line": 639,
+      "before": "self.t(f\"레코드: {total}/—\",f\"Records: {total}/—\")",
+      "after": "self.shell.ui(\"label.records_value\").format(total=total)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "line": 640,
+      "before": "self.t(f\"일치: {total} · 전체 범위: 미확인 · 페이지: {len(data.items)}\",f\"Matched: {total} · Scope total: unknown · Page: {len(data.items)}\")",
+      "after": "self.shell.ui(\"hint.matched_value_scope_total_unknown_page_value\").format(total=total,data_items_count=len(data.items))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "line": 226,
+      "before": "for i,pair in enumerate(((\"ID + 원문 토큰\",\"ID + raw tokens\"),(\"ID\",\"ID\"),(\"원문 토큰\",\"Raw tokens\"))):\n            self.field.setItemText(i,t(*pair))",
+      "after": "for i,key in enumerate((\"label.id_raw_tokens\",None,\"label.raw_tokens\")):\n            self.field.setItemText(i,self.shell.ui(key) if key else \"ID\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "line": 228,
+      "before": "for i,pair in enumerate(((\"부분 일치\",\"Contains\"),(\"시작 일치\",\"Prefix\"),(\"정확 일치\",\"Exact\"))):\n            self.match.setItemText(i,t(*pair))",
+      "after": "for i,key in enumerate((\"label.contains\",\"label.prefix\",\"label.exact\")):\n            self.match.setItemText(i,self.shell.ui(key))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "line": 230,
+      "before": "for widget,ko,en in ((self.browse,\"폴더 선택\",\"Browse\"),(self.preview,\"경로 검사\",\"Preview\"),\n            (self.register,\"세션 등록 및 갱신\",\"Register and refresh\"),(self.refresh,\"검증 갱신\",\"Verify refresh\"),\n            (self.remove,\"등록 해제\",\"Remove registration\"),(self.settings_link,\"경로 설정\",\"Path settings\"),\n            (self.cancel,\"취소 요청\",\"Request cancel\"),(self.search_cancel,\"검색 취소\",\"Cancel search\"),(self.next,\"다음 페이지\",\"Next page\"),(self.open_record,\"공통 상세 조회\",\"Inspect record\")):\n            widget.setText(t(ko,en))\n            widget.setAccessibleName(t(ko,en))",
+      "after": "for widget,key in ((self.browse,\"action.browse\"),(self.preview,\"action.preview\"),\n            (self.register,\"action.register_and_refresh\"),(self.refresh,\"action.verify_refresh\"),\n            (self.remove,\"action.remove_registration\"),(self.settings_link,\"label.path_settings\"),\n            (self.cancel,\"action.request_cancel\"),(self.search_cancel,\"action.cancel_search\"),(self.next,\"action.next_page\"),(self.open_record,\"action.inspect_record\")):\n            widget.setText(self.shell.ui(key))\n            widget.setAccessibleName(self.shell.ui(key))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "line": 68,
+      "before": "labels = {Op.START:(\"임시 샘플 생성\",\"Create temporary sample\"),Op.STATUS:(\"상태 갱신\",\"Refresh status\"),\n                  Op.VALIDATE:(\"검증\",\"Validate\"),Op.PREVIEW:(\"변경 미리보기\",\"Preview\"),\n                  Op.APPLY:(\"승인 및 적용\",\"Approve and apply\"),Op.CANCEL:(\"미리보기 취소\",\"Cancel preview\"),\n                  Op.UNDO:(\"실행 취소\",\"Undo\"),Op.REDO:(\"다시 실행\",\"Redo\")}",
+      "after": "labels = {Op.START:\"status.create_temporary_sample\",Op.STATUS:\"status.refresh_status\",\n                  Op.VALIDATE:\"common.validate\",Op.PREVIEW:\"action.preview\",\n                  Op.APPLY:\"label.approve_and_apply\",Op.CANCEL:\"label.cancel_preview\",\n                  Op.UNDO:\"common.undo\",Op.REDO:\"common.redo\"}"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "line": 73,
+      "before": "b.setText(self.t(*labels[op]))",
+      "after": "b.setText(self.shell.ui(labels[op]))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "line": 95,
+      "before": "for i,pair in enumerate(((\"프로그램 정보\",\"Information\"),(\"미해결 오류\",\"Unresolved\"),(\"로그\",\"Logs\"),(\"작업\",\"Tasks\"))):\n            self.tabs.setTabText(i,self.t(*pair))",
+      "after": "for i,key in enumerate((\"tab.information\",\"status.unresolved\",\"tab.logs\",\"tab.tasks\")):\n            self.tabs.setTabText(i,self.shell.ui(key))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "line": 102,
+      "before": "for w,ko,en in ((self.copy,\"복사\",\"Copy\"),(self.delete,\"선택 로그 삭제\",\"Delete selected\"),\n            (self.clear,\"전체 로그 삭제\",\"Clear logs\"),(self.recheck,\"출처 재검증\",\"Recheck source\"),(self.cancel,\"작업 취소\",\"Cancel task\")):\n            w.setText(self.t(ko,en));w.setAccessibleName(self.t(ko,en))",
+      "after": "for w,key in ((self.copy,\"action.copy\"),(self.delete,\"action.delete_selected\"),\n            (self.clear,\"action.clear_logs\"),(self.recheck,\"action.recheck_source\"),(self.cancel,\"action.cancel_task\")):\n            w.setText(self.shell.ui(key));w.setAccessibleName(self.shell.ui(key))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "line": 128,
+      "before": "self.info.setText(self.t(f\"DD Viewer {self.shell.version}\\n게임 버전: 미확인\\n진단은 세션 메모리에만 보관. 파일 내보내기 및 영속 로그 미지원.\",\n            f\"DD Viewer {self.shell.version}\\nGame version: unknown\\nDiagnostics are session-memory only. Persistent logs and file export unavailable.\"))",
+      "after": "self.info.setText(self.shell.ui(\"status.dd_viewer_value_game_version_unknown_diagnostics_are_session_memory_on\").format(shell_version=self.shell.version))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "line": 175,
+      "before": "f\"{obj.code.value} / {obj.category.value}\\n{self.message(obj.message_key)}\\n{obj.first_at} → {obj.last_at}\\nSourceID: {obj.source_id or '—'}\\nOperationID: {obj.last_operation_id or '—'}\"",
+      "after": "self.shell.ui(\"label.value_value_value_value_value_sourceid_value_operationid_value\").format(code_value=obj.code.value,category_value=obj.category.value,value_1=self.message(obj.message_key),obj_first_at=obj.first_at,obj_last_at=obj.last_at,value_2=obj.source_id or \"—\",value_3=obj.last_operation_id or \"—\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "line": 177,
+      "before": "f\"{obj.timestamp} / {obj.severity.value}\\n{obj.code.value if obj.code else '—'} / {obj.category.value if obj.category else '—'}\\n{self.message(obj.message_key)}\\nSourceID: {obj.source_id or '—'}\\nOperationID: {obj.operation_id or '—'}\"",
+      "after": "self.shell.ui(\"label.value_value_value_value_value_sourceid_value_operationid_value.b34f5833\").format(obj_timestamp=obj.timestamp,severity_value=obj.severity.value,code_value=obj.code.value if obj.code else \"—\",category_value=obj.category.value if obj.category else \"—\",value_1=self.message(obj.message_key),value_2=obj.source_id or \"—\",value_3=obj.operation_id or \"—\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "line": 179,
+      "before": "f\"{self.op(obj.operation)} / {self.t(*STATE_LABELS[obj.task.state.value])}\\nOperationID: {obj.task.operation_id}\\nGeneration: {obj.task.generation}\\nSourceID: {obj.source_id or '—'}\\n{obj.updated_at}\"",
+      "after": "self.shell.ui(\"status.value_value_operationid_value_generation_value_sourceid_value_value\").format(value_1=self.op(obj.operation),localized_label=self.t(*STATE_LABELS[obj.task.state.value]),task_operation_id=obj.task.operation_id,task_generation=obj.task.generation,value_2=obj.source_id or \"—\",obj_updated_at=obj.updated_at)"
+    }
+  ],
+  "unmatched_replacements": []
+}

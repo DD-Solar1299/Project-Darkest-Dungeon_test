@@ -1,0 +1,3351 @@
+{
+  "scope": "Line-based lexical screening of tracked Python frontend files, not AST or runtime proof. Includes false positives, raw codes, already keyed and inactive code. Multiline/indirect generation may be missed.",
+  "revision": "057f2b1295a71ac3981d9a11ede4438685cf76b6",
+  "tree_truncated": false,
+  "total_files": 40,
+  "files_scanned": 40,
+  "files": [
+    {
+      "path": "src/dd_viewer/frontend/__init__.py",
+      "blob": "3ddf31277635ea842ac26ab53745607b24090735",
+      "line_count": 2,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/__init__.py",
+      "blob": "a4607aa1729dc12dbbc561cc87da7c0053f1eb96",
+      "line_count": 2,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+      "blob": "f63fcc94207642c0ecd603f81b9239a5be8e4b03",
+      "line_count": 297,
+      "candidates": [
+        {
+          "line": 39,
+          "source": "for label,value in ((\"—\",\"\"),(\"Primary\",\"PRIMARY\"),(\"Secondary\",\"SECONDARY\")):combo.addItem(label,value)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 53,
+          "source": "self.tags.setPlaceholderText(\"User tags: one per line\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 60,
+          "source": "self.save_meta=QPushButton(\"Save user roles / tags (session)\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 68,
+          "source": "self.name.setPlaceholderText(\"Build name\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 73,
+          "source": "self.save_new=QPushButton(\"Save new\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 74,
+          "source": "self.update_saved=QPushButton(\"Update selected\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 75,
+          "source": "self.load_saved=QPushButton(\"Load / recheck\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 76,
+          "source": "self.copy_saved=QPushButton(\"Duplicate\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 77,
+          "source": "self.delete_saved=QPushButton(\"Delete\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 78,
+          "source": "self.save_partial=QPushButton(\"Save checked partial copy\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 137,
+          "source": "self.records.addItem(f\"{d.name} | {d.hero_ref.data_id} | {record.build_id} | r{record.revision} | {d.dependency_status}\",record.build_id)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 275,
+          "source": "for issue in check.issues:self.details.appendPlainText(f\"{issue.ref.entity_type} | {issue.ref.data_id} | {issue.ref.record_id}: {issue.reason}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "blob": "de48f0f9b2a66c7b00304e9a38c0af9d0ed0653c",
+      "line_count": 218,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "blob": "9386c42620b2171baa67d756921cf932b1acb9f9",
+      "line_count": 890,
+      "candidates": [
+        {
+          "line": 76,
+          "source": "self.add_skill=QPushButton(\"Add selected skill\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 77,
+          "source": "self.remove_skill=QPushButton(\"Remove selected\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 80,
+          "source": "extra.addWidget(QLabel(\"Additional skills\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 85,
+          "source": "self.direct=QCheckBox(\"Direct input mode (not calculated)\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 86,
+          "source": "self.clear_direct=QPushButton(\"Clear direct inputs / normal mode\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 117,
+          "source": "for kind in (\"trinket\",\"trinket_set\",\"quirk\",\"disease\",\"effect\",\"buff\"):self.mod_kind.addItem(kind,kind)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 121,
+          "source": "self.mod_load=QPushButton(\"Load candidates\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 122,
+          "source": "self.mod_next=QPushButton(\"Next\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 124,
+          "source": "self.mod_add=QPushButton(\"Select for preview\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 130,
+          "source": "self.mod_remove=QPushButton(\"Remove selected\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 137,
+          "source": "self.mod_open=QPushButton(\"Inspect exact candidate / relation\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 152,
+          "source": "self.upgrade_open=QPushButton(\"Read exact tree / requirement\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 153,
+          "source": "self.description_hover=QCheckBox(\"Hover description\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 155,
+          "source": "self.description_click=QPushButton(\"Detailed description\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 156,
+          "source": "self.description_pin=QCheckBox(\"Pin description\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 181,
+          "source": "self.compare=QPushButton(\"Compare current definitions\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 184,
+          "source": "self.compare_note=QLabel(\"Exact same hero and current index only; unknown final values are not equal.\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 188,
+          "source": "self.compare_table.setHorizontalHeaderLabels([self.shell.ui(\"field.category\"),self.shell.ui(\"field.field_ref\"),self.shell.ui(\"field.left\"),self.shell.ui(\"field.right\"),self.shell.ui(\"field.difference\")])",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Current header already uses catalog keys.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 201,
+          "source": "self.send_viewer=QPushButton(\"Send applied snapshot to Viewer\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 270,
+          "source": "self.compare_table.setHorizontalHeaderLabels([self.shell.ui(\"field.category\"),self.shell.ui(\"field.field_ref\"),self.shell.ui(\"field.left\"),self.shell.ui(\"field.right\"),self.shell.ui(\"field.difference\")])",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Current header already uses catalog keys.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 505,
+          "source": "item=QListWidgetItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 578,
+          "source": "combo.addItem(f\"{record.draft.name} | {record.build_id} | r{record.revision}\",record)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 675,
+          "source": "self.heroes.addItem(f\"{item.display_name or item.record_ref.data_id} | {item.record_ref.source_id}\",item.record_ref)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 688,
+          "source": "self.mod_choices.addItem(f\"{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}\",ref)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 697,
+          "source": "target.setPlainText((summary+\"\\n\\nOriginal file preview (bounded)\\n\" if summary else f\"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\\n\")+",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Retained exact detail DTOs by operation; declaration_preview_text and translate rerender without new request; clear/invalidate removes retained detail.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
+          }
+        },
+        {
+          "line": 749,
+          "source": "self.mechanic_mode.addItem(f\"{option.ref.data_id} | {option.ref.record_id}\",option.ref)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 772,
+          "source": "lines.append(f\"{obs.tree_id} | {obs.status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 775,
+          "source": "lines.append(f\"  {req.file_ref.path}:{req.span} | {req.ref.record_id}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 776,
+          "source": "lines.extend(f\"  {key}: {value!r}\" for key,value in req.definition)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 813,
+          "source": "lines=[\"Virtual selections only — actual active effects UNKNOWN\"]",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 816,
+          "source": "self.mod_links.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 820,
+          "source": "lines.append(f\"  {edge.target_type} | {edge.target_data_id} | {edge.resolution.value} | {edge.evidence.file_ref.path}:{edge.evidence.span}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 823,
+          "source": "lines.append(f\"{obs.ref.entity_type} | {obs.ref.data_id} | {obs.ref.source_id} | {obs.ref.record_id}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 824,
+          "source": "lines.append(f\"{obs.status} | {obs.file_ref.path}:{obs.span} | {obs.relation_coverage}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 829,
+          "source": "lines.append(f\"Set {observed.data_id} | {observed.source_id} | {observed.status} | {len(observed.members)} selected refs\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 839,
+          "source": "self.upgrade_links.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 865,
+          "source": "self.panes[\"Base stats\"].setPlainText(\"\\n\".join(rows))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 871,
+          "source": "self.panes[\"Selected equipment\"].setPlainText(\"\\n\".join(rows))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 881,
+          "source": "self.panes[\"Skill\"].setPlainText(\"\\n\".join(rows))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 886,
+          "source": "self.panes[\"Effects\"].setPlainText(\"\\n\".join(effects))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 889,
+          "source": "self.panes[\"Final / validation\"].setPlainText(\"\\n\".join((*final,*v.blockers)))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_card.py",
+      "blob": "13cc6ab2fa2f462038bac555b23727744b85085b",
+      "line_count": 354,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "blob": "ab95c9ef74574d3f1909bc98b53d088c3deb3f5a",
+      "line_count": 711,
+      "candidates": [
+        {
+          "line": 57,
+          "source": "self.comic_manage=QPushButton(\"Open Hero Settings — comic management\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 88,
+          "source": "self.content_open=QPushButton(\"Inspect exact record\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 125,
+          "source": "self.related_open=QPushButton(\"Inspect exact record\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 126,
+          "source": "self.related_close=QPushButton(\"Close detail\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 151,
+          "source": "self.registered_open=QPushButton(\"Inspect exact related hero\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 152,
+          "source": "self.registered_close=QPushButton(\"Close detail\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 165,
+          "source": "self.registered_manage=QPushButton(\"Open Hero Settings — registered relations\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 408,
+          "source": "item=QListWidgetItem(f\"{entry.category} | {entry.data_id} | {entry.classification}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 419,
+          "source": "lines=[f\"{entry.category} | {entry.data_id}\",entry.classification,entry.summary,entry.resolution,",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 421,
+          "source": "lines.extend(f\"Path: {ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}\" for ref in entry.path)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 423,
+          "source": "lines.append(f\"{evidence.evidence_type.value} | {evidence.verification.value} | {evidence.file_ref.path}:{evidence.span} | SHA-256 {evidence.file_ref.fingerprint.digest if evidence.file_ref.fingerprint else 'UNKNOWN'} | {evidence.raw_value!r}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 424,
+          "source": "if entry.ref is None:lines.append(\"Exact destination unavailable\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 432,
+          "source": "self.related_detail.setPlainText(\"Loading exact record\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Retained loading/error keys and close/success cleanup; 14-language synthetic message and real registered relation regression.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
+          }
+        },
+        {
+          "line": 485,
+          "source": "item=QListWidgetItem(f\"{entry.record.draft.name} | {entry.record.draft.kind.value} | {entry.other_endpoint.data_id} | {entry.other_endpoint.source_id}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 504,
+          "source": "self.registered_detail.setPlainText(\"Checking exact related hero\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Retained loading/error keys and close/success cleanup; 14-language synthetic message and real registered relation regression.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
+          }
+        },
+        {
+          "line": 552,
+          "source": "self.registered_detail.setPlainText(result.errors[0].message_key if result.errors else \"Exact destination unavailable\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Retained loading/error keys and close/success cleanup; 14-language synthetic message and real registered relation regression.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
+          }
+        },
+        {
+          "line": 564,
+          "source": "self.related_detail.setPlainText(f\"{self.related_ref.entity_type} | {self.related_ref.data_id} | {self.related_ref.source_id} | {self.related_ref.record_id}\\n\"+",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 568,
+          "source": "self.related_detail.setPlainText(result.errors[0].message_key if result.errors else \"Exact destination unavailable\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Retained loading/error keys and close/success cleanup; 14-language synthetic message and real registered relation regression.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
+          }
+        },
+        {
+          "line": 588,
+          "source": "self.choices.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 593,
+          "source": "self.content_detail.setPlainText(f\"{self.content_ref.data_id} | {self.content_ref.record_id}\\n\"+",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 624,
+          "source": "lines=[f\"Class ID: {ref.data_id}\",f\"Source: {ref.source.value} | {ref.source_id}\",f\"Record: {ref.record_id} | r{ref.record_revision}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 626,
+          "source": "lines.extend(f\"{e.text} | {e.file_ref.path}:{e.span}\" for e in loc.entries)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 629,
+          "source": "lines.extend((f\"User-registered class: {ko} / {en}\",f\"User-registered default name: {name_ko} / {name_en} (not a game/Save name)\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 630,
+          "source": "else:lines.append(\"User-registered default name: UNBOUND\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 631,
+          "source": "lines.extend((\"Background: \"+v.background_status,\"Journal: \"+v.journal_status,\"No generated lore or default hero relationship.\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 636,
+          "source": "self.coverage.setPlainText(\"\\n\".join((f\"Text: {v.text_status} | truncated {v.truncated}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 649,
+          "source": "self.content_choices.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 680,
+          "source": "self.coverage.appendPlainText(\"Related native mappings unverified: \"+\", \".join(report.unsupported_categories))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 681,
+          "source": "self.coverage.appendPlainText(\"Related limits: \"+\", \".join(report.limitations))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 697,
+          "source": "item=QListWidgetItem(f\"{row.key} | {row.value.status.value} | {row.category}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 705,
+          "source": "lines=[row.key,row.association,row.category,row.trigger_status,f\"{row.value.status.value} | language {row.value.language} | fallback {row.value.fallback_step}\"]",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 707,
+          "source": "lines.append(f\"Declared .{claim.field} {claim.raw} | {claim.origin_ref.record_id} | {claim.file_ref.path}:{claim.line} | SHA-256 {claim.file_ref.fingerprint.digest}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 709,
+          "source": "lines.extend((f\"{entry.file_ref.path}:{entry.span} | occurrence {entry.occurrence} | SHA-256 {entry.fingerprint.digest}\",entry.text))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "blob": "86ca02de57e95cb796853181f73ae594746f0128",
+      "line_count": 297,
+      "candidates": [
+        {
+          "line": 49,
+          "source": "self.load=QPushButton(\"Load heroes\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 50,
+          "source": "self.next=QPushButton(\"Next\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 52,
+          "source": "self.select=QPushButton(\"Open exact hero\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 67,
+          "source": "self.add=QPushButton(\"Import / register\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 68,
+          "source": "self.replace=QPushButton(\"Replace\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 69,
+          "source": "self.up=QPushButton(\"Move page up\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 70,
+          "source": "self.down=QPushButton(\"Move page down\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 71,
+          "source": "self.delete=QPushButton(\"Delete staged copy\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 211,
+          "source": "self.heroes.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 253,
+          "source": "self.details.setPlainText(f\"{claim_label(record.origin)}\\n{record.status}\\nRecord: {record.comic_id} | r{record.revision}\\n\"",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_copy.py",
+      "blob": "dd01768e5464ea5b889abad7f5e4bcdc3199197d",
+      "line_count": 168,
+      "candidates": [
+        {
+          "line": 152,
+          "source": "lines.extend(f\"{r.status} | {r.path} | {r.reason}\" for r in v.results)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_file_copy.py",
+      "blob": "295ca4303f063c2a96a67a572708057d2015b288",
+      "line_count": 28,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_image_preview.py",
+      "blob": "cd25d77c08c47dc481e35dcf89e014d55aa4151f",
+      "line_count": 59,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "blob": "f342d07712a9c5fe420f27500cafe6fa8f5313c5",
+      "line_count": 413,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+      "blob": "e9dd7c3c797d59f4fd07aff029f1dc7998e1b106",
+      "line_count": 23,
+      "candidates": [
+        {
+          "line": 15,
+          "source": "lines.append(f\"{row.kind} | {row.status} | {row.file_ref.path}:{row.node.line} | {row.ref.record_id if row.ref else 'raw node only'}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "blob": "2d96e7a7eae4511148ce955df66c29e5393efc1e",
+      "line_count": 1354,
+      "candidates": [
+        {
+          "line": 151,
+          "source": "self.preview_load=QPushButton(\"Inspect exact PNG / Atlas / Skeleton\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 211,
+          "source": "self.config_info.setPlainText(\"Workspace configuration v1. Volatile draft only; durable Save / Restore unavailable. No materialized pack or registry entry. Durable save outcome requires verified Workspace receipt and pointer.\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 338,
+          "source": "return f\"{source.source_type.value} | {source.mod_id or self.shell.ui('alpha.skin.id_unavailable')} | {source.source_id}\"",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 512,
+          "source": "self.hero_label.setText(f\"{self.hero_names[0] if self.hero_names else ref.data_id} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 558,
+          "source": "self.heroes.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 602,
+          "source": "for kind in SOURCE_TYPES:self.filter_source.addItem(kind.value,\"type:\"+kind.value)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 605,
+          "source": "self.filter_source.addItem(self.source_row_text(source),\"source:\"+str(source.source_id))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 632,
+          "source": "item=QListWidgetItem(f\"{folder_name(candidate)} | {candidate.original_slot} | {candidate.source.source_type.value} | {candidate.source.mod_id or candidate.source.source_id} | {candidate.classification} | {issue_status(candidate,sources[candidate.source.source_id])}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 699,
+          "source": "lines=[f\"Candidate: {candidate.candidate_id}\",f\"Hero: {candidate.target_hero.data_id} | {candidate.target_hero.record_id}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 708,
+          "source": "lines.append(f\"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 709,
+          "source": "lines.append(\"Shared source observations (not assigned to this candidate)\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 711,
+          "source": "lines.append(f\"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 712,
+          "source": "lines.append(\"Spine inventory comparison — observed paths only; not live bytes or effective manifest\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 717,
+          "source": "lines.append(\"Comparison unavailable: exact inventory mismatch\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 722,
+          "source": "lines.extend((f\"Baseline: {comparison.baseline_status} | {baseline.source_type.value if baseline else 'UNKNOWN'} | {baseline.source_id if baseline else 'UNKNOWN'}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 731,
+          "source": "lines.append(f\"{change.scope} | {change.path} | {change.status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 735,
+          "source": "lines.append(f\"  {label}: {ref.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 736,
+          "source": "if len(resources)>4:lines.append(f\"  {label}: additional ambiguous refs not displayed\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 737,
+          "source": "if len(comparison.rows)>200:lines.append(f\"Showing first 200 of {len(comparison.rows)} comparison paths\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 766,
+          "source": "self.resource_info.setPlainText(\"Inspection unavailable: exact evidence mismatch; merge BLOCKED\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 767,
+          "source": "self.merge_review_info.setPlainText(\"Review unavailable; Merge / Export BLOCKED\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 770,
+          "source": "lines=[f\"Original path observations | selected {len(report.selected)} | outside current scan {len(report.out_of_scope)}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 774,
+          "source": "lines.append(f\"{row.status} | {row.path}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 777,
+          "source": "lines.append(f\"  {claim.scope} | {claim.resource.role} | {claim.source.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'} | {len(claim.candidates)} candidate(s)\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 779,
+          "source": "if len(report.collisions)>200:lines.append(f\"Showing first 200 of {len(report.collisions)} paths\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 780,
+          "source": "lines.append(f\"Detail preview dependency evidence | {report.preview_candidate_id or 'NONE'} | {report.preview_status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 782,
+          "source": "lines.append(f\"{d.kind} | {d.origin.path} -> {d.target.path if d.target else 'UNKNOWN'} | {d.declaration} | {d.status} | {d.details}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 783,
+          "source": "lines.append(\"Unverified: \"+\" / \".join(report.unverified_checks))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 828,
+          "source": "self.merge_review_info.setPlainText(\"Review unavailable: exact evidence mismatch; Merge / Export BLOCKED\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 831,
+          "source": "lines=[f\"Selected {len(result.selected)} | considered {len(result.considered)} | manually excluded {len(result.selected)-len(result.considered)}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 834,
+          "source": "lines.append(f\"{r.candidate.relative_folder} | {r.candidate.source.source_id} | {r.candidate.candidate_id} | {r.intent} | {r.classification} | {r.review_status} | {r.merge_status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 836,
+          "source": "for f in r.requested_files[:200]:lines.append(f\"  Requested: {f.path} | SHA-256 {f.fingerprint.digest}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 838,
+          "source": "if len(result.rows)>200:lines.append(f\"Showing first 200 of {len(result.rows)} review rows\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 859,
+          "source": "self.plan_info.setPlainText(\"Merge draft unavailable: current context mismatch; Staging / Export BLOCKED\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 865,
+          "source": "lines=[f\"{plan.hero_ref.data_id} | {plan.hero_ref.record_id} | index r{plan.index_revision} | {plan.status}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 870,
+          "source": "lines.append(f\"Skin | {r.candidate.source.source_id} | {r.candidate.relative_folder} | original {r.original_slot} | requested {r.requested_slot or 'UNKNOWN'} | locally checked {r.checked_slot or 'UNKNOWN'} | {r.intent} | {r.review_status} | destination UNKNOWN\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 874,
+          "source": "lines.append(f\"{o.scope} | {o.source.source_id} | {f.path} | SHA-256 {f.fingerprint.digest if f.fingerprint else 'UNKNOWN'} | destination UNKNOWN\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 875,
+          "source": "if len(plan.candidates)>200 or len(plan.observations)>200:lines.append(\"Additional rows retained in current draft\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 876,
+          "source": "lines.append(f\"FX original-path projection | {plan.fx.status} | {len(plan.fx.priority_result.paths)} paths\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 878,
+          "source": "lines.append(f\"FX | {row.path} | {row.status} | destination UNKNOWN\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 879,
+          "source": "if len(plan.fx.priority_result.paths)>200:lines.append(\"Additional FX rows retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 880,
+          "source": "lines.extend((\"\",f\"Destination inspection | {destinations.status} | mapped {sum(r.path is not None for r in destinations.rows)} / {len(destinations.rows)} | collisions {len(destinations.collisions)}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 885,
+          "source": "lines.append(f\"Destination | {d.source.source_id} | {d.resource.ref.path} -> {d.path or 'UNKNOWN'} | {d.status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 887,
+          "source": "lines.append(f\"{collision.status} | {' / '.join(collision.paths)}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 889,
+          "source": "lines.append(f\"{ref.status} | {ref.file.path} -> {ref.destination}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 890,
+          "source": "lines.extend((\"\",f\"Reference change inspection | {references.status} | supplied edges {len(references.impacts)} | unexamined files {len(references.unexamined_files)}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 895,
+          "source": "lines.append(f\"Reference | {ev.origin.source.source_id} | {ev.origin.file.path} -> {ev.target.source.source_id} | {ev.target.file.path} | {impact.status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 896,
+          "source": "lines.append(f\"  Owner destination {impact.owner_destination or 'UNKNOWN'} | Target destination {impact.target_destination or 'UNKNOWN'} | Existing declaration resolves to {impact.unchanged_resolution or 'UNKNOWN'}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 897,
+          "source": "if len(references.impacts)>200:lines.append(\"Additional reference impacts retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 898,
+          "source": "lines.extend((\"\",f\"Integrity inspection | {integrity.status} | {len(integrity.rows)} source observations\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 904,
+          "source": "lines.append(f\"Integrity finding | {finding.severity} | {finding.code}\"+(f\" | {target.source.source_id} | {target.file.path}\" if target else \"\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 905,
+          "source": "if len(integrity.findings)>200:lines.append(\"Additional integrity findings retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 908,
+          "source": "lines.append(f\"Integrity | {t.source.source_id} | {t.file.path} | {row.existence} | {row.readability} | {row.digest} | {row.path_safety}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 909,
+          "source": "if len(integrity.rows)>200:lines.append(\"Additional integrity observations retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1035,
+          "source": "self.pack_info.setPlainText(\"Pack preparation unavailable: current context mismatch\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1044,
+          "source": "self.pack_claims.addItem(f\"{claim.hero_id} | {row.scope} | {row.resource.ref.path} | {row.source.source_id} -> {row.path or 'UNKNOWN'}\",claim)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 1056,
+          "source": "lines=[f\"Pack name | {pack.name.status}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1062,
+          "source": "lines.append(f\"Hero {draft.hero_ref.data_id} | {draft.hero_ref.source_id} | {draft.hero_ref.record_id} | selected {len(draft.review.selected)} | considered {len(draft.review.considered)} | enabled FX requests {len(draft.inputs.fx_selection.enabled)}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1064,
+          "source": "lines.append(f\"Skin {row.candidate.relative_folder} | requested {row.requested_slot or 'UNKNOWN'} | locally checked {row.checked_slot or 'UNKNOWN'} | {row.review_status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1065,
+          "source": "if len(draft.candidates)>200:lines.append(\"Additional candidates retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1067,
+          "source": "lines.append(f\"Source {source.source.source_id} | {source.source.source_type.value} | Mod ID {source.source.mod_id or 'UNKNOWN'} | {source.dependency_status} | {' / '.join(source.uses)}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1068,
+          "source": "if len(pack.sources)>200:lines.append(\"Additional sources retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1071,
+          "source": "lines.append(f\"Observed claim | {row.scope} | {row.resource.role} | {row.source.source_id} | {row.resource.ref.path} -> {row.path or 'UNKNOWN'} | {row.status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1072,
+          "source": "if len(pack.claims)>200:lines.append(\"Additional claims retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1073,
+          "source": "lines.extend((\"\",f\"File operation review | {file_plan.status} | {len(file_plan.rows)} observations\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1077,
+          "source": "lines.append(f\"File decision | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status} | {row.reason}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1078,
+          "source": "if len(file_plan.rows)>200:lines.append(\"Additional file decisions retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1079,
+          "source": "lines.append(\"Required resource coverage | supplied targets only; final required set UNVERIFIED\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1081,
+          "source": "lines.append(f\"Required coverage | {row.hero_id} | {row.target.file.path} | {row.status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1082,
+          "source": "if len(file_plan.required_coverage)>200:lines.append(\"Additional required coverage retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1084,
+          "source": "lines.append(f\"Validation detail | {hero.draft.hero_ref.data_id} | independent A14 NOT_RUN\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1087,
+          "source": "lines.append(f\"Validation finding | {finding.severity} | {finding.code} | {path}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1088,
+          "source": "if len(hero.integrity.findings)>200:lines.append(\"Additional validation findings retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1090,
+          "source": "lines.append(f\"Destination collision | {collision.status} | {' / '.join(collision.paths)}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1091,
+          "source": "if len(hero.integrity.request.destinations.collisions)>200:lines.append(\"Additional destination collisions retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1093,
+          "source": "lines.append(f\"Cross-hero collision | {conflict.code} | {conflict.path}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1094,
+          "source": "if len(pack.cross_hero_conflicts)>200:lines.append(\"Additional cross-hero collisions retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1095,
+          "source": "lines.append(f\"Metadata generation | {metadata.status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1097,
+          "source": "lines.append(f\"{item.filename} | {item.purpose} | {item.status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 1098,
+          "source": "lines.append(\"Reference output formats (not materialized): \"+\", \".join(pack.reference_formats))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1099,
+          "source": "lines.extend((\"\",f\"Artifact review preview | {artifacts.status}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1170,
+          "source": "lines=[f\"Original candidate | {p.source.source_type.value} | {p.source.source_id}\",p.file.path,",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1172,
+          "source": "if p.image is not None and p.image.dimensions:lines.append(f\"PNG: {p.image.dimensions[0]} × {p.image.dimensions[1]}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Exact technical identifiers, raw evidence or PNG dimensions; preserve.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 1173,
+          "source": "for name,size,status in p.atlas_pages:lines.append(f\"Declared page {name} | {size[0]} × {size[1]} | {status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1176,
+          "source": "lines.extend((f\"Spine header: {inspection.version or 'UNKNOWN'}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1180,
+          "source": "lines.append(f\"{check.page} | {check.file.path if check.file else 'NOT_OBSERVED'} | declared {check.declared_size} | actual {check.actual_size} | {check.status} | bounds in/out/unknown {check.region_counts}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1241,
+          "source": "self.config_info.setPlainText(\"Invalid configuration request; no change\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1256,
+          "source": "self.config_info.setPlainText(\"Configuration context changed; durable save NOT_RUN. List to reconcile any memory draft.\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1262,
+          "source": "self.config_info.setPlainText(f\"Configuration response {result.status.value}: {keys or 'unavailable'}; durable save NOT_RUN. List to reconcile any memory draft.\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1271,
+          "source": "self.config_info.setPlainText(\"Unexpected configuration result; list and review again.\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1297,
+          "source": "lines=[view.status,\"Volatile Workspace draft only; durable save / registry / staging / Export NOT_RUN.\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1300,
+          "source": "lines.append(f\"Plan {view.config.plan_id} | {view.config.pack_name} | {len(view.config.heroes)} heroes\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1302,
+          "source": "lines.append(f\"Attach configuration to {request.target.workspace_id} | g{request.target.generation} | {request.target.original_copy_count} existing original copies preserved\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1304,
+          "source": "lines.extend(f\"{f.hero_id} | {f.kind} | {f.item_id} | {f.status}\" for f in view.restored.review.findings)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 1311,
+          "source": "else:lines.append(\"Historical review only; current pack requests retained\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1315,
+          "source": "if idx<0:lines.append(\"Previous target changed or disappeared; explicitly select a current row.\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 1317,
+          "source": "lines.append(\"File operation requests are session-only and not included in configuration v1.\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "blob": "655d902fd437a69f28b3774b719cfcdadf1bcf98",
+      "line_count": 605,
+      "candidates": [
+        {
+          "line": 60,
+          "source": "self.preview_row.addWidget(QLabel(\"Static preview / BLOCKED_A03\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 83,
+          "source": "self.open_file=QPushButton(\"Read committed file\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 84,
+          "source": "self.import_file=QPushButton(\"Import selected → Workspace\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 125,
+          "source": "self.hover=QCheckBox(\"Hover description\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 127,
+          "source": "self.description=QPushButton(\"Description\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 128,
+          "source": "self.pin_description=QCheckBox(\"Pin description\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 132,
+          "source": "self.effect_detail=QPushButton('Open resolved effect / buff')",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code now binds this control or retained overview/coverage to a catalog key; newest CI pending.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 318,
+          "source": "self.file_preview.setPlainText(f\"{raw.file_ref.path} | committed snapshot | {raw.byte_count} bytes | {raw.parse_status}\"+(\" | TRUNCATED\" if raw.truncated else \"\")+\"\\n\"+(raw.text if raw.text is not None else \"Text unavailable; metadata only\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Retained file preview and effect dialog projection, localized field line decoration, identity/raw preservation and invalidation tests; direct rendering fixture, not every live path acceptance.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
+          }
+        },
+        {
+          "line": 325,
+          "source": "raw.setPlainText(declaration_text(result.data)+\"\\n\\nOriginal file preview (bounded)\\n\"+\"\\n\".join(f\"{x.file_ref.path} | {'TRUNCATED' if x.truncated else 'FULL'}\\n{x.text if x.text is not None else 'UNAVAILABLE'}\" for x in result.data.raw_files))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Retained file preview and effect dialog projection, localized field line decoration, identity/raw preservation and invalidation tests; direct rendering fixture, not every live path acceptance.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
+          }
+        },
+        {
+          "line": 353,
+          "source": "self.choices.addItem(self.roster_icon(asset),f\"{item.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 370,
+          "source": "return f\"{node.name} @ line {node.line}\\n\"+\"\\n\".join(f\"  .{f.name} {' '.join(t.raw for t in f.values)} [line {f.line}]\" for f in node.fields)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Retained file preview and effect dialog projection, localized field line decoration, identity/raw preservation and invalidation tests; direct rendering fixture, not every live path acceptance.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "pending",
+            "ci": "CI210 464 PASS; regression scope limited."
+          }
+        },
+        {
+          "line": 379,
+          "source": "self.panes[\"Basic\"].setPlainText(name+\"\\n\"+ref.data_id+\"\\n\"+v.art_status+\"\\n\"+\"\\n\".join(",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 381,
+          "source": "self.panes[\"Source\"].setPlainText(f\"{ref.source.value}\\n{ref.source_id}\\n{ref.record_id}\\nRecord revision: {ref.record_revision}\\nIndex revision: {self.expected[1]}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 383,
+          "source": "self.panes[\"Raw\"].setPlainText(\"\\n\\n\".join(f\"{raw.file_ref.path} | {raw.parse_status} | {raw.byte_count} bytes\"+(' | TRUNCATED' if raw.truncated else '')+f\"\\n{raw.text if raw.text is not None else 'UNAVAILABLE'}\" for raw in raws))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 384,
+          "source": "self.panes[\"Localization\"].setPlainText(f\"{loc.status.value} | {loc.language} | fallback {loc.fallback_step}\\n\"+\"\\n\".join(e.text for e in loc.entries))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 385,
+          "source": "self.panes[\"User Changes\"].setPlainText(self.shell.ui(\"label.original_read_only_workspace_overlay_unavailable\"))",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 386,
+          "source": "self.panes[\"Related\"].setPlainText(\"Same-context inventory (not dependency closure)\\n\"+(\"TRUNCATED\\n\" if not v.inventory_complete else \"\")+\"\\n\".join(",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+          }
+        },
+        {
+          "line": 397,
+          "source": "self.skin.addItem(self.roster_icon(image),f\"{skin_id} | {image.status}\",skin_id)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 415,
+          "source": "self.skill.addItem(f\"{label} | {skill.data_id} | {skill.kind} | {skill.status}\",skill)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 417,
+          "source": "self.action.addItem(f\"{skill.data_id} | {skill.action.animation}\",skill.action)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 421,
+          "source": "self.panes[\"Basic\"].appendPlainText(self.shell.ui(\"label.equipment_raw_fields\")+\"\\n\".join(eq))",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 437,
+          "source": "lines.append(f\"  {ui(key)}: {obs.ranks} | {obs.faction} | {obs.selection} | {obs.status}\")",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 439,
+          "source": "if ref is not None:lines.append(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 563,
+          "source": "self.effects.addItem(self.shell.ui(\"alpha.viewer.effect_ref\").format(data_id=edge.target_data_id,resolution=edge.resolution.value),related.other_ref)",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 567,
+          "source": "self.effects.addItem(self.shell.ui(\"alpha.viewer.buff_ref\").format(data_id=edge.target_data_id,resolution=edge.resolution.value),buff.other_ref)",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 573,
+          "source": "lines.append(f\"{skill.kind}: {skill.data_id} | {skill.status}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 590,
+          "source": "lines.append(\"  \"+self.shell.ui(\"alpha.viewer.buff_ref\").format(data_id=edge.target_data_id,resolution=edge.resolution.value)+f\" | {edge.evidence.file_ref.path}:{edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}\")",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 592,
+          "source": "lines.append(f\"{self.shell.ui(key)}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection} | {obs.rule}\")",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/navigation_state.py",
+      "blob": "461125d69b49c6587da250c258d8d509abbd428a",
+      "line_count": 80,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/pin_projection.py",
+      "blob": "a311db48c193cfd2114f9de4aca7e256432ec2d7",
+      "line_count": 14,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+      "blob": "bef45ba58e87630d51742029b4de0a8d5b2501ce",
+      "line_count": 346,
+      "candidates": [
+        {
+          "line": 304,
+          "source": "return f\"{ref.data_id} | {ref.entity_type} | {ref.source.value} | {str(ref.source_id)[:8]} · {state}\"",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "blob": "3ac8e52e7d6e327eda40f06b87e1ae3f7c4ee76e",
+      "line_count": 756,
+      "candidates": [
+        {
+          "line": 466,
+          "source": "self.loc_summary.setText(self.shell.ui(\"alpha.loc.files_read_only\")+f\" | revision {data.index_revision} | {len(data.items)}\"",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "fixed",
+            "reason": "Retained LOC list/report/error and stale summary; real read-only worker 14-language test verifies exact DTO, epoch, choice, source hash and raw bytes.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
+          }
+        },
+        {
+          "line": 475,
+          "source": "self.loc_summary.setText(\"STALE — \"+self.shell.ui(\"alpha.loc.reload_files\"))",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "fixed",
+            "reason": "Retained LOC list/report/error and stale summary; real read-only worker 14-language test verifies exact DTO, epoch, choice, source hash and raw bytes.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
+          }
+        },
+        {
+          "line": 485,
+          "source": "lines.append(f\"{issue.severity} | {issue.code} | {issue.key or '—'} | {value(issue.source_count)}/{value(issue.target_count)}\"",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 703,
+          "source": "self.detail.setText(f\"{ref.data_id}\\n{ref.record_id}\\n{ref.source_id}\\n{hit.file_ref.path}\\n{matches}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+      "blob": "e659e1a422edc497c63e9017e5c3cda0a7b52e52",
+      "line_count": 255,
+      "candidates": [
+        {
+          "line": 17,
+          "source": "return f\"{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}\"",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 42,
+          "source": "self.target_search.setPlaceholderText(\"Other hero name / ID\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 44,
+          "source": "self.target_source.addItem(\"All sources\",None)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 46,
+          "source": "self.target_load=QPushButton(\"Find other hero\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 47,
+          "source": "self.target_next=QPushButton(\"Next\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 52,
+          "source": "self.target_check=QPushButton(\"Validate exact hero\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 61,
+          "source": "self.kind.addItem(\"Select classification\",None)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 65,
+          "source": "self.name.setPlaceholderText(\"Relation name\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 67,
+          "source": "self.description.setPlaceholderText(\"Description (max 2048)\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 69,
+          "source": "self.evidence.setPlaceholderText(\"Evidence / source explanation (max 2048)\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 73,
+          "source": "self.save=QPushButton(\"Save relation\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 74,
+          "source": "self.delete=QPushButton(\"Delete selected\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 133,
+          "source": "self.records.addItem(f\"{r.draft.name} | {r.draft.kind.value} | {ref_label(item.other_endpoint)} | {item.selected_revision_status}\",item)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/registered_relation_graph.py",
+      "blob": "856680751ee49bf6e0e9cea43557175748465a73",
+      "line_count": 114,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/shell.py",
+      "blob": "ca9e3654f46391f1f24cd043a1cb1afb67b16c3b",
+      "line_count": 666,
+      "candidates": [
+        {
+          "line": 130,
+          "source": "self.setWindowTitle(\"DD Viewer\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 465,
+          "source": "self.summary.setText(t(f\"프로그램 {self.version} · 게임 버전 미확인\\n{source}\\n모드/Workspace 완료 집계 미확인\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/skin_fx_panel.py",
+      "blob": "b5df837832d54406b491cecd841415b7be1ec3b9",
+      "line_count": 191,
+      "candidates": [
+        {
+          "line": 41,
+          "source": "self.runtime=QPushButton(\"FX Runtime — A03 required\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 74,
+          "source": "item=QListWidgetItem(f\"{p.source.source_type.value} | {p.source.mod_id or p.source.source_id} | {p.hero_folder} | {len(p.files)} FX\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 104,
+          "source": "self.status.setText(\" | \".join((str(s.catalog.hero_ref.data_id),f\"r{s.catalog.index_revision}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 155,
+          "source": "lines.append(ui(\"alpha.fx.set_issue\")+f\": {issue.code} | {issue.path} | {issue.provider.source.source_id} | {issue.detail}\")",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 158,
+          "source": "lines.append(f\"{row.status} | {row.path}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 162,
+          "source": "lines.append(f\"  {ui(label)} | {claim.provider.source.source_id} | \"+ui(\"alpha.fx.priority_value\")+f\" {claim.priority} | {ref.path} | SHA-256 {ref.fingerprint.digest}\")",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 178,
+          "source": "lines.append(f\"{row.source.source_type.value} | {row.source.source_id} | r{row.source.source_revision} | {row.status} | {row.inventory_status} | {row.provider_count} \"+ui(\"alpha.fx.providers\"))",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 181,
+          "source": "lines.extend((\"\",ui(\"alpha.fx.provider\")+f\": {p.provider_id}\",ui(\"label.source\")+f\": {p.source.source_type.value} | {p.source.source_id} | r{p.source.source_revision} | \"+str(p.source.mod_id or ui(\"alpha.skin.id_unavailable\")),",
+          "disposition": "mixed_or_keyed_review",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 188,
+          "source": "lines.append(f\"{o.scope} | {o.resource.role} | {o.candidate_id or 'NO_SLOT_BINDING'} | {r.path} | SHA-256 {r.fingerprint.digest if r.fingerprint else 'UNKNOWN'}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+      "blob": "57f8e042c5d0e7a5647b2051af99f15fdee2b737",
+      "line_count": 110,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/skin_pack_session.py",
+      "blob": "4d1c63df6a85d905a605e214e332512c6843fafa",
+      "line_count": 48,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+      "blob": "e502d47923e092cc2959e7c605dfea0a333f8ba0",
+      "line_count": 138,
+      "candidates": [
+        {
+          "line": 28,
+          "source": "self.table.setHorizontalHeaderLabels((\"Original\",\"Planned\",\"Candidate / source\",\"Selected\",\"Default observation\",\"Protection\",\"State\",\"Lock\",\"Conflicts\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 35,
+          "source": "self.portrait=QPushButton(\"Open original portrait\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 36,
+          "source": "self.assign=QPushButton(\"Assign slot — policy required\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 37,
+          "source": "self.swap=QPushButton(\"Exchange slots — policy required\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 38,
+          "source": "self.auto=QPushButton(\"Auto assign — policy required\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 42,
+          "source": "self.lock=QPushButton(\"Lock slot — policy required\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 43,
+          "source": "self.unlock=QPushButton(\"Unlock slot — policy required\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 44,
+          "source": "self.reset_one=QPushButton(\"Reset selected — policy required\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 45,
+          "source": "self.reset_all=QPushButton(\"Reset hero — policy required\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 93,
+          "source": "self.status.setText(\" | \".join((str(d.hero_ref.data_id),str(d.hero_ref.source_id),f\"r{d.index_revision}\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 111,
+          "source": "item.setToolTip(f\"{c.relative_folder} | {c.source.source_id}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+      "blob": "f7c4501a457e0cc8399dd495f4b0e3bbad7caf66",
+      "line_count": 132,
+      "candidates": [
+        {
+          "line": 30,
+          "source": "self.inspect=QPushButton(\"Inspect exact related record\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 32,
+          "source": "self.close_detail=QPushButton(\"Close exact detail\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "linked",
+            "reason": "Existing key/relabel path identified; runtime verification separate; historical constructor text may remain.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 96,
+          "source": "self.links.addItem(f\"{edge.target_type} | {edge.target_data_id} | {edge.resolution.value}\",link.other_ref)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/task_bridge.py",
+      "blob": "1c0328e757b6f6d0ca5e761be16d3a471b39411c",
+      "line_count": 199,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+      "blob": "0c0574e56f6b637cf234449ed5d42ab3fbd3920c",
+      "line_count": 222,
+      "candidates": [
+        {
+          "line": 14,
+          "source": "lines=[\"READ ONLY · observed declarations, not applied effects\",",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 18,
+          "source": "lines.append(f\"{ref.entity_type}: {ref.data_id} | {record.coverage}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 19,
+          "source": "lines.append(f\"Source: {ref.source.value} | {ref.source_id} | RecordID: {ref.record_id} | revision {ref.record_revision}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 21,
+          "source": "lines.append(f\"Evidence: {e.file_ref.path} | {e.span} | SHA-256: {e.fingerprint.digest if e.fingerprint else 'UNKNOWN'}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 22,
+          "source": "lines.append(\"Value form: \"+record.value_form+\" (JSON values are not original number spellings)\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 24,
+          "source": "lines.append(f\"{field.name}: {field.status}\"+(\" | \"+\" | \".join(field.values) if field.values else \"\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        },
+        {
+          "line": 26,
+          "source": "lines.append(\"Buff relations: \"+description.buff_coverage)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 29,
+          "source": "lines.append(f\"Buff reference: {e.target_data_id} | {e.resolution.value} | {e.evidence.file_ref.path} | {e.evidence.span}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 31,
+          "source": "elif link.relation.other_ref is not None:lines.append(\"Target declaration: UNAVAILABLE\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 188,
+          "source": "self.evidence.setPlainText(f\"{e.resolution.value}\\n{e.evidence.evidence_type.value} · {e.evidence.file_ref.path} · {e.evidence.span}\\n\"",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+      "blob": "9ebaa7c0cac4d15d7c35ebe136c6d00de7e6414b",
+      "line_count": 178,
+      "candidates": [
+        {
+          "line": 57,
+          "source": "self.projects.setAccessibleName(self.t(\"대상 Workspace 초안\",\"Target Workspace draft\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 58,
+          "source": "self.sources.setAccessibleName(self.t(\"등록 출처의 인덱스 텍스트 파일\",\"Indexed text files from registered sources\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 81,
+          "source": "self.projects.addItem(self.t(\"새 미등록 초안\",\"New unregistered draft\"),None)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 87,
+          "source": "self.projects.addItem(f\"{d.workspace_id} | Draft {d.generation} | DIRTY | {len(d.files)} files\",(d.workspace_id,d.generation))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 89,
+          "source": "lines.append(f\"{d.workspace_id} | editor opened — cancel edit preview before append\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 90,
+          "source": "lines.append(f\"UNREGISTERED DRAFT {d.workspace_id} / generation {d.generation}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 91,
+          "source": "lines.extend(f\"  {f.path} ← \"+(f\"{f.source.source_type.value}/{f.source.source_id}/{f.source_path}\" if f.source else \"Internal configuration\")+f\" [{f.fingerprint.digest}]\" for f in d.files)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 93,
+          "source": "lines.append(f\"REGISTERED {ref.workspace_id} / revision {ref.revision}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 95,
+          "source": "item=QListWidgetItem(f\"{source.source.source_type.value} | {source.source.source_id} | {source.path} | {source.size} bytes\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 100,
+          "source": "lines.extend(f\"{r.status} | {r.source_id} | {r.path} | {r.reason}\" for r in v.results)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "blob": "ae0d092ac83358b5b295742fd49eeee29dd32d81",
+      "line_count": 178,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+      "blob": "3d529f869ac5a95beb041cd2c148c77cad7c02c4",
+      "line_count": 57,
+      "candidates": [
+        {
+          "line": 17,
+          "source": "self.save_button = QPushButton(\"Save / 저장\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 18,
+          "source": "self.export_button = QPushButton(\"Export / 내보내기\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 19,
+          "source": "self.restore_button = QPushButton(\"Restore / 복구\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 22,
+          "source": "button.setToolTip(\"A01 / physical safety not verified\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 28,
+          "source": "self.summary.setText(\"Workspace: NOT_RUN | READ ONLY\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 35,
+          "source": "self.summary.setText(f\"Workspace {state.workspace_id} | Revision {base} | Draft {state.generation}\\n\"",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 42,
+          "source": "lines.append(\"Change preview (approval must be rechecked)\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 43,
+          "source": "lines.extend(f\"{c.operation.value} {c.path}: {c.before_size} → {c.after_size} bytes\" for c in state.preview.changes)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 46,
+          "source": "lines.append(\"Validation: NOT_RUN\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 48,
+          "source": "lines.append(\"Validation: STALE (historical only)\" if state.validation_stale else \"Validation: candidate report\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 49,
+          "source": "lines.append(f\"Generation: {report.context.draft_generation} | Index revision: {report.context.index_revision}\")",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 54,
+          "source": "lines.append(f\"{row.verification.value} | {row.spec.policy.value} | {row.spec.rule_id} | \"",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Exact technical identifiers, raw evidence or PNG dimensions; preserve.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+      "blob": "6a97fea85bc699e597a626633b79300675387114",
+      "line_count": 202,
+      "candidates": [
+        {
+          "line": 56,
+          "source": "self.input.setPlaceholderText(self.t(\"정확한 토큰 원문 (JSON 문자열은 따옴표 포함)\",\"Exact raw token (JSON strings include quotes)\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 57,
+          "source": "self.targets.setAccessibleName(self.t(\"프로젝트 복사 파일\",\"Project copied file\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 58,
+          "source": "self.tokens.setAccessibleName(self.t(\"편집 가능한 값 토큰\",\"Editable value token\"))",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 69,
+          "source": "self.targets.addItem(self.t(\"프로젝트 파일 선택\",\"Select project file\"),None)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+          }
+        },
+        {
+          "line": 78,
+          "source": "self.targets.addItem(f\"{t.workspace_id} / {t.path} / gen {t.generation} / {t.reason}\",t)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "fixed",
+            "reason": "Relabel all existing target rows with signals blocked, preserve data/selection and token/draft; real worker regression.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
+          }
+        },
+        {
+          "line": 113,
+          "source": "self.tokens.addItem(f\"{token.start}:{token.end} | {token.raw}\",token)",
+          "disposition": "unclassified_display_candidate",
+          "review": {
+            "state": "raw",
+            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
+            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+          }
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/__init__.py",
+      "blob": "d6bf4b6406347d4328c813e94b0e0660ce9f795b",
+      "line_count": 2,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/collection.py",
+      "blob": "cd67db58881bf88c25d437187f8a03af27e2e765",
+      "line_count": 36,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/dialogs.py",
+      "blob": "a3afdae37f22634631ad66a11e0e800e8f9aac35",
+      "line_count": 73,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/primitives.py",
+      "blob": "3c329d1696a49bcfa93340443e4397bfb816e5e9",
+      "line_count": 116,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/state.py",
+      "blob": "c557bb372bbbb4d4aadbf0451b57c5bb52cc1c54",
+      "line_count": 120,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/theme.py",
+      "blob": "ed975996199282adf5df03f8eb3bbf94b4ee48cc",
+      "line_count": 54,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/ui_language.py",
+      "blob": "1b411b90a83ec85cfefef9718fc6ff33777be086",
+      "line_count": 53,
+      "candidates": []
+    }
+  ],
+  "total_lines": 9761,
+  "candidates": 304,
+  "unclassified": 288,
+  "review": {
+    "revision": "ffdf04f762ab7e89af6e23eb0576069c0f605f60",
+    "method": "Manual line-level preliminary disposition against the R004 captured source and relevant current generators/translate methods; not a complete AST traversal, all paths runtime coverage, or per-string translation acceptance. raw classification preserves original evidence; mixed decoration/indirect producers may still require analysis. Pending and generation are actionable; fixed requires current CI.",
+    "counts": {
+      "linked": 57,
+      "raw": 71,
+      "fixed": 176
+    },
+    "initial_unclassified_counts": {
+      "linked": 43,
+      "raw": 71,
+      "fixed": 174
+    },
+    "remaining_actionable": 0,
+    "ci": "CI210 d5edc4b 464 PASS in 39.99s. CI211 464 PASS/1 FAIL (new static test flagged compatibility forwarding); corrected. CI214 ffdf04f 465 PASS in 39.83s; all steps incl. Qt smoke/wheel build/install success.",
+    "limitations": "Historical candidate inventory complete at code disposition level. Direct rendering fixtures, real worker regression and lexical scan are not exhaustive product acceptance. R005 indirect review and semantic/visible desktop gates separate. No release/write/Export gate change.",
+    "processed_in_this_pass": 11
+  }
+}
