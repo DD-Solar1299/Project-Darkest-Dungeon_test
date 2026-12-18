@@ -1,0 +1,14 @@
+[project]
+name = "dd-viewer"
+version = "0.1.0"
+description = "Darkest Dungeon 1 Data Viewer & Mod Tool (read-only originals)"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
