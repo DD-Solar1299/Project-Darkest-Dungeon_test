@@ -1,0 +1,485 @@
+{
+  "document_id": "INV-FIX-19_V1_E03-1_Hero_List_Approved_Clause_Pins",
+  "status": "APPROVED_SOURCE_MANAGEMENT_REVISION_PINNED",
+  "date": "2026-12-06",
+  "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+  "source_version": "v1.1",
+  "source_status": "Confirmed",
+  "prior_index_blob": "717d7a42436f2c1538f9a72a86dadb0a41f54efe",
+  "prior_source_blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+  "inventory_before": "8f171cd20f4f36a47e416c434ac123755712632d",
+  "approval_and_current_overlays": " A안 사용자 승인 (현행)\n\n사용자 원문: “X01 A안 승인. 공통 언어 정책으로 통일하고 기존 문서에 반영한 후 다음 작업 진행해.” D-07(HL-003/005)의 목록·카드 표시 이름은 공통 게임 Localization 순서 <b>선택 언어→참조 언어→영어→data\\_id</b>로 통일한다. 동일 언어 중복 단계 생략, 실제 누락·파싱 실패·복수 후보 구분, 정확 출처 유지. 기존 선택 언어→ID 문구는 이 결정으로 대체한다. 검색 대상(현재 언어·영어·ID·등록 기본 이름·별칭·사용자 편집 표기), 대소문자 무시·부분 일치, 임의 별칭 금지, D01/02 정렬 규칙 및 기존 ID/우선순위는 변경하지 않는다. UI 번역은 선택→영어→내부 번역키 별도.\n\n<mention url=\"https://app.notion.com/p/42ec68f5db4c8182b30bc3cbf1b9e25d\">PLAN-07 — 영웅 상세 설계 작업 계획</mention> X01 CLOSED (정책 결정). 기존 승인 이력·ID 유지, 실제 구현/시험 NOT\\_RUN.\n\n## v1.1 — Specify 확정 기준 (2026-12-03)\n\n사용자가 추천사항 자동 적용을 위임함에 따라 아래 정책을 영웅 목록·카드 범위에서 채택한다. 기존 HL-001\\~008, HC-001\\~007 유지. 아래 결정은 본문 이전 초안·후보·미확정 기록보다 우선하며 다른 Viewer의 공통 정책까지 확정하지 않는다.\n\n| 결정 ID | 관련 요구사항 | 확정 동작 |\n| --- | --- | --- |\n| D-01 | HL-006 | 장신구는 확인된 관련 레코드 수, 버프·디버프는 전투 스킬 전체에서 참조하는 고유 효과/버프 레코드를 유형별 집계, 대사는 고유 대사 항목 수, 스킨은 확인된 팔레트/스킨 수. 중복 참조 제외. 능력치는 기본 1레벨 기준, DMG는 최소·최대 평균으로 정렬. 불완전 집계는 미확인 표시. |\n| D-02 | HL-006 | 기본 이름 오름차순, 정순/역순 지원. 동률은 이름→ID→출처→레코드 식별자 순으로 고정. 누락값은 양방향 모두 마지막, 실제 0과 구분. |\n| D-03 | HL-003\\~007 | 동일 ID라도 출처 및 모드별 별도 항목 유지. 중복 시 출처·모드명 표시. 자동 병합 및 임의 Override 금지. |\n| D-04 | HL-007 | 사용자가 Save 슬롯을 선택하면 해당 슬롯의 현재 보유 영웅 클래스만 필터링. 사망·해고·과거 기록 제외. 동일 클래스 복수 보유는 목록 중복 생성하지 않음. 출처 불명은 미확인으로 표시하고 임의 연결 금지. 파싱 실패 시 오류 및 필터 해제 선택 제공. Save는 읽기 전용. |\n| D-05 | HL-008 | Pin은 목록 상단 고정, 고정 그룹 내부도 현재 정렬 적용. 검색·필터 적용 대상이며 재실행 후 유지. 해제 시 일반 정렬 복귀. |\n| D-06 | HL-008 | 개별 영웅 항목과 카드에서 즐겨찾기 등록·해제, 상태 동기화. 기존 공통 즐겨찾기 개별 데이터 탭에서 조회. Pin과 독립, 출처별 관리. |\n| D-07 | HL-003, HL-005 | 표시 이름은 현재 언어 Localization 우선, 누락 시 ID. 검색은 현재 언어·영어·ID·등록된 기본 이름 및 별칭·사용자 편집 표기 포함, 대소문자 무시 및 부분 일치. 임의 별칭 생성 금지. |\n| D-08 | HL-002, HC-002 | 서 있는 이미지→Hero Viewer 렌더→공통 대체 이미지 순. 실패 안내 및 다른 데이터 조회 유지. 카드 배경은 guild header→기본 배경. |\n| D-09 | HL-001 | 충분한 화면 폭에서 기본 6열, 좁은 화면은 카드 가독성을 유지하도록 열 수 축소. 횡스크롤 모드는 사용자 선택 유지. |\n| D-10 | HC-001\\~003 | 이름 체크 시 현재 카드 이름 강조 및 배경 표시 활성화. 이후 배경 토글로 독립 숨김 가능. 이름 해제 시 강조 제거, 다른 카드에 전파 금지. 이름·이미지·경로 표시 독립 유지. |\n| D-11 | HC-006 | 기존 Custom 바로가기를 영웅 설정으로 연결. 영웅 뷰어·구성·도감·스킨·설정 모두 선택 레코드 및 출처 유지. 미구현 목적지는 비활성화하고 안내. 복귀 시 검색·필터·정렬·보기 모드·스크롤·선택 상태 복원. |\n| D-12 | HC-007 | 전체 모드 또는 해당 영웅 관련 파일 및 확인된 필수 의존 파일 복사 선택. 복사 전 목록·출처·대상·누락 의존성 표시. Base Game 전체 복사는 제공하지 않고 관련 파일 복사만 허용. 추측 의존성 복사 금지. 성공 시 Workspace 영웅 설정으로 연결, 미구현 시 복사 결과 표시. |\n| D-13 | HC-007 | 기본 기존 파일 유지·신규 충돌 파일 Skip·결과 통지. 명시 승인 없는 덮어쓰기 금지. 성공·Skip·실패 구분 및 실패 파일 재시도 제공. 원본 불변, Export 별도 실행. |\n\n## 확정 수락 기준 (미검증)\n\n| 요구사항 | 검증 가능한 기대 결과 |\n| --- | --- |\n| HL-001 | 기본 6열, 좁은 화면 열 축소, 횡스크롤 전환 및 복귀 상태 유지 |\n| HL-002\\~004 | 이미지 3단계 fallback, 우측 하단 이름/ID, 선택 출처의 카드 호출 |\n| HL-005\\~006 | 지정 검색 대상 일치, 정렬 집계 중복 제외, 역순·동률·누락값 규칙 적용 |\n| HL-007 | 4개 출처 및 전체 필터, Save 슬롯별 현재 보유 클래스 조회, 실패·출처 불명 안내 |\n| HL-008 | Pin 상단·재실행 유지, 즐겨찾기 독립 등록 및 공통 화면 동기화 |\n| HC-001\\~003 | 현재 카드 한정 강조, 배경 fallback 및 독립 표시 토글 |\n| HC-004\\~005 | 기존 능력치 8종 및 저항력 8종 아이콘 4×2, 누락값은 미확인 표시 |\n| HC-006 | 5개 목적지의 선택 레코드·출처 유지, 미구현 안내, 이전 상태 복원 |\n| HC-007 | 복사 범위 미리보기, 기본 Skip, 결과 보고, 설정 연동, 원본 불변 |\n\n## Specify 종료 및 Plan 인계\n\n- 기능 요구사항 15개 및 D-01\\~13 정책 확정. 사용자 결정 대기 없음(본 문서 범위).\n- 기술 검증 잔여: 실제 Save 구조/출처 판별 가능성, 기본 스탯 및 효과 분류·집계 가능성, 렌더·아이콘·파일 의존성·경로 안전성. 확인 불가 데이터는 미확인으로 처리하며 기능 검증을 통과 처리하지 않는다.\n- Plan: 모델·API·인덱스·캐시·저장 형식·반응형 임계값·복사 구현 및 테스트 픽스처. 기존 FE/API/PLAN/TEST v1.0은 본 v1.1에 맞춰 후속 정합화 필요.\n- 우선순위: P1 (영웅 목록·카드 기능 단위). 원본 보호는 공통 P0 유지.\n- 기존 v1.0 기록은 이력으로 보존. 본 확정은 구현 또는 테스트 완료를 뜻하지 않는다.\n\n",
+  "records": [
+    {
+      "id": "HC-001",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HC-001 | 선택 영웅 | 큰 상세 팝업. 이름 체크 시 강조 효과 및 Card 배경 표시, 현재 열린 카드에만 적용 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/0",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 1
+      },
+      "prior_rows": [
+        {
+          "line": 71,
+          "text": "| HC-001 | 선택 영웅 | 큰 상세 팝업. 이름 체크 시 강조 효과 및 Card 배경 표시, 현재 열린 카드에만 적용 |"
+        }
+      ],
+      "decisions": [
+        "D-10"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HC-002",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HC-002 | 이미지 리소스 | \\{HeroID\\}\\_guild\\_header.png 배경, 없으면 기본 배경 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/1",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 1
+      },
+      "prior_rows": [
+        {
+          "line": 72,
+          "text": "| HC-002 | 이미지 리소스 | \\{HeroID\\}\\_guild\\_header.png 배경, 없으면 기본 배경 |"
+        }
+      ],
+      "decisions": [
+        "D-08",
+        "D-10"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HC-003",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HC-003 | 표시 설정 | 영웅 이름, 배경, 이미지, 경로 각각 표시 토글 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/2",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 1
+      },
+      "prior_rows": [
+        {
+          "line": 73,
+          "text": "| HC-003 | 표시 설정 | 영웅 이름, 배경, 이미지, 경로 각각 표시 토글 |"
+        }
+      ],
+      "decisions": [
+        "D-10"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HC-004",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HC-004 | 기본 능력치 | Max HP, DMG, Protection, DODGE, SPD, ACC, CRIT, Virtue Chance |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/3",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 1
+      },
+      "prior_rows": [
+        {
+          "line": 74,
+          "text": "| HC-004 | 기본 능력치 | Max HP, DMG, Protection, DODGE, SPD, ACC, CRIT, Virtue Chance |"
+        }
+      ],
+      "decisions": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HC-005",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HC-005 | 저항력 | Stun, Debuff, Move, Blight, Disease, Bleed, Deathblow, Trap. 아이콘 포함 4×2 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/4",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 1
+      },
+      "prior_rows": [
+        {
+          "line": 75,
+          "text": "| HC-005 | 저항력 | Stun, Debuff, Move, Blight, Disease, Bleed, Deathblow, Trap. 아이콘 포함 4×2 |"
+        }
+      ],
+      "decisions": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HC-006",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HC-006 | 바로가기 | 영웅 뷰어, 영웅 구성, 영웅 도감, 영웅 스킨. 선택 영웅 식별 유지. 기존 Custom 이동의 영웅 설정 연결 여부는 검토 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/5",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 3
+      },
+      "prior_rows": [
+        {
+          "line": 39,
+          "text": "| HC-006 | 5개 목적지의 선택 레코드·출처 유지, 미구현 안내, 이전 상태 복원 |"
+        },
+        {
+          "line": 76,
+          "text": "| HC-006 | 바로가기 | 영웅 뷰어, 영웅 구성, 영웅 도감, 영웅 스킨. 선택 영웅 식별 유지. 기존 Custom 이동의 영웅 설정 연결 여부는 검토 |"
+        },
+        {
+          "line": 135,
+          "text": "| HC-006 | 선택 카드 | 확정 바로가기 실행 | Hero ID·Source 유지 및 공통 복귀 | 미검증 |"
+        }
+      ],
+      "decisions": [
+        "D-11"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HC-007",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HC-007 | 복사 요청 | 선택 창에서 해당 Hero 전체 모드 복사 또는 Hero 관련 파일만 복사. 원본 읽기 전용, Workspace Copy 편집 및 Export 원칙 유지 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/6",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 3
+      },
+      "prior_rows": [
+        {
+          "line": 40,
+          "text": "| HC-007 | 복사 범위 미리보기, 기본 Skip, 결과 보고, 설정 연동, 원본 불변 |"
+        },
+        {
+          "line": 77,
+          "text": "| HC-007 | 복사 요청 | 선택 창에서 해당 Hero 전체 모드 복사 또는 Hero 관련 파일만 복사. 원본 읽기 전용, Workspace Copy 편집 및 Export 원칙 유지 |"
+        },
+        {
+          "line": 136,
+          "text": "| HC-007 | 전체/관련 파일 복사 선택 | Workspace 복사 | 두 범위 구분 및 원본 불변 | 미검증 |"
+        }
+      ],
+      "decisions": [
+        "D-12",
+        "D-13"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HL-001",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HL-001 | 영웅 데이터 | 기본 Grid 가로 6개, Grid/횡스크롤 전환 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/7",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 2
+      },
+      "prior_rows": [
+        {
+          "line": 32,
+          "text": "| HL-001 | 기본 6열, 좁은 화면 열 축소, 횡스크롤 전환 및 복귀 상태 유지 |"
+        },
+        {
+          "line": 58,
+          "text": "| HL-001 | 영웅 데이터 | 기본 Grid 가로 6개, Grid/횡스크롤 전환 |"
+        }
+      ],
+      "decisions": [
+        "D-09"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HL-002",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HL-002 | 영웅 이미지 | 서 있는 이미지 우선, 없으면 Hero Viewer 렌더링 결과 사용. Dropdown roster portrait와 구분 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/8",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 1
+      },
+      "prior_rows": [
+        {
+          "line": 59,
+          "text": "| HL-002 | 영웅 이미지 | 서 있는 이미지 우선, 없으면 Hero Viewer 렌더링 결과 사용. Dropdown roster portrait와 구분 |"
+        }
+      ],
+      "decisions": [
+        "D-08"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HL-003",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HL-003 | Localization | 우측 하단 이름 표시, 누락 시 data\\_id 표시 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/9",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 1
+      },
+      "prior_rows": [
+        {
+          "line": 60,
+          "text": "| HL-003 | Localization | 우측 하단 이름 표시, 누락 시 data\\_id 표시 |"
+        }
+      ],
+      "decisions": [
+        "D-03",
+        "D-07",
+        "X01"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HL-004",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HL-004 | 영웅 클릭 | 화면 대부분을 차지하는 Hero Card 팝업 호출 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/10",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 1
+      },
+      "prior_rows": [
+        {
+          "line": 61,
+          "text": "| HL-004 | 영웅 클릭 | 화면 대부분을 차지하는 Hero Card 팝업 호출 |"
+        }
+      ],
+      "decisions": [
+        "D-03"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HL-005",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HL-005 | 검색어 | Localization 이름, 현재 언어 게임 데이터 이름, Hero ID, 기본 고유 이름·별칭, 기본 이름의 언어별 표시 검색. 공통 SearchService의 Hero 범위 사용 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/11",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 1
+      },
+      "prior_rows": [
+        {
+          "line": 62,
+          "text": "| HL-005 | 검색어 | Localization 이름, 현재 언어 게임 데이터 이름, Hero ID, 기본 고유 이름·별칭, 기본 이름의 언어별 표시 검색. 공통 SearchService의 Hero 범위 사용 |"
+        }
+      ],
+      "decisions": [
+        "D-03",
+        "D-07",
+        "X01"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HL-006",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HL-006 | 정렬 조건 | 이름, ID, 공격력·생명력·회피 등 스탯, 관련 장신구, 스킬 버프/디버프, 대사 횟수, 스킨, 역순 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/12",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 1
+      },
+      "prior_rows": [
+        {
+          "line": 63,
+          "text": "| HL-006 | 정렬 조건 | 이름, ID, 공격력·생명력·회피 등 스탯, 관련 장신구, 스킬 버프/디버프, 대사 횟수, 스킨, 역순 |"
+        }
+      ],
+      "decisions": [
+        "D-01",
+        "D-02",
+        "D-03"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HL-007",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HL-007 | 필터 | 전체, 기본 게임, 로컬 모드, Steam Workshop, Custom Mod, Save 확인 후 실제 보유 Hero |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/13",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 2
+      },
+      "prior_rows": [
+        {
+          "line": 35,
+          "text": "| HL-007 | 4개 출처 및 전체 필터, Save 슬롯별 현재 보유 클래스 조회, 실패·출처 불명 안내 |"
+        },
+        {
+          "line": 64,
+          "text": "| HL-007 | 필터 | 전체, 기본 게임, 로컬 모드, Steam Workshop, Custom Mod, Save 확인 후 실제 보유 Hero |"
+        }
+      ],
+      "decisions": [
+        "D-03",
+        "D-04"
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "HL-008",
+      "revision": "R001",
+      "scope": "V1",
+      "priority": "P1 family policy; common original protection P0",
+      "source_row": "| HL-008 | Pin/즐겨찾기 | 공통 Viewer Pin 및 개별 데이터 즐겨찾기 연동. 서로 동일 기능으로 간주하지 않음 |",
+      "prior_pin": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/5/records/14",
+        "source_page": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
+        "source_document_version": "v1.1",
+        "source_document_status": "Confirmed",
+        "source_key": "LIST",
+        "matched_previous": true,
+        "row_count": 2
+      },
+      "prior_rows": [
+        {
+          "line": 36,
+          "text": "| HL-008 | Pin 상단·재실행 유지, 즐겨찾기 독립 등록 및 공통 화면 동기화 |"
+        },
+        {
+          "line": 65,
+          "text": "| HL-008 | Pin/즐겨찾기 | 공통 Viewer Pin 및 개별 데이터 즐겨찾기 연동. 서로 동일 기능으로 간주하지 않음 |"
+        }
+      ],
+      "decisions": [
+        "D-05",
+        "D-06"
+      ],
+      "execution": "NOT_RUN"
+    }
+  ],
+  "excluded": "Draft AC and old candidate wording preserved as history; no new AC IDs or approval. X01 supersedes D07 display fallback only. P1 family policy not independent priority decision.",
+  "execution": "NOT_RUN"
+}
