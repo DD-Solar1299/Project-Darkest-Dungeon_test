@@ -1,0 +1,5054 @@
+{
+  "date": "2026-12-10",
+  "base_commit": "68886d58b7b4a15bd34db08443aa559a18cc7db1",
+  "preserved_original_catalog_baseline": "eea95c7dec29a111f1c3da6b5e8e29de9ad33ee1",
+  "scope": "13 standard languages only; ko-x-project excluded from review/changes. All 1189 keys and all 20 delta keys scanned for structure, placeholders, nonempty values and control characters; repeated English/collisions/context variants inventoried. Targeted semantic review of core menus, critical terminology and all 20 delta contexts, not proof of independent/native semantic review of every 1189 translation.",
+  "standard_total": 15717,
+  "semantic_scope": "core menu and state/action distinctions; delta 20×13; flagged collisions and English matches; raw diagnostic tokens and cognates not auto-translated; unresolved context cases retained",
+  "scan": [
+    {
+      "language": "en",
+      "baseline_blob": "dadb24e483799548d33c026cecc761cdaf86835b",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": null,
+      "context_collisions": 0,
+      "context_variants": 0,
+      "corrected": 6
+    },
+    {
+      "language": "ko",
+      "baseline_blob": "cd857c08595972a05fe7d64f5610f3ed1ded158e",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 23,
+      "context_collisions": 11,
+      "context_variants": 3,
+      "corrected": 14
+    },
+    {
+      "language": "ja",
+      "baseline_blob": "0e8613cd3a1ed72ad63520aeba8ac5c877f572bb",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 23,
+      "context_collisions": 14,
+      "context_variants": 1,
+      "corrected": 9
+    },
+    {
+      "language": "zh-CN",
+      "baseline_blob": "824a47c3103622989765c1530daf81ff0c7023c6",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 23,
+      "context_collisions": 13,
+      "context_variants": 1,
+      "corrected": 5
+    },
+    {
+      "language": "zh-TW",
+      "baseline_blob": "aba596c2b7765f5cada0debe5c022631a49aaece",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 23,
+      "context_collisions": 14,
+      "context_variants": 1,
+      "corrected": 5
+    },
+    {
+      "language": "fr",
+      "baseline_blob": "b96539976d0d8cf235c97a7dfa2d81bc23555d3c",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 44,
+      "context_collisions": 3,
+      "context_variants": 1,
+      "corrected": 8
+    },
+    {
+      "language": "de",
+      "baseline_blob": "a4d74c38f2d7ec16b89e82d163514a06f6847615",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 33,
+      "context_collisions": 5,
+      "context_variants": 1,
+      "corrected": 6
+    },
+    {
+      "language": "es-ES",
+      "baseline_blob": "0c3559566743c49ebfc0fb1ecc55f73156a1e39f",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 38,
+      "context_collisions": 3,
+      "context_variants": 1,
+      "corrected": 6
+    },
+    {
+      "language": "it",
+      "baseline_blob": "b2cedd913320afbde36d8352c0cb29012fb3a541",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 35,
+      "context_collisions": 9,
+      "context_variants": 1,
+      "corrected": 6
+    },
+    {
+      "language": "ru",
+      "baseline_blob": "539c4727f004b3d287f055db33b34a5f0db724ad",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 23,
+      "context_collisions": 7,
+      "context_variants": 0,
+      "corrected": 6
+    },
+    {
+      "language": "pl",
+      "baseline_blob": "6ed160f60531f6dfacd92eb59f1d9f2cf8e2414d",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 26,
+      "context_collisions": 4,
+      "context_variants": 1,
+      "corrected": 9
+    },
+    {
+      "language": "cs",
+      "baseline_blob": "90ddcaae8b096420aa848ad402f3c91e401d72ac",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 25,
+      "context_collisions": 3,
+      "context_variants": 1,
+      "corrected": 5
+    },
+    {
+      "language": "pt-BR",
+      "baseline_blob": "43d30b8e79ba42865f191e9fdc6355ae6c2b1e80",
+      "base_count": 1189,
+      "delta_count": 20,
+      "structural_errors": 0,
+      "identical_english_values": 33,
+      "context_collisions": 3,
+      "context_variants": 1,
+      "corrected": 5
+    }
+  ],
+  "changes": [
+    {
+      "language": "en",
+      "catalog": "Default",
+      "key": "action.workspace_copy",
+      "before": "Workspace copy",
+      "after": "Copy to Workspace",
+      "reason": "Action must be distinguishable from Workspace Copy (noun); destination is Workspace."
+    },
+    {
+      "language": "ko",
+      "catalog": "Default",
+      "key": "action.workspace_copy",
+      "before": "작업 공간 복사",
+      "after": "작업 공간으로 복사",
+      "reason": "Action must be distinguishable from Workspace Copy (noun); destination is Workspace."
+    },
+    {
+      "language": "de",
+      "catalog": "Default",
+      "key": "action.workspace_copy",
+      "before": "Arbeitsbereichskopie",
+      "after": "In den Arbeitsbereich kopieren",
+      "reason": "Action must be distinguishable from Workspace Copy (noun); destination is Workspace."
+    },
+    {
+      "language": "es-ES",
+      "catalog": "Default",
+      "key": "action.workspace_copy",
+      "before": "Copia del espacio de trabajo",
+      "after": "Copiar al espacio de trabajo",
+      "reason": "Action must be distinguishable from Workspace Copy (noun); destination is Workspace."
+    },
+    {
+      "language": "it",
+      "catalog": "Default",
+      "key": "action.workspace_copy",
+      "before": "Copia dell'area di lavoro",
+      "after": "Copia nell’area di lavoro",
+      "reason": "Action must be distinguishable from Workspace Copy (noun); destination is Workspace."
+    },
+    {
+      "language": "ru",
+      "catalog": "Default",
+      "key": "action.workspace_copy",
+      "before": "Копия рабочей области",
+      "after": "Копировать в рабочую область",
+      "reason": "Action must be distinguishable from Workspace Copy (noun); destination is Workspace."
+    },
+    {
+      "language": "pl",
+      "catalog": "Default",
+      "key": "action.workspace_copy",
+      "before": "Kopia obszaru roboczego",
+      "after": "Kopiuj do obszaru roboczego",
+      "reason": "Action must be distinguishable from Workspace Copy (noun); destination is Workspace."
+    },
+    {
+      "language": "cs",
+      "catalog": "Default",
+      "key": "action.workspace_copy",
+      "before": "Kopie pracovního prostoru",
+      "after": "Kopírovat do pracovního prostoru",
+      "reason": "Action must be distinguishable from Workspace Copy (noun); destination is Workspace."
+    },
+    {
+      "language": "pt-BR",
+      "catalog": "Default",
+      "key": "action.workspace_copy",
+      "before": "Cópia da área de trabalho",
+      "after": "Copiar para a área de trabalho",
+      "reason": "Action must be distinguishable from Workspace Copy (noun); destination is Workspace."
+    },
+    {
+      "language": "ko",
+      "catalog": "Default",
+      "key": "action.reset_base",
+      "before": "기본값 복원",
+      "after": "기본 구성으로 복원",
+      "reason": "Hero Build reset_base reloads the current hero's base configuration, not global defaults."
+    },
+    {
+      "language": "ko",
+      "catalog": "Default",
+      "key": "display.state.cancel_requested",
+      "before": "취소 요청",
+      "after": "취소 요청됨",
+      "reason": "Status is a request already made, not the Request cancel action."
+    },
+    {
+      "language": "ko",
+      "catalog": "Default",
+      "key": "label.cancel_requested",
+      "before": "취소 요청",
+      "after": "취소 요청됨",
+      "reason": "Status is a request already made, not the Request cancel action."
+    },
+    {
+      "language": "ko",
+      "catalog": "Default",
+      "key": "state.taskstate.cancel_requested",
+      "before": "취소 요청",
+      "after": "취소 요청됨",
+      "reason": "Status is a request already made, not the Request cancel action."
+    },
+    {
+      "language": "ko",
+      "catalog": "Default",
+      "key": "label.raw_crit",
+      "before": "원본 치명타",
+      "after": "원본 치명타 확률",
+      "reason": "CRIT is a rate, not a critical-hit event."
+    },
+    {
+      "language": "ko",
+      "catalog": "Default",
+      "key": "label.previous_exact_reference_not_found_on_first_page",
+      "before": "이전 정확한 참조를 첫 페이지에서 찾지 못함",
+      "after": "이전과 동일한 레코드 참조를 첫 페이지에서 찾지 못함",
+      "reason": "Exact record-reference recovery; natural Korean, no relaxation of identity."
+    },
+    {
+      "language": "ko",
+      "catalog": "Default",
+      "key": "status.idle",
+      "before": "대기",
+      "after": "유휴 상태",
+      "reason": "Idle worker distinct from pending operation."
+    },
+    {
+      "language": "ja",
+      "catalog": "Default",
+      "key": "status.idle",
+      "before": "待機中",
+      "after": "アイドル状態",
+      "reason": "Idle worker distinct from pending operation."
+    },
+    {
+      "language": "ru",
+      "catalog": "Default",
+      "key": "status.idle",
+      "before": "Ожидание",
+      "after": "Простой",
+      "reason": "Idle worker distinct from pending operation."
+    },
+    {
+      "language": "pl",
+      "catalog": "Default",
+      "key": "action.remove_selected",
+      "before": "Usuń wybrane",
+      "after": "Odłącz wybrane",
+      "reason": "Remove from selection/association, distinguish destructive Delete selected."
+    },
+    {
+      "language": "pl",
+      "catalog": "Default",
+      "key": "common.remove",
+      "before": "Usuń",
+      "after": "Usuń z listy",
+      "reason": "Non-destructive remove; distinct from deletion."
+    },
+    {
+      "language": "pl",
+      "catalog": "Default",
+      "key": "label.remove",
+      "before": "Usuń",
+      "after": "Usuń z listy",
+      "reason": "Non-destructive remove; distinct from deletion."
+    },
+    {
+      "language": "fr",
+      "catalog": "Default",
+      "key": "label.register",
+      "before": "Enregistrer",
+      "after": "Inscrire",
+      "reason": "Registration distinct from save."
+    },
+    {
+      "language": "fr",
+      "catalog": "Default",
+      "key": "action.register_and_refresh",
+      "before": "Enregistrer et actualiser",
+      "after": "Inscrire et actualiser",
+      "reason": "Registration distinct from save."
+    },
+    {
+      "language": "fr",
+      "catalog": "Default",
+      "key": "tab.logs",
+      "before": "Journaux",
+      "after": "Journaux système",
+      "reason": "Application logs distinct from game journals."
+    },
+    {
+      "language": "pl",
+      "catalog": "Default",
+      "key": "tab.logs",
+      "before": "Dzienniki",
+      "after": "Logi",
+      "reason": "Application logs distinct from game journals."
+    },
+    {
+      "language": "fr",
+      "catalog": "Default",
+      "key": "label.raw_crit",
+      "before": "Critique brut",
+      "after": "Chance de coup critique (valeur brute)",
+      "reason": "CRIT rate, not adjective critique."
+    },
+    {
+      "language": "de",
+      "catalog": "Default",
+      "key": "label.raw_crit",
+      "before": "Kritischer Treffer (Rohwert)",
+      "after": "Kritische Trefferchance (Rohwert)",
+      "reason": "CRIT rate, not critical hit."
+    },
+    {
+      "language": "es-ES",
+      "catalog": "Default",
+      "key": "label.raw_crit",
+      "before": "Crítico sin procesar",
+      "after": "Probabilidad de crítico (valor bruto)",
+      "reason": "CRIT rate, not critical event."
+    },
+    {
+      "language": "ja",
+      "catalog": "Default",
+      "key": "label.raw_prot",
+      "before": "生データの防御力",
+      "after": "生データの防御率",
+      "reason": "PROT is mitigation stat, not generic attack/defense power."
+    },
+    {
+      "language": "zh-CN",
+      "catalog": "Default",
+      "key": "label.raw_prot",
+      "before": "原始防护",
+      "after": "原始防护值",
+      "reason": "Raw PROT value, align protection terminology."
+    },
+    {
+      "language": "zh-TW",
+      "catalog": "Default",
+      "key": "label.raw_prot",
+      "before": "原始防禦",
+      "after": "原始防護值",
+      "reason": "Raw PROT value; avoid conflation with generic defense."
+    },
+    {
+      "language": "en",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "Hero Skins — READ ONLY · committed inventory candidates only. Refresh changed sources in Data Files, then reload heroes.",
+      "after": "Hero Skins — READ ONLY · only candidates from the committed index. In Data Files, refresh changed sources, then reload heroes.",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "ko",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "영웅 스킨 — 읽기 전용 · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
+      "after": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "ja",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "英雄スキン — 読み取り専用 · 登録・更新済みインデックスの候補のみ表示。原本が変更された場合はデータファイルでソースを更新し、英雄を再取得。",
+      "after": "ヒーロースキン — 読み取り専用 · 確定済みインデックスの候補のみ表示。データファイルで変更されたソースを更新し、ヒーローを再取得。",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "zh-CN",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "英雄皮肤 — 只读 · 仅显示已登记或更新的索引候选项。原文件变更后，请在数据文件中刷新来源，再重新加载英雄。",
+      "after": "英雄皮肤 — 只读 · 仅显示已提交索引中的候选项。请在数据文件中刷新已变更的来源，然后重新加载英雄。",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "zh-TW",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "英雄造型 — 唯讀 · 僅顯示已登記或更新的索引候選項目。原始檔案變更後，請在資料檔案中重新整理來源，再重新載入英雄。",
+      "after": "英雄造型 — 唯讀 · 僅顯示已提交索引中的候選項目。請在資料檔案中重新整理已變更的來源，再重新載入英雄。",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "fr",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "Apparences de héros — lecture seule · uniquement les candidats de l’index validé. Actualiser les sources modifiées dans Fichiers de données, puis recharger les héros.",
+      "after": "Apparences du héros — lecture seule · uniquement les candidats de l’index validé. Dans Fichiers de données, actualisez les sources modifiées, puis rechargez les héros.",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "de",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "Helden-Skins — schreibgeschützt · nur Kandidaten des registrierten Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
+      "after": "Helden-Skins — schreibgeschützt · nur Kandidaten aus dem übernommenen Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "es-ES",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "Aspectos de héroes — solo lectura · solo candidatos del índice registrado. Actualiza las fuentes modificadas en Archivos de datos y vuelve a cargar los héroes.",
+      "after": "Aspectos de héroes — solo lectura · solo candidatos del índice confirmado. En Archivos de datos, actualiza las fuentes modificadas y vuelve a cargar los héroes.",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "it",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "Skin degli eroi — sola lettura · solo candidati dell’indice registrato. Aggiornare le fonti modificate in File dati, poi ricaricare gli eroi.",
+      "after": "Skin degli eroi — sola lettura · solo candidati dell’indice confermato. Aggiorna le fonti modificate in File dati, poi ricarica gli eroi.",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "ru",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "Облики героев — только чтение · только кандидаты зарегистрированного индекса. Обновите изменённые источники в разделе файлов данных, затем перезагрузите героев.",
+      "after": "Облики героев — только чтение · только кандидаты из зафиксированного индекса. Обновите изменённые источники в разделе «Файлы данных», затем загрузите героев заново.",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "pl",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zarejestrowanego indeksu. Odśwież zmienione źródła w plikach danych, następnie wczytaj ponownie bohaterów.",
+      "after": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zatwierdzonego indeksu. Odśwież zmienione źródła w Plikach danych, następnie wczytaj ponownie bohaterów.",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "cs",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti registrovaného indexu. Obnovte změněné zdroje v datových souborech, poté znovu načtěte hrdiny.",
+      "after": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti z potvrzeného indexu. Obnovte změněné zdroje v Datových souborech, poté znovu načtěte hrdiny.",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "pt-BR",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.inventory_notice",
+      "before": "Visuais de heróis — somente leitura · apenas candidatos do índice registrado. Atualize as fontes alteradas em Arquivos de dados e recarregue os heróis.",
+      "after": "Visuais dos heróis — somente leitura · apenas candidatos do índice confirmado. Em Arquivos de dados, atualize as origens alteradas e recarregue os heróis.",
+      "reason": "Committed index, not merely registered or persistent disk storage; menu names consistent; no write authorization."
+    },
+    {
+      "language": "ko",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_and_scan",
+      "before": "영웅 선택 및 탐색",
+      "after": "영웅 선택 후 탐색",
+      "reason": "Match Japanese Hero menu terminology and clarify select-then-scan."
+    },
+    {
+      "language": "ja",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_and_scan",
+      "before": "英雄を選択して探索",
+      "after": "ヒーローを選択して探索",
+      "reason": "Match Japanese Hero menu terminology and clarify select-then-scan."
+    },
+    {
+      "language": "ja",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.search_ids",
+      "before": "スキン・英雄・ソース ID 検索",
+      "after": "スキン・ヒーロー・ソースID検索",
+      "reason": "Same Hero term as menu.hero; preserve IDs."
+    },
+    {
+      "language": "en",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.merge_gated",
+      "before": "Merge — gated",
+      "after": "Merge — disabled pending validation",
+      "reason": "Explicitly disabled until validation; not a supported merge action."
+    },
+    {
+      "language": "en",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "Reset filters",
+      "after": "Reset search and filters",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "ko",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "조건 초기화",
+      "after": "검색·필터 초기화",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "ja",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "フィルターをリセット",
+      "after": "検索・フィルターをリセット",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "zh-CN",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "重置筛选条件",
+      "after": "重置搜索和筛选条件",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "zh-TW",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "重設篩選條件",
+      "after": "重設搜尋與篩選條件",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "fr",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "Réinitialiser les filtres",
+      "after": "Réinitialiser la recherche et les filtres",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "de",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "Filter zurücksetzen",
+      "after": "Suche und Filter zurücksetzen",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "es-ES",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "Restablecer filtros",
+      "after": "Restablecer búsqueda y filtros",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "it",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "Reimposta filtri",
+      "after": "Reimposta ricerca e filtri",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "ru",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "Сбросить фильтры",
+      "after": "Сбросить поиск и фильтры",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "pl",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "Resetuj filtry",
+      "after": "Resetuj wyszukiwanie i filtry",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "cs",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "Obnovit výchozí filtry",
+      "after": "Obnovit vyhledávání a filtry",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "pt-BR",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.reset_filters",
+      "before": "Redefinir filtros",
+      "after": "Redefinir busca e filtros",
+      "reason": "HS-11-08 search and filter reset; not selection reset."
+    },
+    {
+      "language": "en",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "Select results",
+      "after": "Select current results",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "ko",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "검색 결과 선택",
+      "after": "현재 검색 결과 선택",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "ja",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "検索結果を選択",
+      "after": "現在の検索結果を選択",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "zh-CN",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "选择搜索结果",
+      "after": "选择当前搜索结果",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "zh-TW",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "選取搜尋結果",
+      "after": "選取目前搜尋結果",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "fr",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "Sélectionner les résultats",
+      "after": "Sélectionner les résultats actuels",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "de",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "Suchergebnisse auswählen",
+      "after": "Aktuelle Suchergebnisse auswählen",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "es-ES",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "Seleccionar resultados",
+      "after": "Seleccionar resultados actuales",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "it",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "Seleziona risultati",
+      "after": "Seleziona risultati correnti",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "ru",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "Выбрать результаты",
+      "after": "Выбрать текущие результаты",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "pl",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "Zaznacz wyniki",
+      "after": "Zaznacz bieżące wyniki",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "cs",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "Vybrat výsledky",
+      "after": "Vybrat aktuální výsledky",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "pt-BR",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.select_results",
+      "before": "Selecionar resultados",
+      "after": "Selecionar resultados atuais",
+      "reason": "Bulk action applies to current visible filtered results, not all candidates."
+    },
+    {
+      "language": "en",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "Deselect results",
+      "after": "Deselect current results",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "ko",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "검색 결과 해제",
+      "after": "현재 검색 결과 선택 해제",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "ja",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "検索結果の選択を解除",
+      "after": "現在の検索結果の選択を解除",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "zh-CN",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "取消选择搜索结果",
+      "after": "取消选择当前搜索结果",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "zh-TW",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "取消選取搜尋結果",
+      "after": "取消選取目前搜尋結果",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "fr",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "Désélectionner les résultats",
+      "after": "Désélectionner les résultats actuels",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "de",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "Suchergebnisse abwählen",
+      "after": "Aktuelle Suchergebnisse abwählen",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "es-ES",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "Deseleccionar resultados",
+      "after": "Deseleccionar resultados actuales",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "it",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "Deseleziona risultati",
+      "after": "Deseleziona risultati correnti",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "ru",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "Снять выбор результатов",
+      "after": "Снять выбор текущих результатов",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "pl",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "Odznacz wyniki",
+      "after": "Odznacz bieżące wyniki",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "cs",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "Zrušit výběr výsledků",
+      "after": "Zrušit výběr aktuálních výsledků",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "pt-BR",
+      "catalog": "Alpha/delta",
+      "key": "alpha.skin.deselect_results",
+      "before": "Desmarcar resultados",
+      "after": "Desmarcar resultados atuais",
+      "reason": "Bulk deselection distinct from clear all selections."
+    },
+    {
+      "language": "ko",
+      "catalog": "Alpha/delta",
+      "key": "alpha.loc.observed_languages",
+      "before": "관측된 언어 (최대 128개): ",
+      "after": "확인된 언어 (최대 128개): ",
+      "reason": "Observed in file; not necessarily supported or approved; retain suffix spacing."
+    },
+    {
+      "language": "ja",
+      "catalog": "Alpha/delta",
+      "key": "alpha.loc.observed_languages",
+      "before": "観測された言語 (最大128件): ",
+      "after": "確認された言語（最大128件）: ",
+      "reason": "Natural Japanese observed, not supported languages."
+    },
+    {
+      "language": "it",
+      "catalog": "Alpha/delta",
+      "key": "alpha.loc.diagnostic_result",
+      "before": "Risultato diagnostica traduzione",
+      "after": "Risultato della diagnostica di traduzione",
+      "reason": "Natural Italian; same diagnostic context."
+    }
+  ],
+  "flagged_candidates": [
+    {
+      "language": "ko",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "value": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "현지화",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "검증",
+          "keys": [
+            "common.validate",
+            "diagnostic.category.validation",
+            "label.validate",
+            "status.verification"
+          ],
+          "english": [
+            "Validate",
+            "Validation",
+            "Validate",
+            "Verification"
+          ]
+        },
+        {
+          "text": "작업",
+          "keys": [
+            "diagnostic.category.task",
+            "tab.tasks"
+          ],
+          "english": [
+            "Task",
+            "Tasks"
+          ]
+        },
+        {
+          "text": "오류",
+          "keys": [
+            "display.state.error",
+            "severity.error",
+            "state.localizationstatus.error",
+            "state.resultstatus.error",
+            "status.error",
+            "tab.errors"
+          ],
+          "english": [
+            "Error",
+            "Error",
+            "Error",
+            "Error",
+            "Error",
+            "Errors"
+          ]
+        },
+        {
+          "text": "기본",
+          "keys": [
+            "field.base",
+            "label.basic",
+            "status.basic"
+          ],
+          "english": [
+            "Base",
+            "Basic",
+            "Basic"
+          ]
+        },
+        {
+          "text": "질병",
+          "keys": [
+            "label.disease",
+            "menu.codex.disease"
+          ],
+          "english": [
+            "Disease",
+            "Diseases"
+          ]
+        },
+        {
+          "text": "방어도",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        },
+        {
+          "text": "레코드",
+          "keys": [
+            "label.record",
+            "label.records"
+          ],
+          "english": [
+            "Record",
+            "Records"
+          ]
+        },
+        {
+          "text": "스킬",
+          "keys": [
+            "label.skill",
+            "menu.codex.skill"
+          ],
+          "english": [
+            "Skill",
+            "Skills"
+          ]
+        },
+        {
+          "text": "작업 진행 중",
+          "keys": [
+            "label.task_running",
+            "status.task_busy"
+          ],
+          "english": [
+            "Task running",
+            "Task busy"
+          ]
+        },
+        {
+          "text": "정보",
+          "keys": [
+            "severity.info",
+            "tab.information"
+          ],
+          "english": [
+            "Info",
+            "Information"
+          ]
+        }
+      ],
+      "context_variants": [
+        {
+          "english": "Empty",
+          "keys": [
+            "display.state.empty",
+            "status.empty"
+          ],
+          "localized": [
+            "비어 있음",
+            "빈 결과"
+          ]
+        },
+        {
+          "english": "Partial",
+          "keys": [
+            "display.state.partial",
+            "state.resultstatus.partial",
+            "state.taskstate.partial",
+            "status.partial"
+          ],
+          "localized": [
+            "부분 결과",
+            "부분 결과",
+            "부분 결과",
+            "부분 완료"
+          ]
+        },
+        {
+          "english": "Ready",
+          "keys": [
+            "display.state.ready",
+            "status.ready"
+          ],
+          "localized": [
+            "준비 완료",
+            "조회 완료"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "ja",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "value": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "ローカライズ",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "生データ",
+          "keys": [
+            "common.raw_data",
+            "label.raw",
+            "status.raw"
+          ],
+          "english": [
+            "Raw Data",
+            "Raw",
+            "Raw"
+          ]
+        },
+        {
+          "text": "検証",
+          "keys": [
+            "common.validate",
+            "diagnostic.category.validation",
+            "label.validate",
+            "status.verification"
+          ],
+          "english": [
+            "Validate",
+            "Validation",
+            "Validate",
+            "Verification"
+          ]
+        },
+        {
+          "text": "タスク",
+          "keys": [
+            "diagnostic.category.task",
+            "tab.tasks"
+          ],
+          "english": [
+            "Task",
+            "Tasks"
+          ]
+        },
+        {
+          "text": "エラー",
+          "keys": [
+            "display.state.error",
+            "severity.error",
+            "state.localizationstatus.error",
+            "state.resultstatus.error",
+            "status.error",
+            "tab.errors"
+          ],
+          "english": [
+            "Error",
+            "Error",
+            "Error",
+            "Error",
+            "Error",
+            "Errors"
+          ]
+        },
+        {
+          "text": "基本",
+          "keys": [
+            "field.base",
+            "label.basic",
+            "status.basic"
+          ],
+          "english": [
+            "Base",
+            "Basic",
+            "Basic"
+          ]
+        },
+        {
+          "text": "病気",
+          "keys": [
+            "label.disease",
+            "menu.codex.disease"
+          ],
+          "english": [
+            "Disease",
+            "Diseases"
+          ]
+        },
+        {
+          "text": "メニュー",
+          "keys": [
+            "label.menu.c6075a",
+            "label.menus"
+          ],
+          "english": [
+            "Menu",
+            "Menus"
+          ]
+        },
+        {
+          "text": "防御力",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        },
+        {
+          "text": "レコード",
+          "keys": [
+            "label.record",
+            "label.records"
+          ],
+          "english": [
+            "Record",
+            "Records"
+          ]
+        },
+        {
+          "text": "登録済み関連",
+          "keys": [
+            "label.registered_relation",
+            "tab.registered_relations"
+          ],
+          "english": [
+            "Registered relation",
+            "Registered relations"
+          ]
+        },
+        {
+          "text": "スキル",
+          "keys": [
+            "label.skill",
+            "menu.codex.skill"
+          ],
+          "english": [
+            "Skill",
+            "Skills"
+          ]
+        },
+        {
+          "text": "タスク実行中",
+          "keys": [
+            "label.task_running",
+            "status.task_busy"
+          ],
+          "english": [
+            "Task running",
+            "Task busy"
+          ]
+        },
+        {
+          "text": "情報",
+          "keys": [
+            "severity.info",
+            "tab.information"
+          ],
+          "english": [
+            "Info",
+            "Information"
+          ]
+        }
+      ],
+      "context_variants": [
+        {
+          "english": "Empty",
+          "keys": [
+            "display.state.empty",
+            "status.empty"
+          ],
+          "localized": [
+            "空",
+            "結果なし"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "value": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "本地化",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "原始数据",
+          "keys": [
+            "common.raw_data",
+            "label.raw",
+            "status.raw"
+          ],
+          "english": [
+            "Raw Data",
+            "Raw",
+            "Raw"
+          ]
+        },
+        {
+          "text": "验证",
+          "keys": [
+            "common.validate",
+            "diagnostic.category.validation",
+            "label.validate",
+            "status.verification"
+          ],
+          "english": [
+            "Validate",
+            "Validation",
+            "Validate",
+            "Verification"
+          ]
+        },
+        {
+          "text": "任务",
+          "keys": [
+            "diagnostic.category.task",
+            "tab.tasks"
+          ],
+          "english": [
+            "Task",
+            "Tasks"
+          ]
+        },
+        {
+          "text": "错误",
+          "keys": [
+            "display.state.error",
+            "severity.error",
+            "state.localizationstatus.error",
+            "state.resultstatus.error",
+            "status.error",
+            "tab.errors"
+          ],
+          "english": [
+            "Error",
+            "Error",
+            "Error",
+            "Error",
+            "Error",
+            "Errors"
+          ]
+        },
+        {
+          "text": "疾病",
+          "keys": [
+            "label.disease",
+            "menu.codex.disease"
+          ],
+          "english": [
+            "Disease",
+            "Diseases"
+          ]
+        },
+        {
+          "text": "菜单",
+          "keys": [
+            "label.menu.c6075a",
+            "label.menus"
+          ],
+          "english": [
+            "Menu",
+            "Menus"
+          ]
+        },
+        {
+          "text": "防护",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        },
+        {
+          "text": "记录",
+          "keys": [
+            "label.record",
+            "label.records"
+          ],
+          "english": [
+            "Record",
+            "Records"
+          ]
+        },
+        {
+          "text": "已注册关联",
+          "keys": [
+            "label.registered_relation",
+            "tab.registered_relations"
+          ],
+          "english": [
+            "Registered relation",
+            "Registered relations"
+          ]
+        },
+        {
+          "text": "技能",
+          "keys": [
+            "label.skill",
+            "menu.codex.skill"
+          ],
+          "english": [
+            "Skill",
+            "Skills"
+          ]
+        },
+        {
+          "text": "任务运行中",
+          "keys": [
+            "label.task_running",
+            "status.task_busy"
+          ],
+          "english": [
+            "Task running",
+            "Task busy"
+          ]
+        },
+        {
+          "text": "信息",
+          "keys": [
+            "severity.info",
+            "tab.information"
+          ],
+          "english": [
+            "Info",
+            "Information"
+          ]
+        }
+      ],
+      "context_variants": [
+        {
+          "english": "Empty",
+          "keys": [
+            "display.state.empty",
+            "status.empty"
+          ],
+          "localized": [
+            "空",
+            "无结果"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "zh-TW",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "value": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "新增",
+          "keys": [
+            "action.new",
+            "common.add"
+          ],
+          "english": [
+            "New",
+            "Add"
+          ]
+        },
+        {
+          "text": "在地化",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "原始資料",
+          "keys": [
+            "common.raw_data",
+            "label.raw",
+            "status.raw"
+          ],
+          "english": [
+            "Raw Data",
+            "Raw",
+            "Raw"
+          ]
+        },
+        {
+          "text": "驗證",
+          "keys": [
+            "common.validate",
+            "diagnostic.category.validation",
+            "label.validate",
+            "status.verification"
+          ],
+          "english": [
+            "Validate",
+            "Validation",
+            "Validate",
+            "Verification"
+          ]
+        },
+        {
+          "text": "工作",
+          "keys": [
+            "diagnostic.category.task",
+            "tab.tasks"
+          ],
+          "english": [
+            "Task",
+            "Tasks"
+          ]
+        },
+        {
+          "text": "錯誤",
+          "keys": [
+            "display.state.error",
+            "severity.error",
+            "state.localizationstatus.error",
+            "state.resultstatus.error",
+            "status.error",
+            "tab.errors"
+          ],
+          "english": [
+            "Error",
+            "Error",
+            "Error",
+            "Error",
+            "Error",
+            "Errors"
+          ]
+        },
+        {
+          "text": "疾病",
+          "keys": [
+            "label.disease",
+            "menu.codex.disease"
+          ],
+          "english": [
+            "Disease",
+            "Diseases"
+          ]
+        },
+        {
+          "text": "選單",
+          "keys": [
+            "label.menu.c6075a",
+            "label.menus"
+          ],
+          "english": [
+            "Menu",
+            "Menus"
+          ]
+        },
+        {
+          "text": "防禦",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        },
+        {
+          "text": "記錄",
+          "keys": [
+            "label.record",
+            "label.records"
+          ],
+          "english": [
+            "Record",
+            "Records"
+          ]
+        },
+        {
+          "text": "已登錄關聯",
+          "keys": [
+            "label.registered_relation",
+            "tab.registered_relations"
+          ],
+          "english": [
+            "Registered relation",
+            "Registered relations"
+          ]
+        },
+        {
+          "text": "技能",
+          "keys": [
+            "label.skill",
+            "menu.codex.skill"
+          ],
+          "english": [
+            "Skill",
+            "Skills"
+          ]
+        },
+        {
+          "text": "工作執行中",
+          "keys": [
+            "label.task_running",
+            "status.task_busy"
+          ],
+          "english": [
+            "Task running",
+            "Task busy"
+          ]
+        },
+        {
+          "text": "資訊",
+          "keys": [
+            "severity.info",
+            "tab.information"
+          ],
+          "english": [
+            "Info",
+            "Information"
+          ]
+        }
+      ],
+      "context_variants": [
+        {
+          "english": "Empty",
+          "keys": [
+            "display.state.empty",
+            "status.empty"
+          ],
+          "localized": [
+            "空",
+            "無結果"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "fr",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "common.description",
+          "value": "Description",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "diagnostic.category.source",
+          "value": "Source",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "diagnostic.category.validation",
+          "value": "Validation",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.base",
+          "value": "Base",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.page_value_sha_256_value",
+          "value": "Page {page_number} | SHA-256 {digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.source",
+          "value": "Source",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_occurrence_value_sha_256_value",
+          "value": "{file_ref_path}:{entry_span} | occurrence {entry_occurrence} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_index_value",
+          "value": "{v_mode} | {name} | {ref_data_id} | {ref_source_id} | index {revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.description",
+          "value": "Description",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.exact",
+          "value": "Exact",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.final_validation",
+          "value": "Final / validation",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.horizontal",
+          "value": "Horizontal",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.image",
+          "value": "Image",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.menu.c6075a",
+          "value": "Menu",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.menus",
+          "value": "Menus",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.page_favorite",
+          "value": "Page favorite",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.protection",
+          "value": "Protection",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.source",
+          "value": "Source",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_code_value",
+          "value": "{component_data_id} | {component_record_id} | {info_ref_path}:{obs_line} | code {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "menu.codex",
+          "value": "Codex",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "menu.codex.narration",
+          "value": "Narration",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_pages",
+          "value": "{value_1} | {candidate_status} | {candidate_page_count} pages",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "Localisation",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "Protection",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        },
+        {
+          "text": "Tâche en cours",
+          "keys": [
+            "label.task_running",
+            "status.task_busy"
+          ],
+          "english": [
+            "Task running",
+            "Task busy"
+          ]
+        }
+      ],
+      "context_variants": [
+        {
+          "english": "Export",
+          "keys": [
+            "common.export",
+            "diagnostic.category.export"
+          ],
+          "localized": [
+            "Exporter",
+            "Exportation"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "de",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "common.name",
+          "value": "Name",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "diagnostic.category.export",
+          "value": "Export",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.graph",
+          "value": "Graph",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "hint.min_max",
+          "value": "min max",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.horizontal",
+          "value": "Horizontal",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.name",
+          "value": "Name",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.system",
+          "value": "System",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "value": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "language.status",
+          "value": "Status",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "menu.dungeon",
+          "value": "Dungeons",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "severity.info",
+          "value": "Info",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "Zurück",
+          "keys": [
+            "common.back",
+            "common.previous",
+            "label.back"
+          ],
+          "english": [
+            "Back",
+            "Previous",
+            "Back"
+          ]
+        },
+        {
+          "text": "Lokalisierung",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "Rohdaten",
+          "keys": [
+            "common.raw_data",
+            "label.raw",
+            "status.raw"
+          ],
+          "english": [
+            "Raw Data",
+            "Raw",
+            "Raw"
+          ]
+        },
+        {
+          "text": "Fehler",
+          "keys": [
+            "display.state.error",
+            "severity.error",
+            "state.localizationstatus.error",
+            "state.resultstatus.error",
+            "status.error",
+            "tab.errors"
+          ],
+          "english": [
+            "Error",
+            "Error",
+            "Error",
+            "Error",
+            "Error",
+            "Errors"
+          ]
+        },
+        {
+          "text": "Abwehr",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        }
+      ],
+      "context_variants": [
+        {
+          "english": "Export",
+          "keys": [
+            "common.export",
+            "diagnostic.category.export"
+          ],
+          "localized": [
+            "Exportieren",
+            "Export"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "es-ES",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "common.editable",
+          "value": "Editable",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "display.state.editable",
+          "value": "Editable",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "display.state.error",
+          "value": "Error",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.base",
+          "value": "Base",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_bytes_sha_256_value",
+          "value": "{s_path} | {s_size} bytes | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.editable",
+          "value": "EDITABLE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.horizontal",
+          "value": "Horizontal",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "value": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_bytes",
+          "value": "{source_type_value} | {source_source_id} | {source_path} | {source_size} bytes",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_bytes.6b8f86d9",
+          "value": "{operation_value} {c_path}: {c_before_size} → {c_after_size} bytes",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "menu.curio",
+          "value": "Curios",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "severity.error",
+          "value": "Error",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "state.localizationstatus.error",
+          "value": "Error",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "state.resultstatus.error",
+          "value": "Error",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.error",
+          "value": "Error",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_bytes",
+          "value": "{file_ref_path} | {raw_parse_status} | {raw_byte_count} bytes",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "Localización",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "Protección",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        },
+        {
+          "text": "Información",
+          "keys": [
+            "severity.info",
+            "tab.information"
+          ],
+          "english": [
+            "Info",
+            "Information"
+          ]
+        }
+      ],
+      "context_variants": [
+        {
+          "english": "Export",
+          "keys": [
+            "common.export",
+            "diagnostic.category.export"
+          ],
+          "localized": [
+            "Exportar",
+            "Exportación"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "it",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.base",
+          "value": "Base",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_gen_value_value",
+          "value": "{t_workspace_id} / {t_path} / gen {t_generation} / {t_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_gen_value_value.cc0e294b",
+          "value": "\n{target_path} | {target_workspace_id} | gen {state_generation} | {target_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "hint.min_max",
+          "value": "min max",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.home",
+          "value": "Home",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.menu",
+          "value": "Menu: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.menu.c6075a",
+          "value": "Menu",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.record",
+          "value": "Record",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.record_value_rvalue",
+          "value": "Record: {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.rev_value",
+          "value": " | rev {page_index_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "value": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "menu.home",
+          "value": "Home",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_record_value_rvalue",
+          "value": "{value_1}\n{record_status}\nRecord: {record_comic_id} | r{record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "Localizzazione",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "Convalida",
+          "keys": [
+            "common.validate",
+            "diagnostic.category.validation",
+            "label.validate"
+          ],
+          "english": [
+            "Validate",
+            "Validation",
+            "Validate"
+          ]
+        },
+        {
+          "text": "Attività",
+          "keys": [
+            "diagnostic.category.task",
+            "tab.tasks"
+          ],
+          "english": [
+            "Task",
+            "Tasks"
+          ]
+        },
+        {
+          "text": "Base",
+          "keys": [
+            "field.base",
+            "label.basic",
+            "status.basic"
+          ],
+          "english": [
+            "Base",
+            "Basic",
+            "Basic"
+          ]
+        },
+        {
+          "text": "Menu",
+          "keys": [
+            "label.menu.c6075a",
+            "label.menus"
+          ],
+          "english": [
+            "Menu",
+            "Menus"
+          ]
+        },
+        {
+          "text": "Protezione",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        },
+        {
+          "text": "Record",
+          "keys": [
+            "label.record",
+            "label.records"
+          ],
+          "english": [
+            "Record",
+            "Records"
+          ]
+        },
+        {
+          "text": "Abilità",
+          "keys": [
+            "label.skill",
+            "menu.codex.skill"
+          ],
+          "english": [
+            "Skill",
+            "Skills"
+          ]
+        },
+        {
+          "text": "Informazioni",
+          "keys": [
+            "severity.info",
+            "tab.information"
+          ],
+          "english": [
+            "Info",
+            "Information"
+          ]
+        }
+      ],
+      "context_variants": [
+        {
+          "english": "Export",
+          "keys": [
+            "common.export",
+            "diagnostic.category.export"
+          ],
+          "localized": [
+            "Esporta",
+            "Esportazione"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "ru",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "value": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "Назад",
+          "keys": [
+            "common.back",
+            "common.previous",
+            "label.back"
+          ],
+          "english": [
+            "Back",
+            "Previous",
+            "Back"
+          ]
+        },
+        {
+          "text": "Локализация",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "Исходные данные",
+          "keys": [
+            "common.raw_data",
+            "label.raw",
+            "status.raw"
+          ],
+          "english": [
+            "Raw Data",
+            "Raw",
+            "Raw"
+          ]
+        },
+        {
+          "text": "Меню",
+          "keys": [
+            "label.menu.c6075a",
+            "label.menus"
+          ],
+          "english": [
+            "Menu",
+            "Menus"
+          ]
+        },
+        {
+          "text": "Защита",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        },
+        {
+          "text": "Задача выполняется",
+          "keys": [
+            "label.task_running",
+            "status.task_busy"
+          ],
+          "english": [
+            "Task running",
+            "Task busy"
+          ]
+        },
+        {
+          "text": "Информация",
+          "keys": [
+            "severity.info",
+            "tab.information"
+          ],
+          "english": [
+            "Info",
+            "Information"
+          ]
+        }
+      ],
+      "context_variants": []
+    },
+    {
+      "language": "pl",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.menu",
+          "value": "Menu: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.menu.c6075a",
+          "value": "Menu",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.system",
+          "value": "System",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "value": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "Lokalizacja",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "Menu",
+          "keys": [
+            "label.menu.c6075a",
+            "label.menus"
+          ],
+          "english": [
+            "Menu",
+            "Menus"
+          ]
+        },
+        {
+          "text": "Ochrona",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        },
+        {
+          "text": "Zadanie w toku",
+          "keys": [
+            "label.task_running",
+            "status.task_busy"
+          ],
+          "english": [
+            "Task running",
+            "Task busy"
+          ]
+        }
+      ],
+      "context_variants": [
+        {
+          "english": "Export",
+          "keys": [
+            "common.export",
+            "diagnostic.category.export"
+          ],
+          "localized": [
+            "Eksportuj",
+            "Eksport"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "cs",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "diagnostic.category.export",
+          "value": "Export",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_index_value",
+          "value": "{v_mode} | {name} | {ref_data_id} | {ref_source_id} | index {revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "value": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "Lokalizace",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "Ochrana",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        },
+        {
+          "text": "Informace",
+          "keys": [
+            "severity.info",
+            "tab.information"
+          ],
+          "english": [
+            "Info",
+            "Information"
+          ]
+        }
+      ],
+      "context_variants": [
+        {
+          "english": "Export",
+          "keys": [
+            "common.export",
+            "diagnostic.category.export"
+          ],
+          "localized": [
+            "Exportovat",
+            "Export"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "identical_english": [
+        {
+          "key": "brand.dd_viewer",
+          "value": "DD Viewer",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.base",
+          "value": "Base",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_bytes_sha_256_value",
+          "value": "{s_path} | {s_size} bytes | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_rvalue",
+          "value": "{draft_name} | {record_build_id} | r{record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_sha_256_value",
+          "value": "{file_ref_path}:{row_span} | SHA-256 {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "field.value_value_value_value_rvalue",
+          "value": "{ref_data_id} | {source_value} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.english",
+          "value": "English",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.export_block",
+          "value": "EXPORT_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.horizontal",
+          "value": "Horizontal",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id",
+          "value": "ID",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.id_index_value",
+          "value": "id_index: {item_id_index}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.menu",
+          "value": "Menu: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.menu.c6075a",
+          "value": "Menu",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.menus",
+          "value": "Menus",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.save_block",
+          "value": "SAVE_BLOCK: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.sha_256",
+          "value": "\nSHA-256: ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.truncated",
+          "value": "TRUNCATED\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "value": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_sha_256_value",
+          "value": "{f_path}\nSHA-256: {fingerprint_digest}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_rvalue",
+          "value": "  {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_bytes",
+          "value": "{source_type_value} | {source_source_id} | {source_path} | {source_size} bytes",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_bytes.6b8f86d9",
+          "value": "{operation_value} {c_path}: {c_before_size} → {c_after_size} bytes",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue",
+          "value": "{r_entity_type} | {r_data_id} | {r_source_id} | {r_record_id} | r{r_record_revision}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "label.value_value_value_value_rvalue.2dc8a8d4",
+          "value": "{ref_entity_type} | {ref_data_id} | {ref_source_id} | {ref_record_id} | r{ref_record_revision}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "value": " | STALE",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.truncated",
+          "value": " | TRUNCATED",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.unknown",
+          "value": "UNKNOWN / ",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "value": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_bytes",
+          "value": "{file_ref_path} | {raw_parse_status} | {raw_byte_count} bytes",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_rvalue_value",
+          "value": "{d_name} | {hero_ref_data_id} | {record_build_id} | r{record_revision} | {d_dependency_status}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "status.value_value_value_value_sha_256_value_value",
+          "value": "{evidence_type_value} | {verification_value} | {file_ref_path}:{evidence_span} | SHA-256 {fingerprint_digest} | {value_1}",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        },
+        {
+          "key": "tab.logs",
+          "value": "Logs",
+          "status": "BORROWING_RAW_TEMPLATE_OR_REVIEW_REQUIRED"
+        }
+      ],
+      "collisions": [
+        {
+          "text": "Localização",
+          "keys": [
+            "common.localization",
+            "diagnostic.category.loc",
+            "label.localization",
+            "status.localization"
+          ],
+          "english": [
+            "Localization",
+            "Loc",
+            "Localization",
+            "Localization"
+          ]
+        },
+        {
+          "text": "Dados brutos",
+          "keys": [
+            "common.raw_data",
+            "label.raw",
+            "status.raw"
+          ],
+          "english": [
+            "Raw Data",
+            "Raw",
+            "Raw"
+          ]
+        },
+        {
+          "text": "Proteção",
+          "keys": [
+            "label.protection",
+            "stat.protection"
+          ],
+          "english": [
+            "Protection",
+            "PROT"
+          ]
+        }
+      ],
+      "context_variants": [
+        {
+          "english": "Export",
+          "keys": [
+            "common.export",
+            "diagnostic.category.export"
+          ],
+          "localized": [
+            "Exportar",
+            "Exportação"
+          ]
+        }
+      ]
+    }
+  ],
+  "custom_korean_comparison": {
+    "compared_after_commit": "6d40cfd9526359bd94f8003991b7bc56e934e9ac",
+    "standard_blob": "e754bc6068cc2d13b061aafffa731c657f8be506",
+    "custom_blob": "043a3a020a9b9b5b6341e25d35e27918acd659ff",
+    "custom_unchanged": true,
+    "base": {
+      "same": 1145,
+      "different": 44,
+      "differences": [
+        {
+          "key": "action.import_selected_workspace",
+          "standard": "선택 항목 → 작업 공간으로 가져오기",
+          "custom": "선택 항목 → Workspace로 가져오기",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "action.reset_base",
+          "standard": "기본 구성으로 복원",
+          "custom": "기본값 복원",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "action.workspace_copy",
+          "standard": "작업 공간으로 복사",
+          "custom": "Workspace 복사",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "common.workspace",
+          "standard": "작업 공간",
+          "custom": "Workspace",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "common.workspace_copy",
+          "standard": "작업 공간 복사본",
+          "custom": "Workspace Copy",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "diagnostic.category.workspace",
+          "standard": "작업 공간",
+          "custom": "Workspace",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "display.state.cancel_requested",
+          "standard": "취소 요청됨",
+          "custom": "취소 요청",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "hint.global_search",
+          "standard": "통합 검색",
+          "custom": "통합검색",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "hint.global_search_pending",
+          "standard": "통합 검색 — 대기",
+          "custom": "통합검색 — 대기",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "hint.target_workspace_draft",
+          "standard": "대상 작업 공간 초안",
+          "custom": "대상 Workspace 초안",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.buffs_unknown",
+          "standard": "강화 효과 (알 수 없음)",
+          "custom": "버프 (알 수 없음)",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.cancel_requested",
+          "standard": "취소 요청됨",
+          "custom": "취소 요청",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "label.debuff",
+          "standard": "약화 효과",
+          "custom": "디버프",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.debuffs_unknown",
+          "standard": "약화 효과 (알 수 없음)",
+          "custom": "디버프 (알 수 없음)",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.import_registered_file_isolated_workspace",
+          "standard": "등록된 파일 가져오기 — 격리된 작업 공간",
+          "custom": "등록된 파일 가져오기 — 격리된 Workspace",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.original_read_only_workspace_overlay_unavailable",
+          "standard": "원본 읽기 전용 · 작업 공간 오버레이 사용 불가",
+          "custom": "원본 읽기 전용 · Workspace 오버레이 사용 불가",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.original_read_only_workspace_user_changes_unavailable",
+          "standard": "원본 읽기 전용 · 작업 공간 사용자 변경사항 사용 불가",
+          "custom": "원본 읽기 전용 · Workspace 사용자 변경사항 사용 불가",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.previous_exact_reference_not_found_on_first_page",
+          "standard": "이전과 동일한 레코드 참조를 첫 페이지에서 찾지 못함",
+          "custom": "이전 정확한 참조를 첫 페이지에서 찾지 못함",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "label.raw_crit",
+          "standard": "원본 치명타 확률",
+          "custom": "원본 치명타",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "label.static_hero_viewer_build_common_detail_and_isolated_workspace_copy_oth",
+          "standard": "정적 영웅 뷰어 / 구성, 공통 상세 및 격리된 작업 공간 복사. 기타 대상은 대기 중.",
+          "custom": "정적 영웅 뷰어 / 구성, 공통 상세 및 격리된 Workspace 복사. 기타 대상은 대기 중.",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.steam_workshop_mods",
+          "standard": "Steam 창작마당 모드",
+          "custom": "Steam Workshop Mods",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.unsaved_workspace_drafts",
+          "standard": "미저장 작업 공간 초안",
+          "custom": "미저장 Workspace 초안",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.view_workspace_result",
+          "standard": "작업 공간 결과 보기",
+          "custom": "Workspace 결과 보기",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.volatile_sample_only_no_real_workspace_registration_or_save_lost_on_ex",
+          "standard": "임시 샘플만 · 실제 작업 공간 등록 또는 저장 없음 · 종료 시 소실",
+          "custom": "임시 샘플만 · 실제 Workspace 등록 또는 저장 없음 · 종료 시 소실",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.workspace_not_run_read_only",
+          "standard": "작업 공간: NOT_RUN | 읽기 전용",
+          "custom": "Workspace: NOT_RUN | 읽기 전용",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.workspace_task",
+          "standard": "작업 공간 작업",
+          "custom": "Workspace 작업",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.workspace_value_revision_value_draft_value",
+          "standard": "작업 공간 {state_workspace_id} | 리비전 {base} | 초안 {state_generation}\n",
+          "custom": "Workspace {state_workspace_id} | 리비전 {base} | 초안 {state_generation}\n",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.workspace_value_value_value",
+          "standard": "작업 공간 {t_workspace_id} | {t_path} | {t_reason}",
+          "custom": "Workspace {t_workspace_id} | {t_path} | {t_reason}",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.codex.affliction",
+          "standard": "영웅의 기상 / 붕괴",
+          "custom": "영웅의 기상 / 절망",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.codex.buff",
+          "standard": "강화 / 약화 효과",
+          "custom": "버프 / 디버프",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.codex.media",
+          "standard": "음성 / 영상",
+          "custom": "사운드 / 영상",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.codex.narration",
+          "standard": "내레이션",
+          "custom": "나레이션",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.data.steam",
+          "standard": "Steam 창작마당 모드",
+          "custom": "Steam Workshop Mods",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.data.workspace",
+          "standard": "작업 공간 복사본",
+          "custom": "Workspace Copy",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.design.effects_effect_finder",
+          "standard": "효과 / 효과 검색기",
+          "custom": "효과 / 효과검색기",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.design.reports",
+          "standard": "보고서",
+          "custom": "리포트",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.hamlet.list",
+          "standard": "마을 개요",
+          "custom": "마을 모습",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.tools.document_export",
+          "standard": "문서 내보내기",
+          "custom": "내보내기",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "resistance.debuff",
+          "standard": "약화 저항력",
+          "custom": "디버프 저항력",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "state.taskstate.cancel_requested",
+          "standard": "취소 요청됨",
+          "custom": "취소 요청",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "status.application_value_game_version_unknown_value_mod_workspace_completion_",
+          "standard": "프로그램 {self_version} · 게임 버전 알 수 없음\n{source}\n모드/작업 공간 완료 수 알 수 없음",
+          "custom": "프로그램 {self_version} · 게임 버전 알 수 없음\n{source}\n모드/Workspace 완료 수 알 수 없음",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "status.hero_settings_unavailable_result_retained_workspace_draft_list_is_avai",
+          "standard": "영웅 설정 사용 불가. 결과 유지됨. 작업 공간 초안 목록 사용 가능.",
+          "custom": "영웅 설정 사용 불가. 결과 유지됨. Workspace 초안 목록 사용 가능.",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "status.idle",
+          "standard": "유휴 상태",
+          "custom": "대기",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "status.workspace_internal_edit_viewer_domain_viewer_unavailable_original_and_",
+          "standard": "작업 공간 내부 편집 뷰어 · 전용 뷰어 사용 불가 · 원본 및 실제 저장 차단",
+          "custom": "Workspace 내부 편집 뷰어 · 전용 뷰어 사용 불가 · 원본 및 실제 저장 차단",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        }
+      ]
+    },
+    "delta": {
+      "same": 14,
+      "different": 6,
+      "differences": [
+        {
+          "key": "alpha.skin.inventory_notice",
+          "standard": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
+          "custom": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "alpha.skin.select_and_scan",
+          "standard": "영웅 선택 후 탐색",
+          "custom": "영웅 선택 및 탐색",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "alpha.skin.reset_filters",
+          "standard": "검색·필터 초기화",
+          "custom": "조건 초기화",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "alpha.skin.select_results",
+          "standard": "현재 검색 결과 선택",
+          "custom": "검색 결과 선택",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "alpha.skin.deselect_results",
+          "standard": "현재 검색 결과 선택 해제",
+          "custom": "검색 결과 해제",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "alpha.loc.observed_languages",
+          "standard": "확인된 언어 (최대 128개): ",
+          "custom": "관측된 언어 (최대 128개): ",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        }
+      ]
+    },
+    "decision": "Comparison only. No synchronization, no custom correction, no implication that every difference is an error."
+  },
+  "acceptance": "PARTIAL_REVIEW_NATIVE_UI_AND_FULL_INDIVIDUAL_SEMANTICS_OPEN",
+  "post_review_binding": {
+    "code_commit": "0f5debf369db8985ba22e2f8a4a828ac27ee73c0",
+    "prior_open_rows": 92,
+    "counts": {
+      "DISPLAY_KEY_BOUND": 69,
+      "PARTIAL_CONTEXT_OPEN": 16,
+      "RAW_EVIDENCE_PRESERVED": 7
+    },
+    "delta_keys_per_language": 94,
+    "new_keys_after_initial_20": 74,
+    "new_custom_values": "Draft only for newly introduced keys; original 1189 custom values and original 20 custom delta values unchanged.",
+    "scope_limit": "The 92-row historical residual list is not exhaustive of the product. Raw evidence remains separate from display labels; mixed producer messages and child panel strings require further context review.",
+    "rows": [
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+        "original_line": 86,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.raw_mean_dmg"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+        "original_line": 100,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Source enum presentation remains raw; sort and filter headings use keys."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+        "original_line": 259,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Composed count/revision line retains raw rev marker."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 76,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.basic"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 300,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.viewer.effect_buff_read_only"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 537,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.viewer.effect_buff_references"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 541,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.viewer.effect_ref"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 545,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.viewer.buff_ref"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 581,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Tooltip consumes mixed evidence and unkeyed report headings; review producer, not escaped markup."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 59,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "field.save_blocked_a06"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 96,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "setTabText"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 119,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "data_id"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 309,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "Raw UNKNOWN sentinel; preserve its evidence meaning."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 361,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Main notice and unapplied selection keyed; message producer still includes literal reasons."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 411,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Tooltip consumes mixed upgrade evidence/report headings."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 412,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Same producer as line 411."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 413,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Same producer as line 411."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 414,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Same producer as line 411."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 470,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "RecordRef entity/source/data/record identifiers."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 501,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "List copies selected skill label; existing items need context-safe language refresh."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 625,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "state.resultstatus."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 736,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "field.value_value_level_value"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 743,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "List copies selected skill label; verify refresh and selection retention."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+        "original_line": 67,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "category"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+        "original_line": 109,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "related_class"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+        "original_line": 381,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "Raw evidence category, ID, classification."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+        "original_line": 458,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "User-provided draft name, kind code and endpoint identifiers."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+        "original_line": 670,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "File key, evidence status and category."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 90,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_registered_sources"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 109,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.sort_hero"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 111,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.ascending"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 112,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.descending"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 114,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_scanned_sources"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 116,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_classifications"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 122,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_selections"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 124,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_issues"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 145,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_details"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 161,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_original_preview"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 163,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_palette"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 166,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_resource_conflicts"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 180,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_merge_review"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 182,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_fx_providers"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 185,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_merge_plan"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 195,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.new_volatile_configuration"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 208,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_configuration"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 242,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.request_reason"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 265,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_pack_preparation"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 386,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Known keys resolve, literal message producers remain; review lifecycle reasons."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 425,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.loading_inventory"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 498,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.partial_hero_coverage"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 530,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.scan_summary"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 537,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_scanned_sources"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 541,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.id_unavailable"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 572,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "Candidate folder, slot, source IDs, compatibility/issue codes preserved."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 588,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.selection_counts"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 856,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.pack_hero_row"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 860,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Default/summary keyed; explicit lifecycle message arguments remain."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 947,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.claim_rejected"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 955,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.review_updated"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 980,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "Claim hero ID, scope, file paths and source ID; UNKNOWN sentinel preserved."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1046,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Known keys resolve; literal preview reason producers remain."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1055,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.select_original_asset"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1092,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Known keys resolve; literal preview fallback remains."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1105,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.png_decode_rejected"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1120,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.preview_status"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1163,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.config_dirty_summary"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1164,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "self.config_confirm.setToolTip(self.config_dirty_label.text())"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1220,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.new_volatile_configuration"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1222,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.config_row"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1224,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.attach_workspace"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+        "original_line": 105,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.hero_settings_background_comic"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+        "original_line": 108,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "hint.hero_name_or_id"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+        "original_line": 132,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Status reason producer includes literal reasons; review context."
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 212,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label_type: menu.data.base/local/steam/custom"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 494,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "state.taskstate."
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 573,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.menu"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 589,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "self.shell.ui(data.message_key)"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 606,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Raw preview status and reasons are evidence; classify reasons individually before localizing display."
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 636,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.common.page_total"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 645,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "self.shell.ui(history_result.errors[0].message_key)"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 659,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "self.shell.ui(result.errors[0].message_key)"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/workspace_page.py",
+        "original_line": 65,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.volatile_sample_only"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/workspace_page.py",
+        "original_line": 67,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "hint.change_sample_string"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/workspace_page.py",
+        "original_line": 96,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.current_sample_value"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 41,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "tab.information"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 49,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "translate: label.all_levels"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 88,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "state.taskstate."
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 89,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "self.shell.ui(key)"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 92,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.diagnostics.localization_files"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 128,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "status.dd_viewer_value_game_version_unknown_diagnostics_are_session_memory_on"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 137,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.diagnostics.occurrences"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 143,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "state.taskstate."
+      }
+    ]
+  }
+}
