@@ -1,0 +1,915 @@
+{
+  "document": "V3-DETAIL-ENTRY-EVIDENCE-DELTA_v0.1",
+  "date": "2026-12-09 KST",
+  "owner": "SDD-V3-PLAN-001",
+  "status": "NEW_V1_CI_EVIDENCE_RECORDED / BOUNDED_COM_NAV_STATIC_REVIEW_COMPLETE / FULL_TASKS_NO_GO / LIMITED_CANDIDATES_NOT_AUTHORIZED",
+  "prior": {
+    "status": "PREREQUISITE_REFERENCE_REVIEW_COMPLETE_IN_SCOPE / PHYSICAL_CONTRACT_CANDIDATES_RECONCILED / LOGICAL_PLAN_CLOSED_WITH_RETAINED_GATES / FULL_TASKS_NO_GO",
+    "unchanged_baseline": {
+      "reqs": 265,
+      "ac": 365,
+      "tv": 141,
+      "unique": 771,
+      "refs": 433,
+      "original_counts": {
+        "V1_V2_REFERENCE_PIN_NOT_EQUIVALENT": 288,
+        "V2_REGISTER_ROW_PRESENT_NOT_EQUIVALENT": 95,
+        "UNRESOLVED_EXACT_SOURCE_OR_GROUP": 32,
+        "HISTORICAL_NOT_EQUIVALENT": 18
+      },
+      "group_counts": {
+        "AC-G06": 6,
+        "AC-G07": 4,
+        "AC-G13": 2,
+        "AC-G15": 20
+      },
+      "group_review": 32,
+      "physical_domain_contracts": 13,
+      "covered_req": 265,
+      "crosswalk_rows": 55,
+      "existing_registered_ref_occurrences": 97,
+      "actual_capability_pass": 0,
+      "new_formal_ids": 0,
+      "new_edges": 0,
+      "product_tests": 0,
+      "verified_new_implementation": 0
+    }
+  },
+  "pins": [
+    {
+      "path": "docs/architecture/V3-DETAIL-TRACE-001_v0.1.json",
+      "commit": "1b6439409712471a11fcfb8cf6e388023111a4ca",
+      "blob": "454a262b9f62cf25f54127c93b6bae53a342295a"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-04-05_V3_COM_Review_Revision.json",
+      "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+      "blob": "713fb66ca769c06855520737449ed34760ed3380"
+    },
+    {
+      "path": "docs/architecture/INV-FIX-06-12_V3_NAV_Review_Revision.json",
+      "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+      "blob": "6c4dc8f97c174ee102b3121290877dd054b95137"
+    },
+    {
+      "path": "docs/architecture/V3-DETAIL-PHYSICAL-RECONCILIATION-AND-ENTRY-GATE_v0.1.json",
+      "commit": "410ee8153b05e511c153ed4f266eda35da7f1300",
+      "blob": "8e66edf9b3339f8f36d72a54df76723e8e6a1472"
+    },
+    {
+      "path": "docs/architecture/V2-DETAIL-PLAN-TASKS-ENTRY-GATE_v0.1.json",
+      "commit": "95dfad72ec7751d1f52a3bc6579ed1063082b126",
+      "blob": "3efb1b382eecb62742ca145c61c3db0e4e74f2ec"
+    }
+  ],
+  "notion_sources": {
+    "v1": "42ec68f5-db4c-81b3-9cff-e0071550cd8b",
+    "v2": "42fc68f5-db4c-814a-a60a-d247386e85f1",
+    "v3": "42ec68f5-db4c-815f-98c8-d7e0d23a7691",
+    "tech": "42dc68f5-db4c-81e4-b008-f6ab8e5740d7",
+    "master": "42ec68f5-db4c-8153-9054-f0075a3a7709"
+  },
+  "delta": {
+    "main": {
+      "sha": "9a57fcb09c2f3ed4686e4385de9d118d2732d7da",
+      "comparison": "identical to previous reviewed pin, zero ahead/behind"
+    },
+    "pr": {
+      "number": 59,
+      "head": "737692d05d8d16041ae64d53293a2d44f0c4df22",
+      "base": "9a57fcb09c2f3ed4686e4385de9d118d2732d7da",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "ci_run": 48089393375,
+      "ci_number": 92,
+      "job": 147558553876,
+      "ci": "SUCCESS",
+      "checkout": "dc88fd4 Merge 737692d05d8d16041ae64d53293a2d44f0c4df22 into 9a57fcb09c2f3ed4686e4385de9d118d2732d7da",
+      "tests": 340,
+      "seconds": 26.2,
+      "previous_noted_ci": 337,
+      "delta": 3,
+      "steps": "dependency/import, compile, tests, Qt smoke, wheel build and installed wheel SUCCESS",
+      "limit": "Aggregate CI log at PR merge ref, no individual test run output or main merge, V1 T05-05 partial; not V3 product acceptance"
+    },
+    "v2": "No change; 10/10 logical closed, full Tasks NO-GO, limited candidates not authorized",
+    "tech": "No new published evidence; automation latest_result null; retain A01~06 and 7 risks/RIGHTS"
+  },
+  "checks": {
+    "req": 9,
+    "unique_ac": 11,
+    "unique_domain_tv": 3,
+    "test_files": 5,
+    "unchanged_in_pr": 5,
+    "new_product_tests": 0,
+    "new_formal_ids": 0,
+    "new_edges": 0,
+    "actual_v3_entry_authorized": 0
+  },
+  "test_source_pins": [
+    {
+      "path": "tests/unit/test_common_contracts.py",
+      "main_blob": "1326bd1707b37f352658551d2e8da7275000d234",
+      "pr_blob": "1326bd1707b37f352658551d2e8da7275000d234",
+      "same_blob": true,
+      "functions": [
+        "test_exact_ref_requires_id_and_type",
+        "test_source_and_record_keys_keep_context",
+        "test_ambiguous_never_selects_winner",
+        "test_file_status_distinguishes_unknown_and_missing",
+        "test_exact_file_rejects_noncanonical_path",
+        "test_fingerprint_is_evidence_not_identity",
+        "test_evidence_requires_exact_source_span_and_defensive_copy",
+        "test_legacy_relation_rejects_empty_evidence_and_target",
+        "test_query_filter_omitted_is_not_explicit_empty",
+        "test_page_revision_and_cursor_scope",
+        "test_result_empty_zero_null_error_and_partial",
+        "test_record_projection_copies_raw_parsed_changes_separately",
+        "test_revision_and_task_generation_are_independent",
+        "test_diagnostic_and_preview_defensive_values_and_no_authority",
+        "test_legacy_discovery_does_not_register_save_scope"
+      ]
+    },
+    {
+      "path": "tests/unit/test_navigation_foundation.py",
+      "main_blob": "d5dad216afcf5df9cb8fb1e28ed767941d0ba65b",
+      "pr_blob": "d5dad216afcf5df9cb8fb1e28ed767941d0ba65b",
+      "same_blob": true,
+      "functions": [
+        "test_registry_order_count_and_v1_boundary",
+        "test_navigation_preserves_context_for_pending_and_unknown",
+        "test_sidebar_pin_hover_manual_auto_independence"
+      ]
+    },
+    {
+      "path": "tests/unit/test_t03_return_context.py",
+      "main_blob": "3e5af4b595d494c05350782738e5d03b477c1295",
+      "pr_blob": "3e5af4b595d494c05350782738e5d03b477c1295",
+      "same_blob": true,
+      "functions": [
+        "test_navigation_context_and_unavailable_history_skip"
+      ]
+    },
+    {
+      "path": "tests/unit/test_workspace_approval.py",
+      "main_blob": "35f034699b7ab7e8bf548df95d139e17313d310a",
+      "pr_blob": "35f034699b7ab7e8bf548df95d139e17313d310a",
+      "same_blob": true,
+      "functions": [
+        "test_preview_nonmutating_approval_exact_and_consumed_once",
+        "test_caller_cannot_self_authorize",
+        "test_approval_rechecks_current_context_and_dependency",
+        "test_rejected_confirmation_cannot_retry_and_preview_replacement_invalidates",
+        "test_confirmation_reentry_and_cross_thread_guard",
+        "test_undo_invalidates_pending_preview_and_uses_fresh_operation"
+      ]
+    },
+    {
+      "path": "tests/integration/test_workspace_service_ui_foundation.py",
+      "main_blob": "00003d4298eeb9b5ee61264100c3358af8260891",
+      "pr_blob": "00003d4298eeb9b5ee61264100c3358af8260891",
+      "same_blob": true,
+      "functions": [
+        "test_approval_lineage_and_blocked_commit",
+        "test_undo_redo_and_stale_report",
+        "test_recovery_tick_and_no_registry",
+        "test_qt_display_isolated"
+      ]
+    }
+  ],
+  "limited_review": [
+    {
+      "req": "V3-COM-01",
+      "title": "공통 데이터 구조",
+      "priority": "P0",
+      "source": {
+        "file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+        "blob": "713fb66ca769c06855520737449ed34760ed3380",
+        "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+        "pointer": "/requirements/0"
+      },
+      "ac": [
+        {
+          "id": "V3-COM-AC01",
+          "review_revision": "R001-REVIEW",
+          "condition": "동일 Data ID의 서로 다른 출처, 원문, Revision과 미인식 필드를 분리 보존하며 누락값을 추정으로 채우지 않는다.",
+          "verification_contract": {
+            "input": "동일 Data ID/서로 다른 Source 2개 및 미인식 필드가 있는 레코드 입력",
+            "expected": "RecordRef별 원문·정규화·가상값·변경값과 10개 논리 구성요소의 관계를 추적; 누락을 0으로 만들지 않음",
+            "parent_tv_review_refs": [
+              "P1-TV-SOURCE"
+            ],
+            "legacy_ac_refs": [
+              "COM-AC01",
+              "COM-AC05",
+              "COM-AC12"
+            ],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS"
+          }
+        }
+      ],
+      "tv_refs": [
+        "P1-TV-SOURCE"
+      ],
+      "parent_gate_refs": [
+        "P1-TV-SOURCE"
+      ],
+      "existing_test_refs": [
+        {
+          "path": "tests/unit/test_common_contracts.py",
+          "blob": "1326bd1707b37f352658551d2e8da7275000d234",
+          "functions": [
+            "test_exact_ref_requires_id_and_type",
+            "test_source_and_record_keys_keep_context",
+            "test_record_projection_copies_raw_parsed_changes_separately",
+            "test_evidence_requires_exact_source_span_and_defensive_copy"
+          ]
+        }
+      ],
+      "reuse_candidate": "동일 Data ID의 Source/RecordKey 분리와 raw/parsed/user_changes 불변 계약만 재사용 후보",
+      "unresolved": "가상 분석값 독립, 10개 논리 구성요소 연결 및 실제 V2 corpus 미검증",
+      "proposed_negative_fixture": "서로 다른 Source의 동일 ID 두 개+미인식 필드+가상값: 누락≠0, 정확 출처/Revision, 기존 원문 불변",
+      "decision": "STATIC_REUSE_EVIDENCE_PARTIAL / LIMITED_CANDIDATE_NOT_AUTHORIZED",
+      "individual_test_run_evidence": "CI #92 aggregate only; no per-case result accepted",
+      "v3_product_execution": "NOT_RUN"
+    },
+    {
+      "req": "V3-COM-02",
+      "title": "분석 대상 및 범위",
+      "priority": "P0",
+      "source": {
+        "file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+        "blob": "713fb66ca769c06855520737449ed34760ed3380",
+        "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+        "pointer": "/requirements/1"
+      },
+      "ac": [
+        {
+          "id": "V3-COM-AC02",
+          "review_revision": "R001-REVIEW",
+          "condition": "단일·복수 대상, 활성 프로필, 전체, Workspace 및 가상 범위를 선택하고 선택 범위와 제외 대상을 표시한다.",
+          "verification_contract": {
+            "input": "다중 모드, 빈 선택, 필터 미지정, 실패 출처를 각각 입력",
+            "expected": "선택/제외/오류 범위 및 Revision 유지, 빈 선택을 전체로 해석하지 않음",
+            "parent_tv_review_refs": [
+              "P1-TV-SEARCH",
+              "P1-TV-SOURCE"
+            ],
+            "legacy_ac_refs": [
+              "COM-AC02",
+              "COM-AC03"
+            ],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS"
+          }
+        }
+      ],
+      "tv_refs": [
+        "P1-TV-SEARCH",
+        "P1-TV-SOURCE"
+      ],
+      "parent_gate_refs": [
+        "P1-TV-SEARCH",
+        "P1-TV-SOURCE"
+      ],
+      "existing_test_refs": [
+        {
+          "path": "tests/unit/test_common_contracts.py",
+          "blob": "1326bd1707b37f352658551d2e8da7275000d234",
+          "functions": [
+            "test_query_filter_omitted_is_not_explicit_empty",
+            "test_page_revision_and_cursor_scope"
+          ]
+        }
+      ],
+      "reuse_candidate": "Query.source_filter None과 () 및 cursor revision/scope 구분",
+      "unresolved": "실제 다중 모드/프로필/Workspace/가상 선택 및 오류 범위 미검증",
+      "proposed_negative_fixture": "미지정/빈 선택/다중 선택/실패 출처 입력: 전체로 승격 금지, 범위와 실패 분리",
+      "decision": "STATIC_REUSE_EVIDENCE_PARTIAL / LIMITED_CANDIDATE_NOT_AUTHORIZED",
+      "individual_test_run_evidence": "CI #92 aggregate only; no per-case result accepted",
+      "v3_product_execution": "NOT_RUN"
+    },
+    {
+      "req": "V3-COM-04",
+      "title": "분석 수준 및 신뢰성",
+      "priority": "P0",
+      "source": {
+        "file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+        "blob": "713fb66ca769c06855520737449ed34760ed3380",
+        "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+        "pointer": "/requirements/3"
+      },
+      "ac": [
+        {
+          "id": "V3-COM-AC04",
+          "review_revision": "R001-REVIEW",
+          "condition": "L1~L5 분석 수준과 검증 상태를 독립 표시하고 추정·미확인·부분 결과를 확인된 게임 동작으로 표시하지 않는다.",
+          "verification_contract": {
+            "input": "COM-04: L1~L5 및 별도 검증 상태를 가진 결과; COM-07: 출처/규칙 변경 및 근거 누락",
+            "expected": "04: 수준과 검증 상태 독립 및 L5 실제 게임 일치 과장 금지; 07: 근거/조건/Revision/제한 표시, 변경 시 stale 및 기존 증거 보존",
+            "parent_tv_review_refs": [
+              "P1-TV-GAME",
+              "P1-TV-SOURCE",
+              "P1-TV-LOG"
+            ],
+            "legacy_ac_refs": [
+              "COM-AC07",
+              "COM-AC12"
+            ],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS"
+          }
+        }
+      ],
+      "tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "parent_gate_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE",
+        "P1-TV-LOG"
+      ],
+      "existing_test_refs": [
+        {
+          "path": "tests/unit/test_common_contracts.py",
+          "blob": "1326bd1707b37f352658551d2e8da7275000d234",
+          "functions": [
+            "test_result_empty_zero_null_error_and_partial"
+          ]
+        }
+      ],
+      "reuse_candidate": "ResultStatus와 Verification 독립 필드, OK의 기본 UNKNOWN",
+      "unresolved": "L1~L5와 실제 게임 일치/추정 표시는 미구현 확인 필요",
+      "proposed_negative_fixture": "L1~L5와 검증 상태 조합에서 L5/UNKNOWN을 게임 PASS로 표현하지 않음",
+      "decision": "STATIC_REUSE_EVIDENCE_PARTIAL / LIMITED_CANDIDATE_NOT_AUTHORIZED",
+      "individual_test_run_evidence": "CI #92 aggregate only; no per-case result accepted",
+      "v3_product_execution": "NOT_RUN"
+    },
+    {
+      "req": "V3-COM-07",
+      "title": "분석 근거 및 검증 상태",
+      "priority": "P0",
+      "source": {
+        "file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+        "blob": "713fb66ca769c06855520737449ed34760ed3380",
+        "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+        "pointer": "/requirements/6"
+      },
+      "ac": [
+        {
+          "id": "V3-COM-AC04",
+          "review_revision": "R001-REVIEW",
+          "condition": "L1~L5 분석 수준과 검증 상태를 독립 표시하고 추정·미확인·부분 결과를 확인된 게임 동작으로 표시하지 않는다.",
+          "verification_contract": {
+            "input": "COM-04: L1~L5 및 별도 검증 상태를 가진 결과; COM-07: 출처/규칙 변경 및 근거 누락",
+            "expected": "04: 수준과 검증 상태 독립 및 L5 실제 게임 일치 과장 금지; 07: 근거/조건/Revision/제한 표시, 변경 시 stale 및 기존 증거 보존",
+            "parent_tv_review_refs": [
+              "P1-TV-GAME",
+              "P1-TV-SOURCE",
+              "P1-TV-LOG"
+            ],
+            "legacy_ac_refs": [
+              "COM-AC07",
+              "COM-AC12"
+            ],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS"
+          }
+        }
+      ],
+      "tv_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "parent_gate_refs": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE",
+        "P1-TV-LOG"
+      ],
+      "existing_test_refs": [
+        {
+          "path": "tests/unit/test_common_contracts.py",
+          "blob": "1326bd1707b37f352658551d2e8da7275000d234",
+          "functions": [
+            "test_evidence_requires_exact_source_span_and_defensive_copy",
+            "test_fingerprint_is_evidence_not_identity",
+            "test_revision_and_task_generation_are_independent"
+          ]
+        }
+      ],
+      "reuse_candidate": "Evidence 정확 Source/span, fingerprint≠identity, generation/revision 비교",
+      "unresolved": "규칙 버전 변경·stale 판단·이전 증거 영구 보존의 V3 실제 계약 미검증",
+      "proposed_negative_fixture": "이전 증거와 변경된 source/rule revision, 누락 근거: 보존·재검증 필요 분리",
+      "decision": "STATIC_REUSE_EVIDENCE_PARTIAL / LIMITED_CANDIDATE_NOT_AUTHORIZED",
+      "individual_test_run_evidence": "CI #92 aggregate only; no per-case result accepted",
+      "v3_product_execution": "NOT_RUN"
+    },
+    {
+      "req": "V3-COM-12",
+      "title": "자동화 및 실행 제어",
+      "priority": "P1",
+      "source": {
+        "file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+        "blob": "713fb66ca769c06855520737449ed34760ed3380",
+        "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+        "pointer": "/requirements/11"
+      },
+      "ac": [
+        {
+          "id": "V3-COM-AC09",
+          "review_revision": "R001-REVIEW",
+          "condition": "수동·일괄·조건부·복합 작업의 미리보기와 검증·명시 승인 후에만 Workspace 변경을 허용하며 예약·상주·무인 적용은 보류한다.",
+          "verification_contract": {
+            "input": "수동/일괄/조건부/반복/복합 실행, 승인 전/후, 변경된 Revision, 취소/실패 입력",
+            "expected": "분석은 변경 없이 수행, 실제 쓰기는 미리보기·검증·유효 승인 후 Workspace 경계에서만; stale 거부, 결과/오류 기록; 예약·상주·무인 적용 없음",
+            "parent_tv_review_refs": [
+              "P1-TV-AUTH",
+              "P1-TV-WRITE",
+              "P1-TV-LOG"
+            ],
+            "legacy_ac_refs": [
+              "COM-AC05",
+              "COM-AC06",
+              "COM-AC07",
+              "COM-AC08"
+            ],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS"
+          }
+        }
+      ],
+      "tv_refs": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "parent_gate_refs": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE",
+        "P1-TV-LOG"
+      ],
+      "existing_test_refs": [
+        {
+          "path": "tests/unit/test_workspace_approval.py",
+          "blob": "35f034699b7ab7e8bf548df95d139e17313d310a",
+          "functions": [
+            "test_preview_nonmutating_approval_exact_and_consumed_once",
+            "test_caller_cannot_self_authorize",
+            "test_approval_rechecks_current_context_and_dependency"
+          ]
+        },
+        {
+          "path": "tests/integration/test_workspace_service_ui_foundation.py",
+          "blob": "00003d4298eeb9b5ee61264100c3358af8260891",
+          "functions": [
+            "test_approval_lineage_and_blocked_commit"
+          ]
+        }
+      ],
+      "reuse_candidate": "격리 합성 승인·재사용 거부·부적절 권한 거부; memory commit 차단",
+      "unresolved": "실제 자동화 큐·지원 작업 취소·V2 editor ownership 및 Windows 쓰기 A01; 적용 금지",
+      "proposed_negative_fixture": "합성 dry-run/만료/stale/replay/권한 없는 적용 거부. 실제 저장·공식 매니저 적용 없음",
+      "decision": "STATIC_REUSE_EVIDENCE_PARTIAL / LIMITED_CANDIDATE_NOT_AUTHORIZED",
+      "individual_test_run_evidence": "CI #92 aggregate only; no per-case result accepted",
+      "v3_product_execution": "NOT_RUN"
+    },
+    {
+      "req": "V3-COM-13",
+      "title": "분석 작업 상태 및 성능",
+      "priority": "P0",
+      "source": {
+        "file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+        "blob": "713fb66ca769c06855520737449ed34760ed3380",
+        "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+        "pointer": "/requirements/12"
+      },
+      "ac": [
+        {
+          "id": "V3-COM-AC10",
+          "review_revision": "R001-REVIEW",
+          "condition": "대기·진행·취소·실패·부분 완료를 구분하며 변경된 캐시를 무효화하고 정상 연구 기록과 영구 데이터를 보존한다.",
+          "verification_contract": {
+            "input": "대기·실행·취소·실패·부분 결과 작업과 source Revision 변경, 캐시·영구 기록 표본",
+            "expected": "상태/진행/규모/시간/실패 원인·완료 범위 표시, 캐시만 무효화, 영구 기록/정상본 보존; 미측정과 0 구분",
+            "parent_tv_review_refs": [
+              "P1-TV-LOG",
+              "P1-TV-SOURCE",
+              "P1-TV-CONFIG",
+              "P1-TV-UI"
+            ],
+            "legacy_ac_refs": [
+              "COM-AC02",
+              "COM-AC06",
+              "COM-AC12"
+            ],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS"
+          }
+        }
+      ],
+      "tv_refs": [
+        "P1-TV-CONFIG",
+        "P1-TV-LOG",
+        "P1-TV-SOURCE"
+      ],
+      "parent_gate_refs": [
+        "P1-TV-LOG",
+        "P1-TV-SOURCE",
+        "P1-TV-CONFIG",
+        "P1-TV-UI"
+      ],
+      "existing_test_refs": [
+        {
+          "path": "tests/unit/test_common_contracts.py",
+          "blob": "1326bd1707b37f352658551d2e8da7275000d234",
+          "functions": [
+            "test_revision_and_task_generation_are_independent",
+            "test_result_empty_zero_null_error_and_partial"
+          ]
+        }
+      ],
+      "reuse_candidate": "stale generation/revision과 결과 상태 구분",
+      "unresolved": "실제 작업 큐·진행·시간·캐시와 durable history 보존 미검증",
+      "proposed_negative_fixture": "stale/cancel/부분 실패 표본에서 이전 정상본 보존 및 미측정≠0; 구현 후보만",
+      "decision": "STATIC_REUSE_EVIDENCE_PARTIAL / LIMITED_CANDIDATE_NOT_AUTHORIZED",
+      "individual_test_run_evidence": "CI #92 aggregate only; no per-case result accepted",
+      "v3_product_execution": "NOT_RUN"
+    },
+    {
+      "req": "V3-NAV-009",
+      "title": "화면 및 작업 문맥 유지",
+      "priority": "P0",
+      "source": {
+        "file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+        "blob": "6c4dc8f97c174ee102b3121290877dd054b95137",
+        "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+        "pointer": "/requirements/8"
+      },
+      "ac": [
+        {
+          "id": "V3-NAV-AC14",
+          "review_revision": "R002-REVIEW",
+          "condition": "화면 이동 시 Source·Record·Workspace를 보존한다.",
+          "verification_contract": {
+            "input": "동일 ID 복수 Source·RecordRef·Workspace·복귀·분석 근거 전달",
+            "expected": "화면 이동 시 Source·Record·Workspace를 보존한다.",
+            "parent_tv_review_refs": [
+              "P1-TV-LINK",
+              "P1-TV-SOURCE"
+            ],
+            "domain_tv_relations": [
+              {
+                "tv_id": "V3-NAV-TV04",
+                "role": "ACTIVE_SCOPE",
+                "scope": "직접 해당 수락 조건에 한정; 독립 조건 PASS 대체 금지"
+              }
+            ],
+            "active_domain_tv_refs": [
+              "V3-NAV-TV04"
+            ],
+            "context_domain_tv_refs": [],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS",
+            "blocking": "해당 메뉴/이동/이관/권한 기능 수락만 차단; 독립 안전 조회 및 지원 안내 유지. 승인되지 않은 실제 쓰기 금지."
+          }
+        },
+        {
+          "id": "V3-NAV-AC15",
+          "review_revision": "R002-REVIEW",
+          "condition": "이전 화면 복귀 시 검색·필터·정렬·스크롤을 복원한다.",
+          "verification_contract": {
+            "input": "동일 ID 복수 Source·RecordRef·Workspace·복귀·분석 근거 전달",
+            "expected": "이전 화면 복귀 시 검색·필터·정렬·스크롤을 복원한다.",
+            "parent_tv_review_refs": [
+              "P1-TV-LINK",
+              "P1-TV-SOURCE"
+            ],
+            "domain_tv_relations": [
+              {
+                "tv_id": "V3-NAV-TV04",
+                "role": "ACTIVE_SCOPE",
+                "scope": "직접 해당 수락 조건에 한정; 독립 조건 PASS 대체 금지"
+              }
+            ],
+            "active_domain_tv_refs": [
+              "V3-NAV-TV04"
+            ],
+            "context_domain_tv_refs": [],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS",
+            "blocking": "해당 메뉴/이동/이관/권한 기능 수락만 차단; 독립 안전 조회 및 지원 안내 유지. 승인되지 않은 실제 쓰기 금지."
+          }
+        },
+        {
+          "id": "V3-NAV-AC16",
+          "review_revision": "R002-REVIEW",
+          "condition": "미저장 초안을 화면 이동으로 자동 저장하거나 폐기하지 않는다.",
+          "verification_contract": {
+            "input": "미저장 초안·읽기/가상/편집·승인 없는 이동",
+            "expected": "미저장 초안을 화면 이동으로 자동 저장하거나 폐기하지 않는다.",
+            "parent_tv_review_refs": [
+              "P1-TV-UI",
+              "P1-TV-WRITE"
+            ],
+            "domain_tv_relations": [
+              {
+                "tv_id": "V3-NAV-TV06",
+                "role": "ACTIVE_SCOPE",
+                "scope": "직접 해당 수락 조건에 한정; 독립 조건 PASS 대체 금지"
+              }
+            ],
+            "active_domain_tv_refs": [
+              "V3-NAV-TV06"
+            ],
+            "context_domain_tv_refs": [],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS",
+            "blocking": "해당 메뉴/이동/이관/권한 기능 수락만 차단; 독립 안전 조회 및 지원 안내 유지. 승인되지 않은 실제 쓰기 금지."
+          }
+        }
+      ],
+      "tv_refs": [
+        "V3-NAV-TV04",
+        "V3-NAV-TV06"
+      ],
+      "parent_gate_refs": [
+        "P1-TV-LINK",
+        "P1-TV-SOURCE",
+        "P1-TV-UI",
+        "P1-TV-WRITE"
+      ],
+      "existing_test_refs": [
+        {
+          "path": "tests/unit/test_navigation_foundation.py",
+          "blob": "d5dad216afcf5df9cb8fb1e28ed767941d0ba65b",
+          "functions": [
+            "test_navigation_preserves_context_for_pending_and_unknown"
+          ]
+        },
+        {
+          "path": "tests/unit/test_t03_return_context.py",
+          "blob": "3e5af4b595d494c05350782738e5d03b477c1295",
+          "functions": [
+            "test_navigation_context_and_unavailable_history_skip"
+          ]
+        }
+      ],
+      "reuse_candidate": "V1 pending/unknown과 bounded context/back 복원 합성 근거",
+      "unresolved": "V1 back은 unavailable history를 건너뜀; V3 정확 Source/Workspace/dirty 및 복귀 상태 보존·사유 계약 미확정",
+      "proposed_negative_fixture": "정확 RecordRef/Workspace+dirty 초안+삭제/미지원 route: 자동 저장·폐기 금지, 사유·복귀 문맥 보존",
+      "decision": "STATIC_REUSE_EVIDENCE_PARTIAL / LIMITED_CANDIDATE_NOT_AUTHORIZED",
+      "individual_test_run_evidence": "CI #92 aggregate only; no per-case result accepted",
+      "v3_product_execution": "NOT_RUN"
+    },
+    {
+      "req": "V3-NAV-011",
+      "title": "읽기·분석·편집 모드 구분",
+      "priority": "P0",
+      "source": {
+        "file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+        "blob": "6c4dc8f97c174ee102b3121290877dd054b95137",
+        "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+        "pointer": "/requirements/10"
+      },
+      "ac": [
+        {
+          "id": "V3-NAV-AC19",
+          "review_revision": "R002-REVIEW",
+          "condition": "READ ONLY·ANALYSIS·EDITABLE 상태를 구분한다.",
+          "verification_contract": {
+            "input": "미저장 초안·읽기/가상/편집·승인 없는 이동",
+            "expected": "READ ONLY·ANALYSIS·EDITABLE 상태를 구분한다.",
+            "parent_tv_review_refs": [
+              "P1-TV-UI",
+              "P1-TV-WRITE"
+            ],
+            "domain_tv_relations": [
+              {
+                "tv_id": "V3-NAV-TV06",
+                "role": "ACTIVE_SCOPE",
+                "scope": "직접 해당 수락 조건에 한정; 독립 조건 PASS 대체 금지"
+              }
+            ],
+            "active_domain_tv_refs": [
+              "V3-NAV-TV06"
+            ],
+            "context_domain_tv_refs": [],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS",
+            "blocking": "해당 메뉴/이동/이관/권한 기능 수락만 차단; 독립 안전 조회 및 지원 안내 유지. 승인되지 않은 실제 쓰기 금지."
+          }
+        },
+        {
+          "id": "V3-NAV-AC20",
+          "review_revision": "R002-REVIEW",
+          "condition": "화면 이동이 실제 변경 권한을 부여하지 않는다.",
+          "verification_contract": {
+            "input": "미저장 초안·읽기/가상/편집·승인 없는 이동",
+            "expected": "화면 이동이 실제 변경 권한을 부여하지 않는다.",
+            "parent_tv_review_refs": [
+              "P1-TV-UI",
+              "P1-TV-WRITE"
+            ],
+            "domain_tv_relations": [
+              {
+                "tv_id": "V3-NAV-TV06",
+                "role": "ACTIVE_SCOPE",
+                "scope": "직접 해당 수락 조건에 한정; 독립 조건 PASS 대체 금지"
+              }
+            ],
+            "active_domain_tv_refs": [
+              "V3-NAV-TV06"
+            ],
+            "context_domain_tv_refs": [],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS",
+            "blocking": "해당 메뉴/이동/이관/권한 기능 수락만 차단; 독립 안전 조회 및 지원 안내 유지. 승인되지 않은 실제 쓰기 금지."
+          }
+        }
+      ],
+      "tv_refs": [
+        "V3-NAV-TV06"
+      ],
+      "parent_gate_refs": [
+        "P1-TV-UI",
+        "P1-TV-WRITE"
+      ],
+      "existing_test_refs": [
+        {
+          "path": "tests/unit/test_common_contracts.py",
+          "blob": "1326bd1707b37f352658551d2e8da7275000d234",
+          "functions": [
+            "test_diagnostic_and_preview_defensive_values_and_no_authority"
+          ]
+        },
+        {
+          "path": "tests/unit/test_workspace_approval.py",
+          "blob": "35f034699b7ab7e8bf548df95d139e17313d310a",
+          "functions": [
+            "test_caller_cannot_self_authorize"
+          ]
+        },
+        {
+          "path": "tests/integration/test_workspace_service_ui_foundation.py",
+          "blob": "00003d4298eeb9b5ee61264100c3358af8260891",
+          "functions": [
+            "test_approval_lineage_and_blocked_commit"
+          ]
+        }
+      ],
+      "reuse_candidate": "DTO/NavigationContext 생성은 권한 부여 아님, 합성 Workspace 거부 경계",
+      "unresolved": "V3 READ ONLY/ANALYSIS/EDITABLE 실제 UI·권한 연결 및 A01 미확정",
+      "proposed_negative_fixture": "가상/RO/편집 모드 및 이동 후 권한 부여 시도: 명시 승인 없으면 deny, 실제 변경 없음",
+      "decision": "STATIC_REUSE_EVIDENCE_PARTIAL / LIMITED_CANDIDATE_NOT_AUTHORIZED",
+      "individual_test_run_evidence": "CI #92 aggregate only; no per-case result accepted",
+      "v3_product_execution": "NOT_RUN"
+    },
+    {
+      "req": "V3-NAV-014",
+      "title": "미지원 및 미확정 기능 표시",
+      "priority": "P0",
+      "source": {
+        "file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+        "blob": "6c4dc8f97c174ee102b3121290877dd054b95137",
+        "commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+        "pointer": "/requirements/13"
+      },
+      "ac": [
+        {
+          "id": "V3-NAV-AC24",
+          "review_revision": "R002-REVIEW",
+          "condition": "미지원·미검증·권한 부족 상태 및 사유를 표시한다.",
+          "verification_contract": {
+            "input": "작업 진행/완료/실패/취소·미지원/권한 부족",
+            "expected": "미지원·미검증·권한 부족 상태 및 사유를 표시한다.",
+            "parent_tv_review_refs": [
+              "P1-TV-LOG",
+              "P1-TV-UI"
+            ],
+            "domain_tv_relations": [
+              {
+                "tv_id": "V3-NAV-TV09",
+                "role": "ACTIVE_SCOPE",
+                "scope": "직접 해당 수락 조건에 한정; 독립 조건 PASS 대체 금지"
+              }
+            ],
+            "active_domain_tv_refs": [
+              "V3-NAV-TV09"
+            ],
+            "context_domain_tv_refs": [],
+            "execution": "NOT_RUN",
+            "method_detail": "PLAN_TASKS",
+            "blocking": "해당 메뉴/이동/이관/권한 기능 수락만 차단; 독립 안전 조회 및 지원 안내 유지. 승인되지 않은 실제 쓰기 금지."
+          }
+        }
+      ],
+      "tv_refs": [
+        "V3-NAV-TV09"
+      ],
+      "parent_gate_refs": [
+        "P1-TV-LOG",
+        "P1-TV-UI"
+      ],
+      "existing_test_refs": [
+        {
+          "path": "tests/unit/test_navigation_foundation.py",
+          "blob": "d5dad216afcf5df9cb8fb1e28ed767941d0ba65b",
+          "functions": [
+            "test_registry_order_count_and_v1_boundary",
+            "test_navigation_preserves_context_for_pending_and_unknown"
+          ]
+        }
+      ],
+      "reuse_candidate": "V1 51개 route와 pending/deferred/unknown 분리 및 정확 target_ref 보존",
+      "unresolved": "V2/V3 실제 route·지원/검증/권한 부족 UI 및 10/55 현행 구조 검증 미확정",
+      "proposed_negative_fixture": "미지원/미검증/권한 부족의 사유 구분, 안전한 읽기 독립 유지",
+      "decision": "STATIC_REUSE_EVIDENCE_PARTIAL / LIMITED_CANDIDATE_NOT_AUTHORIZED",
+      "individual_test_run_evidence": "CI #92 aggregate only; no per-case result accepted",
+      "v3_product_execution": "NOT_RUN"
+    }
+  ],
+  "unresolved_domains": [
+    {
+      "domain": "COM",
+      "need": "exact supported source/index, identity and shared contract, stale/cancel tests",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "NAV",
+      "need": "actual V2 registry/route mapping, 19 directions, NM009 selection-only, NM109 exact target; UI proof",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "MA",
+      "need": "actual A15 snapshot/diff API and A05 actual order evidence for winners",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "DRE",
+      "need": "actual A08 edge model, reverse index and relation corpus",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "GSE",
+      "need": "verified DD1 rules and relation/condition projections; static independent of simulation",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "MTL",
+      "need": "actual guide/rights/schema and existing TV01–10; exchange ownership distinct",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "CS",
+      "need": "actual hero and monster build projections, occupancy, rule and AI fixtures per supported mode",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "BA",
+      "need": "verified relevant CS/GSE/MA/RPT producer contracts; no blanket dependency across all BA",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "PH",
+      "need": "A06 actual authorized DSON, coverage and trusted dataset producer, separate renderer",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "PERF",
+      "need": "actual supported metrics, repeatability, A02/A03 as relevant, independent external measurement approval",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "AMM",
+      "need": "actual A15 contracts, A05 same build manager/engine proof and safe adapter owner",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "need": "actual editor ownership, exact A13/A14 API, A01 safety and supported rules",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    },
+    {
+      "domain": "AL",
+      "need": "actual LOC-001~027 support; matched XML/LOC2/game display A04, rights and A01 for writes",
+      "status": "ACTUAL_CAPABILITY_OPEN",
+      "change": "NO_CLEARANCE_THIS_REVIEW"
+    }
+  ],
+  "decision": "The requested entry recheck and bounded static mapping are complete. No overall or limited implementation authorization inferred. Do not repeat full 433-reference audit without changed evidence. V3 logical closure stays. On V1 merge or V2 actual implementation/technical proof, reassess only affected consumers; if user explicitly authorizes isolated V3 contract fixtures, scope only the selected exact COM/NAV subset with no writes/external execution. No V1/V2/Master/automation changes.",
+  "next": "V1 T05-05 own review/merge and T06~08; V2 separately approve bounded Tasks on actual required evidence; A01~06 independent; V3 9-row candidates can receive separate bounded fixture approval without starting full V3 product."
+}

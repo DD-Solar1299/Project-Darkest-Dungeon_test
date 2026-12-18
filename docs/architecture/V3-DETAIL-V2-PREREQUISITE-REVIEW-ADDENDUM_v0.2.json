@@ -1,0 +1,774 @@
+{
+  "document": "V3-DETAIL-V2-PREREQUISITE-REVIEW-ADDENDUM_v0.2",
+  "date": "2026-12-08 KST",
+  "owner_plan": "SDD-V3-PLAN-001",
+  "scope": "V3 prerequisite evidence review, not V2 approval",
+  "status": "V2_SOURCE_REVIEW_RECORDED / V3_LOGICAL_APPROVAL_UNCHANGED / PHYSICAL_CAPABILITY_OPEN / TASKS_NOT_AUTHORIZED",
+  "previous_v3_evidence": {
+    "path": "docs/architecture/V3-DETAIL-V2-PREREQUISITE-EVIDENCE-ADDENDUM_v0.1.json",
+    "commit": "a811af7c4137845844fedd3a286a949a4f8ad09a"
+  },
+  "v3_closure": {
+    "path": "docs/architecture/V3-DETAIL-CLOSURE-REGISTER_v0.1.json",
+    "commit": "7d1048b459e5082c248a1cb7f6bdfc2dd9095fba",
+    "blob": "44b2d2bf4b7bf29bdfec7306ac60fa78d49aefa0",
+    "req": 265,
+    "ac": 365,
+    "tv": 141,
+    "domains": 13,
+    "menus": "10/55",
+    "status": "LOGICAL_DETAIL_COMPLETE_APPROVED; PHYSICAL_CONTRACT_AND_VERIFY_OPEN"
+  },
+  "v2_source_review": {
+    "corrected_record": {
+      "path": "docs/architecture/V2-DETAIL-PLAN-LOGICAL-APPROVAL-AND-EXIT_v0.1.json",
+      "commit": "478de5da9e9764c39a6608fe37d1d2be32a5c5a0",
+      "blob": "5a6892d23ecfb1c968c860b3c58c109475ed2d1a"
+    },
+    "pins": [
+      {
+        "path": "docs/architecture/DP2-02-AC-DISPOSITION-AND-RESIDUAL-REVIEW_v0.1.json",
+        "commit": "1e93ec487ab898cb2ccf5d782e03b78a35167c04",
+        "blob": "0f3da13a88d3b969239789b186feb4cc165150a9"
+      },
+      {
+        "path": "docs/architecture/DP2-03-SCREEN-NAV-ERR-MIGRATION-CONTRACT_v0.1.json",
+        "commit": "15d0c20756e7d53b9d5a586ef1a88d852539ab9a",
+        "blob": "ee869a44f6d92b54751873a569f84e978891ec7a"
+      },
+      {
+        "path": "docs/architecture/DP2-04-MON-CUR-SCREEN-DATA-TRACE_v0.1.json",
+        "commit": "dc09d09302396e8c222131148a0b82cfc631ac92",
+        "blob": "aca321dc5bef4d90a61a58f46b98fe5e917d87dd"
+      },
+      {
+        "path": "docs/architecture/DP2-05-DUN-HAM-SCREEN-DATA-TRACE_v0.1.json",
+        "commit": "8b2294260e99b4dcf7e2d35add5487c1b8055a0c",
+        "blob": "47c2337ccd64c1bcbced81e46f2303ad3a8da042"
+      },
+      {
+        "path": "docs/architecture/DP2-06-CODEX-EDITOR-FUNCTION-TRACE_v0.1.json",
+        "commit": "6c5fba73e12fc042ab6240689c3bf0fee75ff7fa",
+        "blob": "01921ee60a44b25d73e6cd28b95b52ac864502ce"
+      },
+      {
+        "path": "docs/architecture/DP2-07-RESOURCE-MOD-LOC-DETAIL-CONTRACT_v0.1.json",
+        "commit": "d8a5ac9a7b3f417f9cab4fb61ae80c2224b8bad9",
+        "blob": "0c568aafa85efc0a58b3918dd5f3a48e2f3c6d48"
+      },
+      {
+        "path": "docs/architecture/DP2-08-REPORT-DOCUMENT-SAVE-CONTRACT_v0.1.json",
+        "commit": "ce98fcfe805c3ca7f408e05fa3788db6ecae62fe",
+        "blob": "2067cb8c5ec2e8b9e742f3eb3e3701b71adcf5bf"
+      },
+      {
+        "path": "docs/architecture/DP2-09-10-SERVICE-GATE-AND-EXIT-REGISTER_v0.1.json",
+        "commit": "d5433acc51395fb1c47ba3016b778874675ab6a9",
+        "blob": "5532f2ca50061d1d8f16c4bcc20e7dccc73eb400"
+      },
+      {
+        "path": "docs/architecture/DP2-07-08-TOOLS-REPORT-DETAIL-REVIEW_v0.1.json",
+        "commit": "d57aa45d453629dcaf34ce76ba8cd513ab76f863",
+        "blob": "dfbfb43da166b2b5e61ecf01da5656f4c018d348"
+      }
+    ],
+    "checks": {
+      "pins": 9,
+      "review": {
+        "RPT": 25,
+        "EXP-CUR": 14,
+        "CUR": 7,
+        "QUIRK": 6,
+        "MON": 5
+      },
+      "cases_unique": 93,
+      "registered": 93,
+      "id_revision_match": true,
+      "e04_unique": 54,
+      "e04_match": true,
+      "e04": {
+        "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN": 32,
+        "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN": 11,
+        "APPROVED_DOCUMENT_REFERENCE_PINNED": 7,
+        "FORMAL_R001": 4
+      },
+      "screens": 49,
+      "cells": 784,
+      "classification": {
+        "O": 342,
+        "M": 397,
+        "N": 17,
+        "E": 28
+      },
+      "domain_screens": 39,
+      "nav": 19,
+      "errors": 8,
+      "services": 20,
+      "dto": 15,
+      "policy": 12,
+      "integrations": 8,
+      "fixtures": 11,
+      "flows": 18,
+      "invalid_edges": [],
+      "all_conditions_not_run": true
+    },
+    "conditions": [
+      {
+        "id": "RPT-01",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-02",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-03",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-04",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-05",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-06",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-07",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-08",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-09",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-10",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-11",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-12",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-13",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-14",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-15",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-16",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-18",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-19",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-20",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-21",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-22",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-23",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-24",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-25",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "RPT-26",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-001",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-002",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-003",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-004",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-005",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-006",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-007",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-008",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-009",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-010",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-011",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-012",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-013",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "EXP-CUR-014",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "CUR-001",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "CUR-002",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "CUR-003",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "CUR-004",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "CUR-005",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "CUR-006",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "CUR-007",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "QUIRK-001",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "QUIRK-002",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "QUIRK-003",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "QUIRK-004",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "QUIRK-005",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "QUIRK-006",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "MON-001",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "MON-002",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "MON-003",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "MON-004",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "MON-005",
+        "revision": "R001",
+        "approval": "USER_REVIEW_REQUIRED",
+        "execution": "NOT_RUN"
+      }
+    ],
+    "e04": [
+      {
+        "id": "CUR-008",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "CUR-009",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "DUN-001",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "DUN-002",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "DUN-003",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "DUN-004",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "INT-001",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "INT-002",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "INT-003",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "HAM-001",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "HAM-002",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "HAM-003",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "HAM-004",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "HAM-005",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "HAM-006",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "BUILD-001",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "BUILD-002",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "BUILD-003",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "MINT-001",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "MINT-002",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "MINT-003",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "MINT-004",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "MINT-005",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "MINT-006",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "MINT-007",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "MINT-008",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "MINT-009",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "MINT-010",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "MINT-011",
+        "status": "TITLE_AND_SHARED_CONTRACT_PINNED_DETAIL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "CREATE-01",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "CREATE-02",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "CREATE-03",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "CREATE-04",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "CREATE-05",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "CREATE-06",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "CREATE-07",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "LOCALIZE-01",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "LOCALIZE-02",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "LOCALIZE-03",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "LOCALIZE-04",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "LOCALIZE-05",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "LOCALIZE-06",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "LOCALIZE-07",
+        "status": "GROUP_REFERENCE_PINNED_INDIVIDUAL_OPEN",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "DOC-001",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "DOC-002",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "DOC-003",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "DOC-004",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "DOC-005",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "DOC-006",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "DOC-007",
+        "status": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+        "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      },
+      {
+        "id": "EXP-CUR-011",
+        "status": "FORMAL_R001",
+        "approval": "EXISTING"
+      },
+      {
+        "id": "EXP-CUR-012",
+        "status": "FORMAL_R001",
+        "approval": "EXISTING"
+      },
+      {
+        "id": "EXP-CUR-013",
+        "status": "FORMAL_R001",
+        "approval": "EXISTING"
+      },
+      {
+        "id": "EXP-CUR-014",
+        "status": "FORMAL_R001",
+        "approval": "EXISTING"
+      }
+    ],
+    "contract_refs": [
+      {
+        "id": "DP2-03",
+        "source": "DP2-03-SCREEN-NAV-ERR-MIGRATION-CONTRACT_v0.1.json",
+        "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE"
+      },
+      {
+        "id": "DP2-04",
+        "source": "DP2-04-MON-CUR-SCREEN-DATA-TRACE_v0.1.json",
+        "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE"
+      },
+      {
+        "id": "DP2-05",
+        "source": "DP2-05-DUN-HAM-SCREEN-DATA-TRACE_v0.1.json",
+        "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE"
+      },
+      {
+        "id": "DP2-06",
+        "source": "DP2-06-CODEX-EDITOR-FUNCTION-TRACE_v0.1.json",
+        "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE"
+      },
+      {
+        "id": "DP2-07",
+        "source": "DP2-07-RESOURCE-MOD-LOC-DETAIL-CONTRACT_v0.1.json",
+        "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE"
+      },
+      {
+        "id": "DP2-08",
+        "source": "DP2-08-REPORT-DOCUMENT-SAVE-CONTRACT_v0.1.json",
+        "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE"
+      },
+      {
+        "id": "DP2-09",
+        "source": "DP2-09-10-SERVICE-GATE-AND-EXIT-REGISTER_v0.1.json",
+        "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE"
+      }
+    ]
+  },
+  "decision": "The user clarified the V3 Plan conversation owns this work. Do not count V2 57 conditions or E04 as V3 REQ/AC/TV, do not approve V2 stages on this basis; do not infer all source records are V3 prerequisites or equivalent. V2's own approval workflow controls its status.",
+  "next": "Continue V3 prerequisite applicability mapping against V3 trace and existing 32 unresolved references; actual dependency, physical contract and required capabilities remain open; await V2's separately managed approval and evidence. V3 logical closure already recorded, no duplicate closure or Tasks authorization.",
+  "new_formal_ids": 0,
+  "new_edges": 0,
+  "product_tests": 0
+}
