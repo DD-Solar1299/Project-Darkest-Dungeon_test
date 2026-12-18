@@ -1,0 +1,169 @@
+# REM-06 pass 3 summary
+59 Registry pages from previous matrix + 8 active Library pages (fresh query) fetched. Table and heading scan, not complete prose semantic review.
+Rows 1057; literal unique 1023; not in pass 1 158. Different extraction regex; not additive to pass 2.
+## Additional literal IDs vs pass 1
+- PLAN-01: REM-06 2차 본문·그룹 인벤토리
+- PLAN-02: REM-06 2차 본문·그룹 인벤토리
+- PLAN-03: REM-06 2차 본문·그룹 인벤토리
+- PLAN-04: REM-06 2차 본문·그룹 인벤토리
+- PLAN-05: REM-06 2차 본문·그룹 인벤토리
+- PLAN-06: REM-06 2차 본문·그룹 인벤토리
+- PLAN-07: REM-06 2차 본문·그룹 인벤토리
+- PLAN-08: REM-06 2차 본문·그룹 인벤토리
+- PLAN-09: REM-06 2차 본문·그룹 인벤토리
+- PLAN-10: REM-06 2차 본문·그룹 인벤토리
+- PLAN-01-09-05: REM-06 2차 본문·그룹 인벤토리
+- RPT-01: 종료 판정
+- RPT-02: 종료 판정
+- RPT-03: 종료 판정
+- RPT-04: 종료 판정
+- RPT-05: 종료 판정
+- RPT-06: 종료 판정
+- RPT-07: 종료 판정
+- RPT-08: 종료 판정
+- RPT-09: 종료 판정
+- RPT-10: 종료 판정
+- RPT-11: 종료 판정
+- RPT-12: 종료 판정
+- RPT-13: 종료 판정
+- RPT-14: 종료 판정
+- RPT-15: 종료 판정
+- RPT-16: 종료 판정
+- RPT-17: 종료 판정
+- RPT-18: 종료 판정
+- RPT-19: 종료 판정
+- RPT-20: 종료 판정
+- RPT-21: 종료 판정
+- RPT-22: 종료 판정
+- RPT-23: 종료 판정
+- RPT-24: 종료 판정
+- RPT-25: 종료 판정
+- RPT-26: 종료 판정
+- PL-01: 테스트 초안
+- PL-02: 테스트 초안
+- PL-03: 테스트 초안
+- PL-04: 테스트 초안
+- PL-05: 테스트 초안
+- PL-06: 테스트 초안
+- PL-07: 테스트 초안
+- PL-08: 테스트 초안
+- HS-T01: 테스트 초안
+- HS-T02: 테스트 초안
+- HS-T03: 테스트 초안
+- HS-T04: 테스트 초안
+- HS-T05: 테스트 초안
+- HS-T06: 테스트 초안
+- HS-T07: 테스트 초안
+- HS-T08: 테스트 초안
+- HS-T09: 테스트 초안
+- HS-13-C01: 2026-12-04 — PLAN-01 승인 방향 정합화
+- HS-13-C02: 2026-12-04 — PLAN-01 승인 방향 정합화
+- HS-13-C03: 2026-12-04 — PLAN-01 승인 방향 정합화
+- HS-13-C04: 2026-12-04 — PLAN-01 승인 방향 정합화
+- SAVE-01: 2026-12-02 — 사용자 확정: 미확정 요구사항 결정, 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성
+- SAVE-02: 2026-12-02 — 사용자 확정: 미확정 요구사항 결정, 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성
+- SAVE-03: 2026-12-02 — 사용자 확정: 미확정 요구사항 결정, 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성
+- SAVE-04: 2026-12-02 — 사용자 확정: 미확정 요구사항 결정, 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성
+- SAVE-05: 2026-12-02 — 사용자 확정: 미확정 요구사항 결정, 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성
+- SAVE-06: 2026-12-02 — 사용자 확정: 미확정 요구사항 결정, 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성
+- SAVE-07: 2026-12-02 — 사용자 확정: 미확정 요구사항 결정, 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성
+- SAVE-08: 2026-12-02 — 사용자 확정: 미확정 요구사항 결정, 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성
+- SAVE-09: 2026-12-02 — 사용자 확정: 미확정 요구사항 결정, 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성
+- T01: 변경 이력
+- T02: 변경 이력
+- T03: 변경 이력
+- T04: 변경 이력
+- T05: 변경 이력
+- T06: 변경 이력
+- T07: 변경 이력
+- T08: 변경 이력
+- T09: 변경 이력
+- V01: 변경 이력
+- V02: 변경 이력
+- V03: 변경 이력
+- V04: 변경 이력
+- V05: 변경 이력
+- V06: 변경 이력
+- V07: 변경 이력
+- V08: 변경 이력
+- V09: 변경 이력
+- V10: 변경 이력
+- CG-R01: RES-04 경로 정책 정합화
+- CG-R02: RES-04 경로 정책 정합화
+- CG-R03: RES-04 경로 정책 정합화
+- CG-R04: RES-04 경로 정책 정합화
+- CG-R05: RES-04 경로 정책 정합화
+- CG-R06: RES-04 경로 정책 정합화
+- ISSUE-HERO-01: 종합 Open Issues (설계 근거 기준)
+- ISSUE-HERO-02: 종합 Open Issues (설계 근거 기준)
+- ISSUE-LOC-01: 종합 Open Issues (설계 근거 기준)
+- ISSUE-SRC-01: 종합 Open Issues (설계 근거 기준)
+- ISSUE-MOD-01: 종합 Open Issues (설계 근거 기준)
+- ISSUE-UX-01: 종합 Open Issues (설계 근거 기준)
+- ISSUE-EXPORT-01: 종합 Open Issues (설계 근거 기준)
+- ISSUE-PLAN-01: 종합 Open Issues (설계 근거 기준)
+- ISSUE-VIS-01: 종합 Open Issues (설계 근거 기준)
+- ISSUE-CODE-01: 종합 Open Issues (설계 근거 기준)
+- UI-MASTER-001: 시각 자료의 공식 관리 방법
+- UI-SIDEBAR-001: 시각 자료의 공식 관리 방법
+- UI-HERO-LIST-001: 시각 자료의 공식 관리 방법
+- UI-HERO-CARD-001: 시각 자료의 공식 관리 방법
+- UI-HERO-VIEWER-001: 시각 자료의 공식 관리 방법
+- UI-MON-001: 시각 자료의 공식 관리 방법
+- UI-CUR-001: 시각 자료의 공식 관리 방법
+- TV-H01: 실파일 입력 및 화면 매핑 — Steam 빌드 27064903
+- TV-H02: 실파일 입력 및 화면 매핑 — Steam 빌드 27064903
+- TV-H03: 실파일 입력 및 화면 매핑 — Steam 빌드 27064903
+- TV-H04: 실파일 입력 및 화면 매핑 — Steam 빌드 27064903
+- TV-H05: 실파일 입력 및 화면 매핑 — Steam 빌드 27064903
+- TV-H06: 실파일 입력 및 화면 매핑 — Steam 빌드 27064903
+- TV-H07: 실파일 입력 및 화면 매핑 — Steam 빌드 27064903
+- TV-H08: 실파일 입력 및 화면 매핑 — Steam 빌드 27064903
+- TV-H09: 실파일 입력 및 화면 매핑 — Steam 빌드 27064903
+- LOC-001: 2026-11-26 확정 보강 — UI 언어와 영웅 이름 표시
+- LOC-002: 2026-11-26 확정 보강 — UI 언어와 영웅 이름 표시
+- LOC-003: 2026-11-26 확정 보강 — UI 언어와 영웅 이름 표시
+- LOC-004: 2026-11-26 확정 보강 — UI 언어와 영웅 이름 표시
+- MON-001: 통합 상세 요구사항 — Monster Viewer
+- MON-002: 통합 상세 요구사항 — Monster Viewer
+- MON-003: 통합 상세 요구사항 — Monster Viewer
+- MON-004: 통합 상세 요구사항 — Monster Viewer
+- MON-005: 통합 상세 요구사항 — Monster Viewer
+- CUR-001: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- CUR-002: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- CUR-003: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- CUR-004: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- CUR-005: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- CUR-006: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- CUR-007: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- QUIRK-001: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- QUIRK-002: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- QUIRK-003: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- QUIRK-004: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- QUIRK-005: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- QUIRK-006: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- EXP-CUR-001: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- EXP-CUR-002: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- EXP-CUR-003: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- EXP-CUR-004: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- EXP-CUR-005: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- EXP-CUR-006: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- EXP-CUR-007: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- EXP-CUR-008: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- EXP-CUR-009: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- EXP-CUR-010: Curio Export Specification — 2026-11-26 사용자 승인 사항
+- TD-GEN-001: 확정·검토된 기술 결정
+- TD-GEN-002: 확정·검토된 기술 결정
+- TD-HERO-001: 확정·검토된 기술 결정
+- TD-HERO-002: 확정·검토된 기술 결정
+- TD-HERO-003: 확정·검토된 기술 결정
+- TD-HERO-004: 확정·검토된 기술 결정
+- TD-HERO-005: 확정·검토된 기술 결정
+- TD-HERO-006: 확정·검토된 기술 결정
+## Source batches
+- PLAN-01-REQUIREMENT-REGISTRY-LIBRARY-SCAN.md
+- PLAN-01-REQUIREMENT-REGISTRY-SCAN-B.md
+- PLAN-01-REQUIREMENT-REGISTRY-SCAN-C.md
+- PLAN-01-REQUIREMENT-REGISTRY-SCAN-D.md
+- PLAN-01-REQUIREMENT-REGISTRY-SCAN-E.md
+Scope: MON/CUR/WORLD detailed v2; plan/test/issue/decision IDs not functional requirements; legacy hero documents compare to current; library derived reference not authority. Need pass 2 overlap, exact source semantics and unnumbered clauses; no final denominator. No tests.

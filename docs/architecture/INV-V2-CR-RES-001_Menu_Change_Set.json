@@ -1,0 +1,70 @@
+{
+  "change_id": "CR-V2-RES-001",
+  "decision": "USER_APPROVED_MENU_ADDITION",
+  "notion": "https://app.notion.com/p/42ec68f5db4c81fd8f4ad90fe4165673",
+  "baseline_policy": "additive overlay; frozen originals unchanged",
+  "version_introduction": "V2 (placement inferred to preserve V1)",
+  "menu": {
+    "parent": "도구",
+    "add": "리소스 관리자 (Resource Manager)",
+    "position": "append",
+    "V1": {
+      "before": [
+        9,
+        51
+      ],
+      "after": [
+        9,
+        51
+      ]
+    },
+    "V2": {
+      "before": [
+        9,
+        49
+      ],
+      "after": [
+        9,
+        50
+      ],
+      "tools_before": 5,
+      "tools_after": 6
+    },
+    "V3": {
+      "before": [
+        10,
+        57
+      ],
+      "after": [
+        10,
+        58
+      ],
+      "tools_before": 6,
+      "tools_after": 7
+    },
+    "V4_V6": "inherit; verify exact totals in Plan"
+  },
+  "tables": {
+    "resource_types": 27,
+    "existing_SDD_features": 15,
+    "media_status": "CR-V2-MEDIA-001 R002 approved"
+  },
+  "internal_categories_candidates": [
+    "Graphics",
+    "Skin",
+    "Animation",
+    "Audio",
+    "Video",
+    "Typography",
+    "Game UI",
+    "Environment",
+    "Localization"
+  ],
+  "scope": "Unified navigation, search, supported preview/compare/import/replacement candidates and links to existing editors. No expansion of existing approved editor capabilities.",
+  "ownership": "Reuse ResourceService, RuntimeAdapter, RelationService, ValidationService, existing domain editors; WorkspaceService sole write; separate explicit Export; original sources and Save RO.",
+  "new_formal_req_ac_tv": 0,
+  "route_id": "Plan pending",
+  "product_tests": "NOT_RUN",
+  "rights_technical_gates": "OPEN",
+  "code_changes": false
+}

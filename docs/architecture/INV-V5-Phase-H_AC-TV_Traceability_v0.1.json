@@ -1,0 +1,1650 @@
+{
+  "document_id": "SDD-V5-TRACE-001",
+  "version": "v0.1",
+  "date_kst": "2026-12-06",
+  "status": "REVIEW",
+  "approval": "PENDING_FINAL_USER_APPROVAL",
+  "source_notion": "https://app.notion.com/p/42ec68f5db4c8188b1a3de6c16041b01",
+  "source_md_commit": "e6e7af5297de135b07ac4c2e27c1b38fe40f8776",
+  "scope": "V5 CAND; no implementation or execution approval",
+  "counts": {
+    "req": 35,
+    "ac": 35,
+    "tv": 17,
+    "cl": 6,
+    "direct": 35,
+    "conditional": 56,
+    "regression": 24,
+    "relations": 115,
+    "external_scenarios": 17,
+    "logical_prerequisite_candidates": 37
+  },
+  "requirements": [
+    {
+      "req": "V5-COM-001",
+      "ac": "V5-COM-AC001",
+      "relations": [
+        {
+          "tv": "V5-TV-01",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-COM-002",
+      "ac": "V5-COM-AC002",
+      "relations": [
+        {
+          "tv": "V5-TV-02",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "실패·비활성화 뒤 원본/Save 불변",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-COM-003",
+      "ac": "V5-COM-AC003",
+      "relations": [
+        {
+          "tv": "V5-TV-01",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-COM-004",
+      "ac": "V5-COM-AC004",
+      "relations": [
+        {
+          "tv": "V5-TV-02",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-COM-005",
+      "ac": "V5-COM-AC005",
+      "relations": [
+        {
+          "tv": "V5-TV-03",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-ENG-001",
+      "ac": "V5-ENG-AC001",
+      "relations": [
+        {
+          "tv": "V5-TV-04",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-01",
+          "role": "CONDITIONAL",
+          "condition": "접근 후보의 기존 형식/엔진 의존 범위 분류",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "권리·격리/실행 승인 확인 시",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-ENG-002",
+      "ac": "V5-ENG-AC002",
+      "relations": [
+        {
+          "tv": "V5-TV-04",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-ENG-003",
+      "ac": "V5-ENG-AC003",
+      "relations": [
+        {
+          "tv": "V5-TV-05",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "읽기 관측·전송/원본 보호",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-ENG-004",
+      "ac": "V5-ENG-AC004",
+      "relations": [
+        {
+          "tv": "V5-TV-03",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "실행 전 권한·보호 조건",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-ENG-005",
+      "ac": "V5-ENG-AC005",
+      "relations": [
+        {
+          "tv": "V5-TV-06",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "조합 변경/실패 시 중단·기존 동작 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-AI-001",
+      "ac": "V5-AI-AC001",
+      "relations": [
+        {
+          "tv": "V5-TV-07",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "실제 게임 이벤트/대상 관측",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-08",
+          "role": "CONDITIONAL",
+          "condition": "실제 AI 호출·응답 승인/검증 경로(단순 fixture 제외)",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "시간초과/늦은 응답·실패 후 기본 동작",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-AI-002",
+      "ac": "V5-AI-AC002",
+      "relations": [
+        {
+          "tv": "V5-TV-07",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "문맥 권리·최소 전송·보호",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-09",
+          "role": "CONDITIONAL",
+          "condition": "실제 개체/관계 상태 사용 시 식별·상태 근거",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-08",
+          "role": "CONDITIONAL",
+          "condition": "실제 외부 AI 요청의 권한/전송·비용 조건",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-AI-003",
+      "ac": "V5-AI-AC003",
+      "relations": [
+        {
+          "tv": "V5-TV-08",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "실패 후 기본 대사/게임 흐름·원본 보호",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-AI-004",
+      "ac": "V5-AI-AC004",
+      "relations": [
+        {
+          "tv": "V5-TV-08",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "연결·외부 전송 및 실행 권한",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-SYS-001",
+      "ac": "V5-SYS-AC001",
+      "relations": [
+        {
+          "tv": "V5-TV-09",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "실제 상태 관측/식별",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "보호·승인 범위",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-SYS-002",
+      "ac": "V5-SYS-AC002",
+      "relations": [
+        {
+          "tv": "V5-TV-10",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "격리 시험 Save·저장 승인 및 원본 보호",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "저장/복구 실패·기존 정상 동작",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-SYS-003",
+      "ac": "V5-SYS-AC003",
+      "relations": [
+        {
+          "tv": "V5-TV-09",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-10",
+          "role": "CONDITIONAL",
+          "condition": "기법이 지속 상태를 요구할 때",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "효과 충돌/해제·기존 규칙 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-SYS-004",
+      "ac": "V5-SYS-AC004",
+      "relations": [
+        {
+          "tv": "V5-TV-10",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-09",
+          "role": "CONDITIONAL",
+          "condition": "상태·전이/조건 식별",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "분기 실패·중복·기존 진행 복구",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-ECO-001",
+      "ac": "V5-ECO-AC001",
+      "relations": [
+        {
+          "tv": "V5-TV-11",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-12",
+          "role": "CONDITIONAL",
+          "condition": "실제 거래 차감/지급에 계산값을 사용할 때",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-09",
+          "role": "CONDITIONAL",
+          "condition": "실제 통화/보유 상태 식별 필요 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-10",
+          "role": "CONDITIONAL",
+          "condition": "실제 지속성 필요 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "권한 및 원본 보호",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-ECO-002",
+      "ac": "V5-ECO-AC002",
+      "relations": [
+        {
+          "tv": "V5-TV-11",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-12",
+          "role": "CONDITIONAL",
+          "condition": "생산/투자/세금의 실제 차감/지급·시설 결과",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-10",
+          "role": "CONDITIONAL",
+          "condition": "주기 이력/상태 지속·재로드 필요 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "처리 실패·기존 정상 상태 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-ECO-003",
+      "ac": "V5-ECO-AC003",
+      "relations": [
+        {
+          "tv": "V5-TV-12",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-11",
+          "role": "CONDITIONAL",
+          "condition": "동적 가격/주기 규칙을 거래에 사용 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-09",
+          "role": "CONDITIONAL",
+          "condition": "상태·대상 식별 필요 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-10",
+          "role": "CONDITIONAL",
+          "condition": "거래/시설 상태 지속성 필요 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "실행·권리·원본 보호",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "부분 실패/안전 중단·복구",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-DUN-001",
+      "ac": "V5-DUN-AC001",
+      "relations": [
+        {
+          "tv": "V5-TV-13",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "구조·경로 실제 관측",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "해당 빌드/DLC/모드 환경",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-09",
+          "role": "CONDITIONAL",
+          "condition": "위치·진행 상태 식별 필요 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "구조 변경 실패·기존 진행 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-DUN-002",
+      "ac": "V5-DUN-AC002",
+      "relations": [
+        {
+          "tv": "V5-TV-10",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-09",
+          "role": "CONDITIONAL",
+          "condition": "캠페인/상태·조건 식별",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-13",
+          "role": "CONDITIONAL",
+          "condition": "실제 던전 구조 변경과 결합 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "신규/기존 시험 Save 환경·모드 프로필",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-12",
+          "role": "CONDITIONAL",
+          "condition": "경제 거래/자원 차감·지급 포함 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "진행 실패·재진입/기존 진행 복구",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-DUN-003",
+      "ac": "V5-DUN-AC003",
+      "relations": [
+        {
+          "tv": "V5-TV-13",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "실제 변경 승인·원본 보호",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-04",
+          "role": "CONDITIONAL",
+          "condition": "해당 엔진 접근/대안 증거",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "실제 변경 전후 관측",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "실행 환경 및 호환성",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-10",
+          "role": "CONDITIONAL",
+          "condition": "변경 구조의 지속/소멸·재로드 필요 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "부분 실패·중단/복구 및 기존 진행 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-DUN-004",
+      "ac": "V5-DUN-AC004",
+      "relations": [
+        {
+          "tv": "V5-TV-17",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-06",
+          "role": "CONDITIONAL",
+          "condition": "해당 빌드·DLC·모드·로드 환경",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-09",
+          "role": "CONDITIONAL",
+          "condition": "난이도·해금 상태 식별",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-10",
+          "role": "CONDITIONAL",
+          "condition": "난이도·해금·진행의 시험 Save 지속성",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-13",
+          "role": "CONDITIONAL",
+          "condition": "동적 구조와 결합 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "실행·권리·원본 보호",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-14",
+          "role": "CONDITIONAL",
+          "condition": "신규 난이도 UI가 실제 GFX 변경을 요구할 때만",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "기존 난이도 및 정상 진행·복구 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-GFX-001",
+      "ac": "V5-GFX-AC001",
+      "relations": [
+        {
+          "tv": "V5-TV-14",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-16",
+          "role": "REGRESSION",
+          "condition": "상태창·스킨/Spine·UI·해상도 조합의 기존 표시/입력/복원",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-GFX-002",
+      "ac": "V5-GFX-AC002",
+      "relations": [
+        {
+          "tv": "V5-TV-14",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-13",
+          "role": "CONDITIONAL",
+          "condition": "실제 던전 구조 변경과 결합 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-16",
+          "role": "REGRESSION",
+          "condition": "던전 탐험·배경/FX·장면 전환 조합 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-GFX-003",
+      "ac": "V5-GFX-AC003",
+      "relations": [
+        {
+          "tv": "V5-TV-14",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-09",
+          "role": "CONDITIONAL",
+          "condition": "SYS 변신/실제 상태와 결합 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-16",
+          "role": "REGRESSION",
+          "condition": "전투 애니메이션·Spine/FX·논리 대형/선택 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-GFX-004",
+      "ac": "V5-GFX-AC004",
+      "relations": [
+        {
+          "tv": "V5-TV-14",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-15",
+          "role": "CONDITIONAL",
+          "condition": "대상/장면별 설정과 위치 보정 결합 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-16",
+          "role": "REGRESSION",
+          "condition": "좌표/기준점·FX·카메라·입력 정합 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-GFX-005",
+      "ac": "V5-GFX-AC005",
+      "relations": [
+        {
+          "tv": "V5-TV-15",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-09",
+          "role": "CONDITIONAL",
+          "condition": "실제 개체 식별/상태 필요 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-10",
+          "role": "CONDITIONAL",
+          "condition": "개체별 게임 상태 지속성 필요 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-14",
+          "role": "CONDITIONAL",
+          "condition": "실제 스케일 표시·입력 제어 지원 주장 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-16",
+          "role": "REGRESSION",
+          "condition": "클래스/개체·모드/스킨별 적용과 기존 표시 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-GFX-006",
+      "ac": "V5-GFX-AC006",
+      "relations": [
+        {
+          "tv": "V5-TV-15",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-14",
+          "role": "CONDITIONAL",
+          "condition": "스킨 설정이 실제 표시/입력 변경과 결합 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-16",
+          "role": "REGRESSION",
+          "condition": "스킨·팔레트/Spine/FX·로드 전환 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-GFX-007",
+      "ac": "V5-GFX-AC007",
+      "relations": [
+        {
+          "tv": "V5-TV-14",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-16",
+          "role": "REGRESSION",
+          "condition": "카메라·배경/FX·해상도/장면·입력 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-GFX-008",
+      "ac": "V5-GFX-AC008",
+      "relations": [
+        {
+          "tv": "V5-TV-14",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-17",
+          "role": "CONDITIONAL",
+          "condition": "신규 난이도 선택 UI와 실제 단계 등록을 결합 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-16",
+          "role": "REGRESSION",
+          "condition": "UI·언어/폰트·보급/논리 용량·로드 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-GFX-009",
+      "ac": "V5-GFX-AC009",
+      "relations": [
+        {
+          "tv": "V5-TV-15",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-05",
+          "role": "CONDITIONAL",
+          "condition": "실제 장면/상황 전환 사건 관측",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-14",
+          "role": "CONDITIONAL",
+          "condition": "실제 표시·입력 적용과 결합 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-16",
+          "role": "REGRESSION",
+          "condition": "장면별 설정·리소스·이전 값 잔류/복원 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "req": "V5-GFX-010",
+      "ac": "V5-GFX-AC010",
+      "relations": [
+        {
+          "tv": "V5-TV-15",
+          "role": "DIRECT",
+          "condition": "해당 AC 원문 직접 검증",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-02",
+          "role": "CONDITIONAL",
+          "condition": "저장/불러오기·실행 권한 및 보호",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-10",
+          "role": "CONDITIONAL",
+          "condition": "게임 상태 지속성이 실제 필요한 경우만(도구 설정 제외)",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-14",
+          "role": "CONDITIONAL",
+          "condition": "프리셋의 실제 게임 표시/입력 지원 주장 시",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-03",
+          "role": "REGRESSION",
+          "condition": "설정 손상/실패·안전 복원",
+          "execution_status": "NOT_RUN"
+        },
+        {
+          "tv": "V5-TV-16",
+          "role": "REGRESSION",
+          "condition": "프리셋 revision/지원 환경 및 기존 표시/기능 회귀",
+          "execution_status": "NOT_RUN"
+        }
+      ],
+      "execution_status": "NOT_RUN"
+    }
+  ],
+  "canonical_tv": [
+    {
+      "id": "V5-TV-01",
+      "owner": "COM",
+      "scope": "범위 판정·기존 계약",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-COM-AC001",
+        "V5-COM-AC003"
+      ],
+      "conditional_ac": [
+        "V5-ENG-AC001"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-02",
+      "owner": "COM",
+      "scope": "원본·권리·승인",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-COM-AC002",
+        "V5-COM-AC004"
+      ],
+      "conditional_ac": [
+        "V5-ENG-AC001",
+        "V5-ENG-AC003",
+        "V5-ENG-AC004",
+        "V5-AI-AC002",
+        "V5-AI-AC004",
+        "V5-SYS-AC001",
+        "V5-SYS-AC002",
+        "V5-ECO-AC001",
+        "V5-ECO-AC003",
+        "V5-DUN-AC003",
+        "V5-DUN-AC004",
+        "V5-GFX-AC010"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-03",
+      "owner": "COM",
+      "scope": "실패·격리·비활성화·복구",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-COM-AC005",
+        "V5-ENG-AC004"
+      ],
+      "conditional_ac": [],
+      "regression_ac": [
+        "V5-COM-AC002",
+        "V5-ENG-AC005",
+        "V5-AI-AC001",
+        "V5-AI-AC003",
+        "V5-SYS-AC002",
+        "V5-SYS-AC003",
+        "V5-SYS-AC004",
+        "V5-ECO-AC002",
+        "V5-ECO-AC003",
+        "V5-DUN-AC001",
+        "V5-DUN-AC002",
+        "V5-DUN-AC003",
+        "V5-DUN-AC004",
+        "V5-GFX-AC010"
+      ]
+    },
+    {
+      "id": "V5-TV-04",
+      "owner": "ENG",
+      "scope": "엔진 접근·확장 대안",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-ENG-AC001",
+        "V5-ENG-AC002"
+      ],
+      "conditional_ac": [
+        "V5-DUN-AC003"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-05",
+      "owner": "ENG",
+      "scope": "런타임 읽기 관측",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-ENG-AC003"
+      ],
+      "conditional_ac": [
+        "V5-AI-AC001",
+        "V5-SYS-AC001",
+        "V5-DUN-AC001",
+        "V5-DUN-AC003",
+        "V5-GFX-AC009"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-06",
+      "owner": "ENG",
+      "scope": "환경·호환성",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-ENG-AC005"
+      ],
+      "conditional_ac": [
+        "V5-DUN-AC001",
+        "V5-DUN-AC002",
+        "V5-DUN-AC003",
+        "V5-DUN-AC004"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-07",
+      "owner": "AI",
+      "scope": "실시간 대사·문맥",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-AI-AC001",
+        "V5-AI-AC002"
+      ],
+      "conditional_ac": [],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-08",
+      "owner": "AI",
+      "scope": "AI 응답·연결·비용",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-AI-AC003",
+        "V5-AI-AC004"
+      ],
+      "conditional_ac": [
+        "V5-AI-AC001",
+        "V5-AI-AC002"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-09",
+      "owner": "SYS",
+      "scope": "상태·개체·기법",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-SYS-AC001",
+        "V5-SYS-AC003"
+      ],
+      "conditional_ac": [
+        "V5-AI-AC002",
+        "V5-SYS-AC004",
+        "V5-ECO-AC001",
+        "V5-ECO-AC003",
+        "V5-DUN-AC001",
+        "V5-DUN-AC002",
+        "V5-DUN-AC004",
+        "V5-GFX-AC003",
+        "V5-GFX-AC005"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-10",
+      "owner": "SYS",
+      "scope": "지속성·스토리·캠페인",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-SYS-AC002",
+        "V5-SYS-AC004",
+        "V5-DUN-AC002"
+      ],
+      "conditional_ac": [
+        "V5-SYS-AC003",
+        "V5-ECO-AC001",
+        "V5-ECO-AC002",
+        "V5-ECO-AC003",
+        "V5-DUN-AC003",
+        "V5-DUN-AC004",
+        "V5-GFX-AC005",
+        "V5-GFX-AC010"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-11",
+      "owner": "ECO",
+      "scope": "통화·가격·주기",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-ECO-AC001",
+        "V5-ECO-AC002"
+      ],
+      "conditional_ac": [
+        "V5-ECO-AC003"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-12",
+      "owner": "ECO",
+      "scope": "거래·시설 일관성",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-ECO-AC003"
+      ],
+      "conditional_ac": [
+        "V5-ECO-AC001",
+        "V5-ECO-AC002",
+        "V5-DUN-AC002"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-13",
+      "owner": "DUN",
+      "scope": "던전 구조·생성",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-DUN-AC001",
+        "V5-DUN-AC003"
+      ],
+      "conditional_ac": [
+        "V5-DUN-AC002",
+        "V5-DUN-AC004",
+        "V5-GFX-AC002"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-14",
+      "owner": "GFX",
+      "scope": "표시·입력·논리 규칙",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-GFX-AC001",
+        "V5-GFX-AC002",
+        "V5-GFX-AC003",
+        "V5-GFX-AC004",
+        "V5-GFX-AC007",
+        "V5-GFX-AC008"
+      ],
+      "conditional_ac": [
+        "V5-DUN-AC004",
+        "V5-GFX-AC005",
+        "V5-GFX-AC006",
+        "V5-GFX-AC009",
+        "V5-GFX-AC010"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-15",
+      "owner": "GFX",
+      "scope": "대상별 설정·프리셋",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-GFX-AC005",
+        "V5-GFX-AC006",
+        "V5-GFX-AC009",
+        "V5-GFX-AC010"
+      ],
+      "conditional_ac": [
+        "V5-GFX-AC004"
+      ],
+      "regression_ac": []
+    },
+    {
+      "id": "V5-TV-16",
+      "owner": "GFX",
+      "scope": "GFX 호환성·회귀",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [],
+      "conditional_ac": [],
+      "regression_ac": [
+        "V5-GFX-AC001",
+        "V5-GFX-AC002",
+        "V5-GFX-AC003",
+        "V5-GFX-AC004",
+        "V5-GFX-AC005",
+        "V5-GFX-AC006",
+        "V5-GFX-AC007",
+        "V5-GFX-AC008",
+        "V5-GFX-AC009",
+        "V5-GFX-AC010"
+      ]
+    },
+    {
+      "id": "V5-TV-17",
+      "owner": "DUN",
+      "scope": "신규 난이도 등록",
+      "execution_status": "NOT_RUN",
+      "direct_ac": [
+        "V5-DUN-AC004"
+      ],
+      "conditional_ac": [
+        "V5-GFX-AC008"
+      ],
+      "regression_ac": []
+    }
+  ],
+  "external_scenarios": [
+    {
+      "scenario": "THM T01",
+      "tv_refs": [
+        "V5-TV-01",
+        "V5-TV-17"
+      ],
+      "condition": "범위/등록; 신규 단계 후보에만 TV-17; 기존 등록 V4/V2",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "THM T02",
+      "tv_refs": [
+        "V5-TV-01",
+        "V5-TV-03",
+        "V5-TV-06"
+      ],
+      "condition": "기준 Source/build/revision, 변경 의도와 실제 관측; MA 재사용",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "THM T03",
+      "tv_refs": [
+        "V5-TV-07",
+        "V5-TV-08"
+      ],
+      "condition": "실시간 대사에 해당할 때만; 기존 번역/LOC2 유지, AI OFF·권한",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "THM T04",
+      "tv_refs": [
+        "V5-TV-09",
+        "V5-TV-10",
+        "V5-TV-13"
+      ],
+      "condition": "상태·분기·구조 결합 조건; 개별/조합 및 실패/중복",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "THM T05",
+      "tv_refs": [
+        "V5-TV-06",
+        "V5-TV-14",
+        "V5-TV-16"
+      ],
+      "condition": "리소스·두 로드 순서·실제 렌더/입력/재생; 전역 슬롯 증설 미승인",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "THM T06",
+      "tv_refs": [
+        "V5-TV-17"
+      ],
+      "condition": "DUN-AC004 직접 시험의 외부 시나리오 근거; 기존 난이도 조정 V4",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "THM T07",
+      "tv_refs": [
+        "V5-TV-06",
+        "V5-TV-10",
+        "V5-TV-17"
+      ],
+      "condition": "필수 DLC/모드·신규/기존 격리 시험 Save 및 해금",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "THM T08",
+      "tv_refs": [
+        "V5-TV-02",
+        "V5-TV-03",
+        "V5-TV-06"
+      ],
+      "condition": "승인/결과/회귀·revision stale 및 분모 독립",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "THM T09",
+      "tv_refs": [
+        "V5-TV-02",
+        "V5-TV-03"
+      ],
+      "condition": "권리/승인·기존 Export/복구; 패키지 인식은 기존 시험, 독립 배포 미승인",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "THM T10",
+      "tv_refs": [
+        "V5-TV-03",
+        "V5-TV-06"
+      ],
+      "condition": "규모별 실패·복구/호환성 관련 회귀, 기존 V3 PERF 측정 계약 유지",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "CM CT01",
+      "tv_refs": [
+        "V5-TV-04",
+        "V5-TV-16"
+      ],
+      "condition": "형식/등록/코덱/실제 재생과 미리보기 구분; 신규 엔진 기능 미승인",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "CM CT02",
+      "tv_refs": [
+        "V5-TV-05",
+        "V5-TV-10"
+      ],
+      "condition": "보스 처치와 퀘스트 완료·최초 재생/해금 순서 독립; 실패·철수·재도전",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "CM CT03",
+      "tv_refs": [
+        "V5-TV-14",
+        "V5-TV-16"
+      ],
+      "condition": "자막/폰트·글리프/음원·UI 표시 및 전역 자원 회귀",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "CM CT04",
+      "tv_refs": [
+        "V5-TV-04",
+        "V5-TV-05",
+        "V5-TV-10"
+      ],
+      "condition": "회고록 등록/교체·첫 재생/건너뛰기/해금/재감상; cheat 강제 공개≠정상",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "CM CT05",
+      "tv_refs": [
+        "V5-TV-10"
+      ],
+      "condition": "기존/신규 격리 시험 Save·재진입/정상 저장/재로드; 도구 쓰기 금지",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "CM CT06",
+      "tv_refs": [
+        "V5-TV-06",
+        "V5-TV-16"
+      ],
+      "condition": "두 로드 순서·실제 로드·normal/lore/cheat 구분, 기존 회고록/폰트 UI 회귀",
+      "role": "REFERENCE"
+    },
+    {
+      "scenario": "CM CT07",
+      "tv_refs": [
+        "V5-TV-02",
+        "V5-TV-03"
+      ],
+      "condition": "권리·안전 출력/복구, 기존 패키지 계약, 원본 fonts 직접 교체 금지",
+      "role": "REFERENCE"
+    }
+  ],
+  "logical_prerequisite_candidates": [
+    {
+      "from": "V5-COM-001",
+      "to": "V5-COM-003",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-COM-002",
+      "to": "V5-COM-004",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-COM-004",
+      "to": "V5-COM-005",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-COM-001",
+      "to": "V5-ENG-001",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-COM-003",
+      "to": "V5-ENG-002",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-001",
+      "to": "V5-ENG-002",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-COM-004",
+      "to": "V5-ENG-004",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-COM-005",
+      "to": "V5-ENG-004",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-001",
+      "to": "V5-ENG-003",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-002",
+      "to": "V5-ENG-004",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-004",
+      "to": "V5-ENG-005",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-003",
+      "to": "V5-SYS-001",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-SYS-001",
+      "to": "V5-SYS-002",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-SYS-001",
+      "to": "V5-SYS-003",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-SYS-001",
+      "to": "V5-SYS-004",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-COM-004",
+      "to": "V5-AI-004",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-AI-004",
+      "to": "V5-AI-002",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-AI-002",
+      "to": "V5-AI-003",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-AI-003",
+      "to": "V5-AI-001",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-003",
+      "to": "V5-AI-001",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-SYS-001",
+      "to": "V5-ECO-001",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ECO-001",
+      "to": "V5-ECO-003",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ECO-001",
+      "to": "V5-ECO-002",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-SYS-001",
+      "to": "V5-DUN-002",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-SYS-004",
+      "to": "V5-DUN-002",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-DUN-001",
+      "to": "V5-DUN-003",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-004",
+      "to": "V5-DUN-003",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-002",
+      "to": "V5-DUN-004",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-002",
+      "to": "V5-GFX-001",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-002",
+      "to": "V5-GFX-002",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-002",
+      "to": "V5-GFX-003",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-002",
+      "to": "V5-GFX-004",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-002",
+      "to": "V5-GFX-007",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-ENG-002",
+      "to": "V5-GFX-008",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-GFX-005",
+      "to": "V5-GFX-009",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-GFX-006",
+      "to": "V5-GFX-009",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    },
+    {
+      "from": "V5-GFX-009",
+      "to": "V5-GFX-010",
+      "role": "LOGICAL_PREREQUISITE_CANDIDATE"
+    }
+  ],
+  "graph_check": {
+    "nodes": 35,
+    "edges": 37,
+    "visited": 35,
+    "cycles": 0
+  },
+  "open": {
+    "clarify": [
+      "G11",
+      "G13"
+    ],
+    "evidence": [
+      "G14"
+    ],
+    "risks": [
+      "RISK-IDENTITY",
+      "RISK-LOC2",
+      "RISK-LOADORDER",
+      "RISK-RUNTIME",
+      "RISK-SAVE",
+      "RISK-WRITE",
+      "RISK-PACKAGE",
+      "RIGHTS"
+    ]
+  },
+  "checks": {
+    "forward_reverse_equal": true,
+    "duplicate_pairs": 0,
+    "invalid_endpoints": 0,
+    "unmapped_ac": 0,
+    "unreferenced_tv": 0,
+    "actual_tests": "NOT_RUN"
+  },
+  "guards": [
+    "V1-V4 unchanged",
+    "Original four sources and actual Save read-only",
+    "WorkspaceService single mutation path and explicit Export",
+    "Independent A0-A5 and runtime/research/implementation/execution/distribution/transmission/cost approvals",
+    "MCP OFF",
+    "No new formal requirement IDs",
+    "V1 priority",
+    "Historical BL-R04/05 and 82/16 exceptions preserved"
+  ]
+}

@@ -1,0 +1,5037 @@
+{
+  "document_id": "INV-FIX-06-12_V3_BAA",
+  "version": "v0.1",
+  "status": "REVIEW",
+  "parent_baseline": "SDD-V3-BASELINE-001 v1.0-RC2",
+  "source_blobs": {
+    "INV-PLAN-09_V3_Baseline_Manifest_RC2.json": "8bc11a8c962221c96881e27867a8532cb6075cf7",
+    "INV-PLAN-08_V3_AC-TV_ChangeSet_RC2.json": "a86f40666f08d60f691fd712f56e9b6c8424cb15",
+    "INV-FIX-04-05_V3_COM_Review_Revision.json": "713fb66ca769c06855520737449ed34760ed3380",
+    "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json": "e6a00a6ceaa8c6e880fc4406b8e261cc09ac305f",
+    "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json": "13be67f042ffd168746e9f0bc6267b2483cf5dae",
+    "INV-FIX-06-12_V3_CS_BA_Review_Revision.json": "457f647abe202e386c7b70b322a05db403177748",
+    "INV-FIX-06-12_V3_AMM_Review_Revision.json": "d2d5dedcf5f4a73df7cb453d7c60ae01a27c4630",
+    "PLAN-01-INTEGRATED-REQUIREMENT-INVENTORY.md": "c8599acc3f6c5aca2a9f3fb7590cfa73e9966dad",
+    "PLAN-01-NONSKIN-TV-SEMANTIC-REVIEW.md": "da06f5b6432323eedcd4f73c16f7def12c62e83d"
+  },
+  "source_documents": [
+    "https://app.notion.com/p/42dc68f5db4c81bd9f25e6f1c7541c00",
+    "https://app.notion.com/p/42dc68f5db4c813da28dde70bb9a0728",
+    "https://app.notion.com/p/42ec68f5db4c81cf8116de5f2c2e88c0"
+  ],
+  "requirements": [
+    {
+      "id": "V3-BAA-001",
+      "domain": "BAA",
+      "title": "대규모 작업 대상 설정",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC01",
+        "V3-BAA-AC27"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV01"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-005",
+        "COM-X06"
+      ],
+      "predecessor_refs_status": {
+        "CSET-005": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "COM-X06": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "17f993c282869a7f7633858c04432c3d9ee23d13139bffb621ed27a0dc6eff46",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "Source/RecordRef·Workspace·Revision·유형·범위",
+        "process": "대상과 포함/제외를 고정하고 규모·지원 수준·누락 기록",
+        "output": "대상 명세·수량·제외 근거",
+        "exception": "빈 선택≠전체, 동일 ID 다른 출처 독립",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-02",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-DRE-011"
+      ],
+      "existing_contract_refs": [
+        "CSET-005",
+        "COM-X06"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "CSET-005 지원 필드 편집은 대상 관리와 독립",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-002",
+      "domain": "BAA",
+      "title": "조건 기반 대상 선택",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC02",
+        "V3-BAA-AC27"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV01"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "COM-X06",
+        "CSET-001"
+      ],
+      "predecessor_refs_status": {
+        "COM-X06": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "CSET-001": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "b1e3132ffb1957023d9662e7f4d9788603ff852bb82f1bddae7bbe20c750b2a3",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "검색 조건·필터·지원 속성·snapshot",
+        "process": "조건 선택 결과와 Revision 고정, 재조회 차이 표시",
+        "output": "조건 및 대상 집합",
+        "exception": "오류 자동 제외 금지; 명시 제외 후 계획 갱신",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-02",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-DRE-011"
+      ],
+      "existing_contract_refs": [
+        "COM-X06",
+        "CSET-001"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "공통 검색 재사용 및 실행 범위 고정",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-003",
+      "domain": "BAA",
+      "title": "조정 규칙 생성 및 관리",
+      "priority": "P0",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC03",
+        "V3-BAA-AC28"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV02",
+        "V3-BAA-TV03"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-005"
+      ],
+      "predecessor_refs_status": {
+        "CSET-005": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "2eb3224ee8d6a50792e989843c63e5822c11c5082779a7c37f2f501dfbcb24e7",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "지원 필드·연산·단위·범위·순서",
+        "process": "조정 규칙의 입력/연산/순서/Revision/오류 정책 관리",
+        "output": "버전이 있는 규칙",
+        "exception": "미지원 연산/게임 규칙 임의 확정 금지; 문법 Plan",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-07",
+        "V3-COM-10"
+      ],
+      "domain_refs": [
+        "V3-GSE-007"
+      ],
+      "existing_contract_refs": [
+        "CSET-005"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "V2 수동 편집에서 규칙 기반 확장",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-004",
+      "domain": "BAA",
+      "title": "수치 및 계산식 기반 조정",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC04",
+        "V3-BAA-AC28"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV02",
+        "V3-BAA-TV03"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-005"
+      ],
+      "predecessor_refs_status": {
+        "CSET-005": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "131339fe62599798b2312001cc3dc1706f0e509d0addcb1e20e2279c5bf8977a",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "수치·비율·검증된 식·대상 값",
+        "process": "전후 값 및 단위·반올림·범위 판정",
+        "output": "변경 후보·계산 근거",
+        "exception": "0 나눗셈/타입/범위 오류 표시, 임의 보정 금지",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-04",
+        "V3-COM-05",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-GSE-007",
+        "V3-BA-017"
+      ],
+      "existing_contract_refs": [
+        "CSET-005"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "수동 수치 조정 확장, 식 구현 Plan",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-005",
+      "domain": "BAA",
+      "title": "확률 및 가중치 조정",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC05",
+        "V3-BAA-AC29"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV04",
+        "V3-BAA-TV05"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-005"
+      ],
+      "predecessor_refs_status": {
+        "CSET-005": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "e1b521e286025651ded411f62bc3a8c11768f988349e87654b07a2850722197d",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "확률·가중치·조건·규칙",
+        "process": "확률과 가중치 구분 및 확인된 단위·합계·범위 검사",
+        "output": "조정 후보·검증 범위",
+        "exception": "가중치=확률 단정 금지; 필수 미검증 규칙 실제 적용/출력 차단",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-04",
+        "V3-COM-05",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-GSE-008",
+        "V3-BA-012"
+      ],
+      "existing_contract_refs": [
+        "CSET-005"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "확률 의미 검증 별도",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-006",
+      "domain": "BAA",
+      "title": "성장 및 난이도 조정",
+      "priority": "P1",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC06"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV05"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "HB-001",
+        "CSET-005"
+      ],
+      "predecessor_refs_status": {
+        "HB-001": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "CSET-005": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "0a89feafe056e5d677e6c276714414b8bd6e58cf58014afc2bcfbe4f7d90b9a0",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "성장 단계·난이도·기준값",
+        "process": "기존 지원 단계에서 전후 값과 영향 비교",
+        "output": "단계별 조정 후보",
+        "exception": "누락 단계 임의 생성 금지, 신규 시스템 V4",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-05",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-BA-013",
+        "V3-CS-005"
+      ],
+      "existing_contract_refs": [
+        "HB-001",
+        "CSET-005"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "HB-001은 조회/가상 계산; 편집은 담당 설정",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-007",
+      "domain": "BAA",
+      "title": "경제 및 보상 조정",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC07",
+        "V3-BAA-AC29"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV04",
+        "V3-BAA-TV05"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-005",
+        "CSET-013"
+      ],
+      "predecessor_refs_status": {
+        "CSET-005": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "CSET-013": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "b5c642384301e5c1ed38cc51178b8f4d33f76b221ee776a0d907ccad72a1acc5",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "경제·비용·보상·참조",
+        "process": "지원 형식의 비용/보상 조정 및 영향 확인",
+        "output": "변경·단위·영향 후보",
+        "exception": "공용 Loot 전용 생성/편집 상세 보류, 미검증 필수 규칙 적용/출력 금지",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-05",
+        "V3-COM-06",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-BA-012",
+        "V3-DRE-008"
+      ],
+      "existing_contract_refs": [
+        "CSET-005",
+        "CSET-013"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "CSET-013 확인 규칙만, 신규 경제 V4",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-008",
+      "domain": "BAA",
+      "title": "Effect·Buff 일괄 조정",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC08",
+        "V3-BAA-AC30"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV06",
+        "V3-BAA-TV07"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-005",
+        "HB-005"
+      ],
+      "predecessor_refs_status": {
+        "CSET-005": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "HB-005": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "456b32937fc98d83e083f0dd36d6c5769a3a0abbc9e4d067ef40ca1caf899369",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "Effect/Buff·참조·대상·조건·기간",
+        "process": "공유 정의와 전문 편집기의 개별 참조 분리, 지원 필드 변경 및 영향",
+        "output": "변경 후보와 참조 영향",
+        "exception": "미지원 중첩/기간 임의 조정 금지; CL-02 책임 유지",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-03",
+        "V3-COM-05",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-CS-008",
+        "V3-CS-009",
+        "V3-BA-006"
+      ],
+      "existing_contract_refs": [
+        "CSET-005",
+        "HB-005"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "HB-005 가상 적용은 실제 편집과 다름",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-009",
+      "domain": "BAA",
+      "title": "참조 및 ID 변경",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC09",
+        "V3-BAA-AC30"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV06",
+        "V3-BAA-TV07"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-009",
+        "CSET-010"
+      ],
+      "predecessor_refs_status": {
+        "CSET-009": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "CSET-010": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "0b9944cefe63ed9533eaa8846115b0092210b0587c2f6aae9ccab5e237017345",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "ID·RecordRef·직접/역참조·Revision",
+        "process": "중복·직간접 영향 및 필수 참조 검사, 변경 후보 작성",
+        "output": "ID 매핑·영향·미해결",
+        "exception": "동일 ID만으로 교차 출처 치환 금지; 필수 오류 차단",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-03",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-DRE-002",
+        "V3-DRE-003",
+        "V3-DRE-008"
+      ],
+      "existing_contract_refs": [
+        "CSET-009",
+        "CSET-010"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "CSET-009/010 및 관계 계약 재사용",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-010",
+      "domain": "BAA",
+      "title": "문자열 및 대사 일괄 조정",
+      "priority": "P1",
+      "change_type": "REF",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC10",
+        "V3-BAA-AC31"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV08",
+        "V3-BAA-TV09"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "LOC-023"
+      ],
+      "predecessor_refs_status": {
+        "LOC-023": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "REUSES_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "266886946d5a867527432214e7ea2ec3ebb227cbd47b4fea4a24235e524a4be3",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "문자열·대사·언어·승인 번역·보호 규칙",
+        "process": "LOC-023의 미리보기/선택 적용/예외 및 번역 우선순위 재사용",
+        "output": "변경 후보·보호 위반·예외",
+        "exception": "보호 토큰·복수 대사·승인 번역·고정 용어 보존; 승인 예외 별도",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-02",
+        "V3-COM-07",
+        "V3-COM-11"
+      ],
+      "domain_refs": [
+        "V3-MA-002"
+      ],
+      "existing_contract_refs": [
+        "LOC-023"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "Localization 전문 책임 유지",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-011",
+      "domain": "BAA",
+      "title": "리소스 일괄 관리",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC11",
+        "V3-BAA-AC31"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV08",
+        "V3-BAA-TV09"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-012"
+      ],
+      "predecessor_refs_status": {
+        "CSET-012": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "eecf91a9b45b5131e9e2614328516d7a6559d7c43c83faea2f34617590c53de2",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "리소스·경로·형식·참조·권리·출처",
+        "process": "참조/복사 후보·누락·동적 참조·중복·권리 검사",
+        "output": "리소스 명세·제한",
+        "exception": "미사용 후보 자동 삭제 금지, 권리 불명 복제/전송/배포 제한",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-03",
+        "V3-COM-07"
+      ],
+      "domain_refs": [
+        "V3-MTL-009",
+        "V3-DRE-008"
+      ],
+      "existing_contract_refs": [
+        "CSET-012"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "CSET-012 참조/복사 구분",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-012",
+      "domain": "BAA",
+      "title": "콘텐츠 일괄 생성 및 변형",
+      "priority": "P1",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC12",
+        "V3-BAA-AC32"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV10"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-002",
+        "CSET-003",
+        "CSET-004"
+      ],
+      "predecessor_refs_status": {
+        "CSET-002": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "CSET-003": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "CSET-004": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "cc5511ad1a2a5ebb7d7ab54e56ae2f7b3a094077d3f175a6c86374faac1301c3",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "기존 지원 형식·템플릿/복사/Import·신규 ID",
+        "process": "대량 신규/복사/변형 초안 및 필수 등록·참조·출처 검사",
+        "output": "생성 후보·등록 상태·오류",
+        "exception": "임의 기본값 금지, 신규 시스템/공용 Loot 보류, 안전 초안과 출력 구분",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-07",
+        "V3-COM-11"
+      ],
+      "domain_refs": [
+        "V3-MTL-016"
+      ],
+      "existing_contract_refs": [
+        "CSET-002",
+        "CSET-003",
+        "CSET-004"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "CSET-002~004 및 CL-03-02 확장",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-013",
+      "domain": "BAA",
+      "title": "분석 기반 자동 조정 제안",
+      "priority": "P2",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC13",
+        "V3-BAA-AC33"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV11",
+        "V3-BAA-TV13"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-015"
+      ],
+      "predecessor_refs_status": {
+        "CSET-015": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "aed8a4997c093e009c3317e85705e292ac45e20bbff68af5e1684efe03f314c6",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "BA 지표·조건·근거·조정 후보",
+        "process": "예상 영향·불확실성을 포함한 제안 생성",
+        "output": "추천·근거·제약",
+        "exception": "자동 적용 및 실제 효과 확정 금지",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-05",
+        "V3-COM-06",
+        "V3-COM-07",
+        "V3-COM-11"
+      ],
+      "domain_refs": [
+        "V3-BA-019",
+        "V3-BA-021"
+      ],
+      "existing_contract_refs": [
+        "CSET-015"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "Diff 재사용, BA 분석에서 조정 후보 연결",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-014",
+      "domain": "BAA",
+      "title": "오버홀 제작 지원",
+      "priority": "P1",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC14",
+        "V3-BAA-AC32"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV10",
+        "V3-BAA-TV12"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "MB-02",
+        "MB-17"
+      ],
+      "predecessor_refs_status": {
+        "MB-02": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "MB-17": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "a0414d9e2381600d33f1f12be86650030aab7e759d5ca3f264a745177abb05b4",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "오버홀 콘텐츠·기존 규칙·리소스·참조",
+        "process": "구성별 변경 후보·의존/영향을 묶고 담당 편집기 연결",
+        "output": "오버홀 명세·단계·제약",
+        "exception": "기존 형식 V3, 신규 시스템 V4, 엔진 V5",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-02",
+        "V3-COM-03",
+        "V3-COM-07",
+        "V3-COM-11"
+      ],
+      "domain_refs": [
+        "V3-AMM-019",
+        "V3-BA-018"
+      ],
+      "existing_contract_refs": [
+        "MB-02",
+        "MB-17"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "MB-02/17 구성 기반, 실제 제작 Creator",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-015",
+      "domain": "BAA",
+      "title": "복합 작업 Workflow",
+      "priority": "P1",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC15",
+        "V3-BAA-AC34"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV12"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "MB-07",
+        "W-08"
+      ],
+      "predecessor_refs_status": {
+        "MB-07": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "W-08": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "2746801d19871d6810bb2ae1eda3b5cfff6303042b3bbf2c0131996d52a989ab",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "단계·입출력·의존·조건·Revision·승인",
+        "process": "Workflow 순서·실패/중단/승인 지점 명시 및 가상 실행",
+        "output": "단계 계획·실행 상태",
+        "exception": "선행 실패 시 의존 후속 단계 중지, 미승인 쓰기 금지",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-07",
+        "V3-COM-12",
+        "V3-COM-13"
+      ],
+      "domain_refs": [
+        "V3-DRE-009"
+      ],
+      "existing_contract_refs": [
+        "MB-07",
+        "W-08"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "MB-07 의존·W-08 저장 경계 참조",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-016",
+      "domain": "BAA",
+      "title": "조건부 작업 실행",
+      "priority": "P1",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC16",
+        "V3-BAA-AC34"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV12"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-017"
+      ],
+      "predecessor_refs_status": {
+        "CSET-017": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "fdf5ee56872df15b92413feb4b4498e467ee210772e43807049a6484ee034b4e",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "사용자 조건·대상 상태·지원 규칙",
+        "process": "충족/불충족/판정 불가 및 실행/건너뜀/중단 기록",
+        "output": "조건 판정·단계 결과",
+        "exception": "판정 불가를 자동 실행으로 전환 금지",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-04",
+        "V3-COM-07",
+        "V3-COM-12"
+      ],
+      "domain_refs": [
+        "V3-GSE-003"
+      ],
+      "existing_contract_refs": [
+        "CSET-017"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "CSET-017 검증 기반, 조건 실행 확장",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-017",
+      "domain": "BAA",
+      "title": "작업 프리셋 및 템플릿",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC17",
+        "V3-BAA-AC35"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV12",
+        "V3-BAA-TV18"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-004"
+      ],
+      "predecessor_refs_status": {
+        "CSET-004": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "f2238b9e5e2f5dd69f58a16d50dc637c42f838d55a519f7c804053bf06af2455",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "규칙·조건·범위·프리셋 Revision",
+        "process": "저장/복사/재조회 및 적용 전 현재 대상·버전 비교",
+        "output": "프리셋과 차이",
+        "exception": "이전 승인/외부 권한 자동 계승 금지, 콘텐츠/문서 템플릿과 구분",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-07",
+        "V3-COM-08",
+        "V3-COM-10"
+      ],
+      "domain_refs": [
+        "V3-AMM-010"
+      ],
+      "existing_contract_refs": [
+        "CSET-004"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "CSET-004 콘텐츠 템플릿과 동등 아님",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-018",
+      "domain": "BAA",
+      "title": "가상 실행 및 변경 미리보기",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC18",
+        "V3-BAA-AC33",
+        "V3-BAA-AC36"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV11",
+        "V3-BAA-TV13"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-05"
+      ],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "CSET-015"
+      ],
+      "predecessor_refs_status": {
+        "CSET-015": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "aa32b17932ae3bc20161c66d2f01b7c6c4d414986e46305b563e0b8208862412",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "대상 snapshot·규칙·변경 후보·검증 조건",
+        "process": "Dry Run 전후 값·오류·제외·영향·완료 범위 기록",
+        "output": "미리보기·검증 상태·근거",
+        "exception": "원본/Save/Workspace 실제 변경 없음; stale·오류 자동 생략 금지",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-05",
+        "V3-COM-06",
+        "V3-COM-07",
+        "V3-COM-13"
+      ],
+      "domain_refs": [
+        "V3-DRE-013",
+        "V3-BA-018"
+      ],
+      "existing_contract_refs": [
+        "CSET-015"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "CSET-015 Diff 및 COM 가상 환경 재사용",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-019",
+      "domain": "BAA",
+      "title": "변경 영향 및 충돌 검사",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC19",
+        "V3-BAA-AC36"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV07",
+        "V3-BAA-TV13"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-05"
+      ],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "MB-10",
+        "MB-20"
+      ],
+      "predecessor_refs_status": {
+        "MB-10": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "MB-20": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "1ada137d1edef5bb37ab5016e2d20b20dd60a198e6472c5c337de8961d4cae93",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "미리보기·참조·필수 규칙·권리·Revision",
+        "process": "변경 영향/충돌/보호 위반 및 SAVE_BLOCK/EXPORT_BLOCK 독립 판정",
+        "output": "영향·오류/경고/미확인·차단",
+        "exception": "필수 미확인 출력 차단, 안전 초안 별도; 명시 제외 후 재검증",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-03",
+        "V3-COM-07",
+        "V3-COM-12"
+      ],
+      "domain_refs": [
+        "V3-DRE-008",
+        "V3-AMM-004"
+      ],
+      "existing_contract_refs": [
+        "MB-10",
+        "MB-20"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "MB-10/20 및 SUP-05",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-020",
+      "domain": "BAA",
+      "title": "작업 승인 및 적용",
+      "priority": "P0",
+      "change_type": "REF",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC20",
+        "V3-BAA-AC37"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV14",
+        "V3-BAA-TV18"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-05"
+      ],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "W-08",
+        "W-11",
+        "COM-X09"
+      ],
+      "predecessor_refs_status": {
+        "W-08": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "W-11": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "COM-X09": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "REUSES_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "1711033a2837a03a90b3835df4c675a50ed43a3bbd77aff57ce39f00e35404fa",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "검증 미리보기·대상/규칙/Revision·승인",
+        "process": "승인된 변경만 WorkspaceService 검증·잠금·안전 저장, 실제 결과 대조",
+        "output": "적용 상태·새 Revision·오류",
+        "exception": "stale/승인 불일치/잠금 실패 차단, 저장 실패 복구, 성공분만 dirty 해제",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-07",
+        "V3-COM-12",
+        "V3-COM-13"
+      ],
+      "domain_refs": [
+        "V3-AMM-018"
+      ],
+      "existing_contract_refs": [
+        "W-08",
+        "W-11",
+        "COM-X09"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "W-08/11·COM-X09, 외부 적용 별도",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-021",
+      "domain": "BAA",
+      "title": "작업 대기열 및 진행 관리",
+      "priority": "P0",
+      "change_type": "REF",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC21",
+        "V3-BAA-AC38"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV15",
+        "V3-BAA-TV16"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-06"
+      ],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "AC-G06"
+      ],
+      "predecessor_refs_status": {
+        "AC-G06": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "REUSES_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "f4ad9eb58a522dec96c64c9d1a3671713e6d6a34d73f2b86409b1c4455a2f934",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "작업 ID·규모·단계·진행·취소·오류",
+        "process": "대기/실행/취소/부분 완료/실패와 실제 적용 상태 구분",
+        "output": "작업 상태·처리 범위·성능",
+        "exception": "미측정≠0, 취소 가능 범위/완료분 표시, 부분을 전체 성공으로 표시 금지",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-07",
+        "V3-COM-12",
+        "V3-COM-13"
+      ],
+      "domain_refs": [
+        "V3-AMM-022"
+      ],
+      "existing_contract_refs": [
+        "AC-G06"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "AC-G06/COM-13 공통 상태, PERF 상세 측정",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-022",
+      "domain": "BAA",
+      "title": "실패 처리 및 작업 복구",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC22",
+        "V3-BAA-AC38"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV15",
+        "V3-BAA-TV16"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-06"
+      ],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "W-09",
+        "W-10",
+        "W-12",
+        "W-14",
+        "W-16"
+      ],
+      "predecessor_refs_status": {
+        "W-09": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "W-10": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "W-12": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "W-14": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "W-16": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "17c15e7401a05eb10bdddcb93e33160935eb8357419e774d2ee0af08a1af7df3",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "쓰기 상태·정상본/백업·복구 초안·오류",
+        "process": "실패/중단 시 정상본 및 미저장 변경 보호, 검증된 복구 및 재시도 조건 표시",
+        "output": "복구 상태·증거·실패 안내",
+        "exception": "복구 실패 추가 쓰기 차단; 묵시적 덮어쓰기 금지; 원자성/저널 Plan",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-07",
+        "V3-COM-08",
+        "V3-COM-13"
+      ],
+      "domain_refs": [
+        "V3-AMM-018"
+      ],
+      "existing_contract_refs": [
+        "W-09",
+        "W-10",
+        "W-12",
+        "W-14",
+        "W-16"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "W-09/10/12/14/16 및 SUP-06",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-023",
+      "domain": "BAA",
+      "title": "변경 이력 및 Revision 관리",
+      "priority": "P0",
+      "change_type": "EXT",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC23",
+        "V3-BAA-AC39"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV17"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "MB-13",
+        "W-14",
+        "W-16"
+      ],
+      "predecessor_refs_status": {
+        "MB-13": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "W-14": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "W-16": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "EXTENDS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "4a9fc1fca61127c44df413c73396d5d74a59d1b4e591b8a648e59328d7815d54",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "전후 Revision·계획·실행 결과",
+        "process": "이전/현재 이력 보존, 지원 Undo/Redo 및 재실행 범위 검사",
+        "output": "변경 이력·복원 후보·새 작업 상태",
+        "exception": "현재 Revision 및 필요한 승인 없이 되돌리기 금지, 원본 불변",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-01",
+        "V3-COM-07",
+        "V3-COM-08"
+      ],
+      "domain_refs": [
+        "V3-AMM-023"
+      ],
+      "existing_contract_refs": [
+        "MB-13",
+        "W-14",
+        "W-16"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "MB-13 및 W-14/16 복원 재사용",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-024",
+      "domain": "BAA",
+      "title": "반복 작업 자동화",
+      "priority": "P1",
+      "change_type": "ADD",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC24",
+        "V3-BAA-AC35"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV12",
+        "V3-BAA-TV18"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "W-08"
+      ],
+      "predecessor_refs_status": {
+        "W-08": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "DEPENDS_ON_OR_REUSES",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "4d0a77c70a9f0f00df5de2fde44e1fa880b928dc35976999031e2f4ab2a92afb",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "사용자 시작 요청·반복/조건 규칙·Revision",
+        "process": "프로그램 내부 수동 시작·반복·조건부 실행, 가상 검증 및 승인 범위 유지",
+        "output": "계획·이력·결과",
+        "exception": "예약/상주/무인 적용 제외; 이전 승인 자동 계승 금지",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-10",
+        "V3-COM-12",
+        "V3-COM-13"
+      ],
+      "domain_refs": [
+        "V3-AMM-022"
+      ],
+      "existing_contract_refs": [
+        "W-08"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "COM-12 실행 제어 재사용",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-025",
+      "domain": "BAA",
+      "title": "자동화 권한 및 안전 관리",
+      "priority": "P0",
+      "change_type": "SUP",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC25",
+        "V3-BAA-AC37",
+        "V3-BAA-AC40"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV14",
+        "V3-BAA-TV18"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [
+        "SUP-05",
+        "SUP-08"
+      ],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "COM-X09",
+        "COM-X10"
+      ],
+      "predecessor_refs_status": {
+        "COM-X09": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "COM-X10": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "SUPPLEMENTS_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "7a19db49c4aeb8d19c4dfe09c24848ad226213aa6ccf9c556b92e1a6fe4e0732",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "작업 유형·권한·대상·Revision·승인·검증",
+        "process": "A0 조회/A1 가상/A2 초안/A3 승인 Workspace/A4 별도 게임 Export/A5 검증 외부 설정의 권한 독립 판정",
+        "output": "권한·승인 범위·차단 근거",
+        "exception": "번호 순서가 권한 상속 아님; A5 보호영역 밖 검증 인터페이스·별도 승인/복구; 원본/Save 금지",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-07",
+        "V3-COM-11",
+        "V3-COM-12"
+      ],
+      "domain_refs": [
+        "V3-AMM-017",
+        "V3-AMM-018"
+      ],
+      "existing_contract_refs": [
+        "COM-X09",
+        "COM-X10"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "COM-X09/10, CL-V3-02/03, SUP-05/08",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    },
+    {
+      "id": "V3-BAA-026",
+      "domain": "BAA",
+      "title": "작업 결과 저장 및 기능 연계",
+      "priority": "P1",
+      "change_type": "REF",
+      "change_status": "CANDIDATE",
+      "scope_approval": "DOMAIN_POLICY_APPROVED_DETAIL_REVIEW",
+      "definition_source": "RETAINED_SPECIFY_SUMMARY_NOT_ORIGINAL",
+      "revision": null,
+      "revision_status": "REVIEW_REVISION_PINNED_NOT_CONFIRMED",
+      "ac_refs": [
+        "V3-BAA-AC26",
+        "V3-BAA-AC40"
+      ],
+      "tv_refs": [
+        "V3-BAA-TV16",
+        "V3-BAA-TV17",
+        "V3-BAA-TV18"
+      ],
+      "policy_refs": [
+        "CL-V3-02",
+        "CL-V3-03",
+        "CL-V3-06",
+        "CL-V3-08"
+      ],
+      "sup_refs": [],
+      "priority_source": "RC2_RETAINED_WORKING_PRIORITY_NOT_VERBATIM",
+      "implementation_status": "NOT_ASSESSED",
+      "predecessor_or_shared_refs": [
+        "MB-01",
+        "MB-19"
+      ],
+      "predecessor_refs_status": {
+        "MB-01": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION",
+        "MB-19": "EXACT_ID_PRESENT_IN_EXISTING_CLASSIFICATION"
+      },
+      "relation_status": "CANDIDATE_NOT_EQUIVALENCE",
+      "relation_type": "REUSES_CANDIDATE",
+      "relation_source_document": "SDD-V2-COM-001",
+      "relation_source_url": "https://app.notion.com/p/42cc68f5db4c815781c5e905870ca153",
+      "deferred_tv_refs": [],
+      "review_snapshot_sha256": "a66cb620b9c42f56d08e6677fa963958cd586cb4f629305080ef38745aff2aa6",
+      "review_revision": "R001-REVIEW",
+      "definition_review_source": "RECONSTRUCTED_FROM_RC2_SUMMARY_AC_AND_EXISTING_CONTRACTS_NOT_ORIGINAL",
+      "definition": {
+        "input": "결과·오류·승인·Revision·검증·목적지",
+        "process": "실행 이력 저장 및 관련 Creator/Editor/Localization/Report 문맥 전달",
+        "output": "추적 기록·연계 후보",
+        "exception": "전달 자체 자동 변경/Export 금지, 명시 저장 성공 작업만 등록; 실패 상태 기록",
+        "constraint": "CL-V3-02/03 및 V2 CL-02/03/06, COM 보호 계약 계승. 원본 4종·Save RO. WorkspaceService 단일 게임 데이터 변경 책임, Export/외부 설정 별도 승인. 지원 형식·계산식·Windows 안전 쓰기·성능 목표·시험 환경 Plan/Verify. 예약/상주/무인 변경 보류."
+      },
+      "common_refs": [
+        "V3-COM-07",
+        "V3-COM-08",
+        "V3-COM-11"
+      ],
+      "domain_refs": [
+        "V3-BA-022",
+        "V3-AMM-024"
+      ],
+      "existing_contract_refs": [
+        "MB-01",
+        "MB-19"
+      ],
+      "relationship_review": {
+        "disposition": "CONTRACT_REUSE_OR_EXTENSION_NOT_ID_MERGE",
+        "reason": "MB-01/19 등록 및 전문 설정 연계",
+        "unresolved_equivalence": true
+      },
+      "review_status": "REVIEW",
+      "scope_change": false
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC01",
+      "req": [
+        "V3-BAA-001"
+      ],
+      "tv": [
+        "V3-BAA-TV01"
+      ],
+      "condition": "작업 대상의 출처·유형·Workspace·Revision 및 범위를 지정하고 제외 대상을 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV01"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G02",
+        "AC-G03"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "동일 ID 복수 출처·빈 선택·누락",
+        "expected": "snapshot과 실제 대상 수 일치, 실패/제외 구분",
+        "parent_tv_review_refs": [
+          "P1-TV-SOURCE",
+          "P1-TV-SEARCH"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV01",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV01"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC02",
+      "req": [
+        "V3-BAA-002"
+      ],
+      "tv": [
+        "V3-BAA-TV01"
+      ],
+      "condition": "조건 검색·필터 및 선택 결과를 고정하고 실제 처리 대상 수와 누락을 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV01"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G02",
+        "AC-G03"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "복수 필터·미지원 속성·선택 후 변경",
+        "expected": "조건/대상 일치, 누락 및 변경 표시",
+        "parent_tv_review_refs": [
+          "P1-TV-SEARCH",
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV01",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV01"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC03",
+      "req": [
+        "V3-BAA-003"
+      ],
+      "tv": [
+        "V3-BAA-TV02",
+        "V3-BAA-TV03"
+      ],
+      "condition": "조정 규칙의 입력·연산·단위·범위·순서 및 버전을 정의한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV02",
+        "V3-BAA-TV03"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "상이 순서·단위·규칙 버전",
+        "expected": "규칙과 오류 정책 독립 보존",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-GAME"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV02",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-BAA-TV03",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV02",
+          "V3-BAA-TV03"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC04",
+      "req": [
+        "V3-BAA-004"
+      ],
+      "tv": [
+        "V3-BAA-TV02"
+      ],
+      "condition": "수치·비율·계산식 적용 결과와 반올림·범위 초과·잘못된 입력을 구분한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV02"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "정상 비율·0 나눗셈·범위 초과",
+        "expected": "기대값·반올림·오류 구분, 실제 불변",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV02",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV02"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC05",
+      "req": [
+        "V3-BAA-005"
+      ],
+      "tv": [
+        "V3-BAA-TV04"
+      ],
+      "condition": "확률과 가중치를 구분하여 조정하고 합계·허용 범위·미확인 규칙을 검사한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV04"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "확률/가중치 혼합·합계 오류·미확인",
+        "expected": "유형·범위 및 차단 상태 정확",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV04",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV04"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC06",
+      "req": [
+        "V3-BAA-006"
+      ],
+      "tv": [
+        "V3-BAA-TV05"
+      ],
+      "condition": "성장 및 난이도 곡선 변경 전후 값을 비교하며 누락 단계는 임의 생성하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV05"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "누락 단계·상이 장비/난이도",
+        "expected": "기준 및 변경값 일치, 누락 보존",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV05",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV05"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC07",
+      "req": [
+        "V3-BAA-007"
+      ],
+      "tv": [
+        "V3-BAA-TV05"
+      ],
+      "condition": "경제·비용·보상 조정의 대상과 참조 및 변경 영향을 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV05"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "상이 비용 단위·보상 참조 누락",
+        "expected": "단위/참조/영향 표시 및 차단",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV05",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV05"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC08",
+      "req": [
+        "V3-BAA-008"
+      ],
+      "tv": [
+        "V3-BAA-TV06"
+      ],
+      "condition": "Effect·Buff 일괄 조정 시 조건·대상·단위·기간·참조를 확인한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV06"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "공유 정의·개별 참조·미확인 기간",
+        "expected": "책임·단위·조건·기간 보존",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV06",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV06"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC09",
+      "req": [
+        "V3-BAA-009"
+      ],
+      "tv": [
+        "V3-BAA-TV07"
+      ],
+      "condition": "ID 및 참조 변경 시 직접·역참조·충돌·미해결 대상을 미리 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV07"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "동일 ID 다른 출처·공유 참조·누락",
+        "expected": "출처/참조 정확, 필수 누락 차단",
+        "parent_tv_review_refs": [
+          "P1-TV-SOURCE",
+          "P1-TV-GAME"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV07",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV07"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC10",
+      "req": [
+        "V3-BAA-010"
+      ],
+      "tv": [
+        "V3-BAA-TV08"
+      ],
+      "condition": "문자열·대사 조정은 LOC-023을 재사용하며 보호 토큰과 정상 복수 대사를 보존한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV08"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-LOC2"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G10"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "복수 대사·보호 토큰·승인 번역·예외",
+        "expected": "보호 및 위반 차단, 예외 근거 기록",
+        "parent_tv_review_refs": [
+          "P1-TV-LOC2",
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV08",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV08"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC11",
+      "req": [
+        "V3-BAA-011"
+      ],
+      "tv": [
+        "V3-BAA-TV09"
+      ],
+      "condition": "리소스 일괄 작업은 경로·형식·참조·권리·중복 후보를 확인하며 원본을 변경하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV09"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-RESOURCE",
+        "P1-TV-RIGHTS"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G08",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "동적 참조·누락 경로·권리 불명·중복",
+        "expected": "미사용 후보와 실제 참조 구분, 원본 불변",
+        "parent_tv_review_refs": [
+          "P1-TV-RESOURCE",
+          "P1-TV-RIGHTS",
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV09",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV09"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC12",
+      "req": [
+        "V3-BAA-012"
+      ],
+      "tv": [
+        "V3-BAA-TV10"
+      ],
+      "condition": "검증된 기존 형식으로 대량 생성·변형 후보를 작성하고 신규 ID 및 참조를 검사한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV10"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-PACKAGE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "신규/복사/템플릿/Import 및 ID 충돌",
+        "expected": "필수 필드·참조·출처 검사, 안전 초안/출력 구분",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SOURCE",
+          "P1-TV-PACKAGE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV10",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "실제 등록/출력 검증과 안전한 미완성 초안 구분"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV10"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC13",
+      "req": [
+        "V3-BAA-013"
+      ],
+      "tv": [
+        "V3-BAA-TV11"
+      ],
+      "condition": "분석 기반 조정 제안의 지표·조건·근거·불확실성을 표시하며 자동 적용하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV11"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "근거 있는 제안·미검증 지표",
+        "expected": "추천/가상 결과/실제 적용 구분",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV11",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV11"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC14",
+      "req": [
+        "V3-BAA-014"
+      ],
+      "tv": [
+        "V3-BAA-TV10",
+        "V3-BAA-TV12"
+      ],
+      "condition": "오버홀 작업 범위를 콘텐츠·규칙·참조·리소스별로 구성하고 기존 형식 및 버전 경계를 유지한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV10",
+        "V3-BAA-TV12"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-GAME",
+        "P1-TV-PACKAGE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11",
+        "AC-G14",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "복수 콘텐츠·미지원 규칙·리소스",
+        "expected": "범위·참조 유지, 미지원 분리",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SOURCE",
+          "P1-TV-PACKAGE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV10",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "실제 생성/등록/출력만, 구성 명세 독립"
+          },
+          {
+            "tv_id": "V3-BAA-TV12",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "복합 Workflow 실행 선택 시, 구성 조회 독립"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV10",
+          "V3-BAA-TV12"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC15",
+      "req": [
+        "V3-BAA-015"
+      ],
+      "tv": [
+        "V3-BAA-TV12"
+      ],
+      "condition": "복합 Workflow의 단계·의존성·입출력·실패 처리 및 승인 지점을 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV12"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G14"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "분기·선행 실패·순환·독립 단계",
+        "expected": "의존 단계 차단, 독립 단계 범위 기록",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-LOG",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV12",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV12"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC16",
+      "req": [
+        "V3-BAA-016"
+      ],
+      "tv": [
+        "V3-BAA-TV12"
+      ],
+      "condition": "조건부 작업의 조건 판정과 실행·건너뜀·판정 불가를 기록한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV12"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G14"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "참/거짓/불명·대상 변경",
+        "expected": "실행/건너뜀/판정 불가 구분",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-CONFIG",
+          "P1-TV-LOG"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV12",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV12"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC17",
+      "req": [
+        "V3-BAA-017"
+      ],
+      "tv": [
+        "V3-BAA-TV12"
+      ],
+      "condition": "프리셋·템플릿의 버전·조건·사용 범위를 저장하고 적용 전 현재 대상과 비교한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV12"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G14"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "저장/복사·변경 Revision 재실행",
+        "expected": "조건·버전 보존, 권한 미계승",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-AUTH"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV12",
+            "role": "CONTEXT_ONLY",
+            "scope": "프리셋 저장/조회는 Workflow 실행과 독립; CONFIG 검증"
+          }
+        ],
+        "active_domain_tv_refs": [],
+        "context_domain_tv_refs": [
+          "V3-BAA-TV12"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC18",
+      "req": [
+        "V3-BAA-018"
+      ],
+      "tv": [
+        "V3-BAA-TV13"
+      ],
+      "condition": "Dry Run 결과에 변경 전후 값·대상·오류·제외·영향을 표시하며 실제 파일을 변경하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV13"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "정상/오류/제외/중단·실제 snapshot",
+        "expected": "전후·전체 분모·부분 상태, 실제 불변",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SOURCE",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV13",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV13"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC19",
+      "req": [
+        "V3-BAA-019"
+      ],
+      "tv": [
+        "V3-BAA-TV07",
+        "V3-BAA-TV13"
+      ],
+      "condition": "변경 영향·충돌·필수 규칙·권리와 SAVE_BLOCK/EXPORT_BLOCK을 구분한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV07",
+        "V3-BAA-TV13"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G02",
+        "AC-G03",
+        "AC-G11",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "필수 참조 오류·안전 초안·권리 제한·저장 실패",
+        "expected": "차단 범위와 근거/제외 표시",
+        "parent_tv_review_refs": [
+          "P1-TV-SOURCE",
+          "P1-TV-GAME",
+          "P1-TV-RIGHTS",
+          "P1-TV-WRITE",
+          "P1-TV-PACKAGE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV07",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-BAA-TV13",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV07",
+          "V3-BAA-TV13"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC20",
+      "req": [
+        "V3-BAA-020"
+      ],
+      "tv": [
+        "V3-BAA-TV14",
+        "V3-BAA-TV18"
+      ],
+      "condition": "명시 승인된 대상·규칙·Revision의 변경만 WorkspaceService를 통해 수행한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV14",
+        "V3-BAA-TV18"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-SOURCE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G02",
+        "AC-G03",
+        "AC-G11",
+        "AC-G14"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "승인 일치/불일치·동시 쓰기·저장 실패",
+        "expected": "승인 범위만 변경, 실패 정상본 보존",
+        "parent_tv_review_refs": [
+          "P1-TV-AUTH",
+          "P1-TV-WRITE",
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV14",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-BAA-TV18",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "A3 적용 권한 시험, A4/A5 별도"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV14",
+          "V3-BAA-TV18"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC21",
+      "req": [
+        "V3-BAA-021"
+      ],
+      "tv": [
+        "V3-BAA-TV15"
+      ],
+      "condition": "작업 대기열·진행률·중단·부분 완료·실패를 구분하고 실제 적용 상태를 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV15"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-LOG"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "대기·취소·부분 실패·용량 부족",
+        "expected": "상태/분모/실제 적용 일치",
+        "parent_tv_review_refs": [
+          "P1-TV-LOG",
+          "P1-TV-UI",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV15",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV15"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC22",
+      "req": [
+        "V3-BAA-022"
+      ],
+      "tv": [
+        "V3-BAA-TV16"
+      ],
+      "condition": "쓰기 실패·중단·용량 부족·권한 오류 시 정상본을 보존하며 복구 상태 및 재시도 조건을 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV16"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "쓰기/권한/용량 오류·중단·복구 실패",
+        "expected": "정상본 보호·실패 표시·추가 쓰기 차단",
+        "parent_tv_review_refs": [
+          "P1-TV-WRITE",
+          "P1-TV-CONFIG",
+          "P1-TV-LOG"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV16",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV16"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC23",
+      "req": [
+        "V3-BAA-023"
+      ],
+      "tv": [
+        "V3-BAA-TV17"
+      ],
+      "condition": "변경 전후 Revision과 변경 기록을 보존하고 지원되는 Undo/Redo의 범위를 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV17"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "Undo/Redo 요청·동시 변경·실패",
+        "expected": "이력 보존, stale/미지원 복원 차단",
+        "parent_tv_review_refs": [
+          "P1-TV-WRITE",
+          "P1-TV-CONFIG",
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV17",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV17"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC24",
+      "req": [
+        "V3-BAA-024"
+      ],
+      "tv": [
+        "V3-BAA-TV12",
+        "V3-BAA-TV18"
+      ],
+      "condition": "프로그램 내부의 수동·반복·조건부 작업을 지원하되 예약·상주·무인 적용을 제외한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV12",
+        "V3-BAA-TV18"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G14"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "반복/조건·이전 승인 재사용 시도",
+        "expected": "무승인 실제 변경 0, 상주/예약 없음",
+        "parent_tv_review_refs": [
+          "P1-TV-AUTH",
+          "P1-TV-LOG",
+          "P1-TV-CONFIG"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV12",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-BAA-TV18",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "실제 변경 권한, 안전한 읽기/가상 작업 독립"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV12",
+          "V3-BAA-TV18"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC25",
+      "req": [
+        "V3-BAA-025"
+      ],
+      "tv": [
+        "V3-BAA-TV18"
+      ],
+      "condition": "A0 조회·A1 가상·A2 초안·A3 승인 Workspace·A4 별도 Export·A5 검증된 외부 설정 적용의 권한 범위를 분리한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV18"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G14"
+      ],
+      "proposed_additional_condition": "A5는 보호 대상 밖의 검증된 외부 설정에 한하며 A3·A4 승인으로 대체할 수 없다.",
+      "additional_tv_candidates": [
+        "P1-TV-AUTH"
+      ],
+      "supplement_status": "REVIEW_NOT_REPLACEMENT",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "A0~A5별 요청·stale·보호 경로·MCP",
+        "expected": "독립 권한, 보호 쓰기 및 미승인 차단",
+        "parent_tv_review_refs": [
+          "P1-TV-AUTH",
+          "P1-TV-WRITE",
+          "P1-TV-PATH"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV18",
+            "role": "ACTIVE_SCOPE",
+            "scope": "A0~A5 각각 권한 판정 및 보호 시험, A5 실제 지원은 AMM 별도"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV18"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC26",
+      "req": [
+        "V3-BAA-026"
+      ],
+      "tv": [
+        "V3-BAA-TV16",
+        "V3-BAA-TV17"
+      ],
+      "condition": "작업 결과와 오류·승인·Revision·검증 상태를 저장하고 관련 기능 및 Report에 전달한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV16",
+        "V3-BAA-TV17"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "성공/실패/미승인 결과 저장 및 전달",
+        "expected": "근거·상태 유지, 자동 변경 없음",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-LOG",
+          "P1-TV-LINK"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV16",
+            "role": "CONTEXT_ONLY",
+            "scope": "오류 기록/전달은 실제 복구 성공과 독립; CONFIG/LOG/LINK 검증"
+          },
+          {
+            "tv_id": "V3-BAA-TV17",
+            "role": "CONTEXT_ONLY",
+            "scope": "결과 기록/전달은 Undo/Redo 실제 변경과 독립"
+          }
+        ],
+        "active_domain_tv_refs": [],
+        "context_domain_tv_refs": [
+          "V3-BAA-TV16",
+          "V3-BAA-TV17"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC27",
+      "req": [
+        "V3-BAA-001",
+        "V3-BAA-002"
+      ],
+      "tv": [
+        "V3-BAA-TV01"
+      ],
+      "condition": "대상 선택 이후 데이터가 변경되면 기존 선택 스냅샷과 실제 대상의 차이를 표시한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV01"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G02",
+        "AC-G03"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "선택 후 Revision 변경·누락",
+        "expected": "선택 snapshot 보존, 실제 차이·제외·실패 표시 및 재검증",
+        "parent_tv_review_refs": [
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV01",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV01"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC28",
+      "req": [
+        "V3-BAA-003",
+        "V3-BAA-004"
+      ],
+      "tv": [
+        "V3-BAA-TV02",
+        "V3-BAA-TV03"
+      ],
+      "condition": "연산 순서·단위·반올림·오류 정책이 동일한 조건에서 동일 결과를 생성하는지 검사한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV02",
+        "V3-BAA-TV03"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "동일/상이 연산 순서·단위·오류 정책",
+        "expected": "동일 조건 재현 및 순서 차이 추적",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-CONFIG"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV02",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-BAA-TV03",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV02",
+          "V3-BAA-TV03"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC29",
+      "req": [
+        "V3-BAA-005",
+        "V3-BAA-007"
+      ],
+      "tv": [
+        "V3-BAA-TV04",
+        "V3-BAA-TV05"
+      ],
+      "condition": "미검증 확률·보상 규칙을 확정 수치로 적용하거나 게임용 출력하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV04",
+        "V3-BAA-TV05"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "미검증 확률/보상 및 안전 초안",
+        "expected": "확정값 적용/출력 차단, 안전 초안 별도",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-PACKAGE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV04",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-BAA-TV05",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV04",
+          "V3-BAA-TV05"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC30",
+      "req": [
+        "V3-BAA-008",
+        "V3-BAA-009"
+      ],
+      "tv": [
+        "V3-BAA-TV06",
+        "V3-BAA-TV07"
+      ],
+      "condition": "공유 정의 변경과 개별 참조 변경의 책임을 구분하며 미해결 필수 참조는 차단한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV06",
+        "V3-BAA-TV07"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-SOURCE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G02",
+        "AC-G03",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "공유 정의·개별 참조·필수 미해결",
+        "expected": "책임·영향 분리, 필수 오류 차단",
+        "parent_tv_review_refs": [
+          "P1-TV-SOURCE",
+          "P1-TV-GAME"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV06",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-BAA-TV07",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV06",
+          "V3-BAA-TV07"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC31",
+      "req": [
+        "V3-BAA-010",
+        "V3-BAA-011"
+      ],
+      "tv": [
+        "V3-BAA-TV08",
+        "V3-BAA-TV09"
+      ],
+      "condition": "보호 토큰·복수 대사·권리 제한·동적 참조를 보존하고 미사용 후보를 자동 삭제하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV08",
+        "V3-BAA-TV09"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-LOC2",
+        "P1-TV-RESOURCE",
+        "P1-TV-RIGHTS"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G08",
+        "AC-G10",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "보호 토큰·복수 대사·동적 참조·권리 불명",
+        "expected": "각 보호 계약 유지, 자동 삭제/무단 복제 없음",
+        "parent_tv_review_refs": [
+          "P1-TV-LOC2",
+          "P1-TV-RESOURCE",
+          "P1-TV-RIGHTS"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV08",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-BAA-TV09",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV08",
+          "V3-BAA-TV09"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC32",
+      "req": [
+        "V3-BAA-012",
+        "V3-BAA-014"
+      ],
+      "tv": [
+        "V3-BAA-TV10"
+      ],
+      "condition": "기존 게임 형식과 필수 등록 규칙에 맞지 않는 대량 생성 결과는 초안과 출력 차단으로 구분한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV10"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-PACKAGE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G09",
+        "AC-G11",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "기존/미지원 형식·필수 등록 누락",
+        "expected": "안전 초안/출력 차단 구분",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-PACKAGE",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV10",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "게임 등록/출력 범위만, 안전 초안 독립"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV10"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC33",
+      "req": [
+        "V3-BAA-013",
+        "V3-BAA-018"
+      ],
+      "tv": [
+        "V3-BAA-TV11",
+        "V3-BAA-TV13"
+      ],
+      "condition": "추천값과 가상 실행 결과의 차이를 표시하고 검증되지 않은 추천을 실행으로 전환하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV11",
+        "V3-BAA-TV13"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "추천값과 Dry Run 차이·미검증 추천",
+        "expected": "차이 근거 표시, 실제 자동 실행 금지",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV11",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-BAA-TV13",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV11",
+          "V3-BAA-TV13"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC34",
+      "req": [
+        "V3-BAA-015",
+        "V3-BAA-016"
+      ],
+      "tv": [
+        "V3-BAA-TV12"
+      ],
+      "condition": "단계 실패 시 후속 단계의 의존성 및 중단 조건을 반영하고 승인되지 않은 변경을 계속하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV12"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G14"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "선행 실패·독립 단계·미승인 후속",
+        "expected": "의존 단계 중지, 미승인 변경 없음, 부분 기록",
+        "parent_tv_review_refs": [
+          "P1-TV-LOG",
+          "P1-TV-AUTH",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV12",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV12"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC35",
+      "req": [
+        "V3-BAA-017",
+        "V3-BAA-024"
+      ],
+      "tv": [
+        "V3-BAA-TV12",
+        "V3-BAA-TV18"
+      ],
+      "condition": "프리셋 재실행이 이전 승인 또는 외부 쓰기 권한을 자동 계승하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV12",
+        "V3-BAA-TV18"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G14"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "프리셋 재실행·이전 승인 및 외부 권한",
+        "expected": "재검증·새 승인 필요, 권한 미계승",
+        "parent_tv_review_refs": [
+          "P1-TV-CONFIG",
+          "P1-TV-AUTH"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV12",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "프리셋 실행 시, 저장 독립"
+          },
+          {
+            "tv_id": "V3-BAA-TV18",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV12",
+          "V3-BAA-TV18"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC36",
+      "req": [
+        "V3-BAA-018",
+        "V3-BAA-019"
+      ],
+      "tv": [
+        "V3-BAA-TV13"
+      ],
+      "condition": "미리보기의 전체 대상과 검사 실패를 기록하고 부분 성공을 전체 성공으로 처리하지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV13"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "미리보기 일부 성공·오류·제외·중단",
+        "expected": "전체 분모·실패 표시, 자동 생략 없음",
+        "parent_tv_review_refs": [
+          "P1-TV-LOG",
+          "P1-TV-SOURCE",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV13",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV13"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC37",
+      "req": [
+        "V3-BAA-020",
+        "V3-BAA-025"
+      ],
+      "tv": [
+        "V3-BAA-TV14",
+        "V3-BAA-TV18"
+      ],
+      "condition": "승인 후 대상·규칙·Revision이 변경되면 승인 효력을 중지하고 다시 검증·승인한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV14",
+        "V3-BAA-TV18"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-SOURCE",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G02",
+        "AC-G03",
+        "AC-G11",
+        "AC-G14"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "승인 후 대상/규칙/Revision 변경",
+        "expected": "승인 무효, 재검증·재승인",
+        "parent_tv_review_refs": [
+          "P1-TV-AUTH",
+          "P1-TV-SOURCE",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV14",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          },
+          {
+            "tv_id": "V3-BAA-TV18",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV14",
+          "V3-BAA-TV18"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC38",
+      "req": [
+        "V3-BAA-021",
+        "V3-BAA-022"
+      ],
+      "tv": [
+        "V3-BAA-TV15",
+        "V3-BAA-TV16"
+      ],
+      "condition": "취소 및 중단 후 진행 상태와 정상본 보호 결과를 기록하며 복구 실패 시 추가 쓰기를 차단한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV15",
+        "V3-BAA-TV16"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-LOG",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G15"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "취소·중단·복구 실패·정상본",
+        "expected": "완료/미완료 및 보호 증거, 복구 실패 추가 쓰기 차단",
+        "parent_tv_review_refs": [
+          "P1-TV-LOG",
+          "P1-TV-WRITE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV15",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "대규모 성능/취소 상태, 복구 안전은 TV16 독립"
+          },
+          {
+            "tv_id": "V3-BAA-TV16",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV15",
+          "V3-BAA-TV16"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC39",
+      "req": [
+        "V3-BAA-023"
+      ],
+      "tv": [
+        "V3-BAA-TV17"
+      ],
+      "condition": "되돌리기 및 재실행은 지원 범위와 현재 Revision을 확인하고 원본을 덮어쓰지 않는다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV17"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "Undo/Redo·재실행 중 Revision 변경",
+        "expected": "지원 범위와 현재 상태 확인, 원본 불변 및 필요 승인",
+        "parent_tv_review_refs": [
+          "P1-TV-WRITE",
+          "P1-TV-SOURCE"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV17",
+            "role": "ACTIVE_SCOPE",
+            "scope": "직접 확인하는 수락 조건에 한정; 다른 독립 조건 PASS 대체 금지"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV17"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    },
+    {
+      "domain": "BAA",
+      "ac": "V3-BAA-AC40",
+      "req": [
+        "V3-BAA-025",
+        "V3-BAA-026"
+      ],
+      "tv": [
+        "V3-BAA-TV18"
+      ],
+      "condition": "원본 게임·모드·Save는 승인 여부와 관계없이 변경하지 않으며 게임 Export 및 외부 설정 적용은 별도 승인과 근거를 요구한다.",
+      "source": "RECONSTRUCTED",
+      "approval": "REVIEW",
+      "execution": "NOT_RUN",
+      "rc1_tv_refs": [
+        "V3-BAA-TV18"
+      ],
+      "deferred_tv_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "common_ac_reference_candidates": [
+        "AC-G01",
+        "AC-G11",
+        "AC-G14"
+      ],
+      "proposed_additional_condition": null,
+      "additional_tv_candidates": [],
+      "supplement_status": "NO_CONDITION_CHANGE",
+      "source_original_condition_preserved": true,
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "A3/A4 승인 후 A5 및 보호 경로 요청",
+        "expected": "별도 승인 및 근거, 보호 쓰기 항상 거부",
+        "parent_tv_review_refs": [
+          "P1-TV-AUTH",
+          "P1-TV-WRITE",
+          "P1-TV-PATH"
+        ],
+        "domain_tv_relations": [
+          {
+            "tv_id": "V3-BAA-TV18",
+            "role": "CONDITIONAL_SCOPE",
+            "scope": "A4/A5와 보호 경계 각각 확인, 결과 연계 독립"
+          }
+        ],
+        "active_domain_tv_refs": [
+          "V3-BAA-TV18"
+        ],
+        "context_domain_tv_refs": [],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS",
+        "blocking": "해당 미검증 실제 적용/출력/외부 쓰기 차단. 안전 조회·가상 분석·미완성 초안 및 오류 기록 독립. SAVE_BLOCK/EXPORT_BLOCK 구분."
+      },
+      "review_status": "REVIEW"
+    }
+  ],
+  "technical_verification": [
+    {
+      "id": "V3-BAA-TV01",
+      "title": "규모·대상",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC01",
+        "V3-BAA-AC02",
+        "V3-BAA-AC27"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC01",
+        "V3-BAA-AC02",
+        "V3-BAA-AC27"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SOURCE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "복수 출처 동일 ID·대규모 선택·Revision 변경",
+        "expected": "대상/수량/누락·snapshot 차이 검증; 처리량 Plan",
+        "blocking": "대상 정확성 및 대규모 수락; 소규모 독립",
+        "parent_tv_review_refs": [
+          "P1-TV-SOURCE",
+          "P1-TV-SEARCH"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC01",
+        "V3-BAA-AC02",
+        "V3-BAA-AC27"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV02",
+      "title": "수식·반올림",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC03",
+        "V3-BAA-AC04",
+        "V3-BAA-AC28"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC03",
+        "V3-BAA-AC04",
+        "V3-BAA-AC28"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "지원 식·단위·반올림·0 나눗셈·범위 오류",
+        "expected": "검증된 식 결과/오류 분리, 미확인 필드 규칙 표시",
+        "blocking": "해당 계산/적용 정확성",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC03",
+        "V3-BAA-AC04",
+        "V3-BAA-AC28"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV03",
+      "title": "작업 순서",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC03",
+        "V3-BAA-AC28"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC03",
+        "V3-BAA-AC28"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "복수 연산 순서·버전·오류 정책",
+        "expected": "같은 조건 재현, 순서 차이; 실제 쓰기 없이 확인",
+        "blocking": "해당 작업 순서 재현성",
+        "parent_tv_review_refs": [
+          "P1-TV-WRITE",
+          "P1-TV-GAME",
+          "P1-TV-CONFIG"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC03",
+        "V3-BAA-AC28"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV04",
+      "title": "확률",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC05",
+        "V3-BAA-AC29"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC05",
+        "V3-BAA-AC29"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "확률/가중치·합계·단위·조건",
+        "expected": "유형/범위 구분, 미확인 기록",
+        "blocking": "미검증 확률/보상 적용 및 출력",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC05",
+        "V3-BAA-AC29"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV05",
+      "title": "성장·경제",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC06",
+        "V3-BAA-AC07",
+        "V3-BAA-AC29"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC06",
+        "V3-BAA-AC07",
+        "V3-BAA-AC29"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "성장/난이도/비용/보상 및 누락 참조",
+        "expected": "기존 단계·단위·조건별 전후/영향 검증",
+        "blocking": "해당 성장/경제 규칙 확정",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SOURCE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC06",
+        "V3-BAA-AC07",
+        "V3-BAA-AC29"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV06",
+      "title": "Effect·Buff",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC08",
+        "V3-BAA-AC30"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC08",
+        "V3-BAA-AC30"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "Effect/Buff 공유 정의·개별 참조·기간·조건",
+        "expected": "책임·단위·기간·필수 참조 검사",
+        "blocking": "해당 효과 변경/실제 동작 주장",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-SOURCE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC08",
+        "V3-BAA-AC30"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV07",
+      "title": "ID·참조",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC09",
+        "V3-BAA-AC19",
+        "V3-BAA-AC30"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC09",
+        "V3-BAA-AC19",
+        "V3-BAA-AC30"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-SOURCE",
+        "P1-TV-GAME"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "ID/RecordRef·직접/역참조·중복·필수 누락",
+        "expected": "출처/영향/참조 및 필수 오류 차단",
+        "blocking": "미검증 ID/참조 적용·출력",
+        "parent_tv_review_refs": [
+          "P1-TV-SOURCE",
+          "P1-TV-GAME"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC09",
+        "V3-BAA-AC19",
+        "V3-BAA-AC30"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV08",
+      "title": "보호 토큰",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC10",
+        "V3-BAA-AC31"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC10",
+        "V3-BAA-AC31"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-LOC2"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "보호 토큰·복수 대사·승인 번역·예외",
+        "expected": "LOC-023/보호 계약 준수, 실제 형식 roundtrip 별도",
+        "blocking": "보호 위반 문자열 적용·출력",
+        "parent_tv_review_refs": [
+          "P1-TV-LOC2",
+          "P1-TV-SOURCE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC10",
+        "V3-BAA-AC31"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV09",
+      "title": "리소스",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC11",
+        "V3-BAA-AC31"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC11",
+        "V3-BAA-AC31"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-RESOURCE",
+        "P1-TV-RIGHTS"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "리소스 경로·형식·참조·권리·미사용 후보",
+        "expected": "참조/복사/중복·권리 근거 및 동적 참조 보존",
+        "blocking": "미검증 리소스 변경/출력, 권리 불명 복제/배포",
+        "parent_tv_review_refs": [
+          "P1-TV-RESOURCE",
+          "P1-TV-RIGHTS",
+          "P1-TV-SOURCE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC11",
+        "V3-BAA-AC31"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV10",
+      "title": "생성",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC12",
+        "V3-BAA-AC14",
+        "V3-BAA-AC32"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC12",
+        "V3-BAA-AC14",
+        "V3-BAA-AC32"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME",
+        "P1-TV-WRITE",
+        "P1-TV-PACKAGE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "기존 형식 신규/복사/템플릿/Import·등록 오류",
+        "expected": "안전 초안/등록 검증/게임 인식 분리, ID·필수 참조 확인",
+        "blocking": "미검증 실제 제작/출력, 안전 후보 독립",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME",
+          "P1-TV-WRITE",
+          "P1-TV-PACKAGE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC12",
+        "V3-BAA-AC14",
+        "V3-BAA-AC32"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [
+        "V3-BAA-AC12",
+        "V3-BAA-AC14",
+        "V3-BAA-AC32"
+      ],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV11",
+      "title": "추천",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC13",
+        "V3-BAA-AC33"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC13",
+        "V3-BAA-AC33"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-GAME"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "지표·추천·가상 결과·불확실성",
+        "expected": "추천 근거 및 가상/실제 차이 확인",
+        "blocking": "검증된 효과 주장, 후보 조회 허용",
+        "parent_tv_review_refs": [
+          "P1-TV-GAME"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC13",
+        "V3-BAA-AC33"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV12",
+      "title": "Workflow",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC14",
+        "V3-BAA-AC15",
+        "V3-BAA-AC16",
+        "V3-BAA-AC17",
+        "V3-BAA-AC24",
+        "V3-BAA-AC34",
+        "V3-BAA-AC35"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC14",
+        "V3-BAA-AC15",
+        "V3-BAA-AC16",
+        "V3-BAA-AC17",
+        "V3-BAA-AC24",
+        "V3-BAA-AC34",
+        "V3-BAA-AC35"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE",
+        "P1-TV-AUTH"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "Workflow 단계·조건·의존·실패/취소·권한",
+        "expected": "단계·조건·승인/실패 전파, 프리셋 저장/실행 독립",
+        "blocking": "관련 복합/반복 실행, 단순 프리셋 관리 독립",
+        "parent_tv_review_refs": [
+          "P1-TV-WRITE",
+          "P1-TV-AUTH",
+          "P1-TV-CONFIG",
+          "P1-TV-LOG"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC14",
+        "V3-BAA-AC15",
+        "V3-BAA-AC16",
+        "V3-BAA-AC24",
+        "V3-BAA-AC34",
+        "V3-BAA-AC35"
+      ],
+      "context_ac_refs": [
+        "V3-BAA-AC17"
+      ],
+      "conditional_ac_refs": [
+        "V3-BAA-AC14",
+        "V3-BAA-AC35"
+      ],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV13",
+      "title": "Dry Run",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC18",
+        "V3-BAA-AC19",
+        "V3-BAA-AC33",
+        "V3-BAA-AC36"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC18",
+        "V3-BAA-AC19",
+        "V3-BAA-AC33",
+        "V3-BAA-AC36"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "Dry Run 전후 snapshot·오류·제외·영향·중단",
+        "expected": "실제 원본/Save/Workspace 불변, 전체 분모 및 정확성",
+        "blocking": "미검증 미리보기 기반 실제 적용",
+        "parent_tv_review_refs": [
+          "P1-TV-WRITE",
+          "P1-TV-SOURCE",
+          "P1-TV-GAME"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC18",
+        "V3-BAA-AC19",
+        "V3-BAA-AC33",
+        "V3-BAA-AC36"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV14",
+      "title": "Revision 충돌",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC20",
+        "V3-BAA-AC37"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC20",
+        "V3-BAA-AC37"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE",
+        "P1-TV-AUTH",
+        "P1-TV-SOURCE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "승인 snapshot·대상/규칙/Revision·동시 작업",
+        "expected": "stale 승인 거부, 잠금·재검증·재승인 및 결과 비교",
+        "blocking": "유효 승인 없는 Workspace 쓰기",
+        "parent_tv_review_refs": [
+          "P1-TV-WRITE",
+          "P1-TV-AUTH",
+          "P1-TV-SOURCE"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC20",
+        "V3-BAA-AC37"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV15",
+      "title": "성능",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC21",
+        "V3-BAA-AC38"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC21",
+        "V3-BAA-AC38"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-LOG"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "대규모 큐·자원·취소·부분 실패",
+        "expected": "시간·규모·진행·부분 상태 측정; 목표 Plan",
+        "blocking": "대규모 성능 수락, 소규모 독립",
+        "parent_tv_review_refs": [
+          "P1-TV-LOG",
+          "P1-TV-UI"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC21",
+        "V3-BAA-AC38"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [
+        "V3-BAA-AC38"
+      ],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV16",
+      "title": "복구",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC22",
+        "V3-BAA-AC26",
+        "V3-BAA-AC38"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC22",
+        "V3-BAA-AC26",
+        "V3-BAA-AC38"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "경로/권한/용량/쓰기 오류·중단·정상본·초안",
+        "expected": "정상본·미저장 변경 보호, 복구 실패 추가 쓰기 차단",
+        "blocking": "미검증 실제 쓰기/복구, 결과 조회 독립",
+        "parent_tv_review_refs": [
+          "P1-TV-WRITE",
+          "P1-TV-CONFIG",
+          "P1-TV-LOG"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC22",
+        "V3-BAA-AC38"
+      ],
+      "context_ac_refs": [
+        "V3-BAA-AC26"
+      ],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV17",
+      "title": "Undo/Redo",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC23",
+        "V3-BAA-AC26",
+        "V3-BAA-AC39"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC23",
+        "V3-BAA-AC26",
+        "V3-BAA-AC39"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-WRITE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "전후 Revision·Undo/Redo·재실행",
+        "expected": "지원 범위/현재 Revision/승인·이력 및 정상본 보호",
+        "blocking": "미검증 실제 되돌리기/재실행",
+        "parent_tv_review_refs": [
+          "P1-TV-WRITE",
+          "P1-TV-SOURCE",
+          "P1-TV-CONFIG"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC23",
+        "V3-BAA-AC39"
+      ],
+      "context_ac_refs": [
+        "V3-BAA-AC26"
+      ],
+      "conditional_ac_refs": [],
+      "review_status": "REVIEW"
+    },
+    {
+      "id": "V3-BAA-TV18",
+      "title": "권한",
+      "execution_this_task": "NOT_RUN",
+      "rights_status": null,
+      "scope_status": "CANDIDATE",
+      "ac_refs": [
+        "V3-BAA-AC20",
+        "V3-BAA-AC24",
+        "V3-BAA-AC25",
+        "V3-BAA-AC35",
+        "V3-BAA-AC37",
+        "V3-BAA-AC40"
+      ],
+      "rc1_ac_refs": [
+        "V3-BAA-AC20",
+        "V3-BAA-AC24",
+        "V3-BAA-AC25",
+        "V3-BAA-AC35",
+        "V3-BAA-AC37",
+        "V3-BAA-AC40"
+      ],
+      "deferred_ac_refs": [],
+      "parent_gate_candidates": [
+        "P1-TV-AUTH",
+        "P1-TV-WRITE"
+      ],
+      "test_result_reuse": "NOT_ESTABLISHED",
+      "link_status": "PARENT_SCOPE_CANDIDATE",
+      "review_revision": "R001-REVIEW",
+      "verification_contract": {
+        "input": "A0~A5 권한·MCP·보호 경로·stale 승인",
+        "expected": "권한 독립, 보호 쓰기 금지; A3/A4/A5 별도 검증/승인",
+        "blocking": "무승인/미검증 실제 변경·출력·외부 적용",
+        "parent_tv_review_refs": [
+          "P1-TV-AUTH",
+          "P1-TV-WRITE",
+          "P1-TV-PATH"
+        ],
+        "execution": "NOT_RUN",
+        "method_detail": "PLAN_TASKS"
+      },
+      "active_ac_refs": [
+        "V3-BAA-AC20",
+        "V3-BAA-AC24",
+        "V3-BAA-AC25",
+        "V3-BAA-AC35",
+        "V3-BAA-AC37",
+        "V3-BAA-AC40"
+      ],
+      "context_ac_refs": [],
+      "conditional_ac_refs": [
+        "V3-BAA-AC20",
+        "V3-BAA-AC24",
+        "V3-BAA-AC40"
+      ],
+      "review_status": "REVIEW"
+    }
+  ],
+  "boundaries": [
+    "V2 CL-03 수동 일괄 편집/미리보기/검증 계승; BAA는 고급 규칙/대규모/복합 실행. CL-02 전문 편집 책임 유지. 신규 시스템 V4, 엔진 V5, 공용 Loot 전용 편집/신규 테이블 상세 보류.",
+    "BA 분석/추천, BAA 규칙/대상/Workflow/승인 실행, COM-12/13 공통 실행 상태, DRE 영향, GSE 규칙, Localization 문자열, WorkspaceService 게임 데이터 쓰기, Creator 제작/Export, AMM 외부 설정 적용; 물리 모듈 설계 아님.",
+    "SUP-05: 대상/규칙/Revision 고정, Dry Run→검증→명시 승인→Workspace 적용; stale 승인 무효, 오류 자동 생략 금지, 사용자 명시 제외 후 계획 갱신/재검증/재승인.",
+    "SUP-06: 대기/취소/부분 실패 상태, 정상본 및 미저장 변경 보호, 복구 실패 추가 쓰기 금지. 원자성/복구 구현 Plan.",
+    "A0~A5 독립 권한; A3 Workspace, A4 Custom Mod Export, A5 검증된 보호영역 밖 외부 설정 별도 승인. A0~A2 실제 게임 데이터 변경 권한 없음. 원본/Save RO, MCP 권한 계승 및 신규 권한 자동 승인 금지. CL-V3-02 예약/상주/무인 적용 보류.",
+    "SAVE_BLOCK 안전 저장 불가 vs EXPORT_BLOCK 게임 필수 규칙 미확인/오류. 안전한 미완성 초안 허용, 실제 쓰기 승인 별도. 권리 OPEN; 후보 조회와 제한된 복제/배포 구분.",
+    "AC17/TV12 및 AC26/TV16,TV17 참고 관계 보존. 조건부 시험 관련 실행 범위만. 기존 조건/관계 보존.",
+    "82개 개별 종료 증거 미확보, CLOSED 없음. 실제 식/형식/Windows 쓰기/권리/성능 실증 NOT_RUN/OPEN."
+  ],
+  "checks": {
+    "requirements": 26,
+    "acceptance_criteria": 40,
+    "technical_verification": 18,
+    "coverage": 26,
+    "invalid_refs": 0,
+    "priorities": {
+      "P0": 13,
+      "P1": 12,
+      "P2": 1
+    },
+    "legacy_refs": 47,
+    "common_refs": 81,
+    "cross_domain_refs": 41,
+    "historical_tv_edges": 54,
+    "active_tv_edges": 51,
+    "conditional_subset_edges": 9,
+    "context_tv_edges": 3,
+    "execution": "NOT_RUN",
+    "rights": "OPEN"
+  }
+}

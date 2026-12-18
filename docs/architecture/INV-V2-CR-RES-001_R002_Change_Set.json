@@ -1,0 +1,97 @@
+{
+  "change_id": "CR-V2-RES-001",
+  "revision": "R002",
+  "decision": "USER_CLARIFIED_MOD_APPLICATION_FIRST_AND_LOCALIZATION_INCLUDED",
+  "date": "2026-12-07 KST",
+  "prior": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/ddbba09887b57bbd0a6d779b7ea8dc51064cd9d7/docs/architecture/INV-V2-CR-RES-001_Menu_Change_Set.json",
+  "notion": "https://app.notion.com/p/42ec68f5db4c81fd8f4ad90fe4165673",
+  "scope_clauses": [
+    {
+      "key": "S01",
+      "title": "모드 적용 목적 및 대상",
+      "scope": "게임 또는 모드의 기존 리소스와 외부 완성 리소스를 선택하고 출처·형식·대상·사용 의도를 식별한다. 전문 미디어 제작을 목표로 하지 않는다.",
+      "acceptance": "동일 ID 다른 출처, 참조만/복사/추가/교체, 지원/미지원/미확인 구분; 원본 불변.",
+      "reuse": "CSET-012 R002; CL-02/03",
+      "test": "NOT_RUN",
+      "identifier_kind": "CR local supplemental condition, not formal REQ/AC/TV ID"
+    },
+    {
+      "key": "S02",
+      "title": "리소스 연결 및 구성",
+      "scope": "검증된 등록·경로·참조 규칙에 한해 리소스와 콘텐츠를 연결하고 복수 리소스를 모드 구성 후보로 묶는다. 전문 정의/참조 소유권 유지.",
+      "acceptance": "누락된 참조, 공유 영향, 등록 불명, 선택 revision을 표시; 미확인 등록 자동 생성 금지.",
+      "reuse": "CSET-012 R002; CL-02/03; MB-01~20 group",
+      "test": "NOT_RUN",
+      "identifier_kind": "CR local supplemental condition, not formal REQ/AC/TV ID"
+    },
+    {
+      "key": "S03",
+      "title": "최소 보조 편집",
+      "scope": "게임 적용에 필요한 단순 변경만 지원 후보로 제한. 이미지 크기/자르기/색상/투명도, FX 위치/타이밍, UI 배치, 장면 구성은 기존 지원 형식·필드 범위 내에서만 검토. 편집 없이 완성 리소스를 포함할 수 있어야 한다.",
+      "acceptance": "비편집 Import→구성 가능; 지원 편집 전후 미리보기, 미지원 바이너리 임의 쓰기 금지; 기존 MEDIA 제외 정책 유지.",
+      "reuse": "CL-03; CSET-012 R002; THM/CM R002",
+      "test": "NOT_RUN",
+      "identifier_kind": "CR local supplemental condition, not formal REQ/AC/TV ID"
+    },
+    {
+      "key": "S04",
+      "title": "번역 리소스 포함",
+      "scope": "리소스 관리자에 Localization 파일 조회·가져오기·교체·참조·모드 포함과 관련 콘텐츠 연결을 포함한다. 지원 문자열 수정과 파일 변환은 기존 번역 도구/공통 계약 재사용. 독립 번역 도구 유지.",
+      "acceptance": "동일 Source/RecordRef/Workspace 및 최신 revision을 유지하며 번역 도구 진입/복귀; 보호 토큰·ID/Hash·승인 번역 보존; 별도 저장소 금지.",
+      "reuse": "REQ-LOC-001 v1.1; SDD-V2-LOC-001; CSET-021/024; COM-AC04/07",
+      "test": "NOT_RUN",
+      "identifier_kind": "CR local supplemental condition, not formal REQ/AC/TV ID"
+    },
+    {
+      "key": "S05",
+      "title": "검증 및 출력",
+      "scope": "승인 변경만 WorkspaceService를 통해 저장하고 기존 ModCreation/ModExport 경계에서 명시 Custom Mod Export. 경로·참조·형식·권리·필수 등록/출력 및 충돌 검사.",
+      "acceptance": "원본 4종/Save 불변; 실패·미확인 필수 규칙 출력 제한; 안전 초안과 출력 가능성, 미리보기와 실제 게임 인식/적용 독립.",
+      "reuse": "CSET-012 R002; CL-03; existing Workspace/Validation/Export contracts",
+      "test": "NOT_RUN",
+      "identifier_kind": "CR local supplemental condition, not formal REQ/AC/TV ID"
+    },
+    {
+      "key": "S06",
+      "title": "기존 계약·범위 경계",
+      "scope": "Resource Manager는 V2 도구 내부 메뉴로 유지, V3 이후 계승. 기존 전문 편집기 및 LocalizationService/ResourceService/RuntimeAdapter 등 재사용; UI·Scene은 지원 데이터 조합·미리보기 한정, 런타임 확장은 V5 연구.",
+      "acceptance": "V1 9/51, V2 9/50, V3 10/58 유지; 번역 도구 독립 유지; 새 엔진/DB/전문 제작기/자동 설치 없음.",
+      "reuse": "CR-V2-RES-001 R001; RESP; V2 MENU; V3 NAV; V4 THM/CM; V5 GFX",
+      "test": "NOT_RUN",
+      "identifier_kind": "CR local supplemental condition, not formal REQ/AC/TV ID"
+    }
+  ],
+  "decision_boundary": "User goal and Localization inclusion recorded; keeping existing standalone translation tool and V2 introduction is compatibility decision, not approval to migrate/delete. Exact ten internal work area names and individual new editing operations are proposals, not committed capabilities.",
+  "pre_plan_gate": {
+    "approved_scope": "recorded",
+    "before_master_plan_close": [
+      "trace overlay and existing requirement/AC mappings",
+      "update MP scope/nav/service/workspace/validation handoff impacted only",
+      "decide any genuinely new editing capabilities before accepting them as required; not prerequisites to current V1 implementation"
+    ],
+    "plan_items": [
+      "actual Route ID and UI components",
+      "specific supported format/field matrix and technical fixtures",
+      "service APIs and implementation"
+    ],
+    "test": "NOT_RUN"
+  },
+  "menu_counts_unchanged": {
+    "V1": [
+      9,
+      51
+    ],
+    "V2": [
+      9,
+      50
+    ],
+    "V3": [
+      10,
+      58
+    ]
+  },
+  "new_formal_req_ac_tv": 0,
+  "existing_ids_revisions_unchanged": true,
+  "rights_technical_gates": "OPEN",
+  "code_changes": false
+}

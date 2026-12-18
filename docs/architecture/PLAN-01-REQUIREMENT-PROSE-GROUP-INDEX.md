@@ -1,0 +1,265 @@
+# REM-06 pass 2 — prose and grouped references
+2026-12-04. 15 source pages directly read. Literal mentions are not definitions; ranges expanded as provisional group members, not invented individual meanings. No final v1 denominator.
+## Source manifest
+- COM2: https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8
+- EDIT: https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2
+- HERO-DATA: https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79
+- DOC: https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043
+- MOD: https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9
+- LOC-OLD: https://app.notion.com/p/418c68f5db4c814c8d44ef3dd9312fad
+- UI: https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1
+- VIEW: https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926
+- CORE: https://app.notion.com/p/41cc68f5db4c811dbe02f4052abffb36
+- DS: https://app.notion.com/p/41cc68f5db4c81e0b700d7274fe7ac87
+- DATA: https://app.notion.com/p/41cc68f5db4c81079e30f2d3429bbffe
+- VIEW-COM: https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a
+- WORK: https://app.notion.com/p/41cc68f5db4c815dad90f2931cf3eb83
+- NAME: https://app.notion.com/p/424c68f5db4c8146a765c7e18efce99e
+- BASELINE: https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68
+## New literal references vs pass 1
+- CFG-01: COM2, UI, BASELINE
+- SEARCH-ARCH-001: COM2
+- SEARCH-ARCH-002: COM2
+- FAV-001: COM2
+- FAV-005: COM2, UI
+- STATUS-LOC-001: COM2
+- FAV-004: COM2, UI
+- CSET-016: EDIT
+- CFG-02: EDIT, UI, DS
+- IMP-001: EDIT, BASELINE
+- IMP-006: EDIT
+- IMP-007: EDIT
+- CFG-09: HERO-DATA, UI
+- HERO-NAME-001: HERO-DATA, LOC-OLD, NAME
+- HDATA-001: HERO-DATA
+- HDATA-004: HERO-DATA
+- HDATA-007: HERO-DATA
+- HDATA-010: HERO-DATA
+- HDATA-013: HERO-DATA
+- COM-X01: HERO-DATA, VIEW-COM
+- HDATA-002: HERO-DATA
+- HDATA-005: HERO-DATA
+- HERO-DATA-01: HERO-DATA
+- HDATA-006: HERO-DATA
+- HDATA-016: HERO-DATA
+- ADV-004: MOD
+- CSET-013: MOD
+- MODMETA-001: MOD, BASELINE
+- ADV-001: MOD
+- ADV-002: MOD
+- ADV-003: MOD
+- CFG-03: LOC-OLD, UI
+- LOC-001: LOC-OLD, UI, NAME, BASELINE
+- LOC-002: LOC-OLD
+- LOC-003: LOC-OLD
+- LOC-004: LOC-OLD
+- CV-01: UI, VIEW-COM, BASELINE
+- CSET-001: UI, BASELINE
+- CFG-04: UI
+- CFG-05: UI
+- CFG-06: UI
+- CFG-07: UI
+- CFG-08: UI
+- FAV004: UI
+- HV-NFR-001: VIEW
+- HV-US-001: VIEW
+- COM-X02: VIEW-COM
+- COM-X03: VIEW-COM
+- COM-X04: VIEW-COM
+- COM-X05: VIEW-COM
+- COM-X06: VIEW-COM
+- COM-X07: VIEW-COM
+- COM-X08: VIEW-COM
+- COM-X09: VIEW-COM
+- COM-X10: VIEW-COM
+- COM-X11: VIEW-COM
+- COM-X12: VIEW-COM
+- CSET-020: WORK
+- HERO-NAME-002: NAME
+- HERO-NAME-003: NAME
+- HERO-NAME-004: NAME
+- HERO-NAME-005: NAME
+## Range expansion candidates not in pass 1 or literal mentions
+- FAV-002 | COM2 | group; 004 absent
+- FAV-003 | COM2 | group; 004 absent
+- IMP-002 | EDIT | 001–005 group mapping unresolved
+- IMP-003 | EDIT | 001–005 group mapping unresolved
+- IMP-004 | EDIT | 001–005 group mapping unresolved
+- IMP-005 | EDIT | 001–005 group mapping unresolved
+- MODMETA-002 | MOD | group mapping unresolved
+- HDATA-003 | HERO-DATA | data verification, not feature
+- HDATA-008 | HERO-DATA | data verification, not feature
+- HDATA-009 | HERO-DATA | data verification, not feature
+- HDATA-011 | HERO-DATA | data verification, not feature
+- HDATA-012 | HERO-DATA | data verification, not feature
+- HDATA-014 | HERO-DATA | data verification, not feature
+- HDATA-015 | HERO-DATA | data verification, not feature
+- HV-NFR-002 | VIEW | NFR
+- HV-NFR-003 | VIEW | NFR
+- HV-NFR-004 | VIEW | NFR
+- HV-NFR-005 | VIEW | NFR
+- HV-NFR-006 | VIEW | NFR
+- HV-NFR-007 | VIEW | NFR
+- HV-NFR-008 | VIEW | NFR
+- HV-NFR-009 | VIEW | NFR
+- HV-NFR-010 | VIEW | NFR
+- HV-NFR-011 | VIEW | NFR
+- HV-NFR-012 | VIEW | NFR
+- HV-NFR-013 | VIEW | NFR
+- HV-NFR-014 | VIEW | NFR
+- HV-NFR-015 | VIEW | NFR
+- HV-US-002 | VIEW | scenario
+- HV-US-003 | VIEW | scenario
+- HV-US-004 | VIEW | scenario
+- HV-US-005 | VIEW | scenario
+- HV-US-006 | VIEW | scenario
+- HV-US-007 | VIEW | scenario
+- HV-US-008 | VIEW | scenario
+- HV-US-009 | VIEW | scenario
+- HV-US-010 | VIEW | scenario
+- HV-US-011 | VIEW | scenario
+- HV-US-012 | VIEW | scenario
+- HV-US-013 | VIEW | scenario
+- HV-US-014 | VIEW | scenario
+- HV-US-015 | VIEW | scenario
+- STATUS-LOC-002 | COM2 | group
+- CV-02 | BASELINE | v2 excluded
+- CV-03 | BASELINE | v2 excluded
+- CV-04 | BASELINE | v2 excluded
+- CV-05 | BASELINE | v2 excluded
+- CV-06 | BASELINE | v2 excluded
+- CV-07 | BASELINE | v2 excluded
+- CV-08 | BASELINE | v2 excluded
+- CV-09 | BASELINE | v2 excluded
+- CV-10 | BASELINE | v2 excluded
+- CV-11 | BASELINE | v2 excluded
+- CV-12 | BASELINE | v2 excluded
+- CV-13 | BASELINE | v2 excluded
+- CV-14 | BASELINE | v2 excluded
+- CV-15 | BASELINE | v2 excluded
+- CSET-002 | BASELINE | v2 excluded
+- CSET-003 | BASELINE | v2 excluded
+- CSET-004 | BASELINE | v2 excluded
+- CSET-005 | BASELINE | v2 excluded
+- CSET-006 | BASELINE | v2 excluded
+- CSET-007 | BASELINE | v2 excluded
+- CSET-008 | BASELINE | v2 excluded
+- CSET-009 | BASELINE | v2 excluded
+- CSET-010 | BASELINE | v2 excluded
+- CSET-011 | BASELINE | v2 excluded
+- CSET-012 | BASELINE | v2 excluded
+- CSET-014 | BASELINE | v2 excluded
+- CSET-015 | BASELINE | v2 excluded
+- CSET-017 | BASELINE | v2 excluded
+- CSET-018 | BASELINE | v2 excluded
+- CSET-019 | BASELINE | v2 excluded
+- CSET-021 | BASELINE | v2 excluded
+- CSET-022 | BASELINE | v2 excluded
+- CSET-023 | BASELINE | v2 excluded
+- CSET-024 | BASELINE | v2 excluded
+## Source excerpts (reference context)
+- COM2: Toolbar T-01\~11, Sidebar S-01\~12, Home H-01\~09, StatusBar B-01\~09 및 CFG-01\~07 참조. 통합검색은 전체 문장·일치 강조·대분류 : 소분류·정확한 결과 이동; 번역 도구 검색 분리, 모드 관리 독립 출처 필터. 검색 설정 Q-01\~52 우선. Toolbar 즐겨찾기는 현재 페이지 등록, Sidebar 전용 화면은 전체/메뉴·화면/개별 데이터 탭; Pin과 Favorite는 구분. 등록된 동일 즐겨찾기 버튼 재클릭 시 해제하며 전용 목록과 상태를 동기화한다. Pin은 독립 유지. 언어 전환 즉시 반영, 상태 코드와 표시 문구 분리. 종료 시 미저장 확인, 저장 성공 후 종료. 설정 기본값/적용 정책은 Master CFG 참조.
+- COM2: - SEARCH-ARCH-001: 통합 SearchService 1개와 공통 검색 인덱스 사용.
+- COM2: - SEARCH-ARCH-002: Global Search는 메뉴·화면 및 데이터 전체, Favorites Search는 즐겨찾기 등록 대상, Viewer Search는 현재 Viewer의 데이터로 Scope/Filter 제한.
+- COM2: - FAV-001\~003: 메뉴·화면 및 개별 데이터 모두 등록 가능; 사이드바 즐겨찾기 클릭 시 전용 Main Content 화면.
+- COM2: - FAV-005: B안 확정 — 전체 / 메뉴·화면 / 개별 데이터 탭 완전 분리. 전체 탭은 하나의 통합 목록.
+- COM2: - STATUS-LOC-001\~002: 프로그램 언어에 따라 상태 메시지, 레코드 수, 돌아가기 등 사용자 표시 문구를 번역하고 언어 변경 시 즉시 갱신. 내부 상태 코드는 고정.
+- COM2: ## 2026-12-04 — FAV-004 번호 누락 재확인
+- COM2: 사용자 지정 원문 구간 <mention url="https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8#424c68f5db4c81e998bcf7d9479b5aae">FAV-001~003: 메뉴·화면 및 개별 데이터 모두 등록 가능; 사이드바 즐겨찾기 클릭 시 전용 Main Content 화면.</mention> 재조회 결과 FAV-001\~003 다음에 FAV-005가 직접 이어진다. 문서 작성 시 번호 누락 가능성이 있으나 원래 FAV-004 기능 존재 여부는 입증되지 않았다. 기존 등록/해제·상태 동기화·전용 화면·3개 탭·통합 목록은 유지한다. FAV-004는 원문 미확보/번호 공백으로 기록하고 임의 기능 배정 또는 재번호화하지 않는다. REM-02 최종 처분은 사용자 확인 후 결정.
+- COM2: ## FAV-004 최종 처분
+- COM2: 2026-12-04 사용자 결정: FAV-004는 원래 없는 번호 공백으로 처리. 복원 대상 제외, FAV-005 및 기존 기능 유지, 재번호화 금지. RES-07 종료(사용자 처분, 원문 복원 아님). RES-06 HERO-VIS 개별 원문 및 전체 기능 보존 검사는 계속.
+- EDIT: CSET-016\~022 및 MB-01/03/15\~20 연동 확정. 명시 저장 작업 자동 등록, 병합은 새 Workspace, 변경 후 검증 무효화 및 재검증. 직접 Export 유지.
+- EDIT: CFG Workspace W-01\~26 및 CFG-02 경로 정책 참조. 자동 저장은 복구용 초안, 명시 저장/완료/Export 구분. 저장 실패 시 dirty 및 마지막 정상본 보호. Main Content Import는 User Custom 보관→Workspace 편집→Index 갱신→이동, 기본 Skip+알림. 영웅 설정/스킨은 검증 Workspace 전달; 모드 생성은 복수 모드 통합·의존성·충돌·메타데이터, 데이터 파일 > 모드 내보내기는 Custom Mod 출력. 도구 > 내보내기는 PPTX/XLSX/DOCX/TXT 문서·데이터 출력(PDF 제외). 필수 오류/미확인 필수 규칙 출력 차단은 공통 설계 방향. 부분 실패 및 트랜잭션은 Plan.
+- EDIT: - IMP-001\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.
+- EDIT: - IMP-006: Import 후 검색 Index 및 Viewer 갱신.
+- EDIT: - IMP-007: 동일 경로/파일 충돌 시 기존 파일 유지·새 파일 Skip·사용자 알림(기존 기본 정책 유지).
+- HERO-DATA: <mention url="https://app.notion.com/p/42bc68f5db4c818fb930c7f3bee82241">프로젝트 공통 설계 (Common Design)</mention>를 전역 공통 기능의 탐색 기준으로 사용한다. 본 문서는 HeroData, 영웅 스탯/스킬/구성/도감/스킨/설정 등 영웅 고유 계약을 담당한다. Source/Parser/Index/RecordRef/Localization/Search/Relation/Navigation/Runtime/Workspace/Export/오류/검증은 공통 원문 참조 및 영웅 적용 사례로 취급한다. MCP 정책의 소유 문서는 <mention url="https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d">SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0</mention>, 설정은 UI-MASTER CFG-09. 영웅은 기존 서비스의 도메인 기능만 제공하며 별도 MCP 서버/권한 정책을 만들지 않는다. 기존 내용과 상태 보존.
+- HERO-DATA: 후속 정합화 대상: API-COM-001 및 SDD-VIEW-001(공통 참조·이동), API-HERO-001/BE-HERO-001(HeroData 및 Runtime), FE/API-HERO-LIST-001, FE-HERO-001, FE/API-HERO-SKIN-001(최신 SDD 반영), DATA-HERO-NAME-001(이름 계약). 구성·도감·설정 상세 FE/API는 각 Plan에서 작성. 이 기록은 해당 하위 문서의 수정 완료를 의미하지 않는다.
+- HERO-DATA: | HDATA-001\~003 | 파일 구조, ID/이름, 스탯/성장/저항 | 미검증 |
+- HERO-DATA: | HDATA-004\~006 | 전투 스킬 launch/target, 야영 스킬, 효과/버프 | 미검증 |
+- HERO-DATA: | HDATA-007\~009 | 장비 강화, 전용 장신구/세트, 특수 메커니즘 | 미검증 |
+- HERO-DATA: | HDATA-010\~012 | 이미지/아이콘, Spine/FX, 팔레트/슬롯 | 미검증 |
+- HERO-DATA: | HDATA-013\~016 | Localization/대사/일지, 파티, 전용 이벤트/건물/퀘스트, Base/DLC/Mod 차이 | 미검증 |
+- HERO-DATA: DD\_FolderTree.txt 검색으로 DLC 영웅, shared/buffs, shared/party\_name, raid/camping/skill\_icons, upgrades/heroes, modes 하위 강화, localization, trinkets, campaign/town, dungeons/curios 등의 폴더 구조 부분 확인. [heroes.zip](http://heroes.zip)은 컨테이너 ClientError로 내부 미열람. §23의 HDATA-001 및 016은 폴더 수준 부분 확인으로 갱신하되 파일 내용 및 적용 규칙은 미검증 유지. 나머지 HDATA 항목은 미검증.<br />상세 경로 근거 및 TV-H01\~09 검증 계획: <mention url="https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0">DATA-002 — 게임 파일 구조 및 Parser 입력 — v1.0</mention>. 공통 요구사항 COM-X01\~12: <mention url="https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a">SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0</mention>.
+- HERO-DATA: DATA-002에 [crusader.info](http://crusader.info).darkest.txt 및 [crusader.art](http://crusader.art).darkest.txt 원문 분석 등록. HDATA-002\~004,006\~007,009\~011은 성전사 표본의 해당 필드/참조 수준 부분 확인; 실제 대상 정의·리소스 존재·엔진 동작은 미검증. HDATA-005는 generation의 야영 스킬 수만 확인, 야영 정의 미검증.<br />보완 후보 HERO-DATA-01\~12: 장비별 스탯/강화 조건, 레벨별 스킬 범위, 이동 스킬, 복수 effect 및 crit 효과, deaths\_door/recovery/heart\_attack 버프 그룹, 전투당 제한, 스킬 선택 최대 수, generation, 원본 태그, 대상 부착 위치별 FX 및 act\_out\_display/sfx, controlled/id\_index, is\_stall\_invalidating 및 can\_display\_performer\_selection\_after\_turn 원본 속성. HeroData는 관련 정의 참조, 원문과 정규화 분리. 공통 Parser는 반복/복수 값/빈 값/누락/인용 문자열/퍼센트/소수/불리언 원문 보존. 성전사 값의 전 영웅 일반화 금지. 기존 SDD에 대한 보완 후보이며 신규 승인이나 상세 설계 확정 아님. Python/컨테이너 오류로 자동 파싱 및 런타임 시험 미실행. 근거: <mention url="https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0">DATA-002 — 게임 파일 구조 및 Parser 입력 — v1.0</mention>
+- HERO-DATA: §22\~25의 파일 확보 상태를 이 결과로 갱신한다. HDATA-001\~004는 기본·DLC·Workshop 정보, 장비·기술 레벨 및 위치 원문으로 부분 확인했다. HDATA-006\~007은 기술→효과→버프 및 무기 강화 비용과 조건의 직접 참조를 확인했다. HDATA-010\~011은 초상화·아이콘·FX 파일의 존재와 참조를 확인했다. HDATA-013은 XML 이름 키와 LOC2 파일 존재, HDATA-016은 DLC feature 경로·중첩 및 Workshop 스킨/클래스 차이를 확인했다. 수락 기준과 런타임 결과는 후속 시험에서 판정한다. 화면별 파일과 값은 <mention url="https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0">DATA-002 — 게임 파일 구조 및 Parser 입력 — v1.0</mention> 참조.
+- MOD: MB-01\~20 확정. 모드 관리 MOD-001\~005는 설치 모드 관리, 모드 생성은 제작 Workspace 구성·통합 담당. ADV-004는 CSET-013으로 연결.
+- MOD: 모드 생성 상세 요구사항은 <mention url="https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351">SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0</mention> 참조. ADV-004 게임 규칙 편집 및 미지원 데이터 보완은 <mention url="https://app.notion.com/p/42bc68f5db4c8186a208da78ac6c7d1d">SDD-CODEX-SETTING-001 — 도감 설정 요구사항 — v1.0</mention>에서 담당하며 실제 Override 가능성 검증 유지. MOD-001\~005 기존 모드 관리 책임 유지.
+- MOD: MODMETA-001\~002, MOD-001\~005, ADV-001\~004.
+- MOD: - ADV-001: Mod Load Order.
+- MOD: - ADV-002: Conflict Analyzer(동일 ID·동일 파일·동일 리소스·Override 가능성).
+- MOD: - ADV-003: Skin / Palette 선택·병합·Export(파일 복사·파일명 충돌 규칙 필요).
+- MOD: - ADV-004: Game Settings Mod Generator: Animation Speed, Game Speed, Inventory/Bag, Quirk 확률 등 실제 Mod Override 가능 항목만 지원.
+- LOC-OLD: CFG-03 L-01\~27 우선. UI 언어와 게임 언어 독립. UI 누락 영어→내부 키; 게임 누락 선택 언어→참조 언어→영어→data\_id, 중복 단계 생략. 기존 단일 ID fallback은 최종 단계로 해석. UI 파일 최신 수정 시각 우선/중복 차단/검증 후 전환, 게임 번역 충돌에는 적용 금지. 게임 번역 편집은 Workspace만; User Custom 보관본 직접 편집 금지. 번역 도구 독립 검색, 공통 LocalizationService 재사용 방향. 영웅 기본 이름 표시 번역과 원문 분리 유지.
+- LOC-OLD: <b>문서 ID:</b> REQ-LOC-001<br /><b>버전:</b> v1.0<br /><b>상태:</b> Draft (기존 자료를 재분류한 검토용 초안)
+- LOC-OLD: LOC-001\~004, 한국어/영어/기타 언어, 다른 Source·loc2·게임 설정 기반 참조.
+- LOC-OLD: | LOC-001 | 게임·모드 Localization | 한국어/영어 및 확장 언어 문자열 표시 | 현지화 이름·문장 |
+- LOC-OLD: | LOC-002 | 프로그램 UI 언어 파일 | UI 자체의 다국어 선택, 별도 번역 파일 확장 | UI 텍스트 |
+- LOC-OLD: | LOC-003 | 실제 Data ID | Localization 키/값 누락 탐지 | Missing 목록 |
+- LOC-OLD: | LOC-004 | 게임 설정·기존/타 언어 loc2·다른 Source | Localization 생성 후보 및 사용자 검토 | 사용자 변경/Export |
+- LOC-OLD: 출처: 원본 LOC-001\~004, 통합 요구사항 v1.0 §8, 개발 계획 B-07.
+- LOC-OLD: 영웅 이름 데이터: <mention url="https://app.notion.com/p/424c68f5db4c8146a765c7e18efce99e">DATA-HERO-NAME-001 — 영웅 기본 이름·표시 번역 기준 — v1.0</mention>. 확정 기록: <mention url="https://app.notion.com/p/424c68f5db4c816d9a5ae61032342277">DEC-UI-002 — UI·검색·즐겨찾기 확정 결정 — v1.0</mention>.
+- UI: 직전 Clarify 보완 추천 사용자 위임으로 채택. 도감 조회 CV-01\~15 및 설정 CSET-001\~024, 모드 생성 MB-01\~20, 영웅 스킨 원문 참조 SDD 등록. 영웅 사용자 관계 편집은 영웅 설정, 도감 조회 전용. 상세 UI Plan. 기존 문서 전체 승인 상태 및 미결정 항목 유지.
+- UI: SDD v1 범위: 메인 프레임, 데이터 파일(6), 영웅(6), 도감(12), 도구(4), 해당 공통 기능 및 MCP. 몬스터·골동품·던전·마을은 후속 상세 정의 대상이며 현재 기능의 필수 참조 연동만 포함. 아래 과거 메뉴 수 및 논의 필요 기록은 이력이다. 현행 도감 → 설정(CSET-001\~024), 도구 → 모드 생성(MB-01\~20) 확정. 문서 출력 PPTX/XLSX/DOCX/TXT, Custom Mod 출력 별도. UI Master 자체 Draft 유지.
+- UI: ## 2026-12-03 — CFG-09 AI 연동 설정
+- UI: 사용자 확정: AI 연동은 프로그램 전역 공통 기능. 기존 CFG-01\~08 유지, CFG-09 추가. 요구사항 원문은 <mention url="https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d">SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0</mention> MCP-001\~015/C01\~12/T01\~10을 참조하며 중복 ID를 생성하지 않는다. 기본 OFF, 연결 상태/재연결, Source/Workspace 범위, 조회 기본 허용, 도구 목록, 변경·삭제·덮어쓰기·Export 명시 승인, 로그 및 연결 테스트. 자체 AI 채팅 제외. 실제 전송/인증/승인 UI와 기술 검증 미완료. 기존 276개 집계는 CFG-01\~08 당시 집계로 보존. 공통 설계: <mention url="https://app.notion.com/p/42bc68f5db4c818fb930c7f3bee82241">프로젝트 공통 설계 (Common Design)</mention>.
+- UI: ## 2026-12-01 확정 — CFG-01 일반 설정 (G-01\~G-14)
+- UI: - 다음 작업: CFG-02 경로 설정. 공통 설정 전체 문서 대조 및 별도 문서 구조 정리는 후속 작업.
+- UI: ## 2026-12-01 확정 — CFG-02 경로 설정 (P-01\~P-32)
+- UI: DDTools\_Source\_[0.2.0.zip](http://0.2.0.zip), [SkinPacker-main.zip](http://SkinPacker-main.zip) 및 각 분석 문서를 참고한다. 실제 알고리즘 추출·통합 및 실행 검증은 구현 단계에서 수행하고, 라이선스 및 재사용 조건 확인. GOG 탐색 범위, 필수 설치 판별 조건, 경로 이동 안전성, 쓰기 권한, 서비스 분리 단위는 기술 검증 대상. 서비스 후보: PathService, PathDiscoveryService, PathValidationService, PathSafetyService, SettingsService, DataSourceService, IndexService, WorkspaceService, ExportService. 기존 Master v1.1 Draft/미검증 유지. 다음 CFG-03 언어 설정.
+- UI: ## 2026-12-01 확정 — CFG-03 언어 설정 (L-01\~L-27)
+- UI: LOC2/XML 파싱·생성, 실제 언어 ID 매핑, 게임 모드 로딩 및 번역 적용 우선순위, 프로그램 폴더 쓰기 권한 및 기본 파일 보호 방식. 서비스 후보: UILanguageService, LocalizationService, LanguageFileService, LocalizationParser, LocalizationIndex, SearchService, SettingsService, WorkspaceService. 명칭 및 분리 단위는 기술 설계에서 검증. 기존 Master v1.1 Draft/미검증 유지. 다음 CFG-04 검색 설정.
+- UI: ## 2026-12-01 확정 — CFG-04 검색 설정 (Q-01\~Q-52)
+- UI: 통합검색/Viewer/즐겨찾기/번역/효과/버프/모드/로그 검색 범위 구분, 공통 엔진 사용 방향. 번역 도구의 독립 검색 및 모드 관리 독립 출처 필터 유지. Workspace는 작업 문맥에 따라 별도 조회. 설정 적용 버튼 정책 유지. 검색 수치 초기값은 성능 검증 대상. 후속 검증: SQLite FTS5 등 저장 기술, 한글 처리, Regex 시간 제한, 대량 모드 성능, DDTools 실제 알고리즘 재사용 범위, 유사 검색/자동완성, 서비스 분리 단위. 후보 SearchService, SearchQueryParser, SearchScopeResolver, SearchRankingService, SearchHistoryService, IndexService, FileChangeMonitor, LocalizationService, SettingsService. Master v1.1 Draft/미검증 유지. 다음 CFG-05 단축키 설정.
+- UI: ## 2026-12-01 확정 — CFG-05 단축키 설정 (K-01\~K-37)
+- UI: 사용자가 CFG-05\~08 추천사항의 설계 및 Notion 반영을 위임함. 기존 S-09\~10 유지.
+- UI: ## 2026-12-01 위임 승인 설계 — CFG-06 Workspace 설정 (W-01\~W-26)
+- UI: | W-01 | Workspace 경로는 CFG-02 단일 설정 참조, 기본 프로그램 폴더 Workspace/. 이 화면에서 경로 확인 및 경로 설정 이동 |
+- UI: ## 2026-12-01 위임 승인 설계 — CFG-07 로그 및 정보 (LG-01\~LG-22)
+- UI: | LG-16 | 필터 결과/전체 로그 내보내기 TXT/CSV/JSON UTF-8, CFG-02 Export 경로 사용 |
+- UI: ## 2026-12-01 위임 승인 설계 — CFG-08 외부 링크 (EL-01\~EL-15)
+- UI: CFG-01\~08 기능 요구사항 방향 승인 완료. CFG-05 기존 추천안 37개, CFG-06 위임 설계 26개, CFG-07 위임 설계 22개, CFG-08 위임 설계 15개, 이번 추가 100개. 기존 메인 프레임 포함 누적 276개(51+14+32+27+52+37+26+22+15). 기술 검증/실제 UI 및 컴포넌트 배치/개별 Viewer 및 Workspace 상세 명세는 미완료. 기존 Master v1.1 Draft/미검증 유지. 다른 문서와의 전체 정합성 검토 및 별도 버전 문서화는 후속. 다음 작업: 공통 Viewer 요구사항 및 상세 설계 → 공통 UI 컴포넌트 → Figma 메인 프레임 와이어프레임 → 개별 Viewer 설계.
+- UI: | CG-R05 | 언어 파일 등록/불러오기/목록/선택 및 원문·번역 결과 확인 | UI 언어 파일은 최신 L01–12 JSON UTF-8 적용, 게임 번역은 L13–27 및 REQ-LOC-001 담당; TXT UI 형식은 이전 기록으로 보존 |
+- UI: | CG-R06 | 즐겨찾기 메뉴/화면 및 개별 데이터, 전용 화면 전체/메뉴·화면/개별 데이터 탭, 재클릭 해제 | T09/10 및 DEC-UI-002 유지; FAV004 원문 미확보로 임의 의미 부여 금지 |
+- UI: ## FAV-004 최종 처분
+- UI: 2026-12-04 사용자 결정: FAV-004는 원래 없는 번호 공백으로 처리. 복원 대상 제외, FAV-005 및 기존 기능 유지, 재번호화 금지. RES-07 종료(사용자 처분, 원문 복원 아님). RES-06 HERO-VIS 개별 원문 및 전체 기능 보존 검사는 계속.
+- UI: RES-04: CFG-02/P07/P14/P18/P26 및 W01 기본 프로그램 폴더 Workspace/, Export/ 유지. ENV-06 local data boundary는 저장소 외부 실제 사용자 데이터 분리 및 %LOCALAPPDATA% 앱 데이터 후보로 해석; 기본 Workspace/Export 경로 변경 승인으로 간주하지 않는다. 사용자 지정 가능, 원본 네 출처 RO, Workspace/Export RW, 실제 경로 중첩 차단, 미존재 폴더 확인 후 생성. 설치 폴더 쓰기 불가 시 안내 및 경로 변경 후보, 자동 무단 fallback 금지 후보. 개발 저장소 실제 데이터 커밋 금지. 권한/경로 이동/실제 경로 검증 NOT\_RUN.
+- VIEW: HV-NFR-001\~015: 원본 읽기 전용; 실제 데이터·검증 규칙; Frontend 직접 파싱 금지; Spine 2.1.25/2.1.27 및 기존 WebGL 우선; 공통 컴포넌트 재사용; 언어 연동; 출처·ID 추적; 필요한 데이터만 로드; 오류 격리; 종료 시 리소스 해제; 마우스·키보드 지원; 공통 설명/링크 일관성; 신규 모드 데이터 대응; 유효 선택 유지; 계산 입력·결과 근거 확인. 정량 성능 기준은 측정 후 결정.
+- VIEW: HV-US-001\~015 순서: 영웅 검색/선택, 스킨 조회, 스킬 모션, Bone/재생, 스킬 범위, 관련 파일, Workspace 복사, 확장 진입, 구성 성능, 파티 구성, 몬스터 시험, 사용 가능 판별, 예상/실행 결과, 실제 보유 영웅 참조, 효과 설명/링크.
+- DS: 사용자 FIN 권장 처리 위임: CFG-02/P 및 CL-A 기능 확정; 탐색 알고리즘 Plan. 아래 Draft/승인 대기 문구는 과거 이력. Confirmed는 기능 요구사항에 한정하며 보류 설계 및 실제 검증을 승인하지 않는다.
+- DS: 기존 CFG-02/P-01\~32 유지. 기본 게임 DLC 구분; 로컬 모드 메타 누락 표시; Steam 복수 라이브러리 및 삭제/갱신 확인; 사용자 커스텀 보관본/편집본 구분. 재탐색 시 변경/삭제/실패 구분, 오래된 결과 표시 및 정상 출처 유지. 탐색 우선순위와 게임 로드 순서 분리. 수락 기준 후보: 동일 실경로 중복 방지, 경로 오류 격리, 재탐색 후 삭제 데이터의 기존 링크는 누락 안내. 추천 승인 대기.
+- DS: CFG-02 P-01\~32를 현행 경로 요구사항으로 참조. 자동 탐색 자체는 확정(레지스트리/Steam 라이브러리/기본 위치, 복수 후보 사용자 선택); 탐색 알고리즘 및 설치 판별은 기술 검증 대상. 경로 미등록/오류에도 홈·설정·정상 출처 사용 가능. 원본 네 출처 읽기 전용, Workspace/Export 쓰기 경로 분리. 수락 기준 추가: 잘못된 경로 하나로 정상 출처 조회가 중단되지 않음; 동일 실경로 중복 등록 차단. 미실행.
+- VIEW-COM: COM-X01\~12 및 NAV/VIEW-COM의 사용자 동작 기준 채택. 타입/서비스명은 설계 후보. 도감 CV-01\~15에 적용. 데이터 없음/탐색 실패/미지원/미검증 구분, 출처별 Pin 및 복귀 상태 유지.
+- VIEW-COM: | COM-X01 | Source/Scanner: 등록 경로, 상대 경로, DLC/feature/mode 문맥 보존 | 같은 이름의 파일이 다른 출처에 있어도 구분 |
+- VIEW-COM: | COM-X02 | Parser/Index: 원문 및 근거, 유형별 정규화, 오류 보존 | 미지원 필드를 추측하지 않고 부분 결과 표시 |
+- VIEW-COM: | COM-X03 | RecordRef: entity\_type, record\_id, data\_id, source, source\_mod\_id, revision 참조 | 동일 ID 복수 후보를 임의 병합하지 않음 |
+- VIEW-COM: | COM-X04 | Relation Index: 직접 관계, 역참조, 근거 및 사용자/AI 관계 분리 | 미확인 관계로 자동 이동하지 않음 |
+- VIEW-COM: | COM-X05 | Localization: 언어 선택, ID fallback, 원문/사용자 표시값 분리 | 번역 누락과 파싱 실패 구분 |
+- VIEW-COM: | COM-X06 | 검색/필터/정렬/Pin/Favorite 공통 동작 | 출처별 레코드 상태 유지, 화면별 필터 허용 |
+- VIEW-COM: | COM-X07 | NavigationService/RouteRegistry/NavigationContext | 메뉴 재배치 후에도 정확한 레코드 이동 및 복귀 상태 복원 |
+- VIEW-COM: | COM-X08 | 공통 상세/설명/Raw/Related/FileRef 표시 | 데이터 없음, 오류, 미검증, 미지원 구분 |
+- VIEW-COM: | COM-X09 | Workspace/Validation/Export 공통 경계 | 원본 불변, 명시 승인 없는 덮어쓰기 금지, 필수 오류 출력 차단 |
+- VIEW-COM: | COM-X10 | UI/MCP 동일 서비스 및 권한 | MCP 기본 OFF, 조회와 변경 승인 분리, revision 충돌 거부 |
+- VIEW-COM: | COM-X11 | 변경 감지 및 Index refresh | 수정 대상만 재조회 가능한 구조, 오래된 결과 표시 |
+- VIEW-COM: | COM-X12 | 검증 근거와 상태 | 폴더 확인/파일 파싱/엔진 동작/구현 테스트를 독립 기록 |
+- WORK: 저장 Workspace 자동 등록은 MB-01/CSET-020 참조. 자동 저장 복구 초안과 명시 저장 구분. 병합은 새 Workspace; 직접 Export 유지. 실제 트랜잭션/패키징은 기술 검증 대상.
+- NAME: - HERO-NAME-001: 영웅별 클래스명(ko/en), 기본 고유명 원문, 기본 이름 한글 표기 저장.
+- NAME: - HERO-NAME-002: 프로그램 UI 언어 설정에서 기본 고유명의 언어별 표시 번역을 수정 가능.
+- NAME: - HERO-NAME-003: 기본 이름 원문은 수정된 표시 번역과 분리하여 유지.
+- NAME: - HERO-NAME-004: 검색 시 클래스명, 기본 이름 원문, 언어별 표시 이름을 공통 SearchService 인덱스에 포함.
+- NAME: - HERO-NAME-005: 원본 게임 파일은 읽기 전용; UI 표시 번역 설정은 게임 Localization(.loc2) 편집과 분리.
+- NAME: - <mention url="https://app.notion.com/p/418c68f5db4c814c8d44ef3dd9312fad">REQ-LOC-001 — Localization 기능 요구사항 — v1.0</mention>
+- BASELINE: | 설정 | CFG-01\~09, UI/게임 언어 독립, 경로/검색/Workspace/로그/단축키/외부 링크/MCP | <mention url="https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1">UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1</mention> |
+- BASELINE: | 도구 (Tools) | 번역 도구·모드 관리·모드 생성·내보내기 4개 소분류. 아래 4개 행의 상세 요구사항 적용 | REQ-LOC-001 / REQ-MOD-001 / SDD-MOD-BUILDER-001 / SDD-DOC-004 |
+- BASELINE: | 번역 | LOC-001\~027; 최소 조회/생성/수정/검증/저장 P0, 고급 기존 우선순위, 외부 AI 후보 검수, 내부 API 제외 | <mention url="https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8">REQ-LOC-001 — Localization 기능 요구사항 — v1.1</mention> |
+- BASELINE: | 모드 관리 | MODMETA-001\~002/MOD-001\~005/ADV; 목록/태그/Diff/충돌 후보/순서 계획, 실제 적용과 분리 | <mention url="https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9">REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0</mention> |
+- BASELINE: | Workspace | W-01\~26, IMP-001\~007; User Custom 보관 후 Workspace 편집, Skip+알림, 복구 초안과 명시 저장 분리, 정상본 보호 | <mention url="https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2">REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c815dad90f2931cf3eb83">SDD-WORK-001 — Workspace Copy 및 Export — v1.0</mention> |
+- BASELINE: v1 기준선 확정 후 기존 ID와 원문 버전을 고정하고 v2 변경 요구사항은 별도 문서/버전으로 등록. v1 Plan/Tasks/Implement는 기준선 ID 및 원문 버전을 참조. 변경 시 영향 범위, 호환성, 마이그레이션, 수락 기준, 승인 기록을 추가. v2 후보는 대분류 도감/몬스터/골동품/던전/마을 상세 및 승인되지 않은 확장 기능. 기존 도감 조회 CV-01\~15 및 설정 CSET-001\~024 승인 문서는 보존하되 v1 구현 대상으로 취급하지 않는다. v1 결함 수정은 v1 변경관리로 처리하며 v2 신규 범위와 혼합하지 않는다.
+## Unnumbered semantic candidates (not official IDs)
+- COM2: Help topics; image/GIF/video/link; language registration/list/select/result; custom image/settings/default restore/original separation; shortcut master switch/conflict; sidebar collapsed/expanded; favorite toggle/sync; status translation and fixed codes. Reuse UI master and CG-R01–06, no double count.
+- EDIT: Drop result per file, index refresh, full mod vs hero-only copy, skip+notify, overwrite approval. Map to IMP/W/HL/D, not new IDs.
+- DOC: selected scope/format/template; common document model; read-only parser/index; missing/failure display; prior good output protection; PPTX/XLSX/DOCX/TXT. Template/image/probability pending. PDF/MD excluded.
+- MOD: project.xml Title priority and metadata fields; bulk tags/Diff; internal plan vs actual apply. Map MOD/MODM ETA/MB; ADV004 v2, ADV001–003 reuse.
+- LOC old: LOC001–004 retained, current fallback and Workspace only supersede old. LOC014 excluded.
+- FAV004 absent by user decision, HERO-VIS001–005 original mapping unresolved. HERO-DATA01–12 candidates only. CV/CSET v2 excluded; other detailed viewers, vector, internal AI, PDF/MD excluded. No source approval changes.
+Remaining: semantic dedup, additional Registry/Design Library body audit, exact group mapping, scope of literal historical mentions. NOT_RUN.
