@@ -1,0 +1,414 @@
+"""T02-02..09 synthetic read-only data foundation tests, not DD1 acceptance."""
+import hashlib
+import os
+from pathlib import Path
+import struct
+from uuid import uuid4
+import zlib
+
+import pytest
+
+from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus, Fingerprint
+from dd_viewer.shared.models.source_scope import SourceScope
+from dd_viewer.shared.models.file_ref import FileRef
+from dd_viewer.shared.models.inventory import FileKind, ScanMode, ScanStatus, DeltaKind, HashStatus
+from dd_viewer.shared.models.parsed import ParseStatus, JsonObject
+from dd_viewer.shared.contracts.query import ResolutionKind
+from dd_viewer.backend.discovery.sources import inspect_root, steam_library_paths, steam_manifest, steam_candidates, local_mod_candidates
+from dd_viewer.backend.discovery.scanner import scan, classify
+from dd_viewer.backend.discovery.manifest import compare_manifest, ManifestStatus
+from dd_viewer.backend.parser.formats import parse_bytes
+from dd_viewer.backend.normalization.normalize import normalize
+from dd_viewer.backend.index.store import IndexStore
+from dd_viewer.backend.services.common.source import SourceService
+from dd_viewer.backend.services.common.scanner import ScannerService
+from dd_viewer.backend.services.common.parser import ParserService
+from dd_viewer.backend.services.common.index import IndexService
+from dd_viewer.backend.services.common.relations import RelationService
+from dd_viewer.backend.relations.policy import RelationStatus
+from dd_viewer.backend.localization.xml_entries import read_localization, resolve_localization, LocalizationStatus
+from dd_viewer.backend.resources.metadata import inspect_set, png_size, ResourceStatus
+
+
+def put(root, rel, raw):
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(raw)
+    return path
+
+
+def scope(root, source=SourceType.BASE_GAME, exclusions=()):
+    root.mkdir(parents=True, exist_ok=True)
+    st = root.stat()
+    return SourceScope(SourceRef(uuid4(), source, uuid4(), 0, SourceStatus.CANDIDATE),
+        root, exclusions, root_identity=(st.st_dev, st.st_ino))
+
+
+def ref(s, path, raw):
+    return FileRef(path, source=s.ref.source_type, exists=True, source_id=s.ref.source_id,
+        fingerprint=Fingerprint(hashlib.sha256(raw).hexdigest()))
+
+
+def base_structure(root):
+    for name in ("heroes", "effects", "shared", "mods"):
+        (root / name).mkdir(parents=True)
+    put(root, "_windows/Darkest.exe", b"synthetic-not-executable")
+
+
+class MemorySettings:
+    def __init__(self):
+        self.scopes = ()
+
+    def list_scopes(self):
+        return self.scopes
+
+    def replace(self, expected, updated):
+        assert self.scopes == expected
+        self.scopes = updated
+
+
+def test_source_preview_apply_and_base_mod_exclusion(tmp_path):
+    root = tmp_path / "synthetic game"
+    base_structure(root)
+    mod = root / "mods" / "modA"
+    put(mod, "project.xml", b"<project/>")
+    service = SourceService(MemorySettings())
+    candidate = service.preview(root, SourceType.BASE_GAME)
+    assert candidate.status is SourceStatus.CANDIDATE and candidate.exclusions == ("mods",)
+    with pytest.raises(ValueError):
+        service.apply_selected(candidate, confirmed=False)
+    registered, refresh = service.apply_selected(candidate, confirmed=True)
+    assert refresh.source_id == registered.ref.source_id
+    assert service.apply_selected(candidate, confirmed=True) == (registered, None)
+    mods = local_mod_candidates(root / "mods")
+    assert len(mods) == 1
+    mod_scope, _ = service.apply_selected(mods[0], confirmed=True)
+    assert mod_scope.ref.source_id != registered.ref.source_id
+    assert not any(e.ref.path.startswith("mods/") for e in scan(registered, generation=0).entries)
+    assert any(e.ref.path == "project.xml" for e in scan(mod_scope, generation=0).entries)
+
+
+def test_source_missing_invalid_empty_and_save(tmp_path):
+    assert inspect_root(tmp_path / "missing", SourceType.LOCAL_MOD).status is SourceStatus.MISSING
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert inspect_root(empty, SourceType.LOCAL_MOD).status is SourceStatus.EMPTY
+    assert inspect_root(empty, SourceType.BASE_GAME).status is SourceStatus.INVALID
+    with pytest.raises(ValueError):
+        inspect_root(empty, SourceType.SAVE)
+
+
+def test_source_second_base_and_overlapping_custom_refused(tmp_path):
+    one, two = tmp_path / "one", tmp_path / "two"
+    base_structure(one)
+    base_structure(two)
+    service = SourceService(MemorySettings())
+    service.apply_selected(service.preview(one, SourceType.BASE_GAME), confirmed=True)
+    with pytest.raises(ValueError):
+        service.apply_selected(service.preview(two, SourceType.BASE_GAME), confirmed=True)
+    nested = one / "custom"
+    put(nested, "project.xml", b"<project/>")
+    with pytest.raises(ValueError):
+        service.apply_selected(service.preview(nested, SourceType.USER_CUSTOM), confirmed=True)
+
+
+def test_steam_metadata_and_non_numeric_workshop(tmp_path):
+    assert steam_library_paths('"libraryfolders" { "0" "C:/Steam" "1" { "path" "D:/Library" } }') == ("C:/Steam", "D:/Library")
+    text = '"AppState" { "appid" "262060" "installdir" "DD" "buildid" "1" }'
+    assert steam_manifest(text) == ("DD", "1")
+    with pytest.raises(ValueError):
+        steam_manifest(text.replace('"DD"', '"../DD"'))
+    with pytest.raises(ValueError):
+        steam_manifest(text.replace('"appid" "262060"', '"appid" "262060" "appid" "262060"'))
+    lib = tmp_path / "lib"
+    base_structure(lib / "steamapps/common/DD")
+    put(lib, "steamapps/appmanifest_262060.acf", text.encode())
+    put(lib, "steamapps/workshop/content/262060/non-numeric/project.xml", b"<project/>")
+    candidates, diagnostics = steam_candidates((lib,))
+    assert not diagnostics
+    assert len(candidates) == 2 and candidates[1].folder_name == "non-numeric"
+
+
+@pytest.mark.parametrize("path,kind", [
+    ("x.INFO.DARKEST", FileKind.HERO_INFO), ("x.art.darkest", FileKind.HERO_ART),
+    ("x.effects.darkest", FileKind.EFFECT), ("x.buffs.json", FileKind.BUFF),
+    ("x.upgrades.json", FileKind.UPGRADE), ("project.xml", FileKind.MOD_METADATA),
+    ("x.string_table.xml", FileKind.LOCALIZATION), ("x.loc2", FileKind.LOCALIZATION),
+    ("fx/x.png", FileKind.RESOURCE), ("modfiles.txt", FileKind.MANIFEST), ("x.exe", FileKind.OTHER),
+])
+def test_classifier(path, kind):
+    assert classify(path)[0] is kind
+
+
+def test_scanner_delta_same_metadata_verify(tmp_path):
+    s = scope(tmp_path / "root")
+    p = put(s.root, "dlc/dlc/x/heroes/a.info.darkest", b"abc")
+    first = scan(s, generation=0)
+    assert first.complete and first.delta[0].kind is DeltaKind.ADDED
+    st = p.stat()
+    p.write_bytes(b"xyz")
+    os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns))
+    second = scan(s, generation=1, previous=first.entries, mode=ScanMode.INCREMENTAL)
+    assert second.entries[0].hash_status is HashStatus.METADATA_ONLY
+    assert second.delta[0].kind is DeltaKind.UNCHANGED
+    verified = scan(s, generation=2, previous=first.entries, mode=ScanMode.VERIFY)
+    assert verified.delta[0].kind is DeltaKind.MODIFIED
+    assert verified.entries[0].context[:2] == ("dlc", "dlc")
+    p.unlink()
+    deleted = scan(s, generation=3, previous=verified.entries)
+    assert deleted.complete and deleted.delta[0].kind is DeltaKind.REMOVED
+
+
+def test_scanner_cancellation_and_missing_root(tmp_path):
+    s = scope(tmp_path / "root")
+    p = put(s.root, "file.txt", b"x")
+    first = scan(s, generation=0)
+    cancelled = scan(s, generation=1, previous=first.entries, cancelled=lambda: True)
+    assert cancelled.status is ScanStatus.CANCELLED and not cancelled.entries
+    p.unlink()
+    s.root.rmdir()
+    missing = scan(s, generation=2, previous=first.entries)
+    assert missing.status is ScanStatus.FAILED
+    assert missing.delta[0].kind is DeltaKind.UNKNOWN
+
+
+def test_scanner_hardlink_partial_prevents_removal(tmp_path):
+    s = scope(tmp_path / "root")
+    p = put(s.root, "one", b"x")
+    q = put(s.root, "two", b"y")
+    before = scan(s, generation=0)
+    q.unlink()
+    os.link(p, s.root / "alias")
+    result = scan(s, generation=1, previous=before.entries)
+    assert result.status is ScanStatus.PARTIAL
+    assert all(d.kind is not DeltaKind.REMOVED for d in result.delta)
+
+
+def test_manifest_comparison(tmp_path):
+    s = scope(tmp_path / "root")
+    put(s.root, "a", b"abc")
+    put(s.root, "b", b"x")
+    report = scan(s, generation=0)
+    result = compare_manifest((("a", 3), ("missing", 1), ("../x", 1)), report.entries, coverage_complete=True)
+    assert [r.status for r in result] == [ManifestStatus.MATCH_SIZE, ManifestStatus.MISSING_ON_DISK,
+        ManifestStatus.INVALID_ENTRY, ManifestStatus.UNLISTED_ON_DISK]
+    partial = compare_manifest((("missing", 1),), report.entries, coverage_complete=False)
+    assert partial[0].status is ManifestStatus.UNVERIFIED
+    duplicate = compare_manifest((("a", 3), ("A", 3)), report.entries, coverage_complete=True)
+    assert duplicate[0].status is duplicate[1].status is ManifestStatus.DUPLICATE_ENTRY
+
+
+def test_darkest_raw_repeated_fields_and_rank_tokens(tmp_path):
+    s = scope(tmp_path / "root")
+    raw = b'combat_skill: .id "smite" .level 0 .effect "first effect" .effect second .target @4321 .empty .icon 1\n'
+    r = parse_bytes(ref(s, "a.info.darkest", raw), FileKind.HERO_INFO, raw)
+    assert r.status is ParseStatus.OK and r.raw == raw
+    fields = r.nodes[0].fields
+    assert [f.name for f in fields].count("effect") == 2
+    assert fields[2].values[0].value == "first effect"
+    assert fields[4].values[0].raw == "@4321" and fields[5].values == ()
+    candidate = normalize(r).candidates[0]
+    assert candidate.key.data_id == "smite" and candidate.key.definition_context.endswith("#level:0")
+    assert [c.target_data_id for c in candidate.claims] == ["first effect", "second"]
+
+
+def test_parser_failures_preserve_raw_and_stale(tmp_path):
+    s = scope(tmp_path / "root")
+    raw = b"\xff"
+    r = parse_bytes(ref(s, "a.info.darkest", raw), FileKind.HERO_INFO, raw)
+    assert r.status is ParseStatus.ERROR and r.raw == raw
+    raw = b'combat_skill: .id a .level 0\ninvalid line'
+    r = parse_bytes(ref(s, "a.info.darkest", raw), FileKind.HERO_INFO, raw)
+    assert r.status is ParseStatus.PARTIAL and not normalize(r).complete
+    assert parse_bytes(ref(s, "a.info.darkest", raw), FileKind.HERO_INFO, b"new").status is ParseStatus.STALE
+
+
+def test_json_duplicate_and_xml_security(tmp_path):
+    s = scope(tmp_path / "root")
+    raw = b'{"x":0,"x":null,"y":["object",[]]}'
+    r = parse_bytes(ref(s, "a.json", raw), FileKind.JSON, raw)
+    assert isinstance(r.structured, JsonObject)
+    assert r.structured.pairs[:2] == (("x", 0), ("x", None))
+    assert r.structured.pairs[2][1] == ("object", ())
+    raw = b'<!DOCTYPE x [<!ENTITY e "x">]><x>&e;</x>'
+    assert parse_bytes(ref(s, "a.xml", raw), FileKind.XML, raw).status is ParseStatus.ERROR
+
+
+def test_normalization_duplicate_context_is_not_auto_merged(tmp_path):
+    s = scope(tmp_path / "root")
+    raw = b'combat_skill: .id smite .level 0\ncombat_skill: .id smite .level 0'
+    r = parse_bytes(ref(s, "a.info.darkest", raw), FileKind.HERO_INFO, raw)
+    n = normalize(r)
+    assert not n.complete and not n.candidates
+
+
+def fixture(s):
+    put(s.root, "heroes/crusader/crusader.info.darkest", b'combat_skill: .id smite .level 0 .effect "hit" .target 21')
+    put(s.root, "heroes/crusader/crusader.art.darkest", b'skill: .id smite .icon 1 .anim attack_sword')
+    put(s.root, "effects/a.effects.darkest", b'effect: .name hit .buff_ids buff1')
+    put(s.root, "shared/buffs/a.buffs.json", b'{"buffs":[{"id":"buff1","amount":0}]}')
+
+
+def setup_index(s):
+    store = IndexStore()
+    service = IndexService(ScannerService(), ParserService(), store)
+    report, ok = service.refresh(s, expected_revision=0, generation=0)
+    assert ok and report.complete
+    return store, service
+
+
+def test_pipeline_index_and_relation_read_only(tmp_path):
+    s = scope(tmp_path / "root")
+    fixture(s)
+    before = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in s.root.rglob("*") if p.is_file()}
+    store, service = setup_index(s)
+    assert store.revision == 1 and len(store.list_refs()) == 4
+    skill = store.resolve("combat_skill", "smite", s.ref.source_id).exact_ref
+    effect = store.resolve("effect", "hit", s.ref.source_id).exact_ref
+    buff = store.resolve("buff", "buff1", s.ref.source_id).exact_ref
+    assert skill and effect and buff
+    assert store.get(skill).parsed_data["node"] == "combat_skill"
+    relations = RelationService(store)
+    edge = relations.outgoing(skill)[0]
+    assert edge.resolution is RelationStatus.RESOLVED and edge.target_ref == effect
+    assert relations.incoming(effect) == (edge,)
+    assert relations.outgoing(effect)[0].target_ref == buff
+    assert before == {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in before}
+    assert store.resolve("hero", "crusader").kind is ResolutionKind.UNKNOWN
+    store.close()
+
+
+def test_index_rebuild_and_two_sources_keep_separate_ids(tmp_path):
+    a = scope(tmp_path / "a")
+    b = scope(tmp_path / "b", SourceType.LOCAL_MOD)
+    fixture(a)
+    fixture(b)
+    store, service = setup_index(a)
+    original = store.resolve("effect", "hit", a.ref.source_id).exact_ref
+    store.clear_derived()
+    assert service.refresh(a, expected_revision=0, generation=1)[1]
+    assert store.resolve("effect", "hit", a.ref.source_id).exact_ref == original
+    assert service.refresh(b, expected_revision=0, generation=0)[1]
+    result = store.resolve("effect", "hit")
+    assert result.kind is ResolutionKind.AMBIGUOUS and len(result.candidates) == 2
+    assert len({r.record_id for r in result.candidates}) == 2
+    store.close()
+
+
+def test_index_failed_parse_and_cancel_preserve_snapshot(tmp_path):
+    s = scope(tmp_path / "root")
+    fixture(s)
+    store, service = setup_index(s)
+    effect = store.resolve("effect", "hit", s.ref.source_id).exact_ref
+    revision = store.revision
+    put(s.root, "effects/a.effects.darkest", b"invalid")
+    assert not service.refresh(s, expected_revision=0, generation=1)[1]
+    assert store.revision == revision and store.get(effect).metadata["stale"]
+    assert store.resolve("effect", "hit", s.ref.source_id).kind is ResolutionKind.UNKNOWN
+    assert not service.refresh(s, expected_revision=0, generation=2, cancelled=lambda: True)[1]
+    assert store.revision == revision
+    with pytest.raises(ValueError):
+        service.refresh(s, expected_revision=0, generation=1)
+    store.close()
+
+
+def test_index_deleted_identity_requires_reconciliation(tmp_path):
+    s = scope(tmp_path / "root")
+    fixture(s)
+    store, service = setup_index(s)
+    p = s.root / "effects/a.effects.darkest"
+    raw = p.read_bytes()
+    p.unlink()
+    assert service.refresh(s, expected_revision=0, generation=1)[1]
+    assert store.resolve("effect", "hit", s.ref.source_id).kind is ResolutionKind.MISSING
+    revision = store.revision
+    p.write_bytes(raw)
+    with pytest.raises(ValueError):
+        service.refresh(s, expected_revision=0, generation=2)
+    assert store.revision == revision
+    store.close()
+
+
+def test_localization_duplicates_empty_fallback_and_binary(tmp_path):
+    s = scope(tmp_path / "root")
+    raw = b'<root><language id="english"><entry id="k"><![CDATA[a %s]]></entry><entry id="k">b</entry><entry id="empty"/></language></root>'
+    report = read_localization(ref(s, "localization/a.string_table.xml", raw), raw)
+    assert report.status is LocalizationStatus.OK
+    assert [e.text for e in report.entries] == ["a %s", "b", ""]
+    value = resolve_localization((report,), source_id=s.ref.source_id, key="k", selected="koreana", coverage_complete=True)
+    assert value.status is LocalizationStatus.OK and value.language == "english" and value.fallback_step == 1
+    assert [e.occurrence for e in value.entries] == [0, 1]
+    fallback = resolve_localization((report,), source_id=s.ref.source_id, key="absent", selected="english", data_id="a", coverage_complete=True)
+    assert fallback.status is LocalizationStatus.FALLBACK_ID and fallback.display_id == "a"
+    binary = read_localization(ref(s, "localization/a.loc2", b"xyz"), b"xyz")
+    assert binary.status is LocalizationStatus.UNSUPPORTED
+    uncertain = resolve_localization((report, binary), source_id=s.ref.source_id, key="k", selected="english", coverage_complete=True)
+    assert uncertain.status is LocalizationStatus.UNKNOWN
+
+
+def test_localization_cross_file_ambiguity(tmp_path):
+    s = scope(tmp_path / "root")
+    raw = b'<root><language id="english"><entry id="k">a</entry></language></root>'
+    reports = tuple(read_localization(ref(s, f"localization/{name}.string_table.xml", raw), raw) for name in ("a", "b"))
+    value = resolve_localization(reports, source_id=s.ref.source_id, key="k", selected="english", coverage_complete=True)
+    assert value.status is LocalizationStatus.AMBIGUOUS and len(value.entries) == 2
+
+
+def png_header(width, height):
+    chunk = b"IHDR" + struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + chunk + struct.pack(">I", zlib.crc32(chunk) & 0xffffffff)
+
+
+def test_resource_static_metadata_and_mismatch(tmp_path):
+    s = scope(tmp_path / "root")
+    skel = b"\x00\x07" + b"2.1.27"
+    atlas = b"page.png\nsize: 16, 8\nformat: RGBA8888\nregion\n  xy: 0, 0\n  size: 2, 2\n"
+    png = png_header(16, 8)
+    sk, at = ref(s, "anim/a.skel", skel), ref(s, "anim/a.atlas", atlas)
+    tx = ref(s, "anim/page.png", png)
+    assert png_size(png) == (16, 8)
+    ready = inspect_set(sk, skel, at, atlas, [(tx, png)])
+    assert ready.status is ResourceStatus.METADATA_READY
+    assert ready.spine_version == "2.1.27"
+    assert inspect_set(sk, skel, at, atlas, []).status is ResourceStatus.INCOMPLETE
+    wrong = png_header(8, 8)
+    mismatch = inspect_set(sk, skel, at, atlas, [(ref(s, tx.path, wrong), wrong)])
+    assert mismatch.status is ResourceStatus.INCOMPLETE
+    assert mismatch.texture_observations[0].declared_size == (16, 8)
+    assert mismatch.texture_observations[0].actual_size == (8, 8)
+    v25 = b"\x00\x07" + b"2.1.25"
+    assert inspect_set(ref(s, sk.path, v25), v25, at, atlas, [(tx, png)]).status is ResourceStatus.UNSUPPORTED_VERSION
+    other = scope(tmp_path / "other")
+    assert inspect_set(sk, skel, at, atlas, [(ref(other, tx.path, png), png)]).status is ResourceStatus.INVALID
+
+
+def test_parser_scope_and_fingerprint_recheck(tmp_path):
+    s = scope(tmp_path / "root", exclusions=("mods",))
+    data = b"combat_skill: .id a .level 0"
+    p = put(s.root, "a.info.darkest", data)
+    put(s.root, "mods/a.info.darkest", data)
+    report = scan(s, generation=0)
+    assert len(report.entries) == 1
+    entry = report.entries[0]
+    p.write_bytes(b"changed")
+    assert ParserService().parse(s, entry).status is ParseStatus.STALE
+    from dataclasses import replace
+    excluded = replace(entry, ref=ref(s, "mods/a.info.darkest", data))
+    assert ParserService().parse(s, excluded).status is ParseStatus.ERROR
+    other = scope(tmp_path / "other")
+    assert ParserService().parse(other, entry).status is ParseStatus.ERROR
+
+
+def test_source_boundary_imports():
+    import ast
+    root = Path(__file__).resolve().parents[2] / "src" / "dd_viewer"
+    for file in (root / "shared").rglob("*.py"):
+        for node in ast.walk(ast.parse(file.read_text(encoding="utf-8"))):
+            names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""] if isinstance(node, ast.ImportFrom) else []
+            assert not any(n.startswith(("dd_viewer.backend", "dd_viewer.frontend", "PySide6", "sqlite3")) for n in names), file
+    for file in (root / "backend").rglob("*.py"):
+        for node in ast.walk(ast.parse(file.read_text(encoding="utf-8"))):
+            names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""] if isinstance(node, ast.ImportFrom) else []
+            assert not any(n.startswith(("dd_viewer.frontend", "PySide6", "backend.")) for n in names), file
+            if "services" in file.parts:
+                assert not any(n == "dd_viewer.backend.io_readonly" for n in names), file
