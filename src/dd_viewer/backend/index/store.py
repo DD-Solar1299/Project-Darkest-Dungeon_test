@@ -1,0 +1,778 @@
+"""I05 SQLite in-memory implementation. Persistent app DB and recovery gated.
+One owning thread, SQL bindings, atomic publication and stable identity during cache rebuild.
+"""
+import json
+import hashlib
+import sqlite3
+from collections.abc import Mapping
+from uuid import UUID, uuid4
+
+from dd_viewer.shared.models.identity import RecordRef, SourceType, Fingerprint, RecordKey, require_revision
+from dd_viewer.shared.models.file_ref import FileRef, FileType, ReadStatus
+from dd_viewer.shared.models.evidence import Evidence, EvidenceType
+from dd_viewer.shared.models.snapshot import Verification
+from dd_viewer.shared.models.inventory import ScanStatus, FileKind, HashStatus, FileEntry
+from dd_viewer.shared.contracts.result import RecordSnapshot
+from dd_viewer.shared.contracts.query import Resolution, ResolutionKind, Query, Page, PageCursor
+from dd_viewer.shared.models.index_state import IdentityEntry, IdentityCheckpoint, FileSnapshot
+from dd_viewer.shared.models.hero_list import HeroFileCandidate
+from dd_viewer.shared.models.parsed import ParseResult, ParseStatus, JsonObject, Node, Field, Token
+from dd_viewer.shared.models.localization import LocalizationStatus, LocalizationEntry, LocalizationReport, LocalizationSnapshot, LocalizationSearch
+from dd_viewer.shared.models.resource_metadata import ResourceFileObservation, MetadataStatus
+
+SUPPORTED = frozenset((FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.BUFF, FileKind.UPGRADE))
+PARSABLE = SUPPORTED | frozenset((FileKind.DARKEST, FileKind.JSON, FileKind.MOD_METADATA, FileKind.XML))
+ENTITY_TYPES = frozenset(("combat_skill", "combat_move_skill", "skill_art", "move_skill_art", "effect", "buff", "upgrade_tree", "upgrade_requirement", "weapon", "armour", "weapon_art", "armour_art", "riposte_skill", "riposte_skill_art", "hero_mode", "hero_class"))
+
+
+class StaleCursor(ValueError):
+    pass
+
+
+def _digest(value):
+    return Fingerprint(hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")).hexdigest())
+
+
+def _scope_key(scope):
+    return _digest([str(scope.root), scope.root_identity, scope.exclusions, scope.context,
+        str(scope.ref.root_ref), scope.ref.source_type.value, scope.ref.mod_id]).digest
+
+
+def _json(value):
+    if isinstance(value, Mapping):
+        return {k: _json(v) for k, v in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [_json(v) for v in value]
+    return value
+
+
+def _evidence_row(e):
+    return {"span": e.span, "raw_value": _json(e.raw_value), "type": e.evidence_type.value,
+        "verification": e.verification.value, "parser_version": e.parser_version,
+        "confidence": e.confidence}
+
+
+def _encode(candidate):
+    return json.dumps({"raw": _json(candidate.raw_data), "parsed": _json(candidate.parsed_data),
+        "path": candidate.file_ref.path, "file_type": candidate.file_ref.file_type.value,
+        "fingerprint": candidate.file_ref.fingerprint.digest if candidate.file_ref.fingerprint else None,
+        "evidence": [_evidence_row(e) for e in candidate.evidence],
+        "claims": [{"target_type": c.target_type, "target_data_id": c.target_data_id,
+                    "evidence": _evidence_row(c.evidence)} for c in candidate.claims]},
+        ensure_ascii=False, sort_keys=True, allow_nan=False)
+
+
+def _pack(value):
+    if isinstance(value, JsonObject):
+        return ["object", [[k, _pack(v)] for k, v in value.pairs]]
+    if isinstance(value, Mapping):
+        return ["map", [[k, _pack(v)] for k, v in value.items()]]
+    if isinstance(value, (tuple, list)):
+        return ["sequence", [_pack(v) for v in value]]
+    return ["scalar", value]
+
+
+def _unpack(value):
+    kind, payload = value
+    if kind == "object":
+        return JsonObject(tuple((k, _unpack(v)) for k, v in payload))
+    if kind == "map":
+        return {k: _unpack(v) for k, v in payload}
+    if kind == "sequence":
+        return tuple(_unpack(v) for v in payload)
+    if kind == "scalar":
+        return payload
+    raise ValueError("invalid parse cache type")
+
+
+def _entry_json(entry):
+    return json.dumps({"file_type": entry.ref.file_type.value, "kind": entry.kind.value,
+        "context": entry.context, "size": entry.size_bytes, "mtime": entry.mtime_ns,
+        "identity": entry.file_identity, "hash_status": entry.hash_status.value,
+        "classifier": entry.classifier_version}, ensure_ascii=False, allow_nan=False)
+
+
+def _parse_json(parsed):
+    return json.dumps({"kind": parsed.kind.value, "fingerprint": parsed.fingerprint.digest if parsed.fingerprint else None,
+        "version": parsed.parser_version, "status": parsed.status.value, "diagnostics": parsed.diagnostics,
+        "nodes": [[node.name, node.line, [[field.name, field.line, field.column,
+            [[t.raw, t.value, t.line, t.column, t.quoted] for t in field.values]] for field in node.fields]]
+            for node in parsed.nodes], "structured": _pack(parsed.structured)}, ensure_ascii=False, allow_nan=False)
+
+
+class IndexStore:
+    def __init__(self, *, checkpoint: IdentityCheckpoint | None = None):
+        if checkpoint is not None and not isinstance(checkpoint, IdentityCheckpoint):
+            raise TypeError("trusted internal identity checkpoint required")
+        self._instance_id = uuid4()
+        self._db = sqlite3.connect(":memory:")
+        self._db.row_factory = sqlite3.Row
+        self._db.create_function("dd_casefold", 1, str.casefold, deterministic=True)
+        self._db.create_function("dd_hero_candidate",1,lambda path:path.rsplit("/",1)[-1][:-len(".info.darkest")],deterministic=True)
+        self._db.execute("PRAGMA foreign_keys=ON")
+        self._db.executescript("""
+        CREATE TABLE source_state(source_id TEXT PRIMARY KEY, source_revision INTEGER NOT NULL, generation INTEGER NOT NULL, stale INTEGER NOT NULL, pending INTEGER NOT NULL, scope_key TEXT NOT NULL, retired INTEGER NOT NULL DEFAULT 0);
+        CREATE TABLE retired_sources(source_id TEXT PRIMARY KEY);
+        CREATE TABLE identity_map(source_id TEXT NOT NULL, data_type TEXT NOT NULL, data_id TEXT NOT NULL,
+            definition_context TEXT NOT NULL, record_id TEXT UNIQUE NOT NULL, tombstone INTEGER NOT NULL DEFAULT 0,
+            record_revision INTEGER NOT NULL DEFAULT 0, last_payload_digest TEXT NOT NULL,
+            PRIMARY KEY(source_id,data_type,data_id,definition_context));
+        CREATE TABLE records(record_id TEXT PRIMARY KEY REFERENCES identity_map(record_id),
+            source_id TEXT NOT NULL, data_type TEXT NOT NULL, data_id TEXT NOT NULL, source_type TEXT NOT NULL, source_mod_id TEXT,
+            record_revision INTEGER NOT NULL, payload TEXT NOT NULL);
+        CREATE INDEX records_lookup ON records(source_id,data_type,data_id);
+        CREATE INDEX records_page_order ON records(dd_casefold(data_id),data_id,data_type,source_id,record_id);
+        CREATE TABLE files(source_id TEXT NOT NULL, path TEXT NOT NULL, source_type TEXT NOT NULL,
+            source_revision INTEGER NOT NULL, fingerprint TEXT NOT NULL, entry_payload TEXT NOT NULL,
+            parse_payload TEXT, raw BLOB, PRIMARY KEY(source_id,path));
+        CREATE TABLE resource_files(source_id TEXT NOT NULL,path TEXT NOT NULL,status TEXT NOT NULL,metadata TEXT NOT NULL,diagnostics TEXT NOT NULL,
+            PRIMARY KEY(source_id,path), FOREIGN KEY(source_id,path) REFERENCES files(source_id,path) ON DELETE CASCADE);
+        CREATE TABLE localization_files(source_id TEXT NOT NULL,path TEXT NOT NULL,status TEXT NOT NULL,
+            raw BLOB NOT NULL, diagnostics TEXT NOT NULL,
+            PRIMARY KEY(source_id,path), FOREIGN KEY(source_id,path) REFERENCES files(source_id,path) ON DELETE CASCADE);
+        CREATE TABLE localization_entries(source_id TEXT NOT NULL,path TEXT NOT NULL,language_raw TEXT NOT NULL,
+            language TEXT NOT NULL, entry_key TEXT NOT NULL, occurrence INTEGER NOT NULL, text TEXT NOT NULL,span TEXT NOT NULL,
+            PRIMARY KEY(source_id,path,language,entry_key,occurrence),
+            FOREIGN KEY(source_id,path) REFERENCES localization_files(source_id,path) ON DELETE CASCADE);
+        CREATE INDEX localization_lookup ON localization_entries(source_id,language,entry_key);
+        CREATE TABLE search_values(record_id TEXT NOT NULL REFERENCES records(record_id) ON DELETE CASCADE,
+            ordinal INTEGER NOT NULL,field_name TEXT NOT NULL,value TEXT NOT NULL,raw TEXT NOT NULL,span TEXT NOT NULL,
+            PRIMARY KEY(record_id,ordinal));
+        CREATE INDEX search_values_record ON search_values(record_id,field_name);
+        CREATE TABLE claim_targets(record_id TEXT NOT NULL REFERENCES records(record_id) ON DELETE CASCADE,
+            target_type TEXT NOT NULL, target_data_id TEXT NOT NULL,
+            PRIMARY KEY(record_id,target_type,target_data_id));
+        CREATE INDEX claims_lookup ON claim_targets(target_type,target_data_id,record_id);
+        CREATE TABLE index_meta(revision INTEGER NOT NULL);
+        INSERT INTO index_meta VALUES(0);
+        """)
+        if checkpoint is not None:
+            with self._db:
+                self._db.executemany("INSERT INTO identity_map VALUES(?,?,?,?,?,?,?,?)", (
+                    (str(row.key.source_id), row.key.data_type, row.key.data_id, row.key.definition_context,
+                     str(row.record_id), int(row.tombstone), row.record_revision, row.payload_fingerprint.digest)
+                    for row in checkpoint.entries))
+                self._db.executemany("INSERT INTO retired_sources VALUES(?)", ((str(sid),) for sid in checkpoint.retired_source_ids))
+                self._db.execute("UPDATE index_meta SET revision=?", (checkpoint.index_revision + 1,))
+
+    def identity_checkpoint(self):
+        """Return identity mapping only; caller-owned protected persistence is still gated."""
+        rows = self._db.execute("SELECT * FROM identity_map ORDER BY source_id,data_type,data_id,definition_context")
+        return IdentityCheckpoint(tuple(IdentityEntry(
+            RecordKey(UUID(row["source_id"]), row["data_type"], row["data_id"], row["definition_context"]),
+            UUID(row["record_id"]), row["record_revision"], Fingerprint(row["last_payload_digest"]),
+            bool(row["tombstone"])) for row in rows), self.revision,
+            2 if self._db.execute("SELECT 1 FROM retired_sources LIMIT 1").fetchone() else 1,
+            tuple(UUID(row[0]) for row in self._db.execute("SELECT source_id FROM retired_sources ORDER BY source_id")))
+
+    @property
+    def revision(self):
+        return self._db.execute("SELECT revision FROM index_meta").fetchone()[0]
+
+    def close(self):
+        self._db.close()
+
+    def prepare(self, scope, generation):
+        """A04 sets expected generation before dispatch; never changes record snapshot."""
+        if type(generation) is not int or generation < 0:
+            raise ValueError("invalid generation")
+        sid = str(scope.ref.source_id)
+        if self._db.execute("SELECT 1 FROM retired_sources WHERE source_id=?", (sid,)).fetchone():
+            raise ValueError("retired source identity")
+        row = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
+        if row and (row["retired"] or scope.ref.source_revision < row["source_revision"] or generation <= row["generation"]):
+            raise ValueError("stale refresh request")
+        key = _scope_key(scope)
+        if row and row["source_revision"] == scope.ref.source_revision and row["scope_key"] != key:
+            raise ValueError("source scope changed without revision")
+        with self._db:
+            self._db.execute("INSERT INTO source_state(source_id,source_revision,generation,stale,pending,scope_key) VALUES(?,?,?,1,1,?) ON CONFLICT(source_id) DO UPDATE SET source_revision=excluded.source_revision,generation=excluded.generation,stale=1,pending=1,scope_key=excluded.scope_key",
+                (sid, scope.ref.source_revision, generation, key))
+
+    def retire(self, scope, *, expected_index_revision, expected_generation):
+        """Remove derived views of a deregistered scope, not original files or identity map.
+        Caller must independently coordinate registration and permissions; no automatic reactivation.
+        """
+        require_revision(expected_index_revision, "expected_index_revision")
+        require_revision(expected_generation, "expected_generation")
+        sid = str(scope.ref.source_id)
+        state = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
+        if (self.revision != expected_index_revision or not state or state["retired"] or state["pending"]
+            or state["generation"] != expected_generation or state["source_revision"] != scope.ref.source_revision
+            or state["scope_key"] != _scope_key(scope)):
+            raise ValueError("stale or busy source retirement")
+        with self._db:
+            self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
+            self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
+            self._db.execute("INSERT INTO retired_sources VALUES(?)", (sid,))
+            self._db.execute("UPDATE source_state SET retired=1,stale=1,pending=0 WHERE source_id=?", (sid,))
+            self._db.execute("UPDATE index_meta SET revision=revision+1")
+        return self.revision
+
+    def reconcile_retired(self, retired_source_ids, *, expected_index_revision):
+        """Apply only explicit registry tombstones from a trusted caller; no A01/I11 call.
+        Works even when registry changed before the first scan or after restart.
+        """
+        from dd_viewer.shared.models.identity import require_uuid
+        require_revision(expected_index_revision, "expected_index_revision")
+        if self.revision != expected_index_revision:
+            raise ValueError("stale index revision")
+        ids = tuple(retired_source_ids)
+        for sid in ids:
+            require_uuid(sid, "retired_source_id")
+        new = sorted({str(sid) for sid in ids} - {r[0] for r in self._db.execute("SELECT source_id FROM retired_sources")})
+        for sid in new:
+            state = self._db.execute("SELECT pending FROM source_state WHERE source_id=?", (sid,)).fetchone()
+            if state and state["pending"]:
+                raise ValueError("source refresh pending")
+        if not new:
+            return self.revision
+        with self._db:
+            for sid in new:
+                self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
+                self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
+                self._db.execute("INSERT INTO retired_sources VALUES(?)", (sid,))
+                self._db.execute("UPDATE source_state SET retired=1,stale=1,pending=0 WHERE source_id=?", (sid,))
+            self._db.execute("UPDATE index_meta SET revision=revision+1")
+        return self.revision
+
+    def abort(self, scope, generation):
+        """Discard only the matching pending generation; last good rows remain stale."""
+        with self._db:
+            self._db.execute("UPDATE source_state SET pending=0 WHERE source_id=? AND source_revision=? AND generation=? AND scope_key=? AND pending=1",
+                (str(scope.ref.source_id), scope.ref.source_revision, generation, _scope_key(scope)))
+
+    def publish(self, scope, scan_report, normalized_by_path, *, parsed_by_path=None, localization_by_path=None, resources_by_path=None, cancelled=lambda: False):
+        """Publish only a complete supported-scope snapshot; failure retains last good."""
+        sid = str(scope.ref.source_id)
+        state = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
+        if (not state or not state["pending"] or state["scope_key"] != _scope_key(scope) or scan_report.source_id != scope.ref.source_id
+                or scan_report.expected_source_revision != scope.ref.source_revision
+                or scan_report.expected_source_revision != state["source_revision"]
+                or scan_report.generation != state["generation"]):
+            raise ValueError("stale source revision or generation")
+        if not scan_report.complete or scan_report.status is not ScanStatus.SUCCEEDED or cancelled():
+            self.abort(scope, scan_report.generation)
+            return False
+        entries = scan_report.entries
+        if len({e.ref.path.casefold() for e in entries}) != len(entries):
+            raise ValueError("duplicate inventory path")
+        for entry in entries:
+            entry.ref.require_exact()
+            if (entry.ref.source_id != scope.ref.source_id or entry.ref.source != scope.ref.source_type
+                    or entry.ref.exists is not True or entry.ref.fingerprint is None
+                    or entry.hash_status is not HashStatus.VERIFIED):
+                raise ValueError("inventory not verified for this source")
+            p = entry.ref.path.casefold()
+            if any(p == x.casefold() or p.startswith(x.casefold() + "/") for x in scope.exclusions):
+                raise ValueError("excluded inventory path")
+        expected = {entry.ref.path: entry for entry in scan_report.entries if entry.kind in SUPPORTED}
+        if set(expected) != set(normalized_by_path) or any(not r.complete for r in normalized_by_path.values()):
+            self.abort(scope, scan_report.generation)
+            return False
+        parse_expected = {entry.ref.path: entry for entry in entries if entry.kind in PARSABLE}
+        if parsed_by_path is None or set(parsed_by_path) != set(parse_expected):
+            self.abort(scope, scan_report.generation)
+            return False
+        for path, parsed in parsed_by_path.items():
+            entry = parse_expected[path]
+            if not isinstance(parsed, ParseResult) or parsed.ref != entry.ref or parsed.kind != entry.kind:
+                raise ValueError("parse provenance mismatch")
+            if parsed.status is ParseStatus.STALE:
+                self.abort(scope, scan_report.generation)
+                return False
+            if parsed.fingerprint is not None:
+                if parsed.fingerprint != entry.ref.fingerprint or hashlib.sha256(parsed.raw).hexdigest() != parsed.fingerprint.digest:
+                    self.abort(scope, scan_report.generation)
+                    return False
+            elif parsed.status is not ParseStatus.ERROR or parsed.raw or entry.kind in SUPPORTED:
+                self.abort(scope, scan_report.generation)
+                return False
+        loc_expected = {entry.ref.path: entry for entry in entries if entry.kind is FileKind.LOCALIZATION}
+        localization_by_path = {} if localization_by_path is None else localization_by_path
+        if set(loc_expected) != set(localization_by_path):
+            self.abort(scope, scan_report.generation)
+            return False
+        for path, report in localization_by_path.items():
+            entry = loc_expected[path]
+            if not isinstance(report, LocalizationReport) or report.file_ref != entry.ref:
+                raise ValueError("localization provenance mismatch")
+            if report.status not in (LocalizationStatus.OK, LocalizationStatus.UNSUPPORTED):
+                self.abort(scope, scan_report.generation)
+                return False
+            if hashlib.sha256(report.raw).hexdigest() != entry.ref.fingerprint.digest:
+                self.abort(scope, scan_report.generation)
+                return False
+            if report.status is LocalizationStatus.UNSUPPORTED and report.entries:
+                raise ValueError("unsupported localization cannot supply entries")
+            if any(e.file_ref != entry.ref or e.fingerprint != entry.ref.fingerprint for e in report.entries):
+                raise ValueError("localization entry provenance mismatch")
+        resource_expected = {entry.ref.path: entry for entry in entries if entry.kind is FileKind.RESOURCE}
+        resources_by_path = {} if resources_by_path is None else resources_by_path
+        if set(resource_expected) != set(resources_by_path):
+            self.abort(scope, scan_report.generation)
+            return False
+        for path, observed in resources_by_path.items():
+            if not isinstance(observed, ResourceFileObservation) or observed.ref != resource_expected[path].ref:
+                raise ValueError("resource provenance mismatch")
+            if observed.status in (MetadataStatus.STALE, MetadataStatus.UNKNOWN):
+                self.abort(scope, scan_report.generation)
+                return False
+        candidates = []
+        for path, report in normalized_by_path.items():
+            for c in report.candidates:
+                if c.file_ref != expected[path].ref or c.key.source_id != scope.ref.source_id:
+                    raise ValueError("candidate provenance mismatch")
+                candidates.append(c)
+        if len({c.key for c in candidates}) != len(candidates):
+            raise ValueError("duplicate identity key")
+        try:
+            with self._db:
+                self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
+                self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
+                for entry in entries:
+                    if cancelled():
+                        raise InterruptedError("cancelled")
+                    parsed = parsed_by_path.get(entry.ref.path)
+                    self._db.execute("INSERT INTO files VALUES(?,?,?,?,?,?,?,?)",
+                        (sid, entry.ref.path, scope.ref.source_type.value, scope.ref.source_revision,
+                         entry.ref.fingerprint.digest, _entry_json(entry),
+                         _parse_json(parsed) if parsed is not None else None, parsed.raw if parsed is not None else None))
+                for path, observed in resources_by_path.items():
+                    if cancelled():
+                        raise InterruptedError("cancelled")
+                    self._db.execute("INSERT INTO resource_files VALUES(?,?,?,?,?)",
+                        (sid, path, observed.status.value, json.dumps(_json(observed.metadata), ensure_ascii=False, allow_nan=False),
+                         json.dumps(observed.diagnostics)))
+                for path, report in localization_by_path.items():
+                    if cancelled():
+                        raise InterruptedError("cancelled")
+                    self._db.execute("INSERT INTO localization_files VALUES(?,?,?,?,?)",
+                        (sid, path, report.status.value, report.raw, json.dumps(report.diagnostics)))
+                    self._db.executemany("INSERT INTO localization_entries VALUES(?,?,?,?,?,?,?,?)",
+                        ((sid, path, e.language_raw, e.language, e.key, e.occurrence, e.text, e.span) for e in report.entries))
+                nodes_by_path = {path: {node.line: node for node in parsed.nodes} for path, parsed in parsed_by_path.items()}
+                for c in candidates:
+                    if cancelled():
+                        raise InterruptedError("cancelled")
+                    k = c.key
+                    key = (sid, k.data_type, k.data_id, k.definition_context)
+                    payload = _encode(c)
+                    payload_digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+                    row = self._db.execute("SELECT record_id,record_revision,last_payload_digest,tombstone FROM identity_map WHERE source_id=? AND data_type=? AND data_id=? AND definition_context=?", key).fetchone()
+                    if row and row["tombstone"]:
+                        raise ValueError("tombstoned identity requires explicit reconciliation")
+                    rid = row["record_id"] if row else str(uuid4())
+                    rev = row["record_revision"] + (row["last_payload_digest"] != payload_digest) if row else 0
+                    self._db.execute("INSERT INTO identity_map VALUES(?,?,?,?,?,0,?,?) ON CONFLICT(source_id,data_type,data_id,definition_context) DO UPDATE SET tombstone=0,record_revision=excluded.record_revision,last_payload_digest=excluded.last_payload_digest",
+                        (*key, rid, rev, payload_digest))
+                    self._db.execute("INSERT INTO records VALUES(?,?,?,?,?,?,?,?)",
+                        (rid, sid, k.data_type, k.data_id, scope.ref.source_type.value, scope.ref.mod_id, rev, payload))
+                    values = [(rid,0,"data_id",k.data_id,c.evidence[0].raw_value if isinstance(c.evidence[0].raw_value,str) else k.data_id,c.evidence[0].span)]
+                    span = c.evidence[0].span.split(":")
+                    if len(span) == 4 and span[0] == "line" and span[1].isdecimal():
+                        node = nodes_by_path.get(c.file_ref.path, {}).get(int(span[1]))
+                        if node is not None:
+                            for field in node.fields:
+                                for token in field.values:
+                                    values.append((rid,len(values),"raw:" + field.name,token.value,token.raw,
+                                        f"line:{token.line}:col:{token.column}"))
+                    self._db.executemany("INSERT INTO search_values VALUES(?,?,?,?,?,?)",values)
+                    self._db.executemany("INSERT OR IGNORE INTO claim_targets VALUES(?,?,?)",
+                        ((rid, claim.target_type, claim.target_data_id) for claim in c.claims))
+                if cancelled():
+                    raise InterruptedError("cancelled")
+                self._db.execute("UPDATE identity_map SET tombstone=1 WHERE source_id=? AND record_id NOT IN (SELECT record_id FROM records WHERE source_id=?)", (sid, sid))
+                self._db.execute("UPDATE source_state SET stale=0,pending=0 WHERE source_id=?", (sid,))
+                self._db.execute("UPDATE index_meta SET revision=revision+1")
+            return True
+        except InterruptedError:
+            self.abort(scope, scan_report.generation)
+            return False
+
+    def _ref(self, row):
+        return RecordRef(row["data_type"], UUID(row["record_id"]), row["data_id"],
+            SourceType(row["source_type"]), UUID(row["source_id"]), source_mod_id=row["source_mod_id"], record_revision=row["record_revision"])
+
+    def resolve(self, data_type, data_id, source_id=None):
+        if data_type not in ENTITY_TYPES:
+            return Resolution(ResolutionKind.UNKNOWN)
+        sql = "SELECT * FROM records WHERE data_type=? AND data_id=?"
+        params = [data_type, data_id]
+        if source_id is not None:
+            sql += " AND source_id=?"
+            params.append(str(source_id))
+        rows = self._db.execute(sql + " ORDER BY source_id,record_id", params).fetchall()
+        refs = tuple(self._ref(r) for r in rows)
+        if len(refs) > 1:
+            return Resolution(ResolutionKind.AMBIGUOUS, refs)
+        states = self._db.execute("SELECT stale FROM source_state" + (" WHERE source_id=?" if source_id is not None else ""), (str(source_id),) if source_id is not None else ()).fetchall()
+        if source_id is None or not states or any(r["stale"] for r in states):
+            return Resolution(ResolutionKind.UNKNOWN, refs)
+        return Resolution(ResolutionKind.EXACT if refs else ResolutionKind.MISSING, refs)
+
+    def _row(self, ref):
+        row = self._db.execute("SELECT * FROM records WHERE record_id=?", (str(ref.record_id),)).fetchone()
+        if not row:
+            return None
+        actual = self._ref(row)
+        if (actual.record_id, actual.source_id, actual.source, actual.entity_type, actual.data_id) != (ref.record_id, ref.source_id, ref.source, ref.entity_type, ref.data_id):
+            return None
+        if ref.source_mod_id != actual.source_mod_id:
+            return None
+        if ref.record_revision is not None and actual.record_revision != ref.record_revision:
+            return None
+        return row
+
+    def _decode(self, row):
+        ref = self._ref(row)
+        data = json.loads(row["payload"])
+        fp = Fingerprint(data["fingerprint"]) if data["fingerprint"] else None
+        f = FileRef(data["path"], file_type=FileType(data["file_type"]), source=ref.source,
+            source_id=ref.source_id, exists=True, read_status=ReadStatus.PRESENT, fingerprint=fp)
+        def evidence(e):
+            return Evidence(ref.source_id, f, e["span"], e["raw_value"], EvidenceType(e["type"]),
+                Verification(e["verification"]), e["parser_version"], e["confidence"], fp)
+        return ref, data, f, evidence
+
+    def get(self, ref):
+        row = self._row(ref)
+        if row is None:
+            return None
+        actual, data, file, evidence = self._decode(row)
+        stale = bool(self._db.execute("SELECT stale FROM source_state WHERE source_id=?", (str(actual.source_id),)).fetchone()[0])
+        return RecordSnapshot(actual, {"fields": data["raw"]}, data["parsed"],
+            metadata={"index_revision": self.revision, "stale": stale}, related_files=(file,),
+            evidence=tuple(evidence(e) for e in data["evidence"]))
+
+    def exact_record_state(self, ref):
+        """Distinguish exact old snapshot, changed revision and known absence.
+        No DataID fallback or source-identity substitution.
+        """
+        if not isinstance(ref,RecordRef) or ref.record_revision is None:
+            raise ValueError("record revision required")
+        row=self._db.execute("SELECT * FROM records WHERE record_id=?", (str(ref.record_id),)).fetchone()
+        if row is not None:
+            actual=self._ref(row)
+            if (actual.entity_type,actual.data_id,actual.source,actual.source_id,actual.source_mod_id)!=(
+                ref.entity_type,ref.data_id,ref.source,ref.source_id,ref.source_mod_id):
+                return "MISMATCH",None
+            if actual.record_revision!=ref.record_revision:
+                return "STALE_REVISION",None
+            return "EXACT",self.get(ref)
+        state=self._db.execute("SELECT stale,pending FROM source_state WHERE source_id=?",(str(ref.source_id),)).fetchone()
+        return ("MISSING" if state is not None and not state["stale"] and not state["pending"] else "UNKNOWN"),None
+
+    def claims(self, ref):
+        from dd_viewer.shared.models.normalized import ReferenceClaim
+        row = self._row(ref)
+        if row is None:
+            return ()
+        _, data, _, evidence = self._decode(row)
+        return tuple(ReferenceClaim(c["target_type"], c["target_data_id"], evidence(c["evidence"])) for c in data["claims"])
+
+    def list_refs(self, *, source_id=None, data_type=None):
+        sql, params = "SELECT * FROM records WHERE 1=1", []
+        for column, value in (("source_id", source_id), ("data_type", data_type)):
+            if value is not None:
+                sql += " AND " + column + "=?"
+                params.append(str(value))
+        return tuple(self._ref(row) for row in self._db.execute(sql + " ORDER BY data_type,data_id,source_id,record_id", params))
+
+    def clear_derived(self):
+        """Synthetic rebuild: preserve identity map; old cache is marked stale."""
+        with self._db:
+            self._db.execute("DELETE FROM records")
+            self._db.execute("DELETE FROM files")
+            self._db.execute("UPDATE source_state SET stale=1,pending=0")
+            self._db.execute("UPDATE index_meta SET revision=revision+1")
+
+
+    def claim_origins(self, target):
+        """Indexed reverse candidate lookup; A08 applies the same edge policy."""
+        return tuple(self._ref(row) for row in self._db.execute(
+            "SELECT r.* FROM records r JOIN claim_targets c ON r.record_id=c.record_id "
+            "WHERE r.source_id=? AND c.target_type=? AND c.target_data_id=? ORDER BY r.data_type,r.data_id,r.record_id",
+            (str(target.source_id), target.entity_type, target.data_id)))
+
+    def page(self, query: Query):
+        """Bounded internal DataID search, not full localized search or authorization."""
+        if not isinstance(query, Query):
+            raise TypeError("typed Query required")
+        if query.scope not in ENTITY_TYPES and query.scope != "all":
+            raise ValueError("unsupported query scope")
+        if set(query.filters) - {"data_id", "source_type"}:
+            raise ValueError("unsupported filter")
+        if any(not isinstance(v, str) for v in query.filters.values()):
+            raise ValueError("filter must be text")
+        if "source_type" in query.filters:
+            SourceType(query.filters["source_type"])
+        if query.sort not in ((), ("data_id",), ("-data_id",), ("source_type",), ("-source_type",)):
+            raise ValueError("unsupported sort")
+        limit = query.page_request.limit if query.page_request else 50
+        if limit > 500:
+            raise ValueError("page limit exceeds initial bound")
+        states = {r["source_id"]: (r["source_revision"], r["generation"], r["stale"], r["pending"])
+            for r in self._db.execute("SELECT * FROM source_state")}
+        selected = None if query.source_filter is None else {str(s) for s in query.source_filter}
+        complete = selected is not None and all(s in states and not states[s][2] for s in selected)
+        scope_states = sorted((sid, states.get(sid)) for sid in (states if selected is None else selected))
+        fingerprint = _digest({"instance": str(self._instance_id), "scope": query.scope, "language": query.language,
+            "sources": None if selected is None else sorted(selected), "text": query.text, "filters": dict(query.filters),
+            "sort": query.sort, "limit": limit, "states": scope_states})
+        revision = self.revision
+        cursor = query.page_request.cursor if query.page_request else None
+        if cursor is not None and not cursor.matches(revision, fingerprint):
+            raise StaleCursor("stale or mismatched cursor")
+        # SQL literal substring and keyset page. Do not materialize all refs/payloads.
+        needle = (query.text or "").casefold()
+        conditions, params = ["instr(dd_casefold(data_id),?) > 0"], [needle]
+        if query.scope != "all":
+            conditions.append("data_type=?")
+            params.append(query.scope)
+        if selected is not None:
+            if selected:
+                if len(selected) > self._db.getlimit(sqlite3.SQLITE_LIMIT_VARIABLE_NUMBER) - 16:
+                    raise ValueError("source filter exceeds SQLite binding limit")
+                conditions.append("source_id IN (" + ",".join("?" for _ in selected) + ")")
+                params.extend(sorted(selected))
+            else:
+                conditions.append("1=0")
+        for field in ("data_id", "source_type"):
+            if field in query.filters:
+                conditions.append(field + "=?")
+                params.append(query.filters[field])
+        where = " AND ".join(conditions)
+        total = self._db.execute("SELECT COUNT(*) FROM records WHERE " + where, params).fetchone()[0] if complete else None
+        source_sort=query.sort in (("source_type",),("-source_type",))
+        columns = ("source_type," if source_sort else "")+"dd_casefold(data_id),data_id,data_type,source_id,record_id"
+        descending = query.sort in (("-data_id",),("-source_type",))
+        if cursor is not None:
+            anchor = self._db.execute("SELECT * FROM records WHERE " + where + " AND record_id=?", (*params, cursor.token)).fetchone()
+            if anchor is None:
+                raise StaleCursor("unknown cursor position")
+            where += " AND (" + columns + ") " + ("<" if descending else ">") + " ("+",".join("?" for _ in columns.split(","))+")"
+            if source_sort:
+                params.append(anchor["source_type"])
+            params.extend((anchor["data_id"].casefold(), anchor["data_id"], anchor["data_type"], anchor["source_id"], anchor["record_id"]))
+        order = ",".join(c + (" DESC" if descending else " ASC") for c in columns.split(","))
+        rows = self._db.execute("SELECT * FROM records WHERE " + where + " ORDER BY " + order + " LIMIT ?", (*params, limit + 1)).fetchall()
+        current = rows[:limit]
+        next_cursor = PageCursor(current[-1]["record_id"], revision, fingerprint) if len(rows) > limit else None
+        return Page(tuple(self.get(self._ref(r)) for r in current), revision, total, next_cursor), complete
+
+
+
+    def hero_class_for_file(self,ref):
+        ref.require_exact()
+        rows=self._db.execute("SELECT r.* FROM records r JOIN identity_map m ON r.record_id=m.record_id "
+            "WHERE r.source_id=? AND r.data_type='hero_class' AND m.definition_context=?",
+            (str(ref.source_id),ref.path)).fetchall()
+        if len(rows)!=1:
+            return None
+        record=self.get(self._ref(rows[0]))
+        if record is None or record.related_files!=(ref,) or record.metadata["stale"]:
+            return None
+        return record
+
+    def hero_candidate_page(self,query):
+        """Bounded source-specific inventory candidates, no class identity fabrication.
+        Sort and filter globally before keyset paging. Scope state binds cursor.
+        """
+        if not isinstance(query,Query) or query.scope!="hero_candidates" or set(query.filters)-{"reference_language"} or ("reference_language" in query.filters and (not isinstance(query.filters["reference_language"],str) or not query.filters["reference_language"].strip())) or query.source_filter is None or query.sort not in ((),("candidate_name",),("-candidate_name",)):
+            raise ValueError("unsupported hero candidate query")
+        limit=query.page_request.limit if query.page_request else 24
+        if limit>100:
+            raise ValueError("candidate page limit")
+        selected=tuple(sorted(str(s) for s in query.source_filter))
+        if len(selected)>self._db.getlimit(sqlite3.SQLITE_LIMIT_VARIABLE_NUMBER)-16:
+            raise ValueError("source limit")
+        states={r["source_id"]:(r["source_revision"],r["generation"],r["stale"],r["pending"],r["retired"])
+            for r in self._db.execute("SELECT * FROM source_state")}
+        complete=all(s in states and not any(states[s][2:]) for s in selected)
+        rev=self.revision
+        fp=_digest({"instance":str(self._instance_id),"scope":"hero_candidates","sources":[(s,states.get(s)) for s in selected],
+            "language":query.language,"filters":dict(query.filters),"text":query.text,"sort":query.sort,"limit":limit})
+        cursor=query.page_request.cursor if query.page_request else None
+        if cursor is not None and not cursor.matches(rev,fp):
+            raise StaleCursor("stale hero candidate cursor")
+        where="json_extract(entry_payload,'$.kind')='HERO_INFO' AND instr('/'||dd_casefold(path),'/heroes/')>0 AND instr(dd_casefold(path),?)>0"
+        params=[(query.text or "").casefold()]
+        where+=" AND source_id IN ("+",".join("?" for _ in selected)+")" if selected else " AND 1=0"
+        params.extend(selected)
+        total=self._db.execute("SELECT COUNT(*) FROM files WHERE "+where,params).fetchone()[0] if complete else None
+        desc=query.sort==("-candidate_name",)
+        # Reverse primary only; exact source/path tie-break stays ascending.
+        key="dd_casefold(dd_hero_candidate(path))"
+        if cursor is not None:
+            try:
+                source,path=json.loads(cursor.token)
+                if not isinstance(source,str) or not isinstance(path,str):
+                    raise ValueError("invalid anchor")
+            except (ValueError,TypeError):
+                raise StaleCursor("invalid candidate cursor")
+            anchor=self._db.execute("SELECT path FROM files WHERE "+where+" AND source_id=? AND path=?",(*params,source,path)).fetchone()
+            if anchor is None:
+                raise StaleCursor("missing candidate anchor")
+            label=path.rsplit("/",1)[-1][:-len(".info.darkest")].casefold()
+            where+=" AND ("+key+(" < ?" if desc else " > ?")+" OR ("+key+" = ? AND (source_id,path)>(?,?)))"
+            params.extend((label,label,source,path))
+        rows=self._db.execute("SELECT source_id,path,source_type,source_revision,fingerprint,entry_payload FROM files WHERE "+where+
+            " ORDER BY "+key+(" DESC" if desc else " ASC")+",source_id ASC,path ASC LIMIT ?",(*params,limit+1)).fetchall()
+        current=rows[:limit]
+        items=tuple(HeroFileCandidate(self._file_entry(row).ref,row["source_revision"],
+            row["path"].rsplit("/",1)[-1][:-len(".info.darkest")],bool(states[row["source_id"]][2])) for row in current)
+        next_cursor=PageCursor(json.dumps([current[-1]["source_id"],current[-1]["path"]]),rev,fp) if len(rows)>limit else None
+        return Page(items,rev,total,next_cursor),complete
+
+    def _file_entry(self, row):
+        payload = json.loads(row["entry_payload"])
+        ref = FileRef(row["path"], file_type=FileType(payload["file_type"]), source=SourceType(row["source_type"]),
+            source_id=UUID(row["source_id"]), exists=True, read_status=ReadStatus.PRESENT,
+            fingerprint=Fingerprint(row["fingerprint"]))
+        return FileEntry(ref, FileKind(payload["kind"]), tuple(payload["context"]), payload["size"],
+            payload["mtime"], tuple(payload["identity"]), HashStatus(payload["hash_status"]), payload["classifier"])
+
+    def list_inventory(self, source_id):
+        return tuple(self._file_entry(row) for row in self._db.execute(
+            "SELECT * FROM files WHERE source_id=? ORDER BY path", (str(source_id),)))
+
+    def file_snapshot(self, ref):
+        ref.require_exact()
+        row = self._db.execute("SELECT * FROM files WHERE source_id=? AND path=?", (str(ref.source_id), ref.path)).fetchone()
+        if row is None:
+            return None
+        entry = self._file_entry(row)
+        if ref.source != entry.ref.source or ref.fingerprint != entry.ref.fingerprint:
+            return None
+        parsed = None
+        if row["parse_payload"] is not None:
+            payload = json.loads(row["parse_payload"])
+            nodes = tuple(Node(name, tuple(Field(field_name, tuple(Token(*token) for token in tokens),
+                line, col) for field_name, line, col, tokens in fields), node_line)
+                for name, node_line, fields in payload["nodes"])
+            parsed = ParseResult(entry.ref, FileKind(payload["kind"]),
+                Fingerprint(payload["fingerprint"]) if payload["fingerprint"] else None,
+                payload["version"], ParseStatus(payload["status"]), row["raw"], nodes,
+                _unpack(payload["structured"]), tuple(payload["diagnostics"]))
+        state = self._db.execute("SELECT stale FROM source_state WHERE source_id=?", (row["source_id"],)).fetchone()
+        return FileSnapshot(entry, parsed, row["source_revision"], self.revision, bool(state["stale"]))
+
+
+    def localization_snapshot(self, source_id):
+        """Read exact committed localization revision, not a fresh filesystem lookup."""
+        sid = str(source_id)
+        state = self._db.execute("SELECT stale FROM source_state WHERE source_id=?", (sid,)).fetchone()
+        if state is None:
+            return LocalizationSnapshot(source_id, self.revision, (), False, True)
+        reports = []
+        rows = self._db.execute("SELECT f.*, l.status AS loc_status, l.raw AS loc_raw, l.diagnostics AS loc_diagnostics "
+            "FROM files f JOIN localization_files l ON f.source_id=l.source_id AND f.path=l.path "
+            "WHERE f.source_id=? ORDER BY f.path", (sid,)).fetchall()
+        for row in rows:
+            ref = self._file_entry(row).ref
+            entries = tuple(LocalizationEntry(ref, e["language_raw"], e["language"], e["entry_key"],
+                e["occurrence"], e["text"], e["span"], ref.fingerprint)
+                for e in self._db.execute("SELECT * FROM localization_entries WHERE source_id=? AND path=? ORDER BY rowid", (sid, row["path"])))
+            reports.append(LocalizationReport(ref, LocalizationStatus(row["loc_status"]), entries, row["loc_raw"], tuple(json.loads(row["loc_diagnostics"]))))
+        expected = sum(e.kind is FileKind.LOCALIZATION for e in self.list_inventory(source_id))
+        stale = bool(state["stale"])
+        complete = not stale and expected == len(reports) and all(r.status is LocalizationStatus.OK for r in reports)
+        return LocalizationSnapshot(source_id, self.revision, tuple(reports), complete, stale)
+
+    def search_localization(self, source_id, *, language, text="", limit=100):
+        """Literal Unicode casefold lookup within one committed source/language.
+        No inferred record association, FTS ranking, or complete result claim on truncation.
+        """
+        if not isinstance(language, str) or not language.strip() or not isinstance(text, str):
+            raise ValueError("invalid localization search")
+        if type(limit) is not int or not 1 <= limit <= 500:
+            raise ValueError("invalid search limit")
+        snapshot = self.localization_snapshot(source_id)
+        needle = text.casefold()
+        found = []
+        for report in snapshot.reports:
+            for entry in report.entries:
+                if entry.language == language.casefold() and (needle in entry.key.casefold() or needle in entry.text.casefold()):
+                    found.append(entry)
+                    if len(found) > limit:
+                        return LocalizationSearch(tuple(found[:limit]), snapshot.index_revision, snapshot.coverage_complete, True)
+        return LocalizationSearch(tuple(found), snapshot.index_revision, snapshot.coverage_complete, False)
+
+
+    def resource_observation(self, ref):
+        ref.require_exact()
+        row = self._db.execute("SELECT f.*,r.status AS resource_status,r.metadata AS resource_metadata,r.diagnostics AS resource_diagnostics "
+            "FROM files f JOIN resource_files r ON f.source_id=r.source_id AND f.path=r.path WHERE f.source_id=? AND f.path=?",
+            (str(ref.source_id), ref.path)).fetchone()
+        if row is None:
+            return None
+        entry = self._file_entry(row)
+        if ref.source != entry.ref.source or ref.fingerprint != entry.ref.fingerprint:
+            return None
+        state = self._db.execute("SELECT stale FROM source_state WHERE source_id=?", (row["source_id"],)).fetchone()
+        observation = ResourceFileObservation(entry.ref, MetadataStatus(row["resource_status"]),
+            json.loads(row["resource_metadata"]), tuple(json.loads(row["resource_diagnostics"])))
+        return observation, self.revision, bool(state["stale"])
+
+
+    def upgrade_requirement_candidates(self, origin, tree):
+        """Exact selected tree context only. A selected candidate is not an approved game edge."""
+        origin_row, tree_row = self._row(origin), self._row(tree)
+        if origin_row is None or tree_row is None:
+            return Resolution(ResolutionKind.UNKNOWN)
+        actual_origin, actual_tree = self._ref(origin_row), self._ref(tree_row)
+        if actual_origin.entity_type not in ("weapon", "armour") or actual_tree.entity_type != "upgrade_tree" or actual_origin.source_id != actual_tree.source_id:
+            raise ValueError("same-source equipment and exact tree required")
+        state = self._db.execute("SELECT stale FROM source_state WHERE source_id=?", (str(actual_origin.source_id),)).fetchone()
+        if state is None or state["stale"]:
+            return Resolution(ResolutionKind.UNKNOWN)
+        claims = [c for c in self.claims(actual_origin) if c.target_type == "upgrade_requirement"]
+        if len(claims) != 1:
+            return Resolution(ResolutionKind.UNKNOWN)
+        tree_path = json.loads(tree_row["payload"])["path"]
+        context = tree_path + "#tree:" + actual_tree.data_id
+        rows = self._db.execute("SELECT r.* FROM records r JOIN identity_map i ON r.record_id=i.record_id "
+            "WHERE r.source_id=? AND r.data_type='upgrade_requirement' AND r.data_id=? AND i.definition_context=? ORDER BY r.record_id",
+            (str(actual_tree.source_id), claims[0].target_data_id, context)).fetchall()
+        candidates = tuple(self._ref(row) for row in rows)
+        # Even a unique code inside a user-selected tree does not prove the equipment uses that tree.
+        return Resolution(ResolutionKind.AMBIGUOUS if len(candidates) > 1 else ResolutionKind.UNKNOWN, candidates)
+
+
+    def search_page(self, query, *, allowed_sources):
+        """A04 query implementation; allowed_sources is a trusted caller's explicit snapshot."""
+        from dd_viewer.backend.index.search import search_page
+        return search_page(self, query, allowed_sources=allowed_sources)
+
+
+    def refresh_plan(self, scopes):
+        """Plan explicit refresh candidates after registration/restart.
+        Does not access registration settings, reserve generations, publish or dispatch.
+        Caller must revalidate plan/instance and active registration before submission.
+        """
+        from dd_viewer.shared.models.source_scope import SourceScope
+        from dd_viewer.shared.models.refresh_plan import RefreshPlan, RefreshPlanItem, RefreshNeed
+        scopes = tuple(scopes)
+        if any(not isinstance(s,SourceScope) for s in scopes) or len({s.ref.source_id for s in scopes}) != len(scopes):
+            raise ValueError("unique explicit source scopes required")
+        items=[]
+        for scope in scopes:
+            sid = str(scope.ref.source_id)
+            row = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
+            generation = None
+            if self._db.execute("SELECT 1 FROM retired_sources WHERE source_id=?", (sid,)).fetchone():
+                need = RefreshNeed.RETIRED
+            elif row is None:
+                need,generation = RefreshNeed.NEEDS_REFRESH,0
+            elif row["pending"]:
+                need = RefreshNeed.BUSY
+            elif scope.ref.source_revision < row["source_revision"] or (
+                scope.ref.source_revision == row["source_revision"] and row["scope_key"] != _scope_key(scope)):
+                need = RefreshNeed.CONFLICT
+            elif row["stale"] or scope.ref.source_revision > row["source_revision"]:
+                need,generation = RefreshNeed.NEEDS_REFRESH,row["generation"]+1
+            else:
+                need = RefreshNeed.READY
+            items.append(RefreshPlanItem(scope.ref.source_id,scope.ref.source_revision,need,generation))
+        return RefreshPlan(self._instance_id,self.revision,tuple(items))
