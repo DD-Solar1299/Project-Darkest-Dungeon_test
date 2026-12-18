@@ -1,0 +1,2253 @@
+{
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "source_commit": "ca17c79939e55b1bae0e490392130c6ca37a6637",
+  "scope": "ErrorInfo search-matched production emitters (not exhaustive backend scan)",
+  "method": "Exact dotted literal on error-construction/helper lines; multiline/dynamic calls and non-dotted text remain review. Do not translate identifiers.",
+  "coverage": {
+    "expected": 11,
+    "files": [
+      "src/dd_viewer/backend/services/common/index.py",
+      "src/dd_viewer/backend/services/common/favorites.py",
+      "src/dd_viewer/backend/services/common/settings.py",
+      "src/dd_viewer/backend/services/common/comic_library.py",
+      "src/dd_viewer/backend/services/common/relations.py",
+      "src/dd_viewer/backend/runtime/read_session.py",
+      "src/dd_viewer/backend/services/common/build_library.py",
+      "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+      "src/dd_viewer/backend/services/common/viewer.py",
+      "src/dd_viewer/backend/services/common/diagnostics.py",
+      "src/dd_viewer/frontend/app/task_bridge.py"
+    ],
+    "failed": []
+  },
+  "keys": [
+    {
+      "message_key": "build.calculation_unverified",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 397,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,\"build.calculation_unverified\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.compare_context",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 315,
+          "source": "except ValueError:return failure(ErrorCode.INVALID_INPUT,\"build.compare_context\",results[0].revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.compare_index_changed",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 313,
+          "source": "if results[0].revision!=results[1].revision:return failure(ErrorCode.STALE_REVISION,\"build.compare_index_changed\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.compare_request",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 305,
+          "source": "if not isinstance(comparison,BuildComparisonRequest):return failure(ErrorCode.INVALID_INPUT,\"build.compare_request\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.component_outside_exact_class",
+      "error_codes": [
+        "ACCESS_DENIED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 385,
+          "source": "return failure(ErrorCode.ACCESS_DENIED,\"build.component_outside_exact_class\",result.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.handoff_changed",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 329,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"build.handoff_changed\",result.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.handoff_context",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 323,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"build.handoff_context\",result.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.hero_identity_change",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 53,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"build.hero_identity_change\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.invalid_draft",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 41,
+          "source": "if not isinstance(draft,BuildDraft):return error(ErrorCode.INVALID_INPUT,\"build.invalid_draft\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.invalid_name",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 65,
+          "source": "except ValueError:return error(ErrorCode.INVALID_INPUT,\"build.invalid_name\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.invalid_selection",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 380,
+          "source": "return failure(ErrorCode.INVALID_INPUT,\"build.invalid_selection\",result.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.library_confirmation",
+      "error_codes": [
+        "APPROVAL_REQUIRED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 23,
+          "source": "if confirmed is not True:return prior,error(ErrorCode.APPROVAL_REQUIRED,\"build.library_confirmation\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.library_limit_or_revision",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 45,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"build.library_limit_or_revision\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.library_not_applied",
+      "error_codes": [
+        "CONFLICT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 18,
+          "source": "except (ValueError,OSError):return error(ErrorCode.CONFLICT,\"build.library_not_applied\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.library_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 25,
+          "source": "return prior,error(ErrorCode.STALE_REVISION,\"build.library_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.metadata_invalid",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 31,
+          "source": "if not isinstance(value,UserHeroMetadata):return error(ErrorCode.INVALID_INPUT,\"build.metadata_invalid\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.metadata_limit",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 34,
+          "source": "if len(previous)>=1000:return error(ErrorCode.INVALID_INPUT,\"build.metadata_limit\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.modifier_unavailable",
+      "error_codes": [
+        "ACCESS_DENIED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 394,
+          "source": "except ValueError:return failure(ErrorCode.ACCESS_DENIED,'build.modifier_unavailable',result.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.record_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 51,
+          "source": "return error(ErrorCode.STALE_REVISION,\"build.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 63,
+          "source": "return error(ErrorCode.STALE_REVISION,\"build.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 73,
+          "source": "return error(ErrorCode.STALE_REVISION,\"build.record_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.restore_index_changed",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 342,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"build.restore_index_changed\",observed.revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 351,
+          "source": "if checked.revision!=revision:return failure(ErrorCode.STALE_REVISION,\"build.restore_index_changed\",checked.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "build.restore_requires_validation",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 355,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,\"build.restore_requires_validation\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "comic.confirmation_required",
+      "error_codes": [
+        "APPROVAL_REQUIRED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 29,
+          "source": "if confirmed is not True:return prior,error(ErrorCode.APPROVAL_REQUIRED,\"comic.confirmation_required\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "comic.display_gate",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 25,
+          "source": "return Result(ResultStatus.PARTIAL,data,warnings=(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,\"comic.display_gate\"),),verification=Verification.UNVERIFIED)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "comic.hero_ref",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 16,
+          "source": "except ValueError:return error(ErrorCode.INVALID_INPUT,\"comic.hero_ref\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "comic.invalid_draft",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 43,
+          "source": "if not isinstance(draft,ComicDraft):return error(ErrorCode.INVALID_INPUT,\"comic.invalid_draft\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "comic.invalid_order",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 69,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"comic.invalid_order\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "comic.library_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 30,
+          "source": "if type(expected_revision) is not int or prior.revision!=expected_revision:return prior,error(ErrorCode.STALE_REVISION,\"comic.library_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "comic.limit_or_duplicate",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 35,
+          "source": "except (ValueError,TypeError):return error(ErrorCode.INVALID_INPUT,\"comic.limit_or_duplicate\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "comic.not_applied",
+      "error_codes": [
+        "CONFLICT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 37,
+          "source": "except (ValueError,OSError):return error(ErrorCode.CONFLICT,\"comic.not_applied\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "comic.record_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 46,
+          "source": "if expected_comic_revision is not None:return error(ErrorCode.STALE_REVISION,\"comic.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 51,
+          "source": "return error(ErrorCode.STALE_REVISION,\"comic.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 66,
+          "source": "if record is None:return error(ErrorCode.STALE_REVISION,\"comic.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 77,
+          "source": "if record is None:return error(ErrorCode.STALE_REVISION,\"comic.record_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "diagnostics.invalid",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/diagnostics.py",
+          "line": 32,
+          "source": "return Result(ResultStatus.ERROR,errors=(ErrorInfo(ErrorCode.INVALID_INPUT,ErrorCategory.TASK,Severity.ERROR,\"diagnostics.invalid\"),))"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "favorites.kind",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 24,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"favorites.kind\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "favorites.not_applied",
+      "error_codes": [
+        "CONFLICT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 48,
+          "source": "return error(ErrorCode.CONFLICT,\"favorites.not_applied\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "favorites.route",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 37,
+          "source": "return error(ErrorCode.UNSUPPORTED,\"favorites.route\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "favorites.stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 30,
+          "source": "return error(ErrorCode.STALE_REVISION,\"favorites.stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "favorites.target",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 32,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"favorites.target\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.candidate_coverage_unknown",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 169,
+          "source": "warning=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.WARNING,\"hero.candidate_coverage_unknown\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.candidate_cursor_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 163,
+          "source": "error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.candidate_cursor_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.candidate_query_invalid",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 166,
+          "source": "error=ErrorInfo(ErrorCode.INVALID_INPUT,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.candidate_query_invalid\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.candidate_revision_changed",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 94,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.candidate_revision_changed\",result.revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 100,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.candidate_revision_changed\",result.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.class_binding_unavailable",
+      "error_codes": [
+        "NOT_FOUND"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 154,
+          "source": "error=ErrorInfo(ErrorCode.NOT_FOUND,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.class_binding_unavailable\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.codex_content_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 295,
+          "source": "except ValueError:return failure(ErrorCode.STALE_REVISION,\"hero.codex_content_stale\",base.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.codex_mapping_unverified",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 299,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,\"hero.codex_mapping_unverified\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.codex_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 281,
+          "source": "if revision!=base.revision.index_revision:return failure(ErrorCode.STALE_REVISION,\"hero.codex_stale\",base.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.file_committed_preview_only",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 424,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,\"hero.file_committed_preview_only\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.file_not_found",
+      "error_codes": [
+        "NOT_FOUND"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 228,
+          "source": "error = ErrorInfo(ErrorCode.NOT_FOUND, ErrorCategory.IDENTITY, Severity.ERROR, \"hero.file_not_found\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.file_outside_context",
+      "error_codes": [
+        "ACCESS_DENIED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 411,
+          "source": "return failure(ErrorCode.ACCESS_DENIED,\"hero.file_outside_context\",rev)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.file_pair_invalid",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 233,
+          "source": "error = ErrorInfo(ErrorCode.INVALID_INPUT, ErrorCategory.IDENTITY, Severity.ERROR, \"hero.file_pair_invalid\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.file_record_invalid",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 408,
+          "source": "return failure(ErrorCode.INVALID_INPUT,\"hero.file_record_invalid\",rev)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.file_record_unavailable",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 404,
+          "source": "if base.status is not ResultStatus.OK:return failure(ErrorCode.STALE_REVISION,\"hero.file_record_unavailable\",base.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.file_snapshot_unavailable",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 414,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.file_snapshot_unavailable\",rev)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.game_semantics_unverified",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 74,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IDENTITY,Severity.WARNING,\"hero.game_semantics_unverified\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 126,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IDENTITY,Severity.WARNING,\"hero.game_semantics_unverified\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.image_revision_changed",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 151,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.image_revision_changed\",result.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.list_candidate_budget_exceeded",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 68,
+          "source": "return failure(ErrorCode.UNSUPPORTED,\"hero.list_candidate_budget_exceeded\",revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.list_coverage_unknown",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 77,
+          "source": "warnings+=(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.LOC,Severity.WARNING,\"hero.list_coverage_unknown\"),)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.list_cursor_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 143,
+          "source": "error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.list_cursor_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.list_query_invalid",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 146,
+          "source": "error=ErrorInfo(ErrorCode.INVALID_INPUT,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.list_query_invalid\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 46,
+          "source": "return failure(ErrorCode.INVALID_INPUT,\"hero.list_query_invalid\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.list_revision_changed",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 62,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.list_revision_changed\",revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.list_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 138,
+          "source": "error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.list_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.localization_revision_changed",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 108,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.localization_revision_changed\",result.revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 117,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.localization_revision_changed\",result.revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.viewer_exact_class_required",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 169,
+          "source": "return failure(ErrorCode.INVALID_INPUT,\"hero.viewer_exact_class_required\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.viewer_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 177,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 181,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 188,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 206,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 212,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 218,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 225,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 241,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 250,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "hero.viewer_static_only",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 256,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,\"hero.viewer_static_only\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "history.clear_confirmation",
+      "error_codes": [
+        "APPROVAL_REQUIRED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 90,
+          "source": "return error(ErrorCode.APPROVAL_REQUIRED,\"history.clear_confirmation\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "history.not_applied",
+      "error_codes": [
+        "CONFLICT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 81,
+          "source": "return error(ErrorCode.CONFLICT,\"history.not_applied\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "history.text",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 70,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"history.text\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "index.coverage_unknown",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 94,
+          "source": "warning = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.WARNING, \"index.coverage_unknown\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "index.cursor_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 88,
+          "source": "error = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.ERROR, \"index.cursor_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "index.file_not_found",
+      "error_codes": [
+        "NOT_FOUND"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 103,
+          "source": "error = ErrorInfo(ErrorCode.NOT_FOUND, ErrorCategory.IDENTITY, Severity.ERROR, \"index.file_not_found\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "index.file_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 106,
+          "source": "warning = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.WARNING, \"index.file_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "index.query_unsupported",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 91,
+          "source": "error = ErrorInfo(ErrorCode.INVALID_INPUT, ErrorCategory.IDENTITY, Severity.ERROR, \"index.query_unsupported\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "index.resource_not_found",
+      "error_codes": [
+        "NOT_FOUND"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 121,
+          "source": "error = ErrorInfo(ErrorCode.NOT_FOUND, ErrorCategory.RESOURCE, Severity.ERROR, \"index.resource_not_found\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "pins.invalid",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 62,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"pins.invalid\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "pins.not_applied",
+      "error_codes": [
+        "CONFLICT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 73,
+          "source": "return error(ErrorCode.CONFLICT,\"pins.not_applied\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "pins.stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 60,
+          "source": "return error(ErrorCode.STALE_REVISION,\"pins.stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "pins.view",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 78,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"pins.view\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "registered_relation.confirmation",
+      "error_codes": [
+        "APPROVAL_REQUIRED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 38,
+          "source": "if confirmed is not True:return prior,error(ErrorCode.APPROVAL_REQUIRED,\"registered_relation.confirmation\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "registered_relation.destination_recheck",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 34,
+          "source": "warnings=(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RELATION,Severity.WARNING,\"registered_relation.destination_recheck\"),))"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "registered_relation.duplicate_or_limit",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 45,
+          "source": "except (ValueError,TypeError):return error(ErrorCode.INVALID_INPUT,\"registered_relation.duplicate_or_limit\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "registered_relation.endpoint_change_requires_new",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 64,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"registered_relation.endpoint_change_requires_new\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "registered_relation.hero_ref",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 19,
+          "source": "except ValueError:return error(ErrorCode.INVALID_INPUT,\"registered_relation.hero_ref\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 54,
+          "source": "except ValueError:return error(ErrorCode.INVALID_INPUT,\"registered_relation.hero_ref\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "registered_relation.library_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 40,
+          "source": "return prior,error(ErrorCode.STALE_REVISION,\"registered_relation.library_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "registered_relation.not_applied",
+      "error_codes": [
+        "CONFLICT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 47,
+          "source": "except (ValueError,OSError):return error(ErrorCode.CONFLICT,\"registered_relation.not_applied\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "registered_relation.record_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 61,
+          "source": "if old is None:return error(ErrorCode.STALE_REVISION,\"registered_relation.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 79,
+          "source": "return error(ErrorCode.STALE_REVISION,\"registered_relation.record_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "registered_relation.revision",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 58,
+          "source": "if expected_relation_revision is not None:return error(ErrorCode.INVALID_INPUT,\"registered_relation.revision\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "registered_relation.selected_endpoint",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 56,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"registered_relation.selected_endpoint\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "search.coverage_unknown",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 263,
+          "source": "warning = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.WARNING, \"search.coverage_unknown\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "search.cursor_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 257,
+          "source": "error = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.ERROR, \"search.cursor_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "search.query_unsupported",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 260,
+          "source": "error = ErrorInfo(ErrorCode.INVALID_INPUT, ErrorCategory.IDENTITY, Severity.ERROR, \"search.query_unsupported\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "search.source_unavailable",
+      "error_codes": [
+        "IO_ERROR"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 180,
+          "source": "warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,\"search.source_unavailable\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 193,
+          "source": "warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,\"search.source_unavailable\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "session.access_denied",
+      "error_codes": [
+        "ACCESS_DENIED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 199,
+          "source": "return problem(ErrorCode.ACCESS_DENIED,\"session.access_denied\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "session.invalid_command",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 62,
+          "source": "return problem(ErrorCode.INVALID_INPUT,\"session.invalid_command\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "session.invalid_or_stale",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 203,
+          "source": "return problem(ErrorCode.INVALID_INPUT,\"session.invalid_or_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "session.io_error",
+      "error_codes": [
+        "IO_ERROR"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 201,
+          "source": "return problem(ErrorCode.IO_ERROR,\"session.io_error\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "session.unsupported",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 70,
+          "source": "return problem(ErrorCode.UNSUPPORTED,'session.unsupported')"
+        },
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 77,
+          "source": "return problem(ErrorCode.UNSUPPORTED,'session.unsupported')"
+        },
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 204,
+          "source": "return problem(ErrorCode.UNSUPPORTED,\"session.unsupported\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "settings.invalid",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 40,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"settings.invalid\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "settings.not_applied",
+      "error_codes": [
+        "CONFLICT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 54,
+          "source": "return error(ErrorCode.CONFLICT,\"settings.not_applied\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "settings.patch",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 31,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"settings.patch\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "settings.reset_confirmation",
+      "error_codes": [
+        "APPROVAL_REQUIRED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 59,
+          "source": "return error(ErrorCode.APPROVAL_REQUIRED,\"settings.reset_confirmation\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "settings.reset_unsupported",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 61,
+          "source": "return error(ErrorCode.UNSUPPORTED,\"settings.reset_unsupported\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "settings.section",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 25,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"settings.section\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "settings.stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 33,
+          "source": "return error(ErrorCode.STALE_REVISION,\"settings.stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "settings.unsupported",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 36,
+          "source": "return error(ErrorCode.UNSUPPORTED,\"settings.unsupported\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "source.preview_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 95,
+          "source": "return problem(ErrorCode.STALE_REVISION,\"source.preview_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "source.protected_or_invalid_path",
+      "error_codes": [
+        "INVALID_PATH"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 86,
+          "source": "return problem(ErrorCode.INVALID_PATH,\"source.protected_or_invalid_path\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "source.refresh_cancelled",
+      "error_codes": [],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 147,
+          "source": "return Result(ResultStatus.CANCELLED,SourceUpdate(self._rows(),message_key=\"source.refresh_cancelled\"))"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "source.refresh_committed",
+      "error_codes": [],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/diagnostics.py",
+          "line": 116,
+          "source": "and isinstance(result.data,SourceUpdate) and result.data.message_key==\"source.refresh_committed\""
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "source.refresh_conflict",
+      "error_codes": [
+        "CONFLICT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 121,
+          "source": "return problem(ErrorCode.CONFLICT,\"source.refresh_conflict\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.exact_ref_required",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 276,
+          "source": "error=ErrorInfo(ErrorCode.INVALID_INPUT,ErrorCategory.IDENTITY,Severity.ERROR,\"viewer.exact_ref_required\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 59,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"viewer.exact_ref_required\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.index_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 280,
+          "source": "error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,\"viewer.index_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 63,
+          "source": "return error(ErrorCode.STALE_REVISION,\"viewer.index_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 440,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"viewer.index_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 465,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"viewer.index_stale\",revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.list_query",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 28,
+          "source": "return failure(ErrorCode.INVALID_INPUT,\"viewer.list_query\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.localization_binding_unknown",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 470,
+          "source": "warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.LOC,Severity.WARNING,\"viewer.localization_binding_unknown\",record_ref=ref))"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.not_configured",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 151,
+          "source": "return problem(ErrorCode.UNSUPPORTED,\"viewer.not_configured\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.raw_encoding",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 455,
+          "source": "warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,\"viewer.raw_encoding\",file_ref=file_ref))"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.raw_preview_limited",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 459,
+          "source": "warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,\"viewer.raw_preview_limited\",file_ref=file_ref))"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.raw_unavailable",
+      "error_codes": [
+        "NOT_FOUND"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 443,
+          "source": "warnings.append(ErrorInfo(ErrorCode.NOT_FOUND,ErrorCategory.IO,Severity.WARNING,\"viewer.raw_unavailable\",file_ref=file_ref))"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.record_",
+      "error_codes": [],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 290,
+          "source": "error=ErrorInfo(code,ErrorCategory.IDENTITY,Severity.ERROR,\"viewer.record_\"+state.lower())"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.relation_cursor_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 81,
+          "source": "return error(ErrorCode.STALE_REVISION,\"viewer.relation_cursor_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 105,
+          "source": "return error(ErrorCode.STALE_REVISION,\"viewer.relation_cursor_stale\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.relation_preview_limited",
+      "error_codes": [
+        "UNSUPPORTED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 468,
+          "source": "warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RELATION,Severity.WARNING,\"viewer.relation_preview_limited\",record_ref=ref))"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.relation_query",
+      "error_codes": [
+        "INVALID_INPUT"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 72,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"viewer.relation_query\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.relations_incomplete",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 112,
+          "source": "warning=ErrorInfo(ErrorCode.STALE_REVISION if stale else ErrorCode.NOT_FOUND,ErrorCategory.RELATION,Severity.WARNING,\"viewer.relations_incomplete\",record_ref=ref)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.scope_denied",
+      "error_codes": [
+        "ACCESS_DENIED"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 278,
+          "source": "error=ErrorInfo(ErrorCode.ACCESS_DENIED,ErrorCategory.AUTH,Severity.ERROR,\"viewer.scope_denied\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 61,
+          "source": "return error(ErrorCode.ACCESS_DENIED,\"viewer.scope_denied\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 31,
+          "source": "return failure(ErrorCode.ACCESS_DENIED,\"viewer.scope_denied\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 437,
+          "source": "return failure(ErrorCode.ACCESS_DENIED,\"viewer.scope_denied\",revision)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "viewer.snapshot_stale",
+      "error_codes": [
+        "STALE_REVISION"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 285,
+          "source": "warning=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.WARNING,\"viewer.snapshot_stale\",record_ref=ref)"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "worker.close_failed",
+      "error_codes": [
+        "INTERNAL_ERROR"
+      ],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/diagnostics.py",
+          "line": 128,
+          "source": "error=ErrorInfo(ErrorCode.INTERNAL_ERROR,ErrorCategory.TASK,Severity.ERROR,\"worker.close_failed\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "worker.failed",
+      "error_codes": [],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/task_bridge.py",
+          "line": 17,
+          "source": "def failed(key=\"worker.failed\"):"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    },
+    {
+      "message_key": "worker.start_failed",
+      "error_codes": [],
+      "english_candidate": null,
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/task_bridge.py",
+          "line": 44,
+          "source": "result=session.execute(command,cancel.is_set) if session is not None else failed(\"worker.start_failed\")"
+        }
+      ],
+      "status": "MESSAGE_TEXT_REQUIRED",
+      "translate_key": false
+    }
+  ],
+  "unresolved": [
+    {
+      "path": "src/dd_viewer/backend/services/common/index.py",
+      "line": 125,
+      "source": "warning = ErrorInfo(ErrorCode.STALE_REVISION if stale else ErrorCode.UNSUPPORTED,"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/index.py",
+      "line": 236,
+      "source": "warning = ErrorInfo(ErrorCode.STALE_REVISION if info.stale or (art is not None and art.stale) else ErrorCode.NOT_FOUND,"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/favorites.py",
+      "line": 11,
+      "source": "return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.IDENTITY,Severity.ERROR,key),))"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/settings.py",
+      "line": 9,
+      "source": "return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.IDENTITY,Severity.ERROR,key),))"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/comic_library.py",
+      "line": 11,
+      "source": "return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.RESOURCE,Severity.ERROR,key),))"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/relations.py",
+      "line": 57,
+      "source": "return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.RELATION,Severity.ERROR,key),),revision=context)"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/relations.py",
+      "line": 66,
+      "source": "return error(ErrorCode.STALE_REVISION if state==\"STALE_REVISION\" else"
+    },
+    {
+      "path": "src/dd_viewer/backend/runtime/read_session.py",
+      "line": 20,
+      "source": "return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.TASK,Severity.ERROR,key),))"
+    },
+    {
+      "path": "src/dd_viewer/backend/runtime/read_session.py",
+      "line": 49,
+      "source": "warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,key)"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/build_library.py",
+      "line": 10,
+      "source": "return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.IDENTITY,Severity.ERROR,key),))"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+      "line": 11,
+      "source": "return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.RELATION,Severity.ERROR,key),))"
+    },
+    {
+      "path": "src/dd_viewer/backend/services/common/viewer.py",
+      "line": 16,
+      "source": "return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.IDENTITY,Severity.ERROR,key),),revision=revision)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/task_bridge.py",
+      "line": 18,
+      "source": "return Result(ResultStatus.ERROR,errors=(ErrorInfo(ErrorCode.INTERNAL_ERROR,ErrorCategory.TASK,Severity.ERROR,key),))"
+    }
+  ]
+}

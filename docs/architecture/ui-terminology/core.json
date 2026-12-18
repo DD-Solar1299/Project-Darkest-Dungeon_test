@@ -1,0 +1,4081 @@
+{
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "source_commit": "ca17c79939e55b1bae0e490392130c6ca37a6637",
+  "scope": "core shell, navigation, settings, diagnostics, components",
+  "method": "Line-oriented static candidates; source strings preserved, not final keys; adjacent pair or UI-sink heuristic, dynamic fragments separately. Review arguments, contexts, escapes and duplicates.",
+  "coverage": {
+    "expected": 8,
+    "failed": [],
+    "files": [
+      "src/dd_viewer/backend/services/common/navigation.py",
+      "src/dd_viewer/frontend/app/shell.py",
+      "src/dd_viewer/frontend/app/preferences_panel.py",
+      "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "src/dd_viewer/frontend/components/state.py",
+      "src/dd_viewer/frontend/components/primitives.py",
+      "src/dd_viewer/frontend/components/dialogs.py",
+      "src/dd_viewer/frontend/components/collection.py"
+    ]
+  },
+  "catalog": [
+    {
+      "category": "menu",
+      "en": "Data Files",
+      "ko_observed": [
+        "데이터 파일"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 14
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.data"
+    },
+    {
+      "category": "menu",
+      "en": "Base Game",
+      "ko_observed": [
+        "기본 게임"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 15
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.data.base"
+    },
+    {
+      "category": "menu",
+      "en": "Local Mods",
+      "ko_observed": [
+        "로컬 모드"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 15
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.data.local"
+    },
+    {
+      "category": "menu",
+      "en": "Steam Workshop Mods",
+      "ko_observed": [
+        "Steam Workshop Mods"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 16
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.data.steam"
+    },
+    {
+      "category": "menu",
+      "en": "User Custom Mods",
+      "ko_observed": [
+        "사용자 커스텀 모드"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 16
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.data.custom"
+    },
+    {
+      "category": "menu",
+      "en": "Workspace Copy",
+      "ko_observed": [
+        "Workspace Copy"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 17
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.data.workspace"
+    },
+    {
+      "category": "menu",
+      "en": "Export Mod",
+      "ko_observed": [
+        "모드 내보내기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 17
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.data.export"
+    },
+    {
+      "category": "menu",
+      "en": "Favorites",
+      "ko_observed": [
+        "즐겨찾기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 18
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.favorites"
+    },
+    {
+      "category": "menu",
+      "en": "Heroes",
+      "ko_observed": [
+        "영웅"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 19
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hero"
+    },
+    {
+      "category": "menu",
+      "en": "Hero List",
+      "ko_observed": [
+        "영웅 목록"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 20
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hero.list"
+    },
+    {
+      "category": "menu",
+      "en": "Hero Viewer",
+      "ko_observed": [
+        "영웅 뷰어"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 20
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hero.viewer"
+    },
+    {
+      "category": "menu",
+      "en": "Hero Build",
+      "ko_observed": [
+        "영웅 구성"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 20
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hero.build"
+    },
+    {
+      "category": "menu",
+      "en": "Hero Codex",
+      "ko_observed": [
+        "영웅 도감"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 21
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hero.codex"
+    },
+    {
+      "category": "menu",
+      "en": "Hero Skins",
+      "ko_observed": [
+        "영웅 스킨"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 21
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hero.skin"
+    },
+    {
+      "category": "menu",
+      "en": "Hero Settings",
+      "ko_observed": [
+        "영웅 설정"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 21
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hero.settings"
+    },
+    {
+      "category": "menu",
+      "en": "Monsters",
+      "ko_observed": [
+        "몬스터"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 22
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.monster"
+    },
+    {
+      "category": "menu",
+      "en": "Monster List",
+      "ko_observed": [
+        "몬스터 목록"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 23
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.monster.list"
+    },
+    {
+      "category": "menu",
+      "en": "Monster Viewer",
+      "ko_observed": [
+        "몬스터 뷰어"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 23
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.monster.viewer"
+    },
+    {
+      "category": "menu",
+      "en": "Monster Build",
+      "ko_observed": [
+        "몬스터 구성"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 23
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.monster.build"
+    },
+    {
+      "category": "menu",
+      "en": "Monster Codex",
+      "ko_observed": [
+        "몬스터 도감"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 24
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.monster.codex"
+    },
+    {
+      "category": "menu",
+      "en": "Monster Skins",
+      "ko_observed": [
+        "몬스터 스킨"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 24
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.monster.skin"
+    },
+    {
+      "category": "menu",
+      "en": "Monster Settings",
+      "ko_observed": [
+        "몬스터 설정"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 24
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.monster.settings"
+    },
+    {
+      "category": "menu",
+      "en": "Curios",
+      "ko_observed": [
+        "골동품"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 25
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.curio"
+    },
+    {
+      "category": "menu",
+      "en": "Curio List",
+      "ko_observed": [
+        "골동품 목록"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 26
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.curio.list"
+    },
+    {
+      "category": "menu",
+      "en": "Curio Viewer",
+      "ko_observed": [
+        "골동품 뷰어"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 26
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.curio.viewer"
+    },
+    {
+      "category": "menu",
+      "en": "Curio Codex",
+      "ko_observed": [
+        "골동품 도감"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 26
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.curio.codex"
+    },
+    {
+      "category": "menu",
+      "en": "Curio Skins",
+      "ko_observed": [
+        "골동품 스킨"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 27
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.curio.skin"
+    },
+    {
+      "category": "menu",
+      "en": "Curio Settings",
+      "ko_observed": [
+        "골동품 설정"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 27
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.curio.settings"
+    },
+    {
+      "category": "menu",
+      "en": "Dungeons",
+      "ko_observed": [
+        "던전"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 28
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.dungeon"
+    },
+    {
+      "category": "menu",
+      "en": "Dungeon List",
+      "ko_observed": [
+        "던전 목록"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 29
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.dungeon.list"
+    },
+    {
+      "category": "menu",
+      "en": "Dungeon Viewer",
+      "ko_observed": [
+        "던전 뷰어"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 29
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.dungeon.viewer"
+    },
+    {
+      "category": "menu",
+      "en": "Dungeon Build",
+      "ko_observed": [
+        "던전 구성"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 29
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.dungeon.build"
+    },
+    {
+      "category": "menu",
+      "en": "Dungeon Codex",
+      "ko_observed": [
+        "던전 도감"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 30
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.dungeon.codex"
+    },
+    {
+      "category": "menu",
+      "en": "Dungeon Skins",
+      "ko_observed": [
+        "던전 스킨"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 30
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.dungeon.skin"
+    },
+    {
+      "category": "menu",
+      "en": "Dungeon Settings",
+      "ko_observed": [
+        "던전 설정"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 30
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.dungeon.settings"
+    },
+    {
+      "category": "menu",
+      "en": "Hamlet",
+      "ko_observed": [
+        "마을"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 31
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hamlet"
+    },
+    {
+      "category": "menu",
+      "en": "Hamlet Overview",
+      "ko_observed": [
+        "마을 모습"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 32
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hamlet.list"
+    },
+    {
+      "category": "menu",
+      "en": "Hamlet Viewer",
+      "ko_observed": [
+        "마을 뷰어"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 32
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hamlet.viewer"
+    },
+    {
+      "category": "menu",
+      "en": "Hamlet Build",
+      "ko_observed": [
+        "마을 구성"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 32
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hamlet.build"
+    },
+    {
+      "category": "menu",
+      "en": "Hamlet Codex",
+      "ko_observed": [
+        "마을 도감"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 33
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hamlet.codex"
+    },
+    {
+      "category": "menu",
+      "en": "Hamlet Skins",
+      "ko_observed": [
+        "마을 스킨"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 33
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hamlet.skin"
+    },
+    {
+      "category": "menu",
+      "en": "Hamlet Settings",
+      "ko_observed": [
+        "마을 설정"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 33
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.hamlet.settings"
+    },
+    {
+      "category": "menu",
+      "en": "Codex",
+      "ko_observed": [
+        "도감"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 34
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex"
+    },
+    {
+      "category": "menu",
+      "en": "Quirks",
+      "ko_observed": [
+        "기벽"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 35
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.quirk"
+    },
+    {
+      "category": "menu",
+      "en": "Diseases",
+      "ko_observed": [
+        "질병"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 35
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.disease"
+    },
+    {
+      "category": "menu",
+      "en": "Trinkets",
+      "ko_observed": [
+        "장신구"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 35
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.trinket"
+    },
+    {
+      "category": "menu",
+      "en": "Skills",
+      "ko_observed": [
+        "스킬"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 35
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.skill"
+    },
+    {
+      "category": "menu",
+      "en": "Buffs / Debuffs",
+      "ko_observed": [
+        "버프 / 디버프"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 36
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.buff"
+    },
+    {
+      "category": "menu",
+      "en": "Effects",
+      "ko_observed": [
+        "효과"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 36
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.effect"
+    },
+    {
+      "category": "menu",
+      "en": "Virtue / Affliction",
+      "ko_observed": [
+        "영웅의 기상 / 절망"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 36
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.affliction"
+    },
+    {
+      "category": "menu",
+      "en": "Items",
+      "ko_observed": [
+        "아이템"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 37
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.item"
+    },
+    {
+      "category": "menu",
+      "en": "Narration",
+      "ko_observed": [
+        "나레이션"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 37
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.narration"
+    },
+    {
+      "category": "menu",
+      "en": "Journals",
+      "ko_observed": [
+        "일지"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 37
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.journal"
+    },
+    {
+      "category": "menu",
+      "en": "Sound / Video",
+      "ko_observed": [
+        "사운드 / 영상"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 38
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.media"
+    },
+    {
+      "category": "menu",
+      "en": "Settings",
+      "ko_observed": [
+        "설정"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 38
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.codex.settings"
+    },
+    {
+      "category": "menu",
+      "en": "Tools",
+      "ko_observed": [
+        "도구"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 39
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.tools"
+    },
+    {
+      "category": "menu",
+      "en": "Translation",
+      "ko_observed": [
+        "번역 도구"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 40
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.tools.translation"
+    },
+    {
+      "category": "menu",
+      "en": "Mod Manager",
+      "ko_observed": [
+        "모드 관리"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 40
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.tools.mod_manager"
+    },
+    {
+      "category": "menu",
+      "en": "Mod Builder",
+      "ko_observed": [
+        "모드 생성"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 41
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.tools.mod_builder"
+    },
+    {
+      "category": "menu",
+      "en": "Document Export",
+      "ko_observed": [
+        "내보내기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 41
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.tools.document_export"
+    },
+    {
+      "category": "menu",
+      "en": "Home",
+      "ko_observed": [
+        "홈"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 48
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.home"
+    },
+    {
+      "category": "menu",
+      "en": "Settings",
+      "ko_observed": [
+        "설정"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/backend/services/common/navigation.py",
+          "line": 49
+        }
+      ],
+      "methods": [
+        "route_registry"
+      ],
+      "key_candidate": "menu.settings"
+    },
+    {
+      "category": "label",
+      "en": "DD Viewer",
+      "ko_observed": [],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 128
+        }
+      ],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "field",
+      "en": "koreana",
+      "ko_observed": [
+        "한국어"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 147
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "field",
+      "en": "English",
+      "ko_observed": [],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 148
+        }
+      ],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "V2 — unsupported in V1",
+      "ko_observed": [
+        "V2 예정 — 현재 미지원"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 286
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Implementation pending",
+      "ko_observed": [
+        "기능 구현 대기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 286
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "No recent searches",
+      "ko_observed": [
+        "최근 검색 없음"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 371
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Home",
+      "ko_observed": [
+        "홈"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 383
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 388
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Global search",
+      "ko_observed": [
+        "통합검색"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 386
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 387
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Global search — pending",
+      "ko_observed": [
+        "통합검색 — 연결 대기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 386
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Page favorite",
+      "ko_observed": [
+        "페이지 즐겨찾기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 388
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Settings",
+      "ko_observed": [
+        "설정"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 389
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Exit",
+      "ko_observed": [
+        "종료"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 389
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Toggle sidebar",
+      "ko_observed": [
+        "사이드바 접기/펼치기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 389
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Back",
+      "ko_observed": [
+        "뒤로"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 390
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "UI language",
+      "ko_observed": [
+        "UI 언어"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 392
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Camp image not supplied",
+      "ko_observed": [
+        "야영지 이미지 미제공"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 397
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Sources: unknown",
+      "ko_observed": [
+        "출처: 미조회"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 400
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Records: —",
+      "ko_observed": [
+        "레코드: —"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 400
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "READ ONLY",
+      "ko_observed": [
+        "읽기 전용"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 401
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Diagnostics: —",
+      "ko_observed": [
+        "진단: —"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 401
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Recent searches (session)",
+      "ko_observed": [
+        "최근 검색 (세션)"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 408
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Recent searches",
+      "ko_observed": [
+        "최근 검색"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 409
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Select sources",
+      "ko_observed": [
+        "출처 선택"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 411
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 412
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Sources not queried",
+      "ko_observed": [
+        "출처 미조회"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 443
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Unresolved issues",
+      "ko_observed": [
+        "미해결 오류 목록"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 477
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Program information",
+      "ko_observed": [
+        "프로그램 정보"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 478
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 479
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Idle",
+      "ko_observed": [
+        "대기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 481
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Task: ",
+      "ko_observed": [
+        "작업: "
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 482
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Task history and cancel",
+      "ko_observed": [
+        "작업 이력 및 취소"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 484
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Unknown menu",
+      "ko_observed": [
+        "알 수 없는 메뉴"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 583
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Task running — finish or cancel before closing",
+      "ko_observed": [
+        "작업 진행 중 — 완료 또는 취소 후 종료"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 618
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Dark",
+      "ko_observed": [
+        "어두움"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 79
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Light",
+      "ko_observed": [
+        "밝음"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 79
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "System",
+      "ko_observed": [
+        "시스템"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 79
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Korean",
+      "ko_observed": [
+        "한국어"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 80
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 81
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Automatic",
+      "ko_observed": [
+        "자동 검색"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 82
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Enter only",
+      "ko_observed": [
+        "Enter 검색"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 82
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "All",
+      "ko_observed": [
+        "전체"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 133
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Menus",
+      "ko_observed": [
+        "메뉴·화면"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 133
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Records",
+      "ko_observed": [
+        "개별 데이터"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 133
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Filter favorites",
+      "ko_observed": [
+        "즐겨찾기 목록 필터"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 135
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Favorites filter",
+      "ko_observed": [
+        "즐겨찾기 필터"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 136
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Favorites list",
+      "ko_observed": [
+        "즐겨찾기 목록"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 137
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Settings section",
+      "ko_observed": [
+        "설정 분류"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 138
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Session preferences · cleared on exit · supported fields only",
+      "ko_observed": [
+        "세션 설정 · 종료 시 소실 · 지원 항목만 적용"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 139
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Theme (live preview)",
+      "ko_observed": [
+        "테마 (즉시 미리보기)"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 142
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "UI language",
+      "ko_observed": [
+        "UI 언어"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 143
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Game query language",
+      "ko_observed": [
+        "게임 데이터 조회 언어"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 143
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Search mode",
+      "ko_observed": [
+        "검색 실행 방식"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 144
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Recent searches",
+      "ko_observed": [
+        "최근 검색 기록"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 144
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Enable history (max 20)",
+      "ko_observed": [
+        "기록 사용 (최대 20개)"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 149
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Open",
+      "ko_observed": [
+        "열기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 153
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Remove",
+      "ko_observed": [
+        "등록 해제"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 153
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Apply",
+      "ko_observed": [
+        "적용"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 154
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Cancel",
+      "ko_observed": [
+        "취소"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 154
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Reset section",
+      "ko_observed": [
+        "현재 분류 기본값"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 155
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Reset supported settings",
+      "ko_observed": [
+        "지원 설정 전체 기본값"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 155
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Remove selected history",
+      "ko_observed": [
+        "선택 기록 삭제"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 156
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Clear history",
+      "ko_observed": [
+        "전체 기록 삭제"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 156
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Session diagnostics · persistent logs and file export unavailable",
+      "ko_observed": [
+        "세션 진단 · 영속 로그 및 파일 내보내기 미지원"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 183
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "MCP: OFF · connection verification pending",
+      "ko_observed": [
+        "MCP: OFF · 연결 기능 검증 대기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 185
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Other fields in this section are pending",
+      "ko_observed": [
+        "이 분류의 나머지 설정은 구현 대기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 187
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "This section awaits implementation and verification",
+      "ko_observed": [
+        "이 분류는 구현 및 기술 검증 대기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 189
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Applied for this session",
+      "ko_observed": [
+        "세션에 적용됨"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 229
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Changes discarded",
+      "ko_observed": [
+        "변경 취소"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 235
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Unapplied settings",
+      "ko_observed": [
+        "미적용 설정"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 240
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Apply pending changes?",
+      "ko_observed": [
+        "변경을 적용할까?"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 241
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Confirm",
+      "ko_observed": [
+        "확인"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 250
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 190
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Reset supported settings? Registrations and favorites are retained.",
+      "ko_observed": [
+        "지원 설정을 기본값으로 되돌릴까? 등록과 즐겨찾기는 유지돼."
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 253
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Defaults applied",
+      "ko_observed": [
+        "기본값 적용됨"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 260
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Clear recent searches only?",
+      "ko_observed": [
+        "최근 검색 기록만 삭제할까?"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 277
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Unavailable",
+      "ko_observed": [
+        "사용 불가"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 292
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Current reference unverified",
+      "ko_observed": [
+        "현재 참조 미확인"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 296
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Source unavailable",
+      "ko_observed": [
+        "출처 사용 불가",
+        "조회 불가 출처 존재"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 300
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 22
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Seen in current search · detail pending",
+      "ko_observed": [
+        "현재 검색에서 확인 · 상세 대기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 302
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "No favorites",
+      "ko_observed": [
+        "즐겨찾기 없음"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 321
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Inspecting exact reference",
+      "ko_observed": [
+        "정확한 참조로 공통 상세 조회"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 334
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "\\n",
+      "ko_observed": [],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 334
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 131
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 156
+        }
+      ],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Queued",
+      "ko_observed": [
+        "대기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 13
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Running",
+      "ko_observed": [
+        "진행 중"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 13
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Cancel requested",
+      "ko_observed": [
+        "취소 요청"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 14
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Succeeded",
+      "ko_observed": [
+        "성공"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 14
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Partial",
+      "ko_observed": [
+        "부분 완료",
+        "부분 결과"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 15
+        },
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 32
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Failed",
+      "ko_observed": [
+        "실패"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 15
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Cancelled",
+      "ko_observed": [
+        "취소됨"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 15
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Source revalidation failed",
+      "ko_observed": [
+        "출처 재검증 실패"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 16
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Refresh not published — last good retained",
+      "ko_observed": [
+        "갱신 미게시 — 이전 결과 유지"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 17
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Refresh conflict",
+      "ko_observed": [
+        "갱신 충돌"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 18
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Refresh outcome unknown — revalidation required",
+      "ko_observed": [
+        "갱신 결과 미확인 — 재검증 필요"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 19
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Index retirement pending",
+      "ko_observed": [
+        "등록 해제 후 인덱스 정리 대기"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 20
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Search coverage unknown",
+      "ko_observed": [
+        "검색 범위 미확인"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 21
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Search cursor stale",
+      "ko_observed": [
+        "검색 결과가 오래됨"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 23
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Worker failed",
+      "ko_observed": [
+        "작업 처리 실패"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 24
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Worker startup failed",
+      "ko_observed": [
+        "Worker 시작 실패"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 25
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Worker cleanup failed",
+      "ko_observed": [
+        "Worker 정리 실패"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 26
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Details redacted",
+      "ko_observed": [
+        "민감 정보 제거"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 27
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Resolved by revalidation",
+      "ko_observed": [
+        "재검증으로 해결 확인"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 28
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "List",
+      "ko_observed": [
+        "목록"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 29
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Preview",
+      "ko_observed": [
+        "경로 검사"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 29
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Register",
+      "ko_observed": [
+        "등록"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 29
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Refresh",
+      "ko_observed": [
+        "검증 갱신"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Search",
+      "ko_observed": [
+        "검색"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Data list",
+      "ko_observed": [
+        "데이터 목록"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Record detail",
+      "ko_observed": [
+        "데이터 상세"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Workspace task",
+      "ko_observed": [
+        "Workspace 작업"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "field",
+      "en": "All",
+      "ko_observed": [],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 49
+        }
+      ],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "field",
+      "en": "ALL",
+      "ko_observed": [],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 49
+        }
+      ],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Information",
+      "ko_observed": [
+        "프로그램 정보"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 95
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Unresolved",
+      "ko_observed": [
+        "미해결 오류"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 95
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Logs",
+      "ko_observed": [
+        "로그"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 95
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Tasks",
+      "ko_observed": [
+        "작업"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 95
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Filter safe diagnostics",
+      "ko_observed": [
+        "표시된 안전 진단 필터"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 97
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Diagnostic filter",
+      "ko_observed": [
+        "진단 필터"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 98
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Log level",
+      "ko_observed": [
+        "로그 수준"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 99
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "hint",
+      "en": "Diagnostic items",
+      "ko_observed": [
+        "진단 항목"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 100
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "All levels",
+      "ko_observed": [
+        "모든 수준"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 101
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "action",
+      "en": "Copy",
+      "ko_observed": [
+        "복사"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 102
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "action",
+      "en": "Delete selected",
+      "ko_observed": [
+        "선택 로그 삭제"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 102
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "action",
+      "en": "Clear logs",
+      "ko_observed": [
+        "전체 로그 삭제"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 103
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "action",
+      "en": "Recheck source",
+      "ko_observed": [
+        "출처 재검증"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 103
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "action",
+      "en": "Cancel task",
+      "ko_observed": [
+        "작업 취소"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 103
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Diagnostic recording incomplete",
+      "ko_observed": [
+        "진단 기록 불완전"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 131
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Older logs removed by memory limit",
+      "ko_observed": [
+        "오래된 로그 일부는 메모리 한도에 따라 제거됨"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 156
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "No displayed items",
+      "ko_observed": [
+        "표시할 항목 없음"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 174
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "{obj.code.value} / {obj.category.value}\\n{self.message(obj.message_key)}\\n{obj.first_at} → {obj.last_at}\\nSourceID: {obj.source_id or '—'}\\nOperationID: {obj.last_operation_id or '—'}",
+      "ko_observed": [],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 176
+        }
+      ],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "{obj.timestamp} / {obj.severity.value}\\n{obj.code.value if obj.code else '—'} / {obj.category.value if obj.category else '—'}\\n{self.message(obj.message_key)}\\nSourceID: {obj.source_id or '—'}\\nOperationID: {obj.operation_id or '—'}",
+      "ko_observed": [],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 178
+        }
+      ],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "{self.op(obj.operation)} / {self.t(*STATE_LABELS[obj.task.state.value])}\\nOperationID: {obj.task.operation_id}\\nGeneration: {obj.task.generation}\\nSourceID: {obj.source_id or '—'}\\n{obj.updated_at}",
+      "ko_observed": [],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 180
+        }
+      ],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Delete selected log only?",
+      "ko_observed": [
+        "선택 로그만 삭제할까?"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 198
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Clear logs only? Unresolved issues remain.",
+      "ko_observed": [
+        "전체 로그만 삭제할까? 미해결 오류는 유지돼."
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 203
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Revalidate the currently registered source?",
+      "ko_observed": [
+        "현재 등록 출처를 다시 검증할까?"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 210
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Not queried",
+      "ko_observed": [
+        "조회 전"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 30
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Loading",
+      "ko_observed": [
+        "조회 중"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 30
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Ready",
+      "ko_observed": [
+        "조회 완료"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 31
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Empty",
+      "ko_observed": [
+        "빈 결과"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 31
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "error",
+      "en": "Error",
+      "ko_observed": [
+        "오류"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 32
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Stale",
+      "ko_observed": [
+        "오래된 결과"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 33
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Unsupported",
+      "ko_observed": [
+        "미지원"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 33
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Unavailable",
+      "ko_observed": [
+        "조회 불가"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 34
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Cancelled",
+      "ko_observed": [
+        "취소됨"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 34
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "status",
+      "en": "Verification",
+      "ko_observed": [
+        "검증"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 79
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    },
+    {
+      "category": "label",
+      "en": "Permission",
+      "ko_observed": [
+        "권한"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 80
+        }
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "key_candidate": null
+    }
+  ],
+  "review_candidates": [
+    {
+      "text": "DD Viewer",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 140
+        }
+      ]
+    },
+    {
+      "text": "READY",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 445
+        },
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "text": "세션 등록 출처 {len(panel.rows)} · 검증 갱신 완료 {ready} · 선택 범위 {selected}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 447
+        }
+      ]
+    },
+    {
+      "text": "Session sources {len(panel.rows)} · verified refresh ready {ready} · selected {selected}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 448
+        }
+      ]
+    },
+    {
+      "text": "프로그램 {self.version} · 게임 버전 미확인\\n{source}\\n모드/Workspace 완료 집계 미확인",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 449
+        }
+      ]
+    },
+    {
+      "text": "Application {self.version} · Game version unknown\\n{source}\\nMod/Workspace completion counts unknown",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 450
+        }
+      ]
+    },
+    {
+      "text": "미해결 오류: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 474
+        }
+      ]
+    },
+    {
+      "text": "Unresolved: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/shell.py",
+          "line": 474
+        }
+      ]
+    },
+    {
+      "text": "All",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "text": "Menu",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "text": "Record",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "text": "English",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 80
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 80
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 81
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "text": "ALL",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 112
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "text": "경로 등록은 아래 별도 확인 절차로 처리돼. 설정 초기화로 원본/등록 정보를 삭제하지 않아.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 180
+        }
+      ]
+    },
+    {
+      "text": "Paths use separate confirmation below. Settings reset never removes originals or registrations.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 181
+        }
+      ]
+    },
+    {
+      "text": "UNAVAILABLE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 299
+        },
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "text": "{ref.data_id} | {ref.entity_type} | {ref.source.value} | {str(ref.source_id)[:8]} · {state}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+          "line": 303
+        }
+      ]
+    },
+    {
+      "text": "QUEUED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "text": "RUNNING",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "text": "CANCEL_REQUESTED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "SUCCEEDED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "PARTIAL",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 15
+        },
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "text": "FAILED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "text": "CANCELLED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 15
+        },
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "text": "LIST",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "text": "PREVIEW",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "text": "REGISTER",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "text": "REFRESH",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "text": "REMOVE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "text": "SEARCH",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "text": "VIEW_LIST",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "text": "DETAIL",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "text": "WORKSPACE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "text": "Information",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "text": "Errors",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "text": "Logs",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "text": "Tasks",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "text": "DD Viewer {self.shell.version}\\n게임 버전: 미확인\\n진단은 세션 메모리에만 보관. 파일 내보내기 및 영속 로그 미지원.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "text": "DD Viewer {self.shell.version}\\nGame version: unknown\\nDiagnostics are session-memory only. Persistent logs and file export unavailable.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "text": "{obj.code.value} | {self.message(obj.message_key)} | {self.t('반복','Count')} {obj.occurrences} | {str(obj.source_id)[:8] if obj.source_id else '—'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "text": "{obj.timestamp} | {obj.severity.value} | {self.op(obj.operation)} | {self.message(obj.message_key)}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 141
+        }
+      ]
+    },
+    {
+      "text": "{self.op(obj.operation)} | {self.t(*STATE_LABELS[obj.task.state.value])} | {str(obj.task.operation_id)[:8]}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "text": "INITIAL",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "text": "LOADING",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "text": "EMPTY",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "ERROR",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "text": "STALE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "text": "UNSUPPORTED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 18
+        },
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "text": "UNKNOWN",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "text": "READ ONLY",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "text": "EDITABLE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "text": "typed presentation required",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "text": "typed result status required",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "text": "NOT_FOUND",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "text": "ACCESS_DENIED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "text": "RESOURCE_MISSING",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "text": " · Result: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "text": " · Index revision: {presentation.index_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/state.py",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "text": "invalid option identity",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/dialogs.py",
+          "line": 36
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "menu": 62,
+    "label": 84,
+    "field": 4,
+    "hint": 17,
+    "status": 18,
+    "error": 13,
+    "action": 5
+  }
+}

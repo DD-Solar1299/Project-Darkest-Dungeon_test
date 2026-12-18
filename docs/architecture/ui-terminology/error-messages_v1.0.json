@@ -1,0 +1,1922 @@
+{
+  "version": "1.0",
+  "source_commit": "ca17c79939e55b1bae0e490392130c6ca37a6637",
+  "scope": "126 v0.1 message-key candidates, expanded dynamic record states, multiline/source update and diagnostics keys inspected in source. No full backend coverage claim.",
+  "excluded_prefix": "viewer.record_",
+  "rows": [
+    {
+      "key": "build.calculation_unverified",
+      "english": "Build calculations have not been verified.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 397,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,\"build.calculation_unverified\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.compare_context",
+      "english": "Invalid build comparison context.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 315,
+          "source": "except ValueError:return failure(ErrorCode.INVALID_INPUT,\"build.compare_context\",results[0].revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.compare_index_changed",
+      "english": "The data index changed during comparison. Reload both builds.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 313,
+          "source": "if results[0].revision!=results[1].revision:return failure(ErrorCode.STALE_REVISION,\"build.compare_index_changed\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.compare_request",
+      "english": "Invalid build comparison request.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 305,
+          "source": "if not isinstance(comparison,BuildComparisonRequest):return failure(ErrorCode.INVALID_INPUT,\"build.compare_request\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.component_outside_exact_class",
+      "english": "The selected component is outside the selected hero class.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 385,
+          "source": "return failure(ErrorCode.ACCESS_DENIED,\"build.component_outside_exact_class\",result.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.handoff_changed",
+      "english": "The build changed before it could be sent to the Viewer. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 329,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"build.handoff_changed\",result.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.handoff_context",
+      "english": "The build context is no longer current. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 323,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"build.handoff_context\",result.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.hero_identity_change",
+      "english": "Changing the hero identity requires a new build.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 53,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"build.hero_identity_change\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.invalid_draft",
+      "english": "Invalid build draft.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 41,
+          "source": "if not isinstance(draft,BuildDraft):return error(ErrorCode.INVALID_INPUT,\"build.invalid_draft\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.invalid_name",
+      "english": "Invalid build name.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 65,
+          "source": "except ValueError:return error(ErrorCode.INVALID_INPUT,\"build.invalid_name\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.invalid_selection",
+      "english": "Invalid build selection.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 380,
+          "source": "return failure(ErrorCode.INVALID_INPUT,\"build.invalid_selection\",result.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.library_confirmation",
+      "english": "Confirm the build library change before applying it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 23,
+          "source": "if confirmed is not True:return prior,error(ErrorCode.APPROVAL_REQUIRED,\"build.library_confirmation\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.library_limit_or_revision",
+      "english": "The build library limit or revision is invalid.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 45,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"build.library_limit_or_revision\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.library_not_applied",
+      "english": "The build library change was not applied.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 18,
+          "source": "except (ValueError,OSError):return error(ErrorCode.CONFLICT,\"build.library_not_applied\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.library_stale",
+      "english": "The build library has changed. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 25,
+          "source": "return prior,error(ErrorCode.STALE_REVISION,\"build.library_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.metadata_invalid",
+      "english": "Invalid user-provided hero metadata.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 31,
+          "source": "if not isinstance(value,UserHeroMetadata):return error(ErrorCode.INVALID_INPUT,\"build.metadata_invalid\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.metadata_limit",
+      "english": "The hero metadata limit has been reached.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 34,
+          "source": "if len(previous)>=1000:return error(ErrorCode.INVALID_INPUT,\"build.metadata_limit\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.modifier_unavailable",
+      "english": "The selected modifier is unavailable in this context.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 394,
+          "source": "except ValueError:return failure(ErrorCode.ACCESS_DENIED,'build.modifier_unavailable',result.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.record_stale",
+      "english": "The saved build is no longer current. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 51,
+          "source": "return error(ErrorCode.STALE_REVISION,\"build.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 63,
+          "source": "return error(ErrorCode.STALE_REVISION,\"build.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/build_library.py",
+          "line": 73,
+          "source": "return error(ErrorCode.STALE_REVISION,\"build.record_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.restore_index_changed",
+      "english": "The data index changed during restoration. Reload the build.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 342,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"build.restore_index_changed\",observed.revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 351,
+          "source": "if checked.revision!=revision:return failure(ErrorCode.STALE_REVISION,\"build.restore_index_changed\",checked.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "build.restore_requires_validation",
+      "english": "Restored build references require validation.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 355,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,\"build.restore_requires_validation\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "comic.confirmation_required",
+      "english": "Confirm the comic library change before applying it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 29,
+          "source": "if confirmed is not True:return prior,error(ErrorCode.APPROVAL_REQUIRED,\"comic.confirmation_required\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "comic.display_gate",
+      "english": "Comic display remains blocked until required verification is complete.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 25,
+          "source": "return Result(ResultStatus.PARTIAL,data,warnings=(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,\"comic.display_gate\"),),verification=Verification.UNVERIFIED)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "comic.hero_ref",
+      "english": "Invalid hero reference for the comic.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 16,
+          "source": "except ValueError:return error(ErrorCode.INVALID_INPUT,\"comic.hero_ref\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "comic.invalid_draft",
+      "english": "Invalid comic draft.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 43,
+          "source": "if not isinstance(draft,ComicDraft):return error(ErrorCode.INVALID_INPUT,\"comic.invalid_draft\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "comic.invalid_order",
+      "english": "Invalid comic page order.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 69,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"comic.invalid_order\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "comic.library_stale",
+      "english": "The comic library has changed. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 30,
+          "source": "if type(expected_revision) is not int or prior.revision!=expected_revision:return prior,error(ErrorCode.STALE_REVISION,\"comic.library_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "comic.limit_or_duplicate",
+      "english": "A comic library limit or duplicate entry prevents this change.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 35,
+          "source": "except (ValueError,TypeError):return error(ErrorCode.INVALID_INPUT,\"comic.limit_or_duplicate\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "comic.not_applied",
+      "english": "The comic library change was not applied.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 37,
+          "source": "except (ValueError,OSError):return error(ErrorCode.CONFLICT,\"comic.not_applied\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "comic.record_stale",
+      "english": "The comic record is no longer current. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 46,
+          "source": "if expected_comic_revision is not None:return error(ErrorCode.STALE_REVISION,\"comic.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 51,
+          "source": "return error(ErrorCode.STALE_REVISION,\"comic.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 66,
+          "source": "if record is None:return error(ErrorCode.STALE_REVISION,\"comic.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/comic_library.py",
+          "line": 77,
+          "source": "if record is None:return error(ErrorCode.STALE_REVISION,\"comic.record_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "diagnostics.invalid",
+      "english": "Invalid diagnostics request.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/diagnostics.py",
+          "line": 32,
+          "source": "return Result(ResultStatus.ERROR,errors=(ErrorInfo(ErrorCode.INVALID_INPUT,ErrorCategory.TASK,Severity.ERROR,\"diagnostics.invalid\"),))"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "favorites.kind",
+      "english": "Invalid favorite type.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 24,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"favorites.kind\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "favorites.not_applied",
+      "english": "The favorites change was not applied.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 48,
+          "source": "return error(ErrorCode.CONFLICT,\"favorites.not_applied\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "favorites.route",
+      "english": "This menu cannot be added to favorites.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 37,
+          "source": "return error(ErrorCode.UNSUPPORTED,\"favorites.route\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "favorites.stale",
+      "english": "Favorites have changed. Reload them.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 30,
+          "source": "return error(ErrorCode.STALE_REVISION,\"favorites.stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "favorites.target",
+      "english": "Invalid favorite target.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 32,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"favorites.target\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.candidate_coverage_unknown",
+      "english": "Hero candidate coverage is unknown.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 169,
+          "source": "warning=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.WARNING,\"hero.candidate_coverage_unknown\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.candidate_cursor_stale",
+      "english": "The hero candidate page is out of date. Reload the list.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 163,
+          "source": "error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.candidate_cursor_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.candidate_query_invalid",
+      "english": "Invalid hero candidate query.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 166,
+          "source": "error=ErrorInfo(ErrorCode.INVALID_INPUT,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.candidate_query_invalid\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.candidate_revision_changed",
+      "english": "Hero candidate data has changed. Reload the list.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 94,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.candidate_revision_changed\",result.revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 100,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.candidate_revision_changed\",result.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.class_binding_unavailable",
+      "english": "The exact hero class record is unavailable.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 154,
+          "source": "error=ErrorInfo(ErrorCode.NOT_FOUND,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.class_binding_unavailable\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.codex_content_stale",
+      "english": "Hero Codex content is out of date. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 295,
+          "source": "except ValueError:return failure(ErrorCode.STALE_REVISION,\"hero.codex_content_stale\",base.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.codex_mapping_unverified",
+      "english": "Hero Codex mappings have not been verified.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 299,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,\"hero.codex_mapping_unverified\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.codex_stale",
+      "english": "The Hero Codex is out of date. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 281,
+          "source": "if revision!=base.revision.index_revision:return failure(ErrorCode.STALE_REVISION,\"hero.codex_stale\",base.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.file_committed_preview_only",
+      "english": "Only the committed file snapshot is available for preview.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 424,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,\"hero.file_committed_preview_only\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.file_not_found",
+      "english": "The requested hero file was not found.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 228,
+          "source": "error = ErrorInfo(ErrorCode.NOT_FOUND, ErrorCategory.IDENTITY, Severity.ERROR, \"hero.file_not_found\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.file_outside_context",
+      "english": "The requested file is outside the selected hero context.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 411,
+          "source": "return failure(ErrorCode.ACCESS_DENIED,\"hero.file_outside_context\",rev)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.file_pair_invalid",
+      "english": "The hero definition and art file pair is invalid.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 233,
+          "source": "error = ErrorInfo(ErrorCode.INVALID_INPUT, ErrorCategory.IDENTITY, Severity.ERROR, \"hero.file_pair_invalid\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.file_record_invalid",
+      "english": "Invalid hero file record reference.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 408,
+          "source": "return failure(ErrorCode.INVALID_INPUT,\"hero.file_record_invalid\",rev)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.file_record_unavailable",
+      "english": "The hero file record is no longer available in the current context.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 404,
+          "source": "if base.status is not ResultStatus.OK:return failure(ErrorCode.STALE_REVISION,\"hero.file_record_unavailable\",base.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.file_snapshot_unavailable",
+      "english": "The requested hero file snapshot is unavailable.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 414,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.file_snapshot_unavailable\",rev)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.game_semantics_unverified",
+      "english": "Game behavior and calculations have not been verified.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 74,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IDENTITY,Severity.WARNING,\"hero.game_semantics_unverified\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 126,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IDENTITY,Severity.WARNING,\"hero.game_semantics_unverified\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.image_revision_changed",
+      "english": "Hero image data has changed. Reload the hero.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 151,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.image_revision_changed\",result.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.list_candidate_budget_exceeded",
+      "english": "The hero list candidate limit was exceeded.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 68,
+          "source": "return failure(ErrorCode.UNSUPPORTED,\"hero.list_candidate_budget_exceeded\",revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.list_coverage_unknown",
+      "english": "Hero list coverage is unknown.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 77,
+          "source": "warnings+=(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.LOC,Severity.WARNING,\"hero.list_coverage_unknown\"),)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.list_cursor_stale",
+      "english": "The hero list page is out of date. Reload the list.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 143,
+          "source": "error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.list_cursor_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.list_query_invalid",
+      "english": "Invalid hero list query.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 146,
+          "source": "error=ErrorInfo(ErrorCode.INVALID_INPUT,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.list_query_invalid\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 46,
+          "source": "return failure(ErrorCode.INVALID_INPUT,\"hero.list_query_invalid\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.list_revision_changed",
+      "english": "Hero list data has changed. Reload the list.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 62,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.list_revision_changed\",revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.list_stale",
+      "english": "The hero list is out of date. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 138,
+          "source": "error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,\"hero.list_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.localization_revision_changed",
+      "english": "Hero localization data has changed. Reload the hero.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 108,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.localization_revision_changed\",result.revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 117,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.localization_revision_changed\",result.revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.viewer_exact_class_required",
+      "english": "Select an exact hero class record to open the Viewer.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 169,
+          "source": "return failure(ErrorCode.INVALID_INPUT,\"hero.viewer_exact_class_required\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.viewer_stale",
+      "english": "The Hero Viewer data is out of date. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 177,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 181,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 188,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 206,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 212,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 218,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 225,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 241,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 250,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"hero.viewer_stale\",revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "hero.viewer_static_only",
+      "english": "Only the static Hero Viewer is available; game behavior is unverified.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 256,
+          "source": "warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,\"hero.viewer_static_only\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "history.clear_confirmation",
+      "english": "Confirm before clearing search history.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 90,
+          "source": "return error(ErrorCode.APPROVAL_REQUIRED,\"history.clear_confirmation\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "history.not_applied",
+      "english": "The search history change was not applied.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 81,
+          "source": "return error(ErrorCode.CONFLICT,\"history.not_applied\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "history.text",
+      "english": "Invalid search history text.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 70,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"history.text\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "index.coverage_unknown",
+      "english": "Data index coverage is unknown.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 94,
+          "source": "warning = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.WARNING, \"index.coverage_unknown\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "index.cursor_stale",
+      "english": "The index page is out of date. Refresh the query.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 88,
+          "source": "error = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.ERROR, \"index.cursor_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "index.file_not_found",
+      "english": "The indexed file was not found.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 103,
+          "source": "error = ErrorInfo(ErrorCode.NOT_FOUND, ErrorCategory.IDENTITY, Severity.ERROR, \"index.file_not_found\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "index.file_stale",
+      "english": "The indexed file is out of date.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 106,
+          "source": "warning = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.WARNING, \"index.file_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "index.query_unsupported",
+      "english": "The index query is invalid or unsupported.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 91,
+          "source": "error = ErrorInfo(ErrorCode.INVALID_INPUT, ErrorCategory.IDENTITY, Severity.ERROR, \"index.query_unsupported\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "index.resource_not_found",
+      "english": "The indexed resource was not found.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 121,
+          "source": "error = ErrorInfo(ErrorCode.NOT_FOUND, ErrorCategory.RESOURCE, Severity.ERROR, \"index.resource_not_found\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "pins.invalid",
+      "english": "Invalid pin request.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 62,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"pins.invalid\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "pins.not_applied",
+      "english": "The pin change was not applied.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 73,
+          "source": "return error(ErrorCode.CONFLICT,\"pins.not_applied\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "pins.stale",
+      "english": "Pinned data has changed. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 60,
+          "source": "return error(ErrorCode.STALE_REVISION,\"pins.stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "pins.view",
+      "english": "Invalid pin view.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/favorites.py",
+          "line": 78,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"pins.view\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "registered_relation.confirmation",
+      "english": "Confirm the registered relation change before applying it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 38,
+          "source": "if confirmed is not True:return prior,error(ErrorCode.APPROVAL_REQUIRED,\"registered_relation.confirmation\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "registered_relation.destination_recheck",
+      "english": "The registered relation destination requires rechecking.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 34,
+          "source": "warnings=(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RELATION,Severity.WARNING,\"registered_relation.destination_recheck\"),))"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "registered_relation.duplicate_or_limit",
+      "english": "A duplicate relation or relation limit prevents this change.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 45,
+          "source": "except (ValueError,TypeError):return error(ErrorCode.INVALID_INPUT,\"registered_relation.duplicate_or_limit\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "registered_relation.endpoint_change_requires_new",
+      "english": "Create a new relation to change its endpoints.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 64,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"registered_relation.endpoint_change_requires_new\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "registered_relation.hero_ref",
+      "english": "Invalid hero reference for the registered relation.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 19,
+          "source": "except ValueError:return error(ErrorCode.INVALID_INPUT,\"registered_relation.hero_ref\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 54,
+          "source": "except ValueError:return error(ErrorCode.INVALID_INPUT,\"registered_relation.hero_ref\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "registered_relation.library_stale",
+      "english": "The registered relation library has changed. Reload it.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 40,
+          "source": "return prior,error(ErrorCode.STALE_REVISION,\"registered_relation.library_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "registered_relation.not_applied",
+      "english": "The registered relation change was not applied.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 47,
+          "source": "except (ValueError,OSError):return error(ErrorCode.CONFLICT,\"registered_relation.not_applied\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "registered_relation.record_stale",
+      "english": "The registered relation record is no longer current.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 61,
+          "source": "if old is None:return error(ErrorCode.STALE_REVISION,\"registered_relation.record_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 79,
+          "source": "return error(ErrorCode.STALE_REVISION,\"registered_relation.record_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "registered_relation.revision",
+      "english": "Invalid registered relation revision.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 58,
+          "source": "if expected_relation_revision is not None:return error(ErrorCode.INVALID_INPUT,\"registered_relation.revision\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "registered_relation.selected_endpoint",
+      "english": "Invalid selected relation endpoint.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+          "line": 56,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"registered_relation.selected_endpoint\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "search.coverage_unknown",
+      "english": "Search coverage is unknown.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 263,
+          "source": "warning = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.WARNING, \"search.coverage_unknown\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "search.cursor_stale",
+      "english": "The search result page is out of date. Search again.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 257,
+          "source": "error = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.ERROR, \"search.cursor_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "search.query_unsupported",
+      "english": "The search query is invalid or unsupported.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 260,
+          "source": "error = ErrorInfo(ErrorCode.INVALID_INPUT, ErrorCategory.IDENTITY, Severity.ERROR, \"search.query_unsupported\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "search.source_unavailable",
+      "english": "One or more selected search sources are unavailable.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 180,
+          "source": "warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,\"search.source_unavailable\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 193,
+          "source": "warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,\"search.source_unavailable\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "session.access_denied",
+      "english": "Access to the requested session operation was denied.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 199,
+          "source": "return problem(ErrorCode.ACCESS_DENIED,\"session.access_denied\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "session.invalid_command",
+      "english": "Invalid session command.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 62,
+          "source": "return problem(ErrorCode.INVALID_INPUT,\"session.invalid_command\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "session.invalid_or_stale",
+      "english": "The session request is invalid or out of date.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 203,
+          "source": "return problem(ErrorCode.INVALID_INPUT,\"session.invalid_or_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "session.io_error",
+      "english": "An input/output error occurred during the session operation.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 201,
+          "source": "return problem(ErrorCode.IO_ERROR,\"session.io_error\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "session.unsupported",
+      "english": "This session operation is unsupported.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 70,
+          "source": "return problem(ErrorCode.UNSUPPORTED,'session.unsupported')"
+        },
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 77,
+          "source": "return problem(ErrorCode.UNSUPPORTED,'session.unsupported')"
+        },
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 204,
+          "source": "return problem(ErrorCode.UNSUPPORTED,\"session.unsupported\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "settings.invalid",
+      "english": "Invalid settings.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 40,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"settings.invalid\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "settings.not_applied",
+      "english": "The settings change was not applied.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 54,
+          "source": "return error(ErrorCode.CONFLICT,\"settings.not_applied\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "settings.patch",
+      "english": "Invalid settings change request.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 31,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"settings.patch\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "settings.reset_confirmation",
+      "english": "Confirm before resetting settings.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 59,
+          "source": "return error(ErrorCode.APPROVAL_REQUIRED,\"settings.reset_confirmation\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "settings.reset_unsupported",
+      "english": "This settings reset is unsupported.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 61,
+          "source": "return error(ErrorCode.UNSUPPORTED,\"settings.reset_unsupported\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "settings.section",
+      "english": "Invalid settings section.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 25,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"settings.section\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "settings.stale",
+      "english": "Settings have changed. Reload them before applying changes.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 33,
+          "source": "return error(ErrorCode.STALE_REVISION,\"settings.stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "settings.unsupported",
+      "english": "This setting is unsupported.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/settings.py",
+          "line": 36,
+          "source": "return error(ErrorCode.UNSUPPORTED,\"settings.unsupported\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "source.preview_stale",
+      "english": "The source preview is out of date. Preview the source again.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 95,
+          "source": "return problem(ErrorCode.STALE_REVISION,\"source.preview_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "source.protected_or_invalid_path",
+      "english": "The selected path is invalid or protected.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 86,
+          "source": "return problem(ErrorCode.INVALID_PATH,\"source.protected_or_invalid_path\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "source.refresh_cancelled",
+      "english": "Source refresh was cancelled.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 147,
+          "source": "return Result(ResultStatus.CANCELLED,SourceUpdate(self._rows(),message_key=\"source.refresh_cancelled\"))"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "source.refresh_committed",
+      "english": "Source refresh was committed.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/diagnostics.py",
+          "line": 116,
+          "source": "and isinstance(result.data,SourceUpdate) and result.data.message_key==\"source.refresh_committed\""
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "source.refresh_conflict",
+      "english": "Source refresh encountered a conflict.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 121,
+          "source": "return problem(ErrorCode.CONFLICT,\"source.refresh_conflict\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.exact_ref_required",
+      "english": "An exact record reference is required.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 276,
+          "source": "error=ErrorInfo(ErrorCode.INVALID_INPUT,ErrorCategory.IDENTITY,Severity.ERROR,\"viewer.exact_ref_required\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 59,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"viewer.exact_ref_required\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.index_stale",
+      "english": "The data index is out of date. Refresh the query.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 280,
+          "source": "error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,\"viewer.index_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 63,
+          "source": "return error(ErrorCode.STALE_REVISION,\"viewer.index_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 440,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"viewer.index_stale\",revision)"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 465,
+          "source": "return failure(ErrorCode.STALE_REVISION,\"viewer.index_stale\",revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.list_query",
+      "english": "Invalid Viewer list query.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 28,
+          "source": "return failure(ErrorCode.INVALID_INPUT,\"viewer.list_query\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.localization_binding_unknown",
+      "english": "The localization binding is unknown.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 470,
+          "source": "warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.LOC,Severity.WARNING,\"viewer.localization_binding_unknown\",record_ref=ref))"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.not_configured",
+      "english": "The Viewer is not configured.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/runtime/read_session.py",
+          "line": 151,
+          "source": "return problem(ErrorCode.UNSUPPORTED,\"viewer.not_configured\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.raw_encoding",
+      "english": "The raw file encoding is unsupported.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 455,
+          "source": "warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,\"viewer.raw_encoding\",file_ref=file_ref))"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.raw_preview_limited",
+      "english": "The raw data preview is limited.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 459,
+          "source": "warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,\"viewer.raw_preview_limited\",file_ref=file_ref))"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.raw_unavailable",
+      "english": "Raw data is unavailable.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 443,
+          "source": "warnings.append(ErrorInfo(ErrorCode.NOT_FOUND,ErrorCategory.IO,Severity.WARNING,\"viewer.raw_unavailable\",file_ref=file_ref))"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.relation_cursor_stale",
+      "english": "The relation page is out of date. Reload the relations.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 81,
+          "source": "return error(ErrorCode.STALE_REVISION,\"viewer.relation_cursor_stale\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 105,
+          "source": "return error(ErrorCode.STALE_REVISION,\"viewer.relation_cursor_stale\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.relation_preview_limited",
+      "english": "The relation preview is limited.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 468,
+          "source": "warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RELATION,Severity.WARNING,\"viewer.relation_preview_limited\",record_ref=ref))"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.relation_query",
+      "english": "Invalid relation query.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 72,
+          "source": "return error(ErrorCode.INVALID_INPUT,\"viewer.relation_query\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.relations_incomplete",
+      "english": "Relation results are incomplete or out of date.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 112,
+          "source": "warning=ErrorInfo(ErrorCode.STALE_REVISION if stale else ErrorCode.NOT_FOUND,ErrorCategory.RELATION,Severity.WARNING,\"viewer.relations_incomplete\",record_ref=ref)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.scope_denied",
+      "english": "The record is outside the permitted source scope.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 278,
+          "source": "error=ErrorInfo(ErrorCode.ACCESS_DENIED,ErrorCategory.AUTH,Severity.ERROR,\"viewer.scope_denied\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/relations.py",
+          "line": 61,
+          "source": "return error(ErrorCode.ACCESS_DENIED,\"viewer.scope_denied\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 31,
+          "source": "return failure(ErrorCode.ACCESS_DENIED,\"viewer.scope_denied\")"
+        },
+        {
+          "path": "src/dd_viewer/backend/services/common/viewer.py",
+          "line": 437,
+          "source": "return failure(ErrorCode.ACCESS_DENIED,\"viewer.scope_denied\",revision)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.snapshot_stale",
+      "english": "The record snapshot is out of date.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/index.py",
+          "line": 285,
+          "source": "warning=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.WARNING,\"viewer.snapshot_stale\",record_ref=ref)"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "worker.close_failed",
+      "english": "Worker cleanup failed.",
+      "source": [
+        {
+          "path": "src/dd_viewer/backend/services/common/diagnostics.py",
+          "line": 128,
+          "source": "error=ErrorInfo(ErrorCode.INTERNAL_ERROR,ErrorCategory.TASK,Severity.ERROR,\"worker.close_failed\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "worker.failed",
+      "english": "The worker failed to complete the task.",
+      "source": [
+        {
+          "path": "src/dd_viewer/frontend/app/task_bridge.py",
+          "line": 17,
+          "source": "def failed(key=\"worker.failed\"):"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "worker.start_failed",
+      "english": "The worker failed to start.",
+      "source": [
+        {
+          "path": "src/dd_viewer/frontend/app/task_bridge.py",
+          "line": 44,
+          "source": "result=session.execute(command,cancel.is_set) if session is not None else failed(\"worker.start_failed\")"
+        }
+      ],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": false
+    },
+    {
+      "key": "viewer.record_mismatch",
+      "english": "The selected record does not match the requested reference.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "viewer.record_stale_revision",
+      "english": "The selected record revision is out of date.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "viewer.record_missing",
+      "english": "The requested record was not found.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "viewer.record_unknown",
+      "english": "The requested record state could not be determined.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "index.resource_incomplete",
+      "english": "The indexed resource is incomplete or out of date.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "hero.projection_incomplete",
+      "english": "The hero projection is incomplete or out of date.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "source.list",
+      "english": "Registered sources loaded.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "source.registered",
+      "english": "Source registered for this session.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "source.already_registered",
+      "english": "The source is already registered.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "source.removed",
+      "english": "Source registration removed.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "source.removed_index_pending",
+      "english": "Source registration removed; index cleanup is pending.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "source.revalidate_failed",
+      "english": "Source revalidation failed.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "source.refresh_outcome_unknown",
+      "english": "The refresh outcome is unknown. Revalidate the source.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "source.refresh_not_published",
+      "english": "The refresh was not published. The last known good result was retained.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "diagnostics.redacted",
+      "english": "Sensitive details were redacted.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    },
+    {
+      "key": "diagnostics.resolved",
+      "english": "The issue was resolved by revalidation.",
+      "source": [],
+      "review": "CONTEXT_BASED_ENGLISH",
+      "additional": true
+    }
+  ],
+  "additional_keys": [
+    "viewer.record_mismatch",
+    "viewer.record_stale_revision",
+    "viewer.record_missing",
+    "viewer.record_unknown",
+    "index.resource_incomplete",
+    "hero.projection_incomplete",
+    "source.list",
+    "source.registered",
+    "source.already_registered",
+    "source.removed",
+    "source.removed_index_pending",
+    "source.revalidate_failed",
+    "source.refresh_outcome_unknown",
+    "source.refresh_not_published",
+    "diagnostics.redacted",
+    "diagnostics.resolved"
+  ],
+  "validation": {
+    "missing_original_keys": [],
+    "duplicate_keys": 0
+  }
+}

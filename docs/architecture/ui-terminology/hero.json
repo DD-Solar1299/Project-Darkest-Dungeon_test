@@ -1,0 +1,7375 @@
+{
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "source_commit": "ca17c79939e55b1bae0e490392130c6ca37a6637",
+  "scope": "hero screens and build library",
+  "method": "Static line candidates only; source f-string fragments and ambiguous literals preserved for review.",
+  "coverage": {
+    "expected": 12,
+    "files": [
+      "src/dd_viewer/frontend/app/build_library_panel.py",
+      "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "src/dd_viewer/frontend/app/hero_card.py",
+      "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "src/dd_viewer/frontend/app/hero_copy.py",
+      "src/dd_viewer/frontend/app/hero_file_copy.py",
+      "src/dd_viewer/frontend/app/hero_image_preview.py",
+      "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+      "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "src/dd_viewer/frontend/app/special_event_panel.py"
+    ],
+    "failed": []
+  },
+  "counts": {
+    "label": 94,
+    "field": 66,
+    "hint": 20,
+    "action": 47,
+    "status": 39,
+    "tab": 17,
+    "error": 4
+  },
+  "catalog": [
+    {
+      "category": "label",
+      "en": "Session only — restarting discards data; no disk writes",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Hero metadata — user values only",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Primary",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "PRIMARY",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Secondary",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "SECONDARY",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "User recommended ranks",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "User tags: one per line",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Save user roles / tags (session)",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Build name",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Save new",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Update selected",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Load / recheck",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Duplicate",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Delete",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Save checked partial copy",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select saved build",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{d.name} | {d.hero_ref.data_id} | {record.build_id} | r{record.revision} | {d.dependency_status}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "No current exact hero",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "\\nOriginal game tags: ",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": " | Analysis: ",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 143
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 713
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 766
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 789
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 808
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 814
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 824
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 829
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 832
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 396
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 519
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 603
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 611
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 643
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 681
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 156
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 303
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 364
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 386
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 419
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 67
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 67
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Saved user tags: ",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Session only | {record.storage_status} | {d.dependency_status}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 158
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": " — session only",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 192
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Base",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "BASE",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 56
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 535
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "User preview",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "USER_PREVIEW",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Save — BLOCKED_A06",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "SAVE",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Resolve unknown",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Resolve: ",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Virtual input only; no XP or automatic rank assignment",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Add selected skill",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Remove selected",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 75
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Additional skills",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Direct input mode (not calculated)",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Clear direct inputs / normal mode",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Stat / unit",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Base raw",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Selected equipment raw",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Normal calculated",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Direct input",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "min max",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "percentage points",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Stats / Resistances 8+8",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 110
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "DataID search — all registered source types",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Load candidates",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Next",
+      "ko_observed": [
+        "다음"
+      ],
+      "methods": [
+        "ui_sink_candidate",
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 120
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 262
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 211
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 48
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 179
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Select for preview",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Inspect exact candidate / relation",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Trinkets / Sets / Quirks / Effects",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Read exact tree / requirement",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 150
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Hover description",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 151
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Detailed description",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Pin description",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 154
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Upgrade / Buildings",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "No virtual mode selected",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 165
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 707
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Special mechanisms",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 170
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Roles / Tags / Session Builds",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Compare current definitions",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 179
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Exact same hero and current index only; unknown final values are not equal.",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 182
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 549
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Category",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Field / ref",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Left",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Right",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Difference",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Compare builds",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 189
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Pending verified rules or app Build persistence contract",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 196
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Send applied snapshot to Viewer",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 199
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "All sources",
+      "ko_observed": [
+        "전체 출처"
+      ],
+      "methods": [
+        "adjacent_ko_en",
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 257
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 34
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 45
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Load heroes",
+      "ko_observed": [
+        "영웅 목록",
+        "목록 조회"
+      ],
+      "methods": [
+        "adjacent_ko_en",
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 261
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 210
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 47
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 178
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Open selected",
+      "ko_observed": [
+        "선택 조회"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 263
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 212
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 180
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Preview selection",
+      "ko_observed": [
+        "가상 선택 적용"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 264
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Reset base",
+      "ko_observed": [
+        "기본값 복귀"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 265
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "UNKNOWN",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 308
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{ref.entity_type} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 467
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Base (current index)",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 535
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Current applied configuration",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 536
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "CURRENT",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 536
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{record.draft.name} | {record.build_id} | r{record.revision}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 540
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Checking current definitions for both selections",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 569
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Index {result.index_revision} | {changed} changed evidence/input rows | {unknown} unknown | Execution BLOCKED",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 587
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Load a current hero list or exact class first",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 596
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select hero",
+      "ko_observed": [
+        "영웅 선택"
+      ],
+      "methods": [
+        "ui_sink_candidate",
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 634
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 325
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{item.display_name or item.record_ref.data_id} | {item.record_ref.source_id}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 637
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select exact definition",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 646
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 650
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 658
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{option.ref.data_id} | {option.ref.record_id}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 710
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Unknown / not selected",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 727
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{opt.ref.data_id} | name suffix {opt.name_suffix if opt.name_suffix is not None else '?'}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 730
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{skill.kind} | {skill.data_id} | level {level.level}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 734
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Candidate or select related record",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 745
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 750
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 773
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 620
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select exact record",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 770
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Base stats",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 808
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Selected equipment",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 814
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Skill",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 824
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Effects",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 829
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Final / validation",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 832
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Hero Viewer",
+      "ko_observed": [
+        "영웅 뷰어"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Hero Build",
+      "ko_observed": [
+        "영웅 구성"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Hero Codex",
+      "ko_observed": [
+        "영웅 도감"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Hero Skins",
+      "ko_observed": [
+        "영웅 스킨"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Hero Settings",
+      "ko_observed": [
+        "영웅 설정"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Hero Card",
+      "ko_observed": [
+        "영웅 카드"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "READ ONLY · raw observations",
+      "ko_observed": [
+        "읽기 전용 · 원문 관측값"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Name highlight",
+      "ko_observed": [
+        "이름 강조"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Background",
+      "ko_observed": [
+        "배경"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Image",
+      "ko_observed": [
+        "이미지"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Path",
+      "ko_observed": [
+        "경로"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Placeholder · rendering blocked",
+      "ko_observed": [
+        "대체 이미지 · 렌더 차단"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Default background",
+      "ko_observed": [
+        "기본 배경"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Base stats ×8 · rank-zero raw equipment fields",
+      "ko_observed": [
+        "기본 능력치 8종 · 0단계 장비 원문"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Resistances ×8 · 4×2",
+      "ko_observed": [
+        "저항력 8종 · 4×2"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Unverified game icon · placeholder",
+      "ko_observed": [
+        "게임 아이콘 미검증 · 대체 아이콘"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Unknown",
+      "ko_observed": [
+        "미확인"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Effective SPD, ACC and virtue chance unverified. Resistance icons are placeholders.",
+      "ko_observed": [
+        "SPD·ACC·기상 확률은 실제 계산 미검증. 아이콘은 대체 표시."
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Static read-only viewer",
+      "ko_observed": [
+        "정적 읽기 전용 뷰어"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 159
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Unavailable: ",
+      "ko_observed": [
+        "미지원: "
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 159
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Static Hero Viewer / Build, common detail and isolated Workspace copy. Other destinations pending.",
+      "ko_observed": [
+        "영웅 뷰어·구성 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현."
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 169
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Unpin",
+      "ko_observed": [
+        "고정 해제"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 171
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 286
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Pin",
+      "ko_observed": [
+        "고정"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 171
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 286
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Common detail",
+      "ko_observed": [
+        "공통 상세 조회"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Workspace copy",
+      "ko_observed": [
+        "Workspace 복사"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 175
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Return to list",
+      "ko_observed": [
+        "목록으로"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 177
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Unbound class candidate · exact record unavailable",
+      "ko_observed": [
+        "미확인 클래스 후보 · 정확한 레코드 조회 불가"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 216
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Historical card · refresh required: ",
+      "ko_observed": [
+        "이전 카드 · 다시 조회 필요: "
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 240
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Checking exact RecordRef",
+      "ko_observed": [
+        "정확한 RecordRef 조회 중"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 257
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "READ ONLY · exact record checked · partial verification",
+      "ko_observed": [
+        "읽기 전용 · 정확한 레코드 확인 · 부분 검증"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 278
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Open Hero Settings — comic management",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Hero / Background",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Filter observed key or text",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Dialogue / journal evidence",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Shared mechanic evidence",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Inspect exact record",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 87
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Party / Town / Buildings",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Special events",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "All types",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 105
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 647
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Filter ID / summary",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Close detail",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 126
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Related content / More",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 134
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "List",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Graph",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Inspect exact related hero",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Registered relations",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 161
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Open Hero Settings — registered relations",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 165
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Coverage / limitations",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Hero name / ID",
+      "ko_observed": [
+        "영웅 이름 / ID"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 209
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 108
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 177
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "READ ONLY · candidates are not verified dialogue/story associations",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 292
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{entry.category} | {entry.data_id} | {entry.classification}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 379
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{report.coverage} | {self.related_list.count()} shown / {len(report.entries)} evidence entries | Name: Data ID fallback",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 382
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Loading exact record",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 403
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Registered relation lookup unavailable",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 446
+        }
+      ]
+    },
+    {
+      "category": "error",
+      "en": "Registered relation lookup failed",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 450
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Registered relation status: {result.data.status} | session only",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 454
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{entry.record.draft.name} | {entry.record.draft.kind.value} | {entry.other_endpoint.data_id} | {entry.other_endpoint.source_id}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 456
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Checking exact related hero",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 475
+        }
+      ]
+    },
+    {
+      "category": "error",
+      "en": "Exact destination unavailable",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 523
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 539
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{self.related_ref.entity_type} | {self.related_ref.data_id} | {self.related_ref.source_id} | {self.related_ref.record_id}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 535
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select exact hero",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 555
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 192
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 559
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 196
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{self.content_ref.data_id} | {self.content_ref.record_id}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 564
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "App comic lookup unavailable",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 580
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 585
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Background comic — {lookup.status} | staged candidates {len(lookup.candidates)} | images unavailable until provenance and format verification",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 589
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 607
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 296
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 357
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 357
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 357
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 357
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 362
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Text: {v.text_status} | truncated {v.truncated}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 607
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select exact content / relation",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 616
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{row.key} | {row.value.status.value} | {row.category}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 668
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Open exact hero",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Import / register",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Replace",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Move page up",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Move page down",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Delete staged copy",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Background comic",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Request rejected",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Select exact hero",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 198
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Comic lookup unavailable",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 213
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select staged candidate",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 220
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{claim_label(candidate.origin)} | {candidate.status} | {candidate.page_count} pages",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 223
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{self.hero_ref.data_id} | {self.hero_ref.source_id} | r{self.hero_ref.record_revision} | {self.lookup.status} | session only",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 227
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Page {i+1} | SHA-256 {digest}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 237
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{claim_label(record.origin)}\\n{record.status}\\nRecord: {record.comic_id} | r{record.revision}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 238
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Trusted ingestion and native format verification are not implemented",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 260
+        }
+      ]
+    },
+    {
+      "category": "error",
+      "en": "Reorder failed",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 272
+        }
+      ]
+    },
+    {
+      "category": "error",
+      "en": "Delete failed",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 281
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Selected related file",
+      "ko_observed": [
+        "선택한 관련 파일"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "SELECTED_FILE",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Related definition files",
+      "ko_observed": [
+        "관련 정의 파일"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "RELATED",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Whole registered mod",
+      "ko_observed": [
+        "전체 등록 모드"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "WHOLE_MOD",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Load scope",
+      "ko_observed": [
+        "범위 조회"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Preview / retry",
+      "ko_observed": [
+        "미리보기 / 재시도"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Approve and stage",
+      "ko_observed": [
+        "승인 및 메모리 복사"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Cancel preview",
+      "ko_observed": [
+        "미리보기 취소"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "View Workspace result",
+      "ko_observed": [
+        "Workspace 결과 보기"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Back to card",
+      "ko_observed": [
+        "카드로"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "New unregistered draft",
+      "ko_observed": [
+        "새 미등록 초안"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 140
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{draft.workspace_id} / generation {draft.generation}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Import registered file — isolated Workspace",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_file_copy.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "All",
+      "ko_observed": [
+        "전체"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Name",
+      "ko_observed": [
+        "이름"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Raw HP",
+      "ko_observed": [
+        "원문 HP"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Raw DMG mean",
+      "ko_observed": [
+        "원문 DMG 평균"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Raw PROT",
+      "ko_observed": [
+        "원문 PROT"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Raw DODGE",
+      "ko_observed": [
+        "원문 DODGE"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Raw CRIT",
+      "ko_observed": [
+        "원문 CRIT"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "SPD (unknown)",
+      "ko_observed": [
+        "SPD (미확인)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "ACC (unknown)",
+      "ko_observed": [
+        "ACC (미확인)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Virtue (unknown)",
+      "ko_observed": [
+        "기상 확률 (미확인)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Trinkets (unknown)",
+      "ko_observed": [
+        "장신구 (미확인)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Buffs (unknown)",
+      "ko_observed": [
+        "버프 (미확인)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Debuffs (unknown)",
+      "ko_observed": [
+        "디버프 (미확인)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Dialogues (unknown)",
+      "ko_observed": [
+        "대사 (미확인)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Skins (unknown)",
+      "ko_observed": [
+        "스킨 (미확인)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Grid",
+      "ko_observed": [
+        "그리드"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Horizontal",
+      "ko_observed": [
+        "횡스크롤"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "No reference language",
+      "ko_observed": [
+        "참조 언어 없음"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 96
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "koreana",
+      "ko_observed": [
+        "한국어"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 96
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Search hero name / ID",
+      "ko_observed": [
+        "영웅 이름 / ID 검색"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 103
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Load list",
+      "ko_observed": [
+        "목록 조회"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Next page",
+      "ko_observed": [
+        "다음 페이지"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Loading",
+      "ko_observed": [
+        "조회 중"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 250
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Refresh required / historical results",
+      "ko_observed": [
+        "조회 필요 / 이전 결과"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 251
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "No matching file candidates",
+      "ko_observed": [
+        "해당 파일 후보 없음"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 258
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 272
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 272
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": " | Standing: ",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 279
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": " | Placeholder / Spine blocked",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 279
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Static preview / BLOCKED_A03",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Roster portrait only",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Read committed file",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Import selected → Workspace",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Related",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "category": "tab",
+      "en": "Build preview",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Description",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Open resolved effect",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 130
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Extended mode (pending)",
+      "ko_observed": [
+        "확장 모드 (미지원)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 181
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "READ ONLY · basic static viewer · Spine/combat calculation unavailable",
+      "ko_observed": [
+        "읽기 전용 · 기본 정적 뷰어 · Spine/전투 계산 미지원"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 244
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{raw.file_ref.path} | committed snapshot | {raw.byte_count} bytes | {raw.parse_status}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 296
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": " | TRUNCATED",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 296
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 361
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Text unavailable; metadata only",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 296
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Effect · read-only",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 299
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{result.data.record.ref.data_id} | {result.data.record.ref.record_id}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 303
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{x.file_ref.path}\\n{x.text if x.text is not None else 'UNAVAILABLE'}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 303
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{item.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 331
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Basic",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 357
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Source",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 359
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{ref.source.value}\\n{ref.source_id}\\n{ref.record_id}\\nRecord revision: {ref.record_revision}\\nIndex revision: {self.expected[1]}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 359
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Raw",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 361
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "\\n\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 361
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{raw.file_ref.path} | {raw.parse_status} | {raw.byte_count} bytes",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 361
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "\\n{raw.text if raw.text is not None else 'UNAVAILABLE'}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 361
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Localization",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 362
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{loc.status.value} | {loc.language} | fallback {loc.fallback_step}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 362
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Original read only · Workspace overlay unavailable",
+      "ko_observed": [
+        "원본 조회 전용 · Workspace 변경값 연동 미지원"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 363
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "User Changes",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 363
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Related",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 364
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Same-context inventory (not dependency closure)\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 364
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "TRUNCATED\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 364
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select exact context file",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 366
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Skin / unknown",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 371
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{skin_id} | {image.status}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 375
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select skill",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 381
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select art action field",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 382
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{label} | {skill.data_id} | {skill.kind} | {skill.status}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 393
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{skill.data_id} | {skill.action.animation}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 395
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Roster only | {key or 'UNKNOWN'} | {asset.status if asset else 'UNKNOWN'} | default {images.default_skin_id if images else None}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 482
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select level",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 503
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{value.level if value.level is not None else '—'} | {value.level_status} | line {value.node.line}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 506
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "UNKNOWN",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 525
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{value.target.faction} / {value.target.selection} · static only",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 526
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "RAW_OBSERVED",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 526
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "UNKNOWN",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 526
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Effect references",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 536
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{edge.target_data_id} | {edge.resolution.value}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 540
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Inspect exact related record",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Close exact detail",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Special events | ",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": " | authored declarations only; runtime unverified",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Special event lookup unavailable",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select exact related record",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Event definition | ",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{edge.target_type} | {edge.target_data_id} | {edge.resolution.value}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 83
+        }
+      ]
+    }
+  ],
+  "review_candidates": [
+    {
+      "text": "User-provided initial recommendation (not official): ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "text": "NO BOUND ROW",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "text": "PRIMARY",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 140
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 202
+        }
+      ]
+    },
+    {
+      "text": "SECONDARY",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 140
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 203
+        }
+      ]
+    },
+    {
+      "text": "Build {record.build_id} | revision {record.revision} | input generation {d.selection.generation}\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 159
+        }
+      ]
+    },
+    {
+      "text": "Observed index revision {d.observed_index_revision} (must recheck)\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "text": "Virtual Resolve {d.selection.resolve_level} | direct {d.selection.direct_mode}\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "text": "{r.entity_type} | {r.data_id} | {r.source_id} | {r.record_id} | r{r.record_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "text": "UNRESOLVED {i.ref.data_id}: {i.reason}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 163
+        }
+      ]
+    },
+    {
+      "text": "\\nExecution BLOCKED; no calculated values stored.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 164
+        }
+      ]
+    },
+    {
+      "text": "Metadata saved",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 208
+        }
+      ]
+    },
+    {
+      "text": "Update saved build",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 218
+        }
+      ]
+    },
+    {
+      "text": "Replace this session build?",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 218
+        }
+      ]
+    },
+    {
+      "text": "Build stored (partial / recheck required)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 221
+        }
+      ]
+    },
+    {
+      "text": "\\nCurrent check r",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 230
+        }
+      ]
+    },
+    {
+      "text": "UNRESOLVED — all saved refs retained",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 231
+        }
+      ]
+    },
+    {
+      "text": "Exact refs observed; game rules still unverified",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 231
+        }
+      ]
+    },
+    {
+      "text": "{issue.ref.entity_type} | {issue.ref.data_id} | {issue.ref.record_id}: {issue.reason}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 232
+        }
+      ]
+    },
+    {
+      "text": "Partial copy stored, unresolved refs retained",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 241
+        }
+      ]
+    },
+    {
+      "text": "Independent copy stored",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 247
+        }
+      ]
+    },
+    {
+      "text": "Delete session build",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 252
+        }
+      ]
+    },
+    {
+      "text": "Delete this app-only session build?",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 252
+        }
+      ]
+    },
+    {
+      "text": "Session build removed",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 254
+        }
+      ]
+    },
+    {
+      "text": "Base stats",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "text": "Selected equipment",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "text": "Skill",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "text": "Effects",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "text": "Final / validation",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "text": "UNKNOWN",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 101
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 101
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 586
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 799
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 41
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 278
+        }
+      ]
+    },
+    {
+      "text": "Share file — BLOCKED_A01",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "text": "Esc",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 238
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 154
+        }
+      ]
+    },
+    {
+      "text": "Language changed; reload exact class",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 253
+        }
+      ]
+    },
+    {
+      "text": "Source changed; reload exact class",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 282
+        }
+      ]
+    },
+    {
+      "text": "USER_PREVIEW",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 324
+        }
+      ]
+    },
+    {
+      "text": "원본 읽기 전용 · 가상 선택 미리보기 · 실제 계산/디스크 저장/Save 차단",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 360
+        }
+      ]
+    },
+    {
+      "text": "READ ONLY original · virtual preview · calculation/disk save blocked",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 361
+        }
+      ]
+    },
+    {
+      "text": " | unapplied selection",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 362
+        }
+      ]
+    },
+    {
+      "text": "request rejected",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 368
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 252
+        }
+      ]
+    },
+    {
+      "text": "Loading different exact class",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 388
+        }
+      ]
+    },
+    {
+      "text": "Loading exact Build snapshot",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 390
+        }
+      ]
+    },
+    {
+      "text": "One selected level per skill identity",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 495
+        }
+      ]
+    },
+    {
+      "text": "BASE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 531
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 556
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 557
+        }
+      ]
+    },
+    {
+      "text": "CURRENT",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 531
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 557
+        }
+      ]
+    },
+    {
+      "text": "exact comparison choice required",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 559
+        }
+      ]
+    },
+    {
+      "text": "CHANGED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 585
+        }
+      ]
+    },
+    {
+      "text": "Other task completed; reload",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 614
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 486
+        }
+      ]
+    },
+    {
+      "text": "Selection no longer current",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 619
+        }
+      ]
+    },
+    {
+      "text": "Index changed; reload exact class",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 631
+        }
+      ]
+    },
+    {
+      "text": "Candidates: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 639
+        }
+      ]
+    },
+    {
+      "text": "Modifier page no longer current",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 642
+        }
+      ]
+    },
+    {
+      "text": "Modifier page: {len(self.mod_page.items)} / {self.mod_page.total if self.mod_page.total is not None else '?'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 651
+        }
+      ]
+    },
+    {
+      "text": "Modifier detail no longer current",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 655
+        }
+      ]
+    },
+    {
+      "text": "{raw.file_ref.path}\\n{raw.text if raw.text is not None else 'UNAVAILABLE'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 659
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 505
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 520
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 536
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 565
+        }
+      ]
+    },
+    {
+      "text": "Mismatched comparison",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 665
+        }
+      ]
+    },
+    {
+      "text": "Mismatched saved build response",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 673
+        }
+      ]
+    },
+    {
+      "text": "Mismatched restored build snapshot",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 679
+        }
+      ]
+    },
+    {
+      "text": "Restored session build — rules remain unverified",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 685
+        }
+      ]
+    },
+    {
+      "text": "Saved build unresolved; original saved inputs retained",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 688
+        }
+      ]
+    },
+    {
+      "text": "Mismatched build snapshot",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 693
+        }
+      ]
+    },
+    {
+      "text": "OK",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 698
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 355
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 392
+        }
+      ]
+    },
+    {
+      "text": "{v.mode} | {name} | {ref.data_id} | {ref.source_id} | index {revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 699
+        }
+      ]
+    },
+    {
+      "text": "Unexpected response",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 701
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 572
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 202
+        }
+      ]
+    },
+    {
+      "text": "NOT_OBSERVED_IN_SUPPORTED_FIELDS",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 714
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 612
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 622
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 387
+        }
+      ]
+    },
+    {
+      "text": "Virtual selections only — actual active effects UNKNOWN",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 747
+        }
+      ]
+    },
+    {
+      "text": "  {edge.target_type} | {edge.target_data_id} | {edge.resolution.value} | {edge.evidence.file_ref.path}:{edge.evidence.span}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 754
+        }
+      ]
+    },
+    {
+      "text": "{obs.ref.entity_type} | {obs.ref.data_id} | {obs.ref.source_id} | {obs.ref.record_id}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 757
+        }
+      ]
+    },
+    {
+      "text": "{obs.status} | {obs.file_ref.path}:{obs.span} | {obs.relation_coverage}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 758
+        }
+      ]
+    },
+    {
+      "text": "Set {observed.data_id} | {observed.source_id} | {observed.status} | {len(observed.members)} selected refs",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 763
+        }
+      ]
+    },
+    {
+      "text": "Virtual Resolve level: {v.selection.resolve_level if v.selection.resolve_level is not None else 'UNKNOWN'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 774
+        }
+      ]
+    },
+    {
+      "text": "Authored conditions only — not unlock eligibility, effective cost or purchased rank",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 775
+        }
+      ]
+    },
+    {
+      "text": "{obs.component.data_id} | {obs.component.record_id} | {obs.info_ref.path}:{obs.line} | code {obs.code!r}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 777
+        }
+      ]
+    },
+    {
+      "text": "{obs.tree_id} | {obs.status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 778
+        }
+      ]
+    },
+    {
+      "text": "  {req.ref.data_id} | authored gold {req.gold if req.gold is not None else 'UNKNOWN'} | prerequisite Resolve {req.minimum_resolve if req.minimum_resolve is not None else 'UNKNOWN'} | {req.level_status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 781
+        }
+      ]
+    },
+    {
+      "text": "  {req.file_ref.path}:{req.span} | {req.ref.record_id}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 782
+        }
+      ]
+    },
+    {
+      "text": "  {key}: {value!r}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 783
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 631
+        }
+      ]
+    },
+    {
+      "text": "{building.role} | {building.status} | cost/recovery/unlock UNKNOWN | {building.evidence_url}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 786
+        }
+      ]
+    },
+    {
+      "text": "{label}: {' / '.join(vals) if vals else '—'} [{status}]",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 797
+        }
+      ]
+    },
+    {
+      "text": "{x.ref.data_id} .{x.observation.name}: {' / '.join(t.raw for field in x.observation.fields for t in field.values) or '—'} [{x.observation.status}]",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 798
+        }
+      ]
+    },
+    {
+      "text": "UNKNOWN / ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 799
+        }
+      ]
+    },
+    {
+      "text": "Rank-zero source observations (not final stats)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 806
+        }
+      ]
+    },
+    {
+      "text": "{label}: {' / '.join(vals) or 'UNKNOWN'} | {field} | {unit} | {status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 807
+        }
+      ]
+    },
+    {
+      "text": "Selected raw equipment; not applied to final values",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 809
+        }
+      ]
+    },
+    {
+      "text": "{opt.ref.data_id} | {opt.ref.record_id} | {opt.file_ref.path}:{opt.line}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 812
+        }
+      ]
+    },
+    {
+      "text": ".{value.name}: {' / '.join(t.raw for field in value.fields for t in field.values) or '—'} | {value.status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 813
+        }
+      ]
+    },
+    {
+      "text": "Selected skill references, not a validated equipped loadout; conditions are raw evidence",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 815
+        }
+      ]
+    },
+    {
+      "text": "{skill.data_id} | level {level.level} | {level.record_ref.record_id}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 819
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 412
+        }
+      ]
+    },
+    {
+      "text": "Launch",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 820
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 108
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 413
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 519
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 559
+        }
+      ]
+    },
+    {
+      "text": "Target",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 820
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 108
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 413
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 519
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 559
+        }
+      ]
+    },
+    {
+      "text": "{key}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 821
+        }
+      ]
+    },
+    {
+      "text": ".{field.name} {' '.join(t.raw for t in field.values)} | {level.info_ref.path}:{field.line}:{field.column}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 822
+        }
+      ]
+    },
+    {
+      "text": "{e.edge.target_data_id}: {e.edge.resolution.value}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 823
+        }
+      ]
+    },
+    {
+      "text": "Active effects: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 825
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 417
+        }
+      ]
+    },
+    {
+      "text": "Potential references: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 825
+        }
+      ]
+    },
+    {
+      "text": "{item.skill_ref.data_id} | {item.skill_ref.record_id} → {edge.target_data_id} | {edge.resolution.value} | {item.application_status} | {edge.evidence.file_ref.path}:{edge.evidence.span}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 828
+        }
+      ]
+    },
+    {
+      "text": "Final stats: UNKNOWN",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 830
+        }
+      ]
+    },
+    {
+      "text": "Execution: BLOCKED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 830
+        }
+      ]
+    },
+    {
+      "text": "Calculation mode: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 830
+        }
+      ]
+    },
+    {
+      "text": "DIRECT_INPUT",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 830
+        }
+      ]
+    },
+    {
+      "text": "NORMAL",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 830
+        }
+      ]
+    },
+    {
+      "text": "{stat.name}: normal UNKNOWN | direct {' / '.join(stat.direct_values) if stat.direct_values is not None else '—'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 831
+        }
+      ]
+    },
+    {
+      "text": "Max HP",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "text": "DMG",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "text": "Protection",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "text": "DODGE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "text": "SPD",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 13
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 37
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "text": "ACC",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 13
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 37
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "text": "CRIT",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "text": "Virtue Chance",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 13
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "text": "Stun",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "Debuff",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "Move",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "Blight",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "Disease",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "Bleed",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "Deathblow",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "Trap",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "SPD weapon",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "text": "SPD armour",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "text": "ACC weapon modifier",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "text": "{row[1]}: {' / '.join(row[2]) or '—'} [{row[3]}; {row[4]}]",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "text": "RAW_OBSERVED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 40
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 521
+        }
+      ]
+    },
+    {
+      "text": "\\nSHA-256: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "text": "Source revision: {c.source_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "text": "Index revision: {context.index_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 110
+        }
+      ]
+    },
+    {
+      "text": "Localization: {item.localization_status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 110
+        }
+      ]
+    },
+    {
+      "text": "DataID: {item.record_ref.data_id}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "text": "RecordID: {item.record_ref.record_id}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "text": "Record revision: {item.record_ref.record_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "text": "id_index: {item.id_index}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "text": "Language: {item.localized.language} / fallback: {item.localized.fallback_step}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "text": "Standing: {assets.standing.status} · {assets.render_status} | Guild: {assets.guild_header.status} | Roster: {len(assets.roster)} (metadata / Dropdown only)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "text": "hero_{kind}_{i}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "text": "hero_{kind}_value_{i}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 141
+        }
+      ]
+    },
+    {
+      "text": "All",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "Combat candidate",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "COMBAT_KEY_CANDIDATE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "Camping candidate",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "CAMPING_KEY_CANDIDATE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "Mode bark ID",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "MODE_BARK_ID",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "Unclassified bark",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "BARK_UNCLASSIFIED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "Journal candidate",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "JOURNAL_KEY_CANDIDATE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "Unclassified",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "UNCLASSIFIED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "All declarations",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "text": "Exclusive declaration",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "text": "EXCLUSIVE_DECLARATION",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "text": "Related declaration",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "text": "RELATED_DECLARATION",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "text": "Unresolved reference",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "text": "UNRESOLVED_REFERENCE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "text": "Reload required",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 231
+        }
+      ]
+    },
+    {
+      "text": "EXACT_SELECTED_REVISION",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 281
+        }
+      ]
+    },
+    {
+      "text": "Request rejected",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 298
+        }
+      ]
+    },
+    {
+      "text": "Loading exact hero",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 318
+        }
+      ]
+    },
+    {
+      "text": "Checking exact event destination",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 353
+        }
+      ]
+    },
+    {
+      "text": "Exact detail request rejected",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 358
+        }
+      ]
+    },
+    {
+      "text": "{entry.category} | {entry.data_id}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 390
+        }
+      ]
+    },
+    {
+      "text": "Native localized name / description: UNVERIFIED_MAPPING",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 391
+        }
+      ]
+    },
+    {
+      "text": "Path: {ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 392
+        }
+      ]
+    },
+    {
+      "text": "{evidence.evidence_type.value} | {evidence.verification.value} | {evidence.file_ref.path}:{evidence.span} | SHA-256 {evidence.file_ref.fingerprint.digest if evidence.file_ref.fingerprint else 'UNKNOWN'} | {evidence.raw_value!r}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 394
+        }
+      ]
+    },
+    {
+      "text": "Exact destination unavailable",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 395
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 508
+        }
+      ]
+    },
+    {
+      "text": "Relation changed; reselect",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 471
+        }
+      ]
+    },
+    {
+      "text": "Special event request cancelled or stale; reload",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 493
+        }
+      ]
+    },
+    {
+      "text": "Special event index revision changed; reload",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 496
+        }
+      ]
+    },
+    {
+      "text": "{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 504
+        }
+      ]
+    },
+    {
+      "text": "Exact event destination (read-only)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 506
+        }
+      ]
+    },
+    {
+      "text": "Event detail unavailable; selection retained",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 509
+        }
+      ]
+    },
+    {
+      "text": "Exact related hero (read-only)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 521
+        }
+      ]
+    },
+    {
+      "text": "Registered relation destination unavailable; selection retained",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 524
+        }
+      ]
+    },
+    {
+      "text": "Exact committed content (read-only)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 537
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 566
+        }
+      ]
+    },
+    {
+      "text": "Related detail unavailable; selection retained",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 540
+        }
+      ]
+    },
+    {
+      "text": " | reload required",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 544
+        }
+      ]
+    },
+    {
+      "text": "Cancelled / stale",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 548
+        }
+      ]
+    },
+    {
+      "text": "Select hero",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 562
+        }
+      ]
+    },
+    {
+      "text": "Static evidence only",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 570
+        }
+      ]
+    },
+    {
+      "text": "Class ID: {ref.data_id}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 595
+        }
+      ]
+    },
+    {
+      "text": "Source: {ref.source.value} | {ref.source_id}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 595
+        }
+      ]
+    },
+    {
+      "text": "Record: {ref.record_id} | r{ref.record_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 595
+        }
+      ]
+    },
+    {
+      "text": "Index revision: {v.index_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 596
+        }
+      ]
+    },
+    {
+      "text": "Class localization: {loc.status.value} | {loc.language}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 596
+        }
+      ]
+    },
+    {
+      "text": "{e.text} | {e.file_ref.path}:{e.span}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 597
+        }
+      ]
+    },
+    {
+      "text": "User-registered class: {ko} / {en}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 600
+        }
+      ]
+    },
+    {
+      "text": "User-registered default name: {name_ko} / {name_en} (not a game/Save name)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 600
+        }
+      ]
+    },
+    {
+      "text": "User-registered default name: UNBOUND",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 601
+        }
+      ]
+    },
+    {
+      "text": "Background: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 602
+        }
+      ]
+    },
+    {
+      "text": "Journal: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 602
+        }
+      ]
+    },
+    {
+      "text": "No generated lore or default hero relationship.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 602
+        }
+      ]
+    },
+    {
+      "text": "Dialogue categories: KEY_CANDIDATES_ONLY | Runtime trigger: UNVERIFIED_MAPPING",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 608
+        }
+      ]
+    },
+    {
+      "text": "Party: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 608
+        }
+      ]
+    },
+    {
+      "text": "Town event: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 608
+        }
+      ]
+    },
+    {
+      "text": "Special event: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 609
+        }
+      ]
+    },
+    {
+      "text": "Related content: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 609
+        }
+      ]
+    },
+    {
+      "text": "Native comic mapping: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 609
+        }
+      ]
+    },
+    {
+      "text": "Native relationship mapping: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 610
+        }
+      ]
+    },
+    {
+      "text": "Unavailable is not proof of absence; editing belongs to Hero Settings.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 610
+        }
+      ]
+    },
+    {
+      "text": "Party definitions",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 621
+        }
+      ]
+    },
+    {
+      "text": "Town recruitment declarations",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 621
+        }
+      ]
+    },
+    {
+      "text": "{heading} | {state}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 623
+        }
+      ]
+    },
+    {
+      "text": "{row.ref.data_id} | {row.ref.source_id} | {row.ref.record_id} | r{row.ref.record_revision} | localized name UNVERIFIED_MAPPING",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 626
+        }
+      ]
+    },
+    {
+      "text": "{row.file_ref.path}:{row.span} | SHA-256 {row.file_ref.fingerprint.digest}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 627
+        }
+      ]
+    },
+    {
+      "text": "Authored member order (rank mapping unverified): ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 628
+        }
+      ]
+    },
+    {
+      "text": "{kind} | {member} | raw number {number!r} | {span}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 630
+        }
+      ]
+    },
+    {
+      "text": "  {edge.target_data_id} | {edge.resolution.value} | {edge.evidence.span} | {item.other_ref.record_id if item.other_ref else 'UNRESOLVED'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 635
+        }
+      ]
+    },
+    {
+      "text": "Related building reference roles (same Build observations; not eligibility)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 636
+        }
+      ]
+    },
+    {
+      "text": "{building.role} | {building.status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 638
+        }
+      ]
+    },
+    {
+      "text": "  {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 639
+        }
+      ]
+    },
+    {
+      "text": "Special events are shown in their separate read-only tab; no inferred runtime events.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 641
+        }
+      ]
+    },
+    {
+      "text": "Related native mappings unverified: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 651
+        }
+      ]
+    },
+    {
+      "text": "Related limits: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 652
+        }
+      ]
+    },
+    {
+      "text": "{row.value.status.value} | language {row.value.language} | fallback {row.value.fallback_step}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 676
+        }
+      ]
+    },
+    {
+      "text": "Declared .{claim.field} {claim.raw} | {claim.origin_ref.record_id} | {claim.file_ref.path}:{claim.line} | SHA-256 {claim.file_ref.fingerprint.digest}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 678
+        }
+      ]
+    },
+    {
+      "text": "{entry.file_ref.path}:{entry.span} | occurrence {entry.occurrence} | SHA-256 {entry.fingerprint.digest}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+          "line": 680
+        }
+      ]
+    },
+    {
+      "text": "Session comic",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "text": "PUBLISHER_OFFICIAL",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "text": "Publisher-origin claim (unverified)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "text": "HERO_MOD_INCLUDED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "text": "Hero-mod included claim (unverified)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "text": "Unsupported claim",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "text": "영웅 설정 — 배경 만화 및 사용자 등록 관계 (세션 한정). 공식 배포 또는 해당 영웅 모드 포함만 허용. 독립 만화 모드와 팬 만화 제외. 파일 가져오기·표시·영구 저장은 검증 전 차단.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "text": "Hero Settings — background comic and registered relations (session only). Publisher or selected hero mod only. Standalone/fan comics excluded. Import, display and persistence gated.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "text": "Select a current exact hero",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "text": "Other task completed — reload exact hero",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "text": "Index revision changed — reload exact hero",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 182
+        }
+      ]
+    },
+    {
+      "text": "Cancelled / unavailable",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 187
+        }
+      ]
+    },
+    {
+      "text": "Publisher citation (not verification): ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 239
+        }
+      ]
+    },
+    {
+      "text": "No image preview until provenance and decoder gates pass. No persistent copy.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 240
+        }
+      ]
+    },
+    {
+      "text": "PROVENANCE_AND_FORMAT_UNVERIFIED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 252
+        }
+      ]
+    },
+    {
+      "text": "Reorder the staged session copy?",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 268
+        }
+      ]
+    },
+    {
+      "text": "Delete the staged app session copy? Original files are not changed.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+          "line": 277
+        }
+      ]
+    },
+    {
+      "text": "STAGED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 127
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 153
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 163
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 167
+        }
+      ]
+    },
+    {
+      "text": "PARTIAL",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 127
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 153
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 163
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 167
+        }
+      ]
+    },
+    {
+      "text": "격리 메모리 초안 전용 · 실제 저장/Export 차단 · 기본 충돌 Skip",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 134
+        }
+      ]
+    },
+    {
+      "text": "Volatile draft only · save/export blocked · conflicts skipped by default",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "text": "Source: {v.hero_ref.source_id} | {v.hero_scope}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "text": "{s.path} | {s.size} bytes | SHA-256 {s.fingerprint.digest}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "text": "Preview target: {v.preview_target_id} / generation {v.preview_target_generation}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "text": "{r.status} | {r.path} | {r.reason}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "text": "Hero Settings unavailable; result retained. Workspace draft list is available.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 154
+        }
+      ]
+    },
+    {
+      "text": "Workspace {t.workspace_id} | {t.path} | {t.reason}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "text": "READY",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_copy.py",
+          "line": 164
+        }
+      ]
+    },
+    {
+      "text": "PNG_READY",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_image_preview.py",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "text": "background: palette(alternate-base);",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_image_preview.py",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "text": "Data ID",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 87
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "text": "English",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 96
+        }
+      ]
+    },
+    {
+      "text": "읽기 전용 · 클래스 정의/미확인 후보 · 원문 스탯 · 게임 계산/Spine 미검증",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 248
+        }
+      ]
+    },
+    {
+      "text": "READ ONLY · class definitions/unbound candidates · raw stats · game calculations/Spine unverified",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 249
+        }
+      ]
+    },
+    {
+      "text": " | {len(self.page.items)} / ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 253
+        }
+      ]
+    },
+    {
+      "text": " | rev {self.page.index_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+          "line": 254
+        }
+      ]
+    },
+    {
+      "text": "ANALYSIS_UNAVAILABLE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "text": "Discovery: {report.discovery_status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "text": "Virtual mode: {report.selected_mode.data_id if report.selected_mode else 'NOT_SELECTED'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "text": "Actual state: {report.actual_state_status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "text": "Application: {report.state_application_status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "text": "Resource / stage: {report.resource_stage_status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "text": "No verified game transitions, final-stat calculation or combat availability.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "text": "{row.kind} | {row.status} | {row.file_ref.path}:{row.node.line} | {row.ref.record_id if row.ref else 'raw node only'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "text": "  .{field.name} {' '.join(t.raw for t in field.values)} | line {field.line}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 12
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "text": "Mode {option.ref.data_id} | authored raid default {option.authored_raid_default} | {option.ref.record_id}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "text": "{row.skill_id} | level {row.level} | {row.status} | {row.file_ref.path}:{row.line} | {row.ref.record_id if row.ref else 'UNBOUND'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "text": "Basic",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 71
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 399
+        }
+      ]
+    },
+    {
+      "text": "Source",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "text": "Raw",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "text": "Localization",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "text": "User Changes",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "text": "Related",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 71
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 78
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "text": "selection unavailable",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 314
+        }
+      ]
+    },
+    {
+      "text": "Candidates: {len(self.page.items)} / {self.page.total if self.page.total is not None else '?'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 334
+        }
+      ]
+    },
+    {
+      "text": "PARTIAL / exact source snapshot",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 338
+        }
+      ]
+    },
+    {
+      "text": "unexpected response",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 341
+        }
+      ]
+    },
+    {
+      "text": "{node.name} @ line {node.line}\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 348
+        }
+      ]
+    },
+    {
+      "text": "  .{f.name} {' '.join(t.raw for t in f.values)} [line {f.line}]",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 348
+        }
+      ]
+    },
+    {
+      "text": "{label}: {' / '.join(values) or '—'} [{field}; {unit}; {status}]",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 358
+        }
+      ]
+    },
+    {
+      "text": "{f.file_type.value} | {f.read_status.value} | {f.path} | {f.fingerprint.digest if f.fingerprint else '?'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 365
+        }
+      ]
+    },
+    {
+      "text": "\\n\\nEquipment raw fields:\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 399
+        }
+      ]
+    },
+    {
+      "text": "Virtual Build | {build.hero_ref.data_id} | index {build.index_revision} | input generation {build.selection.generation}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 404
+        }
+      ]
+    },
+    {
+      "text": "Mode {build.mode} | direct mode {build.selection.direct_mode} | Resolve {build.selection.resolve_level}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 405
+        }
+      ]
+    },
+    {
+      "text": "Final calculation UNKNOWN; execution BLOCKED; no writeback",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 406
+        }
+      ]
+    },
+    {
+      "text": "{stat.name}: normal UNKNOWN | direct {' / '.join(stat.direct_values) if stat.direct_values is not None else 'NOT_ENTERED'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 408
+        }
+      ]
+    },
+    {
+      "text": "  {key}: {obs.ranks} | {obs.faction} | {obs.selection} | {obs.status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 414
+        }
+      ]
+    },
+    {
+      "text": "{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 416
+        }
+      ]
+    },
+    {
+      "text": "DOCUMENTED_STATIC",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 521
+        }
+      ]
+    },
+    {
+      "text": "font-weight:bold; border:2px solid palette(highlight);",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 524
+        }
+      ]
+    },
+    {
+      "text": "border:1px solid palette(mid);",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 524
+        }
+      ]
+    },
+    {
+      "text": "Static documented syntax only; no combat availability or calculated effect.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 544
+        }
+      ]
+    },
+    {
+      "text": "{skill.kind}: {skill.data_id} | {skill.status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 546
+        }
+      ]
+    },
+    {
+      "text": "Name XML candidate: {skill.localization_key} | {loc.status.value} | {loc.language} | fallback {loc.fallback_step}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 549
+        }
+      ]
+    },
+    {
+      "text": "{value.info_ref.path} | level {value.level} | {value.level_status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 552
+        }
+      ]
+    },
+    {
+      "text": "Skill RecordRef: {value.record_ref.record_id if value.record_ref else 'UNBOUND'} | {value.binding_status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 554
+        }
+      ]
+    },
+    {
+      "text": "Effects coverage: {'complete direct claims' if value.effects_complete else 'UNKNOWN/PARTIAL'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 555
+        }
+      ]
+    },
+    {
+      "text": "Effect {edge.target_data_id}: {edge.resolution.value} | {edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 558
+        }
+      ]
+    },
+    {
+      "text": "{key}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection} | {obs.rule}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 560
+        }
+      ]
+    },
+    {
+      "text": "Action/FX link unavailable or ambiguous",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 561
+        }
+      ]
+    },
+    {
+      "text": "Selected art action: {action.animation} | {action.art_ref.path} | not verified playback",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 563
+        }
+      ]
+    },
+    {
+      "text": "Skill description translation / engine effect semantics / domain routes unverified.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 565
+        }
+      ]
+    },
+    {
+      "text": "{proof.file_ref.path}:{proof.span} | {proof.raw_value}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "text": "{role} [{key}]: {value!r}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+          "line": 78
+        }
+      ]
+    }
+  ]
+}

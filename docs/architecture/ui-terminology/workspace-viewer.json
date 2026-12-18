@@ -1,0 +1,3248 @@
+{
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "source_commit": "ca17c79939e55b1bae0e490392130c6ca37a6637",
+  "scope": "viewer, workspace, relation, shared theme and navigation helpers",
+  "method": "Static line candidates only; source f-string fragments and ambiguous literals preserved for review.",
+  "coverage": {
+    "expected": 12,
+    "files": [
+      "src/dd_viewer/frontend/app/navigation_state.py",
+      "src/dd_viewer/frontend/app/pin_projection.py",
+      "src/dd_viewer/frontend/app/read_panel.py",
+      "src/dd_viewer/frontend/app/registered_relation_editor.py",
+      "src/dd_viewer/frontend/app/registered_relation_graph.py",
+      "src/dd_viewer/frontend/app/task_bridge.py",
+      "src/dd_viewer/frontend/app/viewer_preview.py",
+      "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+      "src/dd_viewer/frontend/app/workspace_page.py",
+      "src/dd_viewer/frontend/app/workspace_panel.py",
+      "src/dd_viewer/frontend/app/workspace_project_panel.py",
+      "src/dd_viewer/frontend/components/theme.py"
+    ],
+    "failed": []
+  },
+  "counts": {
+    "label": 88,
+    "hint": 22,
+    "action": 18,
+    "status": 14,
+    "field": 10,
+    "error": 5
+  },
+  "catalog": [
+    {
+      "category": "label",
+      "en": "Base Game",
+      "ko_observed": [
+        "기본 게임"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Local Mods",
+      "ko_observed": [
+        "로컬 모드"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "User Custom Mods",
+      "ko_observed": [
+        "사용자 커스텀 모드"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Session-only registration · cleared on exit · read-only originals",
+      "ko_observed": [
+        "세션 전용 등록 · 종료 시 소실 · 원본 읽기 전용"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 181
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Absolute path of selected source folder",
+      "ko_observed": [
+        "선택한 출처의 절대 폴더 경로"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 182
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Source path",
+      "ko_observed": [
+        "출처 경로"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 183
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Source type",
+      "ko_observed": [
+        "출처 유형"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 184
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Search field",
+      "ko_observed": [
+        "검색 필드"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 185
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Match mode",
+      "ko_observed": [
+        "일치 방식"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Search results",
+      "ko_observed": [
+        "검색 결과"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 187
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Registered sources",
+      "ko_observed": [
+        "등록 출처"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 188
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "ID + raw tokens",
+      "ko_observed": [
+        "ID + 원문 토큰"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 191
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Raw tokens",
+      "ko_observed": [
+        "원문 토큰"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 191
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Contains",
+      "ko_observed": [
+        "부분 일치"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Prefix",
+      "ko_observed": [
+        "시작 일치"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Exact",
+      "ko_observed": [
+        "정확 일치"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Browse",
+      "ko_observed": [
+        "폴더 선택"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 195
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Preview",
+      "ko_observed": [
+        "경로 검사"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 195
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Register and refresh",
+      "ko_observed": [
+        "세션 등록 및 갱신"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 196
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Verify refresh",
+      "ko_observed": [
+        "검증 갱신"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 196
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Remove registration",
+      "ko_observed": [
+        "등록 해제"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 197
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Path settings",
+      "ko_observed": [
+        "경로 설정"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 197
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Request cancel",
+      "ko_observed": [
+        "취소 요청"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 198
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Cancel search",
+      "ko_observed": [
+        "검색 취소"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 198
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Next page",
+      "ko_observed": [
+        "다음 페이지"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 198
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Inspect record",
+      "ko_observed": [
+        "공통 상세 조회"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 198
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Select source folder",
+      "ko_observed": [
+        "출처 폴더 선택"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 248
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Register for this session and run a read-only verification refresh?",
+      "ko_observed": [
+        "현재 세션에만 등록하고 읽기 전용 검증 갱신을 실행할까?"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 262
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Confirm",
+      "ko_observed": [
+        "확인"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 268
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Verify the selected registered source using full fingerprints?",
+      "ko_observed": [
+        "선택한 등록 출처를 전체 지문 검증할까?"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 276
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Remove registration only? Original files are not deleted.",
+      "ko_observed": [
+        "등록 정보만 제거할까? 원본 파일은 삭제하지 않아."
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 284
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Select search sources",
+      "ko_observed": [
+        "조회 출처 선택"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 288
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Select all",
+      "ko_observed": [
+        "전체 선택"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 290
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Clear all",
+      "ko_observed": [
+        "전체 해제"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 290
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Apply",
+      "ko_observed": [
+        "적용"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 291
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Cancel",
+      "ko_observed": [
+        "취소"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 291
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 53
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Excluded from common scope",
+      "ko_observed": [
+        "공통 조회 제외"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 304
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Sources: {selected_text}/{registered}",
+      "ko_observed": [
+        "출처: {selected_text}/{registered}"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 311
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Worker unavailable or busy",
+      "ko_observed": [
+        "작업 처리기 사용 불가 또는 진행 중"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 334
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Task request rejected",
+      "ko_observed": [
+        "작업 요청 거부"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 341
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Cancel requested — waiting for safe boundary",
+      "ko_observed": [
+        "취소 요청 — 안전한 경계까지 처리 중"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 353
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Records: —",
+      "ko_observed": [
+        "레코드: —"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 376
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Query scope unknown",
+      "ko_observed": [
+        "조회 범위 미확인"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 377
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Search pending",
+      "ko_observed": [
+        "검색 대기"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 385
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Press Enter to search",
+      "ko_observed": [
+        "Enter로 검색"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 385
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Menu: ",
+      "ko_observed": [
+        "메뉴: "
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 433
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "No selected available sources or no matches",
+      "ko_observed": [
+        "조회 가능한 출처 없음 또는 일치 결과 없음"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 497
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Previous exact reference not found on first page",
+      "ko_observed": [
+        "이전 정확 참조를 첫 페이지에서 확인하지 못함"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 498
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Records: {total}/—",
+      "ko_observed": [
+        "레코드: {total}/—"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 499
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Matched: {total} · Scope total: unknown · Page: {len(data.items)}",
+      "ko_observed": [
+        "일치: {total} · 전체 범위: 미확인 · 페이지: {len(data.items)}"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 500
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Previous page may remain visible",
+      "ko_observed": [
+        "이전 페이지가 표시될 수 있음"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 517
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{ref.data_id}\\n{ref.record_id}\\n{ref.source_id}\\n{hit.file_ref.path}\\n{matches}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 539
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "★ Remove record favorite",
+      "ko_observed": [
+        "★ 데이터 즐겨찾기 해제"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 557
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "☆ Add record favorite",
+      "ko_observed": [
+        "☆ 데이터 즐겨찾기 등록"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 557
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Task busy",
+      "ko_observed": [
+        "작업 진행 중"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 570
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Other hero name / ID",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "All sources",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Find other hero",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Next",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Validate exact hero",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select classification",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": " (user claim)",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Relation name",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Description (max 2048)",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Evidence / source explanation (max 2048)",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "New",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Save relation",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Delete selected",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Select a current exact hero",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "category": "error",
+      "en": "Relation lookup failed",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 103
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "New relation",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{r.draft.name} | {r.draft.kind.value} | {ref_label(item.other_endpoint)} | {item.selected_revision_status}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{ref_label(ref)} | {self.lookup.status} | Session only; user claims are not verified canon",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Stored endpoint: ",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": " | Recheck before saving",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select exact other hero",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 181
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Select and validate an exact other hero",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "category": "error",
+      "en": "Other hero search failed or revision changed",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 187
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Exact current endpoint: ",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Other endpoint unavailable; no fallback",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 194
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Valid classification, name, description and evidence required",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 213
+        }
+      ]
+    },
+    {
+      "category": "error",
+      "en": "Save failed; reload required",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 222
+        }
+      ]
+    },
+    {
+      "category": "error",
+      "en": "Delete failed; reload required",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 230
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Basic",
+      "ko_observed": [
+        "기본"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Source",
+      "ko_observed": [
+        "출처"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Raw",
+      "ko_observed": [
+        "원문"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Localization",
+      "ko_observed": [
+        "현지화"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "User Changes",
+      "ko_observed": [
+        "사용자 변경"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Related Data",
+      "ko_observed": [
+        "연관 데이터"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Previous detail",
+      "ko_observed": [
+        "이전 상세"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "category": "action",
+      "en": "Cancel inspection",
+      "ko_observed": [
+        "조회 취소"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Close detail",
+      "ko_observed": [
+        "상세 닫기"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Inspect related record",
+      "ko_observed": [
+        "관련 레코드 조회"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Related data",
+      "ko_observed": [
+        "연관 데이터"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Relation evidence",
+      "ko_observed": [
+        "관계 근거"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Common read-only inspector",
+      "ko_observed": [
+        "공통 읽기 전용 상세"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "DataID: {ref.data_id}\\nType: {ref.entity_type}\\nRecordID: {ref.record_id}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Source: {ref.source.value}\\nSourceID: {ref.source_id}\\nMod ID: {ref.source_mod_id or '—'}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 116
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Record raw fields",
+      "ko_observed": [
+        "레코드 원문 필드"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 118
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 105
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "\\n\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Truncated preview",
+      "ko_observed": [
+        "일부 미리보기"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Raw unsupported or unknown",
+      "ko_observed": [
+        "원문 미지원 또는 미확인"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "{d.localization.status.value}\\nDataID fallback: {ref.data_id}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Localization binding unverified; not an actual translation.",
+      "ko_observed": [
+        "번역 키 연결 미검증. 실제 번역값으로 간주하지 않음."
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Original read only · Workspace user changes unavailable",
+      "ko_observed": [
+        "원본 읽기 전용 · Workspace 사용자 변경 조회 미지원"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Evidence-based relations · not a domain Viewer route",
+      "ko_observed": [
+        "관계 근거 기반 · 독립 Viewer 이동 아님"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "First page only",
+      "ko_observed": [
+        "첫 페이지 일부만 표시"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 134
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{e.resolution.value}\\n{e.evidence.evidence_type.value} · {e.evidence.file_ref.path} · {e.evidence.span}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Candidate display limited",
+      "ko_observed": [
+        "후보 일부 표시"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 150
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Refresh lists",
+      "ko_observed": [
+        "목록 갱신"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Preview copy",
+      "ko_observed": [
+        "Copy 미리보기"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Approve and stage",
+      "ko_observed": [
+        "승인 및 초안 복사"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Import status",
+      "ko_observed": [
+        "Import 상태"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Target Workspace draft",
+      "ko_observed": [
+        "대상 Workspace 초안"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Indexed text files from registered sources",
+      "ko_observed": [
+        "등록 출처의 인덱스 텍스트 파일"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Refresh required",
+      "ko_observed": [
+        "목록 갱신 필요"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Partial list (250 limit)",
+      "ko_observed": [
+        "일부 목록(250개 한도)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "New unregistered draft",
+      "ko_observed": [
+        "새 미등록 초안"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{d.workspace_id} | Draft {d.generation} | DIRTY | {len(d.files)} files",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "{source.source.source_type.value} | {source.source.source_id} | {source.path} | {source.size} bytes",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Approve copy",
+      "ko_observed": [
+        "Copy 승인"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Change sample string",
+      "ko_observed": [
+        "샘플 문자열 변경"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Create temporary sample",
+      "ko_observed": [
+        "임시 샘플 생성"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "category": "status",
+      "en": "Refresh status",
+      "ko_observed": [
+        "상태 갱신"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Validate",
+      "ko_observed": [
+        "검증"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Preview",
+      "ko_observed": [
+        "변경 미리보기"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 70
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Approve and apply",
+      "ko_observed": [
+        "승인 및 적용"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 71
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Cancel preview",
+      "ko_observed": [
+        "미리보기 취소"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Undo",
+      "ko_observed": [
+        "실행 취소"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Redo",
+      "ko_observed": [
+        "다시 실행"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "No sample created",
+      "ko_observed": [
+        "등록된 샘플 없음"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Current sample value: ",
+      "ko_observed": [
+        "현재 샘플 값: "
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Preview: ",
+      "ko_observed": [
+        "미리보기: "
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Refresh required — historical results only",
+      "ko_observed": [
+        "상태 재조회 필요 — 이전 결과만 표시"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Apply to temporary sample only?\\n",
+      "ko_observed": [
+        "임시 샘플에만 적용할까?\\n"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Approve change",
+      "ko_observed": [
+        "변경 승인"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Task running",
+      "ko_observed": [
+        "작업 진행 중"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Request rejected",
+      "ko_observed": [
+        "요청 거부"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Task finished — volatile memory only",
+      "ko_observed": [
+        "작업 완료 — 임시 메모리만"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 168
+        }
+      ]
+    },
+    {
+      "category": "error",
+      "en": "Task failed — refresh required",
+      "ko_observed": [
+        "작업 실패 — 상태 갱신 필요"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 171
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Unsaved Workspace drafts",
+      "ko_observed": [
+        "미저장 Workspace 초안"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 177
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "A01 / physical safety not verified",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Workspace: NOT_RUN | READ ONLY",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Workspace {state.workspace_id} | Revision {base} | Draft {state.generation}\\n",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Open / refresh file",
+      "ko_observed": [
+        "파일 열기 / 갱신"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Validate project",
+      "ko_observed": [
+        "프로젝트 검증"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Exact raw token (JSON strings include quotes)",
+      "ko_observed": [
+        "정확한 토큰 원문 (JSON 문자열은 따옴표 포함)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Project copied file",
+      "ko_observed": [
+        "프로젝트 복사 파일"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "category": "hint",
+      "en": "Editable value token",
+      "ko_observed": [
+        "편집 가능한 값 토큰"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "Select project file",
+      "ko_observed": [
+        "프로젝트 파일 선택"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{t.workspace_id} / {t.path} / gen {t.generation} / {t.reason}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Historical result — refresh project list/file",
+      "ko_observed": [
+        "이전 결과 — 프로젝트 목록/파일 갱신 필요"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Partial token list",
+      "ko_observed": [
+        "일부 토큰"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "category": "field",
+      "en": "{token.start}:{token.end} | {token.raw}",
+      "ko_observed": [],
+      "methods": [
+        "ui_sink_candidate"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Unsaved project switch (save unavailable)",
+      "ko_observed": [
+        "미저장 프로젝트 전환 (저장 불가)"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 154
+        }
+      ]
+    },
+    {
+      "category": "label",
+      "en": "Approve project change",
+      "ko_observed": [
+        "프로젝트 변경 승인"
+      ],
+      "methods": [
+        "adjacent_ko_en"
+      ],
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 166
+        }
+      ]
+    }
+  ],
+  "review_candidates": [
+    {
+      "text": "Steam Workshop Mods",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 22
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "text": "ID",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 191
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 191
+        }
+      ]
+    },
+    {
+      "text": "{self.label_type(row.ref.source_type)} | {row.observation.value} | {row.scan_state} | {count}{included}\\n{row.path}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 305
+        }
+      ]
+    },
+    {
+      "text": "GLOBAL",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 409
+        }
+      ]
+    },
+    {
+      "text": "{hit.display_name} | {ref.entity_type} | {ref.source.value} | {str(ref.source_id)[:8]}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 477
+        }
+      ]
+    },
+    {
+      "text": " | STALE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 478
+        }
+      ]
+    },
+    {
+      "text": "{self.t('현재 페이지','Page')}: {len(data.items)} · {self.t('전체 일치','Total')}: {total}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 496
+        }
+      ]
+    },
+    {
+      "text": "{m.field}: {m.text} [{m.span}]",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 538
+        }
+      ]
+    },
+    {
+      "text": "Registered relation",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "text": "{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "text": "{d.name} | {d.kind.value} | {r.authority}\\nRelation: {r.relation_id} | r{r.revision}\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "text": "First: {ref_label(d.first)}\\nSecond: {ref_label(d.second)}\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "text": "{item.selected_revision_status} | {item.destination_status}\\nDescription: {d.description}\\nEvidence: {d.evidence}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "text": "EXACT_SELECTED_REVISION",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 199
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_graph.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "text": "Save this user-registered relation in the current app session?",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 215
+        }
+      ]
+    },
+    {
+      "text": "Delete this user-registered relation? Original game data is unchanged.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 225
+        }
+      ]
+    },
+    {
+      "text": "Selected hero | ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_graph.py",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "text": "revision mismatch",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_graph.py",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "text": "user-registered, unverified",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_graph.py",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "text": "worker unavailable or busy",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/task_bridge.py",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "text": "Record revision: {ref.record_revision}\\nIndex revision: {rev}\\n\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "text": "{f.path}\\nSHA-256: {f.fingerprint.digest if f.fingerprint else '—'}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "text": "{f.file_ref.path} | {f.parse_status.value if f.parse_status else 'UNKNOWN'} | bytes={f.byte_count}\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "text": "{item.direction.value} | {edge.resolution.value} | {other.entity_type if other else edge.target_type} | {other.data_id if other else edge.target_data_id}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "text": " | {len(d.related.items)} / {total}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 134
+        }
+      ]
+    },
+    {
+      "text": "Raw: {e.evidence.raw_value}\\nSHA-256: {e.evidence.fingerprint.digest if e.evidence.fingerprint else '—'}\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "text": "Candidate: {c.data_id} / {c.record_id} / rev {c.record_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "text": "프로젝트 / Copy · Import — 등록 프로젝트와 미저장 초안을 분리",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "text": "Projects / Copy · Import — registered projects separate from unsaved drafts",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "text": "\\nRegistered: {len(v.registered)} | Drafts: {len(v.drafts)} | Index: {v.index_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "text": "외부 Import: A01 미검증 — 신규 보관/RO 등록 차단",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "text": "External import: A01 unverified — archive creation / RO registration blocked",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "text": "{d.workspace_id} | editor opened — cancel edit preview before append",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "text": "UNREGISTERED DRAFT {d.workspace_id} / generation {d.generation}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "text": "  {f.path} ← {f.source.source_type.value}/{f.source.source_id}/{f.source_path} [{f.fingerprint.digest}]",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "text": "REGISTERED {ref.workspace_id} / revision {ref.revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "text": "{r.status} | {r.source_id} | {r.path} | {r.reason}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "text": "READY",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 116
+        },
+        {
+          "path": "src/dd_viewer/frontend/components/theme.py",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "text": "선택한 파일을 미등록 메모리 초안에만 복사할까? 충돌은 건너뛴다.\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "text": "Copy selected files into an unregistered memory draft only? Conflicts are skipped.\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "text": "{r.status} | {r.path}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "text": "STAGED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 174
+        }
+      ]
+    },
+    {
+      "text": "PARTIAL",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 174
+        },
+        {
+          "path": "src/dd_viewer/frontend/components/theme.py",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "text": "임시 샘플 전용 · 실제 Workspace 등록/저장 없음 · 종료 시 소실",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "text": "Volatile sample only · no real Workspace registration or save · lost on exit",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "text": "STALE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 101
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 119
+        },
+        {
+          "path": "src/dd_viewer/frontend/components/theme.py",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "text": "PENDING",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 113
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 132
+        }
+      ]
+    },
+    {
+      "text": "실제 저장은 차단되어 있어. 임시 변경을 버리고 종료할까?",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 178
+        }
+      ]
+    },
+    {
+      "text": "Physical save is blocked. Discard temporary changes and exit?",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_page.py",
+          "line": 179
+        }
+      ]
+    },
+    {
+      "text": "Save / 저장",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "text": "Export / 내보내기",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "text": "Restore / 복구",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "text": "redacted workspace status required",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "text": "NOT_RUN",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "text": "{'DIRTY' if state.dirty else 'CLEAN'} | READ ONLY / physical effects blocked | ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "text": "Approval: {state.approval} | Transaction: {tx}\\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "text": "Recovery required: {state.recovery_required} | Recovery drafts: {state.recovery_count} | ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "text": "Backups: {state.backup_count} | Undo: {state.can_undo} | Redo: {state.can_redo}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "text": "Change preview (approval must be rechecked)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "text": "{c.operation.value} {c.path}: {c.before_size} → {c.after_size} bytes",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "text": "Validation: NOT_RUN",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "text": "Validation: STALE (historical only)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "text": "Validation: candidate report",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "text": "Generation: {report.context.draft_generation} | Index revision: {report.context.index_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "text": "SAVE_BLOCK: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "text": "EXPORT_BLOCK: ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "text": "{row.verification.value} | {row.spec.policy.value} | {row.spec.rule_id} | ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "text": "{row.spec.target} | {row.reason or '-'} | {evidence}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "text": "Undo",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 53
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "text": "Redo",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 53
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "text": "Workspace 내부 편집 Viewer · 전용 Viewer 연결 미지원 · 원본/물리 저장 차단",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "text": "Workspace internal edit viewer · domain Viewer unavailable · original and physical save blocked",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "text": "\\n{v.target.path} | {v.target.workspace_id} | gen {v.state.generation} | {v.target.reason}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 103
+        }
+      ]
+    },
+    {
+      "text": "실제 저장은 차단되어 있어. 현재 미등록 초안 전체와 편집 이력을 폐기하고 다른 프로젝트를 열까?",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "text": "Physical save is blocked. Discard the entire current unregistered draft and edit history, then switch projects?",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "text": "unsupported theme",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/theme.py",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "text": "ERROR",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/theme.py",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "text": "UNAVAILABLE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/theme.py",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "text": "UNSUPPORTED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/theme.py",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "text": "LOADING",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/components/theme.py",
+          "line": 50
+        }
+      ]
+    }
+  ]
+}

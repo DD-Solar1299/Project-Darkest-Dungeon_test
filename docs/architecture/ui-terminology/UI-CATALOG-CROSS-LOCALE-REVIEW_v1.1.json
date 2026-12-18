@@ -1,0 +1,1704 @@
+{
+  "document": "UI-CATALOG-CROSS-LOCALE-REVIEW",
+  "version": "1.1",
+  "status": "SCOPED_CATALOG_ALIGNMENT_STATIC_CHECKS_PASSED",
+  "scope": "Existing program UI catalog only; no software/SDD/frontend design changes. Current 1189-key baseline, 14 saved files. No claim of full V3 coverage or exact official game localization.",
+  "english_baseline_blob": "dadb24e483799548d33c026cecc761cdaf86835b",
+  "master_blob": "682a0af3f9f66a21874288a32fce27cf8761c025",
+  "previous_audit_blob": "7ecc992df0f91071cc2f988059777a5e1d26a67a",
+  "changes_blob": "7403661a234559fe3a9ce1298fbfd2ad2e13bd5b",
+  "source_commit": "ca17c79939e55b1bae0e490392130c6ca37a6637",
+  "policy": {
+    "invariants": "Stable translation key, named placeholder, route/data/enum/record identifiers, file paths, raw content and syntax are not translated. Only UI display labels can be localized.",
+    "diagnostic_display_markers": "Retain uppercase diagnostic presentation markers in the existing templates where baseline uses them (PARTIAL, REGISTERED, UNREGISTERED DRAFT, DIRTY, BLOCKED, TRUNCATED, UNRESOLVED, UNKNOWN, STALE). This is an editorial consistency decision, not evidence of machine parsing. Localize ordinary state labels separately.",
+    "technical": "Keep RecordRef type name and raw preview bytes= layout, SHA-256, format names and other scoped literals.",
+    "display_abbreviation_exceptions": [
+      {
+        "key": "hint.virtual_input_only_no_xp_or_automatic_rank_assignment",
+        "token": "XP",
+        "decision": "Translate experience points or retain XP; source is tooltip.",
+        "evidence": [
+          {
+            "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+            "line": 65
+          }
+        ]
+      },
+      {
+        "key": "status.external_import_a01_unverified_archive_creation_ro_registration_blocke",
+        "token": "RO",
+        "decision": "Translate read-only or retain RO; source is user-facing bilingual explanatory status, not a parsed identifier.",
+        "evidence": [
+          {
+            "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+            "line": 84
+          }
+        ]
+      }
+    ],
+    "ordinary_state_labels": "READ ONLY/EDITABLE, normal Unknown/Partial/Stale/etc. and stat labels remain localized; do not confuse display value with typed identifier.",
+    "user_variant": "Retain intentionally distinct ko-x-project vocabulary including 버프 / 디버프, 영웅의 기상 / 절망 and 디버프 저항력."
+  },
+  "reviewed_marker_templates": [
+    {
+      "key": "field.partial_exact_source_snapshot",
+      "english": "PARTIAL / exact source snapshot",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 338
+        }
+      ]
+    },
+    {
+      "key": "field.registered_value_revision_value",
+      "english": "REGISTERED {ref_workspace_id} / revision {ref_revision}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "key": "field.unregistered_draft_value_generation_value",
+      "english": "UNREGISTERED DRAFT {d_workspace_id} / generation {d_generation}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "key": "field.value_draft_value_dirty_value_files",
+      "english": "{d_workspace_id} | Draft {d_generation} | DIRTY | {d_files_count} files",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "key": "label.index_value_value_changed_evidence_input_rows_value_unknown_execution_",
+      "english": "Index {result_index_revision} | {changed} changed evidence/input rows | {unknown} unknown | Execution BLOCKED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 587
+        }
+      ]
+    },
+    {
+      "key": "label.skill_recordref_value_value",
+      "english": "Skill RecordRef: {record_ref_record_id} | {value_binding_status}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 554
+        }
+      ]
+    },
+    {
+      "key": "label.truncated",
+      "english": "TRUNCATED\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 364
+        }
+      ]
+    },
+    {
+      "key": "label.unresolved_all_saved_refs_retained",
+      "english": "UNRESOLVED — all saved refs retained",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 231
+        }
+      ]
+    },
+    {
+      "key": "label.unresolved_value_value",
+      "english": "UNRESOLVED {ref_data_id}: {i_reason}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 163
+        }
+      ]
+    },
+    {
+      "key": "status.checking_exact_recordref",
+      "english": "Checking exact RecordRef",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_card.py",
+          "line": 257
+        }
+      ]
+    },
+    {
+      "key": "status.execution_blocked_no_calculated_values_stored",
+      "english": "\nExecution BLOCKED; no calculated values stored.",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+          "line": 164
+        }
+      ]
+    },
+    {
+      "key": "status.final_calculation_unknown_execution_blocked_no_writeback",
+      "english": "Final calculation UNKNOWN; execution BLOCKED; no writeback",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 406
+        }
+      ]
+    },
+    {
+      "key": "status.final_stats_unknown",
+      "english": "Final stats: UNKNOWN",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 830
+        }
+      ]
+    },
+    {
+      "key": "status.stale.378ca6e4",
+      "english": " | STALE",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/read_panel.py",
+          "line": 478
+        }
+      ]
+    },
+    {
+      "key": "status.truncated",
+      "english": " | TRUNCATED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 296
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 361
+        }
+      ]
+    },
+    {
+      "key": "status.unknown",
+      "english": "UNKNOWN / ",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 799
+        }
+      ]
+    },
+    {
+      "key": "status.validation_stale_historical_only",
+      "english": "Validation: STALE (historical only)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "key": "status.value_normal_unknown_direct_value",
+      "english": "{stat_name}: normal UNKNOWN | direct {value_1}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 831
+        },
+        {
+          "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+          "line": 408
+        }
+      ]
+    },
+    {
+      "key": "status.value_value_cost_recovery_unlock_unknown_value",
+      "english": "{building_role} | {building_status} | cost/recovery/unlock UNKNOWN | {building_evidence_url}",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 786
+        }
+      ]
+    },
+    {
+      "key": "status.virtual_selections_only_actual_active_effects_unknown",
+      "english": "Virtual selections only — actual active effects UNKNOWN",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 747
+        }
+      ]
+    },
+    {
+      "key": "status.value_value_bytes_value",
+      "english": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "key": "field.user_claim",
+      "english": " (user claim)",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/registered_relation_editor.py",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "key": "status.execution_blocked",
+      "english": "Execution: BLOCKED",
+      "evidence": [
+        {
+          "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+          "line": 830
+        }
+      ]
+    }
+  ],
+  "previous_findings": {
+    "token_pairs": 135,
+    "outer_whitespace": 3,
+    "bytes_literal": 6
+  },
+  "results": {
+    "files": 14,
+    "entries": 16646,
+    "changed_files": 9,
+    "changed_values": 142,
+    "diagnostic_or_format_changes": 132,
+    "common_term_changes": 10,
+    "remaining_scoped_errors": 0,
+    "display_abbreviation_exceptions": 13,
+    "duplicate_english_groups": 81,
+    "previous_divergent_groups": 7,
+    "remaining_contextual_groups": 4,
+    "term_matrix_keys": 44
+  },
+  "saved_file_validation": [
+    {
+      "id": "en",
+      "path": "Languages/Default/en.json",
+      "blob": "dadb24e483799548d33c026cecc761cdaf86835b",
+      "previous_blob": "dadb24e483799548d33c026cecc761cdaf86835b",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "ko",
+      "path": "Languages/Default/ko.json",
+      "blob": "cd857c08595972a05fe7d64f5610f3ed1ded158e",
+      "previous_blob": "e062ea42507d28436afc5cead819439ca4f1fc54",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [
+        {
+          "key": "hint.virtual_input_only_no_xp_or_automatic_rank_assignment",
+          "token": "XP",
+          "english": "Virtual input only; no XP or automatic rank assignment",
+          "localized": "가상 입력 전용. 경험치 또는 자동 단계 지정 없음"
+        },
+        {
+          "key": "status.external_import_a01_unverified_archive_creation_ro_registration_blocke",
+          "token": "RO",
+          "english": "External import: A01 unverified — archive creation / RO registration blocked",
+          "localized": "외부 가져오기: A01 미검증 — 보관 파일 생성 / 읽기 전용 등록 차단"
+        }
+      ],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "ja",
+      "path": "Languages/Default/ja.json",
+      "blob": "0e8613cd3a1ed72ad63520aeba8ac5c877f572bb",
+      "previous_blob": "5df19fa022d33ae1137355c4321877ed209821ed",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [
+        {
+          "key": "hint.virtual_input_only_no_xp_or_automatic_rank_assignment",
+          "token": "XP",
+          "english": "Virtual input only; no XP or automatic rank assignment",
+          "localized": "仮想入力のみ。経験値や自動ランク割り当てはありません"
+        },
+        {
+          "key": "status.external_import_a01_unverified_archive_creation_ro_registration_blocke",
+          "token": "RO",
+          "english": "External import: A01 unverified — archive creation / RO registration blocked",
+          "localized": "外部インポート: A01未検証 — アーカイブ作成 / 読み取り専用登録は制限中"
+        }
+      ],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "zh-CN",
+      "path": "Languages/Default/zh-CN.json",
+      "blob": "824a47c3103622989765c1530daf81ff0c7023c6",
+      "previous_blob": "66a64bf5b6af01aa3eead3217eacf9975edffca3",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [
+        {
+          "key": "hint.virtual_input_only_no_xp_or_automatic_rank_assignment",
+          "token": "XP",
+          "english": "Virtual input only; no XP or automatic rank assignment",
+          "localized": "仅虚拟输入，不提供经验值或自动等级分配"
+        },
+        {
+          "key": "status.external_import_a01_unverified_archive_creation_ro_registration_blocke",
+          "token": "RO",
+          "english": "External import: A01 unverified — archive creation / RO registration blocked",
+          "localized": "外部导入: A01 未验证 — 归档创建 / 只读注册已阻止"
+        }
+      ],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "zh-TW",
+      "path": "Languages/Default/zh-TW.json",
+      "blob": "aba596c2b7765f5cada0debe5c022631a49aaece",
+      "previous_blob": "bc6023df0695d3ae14275f79bda117431fb893e7",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [
+        {
+          "key": "hint.virtual_input_only_no_xp_or_automatic_rank_assignment",
+          "token": "XP",
+          "english": "Virtual input only; no XP or automatic rank assignment",
+          "localized": "僅虛擬輸入，不提供經驗值或自動等級分配"
+        },
+        {
+          "key": "status.external_import_a01_unverified_archive_creation_ro_registration_blocke",
+          "token": "RO",
+          "english": "External import: A01 unverified — archive creation / RO registration blocked",
+          "localized": "外部匯入: A01 未驗證 — 建立封存檔 / 唯讀登錄已封鎖"
+        }
+      ],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "fr",
+      "path": "Languages/Default/fr.json",
+      "blob": "b96539976d0d8cf235c97a7dfa2d81bc23555d3c",
+      "previous_blob": "c6914063eb202cd5b2b1dfe42d58e95e45bc0d16",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [
+        {
+          "key": "status.external_import_a01_unverified_archive_creation_ro_registration_blocke",
+          "token": "RO",
+          "english": "External import: A01 unverified — archive creation / RO registration blocked",
+          "localized": "Importation externe : A01 non vérifiée — création d’archive / enregistrement en lecture seule bloqués"
+        }
+      ],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "de",
+      "path": "Languages/Default/de.json",
+      "blob": "a4d74c38f2d7ec16b89e82d163514a06f6847615",
+      "previous_blob": "a4d74c38f2d7ec16b89e82d163514a06f6847615",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [
+        {
+          "key": "status.external_import_a01_unverified_archive_creation_ro_registration_blocke",
+          "token": "RO",
+          "english": "External import: A01 unverified — archive creation / RO registration blocked",
+          "localized": "Externer Import: A01 nicht verifiziert — Archiverstellung / schreibgeschützte Registrierung gesperrt"
+        }
+      ],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "es-ES",
+      "path": "Languages/Default/es-ES.json",
+      "blob": "0c3559566743c49ebfc0fb1ecc55f73156a1e39f",
+      "previous_blob": "0c3559566743c49ebfc0fb1ecc55f73156a1e39f",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [
+        {
+          "key": "status.external_import_a01_unverified_archive_creation_ro_registration_blocke",
+          "token": "RO",
+          "english": "External import: A01 unverified — archive creation / RO registration blocked",
+          "localized": "Importación externa: A01 sin verificar — creación de archivo / registro de solo lectura bloqueados"
+        }
+      ],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "it",
+      "path": "Languages/Default/it.json",
+      "blob": "b2cedd913320afbde36d8352c0cb29012fb3a541",
+      "previous_blob": "fae91f7e33d278792b48a71df39bc65ede920c8e",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "ru",
+      "path": "Languages/Default/ru.json",
+      "blob": "539c4727f004b3d287f055db33b34a5f0db724ad",
+      "previous_blob": "539c4727f004b3d287f055db33b34a5f0db724ad",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "pl",
+      "path": "Languages/Default/pl.json",
+      "blob": "6ed160f60531f6dfacd92eb59f1d9f2cf8e2414d",
+      "previous_blob": "dc94628c2b0244018906557c3cef2877498f1d71",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "cs",
+      "path": "Languages/Default/cs.json",
+      "blob": "90ddcaae8b096420aa848ad402f3c91e401d72ac",
+      "previous_blob": "90ddcaae8b096420aa848ad402f3c91e401d72ac",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "pt-BR",
+      "path": "Languages/Default/pt-BR.json",
+      "blob": "43d30b8e79ba42865f191e9fdc6355ae6c2b1e80",
+      "previous_blob": "c3c2a410e5889410733c8d25703729f1509afdd0",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    },
+    {
+      "id": "ko-x-project",
+      "path": "Languages/User/ko2.json",
+      "blob": "043a3a020a9b9b5b6341e25d35e27918acd659ff",
+      "previous_blob": "60988877870aab162b4250c64a9852a88077cc1b",
+      "count": 1189,
+      "missing": [],
+      "extra": [],
+      "empty": [],
+      "duplicate": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "outer_whitespace_mismatch": [],
+      "protected_token_differences": [],
+      "approved_display_abbreviation_differences": [
+        {
+          "key": "hint.virtual_input_only_no_xp_or_automatic_rank_assignment",
+          "token": "XP",
+          "english": "Virtual input only; no XP or automatic rank assignment",
+          "localized": "가상 입력 전용. 경험치 또는 자동 단계 지정 없음"
+        },
+        {
+          "key": "status.external_import_a01_unverified_archive_creation_ro_registration_blocke",
+          "token": "RO",
+          "english": "External import: A01 unverified — archive creation / RO registration blocked",
+          "localized": "외부 가져오기: A01 미검증 — 보관 파일 생성 / 읽기 전용 등록 차단"
+        }
+      ],
+      "bytes_literal_differences": [],
+      "metadata_mismatch": false,
+      "raw_key_count_mismatch": false
+    }
+  ],
+  "contextual_duplicate_differences": [
+    {
+      "english": "Export",
+      "keys": [
+        "common.export",
+        "diagnostic.category.export"
+      ],
+      "locales": [
+        {
+          "id": "fr",
+          "values": [
+            "Exporter",
+            "Exportation"
+          ]
+        },
+        {
+          "id": "de",
+          "values": [
+            "Exportieren",
+            "Export"
+          ]
+        },
+        {
+          "id": "es-ES",
+          "values": [
+            "Exportar",
+            "Exportación"
+          ]
+        },
+        {
+          "id": "it",
+          "values": [
+            "Esporta",
+            "Esportazione"
+          ]
+        },
+        {
+          "id": "pl",
+          "values": [
+            "Eksportuj",
+            "Eksport"
+          ]
+        },
+        {
+          "id": "cs",
+          "values": [
+            "Exportovat",
+            "Export"
+          ]
+        },
+        {
+          "id": "pt-BR",
+          "values": [
+            "Exportar",
+            "Exportação"
+          ]
+        }
+      ],
+      "reason": "Command verb versus diagnostic category noun; distinct keys."
+    },
+    {
+      "english": "Empty",
+      "keys": [
+        "display.state.empty",
+        "status.empty"
+      ],
+      "locales": [
+        {
+          "id": "ko",
+          "values": [
+            "비어 있음",
+            "빈 결과"
+          ]
+        },
+        {
+          "id": "ja",
+          "values": [
+            "空",
+            "結果なし"
+          ]
+        },
+        {
+          "id": "zh-CN",
+          "values": [
+            "空",
+            "无结果"
+          ]
+        },
+        {
+          "id": "zh-TW",
+          "values": [
+            "空",
+            "無結果"
+          ]
+        },
+        {
+          "id": "ko-x-project",
+          "values": [
+            "비어 있음",
+            "빈 결과"
+          ]
+        }
+      ],
+      "reason": "Generic data state versus query with no results; frontend/components/state.py uses 빈 결과."
+    },
+    {
+      "english": "Partial",
+      "keys": [
+        "display.state.partial",
+        "state.resultstatus.partial",
+        "state.taskstate.partial",
+        "status.partial"
+      ],
+      "locales": [
+        {
+          "id": "ko",
+          "values": [
+            "부분 결과",
+            "부분 결과",
+            "부분 결과",
+            "부분 완료"
+          ]
+        },
+        {
+          "id": "ko-x-project",
+          "values": [
+            "부분 결과",
+            "부분 결과",
+            "부분 결과",
+            "부분 완료"
+          ]
+        }
+      ],
+      "reason": "Partial result versus partial completion; original diagnostics/state aliases support contextual variance; binding review later."
+    },
+    {
+      "english": "Ready",
+      "keys": [
+        "display.state.ready",
+        "status.ready"
+      ],
+      "locales": [
+        {
+          "id": "ko",
+          "values": [
+            "준비 완료",
+            "조회 완료"
+          ]
+        },
+        {
+          "id": "ko-x-project",
+          "values": [
+            "준비 완료",
+            "조회 완료"
+          ]
+        }
+      ],
+      "reason": "Generic readiness versus completed query; frontend/components/state.py uses 조회 완료."
+    }
+  ],
+  "common_terminology_matrix": [
+    {
+      "key": "label.bleed",
+      "english": "Bleed",
+      "values": {
+        "en": "Bleed",
+        "ko": "출혈",
+        "ja": "出血",
+        "zh-CN": "流血",
+        "zh-TW": "流血",
+        "fr": "Saignement",
+        "de": "Bluten",
+        "es-ES": "Hemorragia",
+        "it": "Sanguinamento",
+        "ru": "Кровотечение",
+        "pl": "Krwawienie",
+        "cs": "Krvácení",
+        "pt-BR": "Sangramento",
+        "ko-x-project": "출혈"
+      }
+    },
+    {
+      "key": "label.blight",
+      "english": "Blight",
+      "values": {
+        "en": "Blight",
+        "ko": "중독",
+        "ja": "毒",
+        "zh-CN": "腐蚀",
+        "zh-TW": "腐蝕",
+        "fr": "Infection",
+        "de": "Gifthauch",
+        "es-ES": "Infección",
+        "it": "Avvelenamento",
+        "ru": "Отравление",
+        "pl": "Zaraza",
+        "cs": "Nákaza",
+        "pt-BR": "Peste",
+        "ko-x-project": "중독"
+      }
+    },
+    {
+      "key": "label.buffs_unknown",
+      "english": "Buffs (unknown)",
+      "values": {
+        "en": "Buffs (unknown)",
+        "ko": "강화 효과 (알 수 없음)",
+        "ja": "強化（不明）",
+        "zh-CN": "增益（未知）",
+        "zh-TW": "增益（未知）",
+        "fr": "Bonus (inconnus)",
+        "de": "Verstärkungen (unbekannt)",
+        "es-ES": "Potenciadores (desconocidos)",
+        "it": "Potenziamenti (sconosciuti)",
+        "ru": "Усиления (неизвестно)",
+        "pl": "Wzmocnienia (nieznane)",
+        "cs": "Posílení (neznámá)",
+        "pt-BR": "Bônus (desconhecidos)",
+        "ko-x-project": "버프 (알 수 없음)"
+      }
+    },
+    {
+      "key": "label.deathblow",
+      "english": "Deathblow",
+      "values": {
+        "en": "Deathblow",
+        "ko": "죽음의 일격",
+        "ja": "デスブロー",
+        "zh-CN": "死亡一击",
+        "zh-TW": "致死一擊",
+        "fr": "Coup fatal",
+        "de": "Todesstoß",
+        "es-ES": "Golpe mortal",
+        "it": "Colpo di grazia",
+        "ru": "Смертельный удар",
+        "pl": "Cios śmierci",
+        "cs": "Smrtící rána",
+        "pt-BR": "Golpe fatal",
+        "ko-x-project": "죽음의 일격"
+      }
+    },
+    {
+      "key": "label.debuff",
+      "english": "Debuff",
+      "values": {
+        "en": "Debuff",
+        "ko": "약화 효과",
+        "ja": "弱体化",
+        "zh-CN": "减益",
+        "zh-TW": "減益",
+        "fr": "Malus",
+        "de": "Schwächung",
+        "es-ES": "Merma",
+        "it": "Indebolimento",
+        "ru": "Ослабление",
+        "pl": "Osłabienie",
+        "cs": "Oslabení",
+        "pt-BR": "Penalidade",
+        "ko-x-project": "디버프"
+      }
+    },
+    {
+      "key": "label.debuffs_unknown",
+      "english": "Debuffs (unknown)",
+      "values": {
+        "en": "Debuffs (unknown)",
+        "ko": "약화 효과 (알 수 없음)",
+        "ja": "弱体化（不明）",
+        "zh-CN": "减益（未知）",
+        "zh-TW": "減益（未知）",
+        "fr": "Malus (inconnus)",
+        "de": "Schwächungen (unbekannt)",
+        "es-ES": "Mermas (desconocidas)",
+        "it": "Indebolimenti (sconosciuti)",
+        "ru": "Ослабления (неизвестно)",
+        "pl": "Osłabienia (nieznane)",
+        "cs": "Oslabení (neznámá)",
+        "pt-BR": "Penalidades (desconhecidas)",
+        "ko-x-project": "디버프 (알 수 없음)"
+      }
+    },
+    {
+      "key": "label.mode_value_direct_mode_value_resolve_value",
+      "english": "Mode {build_mode} | direct mode {selection_direct_mode} | Resolve {selection_resolve_level}",
+      "values": {
+        "en": "Mode {build_mode} | direct mode {selection_direct_mode} | Resolve {selection_resolve_level}",
+        "ko": "모드 {build_mode} | 직접 입력 모드 {selection_direct_mode} | 결의 {selection_resolve_level}",
+        "ja": "モード {build_mode} | 直接入力モード {selection_direct_mode} | レベル {selection_resolve_level}",
+        "zh-CN": "模式 {build_mode} | 直接输入模式 {selection_direct_mode} | 决心等级 {selection_resolve_level}",
+        "zh-TW": "模式 {build_mode} | 直接輸入模式 {selection_direct_mode} | 決心等級 {selection_resolve_level}",
+        "fr": "Mode {build_mode} | mode direct {selection_direct_mode} | Cran {selection_resolve_level}",
+        "de": "Modus {build_mode} | Direktmodus {selection_direct_mode} | Entschlossenheit {selection_resolve_level}",
+        "es-ES": "Modo {build_mode} | modo directo {selection_direct_mode} | determinación {selection_resolve_level}",
+        "it": "Modalità {build_mode} | modalità diretta {selection_direct_mode} | Risolutezza {selection_resolve_level}",
+        "ru": "Режим {build_mode} | прямой режим {selection_direct_mode} | решимость {selection_resolve_level}",
+        "pl": "Tryb {build_mode} | tryb bezpośredni {selection_direct_mode} | determinacja {selection_resolve_level}",
+        "cs": "Režim {build_mode} | přímý režim {selection_direct_mode} | odhodlání {selection_resolve_level}",
+        "pt-BR": "Modo {build_mode} | modo direto {selection_direct_mode} | determinação {selection_resolve_level}",
+        "ko-x-project": "모드 {build_mode} | 직접 입력 모드 {selection_direct_mode} | 결의 {selection_resolve_level}"
+      }
+    },
+    {
+      "key": "label.resolve",
+      "english": "Resolve: ",
+      "values": {
+        "en": "Resolve: ",
+        "ko": "결의: ",
+        "ja": "レベル: ",
+        "zh-CN": "决心等级: ",
+        "zh-TW": "決心等級: ",
+        "fr": "Cran : ",
+        "de": "Entschlossenheit: ",
+        "es-ES": "Determinación: ",
+        "it": "Risolutezza: ",
+        "ru": "Решимость: ",
+        "pl": "Determinacja: ",
+        "cs": "Odhodlání: ",
+        "pt-BR": "Determinação: ",
+        "ko-x-project": "결의: "
+      }
+    },
+    {
+      "key": "label.resolve_unknown",
+      "english": "Resolve unknown",
+      "values": {
+        "en": "Resolve unknown",
+        "ko": "결의 알 수 없음",
+        "ja": "レベル不明",
+        "zh-CN": "决心等级未知",
+        "zh-TW": "決心等級未知",
+        "fr": "Cran inconnu",
+        "de": "Entschlossenheit unbekannt",
+        "es-ES": "Determinación desconocida",
+        "it": "Risolutezza sconosciuta",
+        "ru": "Решимость неизвестна",
+        "pl": "Determinacja nieznana",
+        "cs": "Odhodlání neznámé",
+        "pt-BR": "Determinação desconhecida",
+        "ko-x-project": "결의 알 수 없음"
+      }
+    },
+    {
+      "key": "label.skill",
+      "english": "Skill",
+      "values": {
+        "en": "Skill",
+        "ko": "스킬",
+        "ja": "スキル",
+        "zh-CN": "技能",
+        "zh-TW": "技能",
+        "fr": "Compétence",
+        "de": "Fähigkeit",
+        "es-ES": "Habilidad",
+        "it": "Abilità",
+        "ru": "Навык",
+        "pl": "Umiejętność",
+        "cs": "Dovednost",
+        "pt-BR": "Habilidade",
+        "ko-x-project": "스킬"
+      }
+    },
+    {
+      "key": "label.stun",
+      "english": "Stun",
+      "values": {
+        "en": "Stun",
+        "ko": "기절",
+        "ja": "気絶",
+        "zh-CN": "眩晕",
+        "zh-TW": "暈眩",
+        "fr": "Étourdissement",
+        "de": "Betäuben",
+        "es-ES": "Aturdimiento",
+        "it": "Disorientamento",
+        "ru": "Оглушение",
+        "pl": "Ogłuszenie",
+        "cs": "Omámení",
+        "pt-BR": "Atordoamento",
+        "ko-x-project": "기절"
+      }
+    },
+    {
+      "key": "label.trap",
+      "english": "Trap",
+      "values": {
+        "en": "Trap",
+        "ko": "함정",
+        "ja": "トラップ",
+        "zh-CN": "陷阱",
+        "zh-TW": "陷阱",
+        "fr": "Piège",
+        "de": "Falle",
+        "es-ES": "Trampa",
+        "it": "Trappola",
+        "ru": "Ловушка",
+        "pl": "Pułapka",
+        "cs": "Past",
+        "pt-BR": "Armadilha",
+        "ko-x-project": "함정"
+      }
+    },
+    {
+      "key": "label.trinkets_unknown",
+      "english": "Trinkets (unknown)",
+      "values": {
+        "en": "Trinkets (unknown)",
+        "ko": "장신구 (알 수 없음)",
+        "ja": "トリンケット（不明）",
+        "zh-CN": "饰品（未知）",
+        "zh-TW": "飾品（未知）",
+        "fr": "Breloques (inconnues)",
+        "de": "Accessoires (unbekannt)",
+        "es-ES": "Abalorios (desconocidos)",
+        "it": "Accessori (sconosciuti)",
+        "ru": "Аксессуары (неизвестно)",
+        "pl": "Błyskotki (nieznane)",
+        "cs": "Doplňky (neznámé)",
+        "pt-BR": "Preciosidades (desconhecidas)",
+        "ko-x-project": "장신구 (알 수 없음)"
+      }
+    },
+    {
+      "key": "label.virtual_resolve_value_direct_value",
+      "english": "Virtual Resolve {selection_resolve_level} | direct {selection_direct_mode}\n",
+      "values": {
+        "en": "Virtual Resolve {selection_resolve_level} | direct {selection_direct_mode}\n",
+        "ko": "가상 결의 {selection_resolve_level} | 직접 입력 {selection_direct_mode}\n",
+        "ja": "仮想レベル {selection_resolve_level} | 直接入力 {selection_direct_mode}\n",
+        "zh-CN": "虚拟决心等级 {selection_resolve_level} | 直接输入 {selection_direct_mode}\n",
+        "zh-TW": "虛擬決心等級 {selection_resolve_level} | 直接輸入 {selection_direct_mode}\n",
+        "fr": "Cran virtuel {selection_resolve_level} | direct {selection_direct_mode}\n",
+        "de": "Virtuelle Entschlossenheit {selection_resolve_level} | direkt {selection_direct_mode}\n",
+        "es-ES": "Determinación virtual {selection_resolve_level} | directo {selection_direct_mode}\n",
+        "it": "Risolutezza virtuale {selection_resolve_level} | diretta {selection_direct_mode}\n",
+        "ru": "Виртуальная решимость {selection_resolve_level} | прямой ввод {selection_direct_mode}\n",
+        "pl": "Wirtualna determinacja {selection_resolve_level} | tryb bezpośredni {selection_direct_mode}\n",
+        "cs": "Virtuální odhodlání {selection_resolve_level} | přímý režim {selection_direct_mode}\n",
+        "pt-BR": "Determinação virtual {selection_resolve_level} | modo direto {selection_direct_mode}\n",
+        "ko-x-project": "가상 결의 {selection_resolve_level} | 직접 입력 {selection_direct_mode}\n"
+      }
+    },
+    {
+      "key": "label.virtue_chance",
+      "english": "Virtue Chance",
+      "values": {
+        "en": "Virtue Chance",
+        "ko": "영웅의 기상 확률",
+        "ja": "徳の発現確率",
+        "zh-CN": "美德概率",
+        "zh-TW": "美德機率",
+        "fr": "Chance de vertu",
+        "de": "Tugendchance",
+        "es-ES": "Probabilidad de virtud",
+        "it": "Probabilità di virtù",
+        "ru": "Шанс душевного подъёма",
+        "pl": "Szansa na cnotę",
+        "cs": "Šance na ctnost",
+        "pt-BR": "Chance de virtude",
+        "ko-x-project": "영웅의 기상 확률"
+      }
+    },
+    {
+      "key": "menu.codex.affliction",
+      "english": "Virtue / Affliction",
+      "values": {
+        "en": "Virtue / Affliction",
+        "ko": "영웅의 기상 / 붕괴",
+        "ja": "徳 / 精神崩壊",
+        "zh-CN": "美德 / 折磨",
+        "zh-TW": "美德 / 折磨",
+        "fr": "Vertus / Afflictions",
+        "de": "Tugend / Leiden",
+        "es-ES": "Virtud / aflicción",
+        "it": "Virtù / afflizione",
+        "ru": "Душевный подъём / психоз",
+        "pl": "Cnoty / przypadłości",
+        "cs": "Ctnost / soužení",
+        "pt-BR": "Virtude / aflição",
+        "ko-x-project": "영웅의 기상 / 절망"
+      }
+    },
+    {
+      "key": "menu.codex.buff",
+      "english": "Buffs / Debuffs",
+      "values": {
+        "en": "Buffs / Debuffs",
+        "ko": "강화 / 약화 효과",
+        "ja": "強化 / 弱体化",
+        "zh-CN": "增益 / 减益",
+        "zh-TW": "增益 / 減益",
+        "fr": "Bonus / Malus",
+        "de": "Verstärkungen / Schwächungen",
+        "es-ES": "Potenciadores / mermas",
+        "it": "Potenziamenti / indebolimenti",
+        "ru": "Усиления / ослабления",
+        "pl": "Wzmocnienia / osłabienia",
+        "cs": "Posílení / oslabení",
+        "pt-BR": "Bônus / penalidades",
+        "ko-x-project": "버프 / 디버프"
+      }
+    },
+    {
+      "key": "menu.codex.disease",
+      "english": "Diseases",
+      "values": {
+        "en": "Diseases",
+        "ko": "질병",
+        "ja": "病気",
+        "zh-CN": "疾病",
+        "zh-TW": "疾病",
+        "fr": "Maladies",
+        "de": "Krankheiten",
+        "es-ES": "Enfermedades",
+        "it": "Malattie",
+        "ru": "Болезни",
+        "pl": "Choroby",
+        "cs": "Nemoci",
+        "pt-BR": "Doenças",
+        "ko-x-project": "질병"
+      }
+    },
+    {
+      "key": "menu.codex.quirk",
+      "english": "Quirks",
+      "values": {
+        "en": "Quirks",
+        "ko": "기벽",
+        "ja": "奇癖",
+        "zh-CN": "怪癖",
+        "zh-TW": "怪癖",
+        "fr": "Manies",
+        "de": "Ticks",
+        "es-ES": "Rasgos",
+        "it": "Ossessioni",
+        "ru": "Черты характера",
+        "pl": "Nawyki",
+        "cs": "Rysy",
+        "pt-BR": "Peculiaridades",
+        "ko-x-project": "기벽"
+      }
+    },
+    {
+      "key": "menu.codex.skill",
+      "english": "Skills",
+      "values": {
+        "en": "Skills",
+        "ko": "스킬",
+        "ja": "スキル",
+        "zh-CN": "技能",
+        "zh-TW": "技能",
+        "fr": "Compétences",
+        "de": "Fähigkeiten",
+        "es-ES": "Habilidades",
+        "it": "Abilità",
+        "ru": "Навыки",
+        "pl": "Umiejętności",
+        "cs": "Dovednosti",
+        "pt-BR": "Habilidades",
+        "ko-x-project": "스킬"
+      }
+    },
+    {
+      "key": "menu.codex.trinket",
+      "english": "Trinkets",
+      "values": {
+        "en": "Trinkets",
+        "ko": "장신구",
+        "ja": "トリンケット",
+        "zh-CN": "饰品",
+        "zh-TW": "飾品",
+        "fr": "Breloques",
+        "de": "Accessoires",
+        "es-ES": "Abalorios",
+        "it": "Accessori",
+        "ru": "Аксессуары",
+        "pl": "Błyskotki",
+        "cs": "Doplňky",
+        "pt-BR": "Preciosidades",
+        "ko-x-project": "장신구"
+      }
+    },
+    {
+      "key": "menu.curio",
+      "english": "Curios",
+      "values": {
+        "en": "Curios",
+        "ko": "골동품",
+        "ja": "キュリオ",
+        "zh-CN": "奇物",
+        "zh-TW": "奇物",
+        "fr": "Curiosités",
+        "de": "Kuriositäten",
+        "es-ES": "Curios",
+        "it": "Curiosità",
+        "ru": "Диковинки",
+        "pl": "Ciekawostki",
+        "cs": "Kuriozity",
+        "pt-BR": "Curiosidades",
+        "ko-x-project": "골동품"
+      }
+    },
+    {
+      "key": "menu.design.quirks_diseases",
+      "english": "Quirks / Diseases",
+      "values": {
+        "en": "Quirks / Diseases",
+        "ko": "기벽 / 질병",
+        "ja": "奇癖 / 病気",
+        "zh-CN": "怪癖 / 疾病",
+        "zh-TW": "怪癖 / 疾病",
+        "fr": "Manies / Maladies",
+        "de": "Ticks / Krankheiten",
+        "es-ES": "Rasgos / enfermedades",
+        "it": "Ossessioni / malattie",
+        "ru": "Черты характера / болезни",
+        "pl": "Nawyki / choroby",
+        "cs": "Rysy / nemoci",
+        "pt-BR": "Peculiaridades / doenças",
+        "ko-x-project": "기벽 / 질병"
+      }
+    },
+    {
+      "key": "menu.hamlet",
+      "english": "Hamlet",
+      "values": {
+        "en": "Hamlet",
+        "ko": "마을",
+        "ja": "町",
+        "zh-CN": "城镇",
+        "zh-TW": "城鎮",
+        "fr": "Hameau",
+        "de": "Dorf",
+        "es-ES": "Feudo",
+        "it": "Villaggio",
+        "ru": "Город",
+        "pl": "Miasto",
+        "cs": "Město",
+        "pt-BR": "Vila",
+        "ko-x-project": "마을"
+      }
+    },
+    {
+      "key": "menu.hero",
+      "english": "Heroes",
+      "values": {
+        "en": "Heroes",
+        "ko": "영웅",
+        "ja": "ヒーロー",
+        "zh-CN": "英雄",
+        "zh-TW": "英雄",
+        "fr": "Héros",
+        "de": "Helden",
+        "es-ES": "Héroes",
+        "it": "Eroi",
+        "ru": "Герои",
+        "pl": "Bohaterowie",
+        "cs": "Hrdinové",
+        "pt-BR": "Heróis",
+        "ko-x-project": "영웅"
+      }
+    },
+    {
+      "key": "resistance.bleed",
+      "english": "Bleed Resistance",
+      "values": {
+        "en": "Bleed Resistance",
+        "ko": "출혈 저항력",
+        "ja": "出血耐性",
+        "zh-CN": "流血抗性",
+        "zh-TW": "流血抗性",
+        "fr": "Résistance au saignement",
+        "de": "Widerstand gegen Bluten",
+        "es-ES": "Resistencia a la hemorragia",
+        "it": "Resistenza al sanguinamento",
+        "ru": "Сопротивление кровотечению",
+        "pl": "Odporność na krwawienie",
+        "cs": "Odolnost vůči krvácení",
+        "pt-BR": "Resistência a sangramento",
+        "ko-x-project": "출혈 저항력"
+      }
+    },
+    {
+      "key": "resistance.blight",
+      "english": "Blight Resistance",
+      "values": {
+        "en": "Blight Resistance",
+        "ko": "중독 저항력",
+        "ja": "毒耐性",
+        "zh-CN": "腐蚀抗性",
+        "zh-TW": "腐蝕抗性",
+        "fr": "Résistance à l’infection",
+        "de": "Widerstand gegen Gifthauch",
+        "es-ES": "Resistencia a la infección",
+        "it": "Resistenza all'avvelenamento",
+        "ru": "Сопротивление отравлению",
+        "pl": "Odporność na zarazę",
+        "cs": "Odolnost vůči nákaze",
+        "pt-BR": "Resistência à peste",
+        "ko-x-project": "중독 저항력"
+      }
+    },
+    {
+      "key": "resistance.deathblow",
+      "english": "Deathblow Resistance",
+      "values": {
+        "en": "Deathblow Resistance",
+        "ko": "죽음의 일격 저항력",
+        "ja": "デスブロー耐性",
+        "zh-CN": "死亡抗性",
+        "zh-TW": "致死抗性",
+        "fr": "Résistance au coup fatal",
+        "de": "Widerstand gegen Todesstoß",
+        "es-ES": "Resistencia al golpe mortal",
+        "it": "Resistenza al colpo di grazia",
+        "ru": "Сопротивление смертельному удару",
+        "pl": "Odporność na cios śmierci",
+        "cs": "Odolnost vůči smrtící ráně",
+        "pt-BR": "Resistência a golpe fatal",
+        "ko-x-project": "죽음의 일격 저항력"
+      }
+    },
+    {
+      "key": "resistance.debuff",
+      "english": "Debuff Resistance",
+      "values": {
+        "en": "Debuff Resistance",
+        "ko": "약화 저항력",
+        "ja": "弱体化耐性",
+        "zh-CN": "减益抗性",
+        "zh-TW": "減益抗性",
+        "fr": "Résistance aux malus",
+        "de": "Widerstand gegen Schwächung",
+        "es-ES": "Resistencia a las mermas",
+        "it": "Resistenza agli indebolimenti",
+        "ru": "Сопротивление ослаблению",
+        "pl": "Odporność na osłabienie",
+        "cs": "Odolnost vůči oslabení",
+        "pt-BR": "Resistência a penalidades",
+        "ko-x-project": "디버프 저항력"
+      }
+    },
+    {
+      "key": "resistance.disease",
+      "english": "Disease Resistance",
+      "values": {
+        "en": "Disease Resistance",
+        "ko": "질병 저항력",
+        "ja": "病気耐性",
+        "zh-CN": "疾病抗性",
+        "zh-TW": "疾病抗性",
+        "fr": "Résistance aux maladies",
+        "de": "Widerstand gegen Krankheit",
+        "es-ES": "Resistencia a enfermedades",
+        "it": "Resistenza alle malattie",
+        "ru": "Сопротивление болезням",
+        "pl": "Odporność na choroby",
+        "cs": "Odolnost vůči nemocem",
+        "pt-BR": "Resistência a doenças",
+        "ko-x-project": "질병 저항력"
+      }
+    },
+    {
+      "key": "resistance.move",
+      "english": "Move Resistance",
+      "values": {
+        "en": "Move Resistance",
+        "ko": "이동 저항력",
+        "ja": "ムーブ耐性",
+        "zh-CN": "位移抗性",
+        "zh-TW": "位移抗性",
+        "fr": "Résistance au déplacement",
+        "de": "Widerstand gegen Bewegen",
+        "es-ES": "Resistencia al movimiento",
+        "it": "Resistenza allo spostamento",
+        "ru": "Сопротивление перемещению",
+        "pl": "Odporność na przesunięcie",
+        "cs": "Odolnost vůči přesunu",
+        "pt-BR": "Resistência a deslocamento",
+        "ko-x-project": "이동 저항력"
+      }
+    },
+    {
+      "key": "resistance.stun",
+      "english": "Stun Resistance",
+      "values": {
+        "en": "Stun Resistance",
+        "ko": "기절 저항력",
+        "ja": "気絶耐性",
+        "zh-CN": "眩晕抗性",
+        "zh-TW": "暈眩抗性",
+        "fr": "Résistance à l’étourdissement",
+        "de": "Widerstand gegen Betäuben",
+        "es-ES": "Resistencia al aturdimiento",
+        "it": "Resistenza al disorientamento",
+        "ru": "Сопротивление оглушению",
+        "pl": "Odporność na ogłuszenie",
+        "cs": "Odolnost vůči omámení",
+        "pt-BR": "Resistência a atordoamento",
+        "ko-x-project": "기절 저항력"
+      }
+    },
+    {
+      "key": "resistance.trap",
+      "english": "Trap Resistance",
+      "values": {
+        "en": "Trap Resistance",
+        "ko": "함정 저항력",
+        "ja": "トラップ耐性",
+        "zh-CN": "陷阱抗性",
+        "zh-TW": "陷阱抗性",
+        "fr": "Résistance aux pièges",
+        "de": "Widerstand gegen Fallen",
+        "es-ES": "Resistencia a trampas",
+        "it": "Resistenza alle trappole",
+        "ru": "Сопротивление ловушкам",
+        "pl": "Odporność na pułapki",
+        "cs": "Odolnost vůči pastem",
+        "pt-BR": "Resistência a armadilhas",
+        "ko-x-project": "함정 저항력"
+      }
+    },
+    {
+      "key": "stat.accuracy",
+      "english": "ACC",
+      "values": {
+        "en": "ACC",
+        "ko": "명중",
+        "ja": "命中率",
+        "zh-CN": "精准",
+        "zh-TW": "精準",
+        "fr": "Précision",
+        "de": "Präzision",
+        "es-ES": "Precisión",
+        "it": "Precisione",
+        "ru": "Меткость",
+        "pl": "Celność",
+        "cs": "Přesnost",
+        "pt-BR": "Precisão",
+        "ko-x-project": "명중"
+      }
+    },
+    {
+      "key": "stat.critical",
+      "english": "CRIT",
+      "values": {
+        "en": "CRIT",
+        "ko": "치명타",
+        "ja": "クリティカル率",
+        "zh-CN": "暴击率",
+        "zh-TW": "爆擊率",
+        "fr": "Critique",
+        "de": "Kritischer Treffer",
+        "es-ES": "Crítico",
+        "it": "Prob. di critico",
+        "ru": "Шанс крит. удара",
+        "pl": "Szansa na trafienie krytyczne",
+        "cs": "Šance na kritický zásah",
+        "pt-BR": "Chance de crítico",
+        "ko-x-project": "치명타"
+      }
+    },
+    {
+      "key": "stat.damage",
+      "english": "DMG",
+      "values": {
+        "en": "DMG",
+        "ko": "공격력",
+        "ja": "ダメージ",
+        "zh-CN": "伤害",
+        "zh-TW": "傷害",
+        "fr": "Dégâts",
+        "de": "Schaden",
+        "es-ES": "Daño",
+        "it": "Danno",
+        "ru": "Урон",
+        "pl": "Obrażenia",
+        "cs": "Poškození",
+        "pt-BR": "Dano",
+        "ko-x-project": "공격력"
+      }
+    },
+    {
+      "key": "stat.dodge",
+      "english": "DODGE",
+      "values": {
+        "en": "DODGE",
+        "ko": "회피",
+        "ja": "回避",
+        "zh-CN": "闪避",
+        "zh-TW": "閃避",
+        "fr": "Esquive",
+        "de": "Ausweichen",
+        "es-ES": "Evasión",
+        "it": "Schivata",
+        "ru": "Уклонение",
+        "pl": "Unik",
+        "cs": "Úhyb",
+        "pt-BR": "Esquiva",
+        "ko-x-project": "회피"
+      }
+    },
+    {
+      "key": "stat.max_hp",
+      "english": "Max HP",
+      "values": {
+        "en": "Max HP",
+        "ko": "최대 체력",
+        "ja": "最大HP",
+        "zh-CN": "最大生命值",
+        "zh-TW": "最大生命值",
+        "fr": "PV max.",
+        "de": "Max. LP",
+        "es-ES": "PV máx.",
+        "it": "PS max",
+        "ru": "Макс. ОЗ",
+        "pl": "Maks. PZ",
+        "cs": "Max. zdraví",
+        "pt-BR": "PV máx.",
+        "ko-x-project": "최대 체력"
+      }
+    },
+    {
+      "key": "stat.protection",
+      "english": "PROT",
+      "values": {
+        "en": "PROT",
+        "ko": "방어도",
+        "ja": "防御力",
+        "zh-CN": "防护",
+        "zh-TW": "防禦",
+        "fr": "Protection",
+        "de": "Abwehr",
+        "es-ES": "Protección",
+        "it": "Protezione",
+        "ru": "Защита",
+        "pl": "Ochrona",
+        "cs": "Ochrana",
+        "pt-BR": "Proteção",
+        "ko-x-project": "방어도"
+      }
+    },
+    {
+      "key": "stat.speed",
+      "english": "SPD",
+      "values": {
+        "en": "SPD",
+        "ko": "속도",
+        "ja": "速度",
+        "zh-CN": "速度",
+        "zh-TW": "速度",
+        "fr": "Vitesse",
+        "de": "Geschwindigkeit",
+        "es-ES": "Velocidad",
+        "it": "Velocità",
+        "ru": "Скорость",
+        "pl": "Szybkość",
+        "cs": "Rychlost",
+        "pt-BR": "Velocidade",
+        "ko-x-project": "속도"
+      }
+    },
+    {
+      "key": "stat.virtue_chance",
+      "english": "Virtue Chance",
+      "values": {
+        "en": "Virtue Chance",
+        "ko": "영웅의 기상 확률",
+        "ja": "徳の発現確率",
+        "zh-CN": "美德概率",
+        "zh-TW": "美德機率",
+        "fr": "Chance de vertu",
+        "de": "Tugendchance",
+        "es-ES": "Probabilidad de virtud",
+        "it": "Probabilità di virtù",
+        "ru": "Шанс душевного подъёма",
+        "pl": "Szansa na cnotę",
+        "cs": "Šance na ctnost",
+        "pt-BR": "Chance de virtude",
+        "ko-x-project": "영웅의 기상 확률"
+      }
+    },
+    {
+      "key": "status.value_authored_gold_value_prerequisite_resolve_value_value",
+      "english": "  {ref_data_id} | authored gold {req_gold} | prerequisite Resolve {req_minimum_resolve} | {req_level_status}",
+      "values": {
+        "en": "  {ref_data_id} | authored gold {req_gold} | prerequisite Resolve {req_minimum_resolve} | {req_level_status}",
+        "ko": "  {ref_data_id} | 작성된 골드 {req_gold} | 필요 결의 {req_minimum_resolve} | {req_level_status}",
+        "ja": "  {ref_data_id} | 記述されたゴールド {req_gold} | 必要レベル {req_minimum_resolve} | {req_level_status}",
+        "zh-CN": "  {ref_data_id} | 原始定义金币 {req_gold} | 所需决心等级 {req_minimum_resolve} | {req_level_status}",
+        "zh-TW": "  {ref_data_id} | 原始定義金幣 {req_gold} | 所需決心等級 {req_minimum_resolve} | {req_level_status}",
+        "fr": "  {ref_data_id} | or déclaré {req_gold} | cran requis {req_minimum_resolve} | {req_level_status}",
+        "de": "  {ref_data_id} | definiertes Gold {req_gold} | erforderliche Entschlossenheit {req_minimum_resolve} | {req_level_status}",
+        "es-ES": "  {ref_data_id} | oro definido {req_gold} | determinación requerida {req_minimum_resolve} | {req_level_status}",
+        "it": "  {ref_data_id} | oro dichiarato {req_gold} | Risolutezza richiesta {req_minimum_resolve} | {req_level_status}",
+        "ru": "  {ref_data_id} | объявленное золото {req_gold} | необходимая решимость {req_minimum_resolve} | {req_level_status}",
+        "pl": "  {ref_data_id} | zadeklarowane złoto {req_gold} | wymagana determinacja {req_minimum_resolve} | {req_level_status}",
+        "cs": "  {ref_data_id} | deklarované zlato {req_gold} | požadované odhodlání {req_minimum_resolve} | {req_level_status}",
+        "pt-BR": "  {ref_data_id} | ouro declarado {req_gold} | determinação exigida {req_minimum_resolve} | {req_level_status}",
+        "ko-x-project": "  {ref_data_id} | 작성된 골드 {req_gold} | 필요 결의 {req_minimum_resolve} | {req_level_status}"
+      }
+    },
+    {
+      "key": "status.virtual_resolve_level_value",
+      "english": "Virtual Resolve level: {selection_resolve_level}",
+      "values": {
+        "en": "Virtual Resolve level: {selection_resolve_level}",
+        "ko": "가상 결의 레벨: {selection_resolve_level}",
+        "ja": "仮想レベル: {selection_resolve_level}",
+        "zh-CN": "虚拟决心等级: {selection_resolve_level}",
+        "zh-TW": "虛擬決心等級: {selection_resolve_level}",
+        "fr": "Niveau de cran virtuel : {selection_resolve_level}",
+        "de": "Virtuelle Entschlossenheitsstufe: {selection_resolve_level}",
+        "es-ES": "Nivel de determinación virtual: {selection_resolve_level}",
+        "it": "Livello di Risolutezza virtuale: {selection_resolve_level}",
+        "ru": "Виртуальный уровень решимости: {selection_resolve_level}",
+        "pl": "Wirtualny poziom determinacji: {selection_resolve_level}",
+        "cs": "Virtuální úroveň odhodlání: {selection_resolve_level}",
+        "pt-BR": "Nível virtual de determinação: {selection_resolve_level}",
+        "ko-x-project": "가상 결의 레벨: {selection_resolve_level}"
+      }
+    },
+    {
+      "key": "tab.trinkets_sets_quirks_effects",
+      "english": "Trinkets / Sets / Quirks / Effects",
+      "values": {
+        "en": "Trinkets / Sets / Quirks / Effects",
+        "ko": "장신구 / 세트 / 기벽 / 효과",
+        "ja": "トリンケット / セット / 奇癖 / 効果",
+        "zh-CN": "饰品 / 套装 / 怪癖 / 效果",
+        "zh-TW": "飾品 / 套裝 / 怪癖 / 效果",
+        "fr": "Breloques / Ensembles / Manies / Effets",
+        "de": "Accessoires / Sets / Ticks / Effekte",
+        "es-ES": "Abalorios / conjuntos / rasgos / efectos",
+        "it": "Accessori / set / ossessioni / effetti",
+        "ru": "Аксессуары / наборы / черты характера / эффекты",
+        "pl": "Błyskotki / zestawy / nawyki / efekty",
+        "cs": "Doplňky / sady / rysy / efekty",
+        "pt-BR": "Preciosidades / conjuntos / peculiaridades / efeitos",
+        "ko-x-project": "장신구 / 세트 / 기벽 / 효과"
+      }
+    }
+  ],
+  "common_term_review": "Reviewed menu/label/related tabs, stats, resistances, resolve variants, quirks, trinkets and buffs across existing catalogs. Terms have consistent bases with grammar/context differences; no claim of native or official correctness.",
+  "open": [
+    "Original matching game XML/LOC2 and exact string IDs remain unavailable; official term claims not upgraded. Trap Resistance semantic difference, provisional Polish Resolve and other prior glossary uncertainties remain open.",
+    "Future frontend string inventory and binding, runtime rendering and UAT belong to separate work; report only, no design or code implementation.",
+    "Earlier per-language review reports remain historical evidence pinned to prior blobs; use this report and exact change log as current saved catalog evidence. Preserve pack metadata 1.0.0 for now; revision 1.1 is audit record, not product approval.",
+    "Regex scoped token checks and reviewed source snippets do not prove exhaustive runtime protection."
+  ]
+}

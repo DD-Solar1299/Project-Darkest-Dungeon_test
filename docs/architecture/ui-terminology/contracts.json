@@ -1,0 +1,3797 @@
+{
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "source_commit": "ca17c79939e55b1bae0e490392130c6ca37a6637",
+  "coverage": {
+    "expected": 12,
+    "files": [
+      "src/dd_viewer/frontend/__init__.py",
+      "src/dd_viewer/frontend/app/__init__.py",
+      "src/dd_viewer/frontend/components/__init__.py",
+      "src/dd_viewer/shared/errors.py",
+      "src/dd_viewer/shared/contracts/result.py",
+      "src/dd_viewer/shared/contracts/task.py",
+      "src/dd_viewer/shared/models/hero_build.py",
+      "src/dd_viewer/shared/models/hero_skill.py",
+      "src/dd_viewer/shared/models/hero_codex.py",
+      "src/dd_viewer/shared/models/localization.py",
+      "src/dd_viewer/shared/models/workspace_status.py",
+      "src/dd_viewer/shared/models/data_record.py"
+    ],
+    "failed": []
+  },
+  "method": "Selected contracts: identifiers preserved, generated English labels are proposals, not current UI text. Field exposure must be verified. Frontend package init files included for coverage.",
+  "counts": {
+    "diagnostic_enum": 16,
+    "error_code": 15,
+    "data_field": 262,
+    "state_enum": 19
+  },
+  "rows": [
+    {
+      "category": "diagnostic_enum",
+      "identifier": "SOURCE",
+      "owner": "ErrorCategory",
+      "english_candidate": "Source",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 14
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "IO",
+      "owner": "ErrorCategory",
+      "english_candidate": "Io",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 15
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "PARSE",
+      "owner": "ErrorCategory",
+      "english_candidate": "Parse",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 16
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "IDENTITY",
+      "owner": "ErrorCategory",
+      "english_candidate": "Identity",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 17
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "RELATION",
+      "owner": "ErrorCategory",
+      "english_candidate": "Relation",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 18
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "LOC",
+      "owner": "ErrorCategory",
+      "english_candidate": "Loc",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 19
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "RESOURCE",
+      "owner": "ErrorCategory",
+      "english_candidate": "Resource",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 20
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "VALIDATION",
+      "owner": "ErrorCategory",
+      "english_candidate": "Validation",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 21
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "WORKSPACE",
+      "owner": "ErrorCategory",
+      "english_candidate": "Workspace",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 22
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "EXPORT",
+      "owner": "ErrorCategory",
+      "english_candidate": "Export",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 23
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "AUTH",
+      "owner": "ErrorCategory",
+      "english_candidate": "Auth",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 24
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "TASK",
+      "owner": "ErrorCategory",
+      "english_candidate": "Task",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 25
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "INTERNAL",
+      "owner": "ErrorCategory",
+      "english_candidate": "Internal",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 26
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "NOT_FOUND",
+      "owner": "ErrorCode",
+      "english_candidate": "Not found",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 30
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "AMBIGUOUS",
+      "owner": "ErrorCode",
+      "english_candidate": "Ambiguous",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 31
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "INVALID_INPUT",
+      "owner": "ErrorCode",
+      "english_candidate": "Invalid input",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 32
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "INVALID_PATH",
+      "owner": "ErrorCode",
+      "english_candidate": "Invalid path",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 33
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "ACCESS_DENIED",
+      "owner": "ErrorCode",
+      "english_candidate": "Access denied",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 34
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "UNSUPPORTED",
+      "owner": "ErrorCode",
+      "english_candidate": "Unsupported",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 35
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "PARSE_ERROR",
+      "owner": "ErrorCode",
+      "english_candidate": "Parse error",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 36
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "RESOURCE_MISSING",
+      "owner": "ErrorCode",
+      "english_candidate": "Resource missing",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 37
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "STALE_REVISION",
+      "owner": "ErrorCode",
+      "english_candidate": "Stale revision",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 38
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "CONFLICT",
+      "owner": "ErrorCode",
+      "english_candidate": "Conflict",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 39
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "APPROVAL_REQUIRED",
+      "owner": "ErrorCode",
+      "english_candidate": "Approval required",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 40
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "VALIDATION_FAILED",
+      "owner": "ErrorCode",
+      "english_candidate": "Validation failed",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 41
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "IO_ERROR",
+      "owner": "ErrorCode",
+      "english_candidate": "Io error",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 42
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "CANCELLED",
+      "owner": "ErrorCode",
+      "english_candidate": "Cancelled",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 43
+      }
+    },
+    {
+      "category": "error_code",
+      "identifier": "INTERNAL_ERROR",
+      "owner": "ErrorCode",
+      "english_candidate": "Internal error",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 44
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "INFO",
+      "owner": "Severity",
+      "english_candidate": "Info",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 48
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "WARNING",
+      "owner": "Severity",
+      "english_candidate": "Warning",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 49
+      }
+    },
+    {
+      "category": "diagnostic_enum",
+      "identifier": "ERROR",
+      "owner": "Severity",
+      "english_candidate": "Error",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 50
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "code",
+      "owner": "ErrorInfo",
+      "english_candidate": "Code",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 55
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "category",
+      "owner": "ErrorInfo",
+      "english_candidate": "Category",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 56
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "severity",
+      "owner": "ErrorInfo",
+      "english_candidate": "Severity",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 57
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "message_key",
+      "owner": "ErrorInfo",
+      "english_candidate": "Message key",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 58
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "safe_context",
+      "owner": "ErrorInfo",
+      "english_candidate": "Safe context",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 59
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "source_ref",
+      "owner": "ErrorInfo",
+      "english_candidate": "Source ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 60
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "file_ref",
+      "owner": "ErrorInfo",
+      "english_candidate": "File ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 61
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "record_ref",
+      "owner": "ErrorInfo",
+      "english_candidate": "Record ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 62
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "revision",
+      "owner": "ErrorInfo",
+      "english_candidate": "Revision",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 63
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "operation_id",
+      "owner": "ErrorInfo",
+      "english_candidate": "Operation id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 64
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "retryable",
+      "owner": "ErrorInfo",
+      "english_candidate": "Retryable",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 65
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "cause_ref",
+      "owner": "ErrorInfo",
+      "english_candidate": "Cause ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/errors.py",
+        "line": 66
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "OK",
+      "owner": "ResultStatus",
+      "english_candidate": "Ok",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 18
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "PARTIAL",
+      "owner": "ResultStatus",
+      "english_candidate": "Partial",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 19
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "ERROR",
+      "owner": "ResultStatus",
+      "english_candidate": "Error",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 20
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "CANCELLED",
+      "owner": "ResultStatus",
+      "english_candidate": "Cancelled",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 21
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "status",
+      "owner": "Result",
+      "english_candidate": "Status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 26
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "data",
+      "owner": "Result",
+      "english_candidate": "Data",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 27
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "warnings",
+      "owner": "Result",
+      "english_candidate": "Warnings",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 28
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "errors",
+      "owner": "Result",
+      "english_candidate": "Errors",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 29
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "evidence",
+      "owner": "Result",
+      "english_candidate": "Evidence",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 30
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "verification",
+      "owner": "Result",
+      "english_candidate": "Verification",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 31
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "revision",
+      "owner": "Result",
+      "english_candidate": "Revision",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 32
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "operation_id",
+      "owner": "Result",
+      "english_candidate": "Operation id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 33
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "ref",
+      "owner": "RecordSnapshot",
+      "english_candidate": "Ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 63
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "raw_data",
+      "owner": "RecordSnapshot",
+      "english_candidate": "Raw data",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 64
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "parsed_data",
+      "owner": "RecordSnapshot",
+      "english_candidate": "Parsed data",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 65
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "user_changes",
+      "owner": "RecordSnapshot",
+      "english_candidate": "User changes",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 66
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "localization",
+      "owner": "RecordSnapshot",
+      "english_candidate": "Localization",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 67
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "metadata",
+      "owner": "RecordSnapshot",
+      "english_candidate": "Metadata",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 68
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "related_files",
+      "owner": "RecordSnapshot",
+      "english_candidate": "Related files",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 69
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "evidence",
+      "owner": "RecordSnapshot",
+      "english_candidate": "Evidence",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 70
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "relations",
+      "owner": "RecordSnapshot",
+      "english_candidate": "Relations",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/result.py",
+        "line": 71
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "QUEUED",
+      "owner": "TaskState",
+      "english_candidate": "Queued",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 10
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "RUNNING",
+      "owner": "TaskState",
+      "english_candidate": "Running",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 11
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "CANCEL_REQUESTED",
+      "owner": "TaskState",
+      "english_candidate": "Cancel requested",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 12
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "SUCCEEDED",
+      "owner": "TaskState",
+      "english_candidate": "Succeeded",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 13
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "PARTIAL",
+      "owner": "TaskState",
+      "english_candidate": "Partial",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 14
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "FAILED",
+      "owner": "TaskState",
+      "english_candidate": "Failed",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 15
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "CANCELLED",
+      "owner": "TaskState",
+      "english_candidate": "Cancelled",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 16
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "operation_id",
+      "owner": "TaskRef",
+      "english_candidate": "Operation id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 25
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "state",
+      "owner": "TaskRef",
+      "english_candidate": "State",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 26
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "generation",
+      "owner": "TaskRef",
+      "english_candidate": "Generation",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 27
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "revision_context",
+      "owner": "TaskRef",
+      "english_candidate": "Revision context",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 28
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "task",
+      "owner": "TaskEvent",
+      "english_candidate": "Task",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 39
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "sequence",
+      "owner": "TaskEvent",
+      "english_candidate": "Sequence",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 40
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "message_key",
+      "owner": "TaskEvent",
+      "english_candidate": "Message key",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 41
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "progress",
+      "owner": "TaskEvent",
+      "english_candidate": "Progress",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 42
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "result_ref",
+      "owner": "TaskEvent",
+      "english_candidate": "Result ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/contracts/task.py",
+        "line": 43
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "name",
+      "owner": "StatOverride",
+      "english_candidate": "Name",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 20
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "values",
+      "owner": "StatOverride",
+      "english_candidate": "Values",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 21
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "generation",
+      "owner": "BuildSelection",
+      "english_candidate": "Generation",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 37
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "weapon",
+      "owner": "BuildSelection",
+      "english_candidate": "Weapon",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 38
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "armour",
+      "owner": "BuildSelection",
+      "english_candidate": "Armour",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 39
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "skill",
+      "owner": "BuildSelection",
+      "english_candidate": "Skill",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 40
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "extra_skills",
+      "owner": "BuildSelection",
+      "english_candidate": "Extra skills",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 41
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "direct_mode",
+      "owner": "BuildSelection",
+      "english_candidate": "Direct mode",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 42
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "overrides",
+      "owner": "BuildSelection",
+      "english_candidate": "Overrides",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 43
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "modifiers",
+      "owner": "BuildSelection",
+      "english_candidate": "Modifiers",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 44
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "resolve_level",
+      "owner": "BuildSelection",
+      "english_candidate": "Resolve level",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 45
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "mechanic_mode",
+      "owner": "BuildSelection",
+      "english_candidate": "Mechanic mode",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 46
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "ref",
+      "owner": "EquipmentOption",
+      "english_candidate": "Ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 80
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "file_ref",
+      "owner": "EquipmentOption",
+      "english_candidate": "File ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 81
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "line",
+      "owner": "EquipmentOption",
+      "english_candidate": "Line",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 82
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "values",
+      "owner": "EquipmentOption",
+      "english_candidate": "Values",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 83
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "base_candidate",
+      "owner": "EquipmentOption",
+      "english_candidate": "Base candidate",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 84
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "name_suffix",
+      "owner": "EquipmentOption",
+      "english_candidate": "Name suffix",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 85
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "ref",
+      "owner": "EquipmentStatEvidence",
+      "english_candidate": "Ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 89
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "file_ref",
+      "owner": "EquipmentStatEvidence",
+      "english_candidate": "File ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 90
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "line",
+      "owner": "EquipmentStatEvidence",
+      "english_candidate": "Line",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 91
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "observation",
+      "owner": "EquipmentStatEvidence",
+      "english_candidate": "Observation",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 92
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "name",
+      "owner": "BuildStat",
+      "english_candidate": "Name",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 96
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "unit",
+      "owner": "BuildStat",
+      "english_candidate": "Unit",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 97
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "base_fields",
+      "owner": "BuildStat",
+      "english_candidate": "Base fields",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 98
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "selected_equipment",
+      "owner": "BuildStat",
+      "english_candidate": "Selected equipment",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 99
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "normal_status",
+      "owner": "BuildStat",
+      "english_candidate": "Normal status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 100
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "normal_values",
+      "owner": "BuildStat",
+      "english_candidate": "Normal values",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 101
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "direct_values",
+      "owner": "BuildStat",
+      "english_candidate": "Direct values",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 102
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "skill_ref",
+      "owner": "BuildEffectEvidence",
+      "english_candidate": "Skill ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 106
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "relation",
+      "owner": "BuildEffectEvidence",
+      "english_candidate": "Relation",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 107
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "application_status",
+      "owner": "BuildEffectEvidence",
+      "english_candidate": "Application status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 108
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "ref",
+      "owner": "ModifierObservation",
+      "english_candidate": "Ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 112
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "file_ref",
+      "owner": "ModifierObservation",
+      "english_candidate": "File ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 113
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "span",
+      "owner": "ModifierObservation",
+      "english_candidate": "Span",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 114
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "conditions",
+      "owner": "ModifierObservation",
+      "english_candidate": "Conditions",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 115
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "relations",
+      "owner": "ModifierObservation",
+      "english_candidate": "Relations",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 116
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "relation_coverage",
+      "owner": "ModifierObservation",
+      "english_candidate": "Relation coverage",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 117
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "definition",
+      "owner": "ModifierObservation",
+      "english_candidate": "Definition",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 118
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "status",
+      "owner": "ModifierObservation",
+      "english_candidate": "Status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 119
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "ref",
+      "owner": "SetObservation",
+      "english_candidate": "Ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 123
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "data_id",
+      "owner": "SetObservation",
+      "english_candidate": "Data id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 124
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "source_id",
+      "owner": "SetObservation",
+      "english_candidate": "Source id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 125
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "members",
+      "owner": "SetObservation",
+      "english_candidate": "Members",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 126
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "status",
+      "owner": "SetObservation",
+      "english_candidate": "Status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 127
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "relations",
+      "owner": "SetObservation",
+      "english_candidate": "Relations",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 128
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "ref",
+      "owner": "UpgradeRequirementObservation",
+      "english_candidate": "Ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 132
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "file_ref",
+      "owner": "UpgradeRequirementObservation",
+      "english_candidate": "File ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 133
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "span",
+      "owner": "UpgradeRequirementObservation",
+      "english_candidate": "Span",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 134
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "definition",
+      "owner": "UpgradeRequirementObservation",
+      "english_candidate": "Definition",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 135
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "gold",
+      "owner": "UpgradeRequirementObservation",
+      "english_candidate": "Gold",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 136
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "minimum_resolve",
+      "owner": "UpgradeRequirementObservation",
+      "english_candidate": "Minimum resolve",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 137
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "level_status",
+      "owner": "UpgradeRequirementObservation",
+      "english_candidate": "Level status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 138
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "raw_status",
+      "owner": "UpgradeRequirementObservation",
+      "english_candidate": "Raw status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 139
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "component",
+      "owner": "UpgradeObservation",
+      "english_candidate": "Component",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 143
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "info_ref",
+      "owner": "UpgradeObservation",
+      "english_candidate": "Info ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 144
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "line",
+      "owner": "UpgradeObservation",
+      "english_candidate": "Line",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 145
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "code",
+      "owner": "UpgradeObservation",
+      "english_candidate": "Code",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 146
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "tree_id",
+      "owner": "UpgradeObservation",
+      "english_candidate": "Tree id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 147
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "tree",
+      "owner": "UpgradeObservation",
+      "english_candidate": "Tree",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 148
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "status",
+      "owner": "UpgradeObservation",
+      "english_candidate": "Status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 149
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "requirements",
+      "owner": "UpgradeObservation",
+      "english_candidate": "Requirements",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 150
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "complete",
+      "owner": "UpgradeObservation",
+      "english_candidate": "Complete",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 151
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "role",
+      "owner": "BuildingObservation",
+      "english_candidate": "Role",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 155
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "status",
+      "owner": "BuildingObservation",
+      "english_candidate": "Status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 156
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "tree_refs",
+      "owner": "BuildingObservation",
+      "english_candidate": "Tree refs",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 157
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "evidence_url",
+      "owner": "BuildingObservation",
+      "english_candidate": "Evidence url",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 158
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "hero_ref",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Hero ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 162
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "index_revision",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Index revision",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 163
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "localization",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Localization",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 164
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "mode",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Mode",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 165
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "selection",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Selection",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 166
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "base_stat_fields",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Base stat fields",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 167
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "equipment",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Equipment",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 168
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "skills",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Skills",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 169
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "final_status",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Final status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 170
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "execution_allowed",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Execution allowed",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 171
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "blockers",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Blockers",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 172
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "stats",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Stats",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 174
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "potential_effects",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Potential effects",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 175
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "effect_coverage",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Effect coverage",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 176
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "active_effects_status",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Active effects status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 177
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "modifier_observations",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Modifier observations",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 178
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "set_observations",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Set observations",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 179
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "upgrade_observations",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Upgrade observations",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 180
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "buildings",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Buildings",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 181
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "initial_recommendation",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Initial recommendation",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 182
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "original_tags_status",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Original tags status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 183
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "analysis_tags_status",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Analysis tags status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 184
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "mechanics",
+      "owner": "BuildSnapshot",
+      "english_candidate": "Mechanics",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_build.py",
+        "line": 185
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "fields",
+      "owner": "RankObservation",
+      "english_candidate": "Fields",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 11
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "status",
+      "owner": "RankObservation",
+      "english_candidate": "Status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 12
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "ranks",
+      "owner": "RankObservation",
+      "english_candidate": "Ranks",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 13
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "faction",
+      "owner": "RankObservation",
+      "english_candidate": "Faction",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 14
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "selection",
+      "owner": "RankObservation",
+      "english_candidate": "Selection",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 15
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "rule",
+      "owner": "RankObservation",
+      "english_candidate": "Rule",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 16
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "info_ref",
+      "owner": "SkillLevel",
+      "english_candidate": "Info ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 20
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "node",
+      "owner": "SkillLevel",
+      "english_candidate": "Node",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 21
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "level",
+      "owner": "SkillLevel",
+      "english_candidate": "Level",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 22
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "level_status",
+      "owner": "SkillLevel",
+      "english_candidate": "Level status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 23
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "launch",
+      "owner": "SkillLevel",
+      "english_candidate": "Launch",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 24
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "target",
+      "owner": "SkillLevel",
+      "english_candidate": "Target",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 25
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "record_ref",
+      "owner": "SkillLevel",
+      "english_candidate": "Record ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 26
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "binding_status",
+      "owner": "SkillLevel",
+      "english_candidate": "Binding status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 27
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "effects",
+      "owner": "SkillLevel",
+      "english_candidate": "Effects",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 28
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "effects_complete",
+      "owner": "SkillLevel",
+      "english_candidate": "Effects complete",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 29
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "art_ref",
+      "owner": "SkillAction",
+      "english_candidate": "Art ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 33
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "kind",
+      "owner": "SkillAction",
+      "english_candidate": "Kind",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 34
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "skill_id",
+      "owner": "SkillAction",
+      "english_candidate": "Skill id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 35
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "node",
+      "owner": "SkillAction",
+      "english_candidate": "Node",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 36
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "animation",
+      "owner": "SkillAction",
+      "english_candidate": "Animation",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 37
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "field",
+      "owner": "SkillAction",
+      "english_candidate": "Field",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 38
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "kind",
+      "owner": "StaticSkill",
+      "english_candidate": "Kind",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 42
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "data_id",
+      "owner": "StaticSkill",
+      "english_candidate": "Data id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 43
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "status",
+      "owner": "StaticSkill",
+      "english_candidate": "Status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 44
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "levels",
+      "owner": "StaticSkill",
+      "english_candidate": "Levels",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 45
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "action",
+      "owner": "StaticSkill",
+      "english_candidate": "Action",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 46
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "localized_name",
+      "owner": "StaticSkill",
+      "english_candidate": "Localized name",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 47
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "localization_key",
+      "owner": "StaticSkill",
+      "english_candidate": "Localization key",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_skill.py",
+        "line": 48
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "key",
+      "owner": "CodexKeyClaim",
+      "english_candidate": "Key",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 15
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "origin_ref",
+      "owner": "CodexKeyClaim",
+      "english_candidate": "Origin ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 16
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "file_ref",
+      "owner": "CodexKeyClaim",
+      "english_candidate": "File ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 17
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "line",
+      "owner": "CodexKeyClaim",
+      "english_candidate": "Line",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 18
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "field",
+      "owner": "CodexKeyClaim",
+      "english_candidate": "Field",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 19
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "raw",
+      "owner": "CodexKeyClaim",
+      "english_candidate": "Raw",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 20
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "key",
+      "owner": "CodexTextCandidate",
+      "english_candidate": "Key",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 24
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "value",
+      "owner": "CodexTextCandidate",
+      "english_candidate": "Value",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 25
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "association",
+      "owner": "CodexTextCandidate",
+      "english_candidate": "Association",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 26
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "category",
+      "owner": "CodexTextCandidate",
+      "english_candidate": "Category",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 27
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "claims",
+      "owner": "CodexTextCandidate",
+      "english_candidate": "Claims",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 28
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "trigger_status",
+      "owner": "CodexTextCandidate",
+      "english_candidate": "Trigger status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 29
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "ref",
+      "owner": "CodexContent",
+      "english_candidate": "Ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 33
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "file_ref",
+      "owner": "CodexContent",
+      "english_candidate": "File ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 34
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "span",
+      "owner": "CodexContent",
+      "english_candidate": "Span",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 35
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "definition",
+      "owner": "CodexContent",
+      "english_candidate": "Definition",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 36
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "members",
+      "owner": "CodexContent",
+      "english_candidate": "Members",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 37
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "recruit_claims",
+      "owner": "CodexContent",
+      "english_candidate": "Recruit claims",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 38
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "relations",
+      "owner": "CodexContent",
+      "english_candidate": "Relations",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 39
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "relation_status",
+      "owner": "CodexContent",
+      "english_candidate": "Relation status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 40
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "name",
+      "owner": "CodexContent",
+      "english_candidate": "Name",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 41
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "name_key_candidate",
+      "owner": "CodexContent",
+      "english_candidate": "Name key candidate",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 42
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "hero_ref",
+      "owner": "HeroCodex",
+      "english_candidate": "Hero ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 46
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "index_revision",
+      "owner": "HeroCodex",
+      "english_candidate": "Index revision",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 47
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "detail",
+      "owner": "HeroCodex",
+      "english_candidate": "Detail",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 48
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "registered_names",
+      "owner": "HeroCodex",
+      "english_candidate": "Registered names",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 49
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "text_candidates",
+      "owner": "HeroCodex",
+      "english_candidate": "Text candidates",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 50
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "text_status",
+      "owner": "HeroCodex",
+      "english_candidate": "Text status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 51
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "truncated",
+      "owner": "HeroCodex",
+      "english_candidate": "Truncated",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 52
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "mechanics",
+      "owner": "HeroCodex",
+      "english_candidate": "Mechanics",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 53
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "background_status",
+      "owner": "HeroCodex",
+      "english_candidate": "Background status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 54
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "journal_status",
+      "owner": "HeroCodex",
+      "english_candidate": "Journal status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 55
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "party_status",
+      "owner": "HeroCodex",
+      "english_candidate": "Party status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 56
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "town_event_status",
+      "owner": "HeroCodex",
+      "english_candidate": "Town event status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 57
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "special_event_status",
+      "owner": "HeroCodex",
+      "english_candidate": "Special event status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 58
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "comic_status",
+      "owner": "HeroCodex",
+      "english_candidate": "Comic status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 59
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "relationship_status",
+      "owner": "HeroCodex",
+      "english_candidate": "Relationship status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 60
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "related_content_status",
+      "owner": "HeroCodex",
+      "english_candidate": "Related content status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 61
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "parties",
+      "owner": "HeroCodex",
+      "english_candidate": "Parties",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 62
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "town_events",
+      "owner": "HeroCodex",
+      "english_candidate": "Town events",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 63
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "buildings",
+      "owner": "HeroCodex",
+      "english_candidate": "Buildings",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 64
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "related_content",
+      "owner": "HeroCodex",
+      "english_candidate": "Related content",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 65
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "special_events",
+      "owner": "HeroCodex",
+      "english_candidate": "Special events",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/hero_codex.py",
+        "line": 66
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "OK",
+      "owner": "LocalizationStatus",
+      "english_candidate": "Ok",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 9
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "ERROR",
+      "owner": "LocalizationStatus",
+      "english_candidate": "Error",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 10
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "UNSUPPORTED",
+      "owner": "LocalizationStatus",
+      "english_candidate": "Unsupported",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 11
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "STALE",
+      "owner": "LocalizationStatus",
+      "english_candidate": "Stale",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 12
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "MISSING",
+      "owner": "LocalizationStatus",
+      "english_candidate": "Missing",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 13
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "AMBIGUOUS",
+      "owner": "LocalizationStatus",
+      "english_candidate": "Ambiguous",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 14
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "UNKNOWN",
+      "owner": "LocalizationStatus",
+      "english_candidate": "Unknown",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 15
+      }
+    },
+    {
+      "category": "state_enum",
+      "identifier": "FALLBACK_ID",
+      "owner": "LocalizationStatus",
+      "english_candidate": "Fallback id",
+      "translate_identifier": false,
+      "status": "LABEL_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 16
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "file_ref",
+      "owner": "LocalizationEntry",
+      "english_candidate": "File ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 21
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "language_raw",
+      "owner": "LocalizationEntry",
+      "english_candidate": "Language raw",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 22
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "language",
+      "owner": "LocalizationEntry",
+      "english_candidate": "Language",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 23
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "key",
+      "owner": "LocalizationEntry",
+      "english_candidate": "Key",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 24
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "occurrence",
+      "owner": "LocalizationEntry",
+      "english_candidate": "Occurrence",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 25
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "text",
+      "owner": "LocalizationEntry",
+      "english_candidate": "Text",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 26
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "span",
+      "owner": "LocalizationEntry",
+      "english_candidate": "Span",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 27
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "fingerprint",
+      "owner": "LocalizationEntry",
+      "english_candidate": "Fingerprint",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 28
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "file_ref",
+      "owner": "LocalizationReport",
+      "english_candidate": "File ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 33
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "status",
+      "owner": "LocalizationReport",
+      "english_candidate": "Status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 34
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "entries",
+      "owner": "LocalizationReport",
+      "english_candidate": "Entries",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 35
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "raw",
+      "owner": "LocalizationReport",
+      "english_candidate": "Raw",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 36
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "diagnostics",
+      "owner": "LocalizationReport",
+      "english_candidate": "Diagnostics",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 37
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "status",
+      "owner": "LocalizedValue",
+      "english_candidate": "Status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 42
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "entries",
+      "owner": "LocalizedValue",
+      "english_candidate": "Entries",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 43
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "language",
+      "owner": "LocalizedValue",
+      "english_candidate": "Language",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 44
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "fallback_step",
+      "owner": "LocalizedValue",
+      "english_candidate": "Fallback step",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 45
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "display_id",
+      "owner": "LocalizedValue",
+      "english_candidate": "Display id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 46
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "source_id",
+      "owner": "LocalizationSnapshot",
+      "english_candidate": "Source id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 52
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "index_revision",
+      "owner": "LocalizationSnapshot",
+      "english_candidate": "Index revision",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 53
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "reports",
+      "owner": "LocalizationSnapshot",
+      "english_candidate": "Reports",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 54
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "coverage_complete",
+      "owner": "LocalizationSnapshot",
+      "english_candidate": "Coverage complete",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 55
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "stale",
+      "owner": "LocalizationSnapshot",
+      "english_candidate": "Stale",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 56
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "entries",
+      "owner": "LocalizationSearch",
+      "english_candidate": "Entries",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 61
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "index_revision",
+      "owner": "LocalizationSearch",
+      "english_candidate": "Index revision",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 62
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "coverage_complete",
+      "owner": "LocalizationSearch",
+      "english_candidate": "Coverage complete",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 63
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "truncated",
+      "owner": "LocalizationSearch",
+      "english_candidate": "Truncated",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/localization.py",
+        "line": 64
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "workspace_id",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Workspace id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 12
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "base_ref",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Base ref",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 13
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "generation",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Generation",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 14
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "dirty",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Dirty",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 15
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "draft_fingerprint",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Draft fingerprint",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 16
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "preview",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Preview",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 17
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "approval",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Approval",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 18
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "validation",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Validation",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 19
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "validation_stale",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Validation stale",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 20
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "transaction",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Transaction",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 21
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "recovery_required",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Recovery required",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 22
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "recovery_count",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Recovery count",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 23
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "backup_count",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Backup count",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 24
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "can_undo",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Can undo",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 25
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "can_redo",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Can redo",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 26
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "physical_effects_enabled",
+      "owner": "WorkspaceStatus",
+      "english_candidate": "Physical effects enabled",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/workspace_status.py",
+        "line": 28
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "record_id",
+      "owner": "DataRecord",
+      "english_candidate": "Record id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 28
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "data_id",
+      "owner": "DataRecord",
+      "english_candidate": "Data id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 29
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "source",
+      "owner": "DataRecord",
+      "english_candidate": "Source",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 30
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "source_root",
+      "owner": "DataRecord",
+      "english_candidate": "Source root",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 31
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "localization",
+      "owner": "DataRecord",
+      "english_candidate": "Localization",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 32
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "related_refs",
+      "owner": "DataRecord",
+      "english_candidate": "Related refs",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 33
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "raw_data",
+      "owner": "DataRecord",
+      "english_candidate": "Raw data",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 34
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "user_changes",
+      "owner": "DataRecord",
+      "english_candidate": "User changes",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 35
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "data_type",
+      "owner": "DataRecord",
+      "english_candidate": "Data type",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 38
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "source_id",
+      "owner": "DataRecord",
+      "english_candidate": "Source id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 39
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "source_mod_id",
+      "owner": "DataRecord",
+      "english_candidate": "Source mod id",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 40
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "source_path",
+      "owner": "DataRecord",
+      "english_candidate": "Source path",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 41
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "revision",
+      "owner": "DataRecord",
+      "english_candidate": "Revision",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 42
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "parsed_data",
+      "owner": "DataRecord",
+      "english_candidate": "Parsed data",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 43
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "related_files",
+      "owner": "DataRecord",
+      "english_candidate": "Related files",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 44
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "relations",
+      "owner": "DataRecord",
+      "english_candidate": "Relations",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 45
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "evidence",
+      "owner": "DataRecord",
+      "english_candidate": "Evidence",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 46
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "metadata",
+      "owner": "DataRecord",
+      "english_candidate": "Metadata",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 47
+      }
+    },
+    {
+      "category": "data_field",
+      "identifier": "support_status",
+      "owner": "DataRecord",
+      "english_candidate": "Support status",
+      "translate_identifier": false,
+      "status": "FIELD_EXPOSURE_REVIEW",
+      "evidence": {
+        "path": "src/dd_viewer/shared/models/data_record.py",
+        "line": 48
+      }
+    }
+  ],
+  "notes": [
+    {
+      "path": "src/dd_viewer/shared/models/hero_build.py",
+      "line": 13,
+      "source": "BASE_STAT_SLOTS=((\"Max HP\",\"integer\"),(\"DMG\",\"range\"),(\"Protection\",\"percent\"),"
+    },
+    {
+      "path": "src/dd_viewer/shared/models/hero_build.py",
+      "line": 15,
+      "source": "RESISTANCE_SLOTS=tuple((name,\"percent\") for name in (\"Stun\",\"Debuff\",\"Move\",\"Blight\",\"Disease\",\"Bleed\",\"Deathblow\",\"Trap\"))"
+    },
+    {
+      "path": "src/dd_viewer/shared/models/hero_build.py",
+      "line": 16,
+      "source": "STAT_SLOTS=BASE_STAT_SLOTS+RESISTANCE_SLOTS"
+    },
+    {
+      "path": "src/dd_viewer/shared/models/hero_build.py",
+      "line": 24,
+      "source": "unit=dict(STAT_SLOTS).get(self.name) if isinstance(self.name,str) else None"
+    }
+  ]
+}

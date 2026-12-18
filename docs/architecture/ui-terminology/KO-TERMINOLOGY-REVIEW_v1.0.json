@@ -1,0 +1,434 @@
+{
+  "version": "1.0",
+  "status": "CATALOG_COMPLETE_STATIC_CHECKS_PASSED_OFFICIAL_GAME_FILE_CHECK_PENDING",
+  "english_baseline_blob": "dadb24e483799548d33c026cecc761cdaf86835b",
+  "english_master_blob": "682a0af3f9f66a21874288a32fce27cf8761c025",
+  "official_game_file_validation": {
+    "status": "BLOCKED_NO_ORIGINAL_LOCALIZATION_ASSET",
+    "developer_announcement": "https://store.steampowered.com/news/posts/?appids=262060&enddate=1544046456&feed=steam_community_announcements",
+    "announcement_scope": "Official BADA Games localization existence confirmed, not individual in-game strings.",
+    "community_references": [
+      "https://dark.namu.moe/w/다키스트 던전/영웅",
+      "https://dark.namu.moe/w/다키스트 던전/상태",
+      "https://seore.org/raw/다키스트 던전/기벽"
+    ],
+    "terms": [
+      [
+        "Virtue / Affliction",
+        "영웅의 기상 / 붕괴",
+        "영웅의 기상 / 절망"
+      ],
+      [
+        "Buffs / Debuffs",
+        "강화 / 약화 효과",
+        "버프 / 디버프"
+      ],
+      [
+        "Quirks",
+        "기벽",
+        "기벽"
+      ],
+      [
+        "Trinkets",
+        "장신구",
+        "장신구"
+      ],
+      [
+        "Curios",
+        "골동품",
+        "골동품"
+      ],
+      [
+        "Blight",
+        "중독",
+        "중독"
+      ],
+      [
+        "PROT",
+        "방어도",
+        "방어도"
+      ],
+      [
+        "Virtue Chance",
+        "영웅의 기상 확률",
+        "영웅의 기상 확률"
+      ]
+    ],
+    "term_status": "COMMUNITY_CORROBORATED_OR_TRANSLATION_PROPOSAL; no direct original string ID verification",
+    "asset_needed": "Original game localization/*.string_table.xml including english/koreana or matching 0_english.loc2 and 0_koreana.loc2; original read only."
+  },
+  "pack_paths": {
+    "ko": "Languages/Default/ko.json",
+    "ko2": "Languages/User/ko2.json"
+  },
+  "ko2_id": "ko-x-project",
+  "ko2_policy": "Additional user language, filename ko2.json; BCP 47 private-use subtag prevents collision with official ko. Loader acceptance is untested. Does not increase the 13 bundled targets.",
+  "difference_count": 37,
+  "project_overrides": [
+    {
+      "key": "menu.codex.affliction",
+      "english": "Virtue / Affliction",
+      "ko": "영웅의 기상 / 붕괴",
+      "ko2": "영웅의 기상 / 절망",
+      "reason": "Preserve project menu designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "menu.codex.buff",
+      "english": "Buffs / Debuffs",
+      "ko": "강화 / 약화 효과",
+      "ko2": "버프 / 디버프",
+      "reason": "Preserve project menu designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "menu.codex.media",
+      "english": "Sound / Video",
+      "ko": "음성 / 영상",
+      "ko2": "사운드 / 영상",
+      "reason": "Preserve project menu designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "menu.codex.narration",
+      "english": "Narration",
+      "ko": "내레이션",
+      "ko2": "나레이션",
+      "reason": "Preserve project menu designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "menu.design.effects_effect_finder",
+      "english": "Effects / Effect Finder",
+      "ko": "효과 / 효과 검색기",
+      "ko2": "효과 / 효과검색기",
+      "reason": "V2/V3 design label retained; does not approve new route",
+      "evidence": "docs/architecture/MP-06-UI-CONTRACT-MAP_v0.1.json"
+    },
+    {
+      "key": "menu.design.reports",
+      "english": "Reports",
+      "ko": "보고서",
+      "ko2": "리포트",
+      "reason": "V2/V3 design label retained; does not approve new route",
+      "evidence": "docs/architecture/MP-06-UI-CONTRACT-MAP_v0.1.json"
+    },
+    {
+      "key": "menu.hamlet.list",
+      "english": "Hamlet Overview",
+      "ko": "마을 개요",
+      "ko2": "마을 모습",
+      "reason": "Preserve project menu designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "menu.tools.document_export",
+      "english": "Document Export",
+      "ko": "문서 내보내기",
+      "ko2": "내보내기",
+      "reason": "Preserve project menu designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "menu.data.steam",
+      "english": "Steam Workshop Mods",
+      "ko": "Steam 창작마당 모드",
+      "ko2": "Steam Workshop Mods",
+      "reason": "Preserve approved sidebar wording",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "menu.data.workspace",
+      "english": "Workspace Copy",
+      "ko": "작업 공간 복사본",
+      "ko2": "Workspace Copy",
+      "reason": "Preserve approved sidebar wording (C-04)",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "action.import_selected_workspace",
+      "english": "Import selected → Workspace",
+      "ko": "선택 항목 → 작업 공간으로 가져오기",
+      "ko2": "선택 항목 → Workspace로 가져오기",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "action.workspace_copy",
+      "english": "Workspace copy",
+      "ko": "작업 공간 복사",
+      "ko2": "Workspace 복사",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "common.workspace",
+      "english": "Workspace",
+      "ko": "작업 공간",
+      "ko2": "Workspace",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "common.workspace_copy",
+      "english": "Workspace Copy",
+      "ko": "작업 공간 복사본",
+      "ko2": "Workspace Copy",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "diagnostic.category.workspace",
+      "english": "Workspace",
+      "ko": "작업 공간",
+      "ko2": "Workspace",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "hint.global_search",
+      "english": "Global search",
+      "ko": "통합 검색",
+      "ko2": "통합검색",
+      "reason": "Preserve project global-search designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "hint.global_search_pending",
+      "english": "Global search — pending",
+      "ko": "통합 검색 — 대기",
+      "ko2": "통합검색 — 대기",
+      "reason": "Preserve project global-search designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "hint.target_workspace_draft",
+      "english": "Target Workspace draft",
+      "ko": "대상 작업 공간 초안",
+      "ko2": "대상 Workspace 초안",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.buffs_unknown",
+      "english": "Buffs (unknown)",
+      "ko": "강화 효과 (알 수 없음)",
+      "ko2": "버프 (알 수 없음)",
+      "reason": "Preserve project Buff designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.debuff",
+      "english": "Debuff",
+      "ko": "약화 효과",
+      "ko2": "디버프",
+      "reason": "Preserve project Debuff designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.debuffs_unknown",
+      "english": "Debuffs (unknown)",
+      "ko": "약화 효과 (알 수 없음)",
+      "ko2": "디버프 (알 수 없음)",
+      "reason": "Preserve project Debuff designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.import_registered_file_isolated_workspace",
+      "english": "Import registered file — isolated Workspace",
+      "ko": "등록된 파일 가져오기 — 격리된 작업 공간",
+      "ko2": "등록된 파일 가져오기 — 격리된 Workspace",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.original_read_only_workspace_overlay_unavailable",
+      "english": "Original read only · Workspace overlay unavailable",
+      "ko": "원본 읽기 전용 · 작업 공간 오버레이 사용 불가",
+      "ko2": "원본 읽기 전용 · Workspace 오버레이 사용 불가",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.original_read_only_workspace_user_changes_unavailable",
+      "english": "Original read only · Workspace user changes unavailable",
+      "ko": "원본 읽기 전용 · 작업 공간 사용자 변경사항 사용 불가",
+      "ko2": "원본 읽기 전용 · Workspace 사용자 변경사항 사용 불가",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.static_hero_viewer_build_common_detail_and_isolated_workspace_copy_oth",
+      "english": "Static Hero Viewer / Build, common detail and isolated Workspace copy. Other destinations pending.",
+      "ko": "정적 영웅 뷰어 / 구성, 공통 상세 및 격리된 작업 공간 복사. 기타 대상은 대기 중.",
+      "ko2": "정적 영웅 뷰어 / 구성, 공통 상세 및 격리된 Workspace 복사. 기타 대상은 대기 중.",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.steam_workshop_mods",
+      "english": "Steam Workshop Mods",
+      "ko": "Steam 창작마당 모드",
+      "ko2": "Steam Workshop Mods",
+      "reason": "Preserve project Steam Workshop Mods designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.unsaved_workspace_drafts",
+      "english": "Unsaved Workspace drafts",
+      "ko": "미저장 작업 공간 초안",
+      "ko2": "미저장 Workspace 초안",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.view_workspace_result",
+      "english": "View Workspace result",
+      "ko": "작업 공간 결과 보기",
+      "ko2": "Workspace 결과 보기",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.volatile_sample_only_no_real_workspace_registration_or_save_lost_on_ex",
+      "english": "Volatile sample only · no real Workspace registration or save · lost on exit",
+      "ko": "임시 샘플만 · 실제 작업 공간 등록 또는 저장 없음 · 종료 시 소실",
+      "ko2": "임시 샘플만 · 실제 Workspace 등록 또는 저장 없음 · 종료 시 소실",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.workspace_not_run_read_only",
+      "english": "Workspace: NOT_RUN | READ ONLY",
+      "ko": "작업 공간: NOT_RUN | 읽기 전용",
+      "ko2": "Workspace: NOT_RUN | 읽기 전용",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.workspace_task",
+      "english": "Workspace task",
+      "ko": "작업 공간 작업",
+      "ko2": "Workspace 작업",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.workspace_value_revision_value_draft_value",
+      "english": "Workspace {state_workspace_id} | Revision {base} | Draft {state_generation}\n",
+      "ko": "작업 공간 {state_workspace_id} | 리비전 {base} | 초안 {state_generation}\n",
+      "ko2": "Workspace {state_workspace_id} | 리비전 {base} | 초안 {state_generation}\n",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "label.workspace_value_value_value",
+      "english": "Workspace {t_workspace_id} | {t_path} | {t_reason}",
+      "ko": "작업 공간 {t_workspace_id} | {t_path} | {t_reason}",
+      "ko2": "Workspace {t_workspace_id} | {t_path} | {t_reason}",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "resistance.debuff",
+      "english": "Debuff Resistance",
+      "ko": "약화 저항력",
+      "ko2": "디버프 저항력",
+      "reason": "Preserve project Debuff designation",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "status.application_value_game_version_unknown_value_mod_workspace_completion_",
+      "english": "Application {self_version} · Game version unknown\n{source}\nMod/Workspace completion counts unknown",
+      "ko": "프로그램 {self_version} · 게임 버전 알 수 없음\n{source}\n모드/작업 공간 완료 수 알 수 없음",
+      "ko2": "프로그램 {self_version} · 게임 버전 알 수 없음\n{source}\n모드/Workspace 완료 수 알 수 없음",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "status.hero_settings_unavailable_result_retained_workspace_draft_list_is_avai",
+      "english": "Hero Settings unavailable; result retained. Workspace draft list is available.",
+      "ko": "영웅 설정 사용 불가. 결과 유지됨. 작업 공간 초안 목록 사용 가능.",
+      "ko2": "영웅 설정 사용 불가. 결과 유지됨. Workspace 초안 목록 사용 가능.",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    },
+    {
+      "key": "status.workspace_internal_edit_viewer_domain_viewer_unavailable_original_and_",
+      "english": "Workspace internal edit viewer · domain Viewer unavailable · original and physical save blocked",
+      "ko": "작업 공간 내부 편집 뷰어 · 전용 뷰어 사용 불가 · 원본 및 실제 저장 차단",
+      "ko2": "Workspace 내부 편집 뷰어 · 전용 뷰어 사용 불가 · 원본 및 실제 저장 차단",
+      "reason": "Preserve Workspace designation C-04/C-09",
+      "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
+    }
+  ],
+  "validation": {
+    "ko": {
+      "key_count": 1189,
+      "missing": [],
+      "extra": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "protected_terms_missing": [],
+      "unchanged": [
+        "brand.dd_viewer",
+        "field.english",
+        "field.value_value_rvalue",
+        "field.value_value_sha_256_value",
+        "field.value_value_value_value_rvalue",
+        "label.english",
+        "label.export_block",
+        "label.id",
+        "label.id_index_value",
+        "label.save_block",
+        "label.sha_256",
+        "label.value_sha_256_value",
+        "label.value_value_value_rvalue",
+        "label.value_value_value_value_rvalue",
+        "label.value_value_value_value_rvalue.2dc8a8d4",
+        "status.value_value_value_rvalue_value",
+        "status.value_value_value_value_sha_256_value_value"
+      ]
+    },
+    "ko2": {
+      "key_count": 1189,
+      "missing": [],
+      "extra": [],
+      "placeholder_mismatch": [],
+      "newline_mismatch": [],
+      "protected_terms_missing": [],
+      "unchanged": [
+        "brand.dd_viewer",
+        "common.workspace",
+        "common.workspace_copy",
+        "diagnostic.category.workspace",
+        "field.english",
+        "field.value_value_rvalue",
+        "field.value_value_sha_256_value",
+        "field.value_value_value_value_rvalue",
+        "label.english",
+        "label.export_block",
+        "label.id",
+        "label.id_index_value",
+        "label.save_block",
+        "label.sha_256",
+        "label.steam_workshop_mods",
+        "label.value_sha_256_value",
+        "label.value_value_value_rvalue",
+        "label.value_value_value_value_rvalue",
+        "label.value_value_value_value_rvalue.2dc8a8d4",
+        "label.workspace_value_value_value",
+        "menu.data.steam",
+        "menu.data.workspace",
+        "status.value_value_value_rvalue_value",
+        "status.value_value_value_value_sha_256_value_value"
+      ]
+    }
+  },
+  "remaining": [
+    "Direct official game file term matching not performed.",
+    "All translated labels are authored Korean; no runtime loading/Qt/override test.",
+    "Source baseline scoped; full backend/runtime scan still pending.",
+    "Project menu design-only labels do not create routes. Some Korean labels and linguistic style are translation choices, not user decisions."
+  ]
+}

@@ -1,0 +1,932 @@
+{
+  "version": "1.1",
+  "previous_head": "44e626fb12d0254e56e04b728ff019e5f0caeb5a",
+  "scope": "Exact saved-file changes only; all previous version metadata and key sets retained; no software or SDD changes",
+  "total_changed_values": 142,
+  "changes": [
+    {
+      "id": "ko",
+      "path": "Languages/Default/ko.json",
+      "previous_blob": "e062ea42507d28436afc5cead819439ca4f1fc54",
+      "blob": "cd857c08595972a05fe7d64f5610f3ed1ded158e",
+      "changes": [
+        {
+          "key": "error.exact_destination_unavailable",
+          "before": "정확한 대상에 접근할 수 없음",
+          "after": "정확한 참조 대상 사용 불가",
+          "classification": "CONTEXT_CONFIRMED_COMMON_TERM"
+        },
+        {
+          "key": "field.partial_exact_source_snapshot",
+          "before": "부분 결과 / 정확한 출처 스냅샷",
+          "after": "PARTIAL / 정확한 출처 스냅샷",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.registered_value_revision_value",
+          "before": "등록됨 {ref_workspace_id} / 리비전 {ref_revision}",
+          "after": "REGISTERED {ref_workspace_id} / 리비전 {ref_revision}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.unregistered_draft_value_generation_value",
+          "before": "미등록 초안 {d_workspace_id} / 세대 {d_generation}",
+          "after": "UNREGISTERED DRAFT {d_workspace_id} / 세대 {d_generation}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.value_draft_value_dirty_value_files",
+          "before": "{d_workspace_id} | 초안 {d_generation} | 미저장 | 파일 {d_files_count}개",
+          "after": "{d_workspace_id} | 초안 {d_generation} | DIRTY | 파일 {d_files_count}개",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.index_value_value_changed_evidence_input_rows_value_unknown_execution_",
+          "before": "인덱스 {result_index_revision} | 변경된 근거/입력 행 {changed}개 | 알 수 없음 {unknown}개 | 실행 차단",
+          "after": "인덱스 {result_index_revision} | 변경된 근거/입력 행 {changed}개 | 알 수 없음 {unknown}개 | 실행 BLOCKED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.skill_recordref_value_value",
+          "before": "스킬 레코드 참조: {record_ref_record_id} | {value_binding_status}",
+          "after": "스킬 RecordRef: {record_ref_record_id} | {value_binding_status}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.truncated",
+          "before": "잘림\n",
+          "after": "TRUNCATED\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_all_saved_refs_retained",
+          "before": "미해결 — 저장된 모든 참조 유지",
+          "after": "UNRESOLVED — 저장된 모든 참조 유지",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "before": "미해결 {ref_data_id}: {i_reason}",
+          "after": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.checking_exact_recordref",
+          "before": "정확한 레코드 참조 확인 중",
+          "after": "정확한 RecordRef 확인 중",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.exact_destination_unavailable",
+          "before": "정확한 대상 사용 불가",
+          "after": "정확한 참조 대상 사용 불가",
+          "classification": "CONTEXT_CONFIRMED_COMMON_TERM"
+        },
+        {
+          "key": "status.execution_blocked_no_calculated_values_stored",
+          "before": "\n실행 차단됨. 계산값을 저장하지 않음.",
+          "after": "\n실행 BLOCKED. 계산값을 저장하지 않음.",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_calculation_unknown_execution_blocked_no_writeback",
+          "before": "최종 계산 알 수 없음. 실행 차단. 원본에 쓰지 않음",
+          "after": "최종 계산 UNKNOWN. 실행 BLOCKED. 결과 역반영 없음",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_stats_unknown",
+          "before": "최종 능력치: 알 수 없음",
+          "after": "최종 능력치: UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "before": " | 오래된 결과",
+          "after": " | STALE",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.truncated",
+          "before": " | 잘림",
+          "after": " | TRUNCATED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.unknown",
+          "before": "알 수 없음 / ",
+          "after": "UNKNOWN / ",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.validation_stale_historical_only",
+          "before": "검증: 오래된 결과 (이전 결과만)",
+          "after": "검증: STALE (이전 결과만)",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_normal_unknown_direct_value",
+          "before": "{stat_name}: 일반 알 수 없음 | 직접 입력 {value_1}",
+          "after": "{stat_name}: 일반 UNKNOWN | 직접 입력 {value_1}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "before": "{file_ref_path} | {parse_status_value} | 바이트={f_byte_count}\n",
+          "after": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_cost_recovery_unlock_unknown_value",
+          "before": "{building_role} | {building_status} | 비용/회복/해금 알 수 없음 | {building_evidence_url}",
+          "after": "{building_role} | {building_status} | 비용/회복/해금 UNKNOWN | {building_evidence_url}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.virtual_selections_only_actual_active_effects_unknown",
+          "before": "가상 선택만 · 실제 활성 효과 알 수 없음",
+          "after": "가상 선택만 · 실제 활성 효과 UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        }
+      ]
+    },
+    {
+      "id": "ja",
+      "path": "Languages/Default/ja.json",
+      "previous_blob": "5df19fa022d33ae1137355c4321877ed209821ed",
+      "blob": "0e8613cd3a1ed72ad63520aeba8ac5c877f572bb",
+      "changes": [
+        {
+          "key": "action.select_a_current_exact_hero",
+          "before": "現在の厳密なヒーローを選択",
+          "after": "現在のヒーローを厳密な参照で選択",
+          "classification": "CONTEXT_CONFIRMED_COMMON_TERM"
+        },
+        {
+          "key": "field.partial_exact_source_snapshot",
+          "before": "部分結果 / 厳密なソーススナップショット",
+          "after": "PARTIAL / 厳密なソーススナップショット",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.registered_value_revision_value",
+          "before": "登録済み {ref_workspace_id} / リビジョン {ref_revision}",
+          "after": "REGISTERED {ref_workspace_id} / リビジョン {ref_revision}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.unregistered_draft_value_generation_value",
+          "before": "未登録の下書き {d_workspace_id} / 世代 {d_generation}",
+          "after": "UNREGISTERED DRAFT {d_workspace_id} / 世代 {d_generation}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.user_claim",
+          "before": "（ユーザーの申告）",
+          "after": " （ユーザーの申告）",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.value_draft_value_dirty_value_files",
+          "before": "{d_workspace_id} | 下書き {d_generation} | 未保存 | ファイル {d_files_count}件",
+          "after": "{d_workspace_id} | 下書き {d_generation} | DIRTY | ファイル {d_files_count}件",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.index_value_value_changed_evidence_input_rows_value_unknown_execution_",
+          "before": "インデックス {result_index_revision} | 変更された根拠/入力行 {changed}件 | 不明 {unknown}件 | 実行制限中",
+          "after": "インデックス {result_index_revision} | 変更された根拠/入力行 {changed}件 | 不明 {unknown}件 | 実行 BLOCKED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.skill_recordref_value_value",
+          "before": "スキルのレコード参照: {record_ref_record_id} | {value_binding_status}",
+          "after": "スキルの RecordRef: {record_ref_record_id} | {value_binding_status}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.truncated",
+          "before": "途中で省略\n",
+          "after": "TRUNCATED\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_all_saved_refs_retained",
+          "before": "未解決 — 保存済み参照をすべて保持",
+          "after": "UNRESOLVED — 保存済み参照をすべて保持",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "before": "未解決 {ref_data_id}: {i_reason}",
+          "after": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.checking_exact_recordref",
+          "before": "厳密なレコード参照を確認中",
+          "after": "厳密な RecordRef を確認中",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.execution_blocked_no_calculated_values_stored",
+          "before": "\n実行は制限中。計算値は保存されません。",
+          "after": "\n実行 BLOCKED。計算値は保存されません。",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_calculation_unknown_execution_blocked_no_writeback",
+          "before": "最終計算不明。実行制限中。書き戻しなし",
+          "after": "最終計算 UNKNOWN。実行 BLOCKED。書き戻しなし",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_stats_unknown",
+          "before": "最終ステータス: 不明",
+          "after": "最終ステータス: UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.select_a_current_exact_hero",
+          "before": "現在のヒーローを厳密に指定",
+          "after": "現在のヒーローを厳密な参照で選択",
+          "classification": "CONTEXT_CONFIRMED_COMMON_TERM"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "before": " | 旧版",
+          "after": " | STALE",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.truncated",
+          "before": " | 省略",
+          "after": " | TRUNCATED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.unknown",
+          "before": "不明 / ",
+          "after": "UNKNOWN / ",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.validation_stale_historical_only",
+          "before": "検証: 旧版（過去の結果のみ）",
+          "after": "検証: STALE（過去の結果のみ）",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_normal_unknown_direct_value",
+          "before": "{stat_name}: 通常値不明 | 直接入力 {value_1}",
+          "after": "{stat_name}: 通常値 UNKNOWN | 直接入力 {value_1}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "before": "{file_ref_path} | {parse_status_value} | バイト数={f_byte_count}\n",
+          "after": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_cost_recovery_unlock_unknown_value",
+          "before": "{building_role} | {building_status} | 費用/回復/解放は不明 | {building_evidence_url}",
+          "after": "{building_role} | {building_status} | 費用/回復/解放は UNKNOWN | {building_evidence_url}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.virtual_selections_only_actual_active_effects_unknown",
+          "before": "仮想選択のみ — 実際に有効な効果は不明",
+          "after": "仮想選択のみ — 実際に有効な効果は UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        }
+      ]
+    },
+    {
+      "id": "zh-CN",
+      "path": "Languages/Default/zh-CN.json",
+      "previous_blob": "66a64bf5b6af01aa3eead3217eacf9975edffca3",
+      "blob": "824a47c3103622989765c1530daf81ff0c7023c6",
+      "changes": [
+        {
+          "key": "field.partial_exact_source_snapshot",
+          "before": "部分结果 / 精确来源快照",
+          "after": "PARTIAL / 精确来源快照",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.registered_value_revision_value",
+          "before": "已注册 {ref_workspace_id} / 修订版本 {ref_revision}",
+          "after": "REGISTERED {ref_workspace_id} / 修订版本 {ref_revision}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.unregistered_draft_value_generation_value",
+          "before": "未注册草稿 {d_workspace_id} / 代次 {d_generation}",
+          "after": "UNREGISTERED DRAFT {d_workspace_id} / 代次 {d_generation}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.user_claim",
+          "before": "（用户声明）",
+          "after": " （用户声明）",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.value_draft_value_dirty_value_files",
+          "before": "{d_workspace_id} | 草稿 {d_generation} | 未保存 | {d_files_count} 个文件",
+          "after": "{d_workspace_id} | 草稿 {d_generation} | DIRTY | {d_files_count} 个文件",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.index_value_value_changed_evidence_input_rows_value_unknown_execution_",
+          "before": "索引 {result_index_revision} | 已更改的依据/输入行 {changed} 条 | 未知 {unknown} 条 | 执行已阻止",
+          "after": "索引 {result_index_revision} | 已更改的依据/输入行 {changed} 条 | 未知 {unknown} 条 | 执行 BLOCKED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.skill_recordref_value_value",
+          "before": "技能记录引用: {record_ref_record_id} | {value_binding_status}",
+          "after": "技能 RecordRef: {record_ref_record_id} | {value_binding_status}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.truncated",
+          "before": "已截断\n",
+          "after": "TRUNCATED\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_all_saved_refs_retained",
+          "before": "未解析 — 保留所有已保存引用",
+          "after": "UNRESOLVED — 保留所有已保存引用",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "before": "未解析 {ref_data_id}: {i_reason}",
+          "after": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.checking_exact_recordref",
+          "before": "正在检查精确记录引用",
+          "after": "正在检查精确 RecordRef",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.execution_blocked",
+          "before": "执行: 已阻止",
+          "after": "执行: BLOCKED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.execution_blocked_no_calculated_values_stored",
+          "before": "\n执行已阻止，未保存计算值。",
+          "after": "\n执行 BLOCKED，未保存计算值。",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_calculation_unknown_execution_blocked_no_writeback",
+          "before": "最终计算未知，执行已阻止，不进行回写",
+          "after": "最终计算 UNKNOWN，执行 BLOCKED，不进行回写",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_stats_unknown",
+          "before": "最终属性: 未知",
+          "after": "最终属性: UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "before": " | 已过期",
+          "after": " | STALE",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.truncated",
+          "before": " | 已截断",
+          "after": " | TRUNCATED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.unknown",
+          "before": "未知 / ",
+          "after": "UNKNOWN / ",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.validation_stale_historical_only",
+          "before": "验证: 已过期（仅历史结果）",
+          "after": "验证: STALE（仅历史结果）",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_normal_unknown_direct_value",
+          "before": "{stat_name}: 普通值未知 | 直接输入 {value_1}",
+          "after": "{stat_name}: 普通值 UNKNOWN | 直接输入 {value_1}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "before": "{file_ref_path} | {parse_status_value} | 字节数={f_byte_count}\n",
+          "after": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_cost_recovery_unlock_unknown_value",
+          "before": "{building_role} | {building_status} | 费用/恢复/解锁未知 | {building_evidence_url}",
+          "after": "{building_role} | {building_status} | 费用/恢复/解锁 UNKNOWN | {building_evidence_url}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.virtual_selections_only_actual_active_effects_unknown",
+          "before": "仅虚拟选择 — 实际生效效果未知",
+          "after": "仅虚拟选择 — 实际生效效果 UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        }
+      ]
+    },
+    {
+      "id": "zh-TW",
+      "path": "Languages/Default/zh-TW.json",
+      "previous_blob": "bc6023df0695d3ae14275f79bda117431fb893e7",
+      "blob": "aba596c2b7765f5cada0debe5c022631a49aaece",
+      "changes": [
+        {
+          "key": "field.partial_exact_source_snapshot",
+          "before": "部分結果 / 精確來源快照",
+          "after": "PARTIAL / 精確來源快照",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.registered_value_revision_value",
+          "before": "已登錄 {ref_workspace_id} / 修訂版 {ref_revision}",
+          "after": "REGISTERED {ref_workspace_id} / 修訂版 {ref_revision}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.unregistered_draft_value_generation_value",
+          "before": "未登錄草稿 {d_workspace_id} / 世代 {d_generation}",
+          "after": "UNREGISTERED DRAFT {d_workspace_id} / 世代 {d_generation}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.user_claim",
+          "before": "（使用者聲明）",
+          "after": " （使用者聲明）",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.value_draft_value_dirty_value_files",
+          "before": "{d_workspace_id} | 草稿 {d_generation} | 未儲存 | {d_files_count} 個檔案",
+          "after": "{d_workspace_id} | 草稿 {d_generation} | DIRTY | {d_files_count} 個檔案",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.index_value_value_changed_evidence_input_rows_value_unknown_execution_",
+          "before": "索引 {result_index_revision} | 已變更的依據/輸入列 {changed} 條 | 未知 {unknown} 條 | 執行已封鎖",
+          "after": "索引 {result_index_revision} | 已變更的依據/輸入列 {changed} 條 | 未知 {unknown} 條 | 執行 BLOCKED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.related",
+          "before": "關聯項",
+          "after": "相關項目",
+          "classification": "CONTEXT_CONFIRMED_COMMON_TERM"
+        },
+        {
+          "key": "label.skill_recordref_value_value",
+          "before": "技能記錄參照: {record_ref_record_id} | {value_binding_status}",
+          "after": "技能 RecordRef: {record_ref_record_id} | {value_binding_status}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.truncated",
+          "before": "已截斷\n",
+          "after": "TRUNCATED\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_all_saved_refs_retained",
+          "before": "未解析 — 保留所有已儲存引用",
+          "after": "UNRESOLVED — 保留所有已儲存引用",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "before": "未解析 {ref_data_id}: {i_reason}",
+          "after": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.checking_exact_recordref",
+          "before": "正在檢查精確指定的記錄參照",
+          "after": "正在檢查精確指定的 RecordRef",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.execution_blocked",
+          "before": "執行: 已封鎖",
+          "after": "執行: BLOCKED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.execution_blocked_no_calculated_values_stored",
+          "before": "\n執行已封鎖，未儲存計算值。",
+          "after": "\n執行 BLOCKED，未儲存計算值。",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_calculation_unknown_execution_blocked_no_writeback",
+          "before": "最終計算未知，執行已封鎖，不進行回寫",
+          "after": "最終計算 UNKNOWN，執行 BLOCKED，不進行回寫",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_stats_unknown",
+          "before": "最終屬性: 未知",
+          "after": "最終屬性: UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "before": " | 已過時",
+          "after": " | STALE",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.truncated",
+          "before": " | 已截斷",
+          "after": " | TRUNCATED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.unknown",
+          "before": "未知 / ",
+          "after": "UNKNOWN / ",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.validation_stale_historical_only",
+          "before": "驗證: 已過時（僅歷史結果）",
+          "after": "驗證: STALE（僅歷史結果）",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_normal_unknown_direct_value",
+          "before": "{stat_name}: 普通值未知 | 直接輸入 {value_1}",
+          "after": "{stat_name}: 普通值 UNKNOWN | 直接輸入 {value_1}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "before": "{file_ref_path} | {parse_status_value} | 位元組數={f_byte_count}\n",
+          "after": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_cost_recovery_unlock_unknown_value",
+          "before": "{building_role} | {building_status} | 費用/恢復/解鎖未知 | {building_evidence_url}",
+          "after": "{building_role} | {building_status} | 費用/恢復/解鎖 UNKNOWN | {building_evidence_url}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.virtual_selections_only_actual_active_effects_unknown",
+          "before": "僅虛擬選取 — 實際生效效果未知",
+          "after": "僅虛擬選取 — 實際生效效果 UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        }
+      ]
+    },
+    {
+      "id": "fr",
+      "path": "Languages/Default/fr.json",
+      "previous_blob": "c6914063eb202cd5b2b1dfe42d58e95e45bc0d16",
+      "blob": "b96539976d0d8cf235c97a7dfa2d81bc23555d3c",
+      "changes": [
+        {
+          "key": "field.partial_exact_source_snapshot",
+          "before": "PARTIEL / instantané exact de la source",
+          "after": "PARTIAL / instantané exact de la source",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.registered_value_revision_value",
+          "before": "ENREGISTRÉ {ref_workspace_id} / révision {ref_revision}",
+          "after": "REGISTERED {ref_workspace_id} / révision {ref_revision}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.unregistered_draft_value_generation_value",
+          "before": "BROUILLON NON ENREGISTRÉ {d_workspace_id} / génération {d_generation}",
+          "after": "UNREGISTERED DRAFT {d_workspace_id} / génération {d_generation}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.value_draft_value_dirty_value_files",
+          "before": "{d_workspace_id} | Brouillon {d_generation} | NON ENREGISTRÉ | {d_files_count} fichiers",
+          "after": "{d_workspace_id} | Brouillon {d_generation} | DIRTY | {d_files_count} fichiers",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.index_value_value_changed_evidence_input_rows_value_unknown_execution_",
+          "before": "Index {result_index_revision} | {changed} lignes de preuve/saisie modifiées | {unknown} inconnues | Exécution BLOQUÉE",
+          "after": "Index {result_index_revision} | {changed} lignes de preuve/saisie modifiées | {unknown} inconnues | Exécution BLOCKED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.skill_recordref_value_value",
+          "before": "Référence de fiche de compétence : {record_ref_record_id} | {value_binding_status}",
+          "after": "RecordRef de compétence : {record_ref_record_id} | {value_binding_status}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.truncated",
+          "before": "TRONQUÉ\n",
+          "after": "TRUNCATED\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_all_saved_refs_retained",
+          "before": "NON RÉSOLU — toutes les références enregistrées sont conservées",
+          "after": "UNRESOLVED — toutes les références enregistrées sont conservées",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "before": "NON RÉSOLU {ref_data_id} : {i_reason}",
+          "after": "UNRESOLVED {ref_data_id} : {i_reason}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.checking_exact_recordref",
+          "before": "Vérification de la référence de fiche exacte",
+          "after": "Vérification du RecordRef exact",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.execution_blocked",
+          "before": "Exécution : BLOQUÉE",
+          "after": "Exécution : BLOCKED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.execution_blocked_no_calculated_values_stored",
+          "before": "\nExécution BLOQUÉE ; aucune valeur calculée enregistrée.",
+          "after": "\nExécution BLOCKED ; aucune valeur calculée enregistrée.",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_calculation_unknown_execution_blocked_no_writeback",
+          "before": "Calcul final INCONNU ; exécution BLOQUÉE ; aucune réécriture",
+          "after": "Calcul final UNKNOWN ; exécution BLOCKED ; aucune réécriture",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_stats_unknown",
+          "before": "Statistiques finales : INCONNUES",
+          "after": "Statistiques finales : UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "before": " | OBSOLÈTE",
+          "after": " | STALE",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.truncated",
+          "before": " | TRONQUÉ",
+          "after": " | TRUNCATED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.unknown",
+          "before": "INCONNU / ",
+          "after": "UNKNOWN / ",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.validation_stale_historical_only",
+          "before": "Validation : OBSOLÈTE (historique uniquement)",
+          "after": "Validation : STALE (historique uniquement)",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_normal_unknown_direct_value",
+          "before": "{stat_name} : normal INCONNU | direct {value_1}",
+          "after": "{stat_name} : normal UNKNOWN | direct {value_1}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "before": "{file_ref_path} | {parse_status_value} | octets={f_byte_count}\n",
+          "after": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_cost_recovery_unlock_unknown_value",
+          "before": "{building_role} | {building_status} | coût/récupération/déblocage INCONNUS | {building_evidence_url}",
+          "after": "{building_role} | {building_status} | coût/récupération/déblocage UNKNOWN | {building_evidence_url}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.virtual_selections_only_actual_active_effects_unknown",
+          "before": "Sélections virtuelles uniquement — effets actifs réels INCONNUS",
+          "after": "Sélections virtuelles uniquement — effets actifs réels UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        }
+      ]
+    },
+    {
+      "id": "it",
+      "path": "Languages/Default/it.json",
+      "previous_blob": "fae91f7e33d278792b48a71df39bc65ede920c8e",
+      "blob": "b2cedd913320afbde36d8352c0cb29012fb3a541",
+      "changes": [
+        {
+          "key": "label.related",
+          "before": "Correlato",
+          "after": "Correlati",
+          "classification": "CONTEXT_CONFIRMED_COMMON_TERM"
+        }
+      ]
+    },
+    {
+      "id": "pl",
+      "path": "Languages/Default/pl.json",
+      "previous_blob": "dc94628c2b0244018906557c3cef2877498f1d71",
+      "blob": "6ed160f60531f6dfacd92eb59f1d9f2cf8e2414d",
+      "changes": [
+        {
+          "key": "error.exact_destination_unavailable",
+          "before": "Konkretne miejsce docelowe niedostępne",
+          "after": "Konkretny cel niedostępny",
+          "classification": "CONTEXT_CONFIRMED_COMMON_TERM"
+        }
+      ]
+    },
+    {
+      "id": "pt-BR",
+      "path": "Languages/Default/pt-BR.json",
+      "previous_blob": "c3c2a410e5889410733c8d25703729f1509afdd0",
+      "blob": "43d30b8e79ba42865f191e9fdc6355ae6c2b1e80",
+      "changes": [
+        {
+          "key": "label.related",
+          "before": "Relacionado",
+          "after": "Relacionados",
+          "classification": "CONTEXT_CONFIRMED_COMMON_TERM"
+        }
+      ]
+    },
+    {
+      "id": "ko-x-project",
+      "path": "Languages/User/ko2.json",
+      "previous_blob": "60988877870aab162b4250c64a9852a88077cc1b",
+      "blob": "043a3a020a9b9b5b6341e25d35e27918acd659ff",
+      "changes": [
+        {
+          "key": "error.exact_destination_unavailable",
+          "before": "정확한 대상에 접근할 수 없음",
+          "after": "정확한 참조 대상 사용 불가",
+          "classification": "CONTEXT_CONFIRMED_COMMON_TERM"
+        },
+        {
+          "key": "field.partial_exact_source_snapshot",
+          "before": "부분 결과 / 정확한 출처 스냅샷",
+          "after": "PARTIAL / 정확한 출처 스냅샷",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.registered_value_revision_value",
+          "before": "등록됨 {ref_workspace_id} / 리비전 {ref_revision}",
+          "after": "REGISTERED {ref_workspace_id} / 리비전 {ref_revision}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.unregistered_draft_value_generation_value",
+          "before": "미등록 초안 {d_workspace_id} / 세대 {d_generation}",
+          "after": "UNREGISTERED DRAFT {d_workspace_id} / 세대 {d_generation}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "field.value_draft_value_dirty_value_files",
+          "before": "{d_workspace_id} | 초안 {d_generation} | 미저장 | 파일 {d_files_count}개",
+          "after": "{d_workspace_id} | 초안 {d_generation} | DIRTY | 파일 {d_files_count}개",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.index_value_value_changed_evidence_input_rows_value_unknown_execution_",
+          "before": "인덱스 {result_index_revision} | 변경된 근거/입력 행 {changed}개 | 알 수 없음 {unknown}개 | 실행 차단",
+          "after": "인덱스 {result_index_revision} | 변경된 근거/입력 행 {changed}개 | 알 수 없음 {unknown}개 | 실행 BLOCKED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.skill_recordref_value_value",
+          "before": "스킬 레코드 참조: {record_ref_record_id} | {value_binding_status}",
+          "after": "스킬 RecordRef: {record_ref_record_id} | {value_binding_status}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.truncated",
+          "before": "잘림\n",
+          "after": "TRUNCATED\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_all_saved_refs_retained",
+          "before": "미해결 — 저장된 모든 참조 유지",
+          "after": "UNRESOLVED — 저장된 모든 참조 유지",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "label.unresolved_value_value",
+          "before": "미해결 {ref_data_id}: {i_reason}",
+          "after": "UNRESOLVED {ref_data_id}: {i_reason}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.checking_exact_recordref",
+          "before": "정확한 레코드 참조 확인 중",
+          "after": "정확한 RecordRef 확인 중",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.exact_destination_unavailable",
+          "before": "정확한 대상 사용 불가",
+          "after": "정확한 참조 대상 사용 불가",
+          "classification": "CONTEXT_CONFIRMED_COMMON_TERM"
+        },
+        {
+          "key": "status.execution_blocked_no_calculated_values_stored",
+          "before": "\n실행 차단됨. 계산값을 저장하지 않음.",
+          "after": "\n실행 BLOCKED. 계산값을 저장하지 않음.",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_calculation_unknown_execution_blocked_no_writeback",
+          "before": "최종 계산 알 수 없음. 실행 차단. 원본에 쓰지 않음",
+          "after": "최종 계산 UNKNOWN. 실행 BLOCKED. 결과 역반영 없음",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.final_stats_unknown",
+          "before": "최종 능력치: 알 수 없음",
+          "after": "최종 능력치: UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.stale.378ca6e4",
+          "before": " | 오래된 결과",
+          "after": " | STALE",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.truncated",
+          "before": " | 잘림",
+          "after": " | TRUNCATED",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.unknown",
+          "before": "알 수 없음 / ",
+          "after": "UNKNOWN / ",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.validation_stale_historical_only",
+          "before": "검증: 오래된 결과 (이전 결과만)",
+          "after": "검증: STALE (이전 결과만)",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_normal_unknown_direct_value",
+          "before": "{stat_name}: 일반 알 수 없음 | 직접 입력 {value_1}",
+          "after": "{stat_name}: 일반 UNKNOWN | 직접 입력 {value_1}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_bytes_value",
+          "before": "{file_ref_path} | {parse_status_value} | 바이트={f_byte_count}\n",
+          "after": "{file_ref_path} | {parse_status_value} | bytes={f_byte_count}\n",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.value_value_cost_recovery_unlock_unknown_value",
+          "before": "{building_role} | {building_status} | 비용/회복/해금 알 수 없음 | {building_evidence_url}",
+          "after": "{building_role} | {building_status} | 비용/회복/해금 UNKNOWN | {building_evidence_url}",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        },
+        {
+          "key": "status.virtual_selections_only_actual_active_effects_unknown",
+          "before": "가상 선택만 · 실제 활성 효과 알 수 없음",
+          "after": "가상 선택만 · 실제 활성 효과 UNKNOWN",
+          "classification": "DIAGNOSTIC_DISPLAY_MARKER_OR_FORMAT"
+        }
+      ]
+    }
+  ]
+}
