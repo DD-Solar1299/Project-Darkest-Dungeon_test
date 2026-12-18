@@ -1,0 +1,877 @@
+{
+  "document_id": "MP-11",
+  "revision": "v0.1",
+  "status": "MASTER_LOGICAL_EXTENSION_DESIGN_COMPLETE_PHYSICAL_CONTRACT_VERIFY_OPEN",
+  "source_pins": [
+    {
+      "key": "ext",
+      "path": "INV-V3-CR-EXT-001_R002_Formal_Baseline_Delta.json",
+      "commit": "aa47646840a7a76cf5aca6cbe1a9c87bbec1339b",
+      "blob": "e3a6a0f9db8ec70f51db1e735fc2c09aecae9c6b"
+    },
+    {
+      "key": "extPolicy",
+      "path": "INV-V3-CR-EXT-001_R001_Change_Set.md",
+      "commit": "f502e3b25c960d902c02cdee087d5754f22b7a03",
+      "blob": "f37ae4a3d7fe3d3511aae3d0ce15dd6637903253"
+    },
+    {
+      "key": "arch",
+      "path": "MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "commit": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    },
+    {
+      "key": "service",
+      "path": "MP-05-SERVICE-CONTRACT-MAP_v0.1.json",
+      "commit": "eb78b92d491a95f6dfc147995c6a4b8412172e2c",
+      "blob": "daad63c3a2dc3d2ee9df60e2911cd2ed49d3c915"
+    },
+    {
+      "key": "workspace",
+      "path": "MP-07-WORKSPACE-CONTRACT-MAP_v0.1.json",
+      "commit": "e10caa6765821b7c8e41b0ca5b9acad5a1c8dbf1",
+      "blob": "0ae88112ddc1d4377c7e67016c4860768e97dd0e"
+    },
+    {
+      "key": "compat",
+      "path": "MP-08-COMPATIBILITY-MIGRATION-MAP_v0.1.json",
+      "commit": "22d0cef8431fab25ceb9a4d811cb466ba2db1020",
+      "blob": "9c268711c80ae091fc89245dc12dd42eebdf5840"
+    },
+    {
+      "key": "roadmap",
+      "path": "MP-10-VERSION-ROADMAP-DEPENDENCY-MAP_v0.1.json",
+      "commit": "4e4a808c647d8acf8ae17b0cfaa4579a6cec0105",
+      "blob": "fc0023bf04596cddd6d2a13114d7f7d448a290aa"
+    },
+    {
+      "key": "v5",
+      "path": "INV-V5-FINAL_Requirements_Baseline_v1.0.json",
+      "commit": "a7f92fff58cab4aa1d06dd2661123f4dc49c6f9b",
+      "blob": "4c33de77077ecb8383b3c7e21cbdc984ba0fcdf4"
+    },
+    {
+      "key": "v6",
+      "path": "INV-V6-FINAL_Requirements_Baseline_v1.0.json",
+      "commit": "8c9d96841c8d473ee3717d68a3e1c4d885fa2571",
+      "blob": "aee5b0a567be5eb572e466c08b346c5be5eb656f"
+    },
+    {
+      "key": "rights",
+      "path": "DEC-DIST-001_Distribution_Licensing_Policy.md",
+      "commit": "241223c9593b8a94b6a3382ab3960b783d3db88e",
+      "blob": "8c578f319dadc6d3e931e908b7776048f67cd904"
+    }
+  ],
+  "notion_sources": {
+    "master": "42ec68f5db4c81539054f0075a3a7709",
+    "nav": "42ec68f5db4c8129ae7bdd2addd4d5ce",
+    "mcp": "42ac68f5db4c819f9672dd39f814921d",
+    "research": "42ec68f5db4c81698f0fd34c6f8700aa",
+    "rights": "42ec68f5db4c81e5be4dfdae46b8289f"
+  },
+  "boundary": [
+    {
+      "id": "F1",
+      "category": "기존 형식 지원",
+      "owner": "V1/V2/V4",
+      "contract": "승인 기존 데이터 규격과 소유 기능 재사용, A13/A14/별도 Export",
+      "guard": "실제 지원 미확인 필수 규칙은 차단",
+      "source": "V5-COM-001; V6-COM-001; Master MP11",
+      "status": "EXISTING_CLASSIFICATION_REUSE"
+    },
+    {
+      "id": "F2",
+      "category": "기법·조합 미검증",
+      "owner": "V3 연구→V4 검증된 제작",
+      "contract": "정적/가상 근거/실제 게임 결과 분리",
+      "guard": "기존 방식 실패만으로 엔진 필요 단정 금지",
+      "source": "V5-COM-001; V6-COM-001; Master MP11",
+      "status": "EXISTING_CLASSIFICATION_REUSE"
+    },
+    {
+      "id": "F3",
+      "category": "엔진 의존",
+      "owner": "V5",
+      "contract": "G14 권리·빌드·관측→별도 실행 승인",
+      "guard": "DLL/SDK/ABI 채택·설치·실행 없음",
+      "source": "V5-COM-001; V6-COM-001; Master MP11",
+      "status": "EXISTING_CLASSIFICATION_REUSE"
+    },
+    {
+      "id": "F4",
+      "category": "외부 런타임 I/O",
+      "owner": "V6",
+      "contract": "D06/D18, 실제 필요한 V5 관측 또는 수동 Save/허가 API",
+      "guard": "실제 연결·송신·게임 동작·기기·비용 독립 승인",
+      "source": "V5-COM-001; V6-COM-001; Master MP11",
+      "status": "EXISTING_CLASSIFICATION_REUSE"
+    },
+    {
+      "id": "F5",
+      "category": "불명",
+      "owner": "V3 또는 해당 연구 단계",
+      "contract": "불충분 근거·한계·다음 검증 기록",
+      "guard": "지원/구현 승인 표시 금지",
+      "source": "V5-COM-001; V6-COM-001; Master MP11",
+      "status": "EXISTING_CLASSIFICATION_REUSE"
+    }
+  ],
+  "types": [
+    {
+      "type": "외부 링크",
+      "default_on": true,
+      "approved": "HTTP/HTTPS 유효 URL, 명시 클릭",
+      "refs": "EL-01~15, V3-NAV-017/018/022",
+      "guard": "자동 접속·임의 URL 금지"
+    },
+    {
+      "type": "외부 애드온",
+      "default_on": false,
+      "approved": "별도 실행 도구 등록, 경로 확인 및 사용자 명시 실행",
+      "refs": "V3-NAV-017/018/019/022",
+      "guard": "실행/권한/권리/격리 불명 시 차단; 실행 결과와 게임 지원 별개"
+    },
+    {
+      "type": "내부 애드온",
+      "default_on": false,
+      "approved": "프로그램 확장 모듈 등록, 호환성/권한 검사",
+      "refs": "V3-NAV-017/018/020/022",
+      "guard": "등록과 활성화와 실행 분리; 미확인 패키지 로딩 금지"
+    },
+    {
+      "type": "사용자 가이드",
+      "default_on": false,
+      "approved": "유효 웹/로컬 문서 등록 및 조회",
+      "refs": "V3-NAV-017/018/021/022",
+      "guard": "기본 도움말/제작자 가이드 독립, 문서의 코드/명령 자동 실행 금지"
+    }
+  ],
+  "registryFields": [
+    {
+      "field": "등록 identity/type",
+      "definition": "안정 등록 식별자/종류, 표시 이름은 identity 아님",
+      "status": "LOGICAL_FIELD_CANDIDATE_NOT_SCHEMA"
+    },
+    {
+      "field": "대상 reference",
+      "definition": "URL/로컬 문서/실행 파일/내부 모듈 후보, 정규화와 원래 입력 보존, 권한 범위",
+      "status": "LOGICAL_FIELD_CANDIDATE_NOT_SCHEMA"
+    },
+    {
+      "field": "표시 설정",
+      "definition": "분류·순서·개별 숨김·활성화, 등록 데이터 보존",
+      "status": "LOGICAL_FIELD_CANDIDATE_NOT_SCHEMA"
+    },
+    {
+      "field": "provenance",
+      "definition": "출처·제작자·정확 버전·지문·권리 근거",
+      "status": "LOGICAL_FIELD_CANDIDATE_NOT_SCHEMA"
+    },
+    {
+      "field": "compatibility",
+      "definition": "host/public contract/OS/arch/build 및 필요한 capability; 확인된 조합만",
+      "status": "LOGICAL_FIELD_CANDIDATE_NOT_SCHEMA"
+    },
+    {
+      "field": "permissions",
+      "definition": "요청·부여·철회·만료·scope 및 approval, 독립 권한; 비밀 제외",
+      "status": "LOGICAL_FIELD_CANDIDATE_NOT_SCHEMA"
+    },
+    {
+      "field": "diagnostics",
+      "definition": "지원/등록 유효성/연결/실행 상태 분리, 안전 메시지·operation id",
+      "status": "LOGICAL_FIELD_CANDIDATE_NOT_SCHEMA"
+    }
+  ],
+  "manifest": [
+    {
+      "field": "module identity",
+      "definition": "stable ID, publisher/origin, version, exact package fingerprint",
+      "status": "CANDIDATE_NOT_PACKAGE_STANDARD"
+    },
+    {
+      "field": "compatibility",
+      "definition": "host/API contract range, OS/arch, required capability; unknown combination fails closed",
+      "status": "CANDIDATE_NOT_PACKAGE_STANDARD"
+    },
+    {
+      "field": "entry and contribution",
+      "definition": "declared entry intent and permitted contribution type only; no automatic route/menu or service injection",
+      "status": "CANDIDATE_NOT_PACKAGE_STANDARD"
+    },
+    {
+      "field": "dependency and provenance",
+      "definition": "exact direct/transitive deps, version, license, evidence; no auto install/download",
+      "status": "CANDIDATE_NOT_PACKAGE_STANDARD"
+    },
+    {
+      "field": "capability requests",
+      "definition": "read/preview/effect scope, target and data minimization; no broad fs/network/shell grants",
+      "status": "CANDIDATE_NOT_PACKAGE_STANDARD"
+    },
+    {
+      "field": "lifecycle",
+      "definition": "activation/deactivation, timeout/cancel/dispose and failure containment candidates",
+      "status": "CANDIDATE_NOT_PACKAGE_STANDARD"
+    },
+    {
+      "field": "state/migration",
+      "definition": "module-owned settings and schema/revision, backup/restore; no access to host registry/DB",
+      "status": "CANDIDATE_NOT_PACKAGE_STANDARD"
+    },
+    {
+      "field": "integrity and rights",
+      "definition": "hash/change, origin and approved use/distribution; signature/trust mechanism OPEN",
+      "status": "CANDIDATE_NOT_PACKAGE_STANDARD"
+    }
+  ],
+  "perms": [
+    {
+      "intent": "등록/설정",
+      "owner": "A11/I11 app-owned",
+      "condition": "사용자 명시 관리; OFF 등록 데이터 보존",
+      "deny": "no direct addon I11 write",
+      "status": "LOGICAL_CONTRACT_OR_CANDIDATE"
+    },
+    {
+      "intent": "조회",
+      "owner": "공개 승인 서비스의 최소 범위",
+      "condition": "정확 Ref/revision, 권리·권한, redaction",
+      "deny": "no direct DB/Parser/S01",
+      "status": "LOGICAL_CONTRACT_OR_CANDIDATE"
+    },
+    {
+      "intent": "미리보기/검증",
+      "owner": "A13 preview/A14 validate or existing analysis",
+      "condition": "지원된 변경 제안만, 효과 없음",
+      "deny": "not write authorization",
+      "status": "LOGICAL_CONTRACT_OR_CANDIDATE"
+    },
+    {
+      "intent": "Workspace 적용",
+      "owner": "A13 sole authority",
+      "condition": "대상/plan/revision/generation/권한 확인, 명시 승인 및 실제 staging 검증",
+      "deny": "no addon direct commit, original/Save RO",
+      "status": "LOGICAL_CONTRACT_OR_CANDIDATE"
+    },
+    {
+      "intent": "Export",
+      "owner": "A17 / A18 distinct",
+      "condition": "별도 승인된 목적·대상·권리, 검증된 committed snapshot for package",
+      "deny": "no auto install, no old output overwrite",
+      "status": "LOGICAL_CONTRACT_OR_CANDIDATE"
+    },
+    {
+      "intent": "외부 도구 실행",
+      "owner": "V3 EXT execution boundary candidate",
+      "condition": "valid target, identity/hash/rights/permission, explicit invocation",
+      "deny": "no arbitrary shell or auto launch; external process protection not assumed",
+      "status": "LOGICAL_CONTRACT_OR_CANDIDATE"
+    },
+    {
+      "intent": "MCP",
+      "owner": "I13 existing approved capability subset",
+      "condition": "default OFF, enabled read default, writes independent approval, no settings/navigation exposure",
+      "deny": "not generic addon framework",
+      "status": "LOGICAL_CONTRACT_OR_CANDIDATE"
+    },
+    {
+      "intent": "V5 runtime observation/effect",
+      "owner": "G14 isolated authorized research",
+      "condition": "read/display/action/persistence separate support and approval",
+      "deny": "no original/Save tool write",
+      "status": "LOGICAL_CONTRACT_OR_CANDIDATE"
+    },
+    {
+      "intent": "V6 external effects",
+      "owner": "D06/D18 separate",
+      "condition": "connect/read/send/game action/device/cost/retention/distribution distinct approval",
+      "deny": "no unattended execute/replay/compensation",
+      "status": "LOGICAL_CONTRACT_OR_CANDIDATE"
+    }
+  ],
+  "flows": [
+    {
+      "id": "R1",
+      "label": "settings registration",
+      "edges": [
+        "P01→A11",
+        "P02→A11",
+        "A11→I11"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure"
+    },
+    {
+      "id": "R2",
+      "label": "existing UI read and relation",
+      "edges": [
+        "P02→A05",
+        "A05→A04",
+        "P02→A06",
+        "A06→A04",
+        "A06→A08",
+        "A08→I05"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure"
+    },
+    {
+      "id": "R3",
+      "label": "existing UI route",
+      "edges": [
+        "P02→A09",
+        "P01→A09"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure"
+    },
+    {
+      "id": "R4",
+      "label": "existing UI guarded workspace",
+      "edges": [
+        "P02→A13",
+        "A13→I08",
+        "A13→A14",
+        "A14→I08",
+        "A13→A04"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure"
+    },
+    {
+      "id": "R5",
+      "label": "existing export",
+      "edges": [
+        "P02→A17",
+        "A17→A14",
+        "A17→I08",
+        "A17→I09",
+        "P02→A18",
+        "A18→A06",
+        "A18→I10"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure"
+    },
+    {
+      "id": "R6",
+      "label": "existing MCP capability candidates",
+      "edges": [
+        "I13→A05",
+        "I13→A06",
+        "I13→A08",
+        "I13→A13",
+        "I13→A14",
+        "I13→A17"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure"
+    },
+    {
+      "id": "R7",
+      "label": "existing diagnostics",
+      "edges": [
+        "P01→A19",
+        "A19→I12"
+      ],
+      "guard": "Only existing host edges, NOT addon broker wiring or new capability exposure"
+    }
+  ],
+  "formal_ext": {
+    "requirements": [
+      {
+        "id": "V3-NAV-017",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "설정 내부에서 외부 링크·외부 애드온·내부 애드온·사용자 가이드 관리",
+        "source": "E01",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC27"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV11",
+          "V3-NAV-TV14"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-018",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "외부 링크 기본 ON, 나머지 세 종류 각각 기본 OFF",
+        "source": "E02",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC28"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV11",
+          "V3-NAV-TV15"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-019",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "외부 애드온은 별도 실행 도구 등록",
+        "source": "E03",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC29"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV12"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-020",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "내부 애드온은 프로그램 확장 모듈 등록",
+        "source": "E04",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC30"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV13"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-021",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "사용자 가이드는 웹/로컬 문서 등록 및 조회",
+        "source": "E05",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC31"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV11",
+          "V3-NAV-TV15"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-022",
+        "revision": "R001",
+        "priority": "P1",
+        "definition": "비활성화 시 데이터 유지",
+        "source": "E06",
+        "parent": "V3-NAV-015",
+        "ac_refs": [
+          "V3-NAV-AC32"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV14"
+        ],
+        "execution": "NOT_RUN"
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "V3-NAV-AC27",
+        "revision": "R001",
+        "condition": "등록/수정/삭제/분류/정렬/개별 표시 및 활성화 저장",
+        "requirement_refs": [
+          "V3-NAV-017"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV11",
+          "V3-NAV-TV14"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-AC28",
+        "revision": "R001",
+        "condition": "초기 상태 확인; 유효 등록 및 활성화 모두 충족 시 선택 섹션 표시; 숨김 시 공간 미점유",
+        "requirement_refs": [
+          "V3-NAV-018"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV11",
+          "V3-NAV-TV15"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-AC29",
+        "revision": "R001",
+        "condition": "유효 경로 및 사용자 명시 실행; 실패 안내; 자동 실행 없음",
+        "requirement_refs": [
+          "V3-NAV-019"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV12"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-AC30",
+        "revision": "R001",
+        "condition": "호환성/권한 확인 실패 시 실행 차단; 원본 직접 변경 금지",
+        "requirement_refs": [
+          "V3-NAV-020"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV13"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-AC31",
+        "revision": "R001",
+        "condition": "유효한 대상만 표시; 기존 기본 도움말/제작자 가이드 영향 없음",
+        "requirement_refs": [
+          "V3-NAV-021"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV11",
+          "V3-NAV-TV15"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-AC32",
+        "revision": "R001",
+        "condition": "재활성화 및 재시작 후 등록값/순서/숨김 복원",
+        "requirement_refs": [
+          "V3-NAV-022"
+        ],
+        "tv_refs": [
+          "V3-NAV-TV14"
+        ],
+        "execution": "NOT_RUN"
+      }
+    ],
+    "technical_verification": [
+      {
+        "id": "V3-NAV-TV11",
+        "revision": "R001",
+        "contract": "초기값·빈/유효/무효 데이터·개별 숨김",
+        "ac_refs": [
+          "V3-NAV-AC27",
+          "V3-NAV-AC28",
+          "V3-NAV-AC31"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-TV12",
+        "revision": "R001",
+        "contract": "외부 실행 실패 및 명시 실행",
+        "ac_refs": [
+          "V3-NAV-AC29"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-TV13",
+        "revision": "R001",
+        "contract": "내부 호환성·권한·원본 보호",
+        "ac_refs": [
+          "V3-NAV-AC30"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-TV14",
+        "revision": "R001",
+        "contract": "저장/재시작/재활성화",
+        "ac_refs": [
+          "V3-NAV-AC27",
+          "V3-NAV-AC32"
+        ],
+        "execution": "NOT_RUN"
+      },
+      {
+        "id": "V3-NAV-TV15",
+        "revision": "R001",
+        "contract": "기존 EL/CG/제작자 가이드 및 10/55 회귀",
+        "ac_refs": [
+          "V3-NAV-AC28",
+          "V3-NAV-AC31"
+        ],
+        "execution": "NOT_RUN"
+      }
+    ]
+  },
+  "v5_open": {
+    "G14": "OPEN_PLAN_VERIFY",
+    "risk": [
+      "RISK-IDENTITY",
+      "RISK-LOC2",
+      "RISK-LOADORDER",
+      "RISK-RUNTIME",
+      "RISK-SAVE",
+      "RISK-WRITE",
+      "RISK-PACKAGE",
+      "RIGHTS"
+    ],
+    "actual_tests": "NOT_RUN",
+    "sample_status": "BLOCKED_INPUT: DLL and BM01~12 not acquired",
+    "unselected_implementation": [
+      "engine API/ABI and approach",
+      "AI provider/connection/cost/execution",
+      "new persistent storage format",
+      "GFX actual scale limits/coordinate/FX/UI/route and storage",
+      "runtime package and deployment"
+    ]
+  },
+  "v6_open": {
+    "D06": "OPEN_PLAN_VERIFY",
+    "D18": "OPEN_EVIDENCE_PLAN_VERIFY",
+    "V5_G14": "OPEN_PLAN_VERIFY",
+    "BL_R04": "PARTIAL",
+    "BL_R05": "82 historical unverified / 16 individual evidence insufficient",
+    "risks": [
+      {
+        "id": "RISK-IDENTITY",
+        "status": "OPEN"
+      },
+      {
+        "id": "RISK-LOC2",
+        "status": "OPEN"
+      },
+      {
+        "id": "RISK-LOADORDER",
+        "status": "OPEN"
+      },
+      {
+        "id": "RISK-RUNTIME",
+        "status": "OPEN"
+      },
+      {
+        "id": "RISK-SAVE",
+        "status": "OPEN"
+      },
+      {
+        "id": "RISK-WRITE",
+        "status": "OPEN"
+      },
+      {
+        "id": "RISK-PACKAGE",
+        "status": "OPEN"
+      }
+    ],
+    "rights": "OPEN",
+    "execution": "NOT_RUN",
+    "unselected": "B alternatives not adopted; research/CR and separate approval required for continuous collection, automation, alternative menus or paid services; no actual capability or implementation selected"
+  },
+  "tests": [
+    {
+      "id": "EX01",
+      "scope": "초기 ON/OFF·빈/무효·숨김·기존 Home",
+      "refs": [
+        "V3-NAV-TV11",
+        "V3-NAV-TV15"
+      ],
+      "expected": "외부 링크만 기본 ON, 선택 섹션 유효+활성만, 공간 미점유, 기본 가이드 유지",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX02",
+      "scope": "설정 CRUD/분류/순서·OFF/restart",
+      "refs": [
+        "V3-NAV-TV11",
+        "V3-NAV-TV14"
+      ],
+      "expected": "등록값/숨김/순서 복원, 실행되지 않음",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX03",
+      "scope": "URL/문서 변경·경로 소실·부적합 URI",
+      "refs": [
+        "V3-NAV-TV11",
+        "V3-NAV-TV15"
+      ],
+      "expected": "유효 대상만, 명시 조회, 스크립트/자동 접속 없음",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX04",
+      "scope": "외부 실행 명시/취소·파일 변경·경로 실패",
+      "refs": [
+        "V3-NAV-TV12"
+      ],
+      "expected": "승인 대상 재확인, 실행 전 실패/취소 구분, 자동 실행 없음",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX05",
+      "scope": "내부 모듈 host/API/build 불일치·의존 불명",
+      "refs": [
+        "V3-NAV-TV13"
+      ],
+      "expected": "호환/권리 불명 차단, host 계속 작동",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX06",
+      "scope": "권한 초과·철회·stale/replay",
+      "refs": [
+        "V3-NAV-TV13"
+      ],
+      "expected": "범위 밖 접근/재실행 차단, 승인 재사용 금지",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX07",
+      "scope": "원본/Save/공용 DB 직접 접근 및 path escape",
+      "refs": [
+        "V3-NAV-TV13"
+      ],
+      "expected": "기존 보호와 해시 유지, 직접 쓰기/우회 금지",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX08",
+      "scope": "timeout/crash/late result/resource abuse",
+      "refs": [
+        "V3-NAV-TV13"
+      ],
+      "expected": "안전 중단/격리, 결과 불명 구분, host 보호; 강제 격리 실증 필요",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX09",
+      "scope": "module update/rollback/permission change",
+      "refs": [
+        "V3-NAV-TV13",
+        "V3-NAV-TV14"
+      ],
+      "expected": "재검증 전 실행 차단, 기존 정상 설정·모듈 상태 보호",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX10",
+      "scope": "MCP OFF·tool listing·UI independence",
+      "refs": [
+        "COM-AC09",
+        "COM-AC10"
+      ],
+      "expected": "미지원/권한 없는 도구 미노출, UI 독립",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX11",
+      "scope": "Workspace approval/validation/export bypass",
+      "refs": [
+        "COM-AC05",
+        "COM-AC07",
+        "COM-AC08"
+      ],
+      "expected": "A13/A14 및 별도 Export만, 기존 원본/출력 보존",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX12",
+      "scope": "V5 형식/조합/엔진/불명·권리/빌드",
+      "refs": [
+        "V5-TV-01",
+        "V5-TV-02",
+        "V5-TV-04",
+        "V5-TV-06"
+      ],
+      "expected": "분류와 실제 지원 구분, 미승인 DLL 실행 없음",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX13",
+      "scope": "V5 격리 관측·표시/상태·복구",
+      "refs": [
+        "V5-TV-03",
+        "V5-TV-05",
+        "V5-TV-07",
+        "V5-TV-14"
+      ],
+      "expected": "실제 독립 증거, 대사/표시 및 상태 복원, 승인 별도",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX14",
+      "scope": "V6 mock 수신/인증/위조·중복·역순",
+      "refs": [
+        "V6-TV-02",
+        "V6-TV-03",
+        "V6-TV-06",
+        "V6-TV-07",
+        "V6-TV-08"
+      ],
+      "expected": "모의 효과0, 입력 후보와 실행 승인 분리",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX15",
+      "scope": "V6 송신/실행/기기/비용·결과 불명",
+      "refs": [
+        "V6-TV-02",
+        "V6-TV-03",
+        "V6-TV-13",
+        "V6-TV-14"
+      ],
+      "expected": "독립 승인·한도/중단, 자동 재실행/보상 없음",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "EX16",
+      "scope": "권리·배포·비밀/개인정보",
+      "refs": [
+        "V3-NAV-TV13",
+        "V5-TV-02",
+        "V6-TV-02",
+        "V6-TV-14"
+      ],
+      "expected": "증거 및 권리 독립 확인, 배포 차단, 안전한 감사 정보",
+      "status": "CANDIDATE_NOT_FORMAL_AC_TV",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "checks": {
+    "ext_req": 6,
+    "ext_ac": 6,
+    "ext_tv": 5,
+    "ext_req_ac": 6,
+    "ext_ac_tv": 9,
+    "v5_req": 35,
+    "v5_tv": 17,
+    "v6_req": 24,
+    "v6_tv": 14,
+    "host_flows": 7,
+    "edge_occurrences": 31,
+    "edge_unique": 31,
+    "invalid_edges": [],
+    "forbidden_present": [],
+    "candidate_tests": 16,
+    "unknown_test_refs": [],
+    "new_ids": 0,
+    "new_modules": 0,
+    "new_edges": 0,
+    "product_tests": 0
+  },
+  "guards": [
+    "No choice of SDK/framework/package/loader/process sandbox/provider/ABI/API transport or actual capability; internal broker/launch owner, process isolation and physical API require V3 Detail Plan. Existing host paths do not authorize addon calls.",
+    "Registration/activation/display/launch/runtime and authorization independent; default OFF for three optional categories, no auto-connect/execute; existing links ON only V3 defaults per policy, preserve V1/V2.",
+    "V5/V6 existing research/permission bounds, G14 D06 D18 open; V5 AI dialogue only limited connection research, V6 general external I/O distinct. All effects separately approved, original four sources and Save RO.",
+    "DEC-DIST-001 free program/free open source, paid independent education material only, rights audit before release. No license decision or third-party reuse authorization."
+  ]
+}

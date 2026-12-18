@@ -1,0 +1,4125 @@
+{
+  "document_id": "MP-10",
+  "revision": "v0.1",
+  "status": "MASTER_LOGICAL_ROADMAP_COMPLETE_DETAIL_START_AND_VERIFY_OPEN",
+  "pins": [
+    {
+      "key": "mp09",
+      "path": "MP-09-LOGICAL-DESIGN-CLOSURE_v0.3.md",
+      "commit": "cf33a53f266fc4e414f960d0a9e8a34de432d620",
+      "blob": "b4d0e4520f17df4576ae8a1d691ab2b4084906a5"
+    },
+    {
+      "key": "arch",
+      "path": "MP-02-ARCHITECTURE-RESPONSIBILITY-MAP_v0.1.json",
+      "commit": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+      "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+    },
+    {
+      "key": "v2",
+      "path": "MP-09-G14-G15-V2-REGISTER-AC-REVIEW_v0.2.json",
+      "commit": "e83317235f9668f338932a859880c0242e056f1d",
+      "blob": "7cfdae1cb831cf9d29e6d8ded38e3599b7e3ea07"
+    },
+    {
+      "key": "v3",
+      "path": "INV-FIX-30_V3_Final_Requirements_Baseline_v1.0.json",
+      "commit": "878498e61c8598ddeaf5533e02a68b434d3272f9",
+      "blob": "535fcba5b3465257e40e6d1f83ebd8531e075d26"
+    },
+    {
+      "key": "ext",
+      "path": "INV-V3-CR-EXT-001_R002_Formal_Baseline_Delta.json",
+      "commit": "aa47646840a7a76cf5aca6cbe1a9c87bbec1339b",
+      "blob": "e3a6a0f9db8ec70f51db1e735fc2c09aecae9c6b"
+    },
+    {
+      "key": "v4",
+      "path": "INV-V4-FINAL_Requirements_Baseline_v1.0.json",
+      "commit": "e30d3aa3274569713a2521044056cb7f5d86404f",
+      "blob": "d17c0ff665539015ca71050b4f289cb85ea30928"
+    },
+    {
+      "key": "v5",
+      "path": "INV-V5-FINAL_Requirements_Baseline_v1.0.json",
+      "commit": "a7f92fff58cab4aa1d06dd2661123f4dc49c6f9b",
+      "blob": "4c33de77077ecb8383b3c7e21cbdc984ba0fcdf4"
+    },
+    {
+      "key": "v6",
+      "path": "INV-V6-FINAL_Requirements_Baseline_v1.0.json",
+      "commit": "8c9d96841c8d473ee3717d68a3e1c4d885fa2571",
+      "blob": "aee5b0a567be5eb572e466c08b346c5be5eb656f"
+    },
+    {
+      "key": "handoff",
+      "path": "PLAN-HANDOFF-001_NAV_EXT_ERR_v1.0.md",
+      "commit": "ba1016ac8a9855f2fabd95acd33e02fb0b86709b",
+      "blob": "22bfa8247e75af4b0396e91c8711e88d576a3f4f"
+    }
+  ],
+  "notion_sources": {
+    "master": "42ec68f5db4c81539054f0075a3a7709",
+    "roadmap": "42bc68f5db4c81fa949fc2e8a96e7897",
+    "plan": "42bc68f5db4c812490dfef16ad798921",
+    "tasks": "42ec68f5db4c81b39cffe0071550cd8b",
+    "v3Plan": "42ec68f5db4c815f98c8d7e0d23a7691",
+    "v2Gate": "42dc68f5db4c813da28dde70bb9a0728",
+    "research": "42ec68f5db4c81698f0fd34c6f8700aa"
+  },
+  "versions": [
+    {
+      "version": "V1",
+      "name": "Core Foundation",
+      "state": "ACTIVE_IMPLEMENTATION_FROZEN",
+      "menu": [
+        9,
+        51
+      ],
+      "registered_refs": 724,
+      "entry": "existing PLAN 10/10 and Tasks; do not modify",
+      "next": "V1 existing Tasks→Implement→Verify, closure or explicitly approved bounded handoff"
+    },
+    {
+      "version": "V2",
+      "name": "Complete Modding Toolkit",
+      "state": "PRE_PLAN_REQUIREMENTS_APPROVED_DETAIL_NOT_STARTED",
+      "menu": [
+        9,
+        49
+      ],
+      "registered_refs": 93,
+      "entry": "V1 verified needed capabilities + separate V2 Detail Plan start approval; MP09 obligations",
+      "next": "Detail Plan→Tasks→Implement→Verify"
+    },
+    {
+      "version": "V3",
+      "name": "Analysis & Research",
+      "state": "PRE_PLAN_COMPLETE_LOGICAL_PLAN_ONLY",
+      "menu": [
+        10,
+        55
+      ],
+      "req": 265,
+      "ac": 365,
+      "tv": 141,
+      "entry": "V2 verified capabilities and separate detailed Plan approval; FIX30+EXT R002+approved overlays",
+      "next": "Detail Plan→Tasks→Implement→Verify"
+    },
+    {
+      "version": "V4",
+      "name": "Content & System Creation",
+      "state": "PRE_PLAN_COMPLETE",
+      "menu": null,
+      "req": 96,
+      "ac": 96,
+      "tv": 40,
+      "entry": "V3 verified research and V2 creation capability, R001+THM/CM eight R002 revisions and ERR/AIC overlay",
+      "next": "Detail Plan→Tasks→Implement→Verify"
+    },
+    {
+      "version": "V5",
+      "name": "Game & Engine Expansion",
+      "state": "PRE_PLAN_COMPLETE_RESEARCH_GATED",
+      "menu": null,
+      "req": 35,
+      "ac": 35,
+      "tv": 17,
+      "entry": "V4 verified creation boundary + G14 evidence and separate Plan/execution approval",
+      "next": "research gates→Detail Plan→Tasks→Implement→Verify only authorized scope"
+    },
+    {
+      "version": "V6",
+      "name": "External I/O Integration",
+      "state": "PRE_PLAN_COMPLETE_RESEARCH_GATED",
+      "menu": null,
+      "req": 24,
+      "ac": 24,
+      "tv": 14,
+      "entry": "V5 verified needed observation/engine contracts + D06/D18 evidence and separate Plan/execution approval",
+      "next": "research gates→Detail Plan→Tasks→Implement→Verify only authorized scope"
+    }
+  ],
+  "stages": {
+    "V1": [
+      {
+        "key": "T01",
+        "label": "기반 준비",
+        "domains": [],
+        "needs": [],
+        "gate": [
+          "IDENTITY"
+        ],
+        "exit": "기존 Tasks의 코드·공통 계약·harness 증거"
+      },
+      {
+        "key": "T02",
+        "label": "데이터 기반",
+        "domains": [],
+        "needs": [
+          "T01"
+        ],
+        "gate": [
+          "IDENTITY",
+          "LOC2"
+        ],
+        "exit": "정확 출처/원문/Index, 지원 범위 분리"
+      },
+      {
+        "key": "T03",
+        "label": "공통 UI/서비스",
+        "domains": [],
+        "needs": [
+          "T01",
+          "T02"
+        ],
+        "gate": [
+          "A02",
+          "IDENTITY"
+        ],
+        "exit": "AppShell/검색/Navigation/설정·권한·오류"
+      },
+      {
+        "key": "T04",
+        "label": "Workspace/Validation",
+        "domains": [],
+        "needs": [
+          "T01",
+          "T02",
+          "T03"
+        ],
+        "gate": [
+          "WRITE",
+          "IDENTITY"
+        ],
+        "exit": "격리 계약·실제 안전 저장 및 복구 별도"
+      },
+      {
+        "key": "T05",
+        "label": "영웅 6개",
+        "domains": [],
+        "needs": [
+          "T02",
+          "T03",
+          "T04"
+        ],
+        "gate": [
+          "IDENTITY",
+          "RUNTIME",
+          "LOC2",
+          "SAVE",
+          "WRITE",
+          "LOADORDER"
+        ],
+        "exit": "기존 소분류별 구현·AC/TV, 지원 상태",
+        "current_snapshot": "T05-05 IMPLEMENTED_PARTIAL; PR52 draft, latest CI not confirmed in Tasks note"
+      },
+      {
+        "key": "T06",
+        "label": "도구 4개",
+        "domains": [],
+        "needs": [
+          "T02",
+          "T03",
+          "T04"
+        ],
+        "gate": [
+          "LOC2",
+          "LOADORDER",
+          "WRITE",
+          "PACKAGE"
+        ],
+        "exit": "기존 번역/관리/생성/문서 도구"
+      },
+      {
+        "key": "T07",
+        "label": "Export/MCP",
+        "domains": [],
+        "needs": [
+          "T04",
+          "T05",
+          "T06"
+        ],
+        "gate": [
+          "WRITE",
+          "PACKAGE",
+          "LOC2",
+          "RIGHTS"
+        ],
+        "exit": "명시 Export/권한, MCP 기본 OFF"
+      },
+      {
+        "key": "T08",
+        "label": "통합 수락",
+        "domains": [],
+        "needs": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07"
+        ],
+        "gate": [
+          "IDENTITY",
+          "WRITE",
+          "RUNTIME",
+          "LOC2",
+          "SAVE",
+          "LOADORDER",
+          "PACKAGE",
+          "RIGHTS",
+          "A02"
+        ],
+        "exit": "기존 AC/TV·Windows/게임·사용자 수락/배포 별도"
+      }
+    ],
+    "V2": [
+      {
+        "key": "V2-a",
+        "label": "상세 Plan 진입 및 V1 계승",
+        "domains": [],
+        "needs": [],
+        "gate": [
+          "IDENTITY",
+          "WRITE"
+        ],
+        "exit": "MP09 G13~15·NAV/ERR·정식 ID·기존 데이터 변환·복귀/rollback, V1 기준 실측"
+      },
+      {
+        "key": "V2-b",
+        "label": "공통 데이터·관계 및 전체 콘텐츠 조회",
+        "domains": [
+          "CUR",
+          "QUIRK",
+          "MON",
+          "CV"
+        ],
+        "needs": [
+          "V2-a"
+        ],
+        "gate": [
+          "IDENTITY",
+          "LOC2"
+        ],
+        "exit": "몬스터/골동품/던전/마을/도감; 기존 형식 및 출처·역참조, 19 NAV"
+      },
+      {
+        "key": "V2-c",
+        "label": "전문 구성·스킨·공용 편집",
+        "domains": [
+          "CSET"
+        ],
+        "needs": [
+          "V2-b"
+        ],
+        "gate": [
+          "IDENTITY",
+          "WRITE",
+          "RUNTIME",
+          "RIGHTS"
+        ],
+        "exit": "소유 정의·참조 분리, 공용 도감 설정, Loot 예외, 검증된 배치"
+      },
+      {
+        "key": "V2-d",
+        "label": "도구 통합 및 자원 관리자",
+        "domains": [],
+        "needs": [
+          "V2-a",
+          "V2-c"
+        ],
+        "gate": [
+          "LOC2",
+          "LOADORDER",
+          "WRITE",
+          "RUNTIME",
+          "PACKAGE",
+          "RIGHTS"
+        ],
+        "exit": "RES R003~005, MEDIA R002, 공식 매니저 조건부, Scene Composer/제작자 가이드"
+      },
+      {
+        "key": "V2-e",
+        "label": "Report/문서 출력",
+        "domains": [
+          "RPT",
+          "EXP-CUR"
+        ],
+        "needs": [
+          "V2-b"
+        ],
+        "gate": [
+          "SAVE",
+          "IDENTITY",
+          "RIGHTS"
+        ],
+        "exit": "수동 Save 및 챌린지 검증, 기존 6종 대상 템플릿, PPTX/XLSX/DOCX/TXT"
+      },
+      {
+        "key": "V2-f",
+        "label": "Home ERR·호환성·통합 Verify",
+        "domains": [],
+        "needs": [
+          "V2-b",
+          "V2-c",
+          "V2-d",
+          "V2-e"
+        ],
+        "gate": [
+          "IDENTITY",
+          "WRITE",
+          "RUNTIME",
+          "LOC2",
+          "SAVE",
+          "LOADORDER",
+          "PACKAGE",
+          "RIGHTS",
+          "A02"
+        ],
+        "exit": "Home 오류 8유형, 기존 사용자 데이터 계승, 9/49 및 회귀"
+      }
+    ],
+    "V3": [
+      {
+        "key": "V3-a",
+        "label": "공통 분석 계약·NAV 기반",
+        "domains": [
+          "COM",
+          "NAV"
+        ],
+        "needs": [],
+        "gate": [
+          "IDENTITY",
+          "RIGHTS"
+        ],
+        "exit": "snapshot/가상값/근거, 10/55, EXT6의 설정·권한·상태 계약; 실제 addon 효과는 별도"
+      },
+      {
+        "key": "V3-b",
+        "label": "모드·관계·규칙·기법 연구",
+        "domains": [
+          "MA",
+          "DRE",
+          "GSE",
+          "MTL"
+        ],
+        "needs": [
+          "V3-a"
+        ],
+        "gate": [
+          "IDENTITY",
+          "LOADORDER",
+          "RIGHTS"
+        ],
+        "exit": "MA-002 변경 분석 기존 유지, 정적 근거와 실제 동작 분리"
+      },
+      {
+        "key": "V3-c",
+        "label": "전투/밸런스 분석",
+        "domains": [
+          "CS",
+          "BA"
+        ],
+        "needs": [
+          "V3-b"
+        ],
+        "gate": [
+          "IDENTITY",
+          "RUNTIME"
+        ],
+        "exit": "가상 계산·검증 규칙·NM009 조건부 진입, 실제 결과 단정 금지"
+      },
+      {
+        "key": "V3-d",
+        "label": "플레이 이력·성능",
+        "domains": [
+          "PH",
+          "PERF"
+        ],
+        "needs": [
+          "V3-a"
+        ],
+        "gate": [
+          "SAVE",
+          "A02"
+        ],
+        "exit": "수동 근거·개체/기록 범위, PH-TV15 보류, 실제 환경 측정"
+      },
+      {
+        "key": "V3-e",
+        "label": "고급 모드 관리·조정·번역",
+        "domains": [
+          "AMM",
+          "BAA",
+          "AL"
+        ],
+        "needs": [
+          "V3-b"
+        ],
+        "gate": [
+          "LOADORDER",
+          "LOC2",
+          "WRITE",
+          "PACKAGE",
+          "RIGHTS"
+        ],
+        "exit": "충돌/누락/원인 분석·추천·재검사·미리보기·승인 및 Workspace 단일 변경"
+      },
+      {
+        "key": "V3-f",
+        "label": "확장 관리 및 회귀",
+        "domains": [],
+        "needs": [
+          "V3-a",
+          "V3-b",
+          "V3-c",
+          "V3-d",
+          "V3-e"
+        ],
+        "gate": [
+          "IDENTITY",
+          "WRITE",
+          "RUNTIME",
+          "LOC2",
+          "SAVE",
+          "LOADORDER",
+          "PACKAGE",
+          "RIGHTS",
+          "A02"
+        ],
+        "exit": "NAV/EXT/ERR 통합·공통 호환; addon manifest/권한/격리 MP11 및 별도 Verify"
+      }
+    ],
+    "V4": [
+      {
+        "key": "V4-a",
+        "label": "공통 창작 계약",
+        "domains": [
+          "COM",
+          "NAV"
+        ],
+        "needs": [],
+        "gate": [
+          "IDENTITY",
+          "WRITE",
+          "RIGHTS"
+        ],
+        "exit": "기존 모드 생성 내부, 검증 기법·Workspace/Navigation 재사용"
+      },
+      {
+        "key": "V4-b",
+        "label": "테마·스토리·던전",
+        "domains": [
+          "THM",
+          "STY",
+          "DUN"
+        ],
+        "needs": [
+          "V4-a"
+        ],
+        "gate": [
+          "RUNTIME",
+          "LOC2",
+          "PACKAGE",
+          "RIGHTS"
+        ],
+        "exit": "THM/CM R002, 승인 시네마틱 및 기존 게임 형식 범위"
+      },
+      {
+        "key": "V4-c",
+        "label": "시스템·경제·사용자 제작 도구",
+        "domains": [
+          "SYS",
+          "ECO",
+          "UCT"
+        ],
+        "needs": [
+          "V4-a"
+        ],
+        "gate": [
+          "IDENTITY",
+          "WRITE",
+          "PACKAGE",
+          "RIGHTS"
+        ],
+        "exit": "검증된 기존 규칙 조합·새 시스템 기획, 미지원은 기획 한정"
+      },
+      {
+        "key": "V4-d",
+        "label": "AI 콘텐츠 및 검증",
+        "domains": [
+          "AIC"
+        ],
+        "needs": [
+          "V4-a"
+        ],
+        "gate": [
+          "IDENTITY",
+          "WRITE",
+          "RIGHTS"
+        ],
+        "exit": "AI 제안/충돌/유효성/승인 후 수정, 기존 AIC 오류 추적"
+      },
+      {
+        "key": "V4-e",
+        "label": "통합 창작 Verify",
+        "domains": [],
+        "needs": [
+          "V4-b",
+          "V4-c",
+          "V4-d"
+        ],
+        "gate": [
+          "IDENTITY",
+          "WRITE",
+          "RUNTIME",
+          "LOC2",
+          "SAVE",
+          "LOADORDER",
+          "PACKAGE",
+          "RIGHTS",
+          "A02"
+        ],
+        "exit": "실제 게임 지원·출력·회귀 및 권리 별도, 엔진 확장 V5"
+      }
+    ],
+    "V5": [
+      {
+        "key": "V5-a",
+        "label": "G14 연구·엔진 검증",
+        "domains": [
+          "COM",
+          "ENG"
+        ],
+        "needs": [],
+        "gate": [
+          "RIGHTS",
+          "RUNTIME",
+          "IDENTITY",
+          "WRITE"
+        ],
+        "exit": "RESEARCH G14/D06 R01~07, 사용자 DLL/BM 입력, 격리 관측·권리·빌드 검증; 실제 실행 별도"
+      },
+      {
+        "key": "V5-b",
+        "label": "실시간 AI 및 시스템 확장",
+        "domains": [
+          "AI",
+          "SYS",
+          "ECO",
+          "DUN"
+        ],
+        "needs": [
+          "V5-a"
+        ],
+        "gate": [
+          "RIGHTS",
+          "IDENTITY",
+          "WRITE",
+          "SAVE",
+          "PACKAGE"
+        ],
+        "exit": "기존 형식 밖 지원 여부, 실제 엔진 경계/복구·권한"
+      },
+      {
+        "key": "V5-c",
+        "label": "그래픽 확장",
+        "domains": [
+          "GFX"
+        ],
+        "needs": [
+          "V5-a"
+        ],
+        "gate": [
+          "RUNTIME",
+          "RIGHTS",
+          "IDENTITY"
+        ],
+        "exit": "G11 정책·G13 범위, 검증된 기본값/충돌/복원"
+      },
+      {
+        "key": "V5-d",
+        "label": "기술/제품 Verify",
+        "domains": [],
+        "needs": [
+          "V5-b",
+          "V5-c"
+        ],
+        "gate": [
+          "IDENTITY",
+          "WRITE",
+          "RUNTIME",
+          "LOC2",
+          "SAVE",
+          "LOADORDER",
+          "PACKAGE",
+          "RIGHTS",
+          "A02"
+        ],
+        "exit": "G14 기술·권리·실행 및 배포 승인 독립"
+      }
+    ],
+    "V6": [
+      {
+        "key": "V6-a",
+        "label": "D06 연구·연동 경계",
+        "domains": [
+          "COM",
+          "BRG"
+        ],
+        "needs": [],
+        "gate": [
+          "RIGHTS",
+          "IDENTITY",
+          "WRITE",
+          "SAVE"
+        ],
+        "exit": "관측/Bridge mock 및 실제 관측 근거, D06 OPEN"
+      },
+      {
+        "key": "V6-b",
+        "label": "이벤트 처리·운영 보호",
+        "domains": [
+          "EVT",
+          "OPS"
+        ],
+        "needs": [
+          "V6-a"
+        ],
+        "gate": [
+          "RIGHTS",
+          "IDENTITY",
+          "WRITE"
+        ],
+        "exit": "인증/중복/역순/실패/중단/복구, D18 OPEN"
+      },
+      {
+        "key": "V6-c",
+        "label": "외부 연동 대상",
+        "domains": [
+          "G2G",
+          "STR",
+          "DEV"
+        ],
+        "needs": [
+          "V6-a",
+          "V6-b"
+        ],
+        "gate": [
+          "RIGHTS",
+          "IDENTITY",
+          "WRITE"
+        ],
+        "exit": "게임 간·후원·기기/IoT, 전송/비용/기기 효과·보존 승인 각각"
+      },
+      {
+        "key": "V6-d",
+        "label": "외부 효과 Verify",
+        "domains": [],
+        "needs": [
+          "V6-c"
+        ],
+        "gate": [
+          "IDENTITY",
+          "WRITE",
+          "RUNTIME",
+          "LOC2",
+          "SAVE",
+          "LOADORDER",
+          "PACKAGE",
+          "RIGHTS",
+          "A02"
+        ],
+        "exit": "실제 송수신/권한/정지/복구/비용/배포 독립 승인; D06/D18 별도"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "version": "V2",
+      "domain": "CSET",
+      "refs": [
+        {
+          "id": "CSET-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-012",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-013",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-014",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-015",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-016",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-017",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-018",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-019",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-020",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-021",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-022",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-023",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CSET-024",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "RPT",
+      "refs": [
+        {
+          "id": "RPT-01",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-02",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-03",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-04",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-05",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-06",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-07",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-08",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-09",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-10",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-11",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-12",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-13",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-14",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-15",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-16",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-17",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-18",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-19",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-20",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-21",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-22",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-23",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-24",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-25",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "RPT-26",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "EXP-CUR",
+      "refs": [
+        {
+          "id": "EXP-CUR-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-013",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "EXP-CUR-014",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "CUR",
+      "refs": [
+        {
+          "id": "CUR-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CUR-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "QUIRK",
+      "refs": [
+        {
+          "id": "QUIRK-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "QUIRK-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "QUIRK-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "QUIRK-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "QUIRK-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "QUIRK-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "MON",
+      "refs": [
+        {
+          "id": "MON-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "MON-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "MON-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "MON-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "MON-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V2",
+      "domain": "CV",
+      "refs": [
+        {
+          "id": "CV-01",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-02",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-03",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-04",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-05",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-06",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-07",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-08",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-09",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-10",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "CV-11",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "COM",
+      "refs": [
+        {
+          "id": "V3-COM-01",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-02",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-03",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-04",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-05",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-06",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-07",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-08",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-09",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-10",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-11",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-12",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-COM-13",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-04-05_V3_COM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "MA",
+      "refs": [
+        {
+          "id": "V3-MA-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MA-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "DRE",
+      "refs": [
+        {
+          "id": "V3-DRE-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/26",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-DRE-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/27",
+          "source_file": "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "GSE",
+      "refs": [
+        {
+          "id": "V3-GSE-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-GSE-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "MTL",
+      "refs": [
+        {
+          "id": "V3-MTL-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/26",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/27",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/28",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/29",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/30",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-MTL-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/31",
+          "source_file": "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "CS",
+      "refs": [
+        {
+          "id": "V3-CS-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-CS-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "BA",
+      "refs": [
+        {
+          "id": "V3-BA-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/26",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/27",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/28",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/29",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/30",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/31",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/32",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/33",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/34",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/35",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/36",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/37",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/38",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/39",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/40",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/41",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/42",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BA-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/43",
+          "source_file": "INV-FIX-06-12_V3_CS_BA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "AMM",
+      "refs": [
+        {
+          "id": "V3-AMM-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-023",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AMM-024",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_AMM_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "BAA",
+      "refs": [
+        {
+          "id": "V3-BAA-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-023",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-024",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-025",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-BAA-026",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_BAA_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "AL",
+      "refs": [
+        {
+          "id": "V3-AL-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-023",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-024",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-025",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-AL-026",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_AL_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "PH",
+      "refs": [
+        {
+          "id": "V3-PH-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-023",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-024",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-025",
+          "revision": "R001",
+          "source_pointer": "/requirements/24",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PH-026",
+          "revision": "R001",
+          "source_pointer": "/requirements/25",
+          "source_file": "INV-FIX-06-12_V3_PH_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "PERF",
+      "refs": [
+        {
+          "id": "V3-PERF-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-017",
+          "revision": "R001",
+          "source_pointer": "/requirements/16",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-018",
+          "revision": "R001",
+          "source_pointer": "/requirements/17",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-019",
+          "revision": "R001",
+          "source_pointer": "/requirements/18",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-020",
+          "revision": "R001",
+          "source_pointer": "/requirements/19",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-021",
+          "revision": "R001",
+          "source_pointer": "/requirements/20",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-022",
+          "revision": "R001",
+          "source_pointer": "/requirements/21",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-023",
+          "revision": "R001",
+          "source_pointer": "/requirements/22",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-PERF-024",
+          "revision": "R001",
+          "source_pointer": "/requirements/23",
+          "source_file": "INV-FIX-06-12_V3_PERF_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V3",
+      "domain": "NAV",
+      "refs": [
+        {
+          "id": "V3-NAV-001",
+          "revision": "R001",
+          "source_pointer": "/requirements/0",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-002",
+          "revision": "R001",
+          "source_pointer": "/requirements/1",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-003",
+          "revision": "R001",
+          "source_pointer": "/requirements/2",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-004",
+          "revision": "R001",
+          "source_pointer": "/requirements/3",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-005",
+          "revision": "R001",
+          "source_pointer": "/requirements/4",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-006",
+          "revision": "R001",
+          "source_pointer": "/requirements/5",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-007",
+          "revision": "R001",
+          "source_pointer": "/requirements/6",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-008",
+          "revision": "R001",
+          "source_pointer": "/requirements/7",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-009",
+          "revision": "R001",
+          "source_pointer": "/requirements/8",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-010",
+          "revision": "R001",
+          "source_pointer": "/requirements/9",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-011",
+          "revision": "R001",
+          "source_pointer": "/requirements/10",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-012",
+          "revision": "R001",
+          "source_pointer": "/requirements/11",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-013",
+          "revision": "R001",
+          "source_pointer": "/requirements/12",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-014",
+          "revision": "R001",
+          "source_pointer": "/requirements/13",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-015",
+          "revision": "R001",
+          "source_pointer": "/requirements/14",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V3-NAV-016",
+          "revision": "R001",
+          "source_pointer": "/requirements/15",
+          "source_file": "INV-FIX-06-12_V3_NAV_Review_Revision.json",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        "V3-NAV-017",
+        "V3-NAV-018",
+        "V3-NAV-019",
+        "V3-NAV-020",
+        "V3-NAV-021",
+        "V3-NAV-022"
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "COM",
+      "refs": [
+        {
+          "id": "V4-COM-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-COM-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "THM",
+      "refs": [
+        {
+          "id": "V4-THM-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-003",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-004",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-008",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-009",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-011",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-THM-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "AIC",
+      "refs": [
+        {
+          "id": "V4-AIC-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-AIC-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "STY",
+      "refs": [
+        {
+          "id": "V4-STY-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-002",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-005",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-STY-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "SYS",
+      "refs": [
+        {
+          "id": "V4-SYS-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-SYS-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "ECO",
+      "refs": [
+        {
+          "id": "V4-ECO-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-ECO-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "DUN",
+      "refs": [
+        {
+          "id": "V4-DUN-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-008",
+          "revision": "R002",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-DUN-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "UCT",
+      "refs": [
+        {
+          "id": "V4-UCT-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-011",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-UCT-012",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "domain": "NAV",
+      "refs": [
+        {
+          "id": "V4-NAV-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-NAV-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-NAV-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V4-NAV-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "COM",
+      "refs": [
+        {
+          "id": "V5-COM-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-COM-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-COM-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-COM-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-COM-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "ENG",
+      "refs": [
+        {
+          "id": "V5-ENG-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ENG-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ENG-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ENG-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ENG-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "AI",
+      "refs": [
+        {
+          "id": "V5-AI-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-AI-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-AI-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-AI-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "SYS",
+      "refs": [
+        {
+          "id": "V5-SYS-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-SYS-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-SYS-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-SYS-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "ECO",
+      "refs": [
+        {
+          "id": "V5-ECO-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ECO-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-ECO-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "DUN",
+      "refs": [
+        {
+          "id": "V5-DUN-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-DUN-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-DUN-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-DUN-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "domain": "GFX",
+      "refs": [
+        {
+          "id": "V5-GFX-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-005",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-006",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-007",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-008",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-009",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V5-GFX-010",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "COM",
+      "refs": [
+        {
+          "id": "V6-COM-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-COM-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-COM-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-COM-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "BRG",
+      "refs": [
+        {
+          "id": "V6-BRG-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-BRG-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-BRG-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-BRG-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "EVT",
+      "refs": [
+        {
+          "id": "V6-EVT-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-EVT-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-EVT-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-EVT-004",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "G2G",
+      "refs": [
+        {
+          "id": "V6-G2G-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-G2G-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-G2G-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "STR",
+      "refs": [
+        {
+          "id": "V6-STR-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-STR-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-STR-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "DEV",
+      "refs": [
+        {
+          "id": "V6-DEV-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-DEV-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-DEV-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "domain": "OPS",
+      "refs": [
+        {
+          "id": "V6-OPS-001",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-OPS-002",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        },
+        {
+          "id": "V6-OPS-003",
+          "revision": "R001",
+          "status": "DOMAIN_LEVEL_ALLOCATION_CANDIDATE_NOT_PHYSICAL_OWNER"
+        }
+      ]
+    }
+  ],
+  "gateDefs": {
+    "IDENTITY": "정확 Source/RecordRef/revision/실제 관계, 복수 출처·삭제·이동·마이그레이션",
+    "WRITE": "A01 Windows 실경로·권한·lock·journal·복구·원본 불변; 효과 있는 쓰기 승인 별도",
+    "RUNTIME": "A03 지원 Spine/Atlas/FX 및 재생·해제, 실제 게임/권리 분리",
+    "LOC2": "A04 matched XML/LOC2, compiler·hash·보호 토큰/실제 표시 별도",
+    "SAVE": "A06 권한 있는 격리 Save 실제 decode·identity·roster·기록 범위, RO",
+    "LOADORDER": "A05 공식 매니저/실제 활성화·Override·로드 순서/백업·복구",
+    "PACKAGE": "A05 출력 manifest·참조 폐쇄·게임 인식; A01 쓰기 경계",
+    "RIGHTS": "외부 코드/리소스/SDK/모듈·AI 입력/출력/배포 권리 독립 승인",
+    "A02": "Qt/WebEngine 실제 UI 장기/리소스·상태·실행 환경 검증; Figma 보류 중 화면 상세 별도"
+  },
+  "checks": {
+    "groupChecks": [
+      {
+        "version": "V2",
+        "groups": 7,
+        "refs": 93,
+        "missing": [],
+        "extra": []
+      },
+      {
+        "version": "V3",
+        "groups": 13,
+        "refs": 265,
+        "missing": [],
+        "extra": []
+      },
+      {
+        "version": "V4",
+        "groups": 9,
+        "refs": 96,
+        "missing": [],
+        "extra": []
+      },
+      {
+        "version": "V5",
+        "groups": 7,
+        "refs": 35,
+        "missing": [],
+        "extra": []
+      },
+      {
+        "version": "V6",
+        "groups": 7,
+        "refs": 24,
+        "missing": [],
+        "extra": []
+      }
+    ],
+    "groups": 43,
+    "mixed_registered_refs": 513,
+    "v1_tasks_preserved": 8,
+    "stage_rows": 33,
+    "menu_occurrences": 155,
+    "unverified_v4_v6_menus": 3,
+    "sequence_cycle": 0,
+    "new_formal_ids": 0,
+    "new_architecture_edges": 0,
+    "product_tests": 0
+  },
+  "guards": [
+    "V1 T01~08 existing order/IDs preserved; needs are logical consumption dependencies not fresh Tasks or hard global gates, safe bounded slice may proceed within approved Tasks. V2+ stage labels are scheduling groups only, not official Tasks/requirements or new capabilities.",
+    "Version detail Plan/Tasks/Implement/Verify sequential; current V1 implementation and V2–V6 approved requirement/upper design/isolated research parallel. No later product implementation or actual Plan start approval.",
+    "P0/P1/P2 existing unchanged; dependencies and risk per effect, no blanket block/pass; no duration estimate. Research gates and rights preserved; actual evidence independent.",
+    "Unstarted V2–6 may revise approved current REQ/AC/TV directly with history/Notion/GitHub; freeze at actual implementation start; V1/started scope requires impact approval/code/test sync.",
+    "93 V2 registered rows not full requirement denominator; 43 groups and 513 mixed references coverage only; V2 detailed canonical trace/physical UI, V4–6 menu counts and existing semantic gaps open."
+  ]
+}

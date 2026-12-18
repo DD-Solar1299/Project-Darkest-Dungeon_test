@@ -1,0 +1,2956 @@
+{
+  "document_id": "MP-03-DATA-CONTRACT-MAP",
+  "version": "v0.1",
+  "date_kst": "2026-12-07",
+  "status": "LOGICAL_DESIGN_REVIEW",
+  "mp02": {
+    "commit": "6b0c228cbe9bb8a9173f66dcd294f20974d39e93",
+    "blob": "f00f113db3bedf0dfd752c028c677d8bce698ec0"
+  },
+  "families": [
+    {
+      "id": "SOURCE",
+      "version": "V1",
+      "owner": "A01/I01; A11/I11",
+      "objects": "SourceRef, source_scope, FileRef",
+      "authority": "registered source settings + observed files",
+      "fields": "source_id, registered_root_id, context, relative_path, source_revision, evidence",
+      "source": "PLAN-03-01",
+      "boundary": "RO except app registration; Save separate"
+    },
+    {
+      "id": "SCAN",
+      "version": "V1",
+      "owner": "A02/I02",
+      "objects": "ScanRequest, ScanResult, FileEntry",
+      "authority": "observed scan / derived inventory",
+      "fields": "scan_id, expected_source_revision, generation, coverage, fingerprint, delta",
+      "source": "PLAN-03-02",
+      "boundary": "partial coverage cannot imply removal"
+    },
+    {
+      "id": "RAW",
+      "version": "V1",
+      "owner": "A03/I03",
+      "objects": "ParseResult, RawRef, OrderedNode",
+      "authority": "original bytes / verified read ref; optional bounded cache",
+      "fields": "file_ref, fingerprint, parser_version, encoding, span, ordered_nodes, diagnostics",
+      "source": "PLAN-03-03",
+      "boundary": "no replacement decode or last-wins"
+    },
+    {
+      "id": "IDENTITY",
+      "version": "V1",
+      "owner": "D01; A04/I05",
+      "objects": "RecordRef, IdentityMap",
+      "authority": "durable ID mapping / tombstone",
+      "fields": "source_id, type, exact data_id, definition context, record_id, record_revision",
+      "source": "PLAN-03-04/05",
+      "boundary": "not disposable cache; no hash-only identity"
+    },
+    {
+      "id": "RECORD",
+      "version": "V1",
+      "owner": "I04; A04/I05; D01",
+      "objects": "DataRecord, typed projection",
+      "authority": "normalized derived record, raw preserved",
+      "fields": "record_ref, raw_ref, parsed_data, context, support status, evidence",
+      "source": "PLAN-03-04",
+      "boundary": "unknown fields and repeated fields preserved"
+    },
+    {
+      "id": "EVIDENCE",
+      "version": "V1/V3",
+      "owner": "D02; A04/I05",
+      "objects": "Evidence, verification context",
+      "authority": "observed or derived evidence",
+      "fields": "source_id,file_ref,fingerprint,span,raw value, parser version, evidence type, verification",
+      "source": "PLAN-03-04; V3-COM-04/07",
+      "boundary": "observed, inferred, user, AI, simulated distinguished"
+    },
+    {
+      "id": "RELATION",
+      "version": "V1",
+      "owner": "A08/I05; D02",
+      "objects": "RelationRef, relation_candidate",
+      "authority": "derived relation graph",
+      "fields": "from/to refs, kind, context, direction, evidence, resolution, index_revision",
+      "source": "PLAN-03-07",
+      "boundary": "MP-04 actual graph detail; no arbitrary winner"
+    },
+    {
+      "id": "LOC",
+      "version": "V1",
+      "owner": "A07/I06; A04/I05",
+      "objects": "LocalizationEntryRef, Entry, Lookup",
+      "authority": "raw string/derived mapping",
+      "fields": "source,file,language,key?,hashes,index?,occurrence,fingerprint,flags,evidence",
+      "source": "PLAN-03-06",
+      "boundary": "fallback display not stored translation; UI language separate"
+    },
+    {
+      "id": "RESOURCE",
+      "version": "V1/V2",
+      "owner": "A12/I07; P03; A04/I05",
+      "objects": "ResourceSet, ResourceRef",
+      "authority": "raw files / metadata",
+      "fields": "source/file refs, role, skin/action, format, compatibility, fingerprint, evidence",
+      "source": "PLAN-03-08; CSET-012 R002",
+      "boundary": "preview not in-game support; rights and validated replacement"
+    },
+    {
+      "id": "INDEX",
+      "version": "V1",
+      "owner": "A04/I05",
+      "objects": "IndexSnapshot, query cursor",
+      "authority": "derived published query data",
+      "fields": "index_revision, source revisions, coverage, parser/schema versions, sort key, record_id",
+      "source": "PLAN-03-05",
+      "boundary": "single writer; stale cursor requery"
+    },
+    {
+      "id": "WORK",
+      "version": "V1",
+      "owner": "A13/I08; A14; A16 read",
+      "objects": "WorkspaceRef, Manifest, ChangePreview, RecoveryDraft, ValidationReport",
+      "authority": "committed pointer + manifest; separate draft",
+      "fields": "workspace_id, parent/current revision, origin refs, fingerprints, approval/validation refs",
+      "source": "PLAN-06-02; PLAN-02-10",
+      "boundary": "A13 sole game-data change; committed registry only"
+    },
+    {
+      "id": "USER",
+      "version": "V1",
+      "owner": "A11/I11; A10",
+      "objects": "app settings, favorites, builds, translation reference collections, mod order plans",
+      "authority": "approved user-owned data",
+      "fields": "stable own IDs, schema/revision, references, explicit user choices",
+      "source": "PLAN-02-03 overlays; PLAN-03-06",
+      "boundary": "not rebuildable; future storage not auto-assigned"
+    },
+    {
+      "id": "OUTPUT",
+      "version": "V1/V2",
+      "owner": "A17/I09; A18/I10",
+      "objects": "output request, manifest/history, document dataset",
+      "authority": "separate artifact and evidence",
+      "fields": "input revision, scope, validation/approval, destination fingerprint, result",
+      "source": "PLAN-02-10; V2-RPT",
+      "boundary": "document != Custom Mod != install"
+    },
+    {
+      "id": "EFFECTIVE",
+      "version": "V2/V3",
+      "owner": "A15; A04/A08 reference",
+      "objects": "LoadContext, EffectiveView candidate",
+      "authority": "conditional projection",
+      "fields": "discovery order, configured profile, verified game order, rule/version, candidates/evidence",
+      "source": "V2 DATA/RESP; V3-COM-02/06; MA-002",
+      "boundary": "unverified winner unknown, no destructive merge"
+    },
+    {
+      "id": "SAVE",
+      "version": "V2/V3",
+      "owner": "logical Save responsibility candidate; S01 RO",
+      "objects": "SaveSnapshot, SaveProfile, EntityInstanceRef",
+      "authority": "manual read result; original Save authoritative",
+      "fields": "profile/campaign, fingerprint, analysis time, format support, observed identity, coverage",
+      "source": "V2 CL-04; V3-PH-001~004",
+      "boundary": "no automatic Save copy, monitoring, new fields"
+    },
+    {
+      "id": "REPORT",
+      "version": "V2",
+      "owner": "logical Report responsibility candidate; A18 consumer",
+      "objects": "ReportDataset, document projection, challenge evaluation",
+      "authority": "derived dataset",
+      "fields": "input snapshot, metrics, denominator, conditions, unknown, preset revision, evidence",
+      "source": "V2-RPT; RPT-17/19~26",
+      "boundary": "report calculation separate rendering; no unsupported comparisons"
+    },
+    {
+      "id": "ANALYSIS",
+      "version": "V3",
+      "owner": "MP-02 logical responsibility candidate",
+      "objects": "AnalysisSnapshot, ComparisonResult, VirtualContext",
+      "authority": "derived/virtual results; research history separately user-owned",
+      "fields": "fixed inputs, conditions, exact scope, rules, algorithm revision, evidence, reproducibility, stale reason",
+      "source": "V3-COM-01~13; MA-001~004",
+      "boundary": "no mutation; retain past records; storage candidate"
+    },
+    {
+      "id": "RULE",
+      "version": "V3/V4",
+      "owner": "D03 reference; logical research candidate",
+      "objects": "Condition, State, Action, Result, Technique, rule revision",
+      "authority": "evidence-qualified model and user research notes",
+      "fields": "definition vs instance, scope, ordered inputs, verified support, rule provenance",
+      "source": "V3-COM-01/04; V4-SYS-001~003",
+      "boundary": "not new executable runtime or guaranteed formulas"
+    },
+    {
+      "id": "BATCH",
+      "version": "V3",
+      "owner": "A13/A14/A16 references; logical workflow candidate",
+      "objects": "TargetSet, WorkflowDefinition, DryRun, ApprovalRef",
+      "authority": "versioned plan and preview; approved change only",
+      "fields": "scope, base snapshot, rule revision, expected workspace revision, diff, validation, approval",
+      "source": "V3-BAA-001~004; COM-12",
+      "boundary": "A0~A5, no unattended apply"
+    },
+    {
+      "id": "CREATIVE",
+      "version": "V4",
+      "owner": "A16/A13/A14 references; logical creation candidate",
+      "objects": "CreativePlan, MemberRef, Scene, StatePlan, ToolDefinition",
+      "authority": "user plan/definition; separate actual content",
+      "fields": "plan revision, technique references, member refs/new candidates, scene order, review, rights",
+      "source": "V4-COM-001~008; THM/STY R002",
+      "boundary": "no independent DB/engine/multi-mod output approval"
+    },
+    {
+      "id": "OBSERVE",
+      "version": "V5",
+      "owner": "isolated research; no new direct call",
+      "objects": "Observation, StateDefinition, StateInstance, SupportEvidence",
+      "authority": "approved isolated experiment / temporary state",
+      "fields": "build, session, time/order, identity, provenance, confidence, missing/duplicate, support status",
+      "source": "V5-ENG-003; SYS-001/002; AI-002",
+      "boundary": "Save RO, storage/runtime/long-term memory unapproved"
+    },
+    {
+      "id": "EXTERNAL",
+      "version": "V6",
+      "owner": "isolated research; no new direct call",
+      "objects": "ExternalEvent, AuthorityMapping, ActionCandidate, AuditResult",
+      "authority": "mock or separately approved session; storage unapproved",
+      "fields": "authority, direction, units, identity, event ID, revision/time, permission, dedup, outcomes",
+      "source": "V6-BRG-002~004; EVT-003; G2G-001~003; OPS-002",
+      "boundary": "min data, no auto-replay, cost/rights/retention independently approved"
+    }
+  ],
+  "tables": [
+    {
+      "name": "sources",
+      "key_candidate": "source_id",
+      "role": "derived registration projection; authoritative app registration outside cache",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "source_scopes",
+      "key_candidate": "source_id + scope key",
+      "role": "context/exclusions",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "files",
+      "key_candidate": "source_id + relative path comparison key",
+      "role": "raw path, fingerprint, read state",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "scan_runs",
+      "key_candidate": "scan_id",
+      "role": "source_revision/generation, result",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "scan_coverage",
+      "key_candidate": "scan_id + scope",
+      "role": "complete/partial/unknown",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "identity_map",
+      "key_candidate": "record_id; qualified logical key",
+      "role": "durable mapping, backup, tombstone; not disposable",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "records",
+      "key_candidate": "record_id + published revision context",
+      "role": "DataID not globally unique",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "record_files",
+      "key_candidate": "record_id + file key + role",
+      "role": "definition/resource paths",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "evidence",
+      "key_candidate": "evidence reference key candidate",
+      "role": "file/span/fingerprint/version",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "localization_entries",
+      "key_candidate": "qualified source/file/language/occurrence key",
+      "role": "key/hash/index not globally unique",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "relations",
+      "key_candidate": "qualified edge key",
+      "role": "resolved evidence; reverse query same edge",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "relation_candidates",
+      "key_candidate": "qualified candidate key",
+      "role": "unresolved/multiple/unknown",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "resources",
+      "key_candidate": "qualified set/ref key",
+      "role": "metadata/compatibility",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "diagnostics",
+      "key_candidate": "scope + diagnostic key candidate",
+      "role": "error evidence, sensitive fields excluded",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    },
+    {
+      "name": "index_meta",
+      "key_candidate": "published generation/revision/schema key",
+      "role": "transaction publication / status",
+      "physical_schema": "NOT_APPROVED_BY_MP03"
+    }
+  ],
+  "group_map": [
+    {
+      "version": "V2",
+      "domain": "CSET",
+      "families": [
+        "RECORD",
+        "RESOURCE",
+        "WORK",
+        "RELATION",
+        "LOC",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "CSET-001",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-002",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-003",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-004",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-005",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-006",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-007",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-008",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-009",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-010",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-011",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-012",
+          "revision": "R002"
+        },
+        {
+          "id": "CSET-013",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-014",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-015",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-016",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-017",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-018",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-019",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-020",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-021",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-022",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-023",
+          "revision": "R001"
+        },
+        {
+          "id": "CSET-024",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "RPT",
+      "families": [
+        "SAVE",
+        "REPORT",
+        "OUTPUT"
+      ],
+      "requirement_refs": [
+        {
+          "id": "RPT-01",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-02",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-03",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-04",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-05",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-06",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-07",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-08",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-09",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-10",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-11",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-12",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-13",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-14",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-15",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-16",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-17",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-18",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-19",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-20",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-21",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-22",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-23",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-24",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-25",
+          "revision": "R001"
+        },
+        {
+          "id": "RPT-26",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "EXP-CUR",
+      "families": [
+        "REPORT",
+        "OUTPUT",
+        "RESOURCE",
+        "LOC"
+      ],
+      "requirement_refs": [
+        {
+          "id": "EXP-CUR-001",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-002",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-003",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-004",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-005",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-006",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-007",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-008",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-009",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-010",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-011",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-012",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-013",
+          "revision": "R001"
+        },
+        {
+          "id": "EXP-CUR-014",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "CUR",
+      "families": [
+        "RECORD",
+        "RELATION",
+        "LOC",
+        "RESOURCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "CUR-001",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-002",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-003",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-004",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-005",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-006",
+          "revision": "R001"
+        },
+        {
+          "id": "CUR-007",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "QUIRK",
+      "families": [
+        "RECORD",
+        "RELATION",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "QUIRK-001",
+          "revision": "R001"
+        },
+        {
+          "id": "QUIRK-002",
+          "revision": "R001"
+        },
+        {
+          "id": "QUIRK-003",
+          "revision": "R001"
+        },
+        {
+          "id": "QUIRK-004",
+          "revision": "R001"
+        },
+        {
+          "id": "QUIRK-005",
+          "revision": "R001"
+        },
+        {
+          "id": "QUIRK-006",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "MON",
+      "families": [
+        "RECORD",
+        "RELATION",
+        "RESOURCE",
+        "LOC"
+      ],
+      "requirement_refs": [
+        {
+          "id": "MON-001",
+          "revision": "R001"
+        },
+        {
+          "id": "MON-002",
+          "revision": "R001"
+        },
+        {
+          "id": "MON-003",
+          "revision": "R001"
+        },
+        {
+          "id": "MON-004",
+          "revision": "R001"
+        },
+        {
+          "id": "MON-005",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V2",
+      "domain": "CV",
+      "families": [
+        "RECORD",
+        "RELATION",
+        "LOC",
+        "RESOURCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "CV-01",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-02",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-03",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-04",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-05",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-06",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-07",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-08",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-09",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-10",
+          "revision": "R001"
+        },
+        {
+          "id": "CV-11",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "COM",
+      "families": [
+        "ANALYSIS",
+        "SOURCE",
+        "RECORD",
+        "EVIDENCE",
+        "RULE",
+        "INDEX"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-COM-01",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-02",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-03",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-04",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-05",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-06",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-07",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-08",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-09",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-10",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-11",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-12",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-COM-13",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "MA",
+      "families": [
+        "ANALYSIS",
+        "EFFECTIVE",
+        "SCAN",
+        "RECORD"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-MA-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MA-013",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "DRE",
+      "families": [
+        "RELATION",
+        "EVIDENCE",
+        "ANALYSIS"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-DRE-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-DRE-015",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "GSE",
+      "families": [
+        "RULE",
+        "EVIDENCE",
+        "ANALYSIS"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-GSE-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-GSE-016",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "MTL",
+      "families": [
+        "RULE",
+        "EVIDENCE",
+        "ANALYSIS"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-MTL-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-MTL-016",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "CS",
+      "families": [
+        "ANALYSIS",
+        "RULE",
+        "RECORD"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-CS-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-CS-022",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "BA",
+      "families": [
+        "ANALYSIS",
+        "REPORT",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-BA-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BA-022",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "AMM",
+      "families": [
+        "EFFECTIVE",
+        "ANALYSIS",
+        "WORK"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-AMM-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-022",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-023",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AMM-024",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "BAA",
+      "families": [
+        "BATCH",
+        "WORK",
+        "INDEX"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-BAA-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-022",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-023",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-024",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-025",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-BAA-026",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "AL",
+      "families": [
+        "LOC",
+        "BATCH",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-AL-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-022",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-023",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-024",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-025",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-AL-026",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "PH",
+      "families": [
+        "SAVE",
+        "REPORT",
+        "ANALYSIS"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-PH-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-022",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-023",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-024",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-025",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PH-026",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "PERF",
+      "families": [
+        "ANALYSIS",
+        "EVIDENCE",
+        "INDEX"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-PERF-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-016",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-017",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-018",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-019",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-020",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-021",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-022",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-023",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-PERF-024",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V3",
+      "domain": "NAV",
+      "families": [
+        "IDENTITY",
+        "USER",
+        "INDEX"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V3-NAV-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-012",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-013",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-014",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-015",
+          "revision": "R001"
+        },
+        {
+          "id": "V3-NAV-016",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "COM",
+      "families": [
+        "CREATIVE",
+        "WORK",
+        "EVIDENCE",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-COM-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-COM-008",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "THM",
+      "families": [
+        "CREATIVE",
+        "RECORD",
+        "RESOURCE",
+        "LOC",
+        "RELATION",
+        "WORK"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-THM-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-003",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-THM-004",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-THM-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-008",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-THM-009",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-THM-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-THM-011",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-THM-012",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "AIC",
+      "families": [
+        "CREATIVE",
+        "LOC",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-AIC-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-AIC-012",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "STY",
+      "families": [
+        "CREATIVE",
+        "RULE",
+        "RESOURCE",
+        "LOC"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-STY-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-002",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-STY-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-005",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-STY-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-STY-012",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "SYS",
+      "families": [
+        "CREATIVE",
+        "RULE",
+        "WORK"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-SYS-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-SYS-012",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "ECO",
+      "families": [
+        "CREATIVE",
+        "RULE",
+        "ANALYSIS"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-ECO-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-ECO-012",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "DUN",
+      "families": [
+        "CREATIVE",
+        "RULE",
+        "RELATION"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-DUN-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-008",
+          "revision": "R002"
+        },
+        {
+          "id": "V4-DUN-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-DUN-012",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "UCT",
+      "families": [
+        "CREATIVE",
+        "BATCH",
+        "USER"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-UCT-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-010",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-011",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-UCT-012",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V4",
+      "domain": "NAV",
+      "families": [
+        "CREATIVE",
+        "IDENTITY",
+        "USER"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V4-NAV-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-NAV-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-NAV-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V4-NAV-004",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "COM",
+      "families": [
+        "OBSERVE",
+        "EVIDENCE",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-COM-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-COM-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-COM-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-COM-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-COM-005",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "ENG",
+      "families": [
+        "OBSERVE",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-ENG-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ENG-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ENG-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ENG-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ENG-005",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "AI",
+      "families": [
+        "OBSERVE",
+        "LOC",
+        "RECORD",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-AI-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-AI-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-AI-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-AI-004",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "SYS",
+      "families": [
+        "OBSERVE",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-SYS-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-SYS-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-SYS-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-SYS-004",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "ECO",
+      "families": [
+        "OBSERVE",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-ECO-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ECO-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-ECO-003",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "DUN",
+      "families": [
+        "OBSERVE",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-DUN-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-DUN-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-DUN-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-DUN-004",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V5",
+      "domain": "GFX",
+      "families": [
+        "OBSERVE",
+        "RESOURCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V5-GFX-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-004",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-005",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-006",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-007",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-008",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-009",
+          "revision": "R001"
+        },
+        {
+          "id": "V5-GFX-010",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "COM",
+      "families": [
+        "EXTERNAL",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-COM-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-COM-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-COM-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-COM-004",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "BRG",
+      "families": [
+        "EXTERNAL",
+        "OBSERVE",
+        "SAVE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-BRG-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-BRG-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-BRG-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-BRG-004",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "EVT",
+      "families": [
+        "EXTERNAL",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-EVT-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-EVT-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-EVT-003",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-EVT-004",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "G2G",
+      "families": [
+        "EXTERNAL",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-G2G-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-G2G-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-G2G-003",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "STR",
+      "families": [
+        "EXTERNAL",
+        "OBSERVE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-STR-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-STR-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-STR-003",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "DEV",
+      "families": [
+        "EXTERNAL",
+        "RULE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-DEV-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-DEV-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-DEV-003",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    },
+    {
+      "version": "V6",
+      "domain": "OPS",
+      "families": [
+        "EXTERNAL",
+        "EVIDENCE"
+      ],
+      "requirement_refs": [
+        {
+          "id": "V6-OPS-001",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-OPS-002",
+          "revision": "R001"
+        },
+        {
+          "id": "V6-OPS-003",
+          "revision": "R001"
+        }
+      ],
+      "status": "DOMAIN_LEVEL_DATA_DEPENDENCY_CANDIDATE_NOT_TABLE_OR_CALL_APPROVAL"
+    }
+  ],
+  "v2_group_scope": [
+    {
+      "scope": "SCOPE/COM/DATA/REL",
+      "role": "출처/모델/공통 기능/특수 관계; 기존 서비스/검증 재사용",
+      "status": "GROUP_SCOPE_RETAINED_SEPARATE"
+    },
+    {
+      "scope": "HERO",
+      "role": "V1 영웅 6기능 유지 및 V2 적용 범위 확장",
+      "status": "GROUP_SCOPE_RETAINED_SEPARATE"
+    },
+    {
+      "scope": "MON/CUR/DUN/HAM",
+      "role": "전문 정의/참조·스킨·배치; 공용 정의는 CSET, 보상 예외",
+      "status": "GROUP_SCOPE_RETAINED_SEPARATE"
+    },
+    {
+      "scope": "CDX/CDX-SETTING",
+      "role": "도감 RO 및 도감 설정, 공용 Loot 독립 편집기 보류",
+      "status": "GROUP_SCOPE_RETAINED_SEPARATE"
+    },
+    {
+      "scope": "MM/MINT",
+      "role": "공식 매니저 연동 논리 경계 별도, 실제 적용 지원 미확정",
+      "status": "GROUP_SCOPE_RETAINED_SEPARATE"
+    },
+    {
+      "scope": "MC",
+      "role": "committed registry/구성·병합·분리·수동 패치",
+      "status": "GROUP_SCOPE_RETAINED_SEPARATE"
+    },
+    {
+      "scope": "LOC",
+      "role": "자료·번역·검수, LOC-014 보류",
+      "status": "GROUP_SCOPE_RETAINED_SEPARATE"
+    },
+    {
+      "scope": "RPT/EXP",
+      "role": "Report/Save 논리 후보 및 5 문서 계약, 수동 Save",
+      "status": "GROUP_SCOPE_RETAINED_SEPARATE"
+    },
+    {
+      "scope": "MENU/RESP/TRACE/GATE",
+      "role": "49 메뉴/책임표/추적성/기술 게이트; G13~15 OPEN",
+      "status": "GROUP_SCOPE_RETAINED_SEPARATE"
+    }
+  ],
+  "revision_axes": [
+    "source_revision",
+    "scan_id + generation",
+    "index_revision",
+    "record_revision",
+    "workspace_revision",
+    "schema/parser/classifier/rule version",
+    "input analysis/plan revision",
+    "runtime session/event revision candidate"
+  ],
+  "snapshot_contract": {
+    "index": "one published immutable logical view; source revisions, coverage, generation; failed publish retains last valid",
+    "analysis": "explicit scope and exact input refs + rules; not automatic file backup; historical result preserved; if original bytes unavailable report cannot reproduce",
+    "save": "manual user-selected read/fingerprint; no automatic copying/monitoring",
+    "workspace": "durable committed pointer/manifest, drafts independent, no index authority",
+    "runtime": "temporary approved isolated session; no persistence or external transmission authorization"
+  },
+  "checks": {
+    "family_count": 22,
+    "table_candidates": 15,
+    "groups": 43,
+    "registered_refs": 507,
+    "unknown_family_refs": [],
+    "unmapped_groups": [],
+    "duplicate_group_keys": 0
+  },
+  "limitations": [
+    "43 domain groups/507 registered refs only, not per-ID field semantics or physical schema design; V2 full scope and G13~15 open",
+    "15 table names from PLAN-03-05 logical candidates; key hints are design proposals not DDL",
+    "22 families are management grouping, not new service/DB/REQ/AC/TV IDs",
+    "no source/Save/Workspace write; no product tests; no code/main change; preserve 40/97",
+    "storage engine for new user research/creative/isolated data, retention, migration, actual serialization and exact DSON/LOC2 rules open"
+  ]
+}

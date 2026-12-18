@@ -1,0 +1,354 @@
+{
+  "document_id": "NAV-MATRIX-001",
+  "revision": "NM-A06 R002 / NM-A07 R001",
+  "date_kst": "2026-12-07",
+  "approval_id": "NAV-APPROVE-20261207",
+  "approval_verbatim": "A, B, C, D 변경안 승인. 승인 범위에 따라 NM-A06 승인 기록 및 NM-A07 정식 반영을 진행해.",
+  "status": "APPROVED_REQUIREMENT_AND_PLAN_OVERLAY",
+  "source_review": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8ec4439c052f6bdf88dbf9053d18fc1f0f347e55/docs/architecture/NAV-MATRIX-001_NM-A05_R001_NM-A06_R001.md",
+  "source_matrix": "https://app.notion.com/p/42ec68f5db4c815d99cdcc2f99529ccb",
+  "governance": "MASTER-PLAN-001 current 2026-12-07 policy; V1 implemented scope frozen; V2~V6 preimplementation approved current definition direct supplements; preserve history and IDs; separate CR document not compulsory.",
+  "decisions": [
+    {
+      "decision": "A",
+      "scope": "V2+",
+      "status": "APPROVED_CURRENT_REQUIREMENT_SUPPLEMENT",
+      "contract": "선택 객체의 카드/선택 패널에서 해당 대분류의 지원되는 전문 소분류로 직접 진입할 수 있어야 한다. 19개 명시 방향, 영웅 기존 5개 유지. 선택 객체, 정확한 Source/RecordRef 및 관련 Workspace/revision 보존. 지원되지 않거나 시설에 해당하지 않는 목적지는 기존 지원/사유 안내 계약에 따라 처리. 목록 전체 반복 버튼 금지.",
+      "acceptance": "각 적용 가능한 목적지에서 동일 선택 객체/출처로 이동하고 돌아갈 때 검색·필터·정렬·보기·스크롤·선택 복원. 미구현/삭제/stale/다른 출처/미저장 상태 안전 처리. 마을 전체와 시설 문맥 분리.",
+      "refs": [
+        "HC-006/D-11 (reuse only)",
+        "MON-002/003/004 and MON-006/007/020 candidate group",
+        "CUR-001~004",
+        "DUN-001~004",
+        "HAM-VIEW",
+        "CL-02-03",
+        "COM-AC04/07",
+        "PLAN-04-06 NAV01~06"
+      ],
+      "id_policy": "V2 exact individual REQ/AC/TV matching remains open; these are approved domain supplements, not new canonical IDs or proof of existing direct links."
+    },
+    {
+      "decision": "B",
+      "scope": "V3+",
+      "status": "APPROVED_CURRENT_REQUIREMENT_SUPPLEMENT",
+      "contract": "영웅 뷰어 전투 관련 문맥에서 선택 영웅을 유지하여 전투 시뮬레이션으로 조건부 직접 이동하는 기능을 제공. exact RecordRef/Source/revision 전달; CS에서 해당 영웅 선택/불러오기. 기존 C06 영웅/몬스터 구성 가져오기 및 가상 상태 분리 유지. V1/V2 전투 기능 불변.",
+      "acceptance": "지원 시 선택 영웅과 출처가 동일한 CS 진입, 오래된 revision/미지원/누락은 안내. 실행/저장 자동 발생 및 입력/Save/원본 역전파 금지. 복귀 문맥 보호. 독립 전투 UI V3 재신설 금지.",
+      "refs": [
+        "CR-V3-NAV-001 C05/C06",
+        "V3-NAV-008",
+        "V3-NAV-009",
+        "V3-NAV-AC12",
+        "V3-NAV-AC13",
+        "V3-NAV-AC14",
+        "V3-NAV-AC15",
+        "V3-NAV-AC16",
+        "V3-NAV-TV01",
+        "V3-NAV-TV04",
+        "V3-NAV-TV06",
+        "V3-CS-002",
+        "V3-CS-AC02",
+        "V3-CS-TV01",
+        "V3-CS-TV03"
+      ],
+      "id_policy": "Existing canonical ID/priority/edges retained. Supplemental acceptance and test scenarios, not new AC/TV IDs."
+    },
+    {
+      "decision": "C",
+      "scope": "supported versions; V2+ expansion",
+      "status": "APPROVED_PLAN_POLICY",
+      "contract": "확인된 참조 인라인, 실제 편집·오류 문맥 조건부 진입, 연관 작업 메뉴 및 sidebar/Back 재사용. 정확한 소유권·권한·지원·참조 근거, 사용자 편의성 및 노출 최소화. V1 기존 승인 기능/개발 범위 불변. 16개 반복 노출 억제 후보는 대체 진입의 문맥 유지 검증 전 기능 제거 금지.",
+      "acceptance": "정확한 route로만 이동; 관련 관계가 없으면 추가 링크를 노출하지 않음. 미지원 사유, dirty 보호, Back/객체 유지, 원본/Save RO. 기존 전달/실행 분리.",
+      "refs": [
+        "NAV-001/002",
+        "CL-02-03",
+        "COM-V2-19 (temporary group)",
+        "PLAN-04-06",
+        "V3-NAV-007/008/009",
+        "V4-NAV-002/003/004",
+        "CL-V5-06",
+        "CL-V6-06"
+      ],
+      "id_policy": "Plan within existing capability; novel capabilities or expansion require separately scoped approval."
+    },
+    {
+      "decision": "D",
+      "scope": "V3+ inheritance",
+      "status": "APPROVED_DOCUMENT_ALIGNMENT",
+      "contract": "V3 도감은 V2 9개 통합 소분류 계승, 현행 10/55 유지. 메뉴 표 역사 14개 나열을 기능 유형 표기로 보존하고 현행 그룹 구조를 명시. 원본 데이터 조회 내부 11개 영역 유지. V4~6는 계승 정책이며 실제 신규 메뉴 수 미확정.",
+      "acceptance": "대분류 10(즐겨찾기 독립 0 포함)·소분류 55 재계산, 기존 기능 유실 없음. 이전 route/Favorite/Pin 대응은 실제 저장 ID 확인, 사용자 확인·백업·검증·복구 후 처리. 실제 코드/마이그레이션 없음.",
+      "refs": [
+        "SDD-V2-MENU-001 R003/R005",
+        "CR-V3-NAV-001 R001",
+        "CR-V3-EXT-001 R002",
+        "V3-NAV-002/003/006",
+        "V3-NAV-AC03/04/05/10",
+        "V3-NAV-TV02/07",
+        "CL-06-01/02"
+      ],
+      "id_policy": "Document alignment to already approved count; existing formal IDs and counts unchanged."
+    }
+  ],
+  "card_links": [
+    {
+      "domain": "몬스터",
+      "origin": "몬스터 목록",
+      "targets": [
+        {
+          "nm_id": "NM-036",
+          "destination": "몬스터 뷰어"
+        },
+        {
+          "nm_id": "NM-085",
+          "destination": "몬스터 구성"
+        },
+        {
+          "nm_id": "NM-086",
+          "destination": "몬스터 도감"
+        },
+        {
+          "nm_id": "NM-087",
+          "destination": "몬스터 스킨"
+        },
+        {
+          "nm_id": "NM-088",
+          "destination": "몬스터 설정"
+        }
+      ],
+      "page": "42dc68f5db4c810295cbc3830ec7969f"
+    },
+    {
+      "domain": "골동품",
+      "origin": "골동품 목록",
+      "targets": [
+        {
+          "nm_id": "NM-042",
+          "destination": "골동품 뷰어"
+        },
+        {
+          "nm_id": "NM-089",
+          "destination": "골동품 도감"
+        },
+        {
+          "nm_id": "NM-090",
+          "destination": "골동품 스킨"
+        },
+        {
+          "nm_id": "NM-091",
+          "destination": "골동품 설정"
+        }
+      ],
+      "page": "42dc68f5db4c8105aa3ec49c8da72cc4"
+    },
+    {
+      "domain": "던전",
+      "origin": "던전 목록",
+      "targets": [
+        {
+          "nm_id": "NM-047",
+          "destination": "던전 뷰어"
+        },
+        {
+          "nm_id": "NM-092",
+          "destination": "던전 구성"
+        },
+        {
+          "nm_id": "NM-093",
+          "destination": "던전 도감"
+        },
+        {
+          "nm_id": "NM-094",
+          "destination": "던전 스킨"
+        },
+        {
+          "nm_id": "NM-095",
+          "destination": "던전 설정"
+        }
+      ],
+      "page": "42dc68f5db4c81e5ba01d79e154e7347"
+    },
+    {
+      "domain": "마을",
+      "origin": "마을 모습",
+      "targets": [
+        {
+          "nm_id": "NM-053",
+          "destination": "마을 뷰어"
+        },
+        {
+          "nm_id": "NM-096",
+          "destination": "마을 구성"
+        },
+        {
+          "nm_id": "NM-097",
+          "destination": "마을 도감"
+        },
+        {
+          "nm_id": "NM-098",
+          "destination": "마을 스킨"
+        },
+        {
+          "nm_id": "NM-099",
+          "destination": "마을 설정"
+        }
+      ],
+      "page": "42dc68f5db4c8127af34d745422412a1"
+    }
+  ],
+  "hero_existing": [
+    "NM-001",
+    "NM-081",
+    "NM-082",
+    "NM-083",
+    "NM-084"
+  ],
+  "v3_menu": [
+    {
+      "major": "데이터 파일",
+      "sub": [
+        "기본 게임",
+        "로컬 모드",
+        "Steam Workshop Mods",
+        "사용자 커스텀 모드",
+        "Workspace Copy",
+        "모드 내보내기"
+      ],
+      "count": 6
+    },
+    {
+      "major": "즐겨찾기",
+      "sub": [],
+      "count": 0
+    },
+    {
+      "major": "영웅",
+      "sub": [
+        "영웅 목록",
+        "영웅 뷰어",
+        "영웅 구성",
+        "영웅 도감",
+        "영웅 스킨",
+        "영웅 설정"
+      ],
+      "count": 6
+    },
+    {
+      "major": "몬스터",
+      "sub": [
+        "몬스터 목록",
+        "몬스터 뷰어",
+        "몬스터 구성",
+        "몬스터 도감",
+        "몬스터 스킨",
+        "몬스터 설정"
+      ],
+      "count": 6
+    },
+    {
+      "major": "골동품",
+      "sub": [
+        "골동품 목록",
+        "골동품 뷰어",
+        "골동품 도감",
+        "골동품 스킨",
+        "골동품 설정"
+      ],
+      "count": 5
+    },
+    {
+      "major": "던전",
+      "sub": [
+        "던전 목록",
+        "던전 뷰어",
+        "던전 구성",
+        "던전 도감",
+        "던전 스킨",
+        "던전 설정"
+      ],
+      "count": 6
+    },
+    {
+      "major": "마을",
+      "sub": [
+        "마을 모습",
+        "마을 뷰어",
+        "마을 구성",
+        "마을 도감",
+        "마을 스킨",
+        "마을 설정"
+      ],
+      "count": 6
+    },
+    {
+      "major": "도감",
+      "sub": [
+        "기벽 / 질병",
+        "버프 / 디버프",
+        "장신구",
+        "아이템 / 자원",
+        "효과 / 효과검색기",
+        "영웅의 기상 / 절망",
+        "일지",
+        "원본 데이터 조회",
+        "설정"
+      ],
+      "count": 9
+    },
+    {
+      "major": "분석 및 연구",
+      "sub": [
+        "데이터 관계 탐색기",
+        "게임 시스템 탐색기",
+        "전투 시뮬레이션",
+        "밸런스 분석",
+        "성능 분석 및 최적화",
+        "리포트"
+      ],
+      "count": 6
+    },
+    {
+      "major": "도구",
+      "sub": [
+        "모드 관리",
+        "모드 생성",
+        "일괄 조정 및 자동화",
+        "내보내기",
+        "자원 관리자"
+      ],
+      "count": 5
+    }
+  ],
+  "counts": {
+    "major": 10,
+    "minor": 55,
+    "card_directions": 19,
+    "management_ids": 109,
+    "directed_rows": 130,
+    "aliases": 6,
+    "formal_new_req": 0,
+    "formal_new_ac": 0,
+    "formal_new_tv": 0
+  },
+  "v3_existing_counts": {
+    "REQ": 265,
+    "AC": 365,
+    "TV": 141,
+    "activeTV": 140,
+    "deferredTV": 1
+  },
+  "guards": [
+    "V1 9/51 unchanged; V2 9/49; V3 10/55",
+    "V4~V6 inherit supported features, no independent actual menu count",
+    "No main or product code change",
+    "No automatic save/discard/execution/export; original four sources and Save RO",
+    "Existing TV relations and priorities retained; no new canonical ID assigned",
+    "Open V1/V2 exact mapping, dynamic routes, actual route IDs, eight hold rows and all technical/rights gates remain",
+    "NOT_RUN for this audit; actual Plan/Tasks/Implement/Verify separate"
+  ],
+  "handoff": [
+    "MP-05 context DTO",
+    "MP-06 selection/card and display/route policy",
+    "MP-07 workspace and dirty protection",
+    "MP-08 legacy route/favorite compatibility",
+    "MP-09 acceptance scenarios and product verification"
+  ]
+}

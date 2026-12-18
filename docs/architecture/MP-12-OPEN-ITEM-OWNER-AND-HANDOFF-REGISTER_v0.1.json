@@ -1,0 +1,454 @@
+{
+  "document_id": "MP-12-HANDOFF",
+  "revision": "v0.1",
+  "status": "MASTER_SCOPE_HANDOFF_DEFINED_OPEN_ITEMS_NOT_CLOSED",
+  "sources": [
+    {
+      "key": "baseline",
+      "path": "MP-12-BASELINE-TRACE-AUDIT_v0.1.json",
+      "commit": "ea457da60f742d94c17bd69c8dbc937e59f262da",
+      "blob": "c3bf61809f9988cf3c516ef902424992becfb0d1"
+    },
+    {
+      "key": "structure",
+      "path": "MP-12-STRUCTURAL-AND-MENU-AUDIT_v0.1.json",
+      "commit": "9f90f183cc6bf037a0a1f68312fb2f0701f9b68f",
+      "blob": "e5b7e0cc26cfa1530db6ec19905da167f7ba601b"
+    },
+    {
+      "key": "mp09",
+      "path": "MP-09-LOGICAL-DESIGN-CLOSURE_v0.3.md",
+      "commit": "cf33a53f266fc4e414f960d0a9e8a34de432d620",
+      "blob": "b4d0e4520f17df4576ae8a1d691ab2b4084906a5"
+    },
+    {
+      "key": "mp10",
+      "path": "MP-10-INTEGRATED-DEVELOPMENT-ROADMAP_v0.1.md",
+      "commit": "f1a6d50963f0db2f27bb374d3158dca73318bfee",
+      "blob": "b35c492cc434e0ede358e51ca3e8a29bbc645692"
+    },
+    {
+      "key": "mp11",
+      "path": "MP-11-INTEGRATED-EXTENSIBILITY-DESIGN_v0.1.md",
+      "commit": "27df6345504f5fbc9e168887b60f06ba15297512",
+      "blob": "252cfafc9b424c1f29f5a556a3187b9b5bc017a8"
+    },
+    {
+      "key": "mp07",
+      "path": "MP-07-INTEGRATED-WORKSPACE-ARCHITECTURE_v0.1.md",
+      "commit": "7afd8469251ed1d24efc2e7dd5b40ecb0d899315",
+      "blob": "ff4cee6ef07a9754d9f8ecc567048c79c7508a76"
+    },
+    {
+      "key": "mp08",
+      "path": "MP-08-INTEGRATED-VERSION-COMPATIBILITY_v0.1.md",
+      "commit": "d60ddf22f4d9e61c948df9a79d736c0baf506369",
+      "blob": "48df6322c7378c7ad5aedd6953a98e14a4aad755"
+    },
+    {
+      "key": "dist",
+      "path": "DEC-DIST-001_Distribution_Licensing_Policy.md",
+      "commit": "241223c9593b8a94b6a3382ab3960b783d3db88e",
+      "blob": "8c578f319dadc6d3e931e908b7776048f67cd904"
+    }
+  ],
+  "notion_sources": {
+    "master": "42ec68f5db4c81539054f0075a3a7709",
+    "roadmap": "42bc68f5db4c81fa949fc2e8a96e7897",
+    "plan": "42bc68f5db4c812490dfef16ad798921",
+    "tasks": "42ec68f5db4c81b39cffe0071550cd8b",
+    "tech": "42dc68f5db4c81e4b008f6ab8e5740d7",
+    "p04": "42dc68f5db4c8196aff7f4a655dc9f92",
+    "research": "42ec68f5db4c81698f0fd34c6f8700aa",
+    "trace": "42dc68f5db4c81878da5f44d7175ceff"
+  },
+  "rows": [
+    {
+      "id": "H01",
+      "scope": "V1 기존 구현과 수락",
+      "status": "ACTIVE_IMPLEMENTATION",
+      "owner": "V1 TASKS-001 T05-05 → T05/T06/T07/T08",
+      "phase": "Implement/Verify/UAT",
+      "entry": "기존 승인 Tasks와 PR별 승인",
+      "exit": "정확 commit/CI·실제 AC/TV·사용자 수락/미지원 분리",
+      "blocked": "다음 버전 실제 필요한 선행 능력/배포만 제한",
+      "source": "TASKS-001; PLAN-001"
+    },
+    {
+      "id": "H02",
+      "scope": "BL-R04 / V1·V2 전체 의미 추적",
+      "status": "PARTIAL",
+      "owner": "해당 V1 Tasks / V2 Detail Plan",
+      "phase": "Plan/Tasks",
+      "entry": "실제 해당 기능 구현 또는 V2 착수",
+      "exit": "정확 원문·ID·Revision·AC/TV·실제 소비 의존성 확인",
+      "blocked": "근거 없는 해당 기능·매핑",
+      "source": "MP01; MP09 closure"
+    },
+    {
+      "id": "H03",
+      "scope": "BL-R05 역사 원문 82 및 개별 관계16",
+      "status": "EVIDENCE_EXCEPTION",
+      "owner": "해당 버전 요구사항 감사/변경관리",
+      "phase": "Evidence review",
+      "entry": "새 원문 또는 명시 재조사 요청",
+      "exit": "원문 지문·개별 동등성/관계 확인, 없으면 UNKNOWN 유지",
+      "blocked": "임의 원문 복구·ID 병합",
+      "source": "MP01; MP09 closure"
+    },
+    {
+      "id": "H04",
+      "scope": "E03 91/45 참조, E04 50/54, FAV-004, WORKS 역사",
+      "status": "OPEN_EXCEPTION",
+      "owner": "V1 해당 Tasks / V2 Detail Plan",
+      "phase": "Trace review",
+      "entry": "해당 기능 소비 또는 새 근거",
+      "exit": "leaf/그룹/역사/번호 공백 구분; E04 54 처분 보존; 신규 정식 ID는 별도 승인",
+      "blocked": "정식 기능/AC/동등성 임의 승격",
+      "source": "MP01; G14/G15; PLAN-001"
+    },
+    {
+      "id": "H05",
+      "scope": "G13 물리 적용 및 G14/G15 개별 추적",
+      "status": "MASTER_APPROVED_DETAIL_OPEN",
+      "owner": "V2 Detail Plan",
+      "phase": "Plan",
+      "entry": "V2 진입 승인",
+      "exit": "784셀 master 기준 유지; 지원 화면/실제 UI, 93 등록+전수 범위, 32 수락 조건 정식 처분, CV11 기존 조건 및 RPT25 상세, 신규 ID 필요 시 승인",
+      "blocked": "V2 개별 기능의 Tasks 진입",
+      "source": "MP09 closure"
+    },
+    {
+      "id": "H06",
+      "scope": "IA-15 전수 교차 의미/물리 그래프",
+      "status": "OPEN",
+      "owner": "각 버전 Detail Plan/Tasks/Verify",
+      "phase": "Plan/Verify",
+      "entry": "해당 관계 실제 소비/구현",
+      "exit": "REQ/AC/TV 역할·참고/직접/조건·실제 hard dependency, AST/DI/dispatch/관계 그래프 검사",
+      "blocked": "확인되지 않은 의존 기능",
+      "source": "MP01; MP02~05; MP12"
+    },
+    {
+      "id": "H07",
+      "scope": "P04-I02 제품 미구현",
+      "status": "OPEN",
+      "owner": "V1 T03~08 및 해당 버전 Tasks",
+      "phase": "Implement/Verify",
+      "entry": "승인 작업 범위",
+      "exit": "기존 계약 구현·제품 수락",
+      "blocked": "미구현 capability 노출",
+      "source": "PLAN-04-10"
+    },
+    {
+      "id": "H08",
+      "scope": "P04-I03 DTO·Hero·영속 identity",
+      "status": "OPEN",
+      "owner": "V1 T02/T03/T04/T05/T07 및 V2 migration",
+      "phase": "Implement/Verify",
+      "entry": "정확 저장/조회 계약",
+      "exit": "SourceID/RecordID/revision, Result/Page/FileRef 및 호환 회귀",
+      "blocked": "모호한 대상 및 migration",
+      "source": "PLAN-04-10"
+    },
+    {
+      "id": "H09",
+      "scope": "P04-I04 / 안전 쓰기",
+      "status": "OPEN",
+      "owner": "V1 T04/T07/T08 + A01",
+      "phase": "Technical Verify",
+      "entry": "격리 Windows/권한/명시 승인",
+      "exit": "handle/ACL/reparse/TOCTOU/lock/journal/rollback/replay/cancel 및 원본 해시 검증",
+      "blocked": "실제 안전 쓰기/Export 효과",
+      "source": "PLAN-04-10; PLAN-06-09"
+    },
+    {
+      "id": "H10",
+      "scope": "P04-I05 검색·한국어/1글자",
+      "status": "OPEN",
+      "owner": "V1 T02/T03/T08",
+      "phase": "Verify",
+      "entry": "실제 지원 데이터·UI",
+      "exit": "한국어/부분검색/최소 길이·scope·성능 기대/실제 대조",
+      "blocked": "검색 수락",
+      "source": "PLAN-04-10"
+    },
+    {
+      "id": "H11",
+      "scope": "P04-I06 원시 증거 및 I07 기준 버전",
+      "status": "OPEN",
+      "owner": "V1 T01/T08 및 기능별 Verify",
+      "phase": "Evidence review/Verify",
+      "entry": "원시 증거 회수 또는 재현",
+      "exit": "P/Q/C/A 원시 증거 또는 명시 보고 수준, 정확 checkout/commit·시험 환경 분리",
+      "blocked": "재사용 증거 없는 PASS",
+      "source": "PLAN-04-10"
+    },
+    {
+      "id": "H12",
+      "scope": "P04-I08 ResourceSet",
+      "status": "OPEN",
+      "owner": "V1 T05/PLAN07 및 V2 자원 관리자",
+      "phase": "Verify",
+      "entry": "정확 source/skin/action/file refs",
+      "exit": "실제 Body/FX/Atlas·PNG 관계 및 누락 판정",
+      "blocked": "오류/호환성 및 runtime 지원 판정",
+      "source": "PLAN-04-10"
+    },
+    {
+      "id": "H13",
+      "scope": "물리 UI/UX·Figma·접근성·UAT",
+      "status": "DETAIL_VERIFY_OPEN",
+      "owner": "V1 T03/T05~08 및 각 버전 Detail Plan/Verify",
+      "phase": "UI design/Verify/UAT",
+      "entry": "기존 문서 컴포넌트·와이어프레임, Figma 보류 정책",
+      "exit": "실제 화면/DPI/IME/접근성/키보드/장기 상태 및 사용자 인수; 별도 시각 승인",
+      "blocked": "제품 UI 수락/배포",
+      "source": "MP06; PLAN-001"
+    },
+    {
+      "id": "H14",
+      "scope": "Workspace schema/recovery/retention·W01/CFG-02",
+      "status": "PHYSICAL_OPEN",
+      "owner": "V1 T04/T07/T08 및 V2 Detail Plan",
+      "phase": "Plan/Verify",
+      "entry": "기존 MP07 보호 계약",
+      "exit": "I08 pointer/journal/retention·복구 UX/물리 identity, 경로 차이 변경관리; commit 전 실패 이전본 보존, postcommit index failure INDEX_PENDING",
+      "blocked": "실제 저장/삭제·복구 활성화",
+      "source": "MP07; PLAN06"
+    },
+    {
+      "id": "H15",
+      "scope": "버전 데이터·Route/Favorite/Pin migration",
+      "status": "PHYSICAL_OPEN",
+      "owner": "V2 Detail Plan 및 후속 버전 Verify",
+      "phase": "Plan/Verify",
+      "entry": "실제 V1 저장 schema/Route와 승인 CL06",
+      "exit": "사용자 확인·백업·복사 변환·검증/활성화·실패 이전본, 미해결 참조 보존",
+      "blocked": "실제 migration/next version",
+      "source": "MP08"
+    },
+    {
+      "id": "H16",
+      "scope": "V2 NAV19 / ERR8 / 보류8 방향",
+      "status": "DETAIL_OPEN",
+      "owner": "V2 Detail Plan",
+      "phase": "Plan/Verify",
+      "entry": "MP09 승인 공유 AC/정확 선택 방향",
+      "exit": "정식 AC/TV·Route/Back/dirty/stale·Home/상태바/오류 key·recheck; 보류 방향 별도 승인",
+      "blocked": "해당 기능 활성화",
+      "source": "MP09; NAV/ERR"
+    },
+    {
+      "id": "H17",
+      "scope": "V2 자원 관리자/미디어/Scene/가이드/템플릿/Report",
+      "status": "DETAIL_OPEN",
+      "owner": "V2 Detail Plan/Verify",
+      "phase": "Plan/Verify",
+      "entry": "RES R003~005, MEDIA R002, 기존 CL04/06",
+      "exit": "지원 형식·기존 템플릿 renderer/권리·Save 수동 비교/챌린지·출력 재현; CV11·CSET012 유지",
+      "blocked": "해당 편집/재생/출력/Report",
+      "source": "V2 approved overlays; MP09"
+    },
+    {
+      "id": "H18",
+      "scope": "V3 전체 상세 추적 및 분석/CS/MA/MTL/AL/PERF",
+      "status": "DETAIL_OPEN",
+      "owner": "V3 Detail Plan/Verify",
+      "phase": "Plan/Verify",
+      "entry": "V2 필요한 검증 능력+별도 승인, 265/365/141",
+      "exit": "현행 요구/기법/계산/증거·NM009/MA002·실측 및 정식 trace, scoped 181/265/118 ≠ 전수",
+      "blocked": "미검증 게임 계산/자동화/분석",
+      "source": "MPCR03; MP10"
+    },
+    {
+      "id": "H19",
+      "scope": "V3 AMM/BAA ERR·권한·repair",
+      "status": "DETAIL_OPEN",
+      "owner": "V3 Detail Plan/Verify",
+      "phase": "Plan/Verify",
+      "entry": "기존 16 ERR 연결, V2 오류 상태",
+      "exit": "정확 추천/preview/validation/approval/commit/recheck, A0~A5 및 권한·진단 회귀",
+      "blocked": "미승인 자동 변경/해결",
+      "source": "MPCR03; MP07"
+    },
+    {
+      "id": "H20",
+      "scope": "V3 EXT 애드온·공개 API·격리",
+      "status": "PHYSICAL_OPEN",
+      "owner": "V3 Detail Plan/Verify",
+      "phase": "Plan/Verify",
+      "entry": "기존 EXT 6/6/5와 MP11 후보",
+      "exit": "실제 manifest/SDK/launcher/broker/IPC/trust/권한 저장/OS 격리 및 권리 증거; 실제 호출 승인 별도",
+      "blocked": "애드온 로딩/실행",
+      "source": "MP11"
+    },
+    {
+      "id": "H21",
+      "scope": "V3 PH-TV15",
+      "status": "DEFERRED",
+      "owner": "V3 PH Detail Plan/Verify",
+      "phase": "Deferred research",
+      "entry": "기존 보류 해제 승인·증거",
+      "exit": "실제 필요한 지원/권리/수락 근거",
+      "blocked": "해당 보류 기능만",
+      "source": "MP09"
+    },
+    {
+      "id": "H22",
+      "scope": "V4 THM/CM R002·AIC ERR",
+      "status": "DETAIL_OPEN",
+      "owner": "V4 Detail Plan/Verify",
+      "phase": "Plan/Verify",
+      "entry": "96/96/40 + 8개 개정, V3/V2 필요 능력",
+      "exit": "실제 기존 포맷/기법/등록·영상/회고록/AI 검증 및 오류/권리, 엔진 의존 V5 분리",
+      "blocked": "실제 창작 지원/출력",
+      "source": "V4 baseline/THM/CM; MP10"
+    },
+    {
+      "id": "H23",
+      "scope": "V5 G14 / R01·R02·R04",
+      "status": "BLOCKED_INPUT_AND_RIGHTS",
+      "owner": "V5 Research G14/D06 R01~07 + V5 Detail Plan",
+      "phase": "Research/Verify",
+      "entry": "사용자 표본·빌드·권리·격리·별도 승인; R01 PARTIAL/R02 PARTIAL_STATIC",
+      "exit": "실제 해당 관측/표시/동작/복구/권한 독립 증거 및 지원 분류, 17 TV",
+      "blocked": "DLL/엔진 실행·AI runtime·GFX·지원 판정",
+      "source": "RESEARCH-G14-D06-001; MP11"
+    },
+    {
+      "id": "H24",
+      "scope": "V6 D06/D18 / R03~07",
+      "status": "OPEN_RESEARCH_GATED",
+      "owner": "V6 Research G14/D06 R03~07 + V6 Detail Plan",
+      "phase": "Research/Verify",
+      "entry": "R03 설계 작성 NOT_RUN; runner 승인, R04 격리 관측 별도 승인/표본 권리",
+      "exit": "모의 runner·관측/실제 연결, 이벤트 인증/중복/순서/권한·비용·기기 한도/중단·미확인 결과, 14 TV",
+      "blocked": "외부 연결/송신/실행/기기/비용",
+      "source": "RESEARCH-G14-D06-001; MP11"
+    },
+    {
+      "id": "H25",
+      "scope": "V4~V6 실제 메뉴 수/Route, V5~6 세부 ERR",
+      "status": "UNDECIDED",
+      "owner": "해당 버전 Detail Plan",
+      "phase": "Plan",
+      "entry": "해당 버전 승인 착수",
+      "exit": "기존 소유 UI 재사용, 정확 route/UI·기능별 진단 범위 승인",
+      "blocked": "신규 독립 메뉴 및 구현",
+      "source": "MP06; MP10; MP11"
+    },
+    {
+      "id": "H26",
+      "scope": "A02 Qt/WebEngine",
+      "status": "COMPLETE_WITH_LIMITATIONS",
+      "owner": "독립 A02~A06 검증 / V1 T03/T08",
+      "phase": "Technical Verify",
+      "entry": "장기 workload/자원·기간·환경",
+      "exit": "Windows 실제 장기/자원·VRAM/프로세스/예외 관측; 23 lifecycle만 기존 증거",
+      "blocked": "장기 UI 안정성 수락",
+      "source": "PLAN-06-09"
+    },
+    {
+      "id": "H27",
+      "scope": "A03 Spine/Atlas/FX",
+      "status": "PARTIAL_STATIC",
+      "owner": "독립 A02~A06 / V1 T05/T08",
+      "phase": "Technical Verify",
+      "entry": "권리·실행 승인, 준비 pin/표본",
+      "exit": "실제 Body/FX/Sapper/2.1.25~27 지원·재생·해제·시각 결과; 정적 bounds와 분리",
+      "blocked": "런타임/시각 수락",
+      "source": "PLAN-06-09"
+    },
+    {
+      "id": "H28",
+      "scope": "A04 XML/LOC2",
+      "status": "BLOCKED_MATCHED_SAMPLE_INTAKE",
+      "owner": "독립 A02~A06 / V1 T02/T06/T07/T08",
+      "phase": "Technical Verify",
+      "entry": "동일 출처/build/pipeline XML 및 en/ko LOC2 matched sample, compiler 별도 승인",
+      "exit": "Hash53/flags/variant/occurrence·실제 변환/게임 표시",
+      "blocked": "LOC2 compiler/출력·게임 표시",
+      "source": "PLAN-06-09"
+    },
+    {
+      "id": "H29",
+      "scope": "A05 Load Order/Package",
+      "status": "PARTIAL_OBSERVED_ONLY",
+      "owner": "독립 A02~A06 / V1 T06/T07/T08",
+      "phase": "Technical Verify",
+      "entry": "격리 복사본/동일 build/profile/rollback 및 승인",
+      "exit": "실제 5대조/4단계 패키지·필수 참조·manifest·활성화·Override/게임 인식",
+      "blocked": "실제 적용/게임 패키지 Export",
+      "source": "PLAN-06-09"
+    },
+    {
+      "id": "H30",
+      "scope": "A06 Save/DSON",
+      "status": "SYNTHETIC_ONLY_ACTUAL_NOT_RUN",
+      "owner": "독립 A02~A06 / V1 T05/T08, V2 Report, V3 PH",
+      "phase": "Technical Verify",
+      "entry": "권한 있는 지정 격리 Save 슬롯·독립 SHA/manifest·종료/동기화 통제",
+      "exit": "실제 identity/decode/roster/기록 범위 및 원본 전후 해시",
+      "blocked": "실제 Save/Report 기능",
+      "source": "PLAN-06-09"
+    },
+    {
+      "id": "H31",
+      "scope": "7 기술 위험 IDENTITY/WRITE/RUNTIME/LOC2/SAVE/LOADORDER/PACKAGE",
+      "status": "OPEN",
+      "owner": "각 기능 Verify + A01~06",
+      "phase": "Risk disposition",
+      "entry": "각 기술 및 실제 제품 기능 증거",
+      "exit": "독립 위험별 증거·잔여 한계/해제 승인, 상위 설계/CI로 자동 해제 금지",
+      "blocked": "해당 위험의 영향 범위",
+      "source": "PLAN-06-09; MP09"
+    },
+    {
+      "id": "H32",
+      "scope": "RIGHTS 및 출시·배포",
+      "status": "OPEN",
+      "owner": "각 버전 Verify/Release",
+      "phase": "Rights/Release",
+      "entry": "정확 라이선스/자원/의존 버전·SBOM·결합/배포 권리",
+      "exit": "DEC-DIST-001 무료 기능/무료 소스·의무 자료, 독립 유료 자료·후원 및 배포 승인, LICENSE 최종 결정",
+      "blocked": "외부 자원 실행/재사용/배포",
+      "source": "DEC-DIST-001; MP11"
+    },
+    {
+      "id": "H33",
+      "scope": "BM01/BM02 및 DSL issue #47",
+      "status": "STATIC_EVIDENCE_OR_BLOCKED_INPUT",
+      "owner": "V1 T02-04 기존 issue #47 + V2~V4 연구/Verify",
+      "phase": "Research/Verify",
+      "entry": "BM01 기존 17영역/21사례, BM02 권한 있는 비교 표본",
+      "exit": "실제 차이 중심 검증, DSL lexical 독립 회귀; 정적 분석≠게임/제품 PASS",
+      "blocked": "해당 규칙/기법 지원",
+      "source": "MPCR03; BM evidence"
+    },
+    {
+      "id": "H34",
+      "scope": "실제 제품 수락/회귀 및 사용자 인수 테스트",
+      "status": "NOT_RUN_IN_MASTER_AUDIT",
+      "owner": "V1 T08 및 각 버전 Verify/UAT/Release",
+      "phase": "Verify/UAT/Release",
+      "entry": "정확 요구·AC/TV, PR/commit/환경·권리/fixture",
+      "exit": "expected/observed 및 원본 불변, 실패/복구/미지원 명시, 사용자 수락 및 별도 출시 승인",
+      "blocked": "제품 전체 완료/배포",
+      "source": "MP09~11; PLAN-001"
+    }
+  ],
+  "checks": {
+    "rows": 34,
+    "unique": 34,
+    "missing_owner": [],
+    "new_formal_ids": 0,
+    "actual_product_tests": 0
+  },
+  "guards": [
+    "H01–34 are handoff management grouping labels, not new formal requirements or Tasks. Some rows overlap and are not unique issue totals. Ownership is phase/function, not an assigned human or automatic execution.",
+    "All prior open statuses and approvals remain; A01 deferred explicitly H09, A02~A06 separate existing verification, no automation change. P04-I01 CLOSED documentation only; actual DI open. G13 master approved; G14/G15 detailed canonical trace not complete. V1 Task active independently.",
+    "V1 and actual implementation-started scope frozen; unstarted V2–V6 requirements may be revised within approval and versioned; sequential Detail Plan/Tasks/Implement/Verify; next-version start and release separately approved.",
+    "This is closure of upper-level design and responsibility handoff, not whole product/technical verification or exhaustive semantic audit. No code/main/Tasks/Figma/LICENSE changes."
+  ]
+}

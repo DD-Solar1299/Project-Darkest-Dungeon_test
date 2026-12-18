@@ -1,0 +1,1736 @@
+{
+  "document_id": "MP-09-NAV-ERR",
+  "revision": "v0.2",
+  "status": "SCOPED_REUSE_AND_INTEGRATION_CONDITIONS_DESIGNED_FORMAL_V2_ID_MAPPING_OPEN",
+  "pins": [
+    {
+      "key": "cross",
+      "path": "MP-09-V2-NAV-ERR-TRACE-CROSSWALK_v0.1.json",
+      "commit": "3e0449049cbd4dc71fa5567f71c2947706beb0e5",
+      "blob": "420b5d86e690f248f5b162e0699b51fc19d24ac0"
+    },
+    {
+      "key": "nav",
+      "path": "NAV-MATRIX-001_NM-A06_R002_NM-A07_R001.json",
+      "commit": "7636e6f17b83a75ea671eaf2348e8ab83b08eb45",
+      "blob": "96e19af7471733e84f19bd2c03f20b810d85dce7"
+    },
+    {
+      "key": "verify",
+      "path": "MP-09-VERIFICATION-TRACE-AND-GATE-MAP_v0.1.json",
+      "commit": "5d549f9c5f6ddf3700b97b5ef3a3d91a6cb511b9",
+      "blob": "3a054e1cb40be224b149d0574b551e1947fd1160"
+    }
+  ],
+  "notion_sources": {
+    "nav": "41cc68f5db4c81c9a3cacb5a56eca69a",
+    "navPlan": "42cc68f5db4c8135a13bdb214eefc8a8",
+    "api": "418c68f5db4c818c96ecf0c0581f5def",
+    "ui": "419c68f5db4c8102ad33cfa98ef1edc1",
+    "err": "42cc68f5db4c818cb5b9d8f476fc5a58",
+    "common": "42cc68f5db4c815781c5e905870ca153",
+    "home": "42dc68f5db4c81be8f3df625dd5a16ed",
+    "approved": "42ec68f5db4c810191e2e6e29434aa86"
+  },
+  "nav": [
+    {
+      "id": "NM-036",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 뷰어",
+      "source_page": "42dc68f5db4c810295cbc3830ec7969f",
+      "owner_group": "MON-002/003/004; MON-006/007/020 candidates",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "viewer",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 지원되는 정확 선택 객체의 기본 상세, 원본 근거/출처 유지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-085",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 구성",
+      "source_page": "42dc68f5db4c810295cbc3830ec7969f",
+      "owner_group": "MON-002/003/004; MON-006/007/020 candidates",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "composition",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 몬스터는 해당 출현/Encounter 조회, 던전은 선택 지역 구성, 마을은 해당 시설 또는 전체 배치; 지원되는 문맥만, 자동 편집 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-086",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 도감",
+      "source_page": "42dc68f5db4c810295cbc3830ec7969f",
+      "owner_group": "MON-002/003/004; MON-006/007/020 candidates",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "codex",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체 중심 관계·대사·근거 조회; 타 Source 동명 ID 이동 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-087",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 스킨",
+      "source_page": "42dc68f5db4c810295cbc3830ec7969f",
+      "owner_group": "MON-002/003/004; MON-006/007/020 candidates",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "skin",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체/시설의 실제 리소스·지원 상태 표시; 런타임/권리 제한 시 비활성 또는 메타 조회, 임의 교체 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-088",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 설정",
+      "source_page": "42dc68f5db4c810295cbc3830ec7969f",
+      "owner_group": "MON-002/003/004; MON-006/007/020 candidates",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "owner, Workspace and permission required; no auto write",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "editor",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 검증된 담당 정의/참조와 같은 Workspace/Revision 연결, 실제 저장은 별도 명시 승인",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-042",
+      "origin": "골동품 목록",
+      "destination": "골동품 뷰어",
+      "source_page": "42dc68f5db4c8105aa3ec49c8da72cc4",
+      "owner_group": "CUR-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "viewer",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 지원되는 정확 선택 객체의 기본 상세, 원본 근거/출처 유지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-089",
+      "origin": "골동품 목록",
+      "destination": "골동품 도감",
+      "source_page": "42dc68f5db4c8105aa3ec49c8da72cc4",
+      "owner_group": "CUR-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "codex",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체 중심 관계·대사·근거 조회; 타 Source 동명 ID 이동 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-090",
+      "origin": "골동품 목록",
+      "destination": "골동품 스킨",
+      "source_page": "42dc68f5db4c8105aa3ec49c8da72cc4",
+      "owner_group": "CUR-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "skin",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체/시설의 실제 리소스·지원 상태 표시; 런타임/권리 제한 시 비활성 또는 메타 조회, 임의 교체 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-091",
+      "origin": "골동품 목록",
+      "destination": "골동품 설정",
+      "source_page": "42dc68f5db4c8105aa3ec49c8da72cc4",
+      "owner_group": "CUR-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "owner, Workspace and permission required; no auto write",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "editor",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 검증된 담당 정의/참조와 같은 Workspace/Revision 연결, 실제 저장은 별도 명시 승인",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-047",
+      "origin": "던전 목록",
+      "destination": "던전 뷰어",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "viewer",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 지원되는 정확 선택 객체의 기본 상세, 원본 근거/출처 유지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-092",
+      "origin": "던전 목록",
+      "destination": "던전 구성",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "composition",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 몬스터는 해당 출현/Encounter 조회, 던전은 선택 지역 구성, 마을은 해당 시설 또는 전체 배치; 지원되는 문맥만, 자동 편집 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-093",
+      "origin": "던전 목록",
+      "destination": "던전 도감",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "codex",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체 중심 관계·대사·근거 조회; 타 Source 동명 ID 이동 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-094",
+      "origin": "던전 목록",
+      "destination": "던전 스킨",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "skin",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체/시설의 실제 리소스·지원 상태 표시; 런타임/권리 제한 시 비활성 또는 메타 조회, 임의 교체 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-095",
+      "origin": "던전 목록",
+      "destination": "던전 설정",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "owner, Workspace and permission required; no auto write",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "editor",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 검증된 담당 정의/참조와 같은 Workspace/Revision 연결, 실제 저장은 별도 명시 승인",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-053",
+      "origin": "마을 모습",
+      "destination": "마을 뷰어",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "viewer",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 지원되는 정확 선택 객체의 기본 상세, 원본 근거/출처 유지; 시설/전체 마을 문맥 구분, 지원되지 않는 시설 강제 매핑 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-096",
+      "origin": "마을 모습",
+      "destination": "마을 구성",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "composition",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 몬스터는 해당 출현/Encounter 조회, 던전은 선택 지역 구성, 마을은 해당 시설 또는 전체 배치; 지원되는 문맥만, 자동 편집 금지; 시설/전체 마을 문맥 구분, 지원되지 않는 시설 강제 매핑 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-097",
+      "origin": "마을 모습",
+      "destination": "마을 도감",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "codex",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체 중심 관계·대사·근거 조회; 타 Source 동명 ID 이동 금지; 시설/전체 마을 문맥 구분, 지원되지 않는 시설 강제 매핑 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-098",
+      "origin": "마을 모습",
+      "destination": "마을 스킨",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "skin",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 선택 개체/시설의 실제 리소스·지원 상태 표시; 런타임/권리 제한 시 비활성 또는 메타 조회, 임의 교체 금지; 시설/전체 마을 문맥 구분, 지원되지 않는 시설 강제 매핑 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    },
+    {
+      "id": "NM-099",
+      "origin": "마을 모습",
+      "destination": "마을 설정",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "EXISTING_COMMON_AC_AND_LOCAL_PLAN_AC_REUSE_CANDIDATE_PLUS_APPROVED_DIRECTION_PARAMETER; NO_SEPARATE_FORMAL_V2_AC_TV_ID_ASSERTED",
+      "execution": "NOT_RUN",
+      "kind": "editor",
+      "requirement_evidence": [
+        "NAV-001",
+        "NAV-002",
+        "NAV-003",
+        "NAV-004",
+        "NAV-005",
+        "NAV-006",
+        "COM-X03",
+        "COM-X04",
+        "COM-X06",
+        "COM-X07",
+        "CL-02-03",
+        "NAV A approved scope"
+      ],
+      "inherited_ac": [
+        {
+          "id": "COM-AC01",
+          "role": "exact identity",
+          "basis": "동일 ID 복수 출처; 정확 참조/후보, 임의 병합 없음"
+        },
+        {
+          "id": "COM-AC04",
+          "role": "existing navigation",
+          "basis": "미구현/복귀, 잘못된 이동 금지"
+        },
+        {
+          "id": "COM-AC07",
+          "role": "stale and approval",
+          "basis": "오래된 revision/중복 승인 거부"
+        },
+        {
+          "id": "COM-AC12",
+          "role": "support state",
+          "basis": "누락/파싱 실패/미지원 구분"
+        },
+        {
+          "id": "COM-AC05",
+          "role": "effect guard only",
+          "basis": "원본 쓰기/경로 이탈 거부; 이동은 변경 승인 아님"
+        }
+      ],
+      "existing_plan_ac_scope": "PLAN-04-06 AC NAV01~06 (local Plan labels: exact route, unsupported, return, deleted/stale, dirty cancel, menu migration; not new formal V2 IDs)",
+      "new_delta": "existing approved V2 card/selection-panel direction binds exact origin and destination; no repeated row button requirement",
+      "fixture_candidate": {
+        "input": "선택된 동일 DataID의 Source A/B, 확정 목적지 지원/미지원, 이전 검색/필터/정렬/보기/스크롤/선택, 삭제/stale/dirty와 cancel",
+        "expected": "해당 정확 대상에만 진입, 목적지 미지원 사유, Back 상태 복원; 동일 출처/revision 재조회, 자동 저장·폐기 없음; 검증된 담당 정의/참조와 같은 Workspace/Revision 연결, 실제 저장은 별도 명시 승인; 시설/전체 마을 문맥 구분, 지원되지 않는 시설 강제 매핑 금지",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "V2 Detail Plan confirms shared AC+direction parameter or assigns new individual ID only if justified; no 19 duplicate AC IDs by default"
+    }
+  ],
+  "errors": [
+    {
+      "category": "경로",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "SOURCE/path validity",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "SOURCE/IO",
+      "destination_scope": "경로 등록 설정 또는 관련 Source 상세",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC02",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC04",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "미등록/삭제/접근 권한/중첩 경로 A 및 정상 B",
+        "expected": "정상 B 유지, 원인/경로/접근 불가 구분, 유효 재검사 후에만 해결; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships"
+    },
+    {
+      "category": "데이터",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "PARSE/IDENTITY/RELATION",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "PARSE/IDENTITY/RELATION",
+      "destination_scope": "해당 Record/File Viewer 또는 원본 조회",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC01",
+        "ERR-AC02",
+        "ERR-AC03",
+        "ERR-AC04",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "손상/미지원/동일 ID 타 출처/누락 참조",
+        "expected": "정상 레코드 유지, 누락·미지원·파싱 실패·모호 구분, 임의 대상 금지; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships"
+    },
+    {
+      "category": "모드",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "source/mod metadata",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "SOURCE/PARSE/IO",
+      "destination_scope": "선택 Mod Source/데이터 상세",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC02",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC01",
+        "ERR-AC03",
+        "ERR-AC04",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "메타 누락·잘못된 출처·읽기 오류, 동명 모드",
+        "expected": "정확 Source 유지, 정상 모드 격리, 미확인 실제 등록 추정 금지; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships"
+    },
+    {
+      "category": "모드 관리",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "dependency/load plan; actual order not assumed",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "RELATION/VALIDATION",
+      "destination_scope": "모드 관리의 해당 비교/계획 항목",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC12",
+        "COM-AC05",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC03",
+        "ERR-AC04",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "누락 의존성·충돌/순서 근거 미확인",
+        "expected": "실제 오류와 후보/미확인 분리, 자동 순서 적용·원본 변경 없음; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships"
+    },
+    {
+      "category": "스킨",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "RESOURCE and supported runtime",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "RESOURCE/VALIDATION",
+      "destination_scope": "정확 리소스/전문 스킨 화면",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC12",
+        "COM-AC05",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC04",
+        "ERR-AC05",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "Atlas/PNG/참조 누락, 미지원 runtime, 같은 basename FX",
+        "expected": "실제 오류와 미지원 분리, 해당 리소스 정확 연결, 임의 자동 교체 금지; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships"
+    },
+    {
+      "category": "번역",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "LOC and protected tokens",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "LOC/PARSE",
+      "destination_scope": "자원 관리자 > 번역 및 폰트 또는 관련 원본 조회",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC03",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC02",
+        "ERR-AC03",
+        "ERR-AC04",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "누락 키/손상/토큰/동일 ID 다중 occurrence",
+        "expected": "번역 누락·빈 값·파싱 오류 구분, 보호 토큰/원문 유지, fallback 해결 아님; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships"
+    },
+    {
+      "category": "Workspace",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "WORKSPACE and SAVE_BLOCK",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "WORKSPACE/AUTH/VALIDATION",
+      "destination_scope": "동일 Workspace 상세/검증/복구",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC05",
+        "COM-AC06",
+        "COM-AC07",
+        "COM-AC08",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC05",
+        "ERR-AC06",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "stale revision, 실패 저장, SAVE_BLOCK, 복구 초안",
+        "expected": "dirty와 마지막 정상본 보호, 저장 차단과 Export 차단 구분, 실제 정상 재검사만 해결; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships"
+    },
+    {
+      "category": "Export",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "EXPORT and EXPORT_BLOCK",
+      "canonical_mapping": "EXISTING_LG_B_COM_ERR_PLAN_AC_REUSE_PLUS_APPROVED_HOME_INTEGRATION_ACCEPTANCE_DRAFT; NO_FORMAL_V2_AC_TV_EQUIVALENCE_ASSERTED",
+      "execution": "NOT_RUN",
+      "candidate_codes": "EXPORT/VALIDATION/AUTH",
+      "destination_scope": "정확 패키지/문서 출력 작업 또는 오류 상세",
+      "existing_requirements": [
+        "LG-05",
+        "LG-06",
+        "LG-07",
+        "LG-09",
+        "LG-10",
+        "LG-11",
+        "LG-12",
+        "LG-13",
+        "LG-15",
+        "LG-21",
+        "LG-22",
+        "B-06",
+        "B-07",
+        "NM-109",
+        "CR-V2-ERR-001 R001"
+      ],
+      "existing_common_ac": [
+        "COM-AC05",
+        "COM-AC08",
+        "COM-AC11",
+        "COM-AC12",
+        "COM-AC04"
+      ],
+      "existing_local_plan_ac": [
+        "ERR-AC05",
+        "ERR-AC06",
+        "ERR-AC08",
+        "ERR-AC07"
+      ],
+      "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
+      "fixture_candidate": {
+        "input": "필수 검증 실패, 미승인, 경로/출력 실패",
+        "expected": "이전 출력 보호, 승인·로그 삭제·실패 취소는 해결 아님, 패키지/문서 분리; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
+        "execution": "NOT_RUN"
+      },
+      "formal_numbering": "COM-V2-19 temporary group; recommend one shared Home integration contract with 8 typed fixtures, V2 Detail Plan confirms final ID and relationships"
+    }
+  ],
+  "common_guard": [
+    "5 existing hero directions preserved; 8 held NAV unchanged; NM009 V3 condition separate; NM109 Home vs NM028 Export distinction",
+    "A09 pure metadata, P02 UI navigation; A19/I12 diagnostic projection, P01 consumption; no P02→A19/A14→A19, no new authority or direct write",
+    "No new formal AC/TV/REQ ID or role edge, all fixtures NOT_RUN; approved scope vs suggested test separation"
+  ],
+  "checks": {
+    "nav": 19,
+    "unique_nav": 19,
+    "missing_approved_nav": [],
+    "errors": 8,
+    "unique_error": 8,
+    "v3_tv_preserved": 118,
+    "v4_tv_preserved": 4,
+    "previous_scenarios_preserved": 36,
+    "formal_new_ids": 0,
+    "product_tests": 0
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "document_id": "MP-09-V2",
+  "status": "ROW_LEVEL_APPROVED_SCOPE_CROSSWALK_NOT_CANONICAL_AC_TV",
+  "source_pins": [
+    {
+      "file": "MP-01-V2-TRACE-AUDIT_2026-12-06.json",
+      "blob": "407e649a8e3a11fe9078ad5ec5f68eb39b2d3eb6"
+    },
+    {
+      "file": "NAV-MATRIX-001_NM-A06_R002_NM-A07_R001.json",
+      "blob": "96e19af7471733e84f19bd2c03f20b810d85dce7"
+    }
+  ],
+  "existing_register": {
+    "count": 93,
+    "unique": 93,
+    "disposition": {
+      "INLINE_ACCEPTANCE_LINKED": 24,
+      "GROUP_ACCEPTANCE_LINKED_INDIVIDUAL_TEST_DETAIL_OPEN": 25,
+      "INDIVIDUAL_UNNUMBERED_ACCEPTANCE_LINKED": 1,
+      "OUTPUT_POLICY_LINKED_INDIVIDUAL_AC_OPEN": 14,
+      "REUSE_ROW_LINKED_INDIVIDUAL_AC_OPEN": 28,
+      "GROUP_REUSE_INDIVIDUAL_ORIGINAL_OPEN": 1
+    },
+    "prior_open": [
+      "G13 screen-specific mandatory/optional/not-applicable acceptance and actual UI behavior not approved by this matrix",
+      "G14 all 93 registered rows located, but full V2 scope is larger; 50 nonleaf refs and CV-11 original unavailable; E03 91/45, BL-R04 PARTIAL, BL-R05 82/16 preserved",
+      "G15 24 inline + 26 RPT original grouped/individual AC + 14 output policy + 29 reuse rows; no new individual formal AC IDs; output/reuse individual AC and candidate V2 AC families/detail mappings require V2 Plan; no equivalence inferred",
+      "Existing CL7 source/decision trace group, five templates and R002 unchanged; no product tests"
+    ]
+  },
+  "nav": [
+    {
+      "id": "NM-036",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 뷰어",
+      "source_page": "42dc68f5db4c810295cbc3830ec7969f",
+      "owner_group": "MON-002/003/004; MON-006/007/020 candidates",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-085",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 구성",
+      "source_page": "42dc68f5db4c810295cbc3830ec7969f",
+      "owner_group": "MON-002/003/004; MON-006/007/020 candidates",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-086",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 도감",
+      "source_page": "42dc68f5db4c810295cbc3830ec7969f",
+      "owner_group": "MON-002/003/004; MON-006/007/020 candidates",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-087",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 스킨",
+      "source_page": "42dc68f5db4c810295cbc3830ec7969f",
+      "owner_group": "MON-002/003/004; MON-006/007/020 candidates",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-088",
+      "origin": "몬스터 목록",
+      "destination": "몬스터 설정",
+      "source_page": "42dc68f5db4c810295cbc3830ec7969f",
+      "owner_group": "MON-002/003/004; MON-006/007/020 candidates",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "owner, Workspace and permission required; no auto write",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-042",
+      "origin": "골동품 목록",
+      "destination": "골동품 뷰어",
+      "source_page": "42dc68f5db4c8105aa3ec49c8da72cc4",
+      "owner_group": "CUR-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-089",
+      "origin": "골동품 목록",
+      "destination": "골동품 도감",
+      "source_page": "42dc68f5db4c8105aa3ec49c8da72cc4",
+      "owner_group": "CUR-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-090",
+      "origin": "골동품 목록",
+      "destination": "골동품 스킨",
+      "source_page": "42dc68f5db4c8105aa3ec49c8da72cc4",
+      "owner_group": "CUR-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-091",
+      "origin": "골동품 목록",
+      "destination": "골동품 설정",
+      "source_page": "42dc68f5db4c8105aa3ec49c8da72cc4",
+      "owner_group": "CUR-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "owner, Workspace and permission required; no auto write",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-047",
+      "origin": "던전 목록",
+      "destination": "던전 뷰어",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-092",
+      "origin": "던전 목록",
+      "destination": "던전 구성",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-093",
+      "origin": "던전 목록",
+      "destination": "던전 도감",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-094",
+      "origin": "던전 목록",
+      "destination": "던전 스킨",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": null,
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-095",
+      "origin": "던전 목록",
+      "destination": "던전 설정",
+      "source_page": "42dc68f5db4c81e5ba01d79e154e7347",
+      "owner_group": "DUN-001–004",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "owner, Workspace and permission required; no auto write",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-053",
+      "origin": "마을 모습",
+      "destination": "마을 뷰어",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-096",
+      "origin": "마을 모습",
+      "destination": "마을 구성",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-097",
+      "origin": "마을 모습",
+      "destination": "마을 도감",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-098",
+      "origin": "마을 모습",
+      "destination": "마을 스킨",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "NM-099",
+      "origin": "마을 모습",
+      "destination": "마을 설정",
+      "source_page": "42dc68f5db4c8127af34d745422412a1",
+      "owner_group": "HAM-VIEW / HAM-001–006",
+      "existing_common_ac": [
+        "COM-AC01",
+        "COM-AC04",
+        "COM-AC07",
+        "COM-AC12"
+      ],
+      "clarify": "CL-02-03",
+      "expected": "Exact selection/source/revision and applicable supported destination; Back restores search/filter/sort/view/scroll/selection; missing/stale/dirty protected. Settings write separate approval.",
+      "special": "facility vs whole context; do not force unsupported facility target",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "errors": [
+    {
+      "category": "경로",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "SOURCE/path validity",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "데이터",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "PARSE/IDENTITY/RELATION",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "모드",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "source/mod metadata",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "모드 관리",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "dependency/load plan; actual order not assumed",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "스킨",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "RESOURCE and supported runtime",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "번역",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "LOC and protected tokens",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "Workspace",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "WORKSPACE and SAVE_BLOCK",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    },
+    {
+      "category": "Export",
+      "group": "COM-V2-19 (temporary)",
+      "source": "CR-V2-ERR-001 R001",
+      "common": [
+        "LG-05/06/07",
+        "LG-09/10/11/12/13/15/22",
+        "B-06/07",
+        "COM-AC01/04/05/12"
+      ],
+      "expected": "One unresolved error for same cause+target; warning separate; exact related destination; Home and statusbar update only after evidence of resolution; log deletion not resolution.",
+      "scope": "EXPORT and EXPORT_BLOCK",
+      "canonical_mapping": "OPEN_NO_INDIVIDUAL_FORMAL_EQUIVALENCE",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "notes": [
+    "19 exact NM direction rows + 8 approved error categories, not new canonical requirement IDs",
+    "Canonical V2 AC/TV and 43 individual conditions/screen applicability remain detail work; no equivalence invented",
+    "Original approved group scope and inherited AC preserved; test fixtures NOT_RUN"
+  ]
+}

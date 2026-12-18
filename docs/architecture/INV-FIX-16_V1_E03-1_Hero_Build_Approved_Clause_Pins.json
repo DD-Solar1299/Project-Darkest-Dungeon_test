@@ -1,0 +1,525 @@
+{
+  "document_id": "INV-FIX-16_V1_E03-1_Hero_Build_Approved_Clause_Pins",
+  "date_kst": "2026-12-06",
+  "status": "APPROVED_SCOPE_FORMAL_REVISION_PINNED",
+  "source_page": "https://app.notion.com/p/42ac68f5db4c810cb520f5f6ea9b738c",
+  "source_properties": {
+    "url": "https://app.notion.com/p/42ac68f5db4c810cb520f5f6ea9b738c",
+    "검증 상태": "미검증",
+    "검토 유형": [
+      "기술 검증 필요"
+    ],
+    "결정·검토 요약": "2026-12-02 사용자 REV-01\\~09 및 기능별 우선순위 승인. Specify 확정, 기술 검증 및 상세 설계 Plan 인계.",
+    "문서 상태": "Confirmed",
+    "버전": "v1.0",
+    "영역": "Hero Viewer",
+    "요구사항 ID": "SDD-HERO-BUILD-001",
+    "원본 근거": "https://app.notion.com/p/42ac68f5db4c81d2a202d4406c6829a9",
+    "이름": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+    "확정 여부": "기존 확정"
+  },
+  "approval_evidence": [
+    "영웅 구성(03)은 기본/사용자/세이브 기반 가상 구성, 능력치·스킬·효과·조건 확인 및 비교를 제공한다. 실제 모드 편집은 제외한다. 2026-12-02 사용자 승인으로 확정한 Specify 기준 문서다.<br />근거: <mention url=\"https://app.notion.com/p/42ac68f5db4c81d2a202d4406c6829a9\">REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0</mention>, <mention url=\"https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049\">REQ-HERO-001 — 영웅 공통 요구사항 — v1.1</mention>. 기존 HERO-001\\~004, HERO-010 대응은 공통 문서의 추적 매핑을 참조한다.",
+    "- 우선순위 P0/P1/P2는 각각 핵심 기반/주요 확장/추가 기능이며 2026-12-02 사용자 승인으로 확정했다. 모든 AC는 미검증이다.",
+    "2026-12-02 기능 명세 및 우선순위 사용자 승인 완료. 기술 검증 항목은 Plan으로 인계한다. 구현 완료와 별개.",
+    "사용자 승인: REV-01\\~09 및 기능별 우선순위. HB-011은 HB-U01/U02 및 SM-001\\~012로 통합한다. HB-C04/05/07, HC-C03 결정은 현행 명세에 포함한다.<br />특수 메커니즘 전체 P2 확정. 조회와 시뮬레이션 지원 범위를 분리하고 실제 근거만 사용한다. 일반 효과·특수 이벤트와 구분한다."
+  ],
+  "current_approved_overlay": "\n## 2026-12-06 — HB-U03 사용자 설계 결정 (현행)\n\n사용자 승인 DEC-01 A11/I11 책임 확장, DEC-02 .ddbuild.json, DEC-03 부분 저장 허용 및 영향 기능 제한. HB-U03 기존 P1 및 복수 저장/불러오기/복제/삭제/공유 기능 유지. A06 가상 계산·비교, P02 독립 조율, A11/I11 앱 전용 구성 저장·공유 처리. 유효한 공유 파일의 누락/모호 의존성은 명시 표시하여 부분 저장 허용, 해당 참조/규칙을 필요로 하는 계산·전투 실행은 검증 전 제한. 형식 오류/안전 위반은 거부. 원본/Save/Workspace/모드 생성 registry 불변, 실제 모드 편집/Custom Mod/문서 출력과 분리. 온라인 서버 및 MCP 신규 노출 제외. 기존 HB-U04/U05 및 HB-010 유지.\n\n공유 확장자 및 담당/부분 저장 정책의 이전 미확정 문구는 본 결정이 우선한다. 실제 JSON 스키마/버전 호환·마이그레이션·충돌 상세/저장 엔진/정확 API/기술 시험은 후속 PLAN-07-05. 기존 Specify 승인 상태/우선순위/ID/AC 유지. <mention url=\"https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79\">COMMON-HERO-001 — 영웅 공통 데이터·서비스 설계 — v2.0</mention>, <mention url=\"https://app.notion.com/p/42ec68f5db4c8182b30bc3cbf1b9e25d\">PLAN-07 — 영웅 상세 설계 작업 계획</mention>.\n\n## 2026-12-05 — HERO-010 책임 분리 인계\n\n사용자 승인에 따라 <mention url=\"https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049\">REQ-HERO-001 — 영웅 공통 요구사항 — v1.1</mention>을 적용한다. HB-U01/U02 및 SM-001\\~012 기존 기능과 우선순위 유지. 가상 구성 조회/계산 A06, 앱 전용 사용자 역할군·태그 A11/I11, 실제 게임 태그 편집 A13 Workspace로 분리한다. 게임 원본 불변. 상세 저장 스키마 및 기술 검증 미완료.\n",
+  "pins": [
+    {
+      "id": "HB-001",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/0"
+      },
+      "priority": "P0",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "HB-002",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/1"
+      },
+      "priority": "P0",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "HB-003",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/2"
+      },
+      "priority": "P0",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "HB-004",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/3"
+      },
+      "priority": "P0",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "HB-005",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/4"
+      },
+      "priority": "P0",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "HB-006",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/5"
+      },
+      "priority": "P0",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "HB-007",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/6"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "HB-008",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/7"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "HB-009",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/8"
+      },
+      "priority": "P0",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "HB-010",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/9"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "HB-U01",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/10"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "HB-U02",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/11"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "HB-U03",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/12"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HB-U03_DEC-01~03_2026-12-06"
+      ]
+    },
+    {
+      "id": "HB-U04",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/13"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "HB-U05",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/14"
+      },
+      "priority": "P1",
+      "execution": "NOT_RUN",
+      "overlay_refs": []
+    },
+    {
+      "id": "SM-001",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/20"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "SM-002",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/21"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "SM-003",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/22"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "SM-004",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/23"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "SM-005",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/24"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "SM-006",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/25"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "SM-007",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/26"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "SM-008",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/27"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "SM-009",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/28"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "SM-010",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/29"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "SM-011",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/30"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    },
+    {
+      "id": "SM-012",
+      "product_version": "V1",
+      "formal_revision": "R001",
+      "status": "EXISTING_APPROVED_CLAUSE_REVISION_PINNED",
+      "source_document_version": "v1.0",
+      "source": {
+        "file": "INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_A.json",
+        "commit": "4789f2dcd56b570ba31232c1afff04258b19cc57",
+        "blob": "f5ecd58a6667bc7927c979121495516ffda77476",
+        "pointer": "/sources/3/records/31"
+      },
+      "priority": "P2",
+      "execution": "NOT_RUN",
+      "overlay_refs": [
+        "HERO-010_2026-12-05"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "ids": [
+        "HERO-001",
+        "HERO-002",
+        "HERO-003",
+        "HERO-004",
+        "HERO-010"
+      ],
+      "reason": "Crosswalk rows only; separate owning common Hero source required."
+    },
+    {
+      "ids": [
+        "HB-011"
+      ],
+      "reason": "Existing superseded historical ID; no new separate function."
+    }
+  ],
+  "counts": {
+    "HB": 10,
+    "HB_U": 5,
+    "SM": 12,
+    "total": 27,
+    "previous_formal": 59,
+    "cumulative_formal": 86
+  },
+  "guards": [
+    "Source text and existing priority preserved. SM P2 follow-up support not mandatory V1 P0.",
+    "R001 is management revision, not new policy approval or runtime pass.",
+    "HB-U03 approved overlay is current; older extension undecided language is historical.",
+    "No source, code, V1/V2 policy change."
+  ],
+  "execution": "NOT_RUN"
+}

@@ -1,0 +1,186 @@
+{
+  "document_id": "INV-FIX-12",
+  "phase": "D-06",
+  "version": "R001-REVIEW",
+  "date_kst": "2026-12-06",
+  "status": "REVIEW_AUDIT_COMPLETE_CONDITIONAL_BASELINE_DECISION_PENDING",
+  "source_commit": "1f0268e46d361a8769b55b2e5389c4f92f132d78",
+  "source_blobs": {
+    "INV-PLAN-09_V3_Baseline_Manifest_RC2.json": "8bc11a8c962221c96881e27867a8532cb6075cf7",
+    "INV-PLAN-08_V3_AC-TV_ChangeSet_RC2.json": "a86f40666f08d60f691fd712f56e9b6c8424cb15",
+    "INV-FIX-12_V3_D04_Residual_Gate_Reassessment.json": "95e6492395031e1b141af509816d10ebacb33c59",
+    "INV-FIX-12_V3_D05_Management_Sync_Check.json": "8d369913239b74ec9354b25e4627d00a50351f09",
+    "PLAN-01-INTEGRATED-REQUIREMENT-INVENTORY.md": "74826ccfae7de8424f9e0fe48b94a6d91b33f9af",
+    "INV-FIX-04-05_V3_COM_Review_Revision.json": "713fb66ca769c06855520737449ed34760ed3380",
+    "INV-FIX-06-12_V3_MA_DRE_Review_Revision.json": "e6a00a6ceaa8c6e880fc4406b8e261cc09ac305f",
+    "INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json": "13be67f042ffd168746e9f0bc6267b2483cf5dae",
+    "INV-FIX-06-12_V3_CS_BA_Review_Revision.json": "457f647abe202e386c7b70b322a05db403177748",
+    "INV-FIX-06-12_V3_AMM_Review_Revision.json": "d2d5dedcf5f4a73df7cb453d7c60ae01a27c4630",
+    "INV-FIX-06-12_V3_BAA_Review_Revision.json": "18c61b08b11e925624ea98a08b5eb91aaa7c6f45",
+    "INV-FIX-06-12_V3_AL_Review_Revision.json": "79c7c6fb231f9555334f0dcbb0d57076c7026d01",
+    "INV-FIX-06-12_V3_PH_Review_Revision.json": "0440913800d1f312da7f8c8120f4e3cbe2504ec3",
+    "INV-FIX-06-12_V3_PERF_Review_Revision.json": "5e2909feca25f127c7bacc6ac03699a5cf3fa928",
+    "INV-FIX-06-12_V3_NAV_Review_Revision.json": "6c4dc8f97c174ee102b3121290877dd054b95137"
+  },
+  "notion_sources": {
+    "v3": "https://app.notion.com/p/42ec68f5db4c81608d32f62b200981b0",
+    "v1": "https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68",
+    "v2": "https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db",
+    "v2_gate": "https://app.notion.com/p/42dc68f5db4c813da28dde70bb9a0728",
+    "plan": "https://app.notion.com/p/42bc68f5db4c812490dfef16ad798921"
+  },
+  "checks": {
+    "unique_req": 259,
+    "unique_ac": 359,
+    "unique_tv": 136,
+    "missing_extra_duplicate_ids": 0,
+    "requirement_ac_edges": 462,
+    "requirement_ac_reverse_diff": 0,
+    "requirement_ac_rc2_diff": 0,
+    "predecessor_edges": 433,
+    "predecessor_rc2_diff": 0,
+    "changed_ac_conditions": 0,
+    "additional_ac_conditions": 14,
+    "additional_ac_condition_diff": 0,
+    "scope_change_flags": 0,
+    "menu_rc2_equal": true,
+    "menu_major": 10,
+    "menu_minor": 57,
+    "formal_revision_null": 259,
+    "review_revision_R001": 193,
+    "review_revision_R002": 66,
+    "ac_not_run": 359,
+    "tv_not_run": 136,
+    "deferred_tv": "V3-PH-TV15",
+    "deferred_active_refs": [],
+    "deferred_refs": [
+      "V3-PH-AC25",
+      "V3-PH-AC36"
+    ],
+    "historical_82_verified": 0,
+    "historical_82_closed": 0,
+    "historical_82_unverified": 82
+  },
+  "gate_results": [
+    {
+      "id": "BL-G01",
+      "result": "PASS_SCOPE",
+      "evidence": "V1/V2 Confirmed policy documents directly re-read; clause freeze remains separate"
+    },
+    {
+      "id": "BL-G02",
+      "result": "PASS_SCOPE",
+      "evidence": "8 approved CL policies retained; 259 review scope_change flags false"
+    },
+    {
+      "id": "BL-G03",
+      "result": "PASS_STRUCTURE",
+      "evidence": "259/359/136 IDs; 462 reciprocal REQ-AC; 433 predecessor edges preserved"
+    },
+    {
+      "id": "BL-G04",
+      "result": "PASS_RC2_STRUCTURE_WITH_REVIEW_LIMIT",
+      "evidence": "RC2 historical MD/JSON/TV reciprocal evidence retained; D06 verifies AC text and 14 supplement text unchanged; not a fresh full MD/JSON or semantic TV-edge audit"
+    },
+    {
+      "id": "BL-G05",
+      "result": "PASS_SCOPE",
+      "evidence": "NAV menu tree matches RC2; 10/57; routes remain Plan"
+    },
+    {
+      "id": "BL-G06",
+      "result": "PASS_SCOPE",
+      "evidence": "existing safety/deferred policy retained, PH-TV15 inactive; not a runtime safety test"
+    },
+    {
+      "id": "BL-G07",
+      "result": "REVIEW_COMPLETE_NOT_FORMALLY_APPROVED",
+      "evidence": "review definitions/contracts registered; not formal detailed approval"
+    },
+    {
+      "id": "BL-G08",
+      "result": "PARTIAL",
+      "evidence": "10 current Review snapshots pinned; 259 formal revisions null; V1/V2 clause freeze remains"
+    },
+    {
+      "id": "BL-G09",
+      "result": "PARTIAL_EXCEPTION_CONTINUE",
+      "evidence": "433 classified; 16 insufficient source edges; historical 82 unverified, recovery search waived only"
+    },
+    {
+      "id": "BL-G10",
+      "result": "PENDING_DECISION",
+      "evidence": "conditional adoption of reconstructed Review material as planning baseline; no reapproval of existing policy"
+    },
+    {
+      "id": "BL-G11",
+      "result": "OPEN_NOT_RUN",
+      "evidence": "7 technical risks and rights, actual Windows/DD1 tests not run"
+    },
+    {
+      "id": "BL-G12",
+      "result": "PASS_SCOPED_MANAGEMENT_SYNC",
+      "evidence": "D05 verified 13 Notion domain pages and 10 GitHub snapshots; not full historical source or prose sync"
+    }
+  ],
+  "decision": {
+    "recommended": "CONDITIONAL_REVIEW_HANDOFF",
+    "meaning": "Close D-series document audit; allow independent V3 planning preparation using pinned reconstructed review definitions within approved scope, while preserving formal detailed approval, V1/V2 row-level freeze, historical uncertainty and technical gates.",
+    "not_authorized": [
+      "V3 implementation start",
+      "formal Confirmed promotion without decision",
+      "historical 82 closure",
+      "ID merge",
+      "product acceptance or actual apply/export"
+    ],
+    "approved_policy": "CL-V3-01~08 remain approved, no reapproval needed",
+    "user_direction": "2026-12-06 historical source absent, continue; not waiver of other gates",
+    "pending_user_decision": "Approve conditional V3 Review handoff as planning reference; formal canonical revision assignment and explicit baseline scope decision recorded separately if approved."
+  },
+  "remaining": [
+    {
+      "id": "BL-R01",
+      "owner": "SDD document work",
+      "action": "Formal revision pin and canonical reconstructed definition adoption after decision",
+      "exit": "259 individually referenced formal revisions or explicit approved scoped alternative"
+    },
+    {
+      "id": "BL-R02",
+      "owner": "SDD document work",
+      "action": "Keep assigned working priorities; historic origin unknown, subpriority policy preserved",
+      "exit": "Do not reopen missing historical source search without new evidence"
+    },
+    {
+      "id": "BL-R03",
+      "owner": "SDD/Plan/Verify",
+      "action": "Detailed AC/TV approval and source correspondence; physical test design in Plan",
+      "exit": "Approved contracts and traceable test plans; actual PASS separate"
+    },
+    {
+      "id": "BL-R04",
+      "owner": "Master Inventory",
+      "action": "V1/V2 clause-level pin and 54 V2 IDs + 5 template detailed definitions",
+      "exit": "Verified per-row revisions; no retroactive V1 expansion"
+    },
+    {
+      "id": "BL-R05",
+      "owner": "SDD/Plan",
+      "action": "Preserve 82 unresolved as historical exception; 16 source gaps, no equivalence claim",
+      "exit": "New evidence only for historical closure; design can proceed independently"
+    },
+    {
+      "id": "BL-R06",
+      "owner": "Technical verification",
+      "action": "7 risk categories + rights; Windows/DD1 tests and apply/export restrictions",
+      "exit": "Actual evidence per affected feature"
+    },
+    {
+      "id": "BL-R07",
+      "owner": "Management",
+      "action": "D05 scoped sync complete; preserve pinned evidence",
+      "exit": "Scoped management verification already met"
+    }
+  ],
+  "version_boundary": "V1 development first, V2/V3 actual detailed Plan and implementation start separate; no modifications to V1/V2, main, code or RC2.",
+  "execution": "NOT_RUN"
+}
