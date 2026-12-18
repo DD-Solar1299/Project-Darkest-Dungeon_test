@@ -1,0 +1,160 @@
+"""Actual Qt worker skin menu, source scopes, exact candidate details, revision invalidation."""
+from time import monotonic,sleep
+from struct import pack
+import zlib
+from dd_viewer.bootstrap import create_read_session,create_preferences,READ_ROUTES
+from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R
+from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.models.identity import SourceType
+
+def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
+    monkeypatch.setenv("QT_QPA_PLATFORM","offscreen")
+    from PySide6.QtWidgets import QApplication
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.frontend.app.shell import AppShell
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    def chunk(k,d):return pack(">I",len(d))+k+d+pack(">I",zlib.crc32(k+d)&0xffffffff)
+    image=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",pack(">IIBBBBB",1,1,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(b"\x00\x01\x02\x03"))+chunk(b"IEND",b"")
+    for name in ("hero","skin","pending"):
+        folder=tmp_path/name/"heroes"/"alpha"
+        skin=folder/"alpha_A"
+        skin.mkdir(parents=True)
+        if name!="skin":(folder/"alpha.info.darkest").write_text("id_index: .index 0",encoding="utf-8")
+        (skin/"alpha_portrait_roster.png").write_bytes(image)
+        (skin/"raw.png").write_bytes(image)
+        (skin/"raw.atlas").write_text("raw.png\nsize: 1,1\nformat: RGBA8888\n",encoding="utf-8")
+        (skin/"raw.skel").write_bytes(b"\x00\x072.1.27")
+    def factory():
+        session=create_read_session()
+        def run(c):return session.execute(c,lambda:False)
+        for name in ("hero","skin","pending"):
+            p=run(ReadCommand(R.PREVIEW,path=str(tmp_path/name),source_type=SourceType.LOCAL_MOD)).data
+            ref=run(ReadCommand(R.REGISTER,token=p.token,confirmed=True)).data.refresh_ref
+            if name!="pending":assert run(ReadCommand(R.REFRESH,source_id=ref.source_id,source_revision=ref.source_revision,confirmed=True)).status is ResultStatus.OK
+        return session
+    app=QApplication.instance() or QApplication([])
+    bridge=TaskBridge(factory)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.skin","favorites"))
+    favorites,settings=create_preferences(nav)
+    shell=AppShell(nav,"test",bridge,favorites=favorites,settings_service=settings)
+    shell.show()
+    def drain():
+        until=monotonic()+10
+        while monotonic()<until:
+            app.processEvents()
+            if bridge.accepting and not bridge.busy:break
+            sleep(.005)
+        assert bridge.accepting and not bridge.busy
+    try:
+        drain()
+        assert shell.open_route("hero.skin").supported
+        panel=shell.hero_skin_panel
+        panel.search.setText("alpha")
+        panel.load.click()
+        drain()
+        assert panel.heroes.count()==2
+        panel.heroes.setCurrentIndex(1)
+        panel.select.click()
+        drain()
+        report=panel.report
+        assert report is not None and panel.candidates.count()==2
+        assert "SOURCE_NOT_CURRENT" in panel.source_status.toPlainText()
+        assert "PARTIAL_INVENTORY" in panel.status.text()
+        panel.candidates.setCurrentRow(1)
+        assert "SHA-256" in panel.details.toPlainText() and panel.details.isReadOnly()
+        assert "Merge: BLOCKED" in panel.details.toPlainText() and not panel.merge.isEnabled()
+        assert panel.scan_scope.count()==8
+        from PySide6.QtCore import Qt
+        ids={c.candidate_id for c in report.candidates}
+        assert not panel.selection.selected_ids
+        panel.preview_tabs.setCurrentIndex(1)
+        assert panel.preview_load.isEnabled()
+        panel.preview_load.click()
+        drain()
+        assert panel.preview_result.status=="PNG_READY"
+        assert not panel.preview_label.pixmap().isNull() and panel.preview_info.isReadOnly()
+        assert not panel.selection.selected_ids
+        atlas=next(i for i in range(panel.preview_files.count()) if panel.preview_files.itemText(i).endswith(".atlas"))
+        panel.preview_files.setCurrentIndex(atlas)
+        assert panel.preview_result is None and panel.preview_label.pixmap().isNull()
+        panel.preview_load.click()
+        drain()
+        assert panel.preview_result.status=="ATLAS_METADATA_READY"
+        assert "EXACT_SIBLING_PATH_OBSERVED" in panel.preview_info.toPlainText()
+        skel=next(i for i in range(panel.preview_files.count()) if panel.preview_files.itemText(i).endswith(".skel"))
+        panel.preview_files.setCurrentIndex(skel)
+        panel.preview_load.click()
+        drain()
+        assert panel.preview_result.spine.version=="2.1.27"
+        assert panel.preview_result.spine.status=="METADATA_READY"
+        assert "BLOCKED_A03" in panel.preview_info.toPlainText()
+        assert not panel.preview_result.spine.playback_verified and not panel.merge.isEnabled()
+        panel.candidates.setCurrentRow(0)
+        assert panel.preview_result is None and panel.preview_label.pixmap().isNull()
+        assert not panel.selection.selected_ids
+        first_item=panel.candidates.item(0)
+        first_id=first_item.data(256).candidate_id
+        first_item.setCheckState(Qt.CheckState.Checked)
+        assert panel.selection.selected_ids=={first_id}
+        panel.candidate_search.setText("absent")
+        assert panel.candidates.count()==0 and panel.selection.selected_ids=={first_id}
+        panel.candidate_search.setText("ALPHA")
+        assert panel.candidates.count()==2
+        panel.sort.setCurrentIndex(panel.sort.findData("slot"))
+        panel.direction.setCurrentIndex(1)
+        assert panel.selection.selected_ids=={first_id}
+        panel.filter_selected.setCurrentIndex(panel.filter_selected.findData("selected"))
+        assert panel.candidates.count()==1 and panel.candidates.item(0).checkState()==Qt.CheckState.Checked
+        panel.filter_selected.setCurrentIndex(panel.filter_selected.findData("unselected"))
+        assert panel.candidates.count()==1
+        panel.select_visible.click()
+        assert panel.selection.selected_ids==ids and panel.candidates.count()==0
+        panel.reset_filters.click()
+        assert panel.candidates.count()==2 and panel.selection.selected_ids==ids
+        panel.filter_compatibility.setCurrentIndex(panel.filter_compatibility.findData("SAFE"))
+        assert panel.candidates.count()==0 and panel.selection.selected_ids==ids
+        panel.reset_filters.click()
+        panel.filter_issue.setCurrentIndex(panel.filter_issue.findData("UNKNOWN"))
+        assert panel.candidates.count()==2
+        panel.reset_filters.click()
+        panel.filter_source.setCurrentIndex(panel.filter_source.findData("source:"+str(report.candidates[0].source.source_id)))
+        assert panel.candidates.count()==1
+        panel.deselect_visible.click()
+        assert panel.selection.selected_ids==ids-{report.candidates[0].candidate_id}
+        panel.reset_filters.click()
+        panel.select_visible.click()
+        assert panel.selection.selected_ids==ids
+        panel.candidates.setCurrentRow(0)
+        assert panel.selection.selected_ids==ids and not panel.merge.isEnabled()
+        other=next(c for c in report.candidates if c.association=="HERO_ID_PATH_CANDIDATE")
+        idx=next(i for i in range(panel.scan_scope.count()) if str(other.source.source_id) in panel.scan_scope.itemText(i))
+        panel.scan_scope.setCurrentIndex(idx)
+        assert panel.report is None and panel.candidates.count()==0 and not panel.details.toPlainText()
+        panel.scan.click()
+        drain()
+        assert panel.report.candidates==(other,)
+        assert panel.selection.selected_ids==ids
+        panel.scan_scope.setCurrentIndex(0)
+        panel.scan.click()
+        drain()
+        assert panel.report==report and panel.candidates.count()==2
+        assert panel.selection.selected_ids==ids
+        panel.clear_selection.click()
+        assert not panel.selection.selected_ids
+        panel.candidates.setCurrentRow(0)
+        chosen=panel.candidates.currentItem().data(256).candidate_id
+        panel.scan.click()
+        drain()
+        assert panel.candidates.currentItem().data(256).candidate_id==chosen
+        panel.select_visible.click()
+        assert panel.selection.selected_ids==ids
+        # Other work invalidates current context, no stale candidate details remain.
+        bridge.submit(ReadCommand(R.LIST))
+        drain()
+        assert panel.report is None and panel.hero_ref is None and not panel.scan.isEnabled()
+        assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None
+        assert all((tmp_path/name/"heroes"/"alpha"/"alpha_A"/"alpha_portrait_roster.png").read_bytes()==image for name in ("hero","skin","pending"))
+    finally:
+        drain()
+        shell.close()
+        assert bridge.shutdown()
