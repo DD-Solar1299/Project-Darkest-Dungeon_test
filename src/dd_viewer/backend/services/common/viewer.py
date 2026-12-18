@@ -1,0 +1,175 @@
+"""A06 only calls approved A04/A08 read contracts; no direct storage or UI.
+No record-to-localization key binding is established yet, so do not guess one.
+"""
+from dataclasses import replace
+from dd_viewer.shared.contracts.query import Query,PageRequest,Page
+from dd_viewer.shared.contracts.result import Result,ResultStatus
+from dd_viewer.shared.models.identity import RecordRef
+from dd_viewer.shared.models.viewer import ViewerDetail,RawPreview
+from dd_viewer.shared.models.hero_list import HeroCandidateItem
+from dd_viewer.shared.models.localization import LocalizedValue,LocalizationStatus
+from dd_viewer.shared.models.snapshot import Verification
+from dd_viewer.shared.errors import ErrorCode,ErrorCategory,Severity,ErrorInfo
+
+
+def failure(code,key,revision=None):
+    return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.IDENTITY,Severity.ERROR,key),),revision=revision)
+
+
+class ViewerService:
+    def __init__(self,index,relations,localization=None):
+        self._index=index
+        self._relations=relations
+        self._localization=localization
+
+    def get_data_list(self,query,*,allowed_sources,cancelled=lambda:False):
+        if not isinstance(query,Query):
+            return failure(ErrorCode.INVALID_INPUT,"viewer.list_query")
+        allowed=tuple(allowed_sources)
+        if query.source_filter is not None and not set(query.source_filter)<=set(allowed):
+            return failure(ErrorCode.ACCESS_DENIED,"viewer.scope_denied")
+        scoped=replace(query,source_filter=allowed if query.source_filter is None else query.source_filter)
+        if scoped.scope=="hero_list":
+            return self.get_hero_list(scoped,cancelled=cancelled)
+        if scoped.scope=="hero_candidates":
+            return self.get_hero_candidates(scoped)
+        return self._index.query(scoped)
+
+    def get_hero_list(self,query,*,cancelled=lambda:False):
+        """Complete bounded candidate set, then A04 final match/order/page.
+        A10 preference snapshot supplied by P02; no A06→A10/A05 calls.
+        """
+        try:
+            self._index.validate_hero_list_query(query)
+        except (TypeError,ValueError):
+            return failure(ErrorCode.INVALID_INPUT,"hero.list_query_invalid")
+        rows=[]
+        cache={}
+        cursor=None
+        revision=None
+        complete=True
+        while True:
+            if cancelled():
+                return Result(ResultStatus.CANCELLED)
+            candidate_query=Query("hero_candidates",query.language,source_filter=query.source_filter,
+                filters={"reference_language":query.filters["reference_language"]} if query.filters.get("reference_language") else {},
+                page_request=PageRequest(100,cursor))
+            result=self.get_hero_candidates(candidate_query,snapshot_cache=cache,include_search_names=True,cancelled=cancelled)
+            if result.status in (ResultStatus.ERROR,ResultStatus.CANCELLED):
+                return result
+            if revision is not None and revision!=result.revision:
+                return failure(ErrorCode.STALE_REVISION,"hero.list_revision_changed",revision)
+            revision=result.revision
+            complete=complete and result.data.total is not None
+            rows.extend(result.data.items)
+            cursor=result.data.next_cursor
+            if len(rows)>1000 or (len(rows)==1000 and cursor is not None):
+                return failure(ErrorCode.UNSUPPORTED,"hero.list_candidate_budget_exceeded",revision)
+            if cursor is None:
+                break
+        result=self._index.finalize_hero_list(query,tuple(rows),expected_index_revision=revision.index_revision,complete=complete)
+        if result.status is ResultStatus.ERROR:
+            return result
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IDENTITY,Severity.WARNING,"hero.game_semantics_unverified")
+        warnings=(warning,)
+        if result.data.total is None:
+            warnings+=(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.LOC,Severity.WARNING,"hero.list_coverage_unknown"),)
+        return Result(ResultStatus.PARTIAL,result.data,warnings=warnings,revision=result.revision,
+            verification=Verification.UNVERIFIED)
+
+    def get_hero_candidates(self,query,*,snapshot_cache=None,include_search_names=False,cancelled=lambda:False):
+        """A06 consumes A04's exact inventory and existing parsed projection.
+        Missing class identity and localization binding are not silently inferred.
+        """
+        result=self._index.hero_candidate_page(query)
+        if result.status is ResultStatus.ERROR:
+            return result
+        rows=[]
+        for candidate in result.data.items:
+            if cancelled():
+                return Result(ResultStatus.CANCELLED)
+            projection=self._index.hero_projection(candidate.info_ref)
+            if projection.revision!=result.revision:
+                return failure(ErrorCode.STALE_REVISION,"hero.candidate_revision_changed",result.revision)
+            item=HeroCandidateItem(candidate,
+                projection.data.resistances if projection.data is not None else (),
+                "STALE" if candidate.stale else "RAW_OBSERVED" if projection.data is not None else "UNAVAILABLE")
+            bound=self._index.hero_class_for_file(candidate.info_ref)
+            if bound.revision!=result.revision:
+                return failure(ErrorCode.STALE_REVISION,"hero.candidate_revision_changed",result.revision)
+            if bound.data is not None:
+                record=bound.data
+                localized=LocalizedValue(LocalizationStatus.UNKNOWN,display_id=record.ref.data_id)
+                if self._localization is not None:
+                    localized,loc_revision=self._localization.resolve_hero_name(record,selected=query.language,
+                        reference=query.filters.get("reference_language"),snapshot_cache=snapshot_cache)
+                    if loc_revision!=result.data.index_revision:
+                        return failure(ErrorCode.STALE_REVISION,"hero.localization_revision_changed",result.revision)
+                display=localized.entries[0].text if localized.status is LocalizationStatus.OK and len(localized.entries)==1 else record.ref.data_id
+                names=[]
+                search_complete=include_search_names and self._localization is not None
+                if include_search_names and self._localization is not None:
+                    for language in dict.fromkeys((query.language,"english")):
+                        name,loc_revision=self._localization.resolve_hero_name(record,selected=language,
+                            snapshot_cache=snapshot_cache)
+                        if loc_revision!=result.data.index_revision:
+                            return failure(ErrorCode.STALE_REVISION,"hero.localization_revision_changed",result.revision)
+                        if name.status not in (LocalizationStatus.OK,LocalizationStatus.FALLBACK_ID,LocalizationStatus.MISSING):
+                            search_complete=False
+                        if name.status is LocalizationStatus.OK and len(name.entries)==1 and name.language==language.casefold():
+                            names.append(name.entries[0].text)
+                item=replace(item,search_complete=search_complete,search_names=tuple(dict.fromkeys(names)),identity_status="DOCUMENTED_PATH_WITH_INDEX",record_ref=record.ref,
+                    id_index=record.parsed_data["id_index"],stat_fields=record.parsed_data["stat_fields"],
+                    localized=localized,localization_status=localized.status.value,display_name=display,evidence=record.evidence)
+            rows.append(item)
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IDENTITY,Severity.WARNING,"hero.game_semantics_unverified")
+        page=Page(tuple(rows),result.data.index_revision,result.data.total,result.data.next_cursor)
+        return Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
+            revision=result.revision,verification=Verification.UNVERIFIED)
+
+    def get_data(self,ref,*,allowed_sources,expected_index_revision=None):
+        result=self._index.get_record(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
+        if result.status is ResultStatus.ERROR:
+            return result
+        record=result.data
+        revision=result.revision
+        warnings=list(result.warnings)
+        previews=[]
+        for file_ref in record.related_files:
+            if file_ref.source_id!=ref.source_id or file_ref.source_id not in allowed_sources:
+                return failure(ErrorCode.ACCESS_DENIED,"viewer.scope_denied",revision)
+            raw=self._index.file_snapshot(file_ref)
+            if raw.revision!=revision:
+                return failure(ErrorCode.STALE_REVISION,"viewer.index_stale",revision)
+            if raw.status is ResultStatus.ERROR or raw.data.parsed is None:
+                previews.append(RawPreview(file_ref,None,None,None,None,False))
+                warnings.append(ErrorInfo(ErrorCode.NOT_FOUND,ErrorCategory.IO,Severity.WARNING,"viewer.raw_unavailable",file_ref=file_ref))
+                continue
+            parsed=raw.data.parsed
+            data=parsed.raw
+            # Decode a bounded text prefix without silently replacing invalid bytes.
+            prefix=data[:131072]
+            text=None
+            try:
+                import codecs
+                decoder=codecs.getincrementaldecoder("utf-8-sig")("strict")
+                text=decoder.decode(prefix,final=len(prefix)==len(data))
+            except UnicodeError:
+                warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,"viewer.raw_encoding",file_ref=file_ref))
+            previews.append(RawPreview(file_ref,parsed.status,parsed.parser_version,text,len(data),len(prefix)<len(data)))
+            warnings.extend(raw.warnings)
+            if len(prefix)<len(data):
+                warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,"viewer.raw_preview_limited",file_ref=file_ref))
+        related=self._relations.get_relations(ref,allowed_sources=allowed_sources,page_request=PageRequest(100),
+            expected_index_revision=revision.index_revision)
+        if related.status is ResultStatus.ERROR:
+            return related
+        if related.revision!=revision:
+            return failure(ErrorCode.STALE_REVISION,"viewer.index_stale",revision)
+        warnings.extend(related.warnings)
+        if related.data.next_cursor is not None:
+            warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RELATION,Severity.WARNING,"viewer.relation_preview_limited",record_ref=ref))
+        localization=LocalizedValue(LocalizationStatus.UNKNOWN,display_id=ref.data_id)
+        warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.LOC,Severity.WARNING,"viewer.localization_binding_unknown",record_ref=ref))
+        return Result(ResultStatus.PARTIAL,ViewerDetail(record,tuple(previews),localization,related.data),
+            warnings=tuple(warnings),evidence=record.evidence,revision=revision,verification=Verification.UNVERIFIED)
