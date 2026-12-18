@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-06 KST",
+  "source_commit": "a64897dd9281d9962a77e792a14ad665d5167785",
+  "source": "project attachment heroes.zip",
+  "archive_sha256": "f5f72f731335f196379a46f964a7f453741e7f8d4225e666a9905f9971f0bdf8",
+  "archive_unchanged": true,
+  "environment": "Linux Python 3.13.5; exact source package, no full wheel installation",
+  "command": "PYTHONPATH=<temporary-checkout>/src python scripts/probe_hero_archive.py <heroes.zip>",
+  "method": "Read-only ZIP members, 22 fetched source files reconstructed and Git blob hashes matched; no extraction. Baseline and staged code executed. Supplemental aggregate field probe invoked same product parse_bytes/normalize/project_hero_files.",
+  "baseline_blobs": {
+    "scripts/probe_hero_archive.py": "58af8413196afea1ef184ba66a56309b32609c47",
+    "src/dd_viewer/__init__.py": "792de7bc9b9b8bd428becc957ee5813a0a6a22cb",
+    "src/dd_viewer/backend/__init__.py": "5dad88c7b121c089821199950c4b20e8865a1445",
+    "src/dd_viewer/backend/parser/__init__.py": "5876a3edc4ceabe9477b9f85ef3143f1dac80be8",
+    "src/dd_viewer/backend/normalization/__init__.py": "6723f329461aba6b40e905b0d676dc82a946a14f",
+    "src/dd_viewer/backend/parser/formats.py": "ec500d63d1d62ac3e5898ade0592dedc3bed882e",
+    "src/dd_viewer/backend/normalization/normalize.py": "904fb5884d416b1df5d57f5eb6cfcbe261d2f3e8",
+    "src/dd_viewer/backend/normalization/hero_projection.py": "abffa6f3307ce22fed10e92a1b1409067c67cace",
+    "src/dd_viewer/shared/__init__.py": "8193be84d4fc7a1177a9e23f18de34ecd23e2eaa",
+    "src/dd_viewer/shared/models/__init__.py": "6e15dfd900bbe3bcc38b72bf2c9a81206dd1597d",
+    "src/dd_viewer/shared/models/identity.py": "c5fd3908bddaacb6705f3c784aa35ce9de4f57a6",
+    "src/dd_viewer/shared/models/file_ref.py": "55e9d12b42bfcef699a7107f68d2455614fd7c8f",
+    "src/dd_viewer/shared/models/inventory.py": "a229dada32ce9dca79396bbba4085dc546cfa396",
+    "src/dd_viewer/shared/models/data_record.py": "d0d655632d11b6794d20cb875ea13c3a399d40e1",
+    "src/dd_viewer/shared/models/hero.py": "5ac75b764f24ec6c0f082f2f4566af1327716cbb",
+    "src/dd_viewer/shared/models/relation.py": "0bd09035606cec2cb4b9dd6515b579fc88fc4f63",
+    "src/dd_viewer/shared/models/spine.py": "2df4d2015435934037d08e0c166f767fa1abe132",
+    "src/dd_viewer/shared/models/snapshot.py": "54476531b8f40d18428c5d6ae30d5464149da8cf",
+    "src/dd_viewer/shared/models/evidence.py": "7104ad918bef508c61483cde4983acd520a2f0aa",
+    "src/dd_viewer/shared/models/parsed.py": "71300ca4fac9adc08e3effc77552e6dd3aa7d0b5",
+    "src/dd_viewer/shared/models/normalized.py": "15d353fe3b0af0b94182987a08624580190087cc",
+    "src/dd_viewer/shared/models/hero_projection.py": "e19131289b26678f02b84293725a1f90fd532f75"
+  },
+  "staged_tree": "6501347591f84b402242080d39a75743799e696c",
+  "staged_changed_probe_blobs": {
+    "src/dd_viewer/backend/parser/formats.py": "97b427db29f923ac0599ad499f7ea5966ff5be5f",
+    "src/dd_viewer/backend/normalization/normalize.py": "83657f7822774904fa37a4221ae8793c6594a24a",
+    "src/dd_viewer/backend/normalization/hero_projection.py": "99aa8bd5bfd040e583dc0fd7285bb8f6ff648537",
+    "src/dd_viewer/shared/models/hero_projection.py": "80fae0b4535c57ee4de1c53c499c50ad0f1ebc34"
+  },
+  "baseline_and_staged_results": {
+    "HERO_ART": 15,
+    "HERO_INFO": 15,
+    "nodes": 1153,
+    "normalized_complete": 30,
+    "parse_OK": 30,
+    "projection_complete": 14,
+    "projection_incomplete": 1,
+    "component_status": {
+      "EXACT_COMPONENT": 272,
+      "MISSING_ART": 1
+    },
+    "entities": {
+      "armour": 75,
+      "armour_art": 75,
+      "combat_move_skill": 15,
+      "combat_skill": 525,
+      "hero_mode": 2,
+      "move_skill_art": 15,
+      "riposte_skill": 3,
+      "riposte_skill_art": 2,
+      "skill_art": 105,
+      "weapon": 75,
+      "weapon_art": 75
+    },
+    "total_normalized": 967
+  },
+  "staged_field_observations": {
+    "resistances": {
+      "PRESENT": 120
+    },
+    "weapon": {
+      "atk": 75,
+      "dmg": 75,
+      "crit": 75,
+      "spd": 75,
+      "upgradeRequirementCode": {
+        "PRESENT": 60,
+        "MISSING": 15
+      }
+    },
+    "armour": {
+      "def": 75,
+      "prot": 75,
+      "hp": 75,
+      "spd": 75,
+      "upgradeRequirementCode": {
+        "PRESENT": 60,
+        "MISSING": 15
+      }
+    },
+    "unresolved_upgrade_claims": {
+      "weapon": 60,
+      "armour": 60
+    }
+  },
+  "limitations": [
+    "No real upgrade/effect/buff/localization sample in ZIP",
+    "No full wheel or Windows real-input run",
+    "No actual game engine/render, save, write, load order, or full product acceptance",
+    "Partial hero file pair due to missing art, no guessed substitute"
+  ]
+}
