@@ -1,0 +1,212 @@
+"""Trusted composition adapter for local P01 intents and fixed I12 RefreshSource.
+One owning thread, no Qt. A01 and A05 remain independent; no service-to-service
+registration/index call. The fixed refresh handler consumes A04. No disk storage.
+"""
+from dataclasses import replace
+from pathlib import Path
+from uuid import uuid4
+from dd_viewer.shared.contracts.read_session import ReadOperation,ReadCommand,SourceRow,CandidateView,SourceUpdate
+from dd_viewer.shared.contracts.result import Result,ResultStatus
+from dd_viewer.shared.contracts.workspace_copy import CopyIntent
+from dd_viewer.shared.contracts.workspace_project import ProjectIntent
+from dd_viewer.shared.models.identity import SourceStatus,RevisionContext
+from dd_viewer.shared.models.refresh_plan import RefreshNeed
+from dd_viewer.shared.models.snapshot import Verification
+from dd_viewer.shared.contracts.query import Page
+from dd_viewer.shared.errors import ErrorCode,ErrorCategory,ErrorInfo,Severity
+
+
+def problem(code,key):
+    return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.TASK,Severity.ERROR,key),))
+
+
+class LocalReadSession:
+    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None):
+        self._source=source
+        self._registry=registry
+        self._index=index
+        self._search=search
+        self._viewer=viewer
+        self._workspace=workspace
+        self._workspace_copy=workspace_copy
+        self._close_index=close_index
+        self._protected_roots=tuple(Path(p) for p in protected_roots)
+        self._candidate=None
+        self._observations={}
+        self._states={}
+        self._counts={}
+        self._generation={}
+        self._blocked=set()
+
+    def _rows(self):
+        return tuple(SourceRow(s.ref,str(s.root),self._observations.get(s.ref.source_id,s.ref.status),
+            self._states.get(s.ref.source_id,"NOT_SCANNED"),self._counts.get(s.ref.source_id))
+            for s in self._source.list_scopes())
+
+    def _update(self,key,ref=None,partial=False):
+        data=SourceUpdate(self._rows(),ref,key)
+        if partial:
+            warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,key)
+            return Result(ResultStatus.PARTIAL,data,warnings=(warning,),verification=Verification.UNVERIFIED)
+        return Result(ResultStatus.OK,data,verification=Verification.UNVERIFIED)
+
+    def _scope(self,command):
+        matches=[s for s in self._source.list_scopes() if s.ref.source_id==command.source_id
+                 and s.ref.source_revision==command.source_revision]
+        if len(matches)!=1:
+            raise ValueError("unknown or stale scope")
+        return matches[0]
+
+    def execute(self,command,cancelled):
+        if not isinstance(command,ReadCommand):
+            return problem(ErrorCode.INVALID_INPUT,"session.invalid_command")
+        if cancelled():
+            return Result(ResultStatus.CANCELLED)
+        op=command.operation
+        try:
+            if op is ReadOperation.WORKSPACE:
+                if isinstance(command.workspace,(CopyIntent,ProjectIntent)):
+                    if self._workspace_copy is None:
+                        return problem(ErrorCode.UNSUPPORTED,'session.unsupported')
+                    scopes=tuple(s for s in self._source.list_scopes()
+                        if self._states.get(s.ref.source_id)=="READY" and s.ref.source_id not in self._blocked)
+                    view=self._workspace_copy.execute(command.workspace,scopes=scopes,
+                        revalidate=self._source.revalidate,cancelled=cancelled)
+                    return Result(ResultStatus.OK,view,verification=Verification.UNVERIFIED)
+                if self._workspace is None:
+                    return problem(ErrorCode.UNSUPPORTED,'session.unsupported')
+                return Result(ResultStatus.OK,self._workspace.execute(command.workspace),verification=Verification.UNVERIFIED)
+            if op is ReadOperation.LIST:
+                return self._update("source.list")
+            if op is ReadOperation.PREVIEW:
+                self._candidate=None
+                path=Path(command.path)
+                if not path.is_absolute() or ".." in path.parts or path==path.parent or any(
+                    path==p or path.is_relative_to(p) or p.is_relative_to(path) for p in self._protected_roots):
+                    return problem(ErrorCode.INVALID_PATH,"source.protected_or_invalid_path")
+                candidate=self._source.preview(path,command.source_type)
+                token=uuid4()
+                self._candidate=(token,candidate,self._registry.snapshot().revision)
+                return Result(ResultStatus.OK,CandidateView(token,candidate.source_type,str(candidate.path),
+                    candidate.status,candidate.reasons),verification=Verification.UNVERIFIED)
+            if op is ReadOperation.REGISTER:
+                selected,self._candidate=self._candidate,None
+                if selected is None or selected[0]!=command.token or selected[2]!=self._registry.snapshot().revision:
+                    return problem(ErrorCode.STALE_REVISION,"source.preview_stale")
+                scope,refresh=self._source.apply_selected(selected[1],confirmed=command.confirmed)
+                # Registration is complete before the independent refresh is submitted.
+                return self._update("source.registered" if refresh else "source.already_registered",scope.ref if refresh else None)
+            if op is ReadOperation.REMOVE:
+                scope=self._scope(command)
+                self._source.unregister(scope.ref.source_id,expected_revision=scope.ref.source_revision,confirmed=True,busy=False)
+                # Reconcile explicit tombstones, not an implicit A01 call.
+                plan=self._index.plan_refresh(self._source.list_scopes())
+                try:
+                    self._index.reconcile_retired_sources(self._registry.snapshot().retired_source_ids,expected_index_revision=plan.index_revision)
+                except Exception:
+                    # Removal has already committed in the volatile registry; do not misreport it as rolled back.
+                    return self._update("source.removed_index_pending",partial=True)
+                return self._update("source.removed")
+            if op is ReadOperation.REFRESH:
+                scope=self._scope(command)
+                sid=scope.ref.source_id
+                observation,valid=self._source.revalidate(sid)
+                self._observations[sid]=observation.status
+                if not valid:
+                    self._blocked.add(sid)
+                    self._states[sid]="UNAVAILABLE"
+                    return self._update("source.revalidate_failed",partial=True)
+                plan=self._index.plan_refresh((scope,)).items[0]
+                if plan.need not in (RefreshNeed.READY,RefreshNeed.NEEDS_REFRESH):
+                    return problem(ErrorCode.CONFLICT,"source.refresh_conflict")
+                generation=max(self._generation.get(sid,-1)+1,plan.next_generation or 0)
+                self._generation[sid]=generation
+                observed_cancel=False
+                def check_cancel():
+                    nonlocal observed_cancel
+                    value=cancelled()
+                    observed_cancel=observed_cancel or value
+                    return value
+                try:
+                    report,published=self._index.refresh(scope,expected_revision=scope.ref.source_revision,
+                        generation=generation,cancelled=check_cancel)
+                except Exception:
+                    # A thrown exception may be after publication; don't claim rollback.
+                    self._states[sid]="UNKNOWN"
+                    self._counts.pop(sid,None)
+                    self._blocked.add(sid)
+                    return self._update("source.refresh_outcome_unknown",partial=True)
+                if published:
+                    self._counts[sid]=len(report.entries)
+                    self._states[sid]="READY"
+                    self._blocked.discard(sid)
+                    return self._update("source.refresh_committed")
+                self._states[sid]="STALE" if sid in self._counts else "NOT_READY"
+                if observed_cancel or report.status.value=="CANCELLED":
+                    # Return actual old-state snapshot, not a claimed rollback after commit.
+                    return Result(ResultStatus.CANCELLED,SourceUpdate(self._rows(),message_key="source.refresh_cancelled"))
+                return self._update("source.refresh_not_published",partial=True)
+            if op in (ReadOperation.DETAIL,ReadOperation.VIEW_LIST,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD):
+                if self._viewer is None:
+                    return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")
+                scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)
+                ids=tuple(s.ref.source_id for s in scopes if s.ref.source_id not in self._blocked)
+                if op is ReadOperation.HERO_BUILD:
+                    if command.build_compare is not None:
+                        result=self._viewer.compare_hero_build(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision,
+                            language=command.hero_language,reference=command.hero_reference_language,comparison=command.build_compare,cancelled=cancelled)
+                    else:
+                        method=self._viewer.check_hero_build if command.build_check else self._viewer.get_hero_build
+                        result=method(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision,
+                            language=command.hero_language,reference=command.hero_reference_language,selection=command.build_selection,cancelled=cancelled)
+                elif op is ReadOperation.HERO_FILE:
+                    result=self._viewer.get_hero_file(command.record_ref,command.hero_file,allowed_sources=ids,expected_index_revision=command.expected_index_revision)
+                elif op is ReadOperation.HERO_DETAIL:
+                    result=self._viewer.get_static_hero(command.record_ref,allowed_sources=ids,
+                        expected_index_revision=command.expected_index_revision,language=command.hero_language,
+                        reference=command.hero_reference_language,scopes=tuple(s for s in scopes if s.ref.source_id in ids and self._states.get(s.ref.source_id)=="READY"),cancelled=cancelled)
+                    if command.build_handoff is not None and result.status in (ResultStatus.OK,ResultStatus.PARTIAL):
+                        result=self._viewer.attach_build_handoff(result,command.build_handoff,allowed_sources=ids,language=command.hero_language,reference=command.hero_reference_language,cancelled=cancelled)
+                elif op is ReadOperation.DETAIL:
+                    result=self._viewer.get_data(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision)
+                else:
+                    result=self._viewer.get_data_list(command.query,allowed_sources=ids,cancelled=cancelled)
+                    if command.query.scope=='hero_list' and result.data is not None:
+                        result=self._viewer.attach_hero_images(result,scopes=tuple(s for s in scopes if s.ref.source_id in ids and self._states.get(s.ref.source_id)=='READY'),cancelled=cancelled,roster_mode='default' if command.roster_preview else 'metadata')
+                    if len(ids)!=len(scopes) and result.data is not None:
+                        warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,"search.source_unavailable")
+                        page=Page(result.data.items,result.data.index_revision,None,result.data.next_cursor)
+                        result=Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
+                            errors=result.errors,verification=result.verification,revision=result.revision)
+                return Result(ResultStatus.CANCELLED) if cancelled() else result
+            if op is ReadOperation.SEARCH:
+                scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)
+                ids=tuple(s.ref.source_id for s in scopes if s.ref.source_id not in self._blocked)
+                query=replace(command.query,source_filter=ids)
+                result=self._search.search(query,allowed_sources=ids)
+                if cancelled():
+                    return Result(ResultStatus.CANCELLED)
+                if len(ids)!=len(scopes) and result.data is not None:
+                    warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,"search.source_unavailable")
+                    page=Page(result.data.items,result.data.index_revision,None,result.data.next_cursor)
+                    return Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
+                        errors=result.errors,verification=result.verification,revision=result.revision)
+                return result
+        except PermissionError:
+            return problem(ErrorCode.ACCESS_DENIED,"session.access_denied")
+        except OSError:
+            return problem(ErrorCode.IO_ERROR,"session.io_error")
+        except (ValueError,TypeError):
+            return problem(ErrorCode.INVALID_INPUT,"session.invalid_or_stale")
+        return problem(ErrorCode.UNSUPPORTED,"session.unsupported")
+
+    def close(self):
+        try:
+            if self._workspace is not None:
+                self._workspace.close()
+        finally:
+            try:
+                if self._workspace_copy is not None:
+                    self._workspace_copy.close()
+            finally:
+                self._close_index()
