@@ -56,7 +56,7 @@ def wait_for(predicate):
         QApplication.processEvents()
         if predicate():
             return
-        QTest.qWait(10)
+        time.sleep(0.01)  # QTest.qWait holds the GIL and starves the worker thread
     assert predicate(),"Qt result timeout"
 
 
@@ -80,13 +80,7 @@ def test_search_and_favorite_inspector_related_back_and_scope(tmp_path):
         wait_for(lambda:panel.candidate is not None and not bridge.busy)
         panel.confirm=lambda _:True
         panel.register.click()
-        try:
-            wait_for(lambda:panel.rows and panel.rows[0].scan_state=="READY" and not bridge.busy)
-        except AssertionError:
-            import sys,faulthandler
-            faulthandler.dump_traceback(file=sys.stderr,all_threads=True)
-            print("DEBUG-WIN status=",panel.task_status.text(),"busy=",bridge.busy,"cmd=",panel.command,"rows=",[(r.scan_state,r.observation,r.path,r.committed_files) for r in panel.rows],"preview=",panel.preview_note.text(),file=sys.stderr)
-            raise
+        wait_for(lambda:panel.rows and panel.rows[0].scan_state=="READY" and not bridge.busy)
         window.open_route("home")
         window.search.setText("hit")
         panel.enter_search()
