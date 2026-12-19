@@ -83,7 +83,8 @@ def test_search_and_favorite_inspector_related_back_and_scope(tmp_path):
         try:
             wait_for(lambda:panel.rows and panel.rows[0].scan_state=="READY" and not bridge.busy)
         except AssertionError:
-            import sys
+            import sys,faulthandler
+            faulthandler.dump_traceback(file=sys.stderr,all_threads=True)
             print("DEBUG-WIN status=",panel.task_status.text(),"busy=",bridge.busy,"cmd=",panel.command,"rows=",[(r.scan_state,r.observation,r.path,r.committed_files) for r in panel.rows],"preview=",panel.preview_note.text(),file=sys.stderr)
             raise
         window.open_route("home")
