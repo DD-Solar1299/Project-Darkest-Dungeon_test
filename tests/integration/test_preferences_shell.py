@@ -17,7 +17,7 @@ def wait_for(predicate):
         QApplication.processEvents()
         if predicate():
             return
-        QTest.qWait(10)
+        time.sleep(0.01)  # QTest.qWait holds the GIL and starves the worker thread
     assert predicate(),"Qt result timeout"
 
 
