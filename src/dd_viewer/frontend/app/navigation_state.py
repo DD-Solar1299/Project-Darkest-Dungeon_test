@@ -8,6 +8,7 @@ class NavigationState:
         self.active_route="home"
         self.history=[]
         self.contexts=[]
+        self.forward_history=[]
         self.restored_context=None
         self.manual_collapsed=False
         self.auto_collapsed=False
@@ -63,6 +64,7 @@ class NavigationState:
         if resolution.supported and route_id!=self.active_route:
             self.history=(self.history+[self.active_route])[-100:]
             self.contexts=(self.contexts+[context])[-100:]
+            self.forward_history=[]
             self.active_route=route_id
         return resolution
 
@@ -73,7 +75,21 @@ class NavigationState:
             context=self.contexts.pop() if self.contexts else None
             route=self.service.resolve_menu(key)
             if route.supported:
+                self.forward_history=(self.forward_history+[self.active_route])[-100:]
                 self.active_route=key
                 self.restored_context=context
+                return route
+        return None
+
+    def forward(self):
+        # Forward re-enters routes left by back(); return context is not replayed.
+        self.restored_context=None
+        while self.forward_history:
+            key=self.forward_history.pop()
+            route=self.service.resolve_menu(key)
+            if route.supported:
+                self.history=(self.history+[self.active_route])[-100:]
+                self.contexts=(self.contexts+[None])[-100:]
+                self.active_route=key
                 return route
         return None

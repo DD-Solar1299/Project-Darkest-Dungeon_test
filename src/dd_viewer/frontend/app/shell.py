@@ -15,6 +15,8 @@ from dd_viewer.frontend.app.preferences_panel import PreferencesPanel
 from dd_viewer.frontend.app.diagnostics_panel import DiagnosticsPanel,STATE_LABELS
 from dd_viewer.shared.models.preferences import FavoriteKind,FavoriteTarget,SettingsPatch
 from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.models.address import Address,AddressError,parse_address
+from dd_viewer.frontend.app.shortcut_panel import ShortcutBoard,ShortcutDialog
 
 
 def _icon(key):
@@ -138,6 +140,10 @@ class AppShell(QMainWindow):
         top=QHBoxLayout(self.toolbar)
         top.setContentsMargins(8,4,8,4)
         self.logo=self._button("DD Viewer",lambda:self.open_route("home"))
+        self.shortcut_board=ShortcutBoard()
+        self.shortcut_dialog=None
+        self.shortcut_button=self._button("+",self.show_shortcuts)
+        self.shortcut_button.setObjectName("shortcutButton")
         self.current=plain_label(wrap=False)
         self.current.setMaximumWidth(135)
         self.search=CommittedSearchInput()
@@ -152,7 +158,7 @@ class AppShell(QMainWindow):
         self.favorite.setEnabled(favorites is not None)
         self.settings=self._button("⚙",lambda:self.open_route("settings"))
         self.exit=self._button("×",self.close)
-        for widget in (self.logo,self.current):
+        for widget in (self.logo,self.shortcut_button,self.current):
             top.addWidget(widget)
         top.addWidget(self.search,1)
         if self.settings_service is not None:
@@ -274,6 +280,8 @@ class AppShell(QMainWindow):
         status.addStretch()
         self.back_button=self._button("←",self.go_back)
         status.addWidget(self.back_button)
+        self.forward_button=self._button("→",self.go_forward)
+        status.addWidget(self.forward_button)
         root.addWidget(self.bottom)
         self._system_dark=self.palette().window().color().lightness()<128
         self.preview_theme(self.applied_settings.theme if self.applied_settings else "dark")
@@ -392,7 +400,8 @@ class AppShell(QMainWindow):
         self.search.setAccessibleName(t("통합검색","Global search"))
         for b,ko,en in ((self.logo,"홈","Home"),(self.favorite,"페이지 즐겨찾기","Page favorite"),
                        (self.settings,"설정","Settings"),(self.exit,"종료","Exit"),(self.hamburger,"사이드바 접기/펼치기","Toggle sidebar"),
-                       (self.back_button,"뒤로","Back")):
+                       (self.back_button,"뒤로","Back"),(self.forward_button,"앞으로","Forward"),
+                       (self.shortcut_button,"바로가기","Shortcuts")):
             b.setToolTip(t(ko,en));b.setAccessibleName(t(ko,en))
         self.lang.setAccessibleName(t("UI 언어","UI language"))
         self.page_title.setText(label)
@@ -406,7 +415,9 @@ class AppShell(QMainWindow):
                 t("읽기 전용","READ ONLY"),t("진단: —","Diagnostics: —"))
         for label,value in zip(self.labels,values):
             label.setText(value)
-        self.back_button.setEnabled(bool(self.state.history))
+        self.update_history_buttons()
+        if self.shortcut_dialog is not None:
+            self.shortcut_dialog.render()
         if self.preference_panel is not None:
             self.preference_panel.translate()
             self.preference_panel.show_route(self.state.active_route)
@@ -598,8 +609,36 @@ class AppShell(QMainWindow):
             route=self.state.service.route(key)
             self.notice.setText((route.label(self.language)+": "+self.reason(route.support)) if route else
                 self.tr_pair("알 수 없는 메뉴","Unknown menu"))
-        self.back_button.setEnabled(bool(self.state.history))
+        self.update_history_buttons()
         return result
+
+    def current_address(self):
+        return Address(self.state.active_route)
+
+    def open_address(self,text):
+        """Single entry point for shortcuts and, later, API/MCP callers. Menu routes only for now."""
+        try:
+            address=parse_address(text)
+        except AddressError as error:
+            self.notice.setText(self.tr_pair("잘못된 주소","Invalid address"))
+            return RouteResolution(None,False,"invalid_address:"+error.reason)
+        if address.params:
+            # Record parameters need exact RecordRef resolution; never guessed from text.
+            self.notice.setText(self.tr_pair("이 주소 형식은 아직 지원하지 않습니다","This address form is not supported yet"))
+            return RouteResolution(address.route_id,False,"address_params_not_supported")
+        return self.open_route(address.route_id)
+
+    def show_shortcuts(self):
+        if self.shortcut_dialog is None:
+            self.shortcut_dialog=ShortcutDialog(self,self.shortcut_board)
+        self.shortcut_dialog.render()
+        self.shortcut_dialog.show()
+        self.shortcut_dialog.raise_()
+        self.shortcut_dialog.filter.setFocus()
+
+    def update_history_buttons(self):
+        self.back_button.setEnabled(bool(self.state.history))
+        self.forward_button.setEnabled(bool(self.state.forward_history))
 
     def go_back(self):
         if self.hero_viewer_panel is not None and self.hero_viewer_panel.copy_dialog is not None:
@@ -615,7 +654,19 @@ class AppShell(QMainWindow):
                 self.read_panel.restore_return_context(self.state.restored_context)
             if self.hero_list_panel is not None and self.state.active_route=='hero.list':
                 self.hero_list_panel.restore_return_context(self.state.restored_context)
-        self.back_button.setEnabled(bool(self.state.history))
+        self.update_history_buttons()
+
+    def go_forward(self):
+        if self.hero_viewer_panel is not None and self.hero_viewer_panel.copy_dialog is not None:
+            return
+        if self.state.active_route=='settings' and self.state.forward_history and self.preference_panel is not None and not self.preference_panel.can_leave():
+            return
+        if self.state.forward():
+            if self.read_panel is not None:
+                self.read_panel.route_changed()
+            self.retranslate()
+            self.notice.clear()
+        self.update_history_buttons()
 
 
     def closeEvent(self,event):

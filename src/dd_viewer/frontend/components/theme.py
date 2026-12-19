@@ -34,6 +34,7 @@ def stylesheet(theme,*,system_dark=True):
         QFrame#sidebar {{ background:{c['surface_sidebar']}; }}
         QToolButton,QPushButton {{ padding:4px; border:1px solid transparent; }}
         QPushButton {{ border-color:{c['border_default']}; }}
+        QDialog#shortcutDialog QToolButton {{ border-color:{c['border_default']}; border-radius:6px; padding:8px; }}
         QToolButton:hover,QPushButton:hover,QTabBar::tab:hover {{ background:{c['surface_raised']}; }}
         QToolButton:pressed,QPushButton:pressed {{ background:{c['surface_panel']}; border-color:{c['border_focus']}; }}
         QToolButton:focus,QPushButton:focus,QLineEdit:focus,QComboBox:focus,QPlainTextEdit:focus,
