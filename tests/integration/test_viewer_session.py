@@ -80,7 +80,12 @@ def test_search_and_favorite_inspector_related_back_and_scope(tmp_path):
         wait_for(lambda:panel.candidate is not None and not bridge.busy)
         panel.confirm=lambda _:True
         panel.register.click()
-        wait_for(lambda:panel.rows and panel.rows[0].scan_state=="READY" and not bridge.busy)
+        try:
+            wait_for(lambda:panel.rows and panel.rows[0].scan_state=="READY" and not bridge.busy)
+        except AssertionError:
+            import sys
+            print("DEBUG-WIN status=",panel.task_status.text(),"busy=",bridge.busy,"cmd=",panel.command,"rows=",[(r.scan_state,r.observation,r.path,r.count) for r in panel.rows],"preview=",panel.preview_note.text(),file=sys.stderr)
+            raise
         window.open_route("home")
         window.search.setText("hit")
         panel.enter_search()
