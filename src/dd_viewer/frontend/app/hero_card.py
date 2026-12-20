@@ -60,7 +60,7 @@ class HeroCardDialog(QDialog):
         self.initial_result=None
         self.expected=None
         self.invalid=False
-        self.setWindowTitle(self.t("영웅 카드","Hero Card"))
+        self.setWindowTitle(self.shell.ui("label.hero_card"))
         size=self.shell.size()
         self.resize(min(1100,max(640,int(size.width()*.85))),min(900,max(480,int(size.height()*.85))))
         root=QVBoxLayout(self)
@@ -69,14 +69,14 @@ class HeroCardDialog(QDialog):
         self.card_page=QWidget()
         self.stack.addWidget(self.card_page)
         layout=QVBoxLayout(self.card_page)
-        self.status=plain(self.t("읽기 전용 · 원문 관측값","READ ONLY · raw observations"))
+        self.status=plain(self.shell.ui("status.read_only_raw_observations"))
         self.status.setObjectName("hero_card_status")
         layout.addWidget(self.status)
         toggles=QHBoxLayout()
-        self.name_toggle=QCheckBox(self.t("이름 강조","Name highlight"))
-        self.background_toggle=QCheckBox(self.t("배경","Background"))
-        self.image_toggle=QCheckBox(self.t("이미지","Image"))
-        self.path_toggle=QCheckBox(self.t("경로","Path"))
+        self.name_toggle=QCheckBox(self.shell.ui("label.name_highlight"))
+        self.background_toggle=QCheckBox(self.shell.ui("label.background"))
+        self.image_toggle=QCheckBox(self.shell.ui("label.image"))
+        self.path_toggle=QCheckBox(self.shell.ui("label.path"))
         for key,button in (("name",self.name_toggle),("background",self.background_toggle),
                            ("image",self.image_toggle),("path",self.path_toggle)):
             button.setObjectName("hero_toggle_"+key)
@@ -95,8 +95,8 @@ class HeroCardDialog(QDialog):
         content.addWidget(self.name)
         assets=item.images
         row=QHBoxLayout()
-        self.image=standing_label(assets.standing if assets else None,self.t("대체 이미지 · 렌더 차단","Placeholder · rendering blocked"))
-        self.background=header_label(assets.guild_header if assets else None,self.t("기본 배경","Default background"))
+        self.image=standing_label(assets.standing if assets else None,self.shell.ui("label.placeholder_rendering_blocked"))
+        self.background=header_label(assets.guild_header if assets else None,self.shell.ui("label.default_background"))
         self.image.setObjectName("hero_card_image")
         self.background.setObjectName("hero_card_background")
         row.addWidget(self.image)
@@ -106,22 +106,23 @@ class HeroCardDialog(QDialog):
         self.path=plain(c.info_ref.path+"\n"+str(c.info_ref.source_id)+"\nSHA-256: "+c.info_ref.fingerprint.digest)
         self.path.setObjectName("hero_card_path")
         content.addWidget(self.path)
-        identity=[c.info_ref.source.value,item.identity_status,f"Source revision: {c.source_revision}",
-                  f"Index revision: {context.index_revision}",f"Localization: {item.localization_status}"]
+        ui=self.shell.ui
+        identity=[c.info_ref.source.value,item.identity_status,ui("field.source_revision_value").format(c_source_revision=c.source_revision),
+                  ui("field.index_revision_value.4392014a").format(context_index_revision=context.index_revision),ui("label.localization_value").format(item_localization_status=item.localization_status)]
         if item.record_ref is not None:
-            identity.extend((f"DataID: {item.record_ref.data_id}",f"RecordID: {item.record_ref.record_id}",
-                f"Record revision: {item.record_ref.record_revision}",f"id_index: {item.id_index}"))
+            identity.extend((f"DataID: {item.record_ref.data_id}",ui("label.recordid_value").format(record_ref_record_id=item.record_ref.record_id),
+                ui("field.record_revision_value").format(record_ref_record_revision=item.record_ref.record_revision),ui("label.id_index_value").format(item_id_index=item.id_index)))
         if item.localized is not None:
-            identity.append(f"Language: {item.localized.language} / fallback: {item.localized.fallback_step}")
+            identity.append(ui("label.language_value_fallback_value").format(localized_language=item.localized.language,localized_fallback_step=item.localized.fallback_step))
         content.addWidget(plain(" | ".join(identity)))
         if assets is not None:
-            content.addWidget(plain(f"Standing: {assets.standing.status} · {assets.render_status} | Guild: {assets.guild_header.status} | Roster: {len(assets.roster)} (metadata / Dropdown only)"))
-        content.addWidget(plain(self.t("기본 능력치 8종 · 0단계 장비 원문","Base stats ×8 · rank-zero raw equipment fields")))
+            content.addWidget(plain(ui("label.standing_value_value_guild_value_roster_value_metadata_dropdown_only").format(standing_status=assets.standing.status,assets_render_status=assets.render_status,guild_header_status=assets.guild_header.status,assets_roster_count=len(assets.roster))))
+        content.addWidget(plain(self.shell.ui("label.base_stats_8_rank_zero_raw_equipment_fields")))
         self.stats={}
         self.resistances={}
         for labels,table,kind in ((BASE_STATS,self.stats,"stat"),(RESISTANCES,self.resistances,"resistance")):
             if kind=="resistance":
-                content.addWidget(plain(self.t("저항력 8종 · 4×2","Resistances ×8 · 4×2")))
+                content.addWidget(plain(self.shell.ui("label.resistances_8_4_2")))
             grid=QGridLayout()
             for i,label in enumerate(labels):
                 cell=QWidget()
@@ -132,11 +133,12 @@ class HeroCardDialog(QDialog):
                 if kind=="resistance":
                     icon=QLabel()
                     icon.setPixmap(self.style().standardIcon(QStyle.StandardPixmap.SP_FileDialogInfoView).pixmap(16,16))
-                    icon.setToolTip(self.t("게임 아이콘 미검증 · 대체 아이콘","Unverified game icon · placeholder"))
+                    icon.setToolTip(self.shell.ui("hint.unverified_game_icon_placeholder"))
                     heading.addWidget(icon)
-                heading.addWidget(plain(label),1)
+                stat_keys={"Max HP":"stat.max_hp","DMG":"stat.damage","Protection":"stat.protection","DODGE":"stat.dodge","SPD":"stat.speed","ACC":"stat.accuracy","CRIT":"stat.critical","Virtue Chance":"stat.virtue_chance"}
+                heading.addWidget(plain(ui(stat_keys[label] if kind=="stat" else "resistance."+label.lower())),1)
                 column.addLayout(heading)
-                value,reason=stat_display(item,label,self.t("미확인","Unknown"))
+                value,reason=stat_display(item,label,self.shell.ui("common.unknown"))
                 value_widget=plain(value)
                 value_widget.setObjectName(f"hero_{kind}_value_{i}")
                 value_widget.setToolTip(reason)
@@ -144,19 +146,19 @@ class HeroCardDialog(QDialog):
                 table[label]=value_widget
                 grid.addWidget(cell,i//4,i%4)
             content.addLayout(grid)
-        content.addWidget(plain(self.t("SPD·ACC·기상 확률은 실제 계산 미검증. 아이콘은 대체 표시.","Effective SPD, ACC and virtue chance unverified. Resistance icons are placeholders.")))
+        content.addWidget(plain(self.shell.ui("label.effective_spd_acc_and_virtue_chance_unverified_resistance_icons_are_pl")))
         content.addStretch()
         nav=QGridLayout()
         self.destinations={}
         for i,(key,ko,en) in enumerate(DESTINATIONS):
-            button=QPushButton(self.t(ko,en))
+            button=QPushButton(self.shell.ui("menu."+key))
             button.setObjectName(key)
             resolution=self.shell.state.service.resolve_record(item.record_ref,key) if item.record_ref else None
             # This slice implements no domain destination. Do not activate a
             # menu-only resolution or reinterpret common inspection as a domain route.
             reason=resolution.reason if resolution is not None and not resolution.supported else "record_destination_unavailable"
             button.setEnabled(False)
-            button.setToolTip(self.t("정적 읽기 전용 뷰어","Static read-only viewer") if resolution is not None and resolution.supported else self.t("미지원: ","Unavailable: ")+reason)
+            button.setToolTip(self.shell.ui("hint.static_read_only_viewer") if resolution is not None and resolution.supported else self.shell.ui("hint.unavailable")+reason)
             nav.addWidget(button,0,i)
             self.destinations[key]=button
             if key=='hero.viewer':
@@ -168,15 +170,15 @@ class HeroCardDialog(QDialog):
             elif key=='hero.skin':
                 button.clicked.connect(self.open_hero_skin)
         layout.addLayout(nav)
-        layout.addWidget(plain(self.t("영웅 뷰어·구성·도감·스킨 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현.","Static Hero Viewer / Build / Codex / Skins, common detail and isolated Workspace copy. Other destinations pending.")))
+        layout.addWidget(plain(ui("alpha.ui.hero_card_scope")))
         actions=QHBoxLayout()
-        self.pin=QPushButton(self.t("고정 해제","Unpin") if item.pinned else self.t("고정","Pin"))
+        self.pin=QPushButton(self.shell.ui("action.unpin") if item.pinned else self.shell.ui("action.pin"))
         self.favorite=QPushButton("★" if self.shell.is_favorite(panel.target(item)) else "☆")
-        self.inspect=QPushButton(self.t("공통 상세 조회","Common detail"))
+        self.inspect=QPushButton(self.shell.ui("label.common_detail"))
         self.inspect.setObjectName("hero_common_detail")
-        self.copy=QPushButton(self.t("Workspace 복사","Workspace copy"))
+        self.copy=QPushButton(self.shell.ui("action.workspace_copy"))
         self.copy.setObjectName("hero_copy_open")
-        self.close_card=QPushButton(self.t("목록으로","Return to list"))
+        self.close_card=QPushButton(self.shell.ui("action.return_to_list"))
         for button in (self.pin,self.favorite,self.inspect,self.copy,self.close_card):
             actions.addWidget(button)
         layout.addLayout(actions)
@@ -215,7 +217,7 @@ class HeroCardDialog(QDialog):
         if self.item.record_ref is not None:
             self.request_detail(self.item.record_ref,self.context.index_revision,initial=True)
         else:
-            self.status.setText(self.t("미확인 클래스 후보 · 정확한 레코드 조회 불가","Unbound class candidate · exact record unavailable"))
+            self.status.setText(self.shell.ui("status.unbound_class_candidate_exact_record_unavailable"))
 
     def update_actions(self,*_):
         ready=self.initial_result is not None and not self.invalid and self.bridge.accepting
@@ -241,7 +243,7 @@ class HeroCardDialog(QDialog):
     def invalidate_snapshot(self,reason):
         self.invalid=True
         self.initial_result=None
-        self.status.setText(self.t("이전 카드 · 다시 조회 필요: ","Historical card · refresh required: ")+reason)
+        self.status.setText(self.shell.ui("status.historical_card_refresh_required")+reason)
         if self.stack.currentWidget() is self.inspector:
             self.inspector.fail(reason)
         self.update_actions()
@@ -258,7 +260,7 @@ class HeroCardDialog(QDialog):
                 self.invalidate_snapshot("viewer.request_rejected")
             return False
         if initial:
-            self.status.setText(self.t("정확한 RecordRef 조회 중","Checking exact RecordRef"))
+            self.status.setText(self.shell.ui("status.checking_exact_recordref"))
         else:
             self.inspector.loading(ref)
         self.update_actions()
@@ -279,7 +281,7 @@ class HeroCardDialog(QDialog):
             return
         if initial:
             self.initial_result=result
-            self.status.setText(self.t("읽기 전용 · 정확한 레코드 확인 · 부분 검증","READ ONLY · exact record checked · partial verification"))
+            self.status.setText(self.shell.ui("status.read_only_exact_record_checked_partial_verification"))
         else:
             self.inspector.present(result)
         self.update_actions()

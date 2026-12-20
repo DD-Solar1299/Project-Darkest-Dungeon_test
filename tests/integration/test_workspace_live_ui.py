@@ -88,7 +88,7 @@ def test_appshell_live_workspace_navigation_and_dirty_close(monkeypatch):
         assert page.view.state.dirty and page.view.value=="changed"
         page.buttons[Op.VALIDATE].click()
         drain()
-        assert "SAVE_BLOCK" in page.panel.details.toPlainText()
+        assert shell.ui("label.save_block") in page.panel.details.toPlainText()
         assert not page.panel.save_button.isEnabled() and not page.panel.export_button.isEnabled()
         assert not page.panel.restore_button.isEnabled()
         monkeypatch.setattr(module,"confirm",lambda *_:False)

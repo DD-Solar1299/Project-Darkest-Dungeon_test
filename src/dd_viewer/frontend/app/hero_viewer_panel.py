@@ -1,4 +1,7 @@
 """P02 static hero viewer; backend projections only, no parsing or file access."""
+from dd_viewer.frontend.ui_language import relabel_choice
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
+from dd_viewer.frontend.components.primitives import add_exact_picker_rows
 from PySide6.QtCore import Qt,QSize
 from PySide6.QtGui import QIcon,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,
@@ -12,7 +15,55 @@ from dd_viewer.shared.models.viewer import RawPreview,ViewerDetail
 from dd_viewer.shared.contracts.workspace_copy import CopyOperation
 from dd_viewer.frontend.app.hero_image_preview import standing_label,preview
 from dd_viewer.frontend.app.hero_mechanic_text import mechanic_lines
-from dd_viewer.frontend.app.viewer_preview import declaration_text
+from dd_viewer.frontend.app.viewer_preview import declaration_preview_text
+from dd_viewer.shared.models.related import RelationDirection
+
+
+def hero_declaration_lines(detail,index_revision,ui,*,stale=False):
+    """Render supplied class declarations, never infer a missing edge or game rule."""
+    lines=[ui("alpha.declaration.observed_only"),ui("alpha.declaration.unverified")]
+    fields=(("crit.effects","effect"),("deaths_door.buffs","buff"),
+        ("deaths_door.recovery_buffs","buff"),("deaths_door.recovery_heart_attack_buffs","buff"))
+    record=detail.record
+    declarations=record.parsed_data.get("declared_references")
+    if stale or record.metadata.get("stale") or not isinstance(declarations,tuple):
+        return lines+[ui("display.state.unknown")]
+    page=detail.related
+    edges={}
+    if page.index_revision==index_revision:
+        for item in page.items:
+            e=item.edge
+            if (item.direction is RelationDirection.OUTGOING and e.from_ref==record.ref
+                and e.index_revision==index_revision and e.evidence.file_ref in record.related_files):
+                key=(e.target_type,e.target_data_id,e.evidence.span,str(e.evidence.raw_value))
+                edges.setdefault(key,[]).append(e)
+    remaining=100
+    for name,target_type in fields:
+        candidates=[d for d in declarations if isinstance(d,tuple) and len(d)==3 and d[0]==name]
+        if len(candidates)!=1:
+            lines.append(f"{name}: UNKNOWN")
+            continue
+        _,status,tokens=candidates[0]
+        if status not in ("MISSING","EMPTY","DECLARED") or not isinstance(tokens,tuple) or (status=="DECLARED")!=bool(tokens):
+            lines.append(f"{name}: UNKNOWN")
+            continue
+        lines.append(f"{name}: {status}")
+        for token in tokens:
+            if remaining<=0:
+                lines.append("TRUNCATED")
+                break
+            remaining-=1
+            if not isinstance(token,tuple) or len(token)!=3 or not all(isinstance(v,str) for v in token):
+                lines.append("  UNKNOWN")
+                continue
+            raw,value,span=token
+            matches=edges.get((target_type,value,span,raw),())
+            resolution=matches[0].resolution.value if len(matches)==1 else "UNKNOWN"
+            lines.append(f"  {target_type}: {value} | {resolution} | {span} | {raw}")
+    if page.next_cursor is not None or page.index_revision!=index_revision:
+        lines.append(ui("display.state.partial"))
+    return lines
+
 
 class HeroViewerPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -35,10 +86,13 @@ class HeroViewerPanel(QWidget):
         self.skin_selection={}
         self.copy_dialog=None
         self.expected_file=None
+        self.file_preview_data=None
+        self.file_preview_key=None
+        self.effect_dialog=None
+        self.effect_detail_data=None
         self.expected_related=None
         self.expected_build=None
         layout=QVBoxLayout(self)
-        row=QHBoxLayout()
         self.search=QLineEdit()
         self.search.setMaxLength(256)
         self.source=QComboBox()
@@ -48,19 +102,20 @@ class HeroViewerPanel(QWidget):
         self.load=QPushButton()
         self.next=QPushButton()
         self.select=QPushButton()
-        for widget in (self.search,self.source,self.load,self.next,self.choices,self.select):
-            row.addWidget(widget)
-        layout.addLayout(row)
+        add_exact_picker_rows(layout,self.search,self.source,self.load,self.next,self.choices,self.select)
         self.note=QLabel()
         self.note.setTextFormat(Qt.TextFormat.PlainText)
         self.note.setWordWrap(True)
         layout.addWidget(self.note)
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
         self.preview_row=QHBoxLayout()
-        self.preview_row.addWidget(QLabel("Static preview / BLOCKED_A03"))
+        self.static_preview_label=QLabel()
+        self.preview_row.addWidget(self.static_preview_label)
         self.skin=QComboBox()
         self.skin.setIconSize(QSize(40,40))
         self.roster=QLabel()
-        self.roster.setToolTip('Roster portrait only')
+        self.roster.setToolTip(self.shell.ui("hint.roster_portrait_only"))
         self.preview_row.addWidget(self.roster)
         self.preview_row.addWidget(self.skin)
         self.extended=QPushButton()
@@ -85,7 +140,7 @@ class HeroViewerPanel(QWidget):
         self.file_preview=QPlainTextEdit()
         self.file_preview.setReadOnly(True)
         related_layout.addWidget(self.file_preview)
-        self.tabs.addTab(related_page,"Related")
+        self.tabs.addTab(related_page,self.shell.ui("tab.related"))
         self.build_pane=QPlainTextEdit()
         self.build_pane.setReadOnly(True)
         self.tabs.insertTab(1,self.build_pane,"Build preview")
@@ -118,6 +173,7 @@ class HeroViewerPanel(QWidget):
             self.rank_labels[key]=cells
         self.range_note=QLabel()
         self.range_note.setTextFormat(Qt.TextFormat.PlainText)
+        self.range_note.setWordWrap(True)
         ranks.addWidget(self.range_note,1)
         layout.addLayout(ranks)
         controls=QHBoxLayout()
@@ -164,6 +220,22 @@ class HeroViewerPanel(QWidget):
     def language(self):
         return self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
     def translate(self):
+        ui=self.shell.ui
+        for widget,key in ((self.static_preview_label,"label.static_preview_blocked_a03"),(self.hover,"label.hover_description"),(self.description,"label.description"),(self.pin_description,"label.pin_description"),(self.effect_detail,"alpha.ui.open_effect_buff")):
+            widget.setText(ui(key))
+        relabel_choice(self.files,None,self.shell.ui("field.select_exact_context_file"))
+        relabel_choice(self.skin,None,self.shell.ui("field.skin_unknown"))
+        relabel_choice(self.skill,None,self.shell.ui("field.select_skill"))
+        relabel_choice(self.action,None,self.shell.ui("field.select_art_action_field"))
+        relabel_choice(self.level,None,self.shell.ui("field.select_level"))
+        self.tabs.setTabText(0,self.shell.ui("label.basic"))
+        self.tabs.setTabText(1,self.shell.ui("tab.build_preview"))
+        self.tabs.setTabText(2,self.shell.ui("tab.special_mechanisms"))
+        self.tabs.setTabText(3,self.shell.ui("label.source"))
+        self.tabs.setTabText(4,self.shell.ui("label.raw"))
+        self.tabs.setTabText(5,self.shell.ui("label.localization"))
+        self.tabs.setTabText(6,self.shell.ui("label.user_changes"))
+        self.tabs.setTabText(7,self.shell.ui("tab.related"))
         if self.loaded_language is not None and self.loaded_language!=self.language():
             self.stale=True
             self.picker_stale=True
@@ -171,16 +243,26 @@ class HeroViewerPanel(QWidget):
         old=self.source.currentData()
         self.source.blockSignals(True)
         self.source.clear()
-        self.source.addItem(self.t("전체 출처","All sources"),None)
+        self.source.addItem(self.shell.ui("field.all_sources"),None)
         for s in SOURCE_TYPES:self.source.addItem(s.value,s.value)
         self.source.setCurrentIndex(max(0,self.source.findData(old)))
         self.source.blockSignals(False)
-        self.search.setPlaceholderText(self.t("영웅 이름 / ID","Hero name / ID"))
-        self.load.setText(self.t("목록 조회","Load heroes"))
-        self.next.setText(self.t("다음","Next"))
-        self.select.setText(self.t("선택 조회","Open selected"))
-        self.extended.setText(self.t("확장 모드 (미지원)","Extended mode (pending)"))
-        self.update_buttons()
+        self.search.setPlaceholderText(self.shell.ui("hint.hero_name_or_id"))
+        self.load.setText(self.shell.ui("action.load_heroes"))
+        self.next.setText(self.shell.ui("action.next"))
+        self.select.setText(self.shell.ui("action.open_selected"))
+        self.extended.setText(self.shell.ui("label.extended_mode_pending"))
+        self.open_file.setText(self.shell.ui("action.read_committed_file"))
+        self.import_file.setText(self.shell.ui("action.import_selected_workspace"))
+        self.render_skill()
+        if self.snapshot is not None:
+            self.render_context_reports(self.snapshot)
+            build=self.snapshot.build_snapshot
+            report=build.mechanics if build is not None else self.snapshot.mechanics
+            self.mechanic_pane.setPlainText("\n".join(mechanic_lines(report,self.shell.ui)))
+            if build is not None:self.present_build(build,activate=False)
+        self.render_file_preview()
+        self.render_effect_dialog()
 
     def show_route(self,route):
         self.active=route=="hero.viewer"
@@ -206,6 +288,9 @@ class HeroViewerPanel(QWidget):
     def clear_snapshot(self):
         self.snapshot=None
         self.expected_build=None
+        self.file_preview_data=None
+        self.file_preview_key=None
+        if self.effect_dialog is not None:self.effect_dialog.close()
         self.build_pane.clear()
         self.mechanic_pane.clear()
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_pane),False)
@@ -227,6 +312,7 @@ class HeroViewerPanel(QWidget):
             self.image=None
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         ready=self.active and self.task_id is None and self.bridge.accepting
         self.load.setEnabled(ready)
         self.next.setEnabled(ready and not self.picker_stale and self.page is not None and self.page.next_cursor is not None)
@@ -242,15 +328,15 @@ class HeroViewerPanel(QWidget):
         self.description.setEnabled(current)
         if self.copy_dialog is not None:self.copy_dialog.copy_panel.render()
         self.pin_description.setEnabled(self.description.isEnabled())
-        self.note.setText(self.t("읽기 전용 · 기본 정적 뷰어 · Spine/전투 계산 미지원","READ ONLY · basic static viewer · Spine/combat calculation unavailable")
-            +(" | "+self.message if self.message else ""))
+        present_status_badge(self.note,self.shell.ui("label.read_only_basic_static_viewer_spine_combat_calculation_unavailable")
+            +(" | "+(self.shell.ui(self.message[0]).format(**self.message[1]) if isinstance(self.message,tuple) else self.shell.ui(self.message)) if self.message else ""),state=DataState.LOADING if self.task_id is not None else DataState.STALE if self.stale and self.snapshot is not None else None)
 
     def submit(self,command,op):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
         try:
             self.task_id=self.bridge.submit(command).operation_id
         except (ValueError,TypeError):
-            self.message="request rejected"
+            self.message="status.request_rejected"
             self.update_buttons()
             return
         self.operation=op
@@ -293,15 +379,20 @@ class HeroViewerPanel(QWidget):
         self.loaded_language=self.requested_language
         if op in ("file","effect","copy"):
             if op=="file" and isinstance(result.data,RawPreview) and result.data.file_ref==self.expected_file and result.revision is not None and result.revision.index_revision==self.expected[1]:
-                raw=result.data
-                self.file_preview.setPlainText(f"{raw.file_ref.path} | committed snapshot | {raw.byte_count} bytes | {raw.parse_status}"+(" | TRUNCATED" if raw.truncated else "")+"\n"+(raw.text if raw.text is not None else "Text unavailable; metadata only"))
+                self.file_preview_data=result.data
+                self.file_preview_key=None
+                self.render_file_preview()
             elif op=="effect" and isinstance(result.data,ViewerDetail) and result.data.record.ref==self.expected_related and result.revision is not None and result.revision.index_revision==self.expected[1] and not result.data.record.metadata["stale"]:
                 dialog=QDialog(self)
-                dialog.setWindowTitle("Effect / Buff · read-only")
+                dialog.setWindowTitle(self.shell.ui("alpha.viewer.effect_buff_read_only"))
                 layout=QVBoxLayout(dialog)
                 raw=QPlainTextEdit()
                 raw.setReadOnly(True)
-                raw.setPlainText(declaration_text(result.data)+"\n\nOriginal file preview (bounded)\n"+"\n".join(f"{x.file_ref.path} | {'TRUNCATED' if x.truncated else 'FULL'}\n{x.text if x.text is not None else 'UNAVAILABLE'}" for x in result.data.raw_files))
+                self.effect_dialog=dialog
+                self.effect_detail_data=result.data
+                dialog.detail_text=raw
+                dialog.finished.connect(lambda _,d=dialog:self.clear_effect_dialog(d))
+                self.render_effect_dialog()
                 layout.addWidget(raw)
                 dialog.resize(700,480)
                 dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose,True)
@@ -312,8 +403,11 @@ class HeroViewerPanel(QWidget):
                 if operation in (CopyOperation.APPLY,CopyOperation.CANCEL) and self.shell.workspace_page is not None:
                     self.shell.workspace_page.copy_panel.adopt_hero_copy(result)
             else:
-                self.message=result.errors[0].message_key if result.errors else "selection unavailable"
-                if op=="file":self.file_preview.setPlainText(self.message)
+                self.message=result.errors[0].message_key if result.errors else "status.selection_unavailable"
+                if op=="file":
+                    self.file_preview_data=None
+                    self.file_preview_key=self.message
+                    self.render_file_preview()
                 if result.status is ResultStatus.ERROR:
                     self.stale=True
                     self.picker_stale=True
@@ -323,7 +417,7 @@ class HeroViewerPanel(QWidget):
             if op=="list" and isinstance(result.data,Page) and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
                 self.page=result.data
                 self.choices.clear()
-                self.choices.addItem(self.t("영웅 선택","Select hero"),None)
+                self.choices.addItem(self.shell.ui("action.select_hero"),None)
                 for item in self.page.items:
                     if item.record_ref is not None and not item.candidate.stale:
                         ref=item.record_ref
@@ -332,21 +426,53 @@ class HeroViewerPanel(QWidget):
                         self.choices.addItem(self.roster_icon(asset),f"{item.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}",ref)
                 self.shown_conditions=self.requested_conditions
                 self.picker_stale=self.shown_conditions!=self.conditions()
-                self.message=f"Candidates: {len(self.page.items)} / {self.page.total if self.page.total is not None else '?'}"
+                self.message=("label.candidates_value_value",{"page_items_count":len(self.page.items),"page_total":self.page.total if self.page.total is not None else "?"})
             elif op=="detail" and isinstance(result.data,StaticHeroViewer) and result.revision is not None and (result.data.detail.record.ref,result.revision.index_revision)==self.expected and result.data.build_snapshot==self.expected_build:
                 self.snapshot=result.data
                 self.stale=False
-                self.message="PARTIAL / exact source snapshot"
+                self.message="field.partial_exact_source_snapshot"
                 self.present()
             else:
-                self.message="unexpected response"
+                self.message="label.unexpected_response"
         else:
             self.message=result.errors[0].message_key if result.errors else result.status.value
         self.update_buttons()
 
     @staticmethod
-    def fields(node):
-        return f"{node.name} @ line {node.line}\n"+"\n".join(f"  .{f.name} {' '.join(t.raw for t in f.values)} [line {f.line}]" for f in node.fields)
+    def fields(node,ui=None):
+        from dd_viewer.frontend.ui_language import ui_text
+        ui=ui or (lambda key:ui_text("en",key))
+        return ui("label.value_line_value").format(node_name=node.name,node_line=node.line)+"\n".join(ui("label.value_value_line_value.e92e209d").format(f_name=f.name,value_1=' '.join(t.raw for t in f.values),f_line=f.line) for f in node.fields)
+
+    def render_file_preview(self):
+        raw=self.file_preview_data
+        if raw is not None:
+            ui=self.shell.ui
+            self.file_preview.setPlainText(ui("status.value_committed_snapshot_value_bytes_value").format(file_ref_path=raw.file_ref.path,raw_byte_count=raw.byte_count,raw_parse_status=raw.parse_status)+(" | TRUNCATED" if raw.truncated else "")+"\n"+(raw.text if raw.text is not None else ui("status.text_unavailable_metadata_only")))
+        elif self.file_preview_key is not None:
+            self.file_preview.setPlainText(self.shell.ui(self.file_preview_key))
+
+    def render_effect_dialog(self):
+        if self.effect_dialog is not None and self.effect_detail_data is not None:
+            self.effect_dialog.setWindowTitle(self.shell.ui("alpha.viewer.effect_buff_read_only"))
+            self.effect_dialog.detail_text.setPlainText(declaration_preview_text(self.effect_detail_data,self.shell.ui))
+
+    def clear_effect_dialog(self,dialog):
+        if self.effect_dialog is dialog:
+            self.effect_dialog=None
+            self.effect_detail_data=None
+
+    def render_context_reports(self,v):
+        ui=self.shell.ui
+        ref=v.detail.record.ref
+        loc=v.detail.localization
+        self.panes["Source"].setPlainText(ui("label.value_value_value_record_revision_value_index_revision_value").format(source_value=ref.source.value,ref_source_id=ref.source_id,ref_record_id=ref.record_id,ref_record_revision=ref.record_revision,value_1=self.expected[1]))
+        raws=(*v.detail.raw_files,*((v.art_raw,) if v.art_raw else ()))
+        self.panes["Raw"].setPlainText("\n\n".join(ui("status.value_value_value_bytes").format(file_ref_path=raw.file_ref.path,raw_parse_status=raw.parse_status,raw_byte_count=raw.byte_count)+(' | TRUNCATED' if raw.truncated else '')+f"\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in raws))
+        self.panes["Localization"].setPlainText(ui("status.value_value_fallback_value").format(status_value=loc.status.value,loc_language=loc.language,loc_fallback_step=loc.fallback_step)+"\n"+"\n".join(e.text for e in loc.entries))
+        self.panes["User Changes"].setPlainText(self.shell.ui("label.original_read_only_workspace_overlay_unavailable"))
+        self.panes["Related"].setPlainText(ui("label.same_context_inventory_not_dependency_closure")+"\n"+("TRUNCATED\n" if not v.inventory_complete else "")+"\n".join(
+            f"{f.file_type.value} | {f.read_status.value} | {f.path} | {f.fingerprint.digest if f.fingerprint else '?'}" for f in v.context_files)+"\n\n"+"\n".join(hero_declaration_lines(v.detail,self.expected[1],ui,stale=self.stale)))
 
     def present(self):
         v=self.snapshot
@@ -357,19 +483,13 @@ class HeroViewerPanel(QWidget):
         stats=record.parsed_data.get("stat_fields",())
         self.panes["Basic"].setPlainText(name+"\n"+ref.data_id+"\n"+v.art_status+"\n"+"\n".join(
             f"{label}: {' / '.join(values) or '—'} [{field}; {unit}; {status}]" for label,field,values,unit,status in stats))
-        self.panes["Source"].setPlainText(f"{ref.source.value}\n{ref.source_id}\n{ref.record_id}\nRecord revision: {ref.record_revision}\nIndex revision: {self.expected[1]}")
-        raws=(*v.detail.raw_files,*((v.art_raw,) if v.art_raw else ()))
-        self.panes["Raw"].setPlainText("\n\n".join(f"{raw.file_ref.path} | {raw.parse_status} | {raw.byte_count} bytes"+(' | TRUNCATED' if raw.truncated else '')+f"\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in raws))
-        self.panes["Localization"].setPlainText(f"{loc.status.value} | {loc.language} | fallback {loc.fallback_step}\n"+"\n".join(e.text for e in loc.entries))
-        self.panes["User Changes"].setPlainText(self.t("원본 조회 전용 · Workspace 변경값 연동 미지원","Original read only · Workspace overlay unavailable"))
-        self.panes["Related"].setPlainText("Same-context inventory (not dependency closure)\n"+("TRUNCATED\n" if not v.inventory_complete else "")+"\n".join(
-            f"{f.file_type.value} | {f.read_status.value} | {f.path} | {f.fingerprint.digest if f.fingerprint else '?'}" for f in v.context_files))
-        self.files.addItem("Select exact context file",None)
+        self.render_context_reports(v)
+        self.files.addItem(self.shell.ui("field.select_exact_context_file"),None)
         for file in v.context_files:self.files.addItem(file.path,file)
         self.image=standing_label(v.images.standing if v.images else None,"BLOCKED_A03")
         self.preview_row.insertWidget(0,self.image)
         self.skin.blockSignals(True)
-        self.skin.addItem("Skin / unknown",None)
+        self.skin.addItem(self.shell.ui("field.skin_unknown"),None)
         if v.images:
             for image in v.images.roster:
                 skin_id=ref.data_id+"_"+image.palette
@@ -379,12 +499,12 @@ class HeroViewerPanel(QWidget):
             self.skin.setCurrentIndex(chosen if chosen>=0 else max(0,self.skin.findData(v.images.default_skin_id)))
         self.skin.blockSignals(False)
         self.skin_changed(remember=False)
-        self.skill.addItem("Select skill",None)
-        self.action.addItem("Select art action field",None)
+        self.skill.addItem(self.shell.ui("field.select_skill"),None)
+        self.action.addItem(self.shell.ui("field.select_art_action_field"),None)
         build=v.build_snapshot
         selected=set(build.selection.skill_refs) if build is not None else None
         mechanics=build.mechanics if build is not None else v.mechanics
-        self.mechanic_pane.setPlainText('\n'.join(mechanic_lines(mechanics)))
+        self.mechanic_pane.setPlainText('\n'.join(mechanic_lines(mechanics,self.shell.ui)))
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_pane),mechanics is None or mechanics.discovery_status!='NOT_OBSERVED_IN_SUPPORTED_FIELDS')
         if build is not None:self.present_build(build)
         for skill in v.skills:
@@ -397,32 +517,35 @@ class HeroViewerPanel(QWidget):
         if v.projection is not None:
             # Equipment nodes are available as raw observations, not computed ranks.
             eq=[self.fields(n) for n in v.projection.info_nodes if n.name in ("weapon","armour")]
-            self.panes["Basic"].appendPlainText("\n\nEquipment raw fields:\n"+"\n".join(eq))
+            self.panes["Basic"].appendPlainText(self.shell.ui("label.equipment_raw_fields")+"\n".join(eq))
         if build is not None and self.skill.count()>1:self.skill.setCurrentIndex(1)
         self.skill_changed()
 
-    def present_build(self,build):
-        lines=[f"Virtual Build | {build.hero_ref.data_id} | index {build.index_revision} | input generation {build.selection.generation}",
-            f"Mode {build.mode} | direct mode {build.selection.direct_mode} | Resolve {build.selection.resolve_level}",
-            "Final calculation UNKNOWN; execution BLOCKED; no writeback"]
+    def present_build(self,build,activate=True):
+        ui=self.shell.ui
+        lines=[ui("field.virtual_build_value_index_value_input_generation_value").format(hero_ref_data_id=build.hero_ref.data_id,build_index_revision=build.index_revision,selection_generation=build.selection.generation),
+            ui("label.mode_value_direct_mode_value_resolve_value").format(build_mode=build.mode,selection_direct_mode=build.selection.direct_mode,selection_resolve_level=build.selection.resolve_level),
+            ui("status.final_calculation_unknown_execution_blocked_no_writeback")]
         for stat in build.stats:
-            lines.append(f"{stat.name}: normal UNKNOWN | direct {' / '.join(stat.direct_values) if stat.direct_values is not None else 'NOT_ENTERED'}")
+            lines.append(ui("status.value_normal_unknown_direct_value").format(stat_name=stat.name,value_1=" / ".join(stat.direct_values) if stat.direct_values is not None else "NOT_ENTERED"))
         for skill in build.skills:
             for level in skill.levels:
                 if level.record_ref is None or level.record_ref not in build.selection.skill_refs:continue
-                lines.append(f"{skill.data_id} | level {level.level} | {level.record_ref.record_id}")
-                for key,obs in (("Launch",level.launch),("Target",level.target)):
-                    lines.append(f"  {key}: {obs.ranks} | {obs.faction} | {obs.selection} | {obs.status}")
+                lines.append(ui("field.value_level_value_value").format(skill_data_id=skill.data_id,level_level=level.level,record_ref_record_id=level.record_ref.record_id))
+                for key,obs in (("label.launch",level.launch),("label.target",level.target)):
+                    lines.append(f"  {ui(key)}: {obs.ranks} | {obs.faction} | {obs.selection} | {obs.status}")
         for ref in (build.selection.weapon,build.selection.armour,*build.selection.modifiers):
             if ref is not None:lines.append(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}")
-        lines.append("Active effects: "+build.active_effects_status)
-        if build.mechanics is not None:lines.extend(("",*mechanic_lines(build.mechanics)))
+        lines.append(ui("label.active_effects")+build.active_effects_status)
+        if build.mechanics is not None:lines.extend(("",*mechanic_lines(build.mechanics,self.shell.ui)))
         self.build_pane.setPlainText('\n'.join(lines))
         index=self.tabs.indexOf(self.build_pane)
         self.tabs.setTabEnabled(index,True)
-        self.tabs.setCurrentIndex(index)
+        if activate:self.tabs.setCurrentIndex(index)
 
     def file_changed(self,*_):
+        self.file_preview_data=None
+        self.file_preview_key=None
         self.file_preview.clear()
         self.update_buttons()
 
@@ -480,7 +603,7 @@ class HeroViewerPanel(QWidget):
         asset=next((x for x in images.roster if ref.data_id+"_"+x.palette==key),None) if images else None
         pix=preview(asset,85,85)
         self.roster.setPixmap(pix if pix is not None else self.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon).pixmap(48,48))
-        self.roster.setToolTip(f"Roster only | {key or 'UNKNOWN'} | {asset.status if asset else 'UNKNOWN'} | default {images.default_skin_id if images else None}")
+        self.roster.setToolTip(self.shell.ui("hint.roster_only_value_value_default_value").format(value_1=key or "UNKNOWN",asset_status=asset.status if asset else "UNKNOWN",images_default_skin_id=images.default_skin_id if images else None))
         # Never change skill or action when the portrait changes.
 
     def toggle_description(self):
@@ -501,10 +624,10 @@ class HeroViewerPanel(QWidget):
         self.level.blockSignals(True)
         self.level.clear()
         if skill is not None:
-            self.level.addItem("Select level",None)
+            self.level.addItem(self.shell.ui("field.select_level"),None)
             for value in skill.levels:
                 if self.snapshot is not None and self.snapshot.build_snapshot is not None and value.record_ref not in self.snapshot.build_snapshot.selection.skill_refs:continue
-                self.level.addItem(f"{value.level if value.level is not None else '—'} | {value.level_status} | line {value.node.line}",value)
+                self.level.addItem(self.shell.ui("status.value_value_line_value").format(value_level=value.level if value.level is not None else "—",value_level_status=value.level_status,node_line=value.node.line),value)
             if self.level.count()>1:self.level.setCurrentIndex(1)
         self.level.blockSignals(False)
         self.level_changed()
@@ -521,10 +644,12 @@ class HeroViewerPanel(QWidget):
             for i,label in enumerate(self.rank_labels[key],1):
                 known=obs is not None and value.level_status=="RAW_OBSERVED" and obs.status=="DOCUMENTED_STATIC"
                 active=known and i in obs.ranks
-                label.setText(str(i) if known else "?")
+                label.setText(f"{i} ✓" if active else f"{i} —" if known else f"{i} ?")
                 label.setStyleSheet("font-weight:bold; border:2px solid palette(highlight);" if active else "border:1px solid palette(mid);")
-                label.setToolTip(obs.status if obs else "UNKNOWN")
-        self.range_note.setText(f"{value.target.faction} / {value.target.selection} · static only" if value and value.level_status=="RAW_OBSERVED" else "UNKNOWN")
+                detail=f"{self.shell.ui('label.launch' if key=='Launch' else 'label.target')} {label.text()} | "+(obs.status if obs else "UNKNOWN")
+                label.setToolTip(detail)
+                label.setAccessibleName(detail)
+        self.range_note.setText(self.shell.ui("status.value_value_static_only").format(target_faction=value.target.faction,target_selection=value.target.selection) if value and value.level_status=="RAW_OBSERVED" else "UNKNOWN")
 
     def render_skill(self,*_):
         skill=self.skill.currentData()
@@ -534,45 +659,45 @@ class HeroViewerPanel(QWidget):
         prior=self.effects.currentData()
         self.effects.blockSignals(True)
         self.effects.clear()
-        self.effects.addItem("Effect / Buff references",None)
+        self.effects.addItem(self.shell.ui("alpha.viewer.effect_buff_references"),None)
         if value is not None:
             for related in value.effects:
                 edge=related.edge
-                self.effects.addItem(f"Effect: {edge.target_data_id} | {edge.resolution.value}",related.other_ref)
+                self.effects.addItem(self.shell.ui("alpha.viewer.effect_ref").format(data_id=edge.target_data_id,resolution=edge.resolution.value),related.other_ref)
             for path in value.effect_buffs:
                 for buff in path.buffs:
                     edge=buff.edge
-                    self.effects.addItem(f"Buff: {edge.target_data_id} | {edge.resolution.value}",buff.other_ref)
+                    self.effects.addItem(self.shell.ui("alpha.viewer.buff_ref").format(data_id=edge.target_data_id,resolution=edge.resolution.value),buff.other_ref)
         pos=self.effects.findData(prior)
         self.effects.setCurrentIndex(max(0,pos))
         self.effects.blockSignals(False)
-        lines=["Static documented syntax only; no combat availability or calculated effect."]
+        lines=[self.shell.ui("label.static_documented_syntax_only_no_combat_availability_or_calculated_eff")]
         if skill is not None:
             lines.append(f"{skill.kind}: {skill.data_id} | {skill.status}")
             loc=skill.localized_name
             if loc is not None:
-                lines.append(f"Name XML candidate: {skill.localization_key} | {loc.status.value} | {loc.language} | fallback {loc.fallback_step}")
+                lines.append(self.shell.ui("label.name_xml_candidate_value_value_value_fallback_value").format(skill_localization_key=skill.localization_key,status_value=loc.status.value,loc_language=loc.language,loc_fallback_step=loc.fallback_step))
                 lines.extend(e.text for e in loc.entries)
             if value is not None:
-                lines.append(f"{value.info_ref.path} | level {value.level} | {value.level_status}")
-                lines.append(self.fields(value.node))
-                lines.append(f"Skill RecordRef: {value.record_ref.record_id if value.record_ref else 'UNBOUND'} | {value.binding_status}")
-                lines.append(f"Effects coverage: {'complete direct claims' if value.effects_complete else 'UNKNOWN/PARTIAL'}")
+                lines.append(self.shell.ui("field.value_level_value_value.e0a8b946").format(info_ref_path=value.info_ref.path,value_level=value.level,value_level_status=value.level_status))
+                lines.append(self.fields(value.node,self.shell.ui))
+                lines.append(self.shell.ui("label.skill_recordref_value_value").format(record_ref_record_id=value.record_ref.record_id if value.record_ref else 'UNBOUND',value_binding_status=value.binding_status))
+                lines.append(self.shell.ui("status.effects_coverage_value").format(value_1=self.shell.ui('alpha.viewer.complete_direct_claims') if value.effects_complete else 'UNKNOWN/PARTIAL'))
                 for related in value.effects:
                     edge=related.edge
-                    lines.append(f"Effect {edge.target_data_id}: {edge.resolution.value} | {edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}")
+                    lines.append(self.shell.ui("label.effect_value_value_value_value").format(edge_target_data_id=edge.target_data_id,resolution_value=edge.resolution.value,evidence_span=edge.evidence.span,target_ref_record_id=edge.target_ref.record_id if edge.target_ref else '—'))
                 for path in value.effect_buffs:
-                    lines.append(f"Effect → Buff: {path.effect.edge.target_data_id} | {path.coverage}")
+                    lines.append(self.shell.ui("alpha.viewer.effect_buff_path").format(data_id=path.effect.edge.target_data_id,coverage=path.coverage))
                     for buff in path.buffs:
                         edge=buff.edge
-                        lines.append(f"  Buff {edge.target_data_id}: {edge.resolution.value} | {edge.evidence.file_ref.path}:{edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}")
-                for key,obs in (("Launch",value.launch),("Target",value.target)):
-                    lines.append(f"{key}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection} | {obs.rule}")
-            if skill.action is None:lines.append("Action/FX link unavailable or ambiguous")
+                        lines.append("  "+self.shell.ui("alpha.viewer.buff_ref").format(data_id=edge.target_data_id,resolution=edge.resolution.value)+f" | {edge.evidence.file_ref.path}:{edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}")
+                for key,obs in (("label.launch",value.launch),("label.target",value.target)):
+                    lines.append(f"{self.shell.ui(key)}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection} | {obs.rule}")
+            if skill.action is None:lines.append(self.shell.ui("status.action_fx_link_unavailable_or_ambiguous"))
         if action is not None:
-            lines.append(f"Selected art action: {action.animation} | {action.art_ref.path} | not verified playback")
-            lines.append(self.fields(action.node))
-        lines.append("Skill description translation / engine effect semantics / domain routes unverified.")
+            lines.append(self.shell.ui("label.selected_art_action_value_value_not_verified_playback").format(action_animation=action.animation,art_ref_path=action.art_ref.path))
+            lines.append(self.fields(action.node,self.shell.ui))
+        lines.append(self.shell.ui("status.skill_description_translation_engine_effect_semantics_domain_routes_un"))
         text="\n\n".join(lines)
         self.skill_text.setPlainText(text)
         # Escape markup from data before displaying Qt's potentially rich tooltip.

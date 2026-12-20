@@ -85,23 +85,25 @@ class DiagnosticsPanel(QWidget):
 
     def message(self,key):
         if key.startswith("task.") and key[5:].upper() in STATE_LABELS:
-            return self.t(*STATE_LABELS[key[5:].upper()])
-        return self.t(*KEY_LABELS[key]) if key in KEY_LABELS else key
+            return self.shell.ui("state.taskstate."+key[5:].lower())
+        return self.shell.ui(key)
 
     def op(self,value):
-        return self.t(*OP_LABELS[value.value]) if value is not None else "—"
+        return self.shell.ui({"LIST":"label.list","PREVIEW":"action.preview","REGISTER":"label.register","REFRESH":"label.refresh","REMOVE":"action.remove_registration","SEARCH":"common.search","VIEW_LIST":"label.data_list","DETAIL":"label.record_detail","LOC_FILES":"alpha.diagnostics.localization_files","LOC_DIAGNOSE":"alpha.diagnostics.localization_diagnosis","WORKSPACE":"label.workspace_task"}.get(value.value,value.value)) if value is not None else "—"
 
     def translate(self):
-        for i,pair in enumerate((("프로그램 정보","Information"),("미해결 오류","Unresolved"),("로그","Logs"),("작업","Tasks"))):
-            self.tabs.setTabText(i,self.t(*pair))
-        self.filter.setPlaceholderText(self.t("표시된 안전 진단 필터","Filter safe diagnostics"))
-        self.filter.setAccessibleName(self.t("진단 필터","Diagnostic filter"))
-        self.level.setAccessibleName(self.t("로그 수준","Log level"))
-        self.items.setAccessibleName(self.t("진단 항목","Diagnostic items"))
-        self.level.setItemText(0,self.t("모든 수준","All levels"))
-        for w,ko,en in ((self.copy,"복사","Copy"),(self.delete,"선택 로그 삭제","Delete selected"),
-            (self.clear,"전체 로그 삭제","Clear logs"),(self.recheck,"출처 재검증","Recheck source"),(self.cancel,"작업 취소","Cancel task")):
-            w.setText(self.t(ko,en));w.setAccessibleName(self.t(ko,en))
+        for i,key in enumerate(("tab.information","status.unresolved","tab.logs","tab.tasks")):
+            self.tabs.setTabText(i,self.shell.ui(key))
+        self.filter.setPlaceholderText(self.shell.ui("hint.filter_safe_diagnostics"))
+        self.filter.setAccessibleName(self.shell.ui("hint.diagnostic_filter"))
+        self.level.setAccessibleName(self.shell.ui("hint.log_level"))
+        self.items.setAccessibleName(self.shell.ui("hint.diagnostic_items"))
+        self.level.setItemText(0,self.shell.ui("label.all_levels"))
+        for i in range(1,self.level.count()):
+            self.level.setItemText(i,self.shell.ui("severity."+str(self.level.itemData(i)).lower()))
+        for w,key in ((self.copy,"action.copy"),(self.delete,"action.delete_selected"),
+            (self.clear,"action.clear_logs"),(self.recheck,"action.recheck_source"),(self.cancel,"action.cancel_task")):
+            w.setText(self.shell.ui(key));w.setAccessibleName(self.shell.ui(key))
         self.render()
 
     def selected(self):
@@ -125,22 +127,21 @@ class DiagnosticsPanel(QWidget):
             snapshot=None
             self.bridge.diagnostics_available=False
         known=self.bridge.diagnostics_available and snapshot is not None
-        self.info.setText(self.t(f"DD Viewer {self.shell.version}\n게임 버전: 미확인\n진단은 세션 메모리에만 보관. 파일 내보내기 및 영속 로그 미지원.",
-            f"DD Viewer {self.shell.version}\nGame version: unknown\nDiagnostics are session-memory only. Persistent logs and file export unavailable."))
+        self.info.setText(self.shell.ui("status.dd_viewer_value_game_version_unknown_diagnostics_are_session_memory_on").format(shell_version=self.shell.version))
         if not known:
-            self.info.setText(self.info.text()+"\n"+self.t("진단 기록 불완전","Diagnostic recording incomplete"))
+            self.info.setText(self.info.text()+"\n"+self.shell.ui("label.diagnostic_recording_incomplete"))
         if snapshot is not None and tab!=0:
             rows=(tuple(i for i in snapshot.issues if i.resolved_at is None),snapshot.logs,snapshot.tasks)[tab-1]
             needle=self.filter.text().strip().casefold()
             for obj in rows:
                 if tab==1:
-                    label=f"{obj.code.value} | {self.message(obj.message_key)} | {self.t('반복','Count')} {obj.occurrences} | {str(obj.source_id)[:8] if obj.source_id else '—'}"
+                    label=f"{obj.code.value} | {self.message(obj.message_key)} | {self.shell.ui('alpha.diagnostics.occurrences').format(count=obj.occurrences)} | {str(obj.source_id)[:8] if obj.source_id else '—'}"
                 elif tab==2:
                     if self.level.currentData()!="ALL" and obj.severity.value!=self.level.currentData():
                         continue
                     label=f"{obj.timestamp} | {obj.severity.value} | {self.op(obj.operation)} | {self.message(obj.message_key)}"
                 else:
-                    label=f"{self.op(obj.operation)} | {self.t(*STATE_LABELS[obj.task.state.value])} | {str(obj.task.operation_id)[:8]}"
+                    label=f"{self.op(obj.operation)} | {self.shell.ui('state.taskstate.'+obj.task.state.value.lower())} | {str(obj.task.operation_id)[:8]}"
                 if needle and needle not in label.casefold():
                     continue
                 projected.append((label,obj))
@@ -153,7 +154,7 @@ class DiagnosticsPanel(QWidget):
         self.items.replace_rows(projected,identity=identity,select_first=True)
         self.select()
         if snapshot is not None and tab==2 and snapshot.log_truncated:
-            self.detail.setText(self.detail.text()+"\n"+self.t("오래된 로그 일부는 메모리 한도에 따라 제거됨","Older logs removed by memory limit"))
+            self.detail.setText(self.detail.text()+"\n"+self.shell.ui("label.older_logs_removed_by_memory_limit"))
 
     def select(self,*_):
         obj=self.selected()
@@ -171,13 +172,13 @@ class DiagnosticsPanel(QWidget):
         self.cancel.setEnabled(tab==3 and obj is not None and self.bridge.cancellable
             and self.bridge.active.operation_id==obj.task.operation_id)
         if obj is None:
-            self.detail.setText(self.t("표시할 항목 없음","No displayed items"))
+            self.detail.setText(self.shell.ui("label.no_displayed_items"))
         elif tab==1:
-            self.detail.setText(f"{obj.code.value} / {obj.category.value}\n{self.message(obj.message_key)}\n{obj.first_at} → {obj.last_at}\nSourceID: {obj.source_id or '—'}\nOperationID: {obj.last_operation_id or '—'}")
+            self.detail.setText(self.shell.ui("label.value_value_value_value_value_sourceid_value_operationid_value").format(code_value=obj.code.value,category_value=obj.category.value,value_1=self.message(obj.message_key),obj_first_at=obj.first_at,obj_last_at=obj.last_at,value_2=obj.source_id or "—",value_3=obj.last_operation_id or "—"))
         elif tab==2:
-            self.detail.setText(f"{obj.timestamp} / {obj.severity.value}\n{obj.code.value if obj.code else '—'} / {obj.category.value if obj.category else '—'}\n{self.message(obj.message_key)}\nSourceID: {obj.source_id or '—'}\nOperationID: {obj.operation_id or '—'}")
+            self.detail.setText(self.shell.ui("label.value_value_value_value_value_sourceid_value_operationid_value.b34f5833").format(obj_timestamp=obj.timestamp,severity_value=obj.severity.value,code_value=obj.code.value if obj.code else "—",category_value=obj.category.value if obj.category else "—",value_1=self.message(obj.message_key),value_2=obj.source_id or "—",value_3=obj.operation_id or "—"))
         else:
-            self.detail.setText(f"{self.op(obj.operation)} / {self.t(*STATE_LABELS[obj.task.state.value])}\nOperationID: {obj.task.operation_id}\nGeneration: {obj.task.generation}\nSourceID: {obj.source_id or '—'}\n{obj.updated_at}")
+            self.detail.setText(self.shell.ui("status.value_value_operationid_value_generation_value_sourceid_value_value").format(value_1=self.op(obj.operation),localized_label=self.shell.ui('state.taskstate.'+obj.task.state.value.lower()),task_operation_id=obj.task.operation_id,task_generation=obj.task.generation,value_2=obj.source_id or "—",obj_updated_at=obj.updated_at))
 
     def source_row(self,issue):
         panel=self.shell.read_panel
@@ -187,7 +188,7 @@ class DiagnosticsPanel(QWidget):
             r.ref.source_revision==issue.source_revision),None)
 
     def confirm(self,message):
-        return confirm_dialog(self,self.t("확인","Confirm"),message)
+        return confirm_dialog(self,self.shell.ui("common.confirm"),message)
 
     def copy_selected(self):
         if self.selected() is not None:
@@ -195,19 +196,19 @@ class DiagnosticsPanel(QWidget):
 
     def delete_selected(self):
         obj=self.selected()
-        if self.tabs.currentIndex()==2 and obj is not None and self.confirm(self.t("선택 로그만 삭제할까?","Delete selected log only?")):
+        if self.tabs.currentIndex()==2 and obj is not None and self.confirm(self.shell.ui("label.delete_selected_log_only")):
             self.bridge.diagnostics.delete_logs((obj.log_id,),confirmed=True)
             self.render()
 
     def clear_logs(self):
-        if self.confirm(self.t("전체 로그만 삭제할까? 미해결 오류는 유지돼.","Clear logs only? Unresolved issues remain.")):
+        if self.confirm(self.shell.ui("error.clear_logs_only_unresolved_issues_remain")):
             self.bridge.diagnostics.delete_logs(None,confirmed=True)
             self.render()
 
     def recheck_source(self):
         obj=self.selected()
         row=self.source_row(obj) if self.tabs.currentIndex()==1 and obj is not None else None
-        if row is not None and self.bridge.accepting and self.confirm(self.t("현재 등록 출처를 다시 검증할까?","Revalidate the currently registered source?")):
+        if row is not None and self.bridge.accepting and self.confirm(self.shell.ui("label.revalidate_the_currently_registered_source")):
             self.shell.read_panel.submit_refresh(row.ref)
 
     def cancel_selected(self):

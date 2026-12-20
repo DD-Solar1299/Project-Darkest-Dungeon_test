@@ -68,11 +68,17 @@ def test_registered_relation_qt_worker(tmp_path,monkeypatch):
         rel.target_check.click()
         drain()
         beta=rel.target_ref
-        assert beta is not None and beta.data_id=="beta" and rel.save.isEnabled()
+        assert beta is not None and beta.data_id=="beta" and not rel.save.isEnabled()
         rel.kind.setCurrentIndex(rel.kind.findData(RegisteredRelationKind.USER.value))
         rel.name.setText("Test relation")
         rel.description.setPlainText("User description")
         rel.evidence.setPlainText("Synthetic evidence")
+        assert rel.save.isEnabled()
+        rel.description.setPlainText("x"*2049)
+        assert not rel.save.isEnabled() and rel.input_note.text()
+        assert len(rel.description.toPlainText())==2049
+        rel.description.setPlainText("User description")
+        assert rel.save.isEnabled() and not rel.input_note.text()
         monkeypatch.setattr(editor,"confirm",lambda *args:True)
         rel.save.click()
         assert len(rel.lookup.items)==1, rel.status.text()
@@ -107,9 +113,37 @@ def test_registered_relation_qt_worker(tmp_path,monkeypatch):
         codex.registered_list.setCurrentRow(0)
         assert "USER_REGISTERED_UNVERIFIED" in codex.registered_evidence.toPlainText()
         assert "Updated description" in codex.registered_evidence.toPlainText()
+        from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
+        from dd_viewer.frontend.app.registered_relation_editor import relation_text
+        from PySide6.QtCore import Qt
+        language=shell.language
+        lookup=codex.registered_lookup
+        entry=codex.registered_list.currentItem().data(Qt.ItemDataRole.UserRole)
+        for lang,_ in UI_LANGUAGE_OPTIONS:
+            index=shell.lang.findData(lang)
+            assert index>=0
+            shell.lang.setCurrentIndex(index)
+            app.processEvents()
+            assert shell.language==lang and codex.registered_lookup is lookup
+            assert codex.registered_list.currentRow()==0
+            assert codex.registered_graph.relation_ids==(rid,) and codex.registered_graph.target_refs==(beta,)
+            expected=relation_text(entry,shell.ui)
+            assert expected==codex.registered_evidence.toPlainText()
+            assert expected==codex.registered_graph._labels[rid].toolTip()
+            assert "Updated description" in expected and "USER_REGISTERED_UNVERIFIED" in expected
+        shell.lang.setCurrentIndex(shell.lang.findData(language))
+        app.processEvents()
         codex.registered_open.click()
         drain()
         assert "beta.info.darkest" in codex.registered_detail.toPlainText()
+        detail=codex.registered_detail.toPlainText()
+        snapshot=codex.snapshot
+        for lang,_ in UI_LANGUAGE_OPTIONS:
+            shell.lang.setCurrentIndex(shell.lang.findData(lang))
+            app.processEvents()
+            assert codex.registered_detail.toPlainText()==detail and not codex.registered_detail.isHidden()
+            assert codex.snapshot is snapshot and codex.registered_ref==beta
+            assert not bridge.busy
         assert codex.snapshot.hero_ref==alpha
         codex.registered_close.click()
         assert codex.registered_detail.isHidden() and codex.registered_list.currentRow()==0
@@ -156,6 +190,12 @@ def test_registered_graph_parallel_and_exact_targets(monkeypatch):
     last=lookup.items[-1].record.relation_id
     graph._labels[last].setSelected(True)
     assert seen==[last]
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    QTest.keyClick(graph,Qt.Key.Key_Home)
+    assert seen[-1]==graph.relation_ids[0]
+    QTest.keyClick(graph,Qt.Key.Key_End)
+    assert seen[-1]==graph.relation_ids[-1]
     stale=service.relation_lookup(replace(a,record_revision=1)).data
     graph.present(stale)
     assert len(graph.relation_ids)==3

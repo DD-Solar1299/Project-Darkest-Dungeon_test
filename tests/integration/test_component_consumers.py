@@ -1,7 +1,8 @@
 """Common primitives are used by actual AppShell consumers, not only demos."""
 import os
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication,QCheckBox,QPushButton
+from PySide6.QtCore import QTimer
 from dd_viewer.bootstrap import create_read_session,create_preferences,create_diagnostics,READ_ROUTES
 from dd_viewer.backend.services.common.navigation import RouteRegistry
 from dd_viewer.frontend.app.shell import AppShell
@@ -13,7 +14,7 @@ from dd_viewer.frontend.components.dialogs import MultiSelectDialog
 from dd_viewer.shared.contracts.read_session import SOURCE_TYPES
 
 
-def test_consumer_types_scope_cancel_and_apply(monkeypatch):
+def test_consumer_types_scope_cancel_and_apply():
     app=QApplication.instance() or QApplication([])
     navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,"favorites"))
     favorites,settings=create_preferences(navigation,ui_language="koreana")
@@ -32,10 +33,18 @@ def test_consumer_types_scope_cancel_and_apply(monkeypatch):
         assert isinstance(window.diagnostic_panel.progress,TaskProgress)
         assert panel.selected_types==SOURCE_TYPES
         before=panel.query_epoch
-        monkeypatch.setattr(MultiSelectDialog,"choose",lambda self:None)
+        def choose(apply):
+            menu=app.activePopupWidget()
+            assert menu is not None
+            checks=menu.findChildren(QCheckBox)
+            assert len(checks)==4
+            for check in checks:check.setChecked(False)
+            buttons=menu.findChildren(QPushButton)
+            buttons[0 if apply else 1].click()
+        QTimer.singleShot(20,lambda:choose(False))
         panel.choose_scope()
         assert panel.selected_types==SOURCE_TYPES and panel.query_epoch==before
-        monkeypatch.setattr(MultiSelectDialog,"choose",lambda self:())
+        QTimer.singleShot(20,lambda:choose(True))
         panel.choose_scope()
         assert panel.selected_types==() and panel.query_epoch==before+1
         window.search.setText("query")

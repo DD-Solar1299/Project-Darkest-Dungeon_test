@@ -1,0 +1,1312 @@
+{
+  "base": "5705d60f6bb8d765cb271f9a976e7ddf089030b7",
+  "scope": "Historical 103 candidate lines, exact original blob aligned to current source; not exhaustive whole-product string coverage. Existing labels/templates bound, remaining mixed rows open. Additional fixed tabs and sort keys bound; DMG sort fallback remains.",
+  "counts": {
+    "INTERNAL_OPERATION": 4,
+    "DYNAMIC_REVIEW": 16,
+    "PREVIOUS_KEY_PRESENT": 17,
+    "EXISTING_KEY_BOUND": 33,
+    "RAW_EVIDENCE_OR_DATA": 21,
+    "STATIC_REVIEW": 6,
+    "TEMPLATE_BOUND": 5,
+    "REBASE_REVIEW": 1
+  },
+  "rows": [
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_blob": "0c33aa4ad7aa49dfd2912ac1e0ce3cbfc3823d31",
+      "original_line": 77,
+      "prechange_line": 77,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "def t(self,ko,en): return self.shell.tr_pair(ko,en)",
+      "source_after": "def t(self,ko,en): return self.shell.tr_pair(ko,en)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_blob": "0c33aa4ad7aa49dfd2912ac1e0ce3cbfc3823d31",
+      "original_line": 86,
+      "prechange_line": 86,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "(self.order,[(self.t(ko,en)+arrow,prefix+key) for key,ko,en in (",
+      "source_after": "(self.order,[(self.t(ko,en)+arrow,prefix+key) for key,ko,en in ("
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_blob": "0c33aa4ad7aa49dfd2912ac1e0ce3cbfc3823d31",
+      "original_line": 100,
+      "prechange_line": 100,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "for text,value in options: combo.addItem(text,value)",
+      "source_after": "for text,value in options: combo.addItem(text,value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_blob": "0c33aa4ad7aa49dfd2912ac1e0ce3cbfc3823d31",
+      "original_line": 103,
+      "prechange_line": 103,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.search.setPlaceholderText(self.shell.ui(\"hint.search_hero_name_or_id\"))",
+      "source_after": "self.search.setPlaceholderText(self.shell.ui(\"hint.search_hero_name_or_id\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_blob": "0c33aa4ad7aa49dfd2912ac1e0ce3cbfc3823d31",
+      "original_line": 104,
+      "prechange_line": 104,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.refresh.setText(self.shell.ui(\"action.load_list\"))",
+      "source_after": "self.refresh.setText(self.shell.ui(\"action.load_list\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_blob": "0c33aa4ad7aa49dfd2912ac1e0ce3cbfc3823d31",
+      "original_line": 105,
+      "prechange_line": 105,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.next.setText(self.shell.ui(\"action.next_page\"))",
+      "source_after": "self.next.setText(self.shell.ui(\"action.next_page\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_blob": "0c33aa4ad7aa49dfd2912ac1e0ce3cbfc3823d31",
+      "original_line": 258,
+      "prechange_line": 257,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "msg+=' | '+self.t('해당 파일 후보 없음','No matching file candidates')",
+      "source_after": "msg+=' | '+self.shell.ui(\"label.no_matching_file_candidates\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_blob": "0c33aa4ad7aa49dfd2912ac1e0ce3cbfc3823d31",
+      "original_line": 259,
+      "prechange_line": 258,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.note.setText(msg)",
+      "source_after": "self.note.setText(msg)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_blob": "0c33aa4ad7aa49dfd2912ac1e0ce3cbfc3823d31",
+      "original_line": 279,
+      "prechange_line": 278,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "button.setToolTip(c.info_ref.path+' | Standing: '+status+('' if available else ' | Placeholder / Spine blocked'))",
+      "source_after": "button.setToolTip(c.info_ref.path+self.shell.ui(\"hint.standing\")+status+('' if available else self.shell.ui(\"hint.placeholder_spine_blocked\")))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_blob": "0c33aa4ad7aa49dfd2912ac1e0ce3cbfc3823d31",
+      "original_line": 323,
+      "prechange_line": 322,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.search.setText(context.text)",
+      "source_after": "self.search.setText(context.text)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 63,
+      "prechange_line": 63,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.roster.setToolTip('Roster portrait only')",
+      "source_after": "self.roster.setToolTip(self.shell.ui(\"hint.roster_portrait_only\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 76,
+      "prechange_line": 76,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.tabs.addTab(text,key)",
+      "source_after": "self.tabs.addTab(text,key)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 88,
+      "prechange_line": 88,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(related_page,\"Related\")",
+      "source_after": "self.tabs.addTab(related_page,self.shell.ui(\"tab.related\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 163,
+      "prechange_line": 163,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "def t(self,ko,en):return self.shell.tr_pair(ko,en)",
+      "source_after": "def t(self,ko,en):return self.shell.tr_pair(ko,en)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 174,
+      "prechange_line": 174,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.source.addItem(self.shell.ui(\"field.all_sources\"),None)",
+      "source_after": "self.source.addItem(self.shell.ui(\"field.all_sources\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 175,
+      "prechange_line": 175,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for s in SOURCE_TYPES:self.source.addItem(s.value,s.value)",
+      "source_after": "for s in SOURCE_TYPES:self.source.addItem(s.value,s.value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 178,
+      "prechange_line": 178,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.search.setPlaceholderText(self.shell.ui(\"hint.hero_name_or_id\"))",
+      "source_after": "self.search.setPlaceholderText(self.shell.ui(\"hint.hero_name_or_id\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 179,
+      "prechange_line": 179,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.load.setText(self.shell.ui(\"action.load_heroes\"))",
+      "source_after": "self.load.setText(self.shell.ui(\"action.load_heroes\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 180,
+      "prechange_line": 180,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.next.setText(self.shell.ui(\"action.next\"))",
+      "source_after": "self.next.setText(self.shell.ui(\"action.next\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 181,
+      "prechange_line": 181,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.select.setText(self.shell.ui(\"action.open_selected\"))",
+      "source_after": "self.select.setText(self.shell.ui(\"action.open_selected\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 182,
+      "prechange_line": 182,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.extended.setText(self.shell.ui(\"label.extended_mode_pending\"))",
+      "source_after": "self.extended.setText(self.shell.ui(\"label.extended_mode_pending\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 222,
+      "prechange_line": 222,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for widget in (self.skill,self.level,self.action):widget.setToolTip('')",
+      "source_after": "for widget in (self.skill,self.level,self.action):widget.setToolTip('')"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 245,
+      "prechange_line": 245,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.note.setText(self.shell.ui(\"label.read_only_basic_static_viewer_spine_combat_calculation_unavailable\")",
+      "source_after": "self.note.setText(self.shell.ui(\"label.read_only_basic_static_viewer_spine_combat_calculation_unavailable\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 300,
+      "prechange_line": 300,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "dialog.setWindowTitle(\"Effect / Buff · read-only\")",
+      "source_after": "dialog.setWindowTitle(\"Effect / Buff · read-only\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 326,
+      "prechange_line": 326,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.choices.addItem(self.shell.ui(\"action.select_hero\"),None)",
+      "source_after": "self.choices.addItem(self.shell.ui(\"action.select_hero\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 332,
+      "prechange_line": 332,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.choices.addItem(self.roster_icon(asset),f\"{item.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+      "source_after": "self.choices.addItem(self.roster_icon(asset),f\"{item.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 367,
+      "prechange_line": 367,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.files.addItem(\"Select exact context file\",None)",
+      "source_after": "self.files.addItem(self.shell.ui(\"field.select_exact_context_file\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 368,
+      "prechange_line": 368,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for file in v.context_files:self.files.addItem(file.path,file)",
+      "source_after": "for file in v.context_files:self.files.addItem(file.path,file)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 372,
+      "prechange_line": 372,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.skin.addItem(\"Skin / unknown\",None)",
+      "source_after": "self.skin.addItem(self.shell.ui(\"field.skin_unknown\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 376,
+      "prechange_line": 376,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.skin.addItem(self.roster_icon(image),f\"{skin_id} | {image.status}\",skin_id)",
+      "source_after": "self.skin.addItem(self.roster_icon(image),f\"{skin_id} | {image.status}\",skin_id)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 382,
+      "prechange_line": 382,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.skill.addItem(\"Select skill\",None)",
+      "source_after": "self.skill.addItem(self.shell.ui(\"field.select_skill\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 383,
+      "prechange_line": 383,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.action.addItem(\"Select art action field\",None)",
+      "source_after": "self.action.addItem(self.shell.ui(\"field.select_art_action_field\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 394,
+      "prechange_line": 394,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.skill.addItem(f\"{label} | {skill.data_id} | {skill.kind} | {skill.status}\",skill)",
+      "source_after": "self.skill.addItem(f\"{label} | {skill.data_id} | {skill.kind} | {skill.status}\",skill)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 396,
+      "prechange_line": 396,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.action.addItem(f\"{skill.data_id} | {skill.action.animation}\",skill.action)",
+      "source_after": "self.action.addItem(f\"{skill.data_id} | {skill.action.animation}\",skill.action)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 483,
+      "prechange_line": 483,
+      "classification": "TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.roster.setToolTip(f\"Roster only | {key or 'UNKNOWN'} | {asset.status if asset else 'UNKNOWN'} | default {images.default_skin_id if images else None}\")",
+      "source_after": "self.roster.setToolTip(self.shell.ui(\"hint.roster_only_value_value_default_value\").format(value_1=key or \"UNKNOWN\",asset_status=asset.status if asset else \"UNKNOWN\",images_default_skin_id=images.default_skin_id if images else None))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 504,
+      "prechange_line": 504,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.level.addItem(\"Select level\",None)",
+      "source_after": "self.level.addItem(self.shell.ui(\"field.select_level\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 507,
+      "prechange_line": 507,
+      "classification": "TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.level.addItem(f\"{value.level if value.level is not None else '—'} | {value.level_status} | line {value.node.line}\",value)",
+      "source_after": "self.level.addItem(self.shell.ui(\"status.value_value_line_value\").format(value_level=value.level if value.level is not None else \"—\",value_level_status=value.level_status,node_line=value.node.line),value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 524,
+      "prechange_line": 524,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "label.setText(str(i) if known else \"?\")",
+      "source_after": "label.setText(str(i) if known else \"?\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 526,
+      "prechange_line": 526,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "label.setToolTip(obs.status if obs else \"UNKNOWN\")",
+      "source_after": "label.setToolTip(obs.status if obs else \"UNKNOWN\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 527,
+      "prechange_line": 527,
+      "classification": "TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.range_note.setText(f\"{value.target.faction} / {value.target.selection} · static only\" if value and value.level_status==\"RAW_OBSERVED\" else \"UNKNOWN\")",
+      "source_after": "self.range_note.setText(self.shell.ui(\"status.value_value_static_only\").format(target_faction=value.target.faction,target_selection=value.target.selection) if value and value.level_status==\"RAW_OBSERVED\" else \"UNKNOWN\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 537,
+      "prechange_line": 537,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.effects.addItem(\"Effect / Buff references\",None)",
+      "source_after": "self.effects.addItem(\"Effect / Buff references\",None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 541,
+      "prechange_line": 541,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.effects.addItem(f\"Effect: {edge.target_data_id} | {edge.resolution.value}\",related.other_ref)",
+      "source_after": "self.effects.addItem(f\"Effect: {edge.target_data_id} | {edge.resolution.value}\",related.other_ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 545,
+      "prechange_line": 545,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.effects.addItem(f\"Buff: {edge.target_data_id} | {edge.resolution.value}\",buff.other_ref)",
+      "source_after": "self.effects.addItem(f\"Buff: {edge.target_data_id} | {edge.resolution.value}\",buff.other_ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "original_line": 581,
+      "prechange_line": 581,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "for widget in (self.skill,self.level,self.action):widget.setToolTip(tip)",
+      "source_after": "for widget in (self.skill,self.level,self.action):widget.setToolTip(tip)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 57,
+      "prechange_line": 57,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.mode.addItem(\"Base\",\"BASE\")",
+      "source_after": "self.mode.addItem(self.shell.ui(\"field.base\"),\"BASE\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 58,
+      "prechange_line": 58,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.mode.addItem(\"User preview\",\"USER_PREVIEW\")",
+      "source_after": "self.mode.addItem(self.shell.ui(\"field.user_preview\"),\"USER_PREVIEW\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 59,
+      "prechange_line": 59,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.mode.addItem(\"Save — BLOCKED_A06\",\"SAVE\")",
+      "source_after": "self.mode.addItem(\"Save — BLOCKED_A06\",\"SAVE\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 66,
+      "prechange_line": 66,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.resolve_level.setToolTip(\"Virtual input only; no XP or automatic rank assignment\")",
+      "source_after": "self.resolve_level.setToolTip(self.shell.ui(\"hint.virtual_input_only_no_xp_or_automatic_rank_assignment\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 96,
+      "prechange_line": 96,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.tabs.addTab(w,name)",
+      "source_after": "self.tabs.addTab(w,name)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 98,
+      "prechange_line": 98,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.stat_table.setHorizontalHeaderLabels([\"Stat / unit\",\"Base raw\",\"Selected equipment raw\",\"Normal calculated\",\"Direct input\"])",
+      "source_after": "self.stat_table.setHorizontalHeaderLabels([self.shell.ui(\"field.stat_unit\"),self.shell.ui(\"field.base_raw\"),self.shell.ui(\"field.selected_equipment_raw\"),self.shell.ui(\"field.normal_calculated\"),self.shell.ui(\"field.direct_input\")])"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 108,
+      "prechange_line": 108,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "field.setPlaceholderText(\"min max\" if unit==\"range\" else (\"percentage points\" if unit==\"percent\" else \"integer\"))",
+      "source_after": "field.setPlaceholderText(self.shell.ui(\"hint.min_max\") if unit==\"range\" else (self.shell.ui(\"hint.percentage_points\") if unit==\"percent\" else \"integer\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 116,
+      "prechange_line": 116,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for kind in (\"trinket\",\"trinket_set\",\"quirk\",\"disease\",\"effect\",\"buff\"):self.mod_kind.addItem(kind,kind)",
+      "source_after": "for kind in (\"trinket\",\"trinket_set\",\"quirk\",\"disease\",\"effect\",\"buff\"):self.mod_kind.addItem(kind,kind)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 119,
+      "prechange_line": 119,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.mod_search.setPlaceholderText(\"DataID search — all registered source types\")",
+      "source_after": "self.mod_search.setPlaceholderText(\"DataID search — all registered source types\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 143,
+      "prechange_line": 143,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(modifiers,\"Trinkets / Sets / Quirks / Effects\")",
+      "source_after": "self.tabs.addTab(modifiers,self.shell.ui(\"tab.trinkets_sets_quirks_effects\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 162,
+      "prechange_line": 162,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(upgrades,\"Upgrade / Buildings\")",
+      "source_after": "self.tabs.addTab(upgrades,self.shell.ui(\"tab.upgrade_buildings\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 166,
+      "prechange_line": 166,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.mechanic_mode.addItem(\"No virtual mode selected\",None)",
+      "source_after": "self.mechanic_mode.addItem(self.shell.ui(\"field.no_virtual_mode_selected\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 171,
+      "prechange_line": 171,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(self.mechanic_page,\"Special mechanisms\")",
+      "source_after": "self.tabs.addTab(self.mechanic_page,self.shell.ui(\"tab.special_mechanisms\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 174,
+      "prechange_line": 174,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(self.library,\"Roles / Tags / Session Builds\")",
+      "source_after": "self.tabs.addTab(self.library,self.shell.ui(\"tab.roles_tags_session_builds\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 187,
+      "prechange_line": 187,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.compare_table.setHorizontalHeaderLabels([\"Category\",\"Field / ref\",\"Left\",\"Right\",\"Difference\"])",
+      "source_after": "self.compare_table.setHorizontalHeaderLabels([self.shell.ui(\"field.category\"),self.shell.ui(\"field.field_ref\"),self.shell.ui(\"field.left\"),self.shell.ui(\"field.right\"),self.shell.ui(\"field.difference\")])"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 190,
+      "prechange_line": 190,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(compare_page,\"Compare builds\")",
+      "source_after": "self.tabs.addTab(compare_page,self.shell.ui(\"tab.compare_builds\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 197,
+      "prechange_line": 197,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "w.setToolTip(\"Pending verified rules or app Build persistence contract\")",
+      "source_after": "w.setToolTip(self.shell.ui(\"hint.pending_verified_rules_or_app_build_persistence_contract\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 248,
+      "prechange_line": 248,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "def t(self,ko,en):return self.shell.tr_pair(ko,en)",
+      "source_after": "def t(self,ko,en):return self.shell.tr_pair(ko,en)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 258,
+      "prechange_line": 258,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.source.addItem(self.shell.ui(\"field.all_sources\"),None)",
+      "source_after": "self.source.addItem(self.shell.ui(\"field.all_sources\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 259,
+      "prechange_line": 259,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for s in SOURCE_TYPES:self.source.addItem(s.value,s.value)",
+      "source_after": "for s in SOURCE_TYPES:self.source.addItem(s.value,s.value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 262,
+      "prechange_line": 262,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.load.setText(self.shell.ui(\"action.load_heroes\"))",
+      "source_after": "self.load.setText(self.shell.ui(\"action.load_heroes\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 263,
+      "prechange_line": 263,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.next.setText(self.shell.ui(\"action.next\"))",
+      "source_after": "self.next.setText(self.shell.ui(\"action.next\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 264,
+      "prechange_line": 264,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.open.setText(self.shell.ui(\"action.open_selected\"))",
+      "source_after": "self.open.setText(self.shell.ui(\"action.open_selected\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 265,
+      "prechange_line": 265,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.preview.setText(self.shell.ui(\"action.preview_selection\"))",
+      "source_after": "self.preview.setText(self.shell.ui(\"action.preview_selection\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 266,
+      "prechange_line": 266,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.reset.setText(self.shell.ui(\"action.reset_base\"))",
+      "source_after": "self.reset.setText(self.shell.ui(\"action.reset_base\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 309,
+      "prechange_line": 309,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "for col in (1,2,3):self.stat_table.item(row,col).setText('UNKNOWN')",
+      "source_after": "for col in (1,2,3):self.stat_table.item(row,col).setText('UNKNOWN')"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 361,
+      "classification": "REBASE_REVIEW",
+      "source_before": "        self.note.setText(self.t(\"원본 읽기 전용 · 가상 선택 미리보기 · 실제 계산/디스크 저장/Save 차단\",",
+      "status": "OPEN"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 411,
+      "prechange_line": 410,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.upgrade_links.setToolTip(tip)",
+      "source_after": "self.upgrade_links.setToolTip(tip)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 412,
+      "prechange_line": 411,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.weapon.setToolTip(tip)",
+      "source_after": "self.weapon.setToolTip(tip)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 413,
+      "prechange_line": 412,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.armour.setToolTip(tip)",
+      "source_after": "self.armour.setToolTip(tip)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 414,
+      "prechange_line": 413,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.skill.setToolTip(tip)",
+      "source_after": "self.skill.setToolTip(tip)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 470,
+      "prechange_line": 469,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.mod_selected.addItem(item)",
+      "source_after": "self.mod_selected.addItem(item)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 501,
+      "prechange_line": 500,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.extra_skills.addItem(item)",
+      "source_after": "self.extra_skills.addItem(item)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 536,
+      "prechange_line": 535,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "combo.addItem(\"Base (current index)\",\"BASE\")",
+      "source_after": "combo.addItem(self.shell.ui(\"field.base_current_index\"),\"BASE\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 537,
+      "prechange_line": 536,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "combo.addItem(\"Current applied configuration\",\"CURRENT\")",
+      "source_after": "combo.addItem(self.shell.ui(\"field.current_applied_configuration\"),\"CURRENT\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 541,
+      "prechange_line": 540,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "combo.addItem(f\"{record.draft.name} | {record.build_id} | r{record.revision}\",record)",
+      "source_after": "combo.addItem(f\"{record.draft.name} | {record.build_id} | r{record.revision}\",record)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 550,
+      "prechange_line": 549,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.compare_note.setText(\"Exact same hero and current index only; unknown final values are not equal.\")",
+      "source_after": "self.compare_note.setText(self.shell.ui(\"label.exact_same_hero_and_current_index_only_unknown_final_values_are_not_eq\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 570,
+      "prechange_line": 569,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.compare_note.setText('Checking current definitions for both selections')",
+      "source_after": "self.compare_note.setText(self.shell.ui(\"label.checking_current_definitions_for_both_selections\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 583,
+      "prechange_line": 582,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "item.setToolTip(value)",
+      "source_after": "item.setToolTip(value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 588,
+      "prechange_line": 587,
+      "classification": "TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.compare_note.setText(f\"Index {result.index_revision} | {changed} changed evidence/input rows | {unknown} unknown | Execution BLOCKED\")",
+      "source_after": "self.compare_note.setText(self.shell.ui(\"label.index_value_value_changed_evidence_input_rows_value_unknown_execution_\").format(result_index_revision=result.index_revision,changed=changed,unknown=unknown))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 597,
+      "prechange_line": 596,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.library.message.setText(\"Load a current hero list or exact class first\")",
+      "source_after": "self.library.message.setText(self.shell.ui(\"label.load_a_current_hero_list_or_exact_class_first\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 625,
+      "prechange_line": 624,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.compare_note.setText(result.errors[0].message_key if result.errors else result.status.value)",
+      "source_after": "self.compare_note.setText(result.errors[0].message_key if result.errors else result.status.value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 635,
+      "prechange_line": 634,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.heroes.addItem(\"Select hero\",None)",
+      "source_after": "self.heroes.addItem(self.shell.ui(\"field.select_hero\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 638,
+      "prechange_line": 637,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.heroes.addItem(f\"{item.display_name or item.record_ref.data_id} | {item.record_ref.source_id}\",item.record_ref)",
+      "source_after": "self.heroes.addItem(f\"{item.display_name or item.record_ref.data_id} | {item.record_ref.source_id}\",item.record_ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 647,
+      "prechange_line": 646,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.mod_choices.addItem(\"Select exact definition\",None)",
+      "source_after": "self.mod_choices.addItem(self.shell.ui(\"field.select_exact_definition\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 651,
+      "prechange_line": 650,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.mod_choices.addItem(f\"{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}\",ref)",
+      "source_after": "self.mod_choices.addItem(f\"{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}\",ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 709,
+      "prechange_line": 708,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.mechanic_mode.addItem(\"No virtual mode selected\",None)",
+      "source_after": "self.mechanic_mode.addItem(self.shell.ui(\"field.no_virtual_mode_selected\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 712,
+      "prechange_line": 711,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.mechanic_mode.addItem(f\"{option.ref.data_id} | {option.ref.record_id}\",option.ref)",
+      "source_after": "self.mechanic_mode.addItem(f\"{option.ref.data_id} | {option.ref.record_id}\",option.ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 729,
+      "prechange_line": 728,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "w.addItem(\"Unknown / not selected\",None)",
+      "source_after": "w.addItem(self.shell.ui(\"field.unknown_not_selected\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 732,
+      "prechange_line": 731,
+      "classification": "TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "w.addItem(f\"{opt.ref.data_id} | name suffix {opt.name_suffix if opt.name_suffix is not None else '?'}\",opt.ref)",
+      "source_after": "w.addItem(self.shell.ui(\"field.value_name_suffix_value\").format(ref_data_id=opt.ref.data_id,opt_name_suffix=opt.name_suffix if opt.name_suffix is not None else \"?\"),opt.ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 736,
+      "prechange_line": 735,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.skill.addItem(f\"{skill.kind} | {skill.data_id} | level {level.level}\",level.record_ref)",
+      "source_after": "self.skill.addItem(f\"{skill.kind} | {skill.data_id} | level {level.level}\",level.record_ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 743,
+      "prechange_line": 742,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.extra_skills.addItem(item)",
+      "source_after": "self.extra_skills.addItem(item)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 747,
+      "prechange_line": 746,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.mod_links.addItem(\"Candidate or select related record\",None)",
+      "source_after": "self.mod_links.addItem(self.shell.ui(\"field.candidate_or_select_related_record\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 752,
+      "prechange_line": 751,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.mod_links.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)",
+      "source_after": "self.mod_links.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 772,
+      "prechange_line": 771,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.upgrade_links.addItem(\"Select exact record\",None)",
+      "source_after": "self.upgrade_links.addItem(self.shell.ui(\"field.select_exact_record\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 775,
+      "prechange_line": 774,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.upgrade_links.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)",
+      "source_after": "self.upgrade_links.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 803,
+      "prechange_line": 802,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "item.setText(val)",
+      "source_after": "item.setText(val)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 804,
+      "prechange_line": 803,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "item.setToolTip(val)",
+      "source_after": "item.setToolTip(val)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "original_line": 805,
+      "prechange_line": 804,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.override_inputs[stat.name].setText(' '.join(stat.direct_values or ()))",
+      "source_after": "self.override_inputs[stat.name].setText(' '.join(stat.direct_values or ()))"
+    }
+  ],
+  "applied": [
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_line": 258,
+      "prechange_line": 257,
+      "before": "            msg+=' | '+self.t('해당 파일 후보 없음','No matching file candidates')",
+      "after": "            msg+=' | '+self.shell.ui(\"label.no_matching_file_candidates\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "original_line": 279,
+      "prechange_line": 278,
+      "before": "            button.setToolTip(c.info_ref.path+' | Standing: '+status+('' if available else ' | Placeholder / Spine blocked'))",
+      "after": "            button.setToolTip(c.info_ref.path+self.shell.ui(\"hint.standing\")+status+('' if available else self.shell.ui(\"hint.placeholder_spine_blocked\")))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_line": 63,
+      "prechange_line": 63,
+      "before": "        self.roster.setToolTip('Roster portrait only')",
+      "after": "        self.roster.setToolTip(self.shell.ui(\"hint.roster_portrait_only\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_line": 88,
+      "prechange_line": 88,
+      "before": "        self.tabs.addTab(related_page,\"Related\")",
+      "after": "        self.tabs.addTab(related_page,self.shell.ui(\"tab.related\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_line": 367,
+      "prechange_line": 367,
+      "before": "        self.files.addItem(\"Select exact context file\",None)",
+      "after": "        self.files.addItem(self.shell.ui(\"field.select_exact_context_file\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_line": 372,
+      "prechange_line": 372,
+      "before": "        self.skin.addItem(\"Skin / unknown\",None)",
+      "after": "        self.skin.addItem(self.shell.ui(\"field.skin_unknown\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_line": 382,
+      "prechange_line": 382,
+      "before": "        self.skill.addItem(\"Select skill\",None)",
+      "after": "        self.skill.addItem(self.shell.ui(\"field.select_skill\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_line": 383,
+      "prechange_line": 383,
+      "before": "        self.action.addItem(\"Select art action field\",None)",
+      "after": "        self.action.addItem(self.shell.ui(\"field.select_art_action_field\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_line": 483,
+      "prechange_line": 483,
+      "before": "        self.roster.setToolTip(f\"Roster only | {key or 'UNKNOWN'} | {asset.status if asset else 'UNKNOWN'} | default {images.default_skin_id if images else None}\")",
+      "after": "        self.roster.setToolTip(self.shell.ui(\"hint.roster_only_value_value_default_value\").format(value_1=key or \"UNKNOWN\",asset_status=asset.status if asset else \"UNKNOWN\",images_default_skin_id=images.default_skin_id if images else None))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_line": 504,
+      "prechange_line": 504,
+      "before": "            self.level.addItem(\"Select level\",None)",
+      "after": "            self.level.addItem(self.shell.ui(\"field.select_level\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_line": 507,
+      "prechange_line": 507,
+      "before": "                self.level.addItem(f\"{value.level if value.level is not None else '—'} | {value.level_status} | line {value.node.line}\",value)",
+      "after": "                self.level.addItem(self.shell.ui(\"status.value_value_line_value\").format(value_level=value.level if value.level is not None else \"—\",value_level_status=value.level_status,node_line=value.node.line),value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "original_line": 527,
+      "prechange_line": 527,
+      "before": "        self.range_note.setText(f\"{value.target.faction} / {value.target.selection} · static only\" if value and value.level_status==\"RAW_OBSERVED\" else \"UNKNOWN\")",
+      "after": "        self.range_note.setText(self.shell.ui(\"status.value_value_static_only\").format(target_faction=value.target.faction,target_selection=value.target.selection) if value and value.level_status==\"RAW_OBSERVED\" else \"UNKNOWN\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 57,
+      "prechange_line": 57,
+      "before": "        self.mode.addItem(\"Base\",\"BASE\")",
+      "after": "        self.mode.addItem(self.shell.ui(\"field.base\"),\"BASE\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 58,
+      "prechange_line": 58,
+      "before": "        self.mode.addItem(\"User preview\",\"USER_PREVIEW\")",
+      "after": "        self.mode.addItem(self.shell.ui(\"field.user_preview\"),\"USER_PREVIEW\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 66,
+      "prechange_line": 66,
+      "before": "        self.resolve_level.setToolTip(\"Virtual input only; no XP or automatic rank assignment\")",
+      "after": "        self.resolve_level.setToolTip(self.shell.ui(\"hint.virtual_input_only_no_xp_or_automatic_rank_assignment\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 98,
+      "prechange_line": 98,
+      "before": "        self.stat_table.setHorizontalHeaderLabels([\"Stat / unit\",\"Base raw\",\"Selected equipment raw\",\"Normal calculated\",\"Direct input\"])",
+      "after": "        self.stat_table.setHorizontalHeaderLabels([self.shell.ui(\"field.stat_unit\"),self.shell.ui(\"field.base_raw\"),self.shell.ui(\"field.selected_equipment_raw\"),self.shell.ui(\"field.normal_calculated\"),self.shell.ui(\"field.direct_input\")])"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 108,
+      "prechange_line": 108,
+      "before": "            field.setPlaceholderText(\"min max\" if unit==\"range\" else (\"percentage points\" if unit==\"percent\" else \"integer\"))",
+      "after": "            field.setPlaceholderText(self.shell.ui(\"hint.min_max\") if unit==\"range\" else (self.shell.ui(\"hint.percentage_points\") if unit==\"percent\" else \"integer\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 143,
+      "prechange_line": 143,
+      "before": "        self.tabs.addTab(modifiers,\"Trinkets / Sets / Quirks / Effects\")",
+      "after": "        self.tabs.addTab(modifiers,self.shell.ui(\"tab.trinkets_sets_quirks_effects\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 162,
+      "prechange_line": 162,
+      "before": "        self.tabs.addTab(upgrades,\"Upgrade / Buildings\")",
+      "after": "        self.tabs.addTab(upgrades,self.shell.ui(\"tab.upgrade_buildings\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 166,
+      "prechange_line": 166,
+      "before": "        self.mechanic_mode.addItem(\"No virtual mode selected\",None)",
+      "after": "        self.mechanic_mode.addItem(self.shell.ui(\"field.no_virtual_mode_selected\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 171,
+      "prechange_line": 171,
+      "before": "        self.tabs.addTab(self.mechanic_page,\"Special mechanisms\")",
+      "after": "        self.tabs.addTab(self.mechanic_page,self.shell.ui(\"tab.special_mechanisms\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 174,
+      "prechange_line": 174,
+      "before": "        self.tabs.addTab(self.library,\"Roles / Tags / Session Builds\")",
+      "after": "        self.tabs.addTab(self.library,self.shell.ui(\"tab.roles_tags_session_builds\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 187,
+      "prechange_line": 187,
+      "before": "        self.compare_table.setHorizontalHeaderLabels([\"Category\",\"Field / ref\",\"Left\",\"Right\",\"Difference\"])",
+      "after": "        self.compare_table.setHorizontalHeaderLabels([self.shell.ui(\"field.category\"),self.shell.ui(\"field.field_ref\"),self.shell.ui(\"field.left\"),self.shell.ui(\"field.right\"),self.shell.ui(\"field.difference\")])"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 190,
+      "prechange_line": 190,
+      "before": "        self.tabs.addTab(compare_page,\"Compare builds\")",
+      "after": "        self.tabs.addTab(compare_page,self.shell.ui(\"tab.compare_builds\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 197,
+      "prechange_line": 197,
+      "before": "            w.setToolTip(\"Pending verified rules or app Build persistence contract\")",
+      "after": "            w.setToolTip(self.shell.ui(\"hint.pending_verified_rules_or_app_build_persistence_contract\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 536,
+      "prechange_line": 535,
+      "before": "            combo.addItem(\"Base (current index)\",\"BASE\")",
+      "after": "            combo.addItem(self.shell.ui(\"field.base_current_index\"),\"BASE\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 537,
+      "prechange_line": 536,
+      "before": "            combo.addItem(\"Current applied configuration\",\"CURRENT\")",
+      "after": "            combo.addItem(self.shell.ui(\"field.current_applied_configuration\"),\"CURRENT\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 550,
+      "prechange_line": 549,
+      "before": "        self.compare_note.setText(\"Exact same hero and current index only; unknown final values are not equal.\")",
+      "after": "        self.compare_note.setText(self.shell.ui(\"label.exact_same_hero_and_current_index_only_unknown_final_values_are_not_eq\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 570,
+      "prechange_line": 569,
+      "before": "        self.compare_note.setText('Checking current definitions for both selections')",
+      "after": "        self.compare_note.setText(self.shell.ui(\"label.checking_current_definitions_for_both_selections\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 588,
+      "prechange_line": 587,
+      "before": "        self.compare_note.setText(f\"Index {result.index_revision} | {changed} changed evidence/input rows | {unknown} unknown | Execution BLOCKED\")",
+      "after": "        self.compare_note.setText(self.shell.ui(\"label.index_value_value_changed_evidence_input_rows_value_unknown_execution_\").format(result_index_revision=result.index_revision,changed=changed,unknown=unknown))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 597,
+      "prechange_line": 596,
+      "before": "            self.library.message.setText(\"Load a current hero list or exact class first\")",
+      "after": "            self.library.message.setText(self.shell.ui(\"label.load_a_current_hero_list_or_exact_class_first\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 635,
+      "prechange_line": 634,
+      "before": "            self.heroes.addItem(\"Select hero\",None)",
+      "after": "            self.heroes.addItem(self.shell.ui(\"field.select_hero\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 647,
+      "prechange_line": 646,
+      "before": "            self.mod_choices.addItem(\"Select exact definition\",None)",
+      "after": "            self.mod_choices.addItem(self.shell.ui(\"field.select_exact_definition\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 709,
+      "prechange_line": 708,
+      "before": "        self.mechanic_mode.addItem(\"No virtual mode selected\",None)",
+      "after": "        self.mechanic_mode.addItem(self.shell.ui(\"field.no_virtual_mode_selected\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 729,
+      "prechange_line": 728,
+      "before": "            w.addItem(\"Unknown / not selected\",None)",
+      "after": "            w.addItem(self.shell.ui(\"field.unknown_not_selected\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 732,
+      "prechange_line": 731,
+      "before": "            w.addItem(f\"{opt.ref.data_id} | name suffix {opt.name_suffix if opt.name_suffix is not None else '?'}\",opt.ref)",
+      "after": "            w.addItem(self.shell.ui(\"field.value_name_suffix_value\").format(ref_data_id=opt.ref.data_id,opt_name_suffix=opt.name_suffix if opt.name_suffix is not None else \"?\"),opt.ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 747,
+      "prechange_line": 746,
+      "before": "        self.mod_links.addItem(\"Candidate or select related record\",None)",
+      "after": "        self.mod_links.addItem(self.shell.ui(\"field.candidate_or_select_related_record\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "original_line": 772,
+      "prechange_line": 771,
+      "before": "        self.upgrade_links.addItem(\"Select exact record\",None)",
+      "after": "        self.upgrade_links.addItem(self.shell.ui(\"field.select_exact_record\"),None)"
+    }
+  ]
+}

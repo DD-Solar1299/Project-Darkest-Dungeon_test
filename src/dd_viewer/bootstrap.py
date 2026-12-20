@@ -29,9 +29,9 @@ from dd_viewer.backend.services.common.diagnostics import DiagnosticService
 READ_ROUTES=("settings","data","data.base","data.local","data.steam","data.custom","data.workspace")
 
 
-def create_read_session(*, protected_roots=()):
+def create_read_session(*, protected_roots=(), registration_storage=None):
     """Called on the owning worker thread; all settings/index state is volatile."""
-    registry=RegistrationRepository(SessionRegistrationStorage())
+    registry=RegistrationRepository(registration_storage if registration_storage is not None else SessionRegistrationStorage())
     source=SourceService(registry,protected_roots=protected_roots)
     store=IndexStore()
     index=IndexService(ScannerService(),ParserService(),store)
@@ -80,8 +80,9 @@ def create_isolated_workspace_service(draft, *, workspace_store, index_store, se
         authorize_autosave=authorize_autosave, observe_original=observe_original)
 
 
-def create_preferences(navigation,*,ui_language="english"):
-    storage=SessionPreferencesStorage(SettingsSnapshot(ui_language=ui_language,game_language=ui_language))
+def create_preferences(navigation,*,ui_language="english",storage=None):
+    if storage is None:
+        storage=SessionPreferencesStorage(SettingsSnapshot(ui_language=ui_language,game_language=ui_language))
     routes=["home","settings"]
     for group in navigation.groups():
         routes.append(group.group_id)
@@ -93,7 +94,7 @@ def create_diagnostics():
     return DiagnosticService(SessionDiagnosticStorage())
 
 
-def main(argv=None):
+def main(argv=None,*,app_root=None):
     args=list(sys.argv[1:] if argv is None else argv)
     app=QApplication([sys.argv[0]])
     try:
@@ -105,11 +106,17 @@ def main(argv=None):
     if local and Path(local).is_absolute():
         protected.append(Path(local)/"DDViewer")
     diagnostics=create_diagnostics()
-    bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected)),diagnostics=diagnostics)
     navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','hero.list','hero.viewer','hero.build','hero.codex','hero.skin','hero.settings'))
     ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
-    favorites,settings=create_preferences(navigation,ui_language=ui_language)
-    window=AppShell(navigation,app_version,bridge,favorites=favorites,settings_service=settings)
+    if app_root is not None:
+        from dd_viewer.backend.settings.app_preferences import AppPreferencesStorage
+        storage=AppPreferencesStorage(app_root,SettingsSnapshot(ui_language=ui_language,game_language=ui_language))
+        # The worker owns its registration connection; the store opens one connection per operation.
+    else:
+        storage=None
+    bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected),registration_storage=storage),diagnostics=diagnostics)
+    favorites,settings=create_preferences(navigation,ui_language=ui_language,storage=storage)
+    window=AppShell(navigation,app_version,bridge,favorites=favorites,settings_service=settings,app_data_root=app_root)
     window.show()
     if "--smoke" in args:
         QTimer.singleShot(0,window.close)

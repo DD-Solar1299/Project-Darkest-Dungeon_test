@@ -11,7 +11,7 @@ class HeroFileCopyDialog(QDialog):
         self.bridge=panel.bridge
         self.item=SimpleNamespace(record_ref=panel.expected[0])
         self.context=SimpleNamespace(index_revision=panel.expected[1])
-        self.setWindowTitle("Import registered file — isolated Workspace")
+        self.setWindowTitle(self.shell.ui("label.import_registered_file_isolated_workspace"))
         self.resize(800,500)
         layout=QVBoxLayout(self)
         self.copy_panel=HeroCopyPanel(self,selected_file=file)

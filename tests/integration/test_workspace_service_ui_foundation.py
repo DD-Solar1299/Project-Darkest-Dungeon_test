@@ -90,6 +90,17 @@ def test_qt_display_isolated(workspace, monkeypatch):
         assert "SAVE_BLOCK" in panel.details.toPlainText()
         assert "EXPORT_BLOCK" in panel.details.toPlainText()
         assert "candidate.physical.safety" in panel.details.toPlainText()
+        from dd_viewer.frontend.ui_language import LANGUAGE_IDS,ui_text
+        snapshot=s.status()
+        for language in LANGUAGE_IDS:
+            panel.ui=lambda key:ui_text(language,key)
+            panel.render(snapshot)
+            assert panel.save_button.text()==ui_text(language,"common.save")
+            assert ui_text(language,"label.validation_candidate_report") in panel.details.toPlainText()
+            assert "candidate.physical.safety" in panel.details.toPlainText()
+            assert str(snapshot.workspace_id) in panel.summary.text()
+            assert not panel.save_button.isEnabled() and not panel.export_button.isEnabled() and not panel.restore_button.isEnabled()
+
         assert not panel.save_button.isEnabled() and not panel.export_button.isEnabled()
         assert not panel.restore_button.isEnabled()
     finally:

@@ -294,6 +294,10 @@ class WorkspaceCopySession:
 
     def execute(self,intent,*,scopes,revalidate,cancelled):
         self._guard()
+        # A blocked external-import status query is not a copy/edit action.
+        # Preserve existing copy and skin previews, selections and results.
+        if isinstance(intent,CopyIntent) and intent.operation is Op.IMPORT_STATUS:
+            return replace(self._view(),outcome="IMPORT_BLOCKED")
         self._skin_plans.cancel()
         if isinstance(intent,ProjectIntent):
             if self._pending is not None:
@@ -364,10 +368,6 @@ class WorkspaceCopySession:
             self._pending=None
             self._result=()
             self._outcome="CANCELLED"
-        elif op is Op.IMPORT_STATUS:
-            self._pending=None
-            self._result=()
-            self._outcome="IMPORT_BLOCKED"
         return self._view()
 
     def close(self):

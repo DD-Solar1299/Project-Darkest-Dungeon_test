@@ -1,0 +1,1561 @@
+{
+  "base": "65df5962538b1afaa097de4e3f2263c86b82b7b9",
+  "scope": "Historical 126 candidate lines, exact original blob aligned to current source. Existing labels and templates bound, raw values unchanged; remaining skin and dynamic text requires separate new keys and runtime review.",
+  "counts": {
+    "EXISTING_KEY_BOUND": 35,
+    "RAW_EVIDENCE_OR_DATA": 16,
+    "DYNAMIC_REVIEW": 28,
+    "PREVIOUS_KEY_PRESENT": 18,
+    "TEMPLATE_BOUND": 6,
+    "STATIC_REVIEW": 20,
+    "INTERNAL_OPERATION": 1,
+    "REBASE_REVIEW": 2
+  },
+  "rows": [
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 34,
+      "prechange_line": 34,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.source.addItem(\"All sources\",None)",
+      "source_after": "self.source.addItem(self.shell.ui(\"field.all_sources\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 35,
+      "prechange_line": 35,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for source in SOURCE_TYPES:self.source.addItem(source.value,source.value)",
+      "source_after": "for source in SOURCE_TYPES:self.source.addItem(source.value,source.value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 59,
+      "prechange_line": 59,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(self.background_page,\"Hero / Background\")",
+      "source_after": "self.tabs.addTab(self.background_page,self.shell.ui(\"tab.hero_background\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 64,
+      "prechange_line": 64,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.text_search.setPlaceholderText(\"Filter observed key or text\")",
+      "source_after": "self.text_search.setPlaceholderText(self.shell.ui(\"hint.filter_observed_key_or_text\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 67,
+      "prechange_line": 67,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.category.addItem(label,value)",
+      "source_after": "self.category.addItem(label,value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 75,
+      "prechange_line": 75,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(text_page,\"Dialogue / journal evidence\")",
+      "source_after": "self.tabs.addTab(text_page,self.shell.ui(\"tab.dialogue_journal_evidence\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 78,
+      "prechange_line": 78,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(self.mechanic,\"Shared mechanic evidence\")",
+      "source_after": "self.tabs.addTab(self.mechanic,self.shell.ui(\"tab.shared_mechanic_evidence\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 94,
+      "prechange_line": 94,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(content_page,\"Party / Town / Buildings\")",
+      "source_after": "self.tabs.addTab(content_page,self.shell.ui(\"tab.party_town_buildings\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 98,
+      "prechange_line": 98,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(self.special_panel,\"Special events\")",
+      "source_after": "self.tabs.addTab(self.special_panel,self.shell.ui(\"tab.special_events\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 105,
+      "prechange_line": 105,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.related_category.addItem(\"All types\",None)",
+      "source_after": "self.related_category.addItem(self.shell.ui(\"field.all_types\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 109,
+      "prechange_line": 109,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.related_class.addItem(label,value)",
+      "source_after": "self.related_class.addItem(label,value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 112,
+      "prechange_line": 112,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.related_search.setPlaceholderText(\"Filter ID / summary\")",
+      "source_after": "self.related_search.setPlaceholderText(self.shell.ui(\"hint.filter_id_summary\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 134,
+      "prechange_line": 134,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(self.related_page,\"Related content / More\")",
+      "source_after": "self.tabs.addTab(self.related_page,self.shell.ui(\"tab.related_content_more\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 138,
+      "prechange_line": 138,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.registered_mode.addItem(\"List\",\"list\")",
+      "source_after": "self.registered_mode.addItem(self.shell.ui(\"field.list\"),\"list\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 139,
+      "prechange_line": 139,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.registered_mode.addItem(\"Graph\",\"graph\")",
+      "source_after": "self.registered_mode.addItem(self.shell.ui(\"field.graph\"),\"graph\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 161,
+      "prechange_line": 161,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(self.registered_page,\"Registered relations\")",
+      "source_after": "self.tabs.addTab(self.registered_page,self.shell.ui(\"tab.registered_relations\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 173,
+      "prechange_line": 173,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.tabs.addTab(self.coverage,\"Coverage / limitations\")",
+      "source_after": "self.tabs.addTab(self.coverage,self.shell.ui(\"tab.coverage_limitations\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 209,
+      "prechange_line": 209,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.search.setPlaceholderText(self.shell.ui(\"hint.hero_name_or_id\"))",
+      "source_after": "self.search.setPlaceholderText(self.shell.ui(\"hint.hero_name_or_id\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 210,
+      "prechange_line": 210,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.load.setText(self.shell.ui(\"action.load_heroes\"))",
+      "source_after": "self.load.setText(self.shell.ui(\"action.load_heroes\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 211,
+      "prechange_line": 211,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.next.setText(self.shell.ui(\"action.next\"))",
+      "source_after": "self.next.setText(self.shell.ui(\"action.next\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 212,
+      "prechange_line": 212,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.select.setText(self.shell.ui(\"action.open_selected\"))",
+      "source_after": "self.select.setText(self.shell.ui(\"action.open_selected\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 292,
+      "prechange_line": 292,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.note.setText(\"READ ONLY · candidates are not verified dialogue/story associations\"+(\" | \"+self.message if self.message else \"\"))",
+      "source_after": "self.note.setText(self.shell.ui(\"label.read_only_candidates_are_not_verified_dialogue_story_associations\")+(\" | \"+self.message if self.message else \"\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 381,
+      "prechange_line": 381,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.related_list.addItem(item)",
+      "source_after": "self.related_list.addItem(item)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 382,
+      "prechange_line": 382,
+      "classification": "TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.related_note.setText(f\"{report.coverage} | {self.related_list.count()} shown / {len(report.entries)} evidence entries | Name: Data ID fallback\")",
+      "source_after": "self.related_note.setText(self.shell.ui(\"label.value_value_shown_value_evidence_entries_name_data_id_fallback\").format(report_coverage=report.coverage,value_1=self.related_list.count(),report_entries_count=len(report.entries)))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 446,
+      "prechange_line": 446,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.registered_note.setText(\"Registered relation lookup unavailable\")",
+      "source_after": "self.registered_note.setText(self.shell.ui(\"label.registered_relation_lookup_unavailable\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 450,
+      "prechange_line": 450,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.registered_note.setText(\"Registered relation lookup failed\")",
+      "source_after": "self.registered_note.setText(self.shell.ui(\"error.registered_relation_lookup_failed\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 454,
+      "prechange_line": 454,
+      "classification": "TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.registered_note.setText(f\"Registered relation status: {result.data.status} | session only\")",
+      "source_after": "self.registered_note.setText(self.shell.ui(\"status.registered_relation_status_value_session_only\").format(data_status=result.data.status))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 458,
+      "prechange_line": 458,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.registered_list.addItem(item)",
+      "source_after": "self.registered_list.addItem(item)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 555,
+      "prechange_line": 555,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.choices.addItem(\"Select exact hero\",None)",
+      "source_after": "self.choices.addItem(self.shell.ui(\"field.select_exact_hero\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 559,
+      "prechange_line": 559,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.choices.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+      "source_after": "self.choices.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 580,
+      "prechange_line": 580,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.comic_note.setText(\"App comic lookup unavailable\")",
+      "source_after": "self.comic_note.setText(self.shell.ui(\"label.app_comic_lookup_unavailable\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 585,
+      "prechange_line": 585,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.comic_note.setText(\"App comic lookup unavailable\")",
+      "source_after": "self.comic_note.setText(self.shell.ui(\"label.app_comic_lookup_unavailable\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 589,
+      "prechange_line": 589,
+      "classification": "TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.comic_note.setText(f\"Background comic — {lookup.status} | staged candidates {len(lookup.candidates)} | images unavailable until provenance and format verification\")",
+      "source_after": "self.comic_note.setText(self.shell.ui(\"status.background_comic_value_staged_candidates_value_images_unavailable_unti\").format(lookup_status=lookup.status,lookup_candidates_count=len(lookup.candidates)))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 616,
+      "prechange_line": 616,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.content_choices.addItem(\"Select exact content / relation\",None)",
+      "source_after": "self.content_choices.addItem(self.shell.ui(\"field.select_exact_content_relation\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 620,
+      "prechange_line": 620,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.content_choices.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)",
+      "source_after": "self.content_choices.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 647,
+      "prechange_line": 647,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.related_category.addItem(\"All types\",None)",
+      "source_after": "self.related_category.addItem(self.shell.ui(\"field.all_types\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 650,
+      "prechange_line": 650,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.related_category.addItem(kind,kind)",
+      "source_after": "self.related_category.addItem(kind,kind)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "original_line": 670,
+      "prechange_line": 670,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.text_list.addItem(item)",
+      "source_after": "self.text_list.addItem(item)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 76,
+      "prechange_line": 76,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.hero_source.addItem(\"All sources\",None)",
+      "source_after": "self.hero_source.addItem(self.shell.ui(\"field.all_sources\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 77,
+      "prechange_line": 77,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for kind in SOURCE_TYPES:self.hero_source.addItem(kind.value,kind.value)",
+      "source_after": "for kind in SOURCE_TYPES:self.hero_source.addItem(kind.value,kind.value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 90,
+      "prechange_line": 90,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.scan_scope.addItem(\"All registered sources\",(\"all\",None))",
+      "source_after": "self.scan_scope.addItem(\"All registered sources\",(\"all\",None))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 91,
+      "prechange_line": 91,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for kind in SOURCE_TYPES:self.scan_scope.addItem(kind.value,(\"type\",kind.value))",
+      "source_after": "for kind in SOURCE_TYPES:self.scan_scope.addItem(kind.value,(\"type\",kind.value))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 109,
+      "prechange_line": 109,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.sort.addItem(label,key)",
+      "source_after": "self.sort.addItem(label,key)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 111,
+      "prechange_line": 111,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.direction.addItem(\"Ascending\",False)",
+      "source_after": "self.direction.addItem(\"Ascending\",False)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 112,
+      "prechange_line": 112,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.direction.addItem(\"Descending\",True)",
+      "source_after": "self.direction.addItem(\"Descending\",True)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 114,
+      "prechange_line": 114,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.filter_source.addItem(\"All scanned sources\",\"\")",
+      "source_after": "self.filter_source.addItem(\"All scanned sources\",\"\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 116,
+      "prechange_line": 116,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.filter_compatibility.addItem(\"All classifications\",\"\")",
+      "source_after": "self.filter_compatibility.addItem(\"All classifications\",\"\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 117,
+      "prechange_line": 117,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for value in CLASSIFICATIONS:self.filter_compatibility.addItem(value,value)",
+      "source_after": "for value in CLASSIFICATIONS:self.filter_compatibility.addItem(value,value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 122,
+      "prechange_line": 122,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "for label,key in ((\"All selections\",\"\"),(\"Selected\",\"selected\"),(\"Unselected\",\"unselected\")):self.filter_selected.addItem(label,key)",
+      "source_after": "for label,key in ((\"All selections\",\"\"),(\"Selected\",\"selected\"),(\"Unselected\",\"unselected\")):self.filter_selected.addItem(label,key)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 124,
+      "prechange_line": 124,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.filter_issue.addItem(\"All issues\",\"\")",
+      "source_after": "self.filter_issue.addItem(\"All issues\",\"\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 125,
+      "prechange_line": 125,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for value in ISSUES:self.filter_issue.addItem(value,value)",
+      "source_after": "for value in ISSUES:self.filter_issue.addItem(value,value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 145,
+      "prechange_line": 145,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_tabs.addTab(self.details,\"Details\")",
+      "source_after": "self.preview_tabs.addTab(self.details,\"Details\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 161,
+      "prechange_line": 161,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_tabs.addTab(preview_page,\"Original preview\")",
+      "source_after": "self.preview_tabs.addTab(preview_page,\"Original preview\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 163,
+      "prechange_line": 163,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_tabs.addTab(self.palette,\"Palette\")",
+      "source_after": "self.preview_tabs.addTab(self.palette,\"Palette\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 166,
+      "prechange_line": 166,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_tabs.addTab(self.resource_info,\"Resource conflicts\")",
+      "source_after": "self.preview_tabs.addTab(self.resource_info,\"Resource conflicts\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 180,
+      "prechange_line": 180,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_tabs.addTab(review_page,\"Merge review\")",
+      "source_after": "self.preview_tabs.addTab(review_page,\"Merge review\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 182,
+      "prechange_line": 182,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_tabs.addTab(self.fx,\"FX providers\")",
+      "source_after": "self.preview_tabs.addTab(self.fx,\"FX providers\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 185,
+      "prechange_line": 185,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_tabs.addTab(self.plan_info,\"Merge plan\")",
+      "source_after": "self.preview_tabs.addTab(self.plan_info,\"Merge plan\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 195,
+      "prechange_line": 195,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.config_targets.addItem(\"New volatile configuration draft\",None)",
+      "source_after": "self.config_targets.addItem(\"New volatile configuration draft\",None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 208,
+      "prechange_line": 208,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_tabs.addTab(config_tab,\"Configuration\")",
+      "source_after": "self.preview_tabs.addTab(config_tab,\"Configuration\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 242,
+      "prechange_line": 242,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.pack_reason.setPlaceholderText(\"Explicit request reason\")",
+      "source_after": "self.pack_reason.setPlaceholderText(\"Explicit request reason\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 265,
+      "prechange_line": 265,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_tabs.addTab(self.pack_tab,\"Pack preparation\")",
+      "source_after": "self.preview_tabs.addTab(self.pack_tab,\"Pack preparation\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 308,
+      "prechange_line": 308,
+      "classification": "INTERNAL_OPERATION",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "def t(self,ko,en):return self.shell.tr_pair(ko,en)",
+      "source_after": "def t(self,ko,en):return self.shell.tr_pair(ko,en)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 323,
+      "prechange_line": 323,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.heading.setText(self.shell.ui(\"alpha.skin.inventory_notice\"))",
+      "source_after": "self.heading.setText(self.shell.ui(\"alpha.skin.inventory_notice\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 324,
+      "prechange_line": 324,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.search.setPlaceholderText(self.shell.ui(\"hint.hero_name_or_id\"))",
+      "source_after": "self.search.setPlaceholderText(self.shell.ui(\"hint.hero_name_or_id\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 325,
+      "prechange_line": 325,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.load.setText(self.shell.ui(\"action.load_heroes\"))",
+      "source_after": "self.load.setText(self.shell.ui(\"action.load_heroes\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 326,
+      "prechange_line": 326,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.next.setText(self.shell.ui(\"action.next\"))",
+      "source_after": "self.next.setText(self.shell.ui(\"action.next\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 327,
+      "prechange_line": 327,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.select.setText(self.shell.ui(\"alpha.skin.select_and_scan\"))",
+      "source_after": "self.select.setText(self.shell.ui(\"alpha.skin.select_and_scan\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 328,
+      "prechange_line": 328,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.scan.setText(self.shell.ui(\"alpha.skin.reload_candidates\"))",
+      "source_after": "self.scan.setText(self.shell.ui(\"alpha.skin.reload_candidates\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 329,
+      "prechange_line": 329,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.cancel.setText(self.shell.ui(\"common.cancel\"))",
+      "source_after": "self.cancel.setText(self.shell.ui(\"common.cancel\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 330,
+      "prechange_line": 330,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.merge.setText(self.shell.ui(\"alpha.skin.merge_gated\"))",
+      "source_after": "self.merge.setText(self.shell.ui(\"alpha.skin.merge_gated\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 331,
+      "prechange_line": 331,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.preview_load.setText(self.shell.ui(\"alpha.skin.inspect_assets\"))",
+      "source_after": "self.preview_load.setText(self.shell.ui(\"alpha.skin.inspect_assets\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 332,
+      "prechange_line": 332,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.candidate_search.setPlaceholderText(self.shell.ui(\"alpha.skin.search_ids\"))",
+      "source_after": "self.candidate_search.setPlaceholderText(self.shell.ui(\"alpha.skin.search_ids\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 333,
+      "prechange_line": 333,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.reset_filters.setText(self.shell.ui(\"alpha.skin.reset_filters\"))",
+      "source_after": "self.reset_filters.setText(self.shell.ui(\"alpha.skin.reset_filters\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 334,
+      "prechange_line": 334,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.select_visible.setText(self.shell.ui(\"alpha.skin.select_results\"))",
+      "source_after": "self.select_visible.setText(self.shell.ui(\"alpha.skin.select_results\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 335,
+      "prechange_line": 335,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.deselect_visible.setText(self.shell.ui(\"alpha.skin.deselect_results\"))",
+      "source_after": "self.deselect_visible.setText(self.shell.ui(\"alpha.skin.deselect_results\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 336,
+      "prechange_line": 336,
+      "classification": "PREVIOUS_KEY_PRESENT",
+      "status": "KEY_PRESENT_REVIEW_SURROUNDING_TEXT",
+      "source_before": "self.clear_selection.setText(self.shell.ui(\"alpha.skin.clear_selection\"))",
+      "source_after": "self.clear_selection.setText(self.shell.ui(\"alpha.skin.clear_selection\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 386,
+      "prechange_line": 386,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.status.setText(message)",
+      "source_after": "self.status.setText(message)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 425,
+      "prechange_line": 425,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.status.setText(\"Loading committed inventory\" if operation==\"scan\" else \"Loading exact original preview\" if operation==\"preview\" else \"Loading hero choices\")",
+      "source_after": "self.status.setText(\"Loading committed inventory\" if operation==\"scan\" else \"Loading exact original preview\" if operation==\"preview\" else \"Loading hero choices\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 449,
+      "prechange_line": 449,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.hero_label.setText(f\"{self.hero_names[0] if self.hero_names else ref.data_id} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}\")",
+      "source_after": "self.hero_label.setText(f\"{self.hero_names[0] if self.hero_names else ref.data_id} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 491,
+      "prechange_line": 491,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.heroes.addItem(\"Select exact hero\",None)",
+      "source_after": "self.heroes.addItem(self.shell.ui(\"field.select_exact_hero\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 495,
+      "prechange_line": 495,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.heroes.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+      "source_after": "self.heroes.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 498,
+      "prechange_line": 498,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.status.setText(\"Select exact hero | \"+(\"partial hero coverage\" if self.page.total is None else f\"{self.page.total} hero candidates\"))",
+      "source_after": "self.status.setText(\"Select exact hero | \"+(\"partial hero coverage\" if self.page.total is None else f\"{self.page.total} hero candidates\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 528,
+      "prechange_line": 528,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.scan_scope.addItem(label,(\"source\",str(source.source_id)))",
+      "source_after": "self.scan_scope.addItem(label,(\"source\",str(source.source_id)))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 530,
+      "prechange_line": 530,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.status.setText(f\"{len(report.candidates)} candidate(s) | {report.coverage} | observed default: {report.default_skin_id or 'UNKNOWN'} | {report.default_reason}\")",
+      "source_after": "self.status.setText(f\"{len(report.candidates)} candidate(s) | {report.coverage} | observed default: {report.default_skin_id or 'UNKNOWN'} | {report.default_reason}\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 537,
+      "prechange_line": 537,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.filter_source.addItem(\"All scanned sources\",\"\")",
+      "source_after": "self.filter_source.addItem(\"All scanned sources\",\"\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 538,
+      "prechange_line": 538,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for kind in SOURCE_TYPES:self.filter_source.addItem(kind.value,\"type:\"+kind.value)",
+      "source_after": "for kind in SOURCE_TYPES:self.filter_source.addItem(kind.value,\"type:\"+kind.value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 541,
+      "prechange_line": 541,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.filter_source.addItem(f\"{source.source_type.value} | {source.mod_id or 'ID unavailable'} | {source.source_id}\",\"source:\"+str(source.source_id))",
+      "source_after": "self.filter_source.addItem(f\"{source.source_type.value} | {source.mod_id or 'ID unavailable'} | {source.source_id}\",\"source:\"+str(source.source_id))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 572,
+      "prechange_line": 572,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.candidates.addItem(item)",
+      "source_after": "self.candidates.addItem(item)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 588,
+      "prechange_line": 588,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.counts.setText(self.t(f\"전체 {total} · 검색 결과 {len(self.visible_candidates)} · 선택 {len(ids)} (표시 중 {visible})\",",
+      "source_after": "self.counts.setText(self.t(f\"전체 {total} · 검색 결과 {len(self.visible_candidates)} · 선택 {len(ids)} (표시 중 {visible})\","
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 856,
+      "prechange_line": 856,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.pack_heroes.addItem(f\"{ref.data_id} | {ref.source_id} | {ref.record_id} | skins {len(inp.selected)} | FX {len(inp.fx_selection.enabled_ids)}\",ref.record_id)",
+      "source_after": "self.pack_heroes.addItem(f\"{ref.data_id} | {ref.source_id} | {ref.record_id} | skins {len(inp.selected)} | FX {len(inp.fx_selection.enabled_ids)}\",ref.record_id)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 860,
+      "prechange_line": 860,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.pack_hero_notice.setText(message or (f\"{len(self.pack_session.inputs)} captured hero(s); current editor changes require Add / update.\"",
+      "source_after": "self.pack_hero_notice.setText(message or (f\"{len(self.pack_session.inputs)} captured hero(s); current editor changes require Add / update.\""
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 947,
+      "prechange_line": 947,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.pack_decision_notice.setText(\"Request rejected: current claim or reason is not eligible. Previous review retained.\")",
+      "source_after": "self.pack_decision_notice.setText(\"Request rejected: current claim or reason is not eligible. Previous review retained.\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 955,
+      "prechange_line": 955,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.pack_decision_notice.setText(\"Review request updated; no files changed.\")",
+      "source_after": "self.pack_decision_notice.setText(\"Review request updated; no files changed.\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 980,
+      "prechange_line": 980,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.pack_claims.addItem(f\"{claim.hero_id} | {row.scope} | {row.resource.ref.path} | {row.source.source_id} -> {row.path or 'UNKNOWN'}\",claim)",
+      "source_after": "self.pack_claims.addItem(f\"{claim.hero_id} | {row.scope} | {row.resource.ref.path} | {row.source.source_id} -> {row.path or 'UNKNOWN'}\",claim)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1046,
+      "prechange_line": 1046,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_label.setText(message)",
+      "source_after": "self.preview_label.setText(message)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1055,
+      "prechange_line": 1055,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.preview_files.addItem(\"Select original PNG / Atlas / Skeleton\",None)",
+      "source_after": "self.preview_files.addItem(\"Select original PNG / Atlas / Skeleton\",None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1058,
+      "prechange_line": 1058,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for file in files:self.preview_files.addItem(file.path,file)",
+      "source_after": "for file in files:self.preview_files.addItem(file.path,file)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1092,
+      "prechange_line": 1092,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.status.setText(reason)",
+      "source_after": "self.status.setText(reason)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1105,
+      "prechange_line": 1105,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "else:self.preview_label.setText(\"PNG decode rejected\" if p.status==\"PNG_READY\" else p.status)",
+      "source_after": "else:self.preview_label.setText(\"PNG decode rejected\" if p.status==\"PNG_READY\" else p.status)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1120,
+      "prechange_line": 1120,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.status.setText(\"Original asset preview | \"+p.status)",
+      "source_after": "self.status.setText(\"Original asset preview | \"+p.status)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1163,
+      "prechange_line": 1163,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.config_dirty_label.setText(\"Changes since volatile configuration: \"+dirty+\" | Durable save: NOT_RUN\")",
+      "source_after": "self.config_dirty_label.setText(\"Changes since volatile configuration: \"+dirty+\" | Durable save: NOT_RUN\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1164,
+      "prechange_line": 1164,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.config_confirm.setToolTip(self.config_dirty_label.text())",
+      "source_after": "self.config_confirm.setToolTip(self.config_dirty_label.text())"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1220,
+      "prechange_line": 1220,
+      "classification": "STATIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.config_targets.addItem(\"New volatile configuration draft\",None)",
+      "source_after": "self.config_targets.addItem(\"New volatile configuration draft\",None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1222,
+      "prechange_line": 1222,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.config_targets.addItem(f\"{row.name} | {row.workspace_id} | g{row.generation} | schema {row.schema_version} | {row.read_status}\",row)",
+      "source_after": "self.config_targets.addItem(f\"{row.name} | {row.workspace_id} | g{row.generation} | schema {row.schema_version} | {row.read_status}\",row)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1224,
+      "prechange_line": 1224,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.config_targets.addItem(f\"Attach to existing Workspace | {target.workspace_id} | g{target.generation} | {target.original_copy_count} original copies\",target)",
+      "source_after": "self.config_targets.addItem(f\"Attach to existing Workspace | {target.workspace_id} | g{target.generation} | {target.original_copy_count} original copies\",target)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "original_line": 1244,
+      "prechange_line": 1244,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.pack_name.setText(view.config.pack_name)",
+      "source_after": "self.pack_name.setText(view.config.pack_name)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 45,
+      "prechange_line": 45,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.source.addItem(\"All sources\",None)",
+      "source_after": "self.source.addItem(self.shell.ui(\"field.all_sources\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 46,
+      "prechange_line": 46,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "for kind in SOURCE_TYPES:self.source.addItem(kind.value,kind.value)",
+      "source_after": "for kind in SOURCE_TYPES:self.source.addItem(kind.value,kind.value)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 75,
+      "prechange_line": 75,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.sections.addTab(comic_page,\"Background comic\")",
+      "source_after": "self.sections.addTab(comic_page,self.shell.ui(\"tab.background_comic\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 78,
+      "prechange_line": 78,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.sections.addTab(self.relation_editor,\"Registered relations\")",
+      "source_after": "self.sections.addTab(self.relation_editor,self.shell.ui(\"tab.registered_relations\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 105,
+      "classification": "REBASE_REVIEW",
+      "source_before": "        self.heading.setText(self.shell.tr_pair(",
+      "status": "OPEN"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 108,
+      "classification": "REBASE_REVIEW",
+      "source_before": "        self.search.setPlaceholderText(self.shell.tr_pair(\"영웅 이름 / ID\",\"Hero name / ID\"))",
+      "status": "OPEN"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 132,
+      "prechange_line": 130,
+      "classification": "DYNAMIC_REVIEW",
+      "status": "OPEN",
+      "source_before": "self.status.setText(reason)",
+      "source_after": "self.status.setText(reason)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 147,
+      "prechange_line": 145,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.status.setText(\"Request rejected\")",
+      "source_after": "self.status.setText(self.shell.ui(\"status.request_rejected\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 192,
+      "prechange_line": 190,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.heroes.addItem(\"Select exact hero\",None)",
+      "source_after": "self.heroes.addItem(self.shell.ui(\"field.select_exact_hero\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 196,
+      "prechange_line": 194,
+      "classification": "RAW_EVIDENCE_OR_DATA",
+      "status": "PRESERVE_RAW_IDENTITY",
+      "source_before": "self.heroes.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+      "source_after": "self.heroes.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 198,
+      "prechange_line": 196,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.status.setText(\"Select exact hero\")",
+      "source_after": "self.status.setText(self.shell.ui(\"status.select_exact_hero\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 213,
+      "prechange_line": 211,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.status.setText(\"Comic lookup unavailable\")",
+      "source_after": "self.status.setText(self.shell.ui(\"status.comic_lookup_unavailable\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 220,
+      "prechange_line": 218,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.records.addItem(\"Select staged candidate\",None)",
+      "source_after": "self.records.addItem(self.shell.ui(\"field.select_staged_candidate\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 223,
+      "prechange_line": 221,
+      "classification": "TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.records.addItem(f\"{claim_label(candidate.origin)} | {candidate.status} | {candidate.page_count} pages\",candidate)",
+      "source_after": "self.records.addItem(self.shell.ui(\"status.value_value_value_pages\").format(value_1=claim_label(candidate.origin),candidate_status=candidate.status,candidate_page_count=candidate.page_count),candidate)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 227,
+      "prechange_line": 225,
+      "classification": "TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.status.setText(f\"{self.hero_ref.data_id} | {self.hero_ref.source_id} | r{self.hero_ref.record_revision} | {self.lookup.status} | session only\")",
+      "source_after": "self.status.setText(self.shell.ui(\"status.value_value_rvalue_value_session_only\").format(hero_ref_data_id=self.hero_ref.data_id,hero_ref_source_id=self.hero_ref.source_id,hero_ref_record_revision=self.hero_ref.record_revision,lookup_status=self.lookup.status))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 237,
+      "prechange_line": 235,
+      "classification": "TEMPLATE_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "self.pages.addItem(f\"Page {i+1} | SHA-256 {digest}\")",
+      "source_after": "self.pages.addItem(self.shell.ui(\"field.page_value_sha_256_value\").format(page_number=i+1,digest=digest))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 260,
+      "prechange_line": 258,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "w.setToolTip(\"Trusted ingestion and native format verification are not implemented\")",
+      "source_after": "w.setToolTip(self.shell.ui(\"hint.trusted_ingestion_and_native_format_verification_are_not_implemented\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 272,
+      "prechange_line": 270,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.status.setText(result.errors[0].message_key if result.errors else \"Reorder failed\")",
+      "source_after": "if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.status.setText(result.errors[0].message_key if result.errors else self.shell.ui(\"error.reorder_failed\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "original_line": 281,
+      "prechange_line": 279,
+      "classification": "EXISTING_KEY_BOUND",
+      "status": "BOUND_RUNTIME_REVIEW_PENDING",
+      "source_before": "if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.status.setText(result.errors[0].message_key if result.errors else \"Delete failed\")",
+      "source_after": "if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.status.setText(result.errors[0].message_key if result.errors else self.shell.ui(\"error.delete_failed\"))"
+    }
+  ],
+  "applied": [
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 34,
+      "prechange_line": 34,
+      "before": "        self.source.addItem(\"All sources\",None)",
+      "after": "        self.source.addItem(self.shell.ui(\"field.all_sources\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 59,
+      "prechange_line": 59,
+      "before": "        self.tabs.addTab(self.background_page,\"Hero / Background\")",
+      "after": "        self.tabs.addTab(self.background_page,self.shell.ui(\"tab.hero_background\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 64,
+      "prechange_line": 64,
+      "before": "        self.text_search.setPlaceholderText(\"Filter observed key or text\")",
+      "after": "        self.text_search.setPlaceholderText(self.shell.ui(\"hint.filter_observed_key_or_text\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 75,
+      "prechange_line": 75,
+      "before": "        self.tabs.addTab(text_page,\"Dialogue / journal evidence\")",
+      "after": "        self.tabs.addTab(text_page,self.shell.ui(\"tab.dialogue_journal_evidence\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 78,
+      "prechange_line": 78,
+      "before": "        self.tabs.addTab(self.mechanic,\"Shared mechanic evidence\")",
+      "after": "        self.tabs.addTab(self.mechanic,self.shell.ui(\"tab.shared_mechanic_evidence\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 94,
+      "prechange_line": 94,
+      "before": "        self.tabs.addTab(content_page,\"Party / Town / Buildings\")",
+      "after": "        self.tabs.addTab(content_page,self.shell.ui(\"tab.party_town_buildings\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 98,
+      "prechange_line": 98,
+      "before": "        self.tabs.addTab(self.special_panel,\"Special events\")",
+      "after": "        self.tabs.addTab(self.special_panel,self.shell.ui(\"tab.special_events\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 105,
+      "prechange_line": 105,
+      "before": "        self.related_category.addItem(\"All types\",None)",
+      "after": "        self.related_category.addItem(self.shell.ui(\"field.all_types\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 112,
+      "prechange_line": 112,
+      "before": "        self.related_search.setPlaceholderText(\"Filter ID / summary\")",
+      "after": "        self.related_search.setPlaceholderText(self.shell.ui(\"hint.filter_id_summary\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 134,
+      "prechange_line": 134,
+      "before": "        self.tabs.addTab(self.related_page,\"Related content / More\")",
+      "after": "        self.tabs.addTab(self.related_page,self.shell.ui(\"tab.related_content_more\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 138,
+      "prechange_line": 138,
+      "before": "        self.registered_mode.addItem(\"List\",\"list\")",
+      "after": "        self.registered_mode.addItem(self.shell.ui(\"field.list\"),\"list\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 139,
+      "prechange_line": 139,
+      "before": "        self.registered_mode.addItem(\"Graph\",\"graph\")",
+      "after": "        self.registered_mode.addItem(self.shell.ui(\"field.graph\"),\"graph\")"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 161,
+      "prechange_line": 161,
+      "before": "        self.tabs.addTab(self.registered_page,\"Registered relations\")",
+      "after": "        self.tabs.addTab(self.registered_page,self.shell.ui(\"tab.registered_relations\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 173,
+      "prechange_line": 173,
+      "before": "        self.tabs.addTab(self.coverage,\"Coverage / limitations\")",
+      "after": "        self.tabs.addTab(self.coverage,self.shell.ui(\"tab.coverage_limitations\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 292,
+      "prechange_line": 292,
+      "before": "        self.note.setText(\"READ ONLY · candidates are not verified dialogue/story associations\"+(\" | \"+self.message if self.message else \"\"))",
+      "after": "        self.note.setText(self.shell.ui(\"label.read_only_candidates_are_not_verified_dialogue_story_associations\")+(\" | \"+self.message if self.message else \"\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 382,
+      "prechange_line": 382,
+      "before": "        self.related_note.setText(f\"{report.coverage} | {self.related_list.count()} shown / {len(report.entries)} evidence entries | Name: Data ID fallback\")",
+      "after": "        self.related_note.setText(self.shell.ui(\"label.value_value_shown_value_evidence_entries_name_data_id_fallback\").format(report_coverage=report.coverage,value_1=self.related_list.count(),report_entries_count=len(report.entries)))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 446,
+      "prechange_line": 446,
+      "before": "            self.registered_note.setText(\"Registered relation lookup unavailable\")",
+      "after": "            self.registered_note.setText(self.shell.ui(\"label.registered_relation_lookup_unavailable\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 450,
+      "prechange_line": 450,
+      "before": "            self.registered_note.setText(\"Registered relation lookup failed\")",
+      "after": "            self.registered_note.setText(self.shell.ui(\"error.registered_relation_lookup_failed\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 454,
+      "prechange_line": 454,
+      "before": "        self.registered_note.setText(f\"Registered relation status: {result.data.status} | session only\")",
+      "after": "        self.registered_note.setText(self.shell.ui(\"status.registered_relation_status_value_session_only\").format(data_status=result.data.status))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 555,
+      "prechange_line": 555,
+      "before": "            self.choices.addItem(\"Select exact hero\",None)",
+      "after": "            self.choices.addItem(self.shell.ui(\"field.select_exact_hero\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 580,
+      "prechange_line": 580,
+      "before": "            self.comic_note.setText(\"App comic lookup unavailable\")",
+      "after": "            self.comic_note.setText(self.shell.ui(\"label.app_comic_lookup_unavailable\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 585,
+      "prechange_line": 585,
+      "before": "            self.comic_note.setText(\"App comic lookup unavailable\")",
+      "after": "            self.comic_note.setText(self.shell.ui(\"label.app_comic_lookup_unavailable\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 589,
+      "prechange_line": 589,
+      "before": "        self.comic_note.setText(f\"Background comic — {lookup.status} | staged candidates {len(lookup.candidates)} | images unavailable until provenance and format verification\")",
+      "after": "        self.comic_note.setText(self.shell.ui(\"status.background_comic_value_staged_candidates_value_images_unavailable_unti\").format(lookup_status=lookup.status,lookup_candidates_count=len(lookup.candidates)))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 616,
+      "prechange_line": 616,
+      "before": "        self.content_choices.addItem(\"Select exact content / relation\",None)",
+      "after": "        self.content_choices.addItem(self.shell.ui(\"field.select_exact_content_relation\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "original_line": 647,
+      "prechange_line": 647,
+      "before": "        self.related_category.addItem(\"All types\",None)",
+      "after": "        self.related_category.addItem(self.shell.ui(\"field.all_types\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_line": 76,
+      "prechange_line": 76,
+      "before": "        self.hero_source.addItem(\"All sources\",None)",
+      "after": "        self.hero_source.addItem(self.shell.ui(\"field.all_sources\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "original_line": 491,
+      "prechange_line": 491,
+      "before": "            self.heroes.addItem(\"Select exact hero\",None)",
+      "after": "            self.heroes.addItem(self.shell.ui(\"field.select_exact_hero\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 45,
+      "prechange_line": 45,
+      "before": "        self.source.addItem(\"All sources\",None)",
+      "after": "        self.source.addItem(self.shell.ui(\"field.all_sources\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 75,
+      "prechange_line": 75,
+      "before": "        self.sections.addTab(comic_page,\"Background comic\")",
+      "after": "        self.sections.addTab(comic_page,self.shell.ui(\"tab.background_comic\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 78,
+      "prechange_line": 78,
+      "before": "        self.sections.addTab(self.relation_editor,\"Registered relations\")",
+      "after": "        self.sections.addTab(self.relation_editor,self.shell.ui(\"tab.registered_relations\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 147,
+      "prechange_line": 145,
+      "before": "            self.status.setText(\"Request rejected\")",
+      "after": "            self.status.setText(self.shell.ui(\"status.request_rejected\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 192,
+      "prechange_line": 190,
+      "before": "            self.heroes.addItem(\"Select exact hero\",None)",
+      "after": "            self.heroes.addItem(self.shell.ui(\"field.select_exact_hero\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 198,
+      "prechange_line": 196,
+      "before": "            self.status.setText(\"Select exact hero\")",
+      "after": "            self.status.setText(self.shell.ui(\"status.select_exact_hero\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 213,
+      "prechange_line": 211,
+      "before": "            self.status.setText(\"Comic lookup unavailable\")",
+      "after": "            self.status.setText(self.shell.ui(\"status.comic_lookup_unavailable\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 220,
+      "prechange_line": 218,
+      "before": "        self.records.addItem(\"Select staged candidate\",None)",
+      "after": "        self.records.addItem(self.shell.ui(\"field.select_staged_candidate\"),None)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 223,
+      "prechange_line": 221,
+      "before": "            self.records.addItem(f\"{claim_label(candidate.origin)} | {candidate.status} | {candidate.page_count} pages\",candidate)",
+      "after": "            self.records.addItem(self.shell.ui(\"status.value_value_value_pages\").format(value_1=claim_label(candidate.origin),candidate_status=candidate.status,candidate_page_count=candidate.page_count),candidate)"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 227,
+      "prechange_line": 225,
+      "before": "        self.status.setText(f\"{self.hero_ref.data_id} | {self.hero_ref.source_id} | r{self.hero_ref.record_revision} | {self.lookup.status} | session only\")",
+      "after": "        self.status.setText(self.shell.ui(\"status.value_value_rvalue_value_session_only\").format(hero_ref_data_id=self.hero_ref.data_id,hero_ref_source_id=self.hero_ref.source_id,hero_ref_record_revision=self.hero_ref.record_revision,lookup_status=self.lookup.status))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 237,
+      "prechange_line": 235,
+      "before": "                self.pages.addItem(f\"Page {i+1} | SHA-256 {digest}\")",
+      "after": "                self.pages.addItem(self.shell.ui(\"field.page_value_sha_256_value\").format(page_number=i+1,digest=digest))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 260,
+      "prechange_line": 258,
+      "before": "            w.setToolTip(\"Trusted ingestion and native format verification are not implemented\")",
+      "after": "            w.setToolTip(self.shell.ui(\"hint.trusted_ingestion_and_native_format_verification_are_not_implemented\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 272,
+      "prechange_line": 270,
+      "before": "        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.status.setText(result.errors[0].message_key if result.errors else \"Reorder failed\")",
+      "after": "        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.status.setText(result.errors[0].message_key if result.errors else self.shell.ui(\"error.reorder_failed\"))"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "original_line": 281,
+      "prechange_line": 279,
+      "before": "        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.status.setText(result.errors[0].message_key if result.errors else \"Delete failed\")",
+      "after": "        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.status.setText(result.errors[0].message_key if result.errors else self.shell.ui(\"error.delete_failed\"))"
+    }
+  ]
+}

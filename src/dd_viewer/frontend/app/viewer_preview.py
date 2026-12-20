@@ -5,31 +5,40 @@ from dd_viewer.frontend.components.primitives import ActionButton,DetailTabs,Rea
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.state import ViewStateLabel,Presentation,DataState,PermissionDisplay,from_result
 from dd_viewer.shared.models.related import RelationStatus
+from dd_viewer.frontend.ui_language import ui_text
 
 
-def declaration_text(detail):
+def declaration_text(detail,ui=None):
     """Plain text only; consume A06 projection without interpreting game data."""
     description=detail.description
     if description is None:return ""
-    lines=["READ ONLY · observed declarations, not applied effects",
-           "Units / localization binding / actual activation: UNVERIFIED"]
+    ui=ui or (lambda key:ui_text("en",key))
+    lines=[ui("alpha.declaration.observed_only"),ui("alpha.declaration.unverified")]
     def append(record):
         ref=record.ref
         lines.append(f"{ref.entity_type}: {ref.data_id} | {record.coverage}")
-        lines.append(f"Source: {ref.source.value} | {ref.source_id} | RecordID: {ref.record_id} | revision {ref.record_revision}")
+        lines.append(ui("field.source_value_value").format(source_value=ref.source.value,ref_source_id=ref.source_id)+" | "+ui("label.recordid_value").format(record_ref_record_id=ref.record_id)+" | "+ui("field.record_revision_value").format(record_ref_record_revision=ref.record_revision))
         for e in record.evidence[:8]:
-            lines.append(f"Evidence: {e.file_ref.path} | {e.span} | SHA-256: {e.fingerprint.digest if e.fingerprint else 'UNKNOWN'}")
-        lines.append("Value form: "+record.value_form+" (JSON values are not original number spellings)")
+            lines.append(ui("alpha.declaration.evidence")+f": {e.file_ref.path} | {e.span} | SHA-256: {e.fingerprint.digest if e.fingerprint else 'UNKNOWN'}")
+        lines.append(ui("alpha.declaration.value_form")+": "+record.value_form+" ("+ui("alpha.declaration.json_spelling")+")")
         for field in record.fields:
             lines.append(f"{field.name}: {field.status}"+(" | "+" | ".join(field.values) if field.values else ""))
     append(description.record)
-    lines.append("Buff relations: "+description.buff_coverage)
+    lines.append(ui("alpha.declaration.buff_relations")+": "+description.buff_coverage)
     for link in description.buffs:
         e=link.relation.edge
-        lines.append(f"Buff reference: {e.target_data_id} | {e.resolution.value} | {e.evidence.file_ref.path} | {e.evidence.span}")
+        lines.append(ui("alpha.declaration.buff_reference")+f": {e.target_data_id} | {e.resolution.value} | {e.evidence.file_ref.path} | {e.evidence.span}")
         if link.declaration is not None:append(link.declaration)
-        elif link.relation.other_ref is not None:lines.append("Target declaration: UNAVAILABLE")
+        elif link.relation.other_ref is not None:lines.append(ui("alpha.declaration.target_unavailable"))
     return "\n".join(lines)
+
+
+def declaration_preview_text(detail,ui):
+    """Render the retained read-only detail; keep technical evidence verbatim."""
+    summary=declaration_text(detail,ui)
+    ref=detail.record.ref
+    heading=(summary+"\n\n"+ui("alpha.declaration.original_preview")+"\n" if summary else f"{ref.data_id} | {ref.record_id}\n")
+    return heading+"\n".join(f"{raw.file_ref.path} | {'TRUNCATED' if raw.truncated else 'FULL'}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in detail.raw_files)
 
 
 class ViewerPreview(QWidget):
@@ -41,7 +50,7 @@ class ViewerPreview(QWidget):
         self.loading_ref=None
         root=QVBoxLayout(self)
         root.setContentsMargins(0,0,0,0)
-        self.heading=ViewStateLabel()
+        self.heading=ViewStateLabel(ui=panel.shell.ui)
         self.heading.setTextFormat(Qt.TextFormat.PlainText)
         self.heading.setWordWrap(True)
         root.addWidget(self.heading)
@@ -85,16 +94,21 @@ class ViewerPreview(QWidget):
         return self.panel.t(ko,en)
 
     def translate(self):
-        for i,pair in enumerate((("기본","Basic"),("출처","Source"),("원문","Raw"),("현지화","Localization"),("사용자 변경","User Changes"),("연관 데이터","Related Data"))):
-            self.tabs.setTabText(i,self.t(*pair))
+        for i,key in enumerate(("label.basic","label.source","label.raw","label.localization","label.user_changes","common.related_data")):
+            self.tabs.setTabText(i,self.panel.shell.ui(key))
             if i<len(self.texts):
-                self.texts[i].setAccessibleName(self.t(*pair))
-        for widget,ko,en in ((self.back,"이전 상세","Previous detail"),(self.cancel,"조회 취소","Cancel inspection"),
-            (self.close_button,"상세 닫기","Close detail"),(self.related_button,"관련 레코드 조회","Inspect related record")):
-            widget.setText(self.t(ko,en))
+                self.texts[i].setAccessibleName(self.panel.shell.ui(key))
+        for widget,key in ((self.back,"action.previous_detail"),(self.cancel,"action.cancel_inspection"),
+            (self.close_button,"action.close_details"),(self.related_button,"label.inspect_related_record")):
+            widget.setText(self.panel.shell.ui(key))
             widget.setAccessibleName(widget.text())
-        self.relation_list.setAccessibleName(self.t("연관 데이터","Related data"))
-        self.evidence.setAccessibleName(self.t("관계 근거","Relation evidence"))
+        self.relation_list.setAccessibleName(self.panel.shell.ui("hint.related_data"))
+        self.evidence.setAccessibleName(self.panel.shell.ui("hint.relation_evidence"))
+        if self.result is not None:
+            self.render_texts(self.result)
+            self.render_relation_note(self.result.data)
+            self.show_relation()
+        else:self.heading.translate_current()
         self.update_buttons()
 
     def clear(self):
@@ -133,19 +147,7 @@ class ViewerPreview(QWidget):
         ref=d.record.ref
         rev=result.revision.index_revision
         stale=d.record.metadata["stale"]
-        self.heading.present(from_result(result,stale=stale),self.t,
-            detail=self.t("공통 읽기 전용 상세","Common read-only inspector")+" · "+ref.data_id)
-        fields=d.record.parsed_data
-        self.texts[0].setPlainText(f"DataID: {ref.data_id}\nType: {ref.entity_type}\nRecordID: {ref.record_id}\n"
-            f"Record revision: {ref.record_revision}\nIndex revision: {rev}\n\n"+(declaration_text(d) if d.description is not None else str(dict(fields))))
-        self.texts[1].setPlainText(f"Source: {ref.source.value}\nSourceID: {ref.source_id}\nMod ID: {ref.source_mod_id or '—'}\n"
-            +"\n".join(f"{f.path}\nSHA-256: {f.fingerprint.digest if f.fingerprint else '—'}" for f in d.record.related_files))
-        self.texts[2].setPlainText(self.t("레코드 원문 필드","Record raw fields")+"\n"+str(dict(d.record.raw_data))+"\n\n"+
-            "\n\n".join(f"{f.file_ref.path} | {f.parse_status.value if f.parse_status else 'UNKNOWN'} | bytes={f.byte_count}\n"
-                +(self.t("일부 미리보기","Truncated preview")+"\n" if f.truncated else "")+(f.text if f.text is not None else self.t("원문 미지원 또는 미확인","Raw unsupported or unknown")) for f in d.raw_files))
-        self.texts[3].setPlainText(f"{d.localization.status.value}\nDataID fallback: {ref.data_id}\n"+
-            self.t("번역 키 연결 미검증. 실제 번역값으로 간주하지 않음.","Localization binding unverified; not an actual translation."))
-        self.texts[4].setPlainText(self.t("원본 읽기 전용 · Workspace 사용자 변경 조회 미지원","Original read only · Workspace user changes unavailable"))
+        self.render_texts(result)
         rows=[]
         for item in d.related.items:
             edge=item.edge
@@ -154,12 +156,35 @@ class ViewerPreview(QWidget):
             rows.append((label,item))
         self.relation_list.replace_rows(rows)
         self.show_relation()
-        total="—" if d.related.total is None else str(d.related.total)
-        self.relation_note.setText(self.t("관계 근거 기반 · 독립 Viewer 이동 아님","Evidence-based relations · not a domain Viewer route")
-            +f" | {len(d.related.items)} / {total}"+(" · "+self.t("첫 페이지 일부만 표시","First page only") if d.related.next_cursor else ""))
+        self.render_relation_note(d)
         self.tabs.show()
         self.show()
         self.update_buttons()
+
+    def render_texts(self,result):
+        d=result.data
+        ref=d.record.ref
+        rev=result.revision.index_revision
+        stale=d.record.metadata["stale"]
+        self.heading.present(from_result(result,stale=stale),self.t,
+            detail=self.panel.shell.ui("label.common_read_only_inspector")+" · "+ref.data_id)
+        fields=d.record.parsed_data
+        ui=self.panel.shell.ui
+        self.texts[0].setPlainText(ui("label.dataid_value_type_value_recordid_value").format(ref_data_id=ref.data_id,ref_entity_type=ref.entity_type,ref_record_id=ref.record_id)
+            +ui("field.record_revision_value_index_revision_value").format(ref_record_revision=ref.record_revision,rev=rev)+(declaration_text(d,ui) if d.description is not None else str(dict(fields))))
+        self.texts[1].setPlainText(ui("label.source_value_sourceid_value_mod_id_value").format(source_value=ref.source.value,ref_source_id=ref.source_id,value_1=ref.source_mod_id or "—")
+            +"\n".join(f"{f.path}\nSHA-256: {f.fingerprint.digest if f.fingerprint else '—'}" for f in d.record.related_files))
+        self.texts[2].setPlainText(self.panel.shell.ui("label.record_raw_fields")+"\n"+str(dict(d.record.raw_data))+"\n\n"+
+            "\n\n".join(ui("status.value_value_bytes_value").format(file_ref_path=f.file_ref.path,parse_status_value=f.parse_status.value if f.parse_status else "UNKNOWN",f_byte_count=f.byte_count)
+                +(self.panel.shell.ui("label.truncated_preview")+"\n" if f.truncated else "")+(f.text if f.text is not None else self.panel.shell.ui("label.raw_unsupported_or_unknown")) for f in d.raw_files))
+        self.texts[3].setPlainText(ui("status.value_dataid_fallback_value").format(status_value=d.localization.status.value,ref_data_id=ref.data_id)+"\n"+
+            self.panel.shell.ui("label.localization_binding_unverified_not_an_actual_translation"))
+        self.texts[4].setPlainText(self.panel.shell.ui("label.original_read_only_workspace_user_changes_unavailable"))
+
+    def render_relation_note(self,d):
+        total="—" if d.related.total is None else str(d.related.total)
+        self.relation_note.setText(self.panel.shell.ui("label.evidence_based_relations_not_a_domain_viewer_route")
+            +f" | {len(d.related.items)} / {total}"+(" · "+self.panel.shell.ui("label.first_page_only") if d.related.next_cursor else ""))
 
     def selected_relation(self):
         item=self.relation_list.currentItem()
@@ -169,10 +194,11 @@ class ViewerPreview(QWidget):
         item=self.selected_relation()
         if item:
             e=item.edge
+            ui=self.panel.shell.ui
             self.evidence.setPlainText(f"{e.resolution.value}\n{e.evidence.evidence_type.value} · {e.evidence.file_ref.path} · {e.evidence.span}\n"
-                f"Raw: {e.evidence.raw_value}\nSHA-256: {e.evidence.fingerprint.digest if e.evidence.fingerprint else '—'}\n"
-                +"\n".join(f"Candidate: {c.data_id} / {c.record_id} / rev {c.record_revision}" for c in e.candidates[:100])
-                +("\n"+self.t("후보 일부 표시","Candidate display limited") if len(e.candidates)>100 else ""))
+                +ui("label.raw_value_sha_256_value").format(evidence_raw_value=e.evidence.raw_value,fingerprint_digest=e.evidence.fingerprint.digest if e.evidence.fingerprint else "—")
+                +"\n".join(ui("label.candidate_value_value_rev_value").format(c_data_id=c.data_id,c_record_id=c.record_id,c_record_revision=c.record_revision) for c in e.candidates[:100])
+                +("\n"+self.panel.shell.ui("label.candidate_display_limited") if len(e.candidates)>100 else ""))
         else:
             self.evidence.clear()
         self.update_buttons()

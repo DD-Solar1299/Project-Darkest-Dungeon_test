@@ -2,6 +2,9 @@
 
 No native import, external path, rendering, persistent storage, or full editor.
 """
+from dd_viewer.frontend.ui_language import relabel_choice
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
+from dd_viewer.frontend.components.primitives import add_exact_picker_rows
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,
     QPushButton,QPlainTextEdit,QListWidget,QMessageBox,QTabWidget)
@@ -13,11 +16,13 @@ from dd_viewer.shared.models.viewer import ViewerDetail
 from dd_viewer.shared.models.comic_library import ComicLookup
 
 def confirm(widget,message):
-    return QMessageBox.question(widget,"Session comic",message)==QMessageBox.StandardButton.Yes
+    return QMessageBox.question(widget,widget.shell.ui("label.session_comic"),widget.shell.ui(message))==QMessageBox.StandardButton.Yes
 
-def claim_label(origin):
-    return {"PUBLISHER_OFFICIAL":"Publisher-origin claim (unverified)",
-        "HERO_MOD_INCLUDED":"Hero-mod included claim (unverified)"}.get(origin.value,"Unsupported claim")
+def claim_label(origin,ui=None):
+    from dd_viewer.frontend.ui_language import ui_text
+    ui=ui or (lambda key:ui_text("en",key))
+    return ui({"PUBLISHER_OFFICIAL":"status.publisher_origin_claim_unverified",
+        "HERO_MOD_INCLUDED":"status.hero_mod_included_claim_unverified"}.get(origin.value,"status.unsupported_claim"))
 
 class HeroComicSettingsPanel(QWidget):
     def __init__(self,shell,bridge,service):
@@ -31,6 +36,7 @@ class HeroComicSettingsPanel(QWidget):
         self.hero_ref=None
         self.index_revision=None
         self.lookup=None
+        self._status_spec=None
         self.expected=None
         self.requested=None
         layout=QVBoxLayout(self)
@@ -38,18 +44,16 @@ class HeroComicSettingsPanel(QWidget):
         self.heading.setWordWrap(True)
         self.heading.setTextFormat(Qt.TextFormat.PlainText)
         layout.addWidget(self.heading)
-        picker=QHBoxLayout()
         self.search=QLineEdit()
         self.search.setMaxLength(256)
         self.source=QComboBox()
-        self.source.addItem("All sources",None)
+        self.source.addItem(self.shell.ui("field.all_sources"),None)
         for kind in SOURCE_TYPES:self.source.addItem(kind.value,kind.value)
         self.load=QPushButton("Load heroes")
         self.next=QPushButton("Next")
         self.heroes=QComboBox()
         self.select=QPushButton("Open exact hero")
-        for w in (self.search,self.source,self.load,self.next,self.heroes,self.select):picker.addWidget(w)
-        layout.addLayout(picker)
+        add_exact_picker_rows(layout,self.search,self.source,self.load,self.next,self.heroes,self.select)
         self.sections=QTabWidget()
         comic_page=QWidget()
         comic_layout=QVBoxLayout(comic_page)
@@ -57,6 +61,8 @@ class HeroComicSettingsPanel(QWidget):
         self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         comic_layout.addWidget(self.status)
+        self.task_progress=TaskProgress()
+        comic_layout.addWidget(self.task_progress)
         self.records=QComboBox()
         comic_layout.addWidget(self.records)
         self.pages=QListWidget()
@@ -72,10 +78,10 @@ class HeroComicSettingsPanel(QWidget):
         self.details=QPlainTextEdit()
         self.details.setReadOnly(True)
         comic_layout.addWidget(self.details,1)
-        self.sections.addTab(comic_page,"Background comic")
+        self.sections.addTab(comic_page,self.shell.ui("tab.background_comic"))
         from dd_viewer.frontend.app.registered_relation_editor import RegisteredRelationEditor
         self.relation_editor=RegisteredRelationEditor(self,service)
-        self.sections.addTab(self.relation_editor,"Registered relations")
+        self.sections.addTab(self.relation_editor,self.shell.ui("tab.registered_relations"))
         layout.addWidget(self.sections,1)
         self.load.clicked.connect(lambda:self.load_choices(None))
         self.next.clicked.connect(lambda:self.load_choices(self.page.next_cursor if self.page else None))
@@ -101,12 +107,38 @@ class HeroComicSettingsPanel(QWidget):
     def conditions(self):
         return self.search.text(),self.source.currentData(),self.language()
 
+    def set_status(self,key,**values):
+        self._status_spec=(key,values)
+        message=self.shell.ui(key).format(**values) if values else self.shell.ui(key)
+        present_status_badge(self.status,message,state=DataState.LOADING if self.task_id is not None else None)
+
     def translate(self):
-        self.heading.setText(self.shell.tr_pair(
-            "영웅 설정 — 배경 만화 및 사용자 등록 관계 (세션 한정). 공식 배포 또는 해당 영웅 모드 포함만 허용. 독립 만화 모드와 팬 만화 제외. 파일 가져오기·표시·영구 저장은 검증 전 차단.",
-            "Hero Settings — background comic and registered relations (session only). Publisher or selected hero mod only. Standalone/fan comics excluded. Import, display and persistence gated."))
-        self.search.setPlaceholderText(self.shell.tr_pair("영웅 이름 / ID","Hero name / ID"))
+        self.relation_editor.translate()
+        for widget,key in ((self.load,"action.load_heroes"),(self.next,"action.next"),(self.select,"action.open_exact_hero")):
+            widget.setText(self.shell.ui(key))
+        if self._status_spec is not None:
+            key,values=self._status_spec
+            self.set_status(key,**values)
+        for widget,key in ((self.add,"action.import_register"),(self.replace,"action.replace"),(self.up,"action.move_page_up"),(self.down,"action.move_page_down"),(self.delete,"action.delete_staged_copy")):
+            widget.setText(self.shell.ui(key))
+        relabel_choice(self.source,None,self.shell.ui("field.all_sources"))
+        relabel_choice(self.heroes,None,self.shell.ui("field.select_exact_hero"))
+        relabel_choice(self.records,None,self.shell.ui("field.select_staged_candidate"))
+        self.sections.setTabText(0,self.shell.ui("tab.background_comic"))
+        self.sections.setTabText(1,self.shell.ui("tab.registered_relations"))
+        self.heading.setText(self.shell.ui("label.hero_settings_background_comic_and_registered_relations_session_only_p"))
+        self.search.setPlaceholderText(self.shell.ui("hint.hero_name_or_id"))
         if self.page is not None and self.requested!=self.conditions():self.page_current=False
+        prior=self.records.blockSignals(True)
+        try:
+            for i in range(1,self.records.count()):
+                candidate=self.records.itemData(i)
+                self.records.setItemText(i,self.shell.ui("status.value_value_value_pages").format(value_1=claim_label(candidate.origin,self.shell.ui),candidate_status=candidate.status,candidate_page_count=candidate.page_count))
+        finally:self.records.blockSignals(prior)
+        if self.records.currentData() is not None:
+            row=self.pages.currentRow()
+            self.show_record()
+            if row>=0 and row<self.pages.count():self.pages.setCurrentRow(row)
         self.update_buttons()
 
     def show_route(self,route):
@@ -122,14 +154,14 @@ class HeroComicSettingsPanel(QWidget):
         self.page_current=False
         self.update_buttons()
 
-    def clear_context(self,reason="Select a current exact hero"):
+    def clear_context(self,reason="status.select_a_current_exact_hero"):
         self.hero_ref=None
         self.index_revision=None
         self.lookup=None
         self.records.clear()
         self.pages.clear()
         self.details.clear()
-        self.status.setText(reason)
+        self.set_status(reason)
         self.relation_editor.clear()
         self.update_buttons()
 
@@ -144,7 +176,7 @@ class HeroComicSettingsPanel(QWidget):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
         try:self.task_id=self.bridge.submit(command).operation_id
         except (ValueError,TypeError):
-            self.status.setText("Request rejected")
+            self.set_status("status.request_rejected")
             self.update_buttons()
             return
         self.operation=operation
@@ -170,7 +202,7 @@ class HeroComicSettingsPanel(QWidget):
         if event.task.operation_id!=self.task_id:
             if self.hero_ref is not None or self.page is not None:
                 self.page_current=False
-                self.clear_context("Other task completed — reload exact hero")
+                self.clear_context("action.other_task_completed_reload_exact_hero")
             return
         operation=self.operation
         self.task_id=None
@@ -179,27 +211,27 @@ class HeroComicSettingsPanel(QWidget):
             observed=result.revision.index_revision if result.revision is not None else None
             if observed is not None and observed!=self.index_revision:
                 self.page_current=False
-                self.clear_context("Index revision changed — reload exact hero")
+                self.clear_context("action.index_revision_changed_reload_exact_hero")
             else:self.relation_editor.completed(operation,result)
             self.update_buttons()
             return
         if not self.active or self.requested!=self.conditions() or result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
-            self.clear_context(result.errors[0].message_key if result.errors else "Cancelled / unavailable")
+            self.clear_context(result.errors[0].message_key if result.errors else "status.cancelled_unavailable")
             return
         if operation=="list" and isinstance(result.data,Page) and all(isinstance(r,HeroCandidateItem) for r in result.data.items):
             self.page=result.data
             self.heroes.clear()
-            self.heroes.addItem("Select exact hero",None)
+            self.heroes.addItem(self.shell.ui("field.select_exact_hero"),None)
             for row in self.page.items:
                 if row.record_ref is not None and not row.candidate.stale:
                     ref=row.record_ref
                     self.heroes.addItem(f"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}",ref)
             self.page_current=True
-            self.status.setText("Select exact hero")
+            self.set_status("status.select_exact_hero")
         elif operation=="detail" and isinstance(result.data,ViewerDetail) and result.revision is not None and (
             result.data.record.ref,result.revision.index_revision)==self.expected and not result.data.record.metadata["stale"]:
             self.accept_context(*self.expected)
-        else:self.clear_context("Unexpected response")
+        else:self.clear_context("label.unexpected_response")
         self.update_buttons()
 
     def refresh(self,preferred=None,row=-1):
@@ -210,21 +242,21 @@ class HeroComicSettingsPanel(QWidget):
             self.records.clear()
             self.pages.clear()
             self.details.clear()
-            self.status.setText("Comic lookup unavailable")
+            self.set_status("status.comic_lookup_unavailable")
             self.update_buttons()
             return
         previous=preferred or (self.records.currentData().comic_id if self.records.currentData() is not None else None)
         self.lookup=result.data
         self.records.blockSignals(True)
         self.records.clear()
-        self.records.addItem("Select staged candidate",None)
+        self.records.addItem(self.shell.ui("field.select_staged_candidate"),None)
         selected=0
         for candidate in self.lookup.candidates:
-            self.records.addItem(f"{claim_label(candidate.origin)} | {candidate.status} | {candidate.page_count} pages",candidate)
+            self.records.addItem(self.shell.ui("status.value_value_value_pages").format(value_1=claim_label(candidate.origin,self.shell.ui),candidate_status=candidate.status,candidate_page_count=candidate.page_count),candidate)
             if candidate.comic_id==previous:selected=self.records.count()-1
         self.records.setCurrentIndex(selected)
         self.records.blockSignals(False)
-        self.status.setText(f"{self.hero_ref.data_id} | {self.hero_ref.source_id} | r{self.hero_ref.record_revision} | {self.lookup.status} | session only")
+        self.set_status("status.value_value_rvalue_value_session_only",hero_ref_data_id=self.hero_ref.data_id,hero_ref_source_id=self.hero_ref.source_id,hero_ref_record_revision=self.hero_ref.record_revision,lookup_status=self.lookup.status)
         self.show_record()
         if row>=0 and row<self.pages.count():self.pages.setCurrentRow(row)
 
@@ -234,13 +266,15 @@ class HeroComicSettingsPanel(QWidget):
         record=self.records.currentData()
         if record is not None:
             for i,digest in enumerate(record.page_digests):
-                self.pages.addItem(f"Page {i+1} | SHA-256 {digest}")
-            self.details.setPlainText(f"{claim_label(record.origin)}\n{record.status}\nRecord: {record.comic_id} | r{record.revision}\n"
-                +("Publisher citation (not verification): "+record.publisher_url+"\n" if record.publisher_url else "")
-                +"No image preview until provenance and decoder gates pass. No persistent copy.")
+                self.pages.addItem(self.shell.ui("field.page_value_sha_256_value").format(page_number=i+1,digest=digest))
+            self.details.setPlainText(f"{claim_label(record.origin,self.shell.ui)}\n{record.status}\n"+self.shell.ui("label.record_value_rvalue").format(ref_record_id=record.comic_id,ref_record_revision=record.revision)+"\n"
+                +(self.shell.ui("label.publisher_citation_not_verification")+record.publisher_url+"\n" if record.publisher_url else "")
+                +self.shell.ui("label.no_image_preview_until_provenance_and_decoder_gates_pass_no_persistent"))
         self.update_buttons()
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
+        present_status_badge(self.status,self.status.text(),state=DataState.LOADING if self.task_id is not None else None)
         ready=self.active and self.task_id is None and self.bridge.accepting
         for w in (self.search,self.source,self.heroes,self.load):w.setEnabled(ready)
         self.next.setEnabled(ready and self.page_current and self.page is not None and self.page.next_cursor is not None)
@@ -257,7 +291,7 @@ class HeroComicSettingsPanel(QWidget):
         if hasattr(self,'relation_editor'):self.relation_editor.update_buttons()
         for w in (self.add,self.replace):
             w.setEnabled(False)
-            w.setToolTip("Trusted ingestion and native format verification are not implemented")
+            w.setToolTip(self.shell.ui("hint.trusted_ingestion_and_native_format_verification_are_not_implemented"))
 
     def move_page(self,delta):
         if not (self.up.isEnabled() if delta<0 else self.down.isEnabled()):return
@@ -265,17 +299,17 @@ class HeroComicSettingsPanel(QWidget):
         i=self.pages.currentRow()
         order=list(range(record.page_count))
         order[i],order[i+delta]=order[i+delta],order[i]
-        if not confirm(self,"Reorder the staged session copy?"):return
+        if not confirm(self,"action.reorder_the_staged_session_copy"):return
         result=self.service.reorder_comic(self.hero_ref,record.comic_id,tuple(order),expected_revision=self.lookup.library_revision,
             expected_comic_revision=record.revision,confirmed=True)
         self.refresh(record.comic_id,i+delta)
-        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.status.setText(result.errors[0].message_key if result.errors else "Reorder failed")
+        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.set_status(result.errors[0].message_key if result.errors else "error.reorder_failed")
 
     def delete_record(self):
         if not self.delete.isEnabled():return
         record=self.records.currentData()
-        if not confirm(self,"Delete the staged app session copy? Original files are not changed."):return
+        if not confirm(self,"label.delete_the_staged_app_session_copy_original_files_are_not_changed"):return
         result=self.service.delete_comic(self.hero_ref,record.comic_id,expected_revision=self.lookup.library_revision,
             expected_comic_revision=record.revision,confirmed=True)
         self.refresh()
-        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.status.setText(result.errors[0].message_key if result.errors else "Delete failed")
+        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):self.set_status(result.errors[0].message_key if result.errors else "error.delete_failed")

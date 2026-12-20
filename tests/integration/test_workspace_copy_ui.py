@@ -118,8 +118,17 @@ def test_workspace_copy_panel_with_real_worker(tmp_path,monkeypatch):
         assert not bridge.busy and panel.task_id is None and project.task_id is None
     try:
         shell.open_route("data.workspace")
+        assert panel.buttons[Op.APPLY].property("actionRole")=="primary"
+        assert panel.buttons[Op.CANCEL].property("actionRole")=="secondary"
+        assert project.buttons[P.APPLY].property("actionRole")=="primary"
+        assert panel.details.isReadOnly()
         panel.buttons[Op.LIST].click()
+        assert not panel.task_progress.isHidden()
+        assert project.task_progress.isHidden()
+        assert shell.workspace_page.task_progress.isHidden()
         drain()
+        assert panel.task_progress.isHidden()
+        assert panel.heading.property("statusBadge") is True
         assert panel.sources.count()>=2
         panel.sources.item(0).setSelected(True)
         panel.buttons[Op.PREVIEW].click()
@@ -134,8 +143,23 @@ def test_workspace_copy_panel_with_real_worker(tmp_path,monkeypatch):
         assert len(panel.view.drafts)==1 and not panel.view.registered
         assert project.view is not None and project.view.target.supported
         project.input.setText('"edited"')
+        if project.tokens.count()>1:project.tokens.setCurrentIndex(1)
+        token=project.tokens.currentData()
+        snapshot=project.view
+        target=project.targets.currentData()
+        project.translate()
+        assert project.targets.currentData()==target and project.targets.currentText()==project.target_text(target)
+        assert project.tokens.currentData()==token and project.view is snapshot
+        assert project.input.text()=='"edited"'
+        # Restore the existing test's original edit target.
+        project.tokens.setCurrentIndex(0)
+
         project.buttons[P.PREVIEW].click()
+        assert not project.task_progress.isHidden()
+        assert panel.task_progress.isHidden()
         drain()
+        assert project.task_progress.isHidden()
+        assert project.note.property("statusBadge") is True
         assert project.view.proposed is not None
         monkeypatch.setattr(pp,"confirm",lambda *_:False)
         project.buttons[P.APPLY].click()

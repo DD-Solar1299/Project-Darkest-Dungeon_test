@@ -25,7 +25,8 @@ def wait_for(predicate,timeout=8):
         QApplication.processEvents()
         if predicate():
             return
-        time.sleep(0.01)  # QTest.qWait holds the GIL and starves the worker thread
+        QTest.qWait(10)
+        time.sleep(.001)  # QTest waits alone can starve Python worker threads on Windows.
     assert predicate(),"Qt result timeout"
 
 
@@ -96,7 +97,7 @@ def test_composed_source_search_favorite_back_recovery_and_read_only(tmp_path):
         first=register(window,a,SourceType.USER_CUSTOM)
         second=register(window,b,SourceType.LOCAL_MOD)
         window.open_route("home")
-        assert "세션 등록 출처 2" in window.summary.text()
+        assert window.ui("label.session_sources_value_verified_refresh_ready_value_selected_value").format(panel_rows_count=2,ready=2,selected=2) in window.summary.text()
         search(window,"hit")
         assert panel.current_page.total==2
         assert {h.record_ref.source_id for h in panel.hit_items}=={first.source_id,second.source_id}
@@ -150,7 +151,7 @@ def test_composed_source_search_favorite_back_recovery_and_read_only(tmp_path):
         window.go_back()
         wait_for(lambda:panel.current_page is not None and not bridge.busy)
         assert panel.current_page.total==1 and panel.record_target() is None
-        assert "이전 정확 참조" in panel.search_status.text()
+        assert window.ui("label.previous_exact_reference_not_found_on_first_page") in panel.search_status.text()
         assert window.favorites.list(FavoriteKind.RECORD).data[0].target==target
         window.open_route("favorites")
         prefs=window.preference_panel
@@ -168,7 +169,7 @@ def test_composed_source_search_favorite_back_recovery_and_read_only(tmp_path):
         window2.show()
         window2.read_panel.submit(ReadCommand(ReadOperation.LIST))
         wait_for(lambda:not bridge2.busy and window2.read_panel.rows_observed)
-        assert window2.read_panel.rows==() and "세션 등록 출처 0" in window2.summary.text()
+        assert window2.read_panel.rows==() and window2.ui("label.session_sources_value_verified_refresh_ready_value_selected_value").format(panel_rows_count=0,ready=0,selected=0) in window2.summary.text()
         assert not window2.favorites.snapshot().data.entries
     finally:
         finish(window2,bridge2)
@@ -238,4 +239,52 @@ def test_minimize_and_busy_close_keep_worker_then_safe_finish():
         assert diag.snapshot().data.tasks[0].task.state.value=="SUCCEEDED"
     finally:
         release.set()
+        finish(window,bridge)
+
+
+def test_loc_diagnostic_ui_language_retains_exact_result(tmp_path):
+    from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
+    app=QApplication.instance() or QApplication([])
+    root=tmp_path/"mod"
+    fixture(root)
+    loc=root/"localization"
+    loc.mkdir()
+    path=loc/"test.string_table.xml"
+    original=b'<root><language id="english"><entry id="present">A</entry><entry id="missing">B</entry></language><language id="koreana"><entry id="present">C</entry></language></root>'
+    path.write_bytes(original)
+    bridge,window,_=make_window()
+    panel=window.read_panel
+    try:
+        window.show()
+        register(window,root,SourceType.LOCAL_MOD)
+        window.open_route("data")
+        assert panel.loc_load.isEnabled()
+        panel.loc_load.click()
+        wait_for(lambda:panel.loc_list is not None and not bridge.busy)
+        panel.loc_files.setCurrentIndex(0)
+        panel.loc_source.setText("english")
+        panel.loc_target.setText("koreana")
+        assert panel.loc_run.isEnabled()
+        panel.loc_run.click()
+        wait_for(lambda:panel.loc_report is not None and not bridge.busy)
+        data=panel.loc_report
+        files=panel.loc_list
+        choice=panel.loc_files.currentData()
+        epoch=panel.loc_epoch
+        assert data.missing_occurrences==1 and data.extra_occurrences==0
+        for lang,_ in UI_LANGUAGE_OPTIONS:
+            window.lang.setCurrentIndex(window.lang.findData(lang))
+            app.processEvents()
+            assert panel.loc_list is files and panel.loc_report is data
+            assert panel.loc_files.currentData()==choice and panel.loc_epoch==epoch
+            assert window.ui("alpha.loc.not_approval") in panel.loc_result.toPlainText()
+            assert window.ui("alpha.loc.counts").format(missing=1,extra=0,issues=data.issue_count) in panel.loc_result.toPlainText()
+            assert data.file_ref.fingerprint.digest in panel.loc_result.toPlainText()
+            assert window.ui("alpha.loc.file_count").format(count=len(files.items)) in panel.loc_summary.text()
+            assert window.applied_settings.game_language=="koreana"
+            assert not bridge.busy
+        panel.loc_target.setText("french")
+        assert panel.loc_report is None and not panel.loc_result.toPlainText()
+        assert path.read_bytes()==original
+    finally:
         finish(window,bridge)

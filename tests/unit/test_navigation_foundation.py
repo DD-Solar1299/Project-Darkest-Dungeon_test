@@ -31,20 +31,20 @@ def test_navigation_preserves_context_for_pending_and_unknown():
     assert state.active_route=="home" and not state.history and state.back() is None
 
 
-def test_sidebar_pin_hover_manual_auto_independence():
+def test_sidebar_click_only_manual_auto_independence():
     s=NavigationState(RouteRegistry())
     s.toggle_group("data")
     s.toggle_group("hero")
     s.enter("tools")
-    assert s.expanded("data") and s.expanded("hero") and s.expanded("tools")
+    assert s.expanded("data") and s.expanded("hero") and not s.expanded("tools")
     s.enter("monster")
-    assert not s.expanded("tools") and s.expanded("monster")
+    assert not s.expanded("tools") and not s.expanded("monster")
     s.toggle_group("hero")
     s.enter("hero")
     assert not s.expanded("hero")
     s.leave("hero")
     s.enter("hero")
-    assert s.expanded("hero")
+    assert not s.expanded("hero")
     s.set_width(999)
     assert s.collapsed and not s.expanded("data") and s.pinned=={"data"}
     s.toggle_manual()

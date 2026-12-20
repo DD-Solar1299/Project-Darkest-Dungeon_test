@@ -1,0 +1,112 @@
+name: DD Viewer cumulative Alpha verification only
+on:
+  push:
+    branches: [docs/env-cross-platform]
+    paths: ['.github/workflows/cumulative-alpha-probe.yml','scripts/cumulative_alpha_probe.py']
+permissions:
+  contents: read
+concurrency:
+  group: dd-cumulative-alpha-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: Cumulative Alpha ${{ matrix.slug }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: windows-x64
+            runner: windows-latest
+            arch: x64
+          - slug: linux-x64
+            runner: ubuntu-24.04
+            arch: x64
+          - slug: macos-arm64
+            runner: macos-15
+            arch: arm64
+          - slug: macos-intel
+            runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 81e21c07e6b7ed2a9e4f441281ff7e138d186443
+          path: pin-base
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 22de7112d7c45b0f5148e7740747308bbf6e8406
+          path: pin-fa08
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 84fa4c2f79d7eca8b61662da4291a2009e83dd3d
+          path: pin-persist
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d0f7104ad4c8c5d2e505779f362e501de571213e
+          path: pin-frontend
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3bbf22c2ebd5b4a51ee03a7541148758b18e7eb9
+          path: pin-document
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: ${{ matrix.arch }}
+      - name: Exact union with audited owner supersession only
+        run: python scripts/cumulative_alpha_probe.py
+      - name: Linux Qt system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libdbus-1-3
+      - name: Canonical CI-only temp on macOS
+        if: runner.os == 'macOS'
+        run: |
+          python -c "import os,tempfile; from pathlib import Path; p=Path(tempfile.mkdtemp(prefix='dd-cumulative-ci-',dir=Path(os.environ['RUNNER_TEMP']).resolve(strict=True))); open(os.environ['GITHUB_ENV'],'a',encoding='utf-8').write('TMPDIR='+str(p)+'\n')"
+      - name: Install exact candidate and test dependencies
+        run: |
+          python -m pip install PySide6==6.11.3 pytest==9.2.0 python-pptx==1.0.2 openpyxl==3.1.5 python-docx==1.2.0
+          python -m pip install --no-deps -e ./cumulative
+          python -m pip check
+          python -m pip freeze > dependency-freeze.txt
+      - name: Full cumulative regression
+        working-directory: cumulative
+        run: python -m pytest -q -ra --junitxml=../cumulative-regression.xml
+      - name: GUI smoke and compile
+        if: always() && !cancelled()
+        working-directory: cumulative
+        run: |
+          python -m compileall -q src
+          python -m dd_viewer --smoke
+      - name: Wheel build and installed synthetic data readback
+        if: always() && !cancelled()
+        working-directory: cumulative
+        run: |
+          python -m pip wheel --no-deps . --wheel-dir ../cumulative-dist
+          python scripts/verify_installed_wheel.py ../cumulative-dist
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cumulative-alpha-${{ matrix.slug }}
+          path: |
+            cumulative-manifest.json
+            cumulative-regression.xml
+            dependency-freeze.txt
+          if-no-files-found: error
+          retention-days: 14

@@ -77,6 +77,9 @@ class FavoriteSnapshot:
             raise ValueError("duplicate preference identity")
 
 
+UI_LANGUAGE_OPTIONS=(("koreana","한국어"),("english","English"),("ja","日本語"),("zh-CN","简体中文"),("zh-TW","繁體中文"),("fr","Français"),("de","Deutsch"),("es-ES","Español"),("it","Italiano"),("ru","Русский"),("pl","Polski"),("cs","Čeština"),("pt-BR","Português (Brasil)"),("ko-x-project","한국어 (프로젝트)"))
+UI_LANGUAGE_VALUES=tuple(value for value,_ in UI_LANGUAGE_OPTIONS)
+
 SETTINGS_SECTIONS=(
     ("CFG-01","일반","General"),("CFG-02","경로","Paths"),("CFG-03","언어","Language"),
     ("CFG-04","검색","Search"),("CFG-05","단축키","Shortcuts"),("CFG-06","Workspace","Workspace"),
@@ -101,7 +104,7 @@ class SettingsSnapshot:
 
     def __post_init__(self):
         require_revision(self.revision,"settings revision")
-        if self.theme not in ("dark","light","system") or self.ui_language not in ("english","koreana") or self.game_language not in ("english","koreana"):
+        if self.theme not in ("dark","light","system") or self.ui_language not in UI_LANGUAGE_VALUES or self.game_language not in ("english","koreana"):
             raise ValueError("unsupported appearance or language")
         if self.search_mode not in ("auto","enter") or type(self.history_enabled) is not bool:
             raise ValueError("invalid search preference")

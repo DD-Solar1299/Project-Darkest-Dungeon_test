@@ -7,12 +7,14 @@ from PySide6.QtCore import Qt,Signal,QRectF
 from PySide6.QtGui import QPen,QBrush,QColor,QFontMetrics,QPainter
 from PySide6.QtWidgets import QGraphicsView,QGraphicsScene,QGraphicsItem
 from dd_viewer.frontend.app.registered_relation_editor import ref_label,relation_text
+from dd_viewer.frontend.ui_language import ui_text
 
 class RegisteredRelationGraph(QGraphicsView):
     relation_selected=Signal(object)
 
-    def __init__(self):
+    def __init__(self,ui=None):
         super().__init__()
+        self.ui=ui or (lambda key:ui_text('en',key))
         self._scene=QGraphicsScene(self)
         self.setScene(self._scene)
         self.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -21,6 +23,7 @@ class RegisteredRelationGraph(QGraphicsView):
         self._targets=()
         self._scene.selectionChanged.connect(self._changed)
         self.setMinimumHeight(180)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
 
     @property
     def relation_ids(self):
@@ -42,8 +45,25 @@ class RegisteredRelationGraph(QGraphicsView):
         try:
             self._scene.clearSelection()
             item=self._labels.get(rid)
-            if item is not None:item.setSelected(True)
+            if item is not None:
+                item.setSelected(True)
+                self.ensureVisible(item)
         finally:self._scene.blockSignals(old)
+
+    def keyPressEvent(self,event):
+        if self.isEnabled() and self._labels and event.key() in (Qt.Key.Key_Up,Qt.Key.Key_Down,Qt.Key.Key_Home,Qt.Key.Key_End):
+            ids=self.relation_ids
+            current=next((rid for rid,item in self._labels.items() if item.isSelected()),None)
+            index=ids.index(current) if current is not None else -1
+            if event.key()==Qt.Key.Key_Home:target=0
+            elif event.key()==Qt.Key.Key_End:target=len(ids)-1
+            elif event.key()==Qt.Key.Key_Up:target=max(0,index-1)
+            else:target=min(len(ids)-1,index+1)
+            self.select_id(ids[target])
+            self.relation_selected.emit(ids[target])
+            event.accept()
+            return
+        super().keyPressEvent(event)
 
     def _box(self,x,y,w,h,title,subtitle,tip,*,rid=None,stale=False):
         palette=self.palette()
@@ -77,7 +97,7 @@ class RegisteredRelationGraph(QGraphicsView):
             for item in lookup.items:
                 groups.setdefault(item.other_endpoint,[]).append(item)
             self._targets=tuple(groups)
-            self._box(10,10,190,52,lookup.hero_ref.data_id,"Selected hero | "+lookup.hero_ref.source.value,
+            self._box(10,10,190,52,lookup.hero_ref.data_id,self.ui("label.selected_hero")+lookup.hero_ref.source.value,
                 ref_label(lookup.hero_ref))
             pen=QPen(self.palette().color(self.palette().ColorRole.Mid),1.5)
             # Shared vertical trunk is layout only; each horizontal branch
@@ -94,8 +114,8 @@ class RegisteredRelationGraph(QGraphicsView):
                     if stale:line.setStyle(Qt.PenStyle.DashLine)
                     self._scene.addLine(220,cy,730,cy,line)
                     label=self._box(250,y,340,52,row.draft.name,
-                        row.draft.kind.value+" | "+("revision mismatch" if stale else "user-registered, unverified"),
-                        relation_text(item),rid=row.relation_id,stale=stale)
+                        row.draft.kind.value+" | "+self.ui("status.revision_mismatch" if stale else "status.user_registered_unverified"),
+                        relation_text(item,self.ui),rid=row.relation_id,stale=stale)
                     self._labels[row.relation_id]=label
                     end_y=cy
                     y+=62

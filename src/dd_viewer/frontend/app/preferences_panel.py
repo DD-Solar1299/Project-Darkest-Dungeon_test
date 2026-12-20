@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QComboBox,
 from dd_viewer.frontend.components.primitives import ActionButton,TextField,SelectField,ChoiceField,SegmentBar,label as plain_label
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.dialogs import confirm as confirm_dialog,question
+from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
 from dd_viewer.shared.models.preferences import FavoriteKind,SettingsPatch,SETTINGS_SECTIONS,SETTINGS_FIELDS
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.navigation import RouteSupport
@@ -77,7 +78,7 @@ class PreferencesPanel(QWidget):
                     control=SelectField()
                     options={
                         "theme":(("dark","어두움","Dark"),("light","밝음","Light"),("system","시스템","System")),
-                        "ui_language":(("koreana","한국어","Korean"),("english","English","English")),
+                        "ui_language":tuple((value,name,name) for value,name in UI_LANGUAGE_OPTIONS),
                         "game_language":(("koreana","한국어","Korean"),("english","English","English")),
                         "search_mode":(("auto","자동 검색","Automatic"),("enter","Enter 검색","Enter only")),
                     }[field]
@@ -102,9 +103,9 @@ class PreferencesPanel(QWidget):
         self.status=plain_label()
         self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)
-        self.apply_button=ActionButton()
+        self.apply_button=ActionButton(role="primary")
         self.apply_button.clicked.connect(self.apply_draft)
-        self.cancel_button=ActionButton()
+        self.cancel_button=ActionButton(role="secondary")
         self.cancel_button.clicked.connect(self.discard_draft)
         self.reset_button=ActionButton()
         self.reset_button.clicked.connect(lambda:self.reset(self.section_id))
@@ -129,32 +130,36 @@ class PreferencesPanel(QWidget):
         return self.shell.tr_pair(ko,en)
 
     def translate(self):
-        t=self.t
-        for i,pair in enumerate((("전체","All"),("메뉴·화면","Menus"),("개별 데이터","Records"))):
-            self.tabs.setTabText(i,t(*pair))
-        self.filter.setPlaceholderText(t("즐겨찾기 목록 필터","Filter favorites"))
-        self.filter.setAccessibleName(t("즐겨찾기 필터","Favorites filter"))
-        self.favorite_list.setAccessibleName(t("즐겨찾기 목록","Favorites list"))
-        self.sections.setAccessibleName(t("설정 분류","Settings section"))
-        self.volatile_note.setText(t("세션 설정 · 종료 시 소실 · 지원 항목만 적용","Session preferences · cleared on exit · supported fields only"))
-        for i,(key,ko,en) in enumerate(SETTINGS_SECTIONS):
-            self.sections.setItemText(i,key+" "+t(ko,en))
-        labels={"theme":("테마 (즉시 미리보기)","Theme (live preview)"),
-            "ui_language":("UI 언어","UI language"),"game_language":("게임 데이터 조회 언어","Game query language"),
-            "search_mode":("검색 실행 방식","Search mode"),"history_enabled":("최근 검색 기록","Recent searches")}
-        for field,pair in labels.items():
-            self.field_labels[field].setText(t(*pair))
+        ui=self.shell.ui
+        for i,key in enumerate(("common.all","label.menus","label.records")):
+            self.tabs.setTabText(i,ui(key))
+        self.filter.setPlaceholderText(self.shell.ui("hint.filter_favorites"))
+        self.filter.setAccessibleName(self.shell.ui("hint.favorites_filter"))
+        self.favorite_list.setAccessibleName(self.shell.ui("hint.favorites_list"))
+        self.sections.setAccessibleName(self.shell.ui("hint.settings_section"))
+        self.volatile_note.setText(self.shell.ui("alpha.fa08.preferences_panel.3")
+            if self.shell.app_data_root is not None else self.shell.ui("label.session_preferences_cleared_on_exit_supported_fields_only"))
+        section_keys=("alpha.ui.general","alpha.ui.paths","language.language","common.search","alpha.ui.shortcuts","common.workspace","alpha.ui.logs","alpha.ui.external_links","alpha.ui.ai_integration")
+        for i,((key,_,_),label_key) in enumerate(zip(SETTINGS_SECTIONS,section_keys)):
+            self.sections.setItemText(i,key+" "+ui(label_key))
+        labels={"theme":"label.theme_live_preview","ui_language":"language.program_language",
+            "game_language":"alpha.ui.game_query_language","search_mode":"label.search_mode","history_enabled":"label.recent_searches"}
+        for field,key in labels.items():
+            self.field_labels[field].setText(ui(key))
             self.field_labels[field].setBuddy(self.controls[field])
-            self.controls[field].setAccessibleName(t(*pair))
-        self.controls["history_enabled"].setText(t("기록 사용 (최대 20개)","Enable history (max 20)"))
+            self.controls[field].setAccessibleName(ui(key))
+        self.controls["history_enabled"].setText(self.shell.ui("label.enable_history_max_20"))
+        option_keys={"theme":{"dark":"label.dark","light":"label.light","system":"label.system"},
+            "game_language":{"koreana":"label.korean","english":"label.english"},
+            "search_mode":{"auto":"label.automatic","enter":"label.enter_only"}}
         for field,options in self.field_options.items():
-            for i,(_,ko,en) in enumerate(options):
-                self.controls[field].setItemText(i,t(ko,en))
-        for w,ko,en in ((self.open_button,"열기","Open"),(self.remove_button,"등록 해제","Remove"),
-            (self.apply_button,"적용","Apply"),(self.cancel_button,"취소","Cancel"),
-            (self.reset_button,"현재 분류 기본값","Reset section"),(self.reset_all_button,"지원 설정 전체 기본값","Reset supported settings"),
-            (self.history_remove,"선택 기록 삭제","Remove selected history"),(self.history_clear,"전체 기록 삭제","Clear history")):
-            w.setText(t(ko,en));w.setAccessibleName(t(ko,en))
+            for i,(value,name,_) in enumerate(options):
+                self.controls[field].setItemText(i,name if field=="ui_language" else ui(option_keys[field][value]))
+        for w,key in ((self.open_button,"common.open"),(self.remove_button,"action.remove_registration"),
+            (self.apply_button,"common.apply"),(self.cancel_button,"common.cancel"),
+            (self.reset_button,"label.reset_section"),(self.reset_all_button,"label.reset_supported_settings"),
+            (self.history_remove,"label.remove_selected_history"),(self.history_clear,"label.clear_history")):
+            w.setText(ui(key));w.setAccessibleName(ui(key))
         self.render_favorites()
         self.render_history()
         self.show_section()
@@ -177,17 +182,18 @@ class PreferencesPanel(QWidget):
         for key,form in self.forms.items():
             form.setVisible(key==self.section_id)
         if self.section_id=="CFG-02":
-            message=self.t("경로 등록은 아래 별도 확인 절차로 처리돼. 설정 초기화로 원본/등록 정보를 삭제하지 않아.",
-                "Paths use separate confirmation below. Settings reset never removes originals or registrations.")
+            message=self.shell.ui("label.paths_use_separate_confirmation_below_settings_reset_never_removes_ori")
         elif self.section_id=="CFG-07" and self.shell.diagnostic_panel is not None:
-            message=self.t("세션 진단 · 영속 로그 및 파일 내보내기 미지원","Session diagnostics · persistent logs and file export unavailable")
+            message=self.shell.ui("label.session_diagnostics_persistent_logs_and_file_export_unavailable")
         elif self.section_id=="CFG-09":
-            message=self.t("MCP: OFF · 연결 기능 검증 대기","MCP: OFF · connection verification pending")
+            message=self.shell.ui("status.mcp_off_connection_verification_pending")
         elif self.section_id in self.forms:
-            message=self.t("이 분류의 나머지 설정은 구현 대기","Other fields in this section are pending")
+            message=self.shell.ui("label.other_fields_in_this_section_are_pending")
         else:
-            message=self.t("이 분류는 구현 및 기술 검증 대기","This section awaits implementation and verification")
+            message=self.shell.ui("status.this_section_awaits_implementation_and_verification")
         self.pending.setText(message)
+        if self.section_id=='CFG-07' and self.shell.app_data_root is not None:
+            self.pending.setText(self.shell.ui("alpha.fa08.preferences_panel.5")+str(self.shell.app_data_root/'logs'/'dd-viewer.log'))
         self.reset_button.setEnabled(self.section_id in SETTINGS_FIELDS)
         self.update_draft_buttons()
 
@@ -223,22 +229,24 @@ class PreferencesPanel(QWidget):
     def apply_draft(self):
         result=self.settings.apply(self.patch())
         if result.status is not ResultStatus.OK:
-            self.status.setText(result.errors[0].message_key)
+            self.status.setText(self.shell.ui("alpha.fa08.preferences_panel.6")
+                if self.shell.app_data_root is not None else self.shell.ui(result.errors[0].message_key))
             return False
         self.shell.install_settings(result.data)
-        self.status.setText(self.t("세션에 적용됨","Applied for this session"))
+        self.status.setText(self.shell.ui("alpha.fa08.preferences_panel.4")
+            if self.shell.app_data_root is not None else self.shell.ui("status.applied_for_this_session"))
         return True
 
     def discard_draft(self):
         self.load_settings(self.settings.get().data)
         self.shell.preview_theme(self.active.theme)
-        self.status.setText(self.t("변경 취소","Changes discarded"))
+        self.status.setText(self.shell.ui("status.changes_discarded"))
 
     def can_leave(self):
         if not self.patch().changes:
             return True
-        choice=question(self,self.t("미적용 설정","Unapplied settings"),
-            self.t("변경을 적용할까?","Apply pending changes?"),allow_discard=True)
+        choice=question(self,self.shell.ui("label.unapplied_settings"),
+            self.shell.ui("label.apply_pending_changes"),allow_discard=True)
         if choice==QMessageBox.StandardButton.Yes:
             return self.apply_draft()
         if choice==QMessageBox.StandardButton.No:
@@ -247,19 +255,19 @@ class PreferencesPanel(QWidget):
         return False
 
     def confirm(self,message):
-        return confirm_dialog(self,self.t("확인","Confirm"),message)
+        return confirm_dialog(self,self.shell.ui("common.confirm"),message)
 
     def reset(self,section):
-        if not self.confirm(self.t("지원 설정을 기본값으로 되돌릴까? 등록과 즐겨찾기는 유지돼.","Reset supported settings? Registrations and favorites are retained.")):
+        if not self.confirm(self.shell.ui("label.reset_supported_settings_registrations_and_favorites_are_retained")):
             return
         if self.patch().changes and not self.can_leave():
             return
         result=self.settings.reset(section,expected_revision=self.active.revision,confirmed=True)
         if result.status is ResultStatus.OK:
             self.shell.install_settings(result.data)
-            self.status.setText(self.t("기본값 적용됨","Defaults applied"))
+            self.status.setText(self.shell.ui("status.defaults_applied"))
         else:
-            self.status.setText(result.errors[0].message_key)
+            self.status.setText(self.shell.ui(result.errors[0].message_key))
 
     def render_history(self):
         self.history_list.clear()
@@ -270,14 +278,14 @@ class PreferencesPanel(QWidget):
         if item is not None:
             result=self.settings.remove_history(item.text())
             if result.status is not ResultStatus.OK:
-                self.status.setText(result.errors[0].message_key)
+                self.status.setText(self.shell.ui(result.errors[0].message_key))
             self.render_history()
 
     def clear_history(self):
-        if self.confirm(self.t("최근 검색 기록만 삭제할까?","Clear recent searches only?")):
+        if self.confirm(self.shell.ui("label.clear_recent_searches_only")):
             result=self.settings.clear_history(confirmed=True)
             if result.status is not ResultStatus.OK:
-                self.status.setText(result.errors[0].message_key)
+                self.status.setText(self.shell.ui(result.errors[0].message_key))
             self.render_history()
 
     def selected_favorite(self):
@@ -287,19 +295,19 @@ class PreferencesPanel(QWidget):
     def favorite_label(self,target):
         if target.kind is FavoriteKind.MENU_ROUTE:
             route=self.shell.state.service.route(target.route_id)
-            label=route.label(self.shell.language) if route else target.route_id
+            label=self.shell.route_label(route) if route else target.route_id
             if route is None or route.support is not RouteSupport.READY:
-                label+=" · "+self.t("사용 불가","Unavailable")
+                label+=" · "+self.shell.ui("common.unavailable")
             return label
         ref=target.record_ref
         panel=self.shell.read_panel
-        state=self.t("현재 참조 미확인","Current reference unverified")
+        state=self.shell.ui("label.current_reference_unverified")
         if panel is not None:
             row=next((r for r in panel.rows if r.ref.source_id==ref.source_id),None)
             if row is None or row.scan_state=="UNAVAILABLE":
-                state=self.t("출처 사용 불가","Source unavailable")
+                state=self.shell.ui("label.source_unavailable")
             elif any(h.record_ref==ref and not h.stale for h in panel.hit_items):
-                state=self.t("현재 검색에서 확인 · 상세 대기","Seen in current search · detail pending")
+                state=self.shell.ui("label.seen_in_current_search_detail_pending")
         return f"{ref.data_id} | {ref.entity_type} | {ref.source.value} | {str(ref.source_id)[:8]} · {state}"
 
     def render_favorites(self,*_):
@@ -318,7 +326,7 @@ class PreferencesPanel(QWidget):
         target=self.selected_favorite()
         self.open_button.setEnabled(target is not None)
         self.remove_button.setEnabled(target is not None)
-        self.favorite_note.setText(self.favorite_label(target) if target else self.t("즐겨찾기 없음","No favorites"))
+        self.favorite_note.setText(self.favorite_label(target) if target else self.shell.ui("label.no_favorites"))
 
     def open_favorite(self):
         target=self.selected_favorite()
@@ -331,7 +339,7 @@ class PreferencesPanel(QWidget):
         if panel is not None:
             panel.viewer_preview.clear()
             if panel.request_detail(target.record_ref):
-                self.favorite_note.setText(self.favorite_label(target)+"\n"+self.t("정확한 참조로 공통 상세 조회","Inspecting exact reference"))
+                self.favorite_note.setText(self.favorite_label(target)+"\n"+self.shell.ui("label.inspecting_exact_reference"))
         else:
             self.favorite_note.setText(self.favorite_label(target))
 
@@ -341,4 +349,4 @@ class PreferencesPanel(QWidget):
             result=self.favorites.remove(target,expected_revision=self.favorites.snapshot().data.revision)
             self.shell.update_favorites()
             if result.status is not ResultStatus.OK:
-                self.favorite_note.setText(result.errors[0].message_key)
+                self.favorite_note.setText(self.shell.ui(result.errors[0].message_key))

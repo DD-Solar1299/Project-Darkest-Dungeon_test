@@ -1,0 +1,159 @@
+name: DD Viewer I09 I10 cross-platform export probe
+on:
+  push:
+    branches: [docs/env-cross-platform]
+    paths: ['.github/workflows/export-cross-platform-probe.yml', 'scripts/export_cross_platform_probe.py']
+permissions:
+  contents: read
+concurrency:
+  group: dd-viewer-export-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  produce:
+    name: Export producer ${{ matrix.slug }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: windows-x64
+            runner: windows-latest
+            arch: x64
+          - slug: linux-x64
+            runner: ubuntu-24.04
+            arch: x64
+          - slug: macos-arm64
+            runner: macos-15
+            arch: arm64
+          - slug: macos-intel
+            runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    env:
+      QT_QPA_PLATFORM: offscreen
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 911d158e82045cb67a882b707f604e0606b2e946
+          path: probe-i09
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f09d2d09b97077426518978a6cbef16d631b4a08
+          path: probe-i10
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: ${{ matrix.arch }}
+      - name: Verify exact inputs and overlay isolated candidate files
+        run: |
+          git -C probe-i09 rev-parse HEAD
+          git -C probe-i10 rev-parse HEAD
+          python -c "import subprocess; assert subprocess.check_output(['git','-C','probe-i09','rev-parse','HEAD'],text=True).strip()=='911d158e82045cb67a882b707f604e0606b2e946'; assert subprocess.check_output(['git','-C','probe-i10','rev-parse','HEAD'],text=True).strip()=='f09d2d09b97077426518978a6cbef16d631b4a08'"
+          python -c "from pathlib import Path; import shutil; groups={'probe-i09':['src/dd_viewer/backend/services/common/export_destination.py','src/dd_viewer/backend/services/common/export_journal.py','src/dd_viewer/backend/services/common/export_package.py','src/dd_viewer/backend/services/common/export_staging.py','tests/integration/test_export_staging.py'],'probe-i10':['src/dd_viewer/backend/services/common/document_dataset.py','src/dd_viewer/backend/services/common/document_docx.py','src/dd_viewer/backend/services/common/document_plan_set.py','src/dd_viewer/backend/services/common/document_pptx.py','src/dd_viewer/backend/services/common/document_template.py','src/dd_viewer/backend/services/common/document_txt.py','src/dd_viewer/backend/services/common/document_xlsx.py','tests/unit/test_document_dataset.py','tests/unit/test_document_docx.py','tests/unit/test_document_plan_set.py','tests/unit/test_document_pptx.py','tests/unit/test_document_template.py','tests/unit/test_document_txt.py','tests/unit/test_document_xlsx.py']}; [(Path(p).parent.mkdir(parents=True,exist_ok=True),shutil.copyfile(Path(d)/p,p)) for d,ps in groups.items() for p in ps]; print('Exact candidate overlay verified')"
+      - name: Install isolated test dependencies
+        run: |
+          python -c "from pathlib import Path; import re; Path('probe-constraints.txt').write_text(''.join(l+'\n' for l in Path('requirements-windows.lock').read_text().splitlines() if re.match(r'^[A-Za-z0-9_.-]+==',l)), encoding='utf-8')"
+          python -m pip install -c probe-constraints.txt -r requirements.txt python-pptx==1.0.2 openpyxl==3.1.5 python-docx==1.2.0
+          python -m pip check
+          python -m pip freeze
+          python -c "import platform,sys,PySide6,pytest,docx,pptx,openpyxl; assert sys.version_info[:3]==(3,14,10); assert PySide6.__version__=='6.11.3'; assert pytest.__version__=='9.2.0'; assert (pptx.__version__,openpyxl.__version__,docx.__version__)==('1.0.2','3.1.5','1.2.0'); print(platform.platform(),platform.machine(),sys.version)"
+      - name: Linux Qt runtime prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libdbus-1-3
+      - name: Select canonical CI-only temporary root
+        if: runner.os == 'macOS'
+        run: |
+          python -c "import os,tempfile; from pathlib import Path; from dd_viewer.backend.io_readonly import checked_path; p=Path(tempfile.mkdtemp(prefix='dd-export-probe-',dir=Path(os.environ['RUNNER_TEMP']).resolve(strict=True))); checked_path(p,directory=True); open(os.environ['GITHUB_ENV'],'a',encoding='utf-8').write('TMPDIR='+str(p)+'\n'); print('Canonical test temp root validated')"
+      - name: Actual isolated candidate materialization and reopen
+        run: python scripts/export_cross_platform_probe.py emit export-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exports-${{ matrix.slug }}
+          path: export-output/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Candidate targeted regression
+        run: python -m pytest -q -ra tests/integration/test_export_staging.py tests/unit/test_document_dataset.py tests/unit/test_document_template.py tests/unit/test_document_plan_set.py tests/unit/test_document_pptx.py tests/unit/test_document_xlsx.py tests/unit/test_document_docx.py tests/unit/test_document_txt.py
+  consume:
+    name: Export consumer ${{ matrix.slug }}
+    needs: produce
+    if: always() && !cancelled()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: windows-x64
+            runner: windows-latest
+            arch: x64
+          - slug: linux-x64
+            runner: ubuntu-24.04
+            arch: x64
+          - slug: macos-arm64
+            runner: macos-15
+            arch: arm64
+          - slug: macos-intel
+            runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    env:
+      QT_QPA_PLATFORM: offscreen
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 911d158e82045cb67a882b707f604e0606b2e946
+          path: probe-i09
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f09d2d09b97077426518978a6cbef16d631b4a08
+          path: probe-i10
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: ${{ matrix.arch }}
+      - name: Verify exact inputs and overlay isolated candidate files
+        run: |
+          git -C probe-i09 rev-parse HEAD
+          git -C probe-i10 rev-parse HEAD
+          python -c "import subprocess; assert subprocess.check_output(['git','-C','probe-i09','rev-parse','HEAD'],text=True).strip()=='911d158e82045cb67a882b707f604e0606b2e946'; assert subprocess.check_output(['git','-C','probe-i10','rev-parse','HEAD'],text=True).strip()=='f09d2d09b97077426518978a6cbef16d631b4a08'"
+          python -c "from pathlib import Path; import shutil; groups={'probe-i09':['src/dd_viewer/backend/services/common/export_destination.py','src/dd_viewer/backend/services/common/export_journal.py','src/dd_viewer/backend/services/common/export_package.py','src/dd_viewer/backend/services/common/export_staging.py','tests/integration/test_export_staging.py'],'probe-i10':['src/dd_viewer/backend/services/common/document_dataset.py','src/dd_viewer/backend/services/common/document_docx.py','src/dd_viewer/backend/services/common/document_plan_set.py','src/dd_viewer/backend/services/common/document_pptx.py','src/dd_viewer/backend/services/common/document_template.py','src/dd_viewer/backend/services/common/document_txt.py','src/dd_viewer/backend/services/common/document_xlsx.py','tests/unit/test_document_dataset.py','tests/unit/test_document_docx.py','tests/unit/test_document_plan_set.py','tests/unit/test_document_pptx.py','tests/unit/test_document_template.py','tests/unit/test_document_txt.py','tests/unit/test_document_xlsx.py']}; [(Path(p).parent.mkdir(parents=True,exist_ok=True),shutil.copyfile(Path(d)/p,p)) for d,ps in groups.items() for p in ps]; print('Exact candidate overlay verified')"
+      - name: Install isolated test dependencies
+        run: |
+          python -c "from pathlib import Path; import re; Path('probe-constraints.txt').write_text(''.join(l+'\n' for l in Path('requirements-windows.lock').read_text().splitlines() if re.match(r'^[A-Za-z0-9_.-]+==',l)), encoding='utf-8')"
+          python -m pip install -c probe-constraints.txt -r requirements.txt python-pptx==1.0.2 openpyxl==3.1.5 python-docx==1.2.0
+          python -m pip check
+          python -m pip freeze
+          python -c "import platform,sys,PySide6,pytest,docx,pptx,openpyxl; assert sys.version_info[:3]==(3,14,10); assert PySide6.__version__=='6.11.3'; assert pytest.__version__=='9.2.0'; assert (pptx.__version__,openpyxl.__version__,docx.__version__)==('1.0.2','3.1.5','1.2.0'); print(platform.platform(),platform.machine(),sys.version)"
+      - name: Linux Qt runtime prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libdbus-1-3
+      - name: Select canonical CI-only temporary root
+        if: runner.os == 'macOS'
+        run: |
+          python -c "import os,tempfile; from pathlib import Path; from dd_viewer.backend.io_readonly import checked_path; p=Path(tempfile.mkdtemp(prefix='dd-export-probe-',dir=Path(os.environ['RUNNER_TEMP']).resolve(strict=True))); checked_path(p,directory=True); open(os.environ['GITHUB_ENV'],'a',encoding='utf-8').write('TMPDIR='+str(p)+'\n'); print('Canonical test temp root validated')"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: exports-*
+          path: export-inputs
+      - name: Verify all four producers across five formats
+        run: python scripts/export_cross_platform_probe.py consume export-inputs

@@ -67,22 +67,26 @@ def from_result(result:Result,*,known_total=None,stale=False,permission=Permissi
 
 
 class ViewStateLabel(QLabel):
-    def __init__(self,parent=None):
+    def __init__(self,parent=None,ui=None):
         super().__init__(parent)
+        self.ui=ui
+        self._last_render=None
         self.setTextFormat(Qt.TextFormat.PlainText)
         self.setWordWrap(True)
         self.presentation=Presentation(DataState.INITIAL)
 
     def present(self,presentation,translate,*,detail=""):
         self.presentation=presentation
-        state=translate(*LABELS[presentation.data])
-        verification=translate("검증","Verification")+": "+presentation.verification.value
-        permission=translate("권한","Permission")+": "+presentation.permission.value
+        self._last_render=(presentation,translate,detail)
+        ui=self.ui
+        state=ui("display.state."+presentation.data.value.lower()) if ui else translate(*LABELS[presentation.data])
+        verification=(ui("status.verification") if ui else translate("검증","Verification"))+": "+presentation.verification.value
+        permission=(ui("label.permission") if ui else translate("권한","Permission"))+": "+presentation.permission.value
         text=" · ".join((state,verification,permission))
         if presentation.result_status is not None:
-            text+=" · Result: "+presentation.result_status.value
+            text+=(ui("label.result") if ui else " · Result: ")+presentation.result_status.value
         if presentation.index_revision is not None:
-            text+=f" · Index revision: {presentation.index_revision}"
+            text+=ui("field.index_revision_value").format(presentation_index_revision=presentation.index_revision) if ui else f" · Index revision: {presentation.index_revision}"
         if detail:
             text+="\n"+detail
         self.setText(text)
@@ -92,12 +96,36 @@ class ViewStateLabel(QLabel):
         self.style().polish(self)
 
 
+    def translate_current(self):
+        if self._last_render is not None:
+            presentation,translate,detail=self._last_render
+            self.present(presentation,translate,detail=detail)
+
+
+def present_status_badge(widget,text,*,state=None):
+    """Decorate an already authored status message; no success/permission inference."""
+    if state is not None and not isinstance(state,DataState):
+        raise ValueError("typed status required")
+    widget.setText(text)
+    widget.setAccessibleName(text)
+    value=state.value if state is not None else ""
+    if widget.property("statusBadge") is not True or widget.property("dataState")!=value:
+        widget.setProperty("statusBadge",True)
+        widget.setProperty("dataState",value)
+        widget.style().unpolish(widget)
+        widget.style().polish(widget)
+
+
 class TaskProgress(QProgressBar):
     def __init__(self,parent=None):
         super().__init__(parent)
         self.setTextVisible(False)
         self.setRange(0,1)
         self.setValue(0)
+
+    def present_owned(self,task,operation_id):
+        """No fabricated percent and no progress borrowed from another screen."""
+        self.present(task if task is not None and operation_id is not None and task.operation_id==operation_id else None)
 
     def present(self,task,progress=None):
         if task is None or task.state.terminal:

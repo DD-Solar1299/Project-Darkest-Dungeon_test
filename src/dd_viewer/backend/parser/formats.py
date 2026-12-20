@@ -1,6 +1,7 @@
 """I03. Strict input; preserve duplicate fields, raw bytes and lexical values."""
 import hashlib
 import json
+import math
 import re
 import xml.etree.ElementTree as ET
 
@@ -8,10 +9,11 @@ from dd_viewer.shared.models.parsed import Token, Field, Node, JsonObject, Parse
 from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.identity import Fingerprint
 
-PARSER_VERSION = "4"
+PARSER_VERSION = "7"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_TOKENS = 250_000
 MAX_DEPTH = 64
+MAX_STRUCTURE_NODES = 250_000
 _HEADER = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*:")
 _FIELD = re.compile(r"\.[A-Za-z_][A-Za-z0-9_.-]*")
 _TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|[^\s"]+')
@@ -39,7 +41,7 @@ def _ambiguous_attached_field(field, raw):
     return match is not None and match.group(1) in _ATTACHED_FIELD_NAMES
 
 
-def parse_darkest(text):
+def parse_darkest(text, *, effect_name_boundary=False):
     nodes, errors = [], []
     count = 0
     # The currently evidenced grammar is one record per nonblank line.
@@ -48,10 +50,18 @@ def parse_darkest(text):
         pos = len(line) - len(line.lstrip())
         if pos == len(line) or line[pos:].startswith("//"):
             continue
+        # Observed effect files contain standalone visual separator lines.
+        # Accept only a whole line of dashes (optionally one leading slash),
+        # never malformed records or mixed content.
+        if effect_name_boundary and re.fullmatch(r"/?-{3,}\s*", line[pos:]):
+            continue
         header = _HEADER.match(line, pos)
         if not header or (header.end() < len(line) and not line[header.end()].isspace()):
             errors.append(f"line {number}: unsupported header")
             continue
+        count += 1  # headers also consume the bounded parse budget
+        if count > MAX_TOKENS:
+            raise ValueError("token limit")
         pos = header.end()
         fields = []
         current = None
@@ -70,8 +80,21 @@ def parse_darkest(text):
                 break
             raw = m.group()
             if m.end() < len(line) and not line[m.end()].isspace():
-                valid = False
-                break
+                # GR Shieldbreaker effect line 143 has a closed quoted .name
+                # immediately followed by the explicit field .target. The
+                # closing quote fixes the token boundary; do not split bare
+                # tokens, unknown suffixes or any other field/domain.
+                next_pos = m.end() + len(".target")
+                observed_boundary = (
+                    effect_name_boundary and header.group() == "effect:"
+                    and current is not None and current[0] == "name"
+                    and not values and raw.startswith('"')
+                    and line.startswith(".target", m.end())
+                    and next_pos < len(line) and line[next_pos].isspace()
+                )
+                if not observed_boundary:
+                    valid = False
+                    break
             count += 1
             if count > MAX_TOKENS:
                 raise ValueError("token limit")
@@ -104,7 +127,12 @@ def parse_darkest(text):
     return tuple(nodes), tuple(errors)
 
 
-def _depth(value, level=0):
+def _depth(value, level=0, budget=None):
+    if budget is None:
+        budget = [MAX_STRUCTURE_NODES]
+    budget[0] -= 1
+    if budget[0] < 0:
+        raise ValueError("structure node limit")
     if level > MAX_DEPTH:
         raise ValueError("structure depth limit")
     if isinstance(value, str):
@@ -113,10 +141,10 @@ def _depth(value, level=0):
     elif isinstance(value, JsonObject):
         for key, child in value.pairs:
             key.encode("utf-8", errors="strict")
-            _depth(child, level + 1)
+            _depth(child, level + 1, budget)
     elif isinstance(value, (list, tuple)):
         for item in value:
-            _depth(item, level + 1)
+            _depth(item, level + 1, budget)
 
 
 def parse_json(text):
@@ -125,7 +153,12 @@ def parse_json(text):
         return JsonObject(tuple((k, v) for k, v in rows))
     def reject(_):
         raise ValueError("nonstandard JSON numeric constant")
-    data = json.loads(text, object_pairs_hook=pairs, parse_constant=reject)
+    def finite_float(raw):
+        value = float(raw)
+        if not math.isfinite(value):
+            raise ValueError("nonfinite JSON exponent")
+        return value
+    data = json.loads(text, object_pairs_hook=pairs, parse_constant=reject, parse_float=finite_float)
     _depth(data)
     return data
 
@@ -134,7 +167,11 @@ def parse_xml(text):
     if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", text, re.IGNORECASE):
         raise ValueError("DTD/entities disabled")
     root = ET.fromstring(text)
+    budget = [MAX_STRUCTURE_NODES]
     def convert(node, level=0):
+        budget[0] -= 1
+        if budget[0] < 0:
+            raise ValueError("XML node limit")
         if level > MAX_DEPTH:
             raise ValueError("XML depth limit")
         return {"tag": node.tag, "attributes": dict(node.attrib), "text": node.text,
@@ -158,7 +195,7 @@ def parse_bytes(ref, kind, raw, *, expected=None):
     try:
         text = raw.decode("utf-8-sig")
         if kind in (FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.DARKEST):
-            nodes, errors = parse_darkest(text)
+            nodes, errors = parse_darkest(text, effect_name_boundary=kind is FileKind.EFFECT)
             status = ParseStatus.PARTIAL if errors and nodes else ParseStatus.ERROR if errors else ParseStatus.OK
             return ParseResult(ref, kind, actual, PARSER_VERSION, status, raw, nodes, diagnostics=errors)
         data = parse_json(text) if kind in (FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT, FileKind.JSON) else parse_xml(text)
