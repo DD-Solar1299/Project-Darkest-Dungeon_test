@@ -88,6 +88,22 @@ class PreferencesPanel(QWidget):
                     control.currentIndexChanged.connect(self.draft_changed)
                 self.controls[field]=control
                 layout.addWidget(control)
+        self.api_enable=self.api_extended=None
+        if getattr(self.shell,"api_settings",None) is not None:
+            # CFG-09: saved immediately to its own app-data file; applied at the next start.
+            form=QWidget()
+            layout=QVBoxLayout(form)
+            layout.setContentsMargins(0,0,0,0)
+            current=self.shell.api_settings.load()
+            self.api_enable=ChoiceField()
+            self.api_enable.setChecked(current.enabled)
+            self.api_extended=ChoiceField()
+            self.api_extended.setChecked(current.extended)
+            self.api_extended.setEnabled(current.enabled)
+            for control in (self.api_enable,self.api_extended):
+                control.toggled.connect(self.save_api_settings)
+                layout.addWidget(control)
+            self.forms["CFG-09"]=form
         self.history_list=ProjectionList()
         self.history_list.setMaximumHeight(120)
         self.history_list.itemActivated.connect(lambda item:self.shell.use_history(item.text()))
@@ -149,6 +165,9 @@ class PreferencesPanel(QWidget):
             self.field_labels[field].setBuddy(self.controls[field])
             self.controls[field].setAccessibleName(ui(key))
         self.controls["history_enabled"].setText(self.shell.ui("label.enable_history_max_20"))
+        if self.api_enable is not None:
+            for control,key in ((self.api_enable,"alpha.api.enable"),(self.api_extended,"alpha.api.extended")):
+                control.setText(ui(key));control.setAccessibleName(ui(key))
         option_keys={"theme":{"dark":"label.dark","light":"label.light","system":"label.system"},
             "game_language":{"koreana":"label.korean","english":"label.english"},
             "search_mode":{"auto":"label.automatic","enter":"label.enter_only"}}
@@ -171,6 +190,16 @@ class PreferencesPanel(QWidget):
         self.setVisible(route in ("favorites","settings"))
         self.show_section()
 
+    def save_api_settings(self,*_):
+        from dd_viewer.backend.settings.api_settings_storage import ApiSettings
+        enabled=self.api_enable.isChecked()
+        self.api_extended.setEnabled(enabled)
+        try:
+            self.shell.api_settings.save(ApiSettings(enabled=enabled,extended=enabled and self.api_extended.isChecked()))
+        except (OSError,ValueError,TypeError):
+            self.status.setText(self.shell.ui("alpha.api.save_failed"))
+        self.show_section()
+
     def change_section(self,*_):
         self.section_id=self.sections.currentData()
         self.show_section()
@@ -185,6 +214,8 @@ class PreferencesPanel(QWidget):
             message=self.shell.ui("label.paths_use_separate_confirmation_below_settings_reset_never_removes_ori")
         elif self.section_id=="CFG-07" and self.shell.diagnostic_panel is not None:
             message=self.shell.ui("label.session_diagnostics_persistent_logs_and_file_export_unavailable")
+        elif self.section_id=="CFG-09" and self.api_enable is not None:
+            message=self.shell.ui("alpha.api.running" if self.shell.api_running else "alpha.api.stopped")
         elif self.section_id=="CFG-09":
             message=self.shell.ui("status.mcp_off_connection_verification_pending")
         elif self.section_id in self.forms:

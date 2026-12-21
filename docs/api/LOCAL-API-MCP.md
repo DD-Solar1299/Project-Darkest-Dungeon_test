@@ -1,0 +1,49 @@
+# 로컬 API와 MCP 연결 (SDD-API-001)
+
+## 켜기
+API는 기본으로 꺼져 있다. 설정 > CFG-09 AI 연동에서 "로컬 API 켜기"를 체크하면 다음 실행부터 같은 사용자 계정 전용 로컬 서버가 열린다(앱 데이터의 `api_settings.json`). 시험용으로 `--api` 실행 옵션도 있다(1등급만).
+
+```
+python -m dd_viewer --api
+```
+
+"확장 기능도 허용"을 함께 체크하면 2등급 메서드(화면 열기, 파일 미리보기, 번역 검사)도 쓸 수 있다. 쓰기·Export(3등급)는 API로 실행되지 않는다.
+
+## MCP 클라이언트에 연결
+MCP 연결 프로그램은 별도 프로그램(`dd1-mcp`)이다. 게임 데이터나 권한을 갖지 않고, 실행 중인 앱에 요청만 전달한다. 앱이 꺼져 있으면 도구 오류로 "start it with --api"라고 알려 준다.
+
+MCP 클라이언트 설정 예(stdio):
+
+```json
+{
+  "mcpServers": {
+    "dd1-viewer": { "command": "dd1-mcp" }
+  }
+}
+```
+
+`dd1-mcp`가 PATH에 없으면 `"command": "<가상환경>/Scripts/python.exe", "args": ["-m", "dd_viewer.api.mcp_adapter"]`를 쓴다.
+
+## 도구 (모두 읽기 전용, 원본 파일은 바꾸지 않음)
+| MCP 도구 | API 메서드 |
+|---|---|
+| dd1.system.status | system.status |
+| dd1.source.list | source.list |
+| dd1.data.search | data.search |
+| dd1.data.list | data.list |
+| dd1.data.get | data.get |
+| dd1.hero.get / build / codex / skins | hero.get / hero.build / hero.codex / hero.skins |
+| dd1.ui.open (2등급) | ui.open — `dd1://` 주소의 화면을 앱에 띄움 |
+| dd1.file.read (2등급) | file.read — 영웅 관련 파일의 확정된 텍스트 미리보기(128KB까지) |
+| dd1.loc.files / dd1.loc.diagnose (2등급) | loc.files / loc.diagnose — 번역 파일 목록·누락 검사 |
+
+2등급 도구는 앱이 확장 기능을 허용할 때만 MCP 도구 목록에 나타난다.
+
+검색 결과 항목의 `record_ref`와 페이지의 `index_revision`을 그대로 넘겨 상세를 조회한다. 파일 경로와 원본 파일 내용은 내보내지 않는다.
+
+## 프로토콜
+- 앱 API: JSON-RPC 2.0, UTF-8 JSON 한 줄 = 메시지 하나, Qt QLocalServer(Windows 명명 파이프, macOS·Linux Unix 소켓).
+- MCP: 2025-11-25(initialize 방식). 2026-07-28 무상태 방식(server/discover)은 아직 지원하지 않으며, 그 판의 클라이언트는 stdio에서 이전 판으로 되돌아가 연결한다.
+
+## Workspace 사본 (가정, 2026-12-21)
+API는 Workspace 사본의 목록·계획 미리보기·확정을 하지 않는다. 사본 세션은 앱 화면과 상태(후보 목록, 대기 중인 계획, 스킨 계획)를 함께 쓰므로, API 호출이 사용자가 화면에서 하던 작업을 지울 수 있기 때문이다. 외부 프로그램은 `ui.open`으로 `dd1://data.workspace` 화면을 열고, 사용자가 앱에서 고르고 확정한다. 세션 분리가 생기면 "API는 계획 미리보기까지, 확정은 화면 승인"으로 넓힌다.

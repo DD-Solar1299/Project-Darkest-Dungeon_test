@@ -24,8 +24,10 @@ def default_server_name() -> str:
 
 
 class ApiServer(QObject):
-    def __init__(self, dispatcher: ApiDispatcher, name: str | None = None, parent=None):
+    def __init__(self, dispatcher: ApiDispatcher, name: str | None = None, parent=None,
+                 tiers: frozenset[int] = frozenset({1})):
         super().__init__(parent)
+        self.tiers = frozenset(tiers)
         self.dispatcher = dispatcher
         self.name = name or default_server_name()
         self.server = QLocalServer(self)
@@ -65,7 +67,7 @@ class ApiServer(QObject):
     def _accept(self) -> None:
         while self.server.hasPendingConnections():
             sock = self.server.nextPendingConnection()
-            conn = Connection()
+            conn = Connection(tiers=self.tiers)
             buf = bytearray()
 
             def reply(message: dict, sock=sock) -> None:
