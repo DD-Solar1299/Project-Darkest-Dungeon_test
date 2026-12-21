@@ -144,6 +144,48 @@ def _loc_diagnose(p, cursor):
                        loc_target_language=_text(p, "target_language", limit=64))
 
 
+def _category(p) -> str:
+    from dd_viewer.shared.models.catalog import CATEGORY_BY_ID
+    category = _text(p, "category", limit=32)
+    if category not in CATEGORY_BY_ID:
+        raise InvalidParams(f"category must be one of {sorted(CATEGORY_BY_ID)}")
+    return category
+
+
+def _catalog_list(p, cursor):
+    query = Query("catalog." + _category(p), _text(p, "language"), text=p.get("text"),
+                  page_request=_page(p, cursor))
+    return ReadCommand(ReadOperation.CATALOG_LIST, query=query, source_types=_types(p))
+
+
+def _catalog_get(p, cursor):
+    query = Query("catalog.detail", _text(p, "language"))
+    return ReadCommand(ReadOperation.CATALOG_DETAIL, query=query, record_ref=record_ref(p.get("record_ref")),
+                       expected_index_revision=_revision(p), source_types=_types(p))
+
+
+def _translation(p, cursor):
+    from uuid import UUID
+    filters = {"source_language": p.get("source_language", "english")}
+    for key in ("status", "offset"):
+        if p.get(key) is not None:
+            filters[key] = p[key]
+    ids = p.get("source_ids")
+    if ids is not None and not isinstance(ids, list):
+        raise InvalidParams("source_ids must be a list")
+    query = Query("translation", _text(p, "language", limit=64), text=p.get("text"), filters=filters,
+                  source_filter=None if ids is None else tuple(UUID(i) for i in ids),
+                  page_request=PageRequest(_limit(p)))
+    return ReadCommand(ReadOperation.TRANSLATION_TABLE, query=query, source_types=_types(p))
+
+
+def _limit(p) -> int:
+    limit = p.get("limit", 200)
+    if type(limit) is not int or not 1 <= limit <= MAX_PAGE:
+        raise InvalidParams(f"limit must be 1..{MAX_PAGE}")
+    return limit
+
+
 METHODS: dict[str, Method] = {m.name: m for m in (
     Method("session.hello", 1),
     Method("system.capabilities", 1),
@@ -156,6 +198,9 @@ METHODS: dict[str, Method] = {m.name: m for m in (
     Method("hero.build", 1, _hero(ReadOperation.HERO_BUILD)),
     Method("hero.codex", 1, _hero(ReadOperation.HERO_CODEX)),
     Method("hero.skins", 1, _skins),
+    Method("catalog.list", 1, _catalog_list),
+    Method("catalog.get", 1, _catalog_get),
+    Method("translation.table", 1, _translation),
     # Tier 2: only when the user allows extended access in the app settings.
     Method("ui.open", 2),
     Method("file.read", 2, _file_read),

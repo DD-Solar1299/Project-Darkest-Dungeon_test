@@ -52,7 +52,8 @@ def wait_for(predicate, timeout=8):
 
 def test_method_table_tiers_and_hides_internal_names():
     tier1 = {"session.hello", "system.capabilities", "system.status", "source.list", "data.search",
-             "data.list", "data.get", "hero.get", "hero.build", "hero.codex", "hero.skins"}
+             "data.list", "data.get", "hero.get", "hero.build", "hero.codex", "hero.skins",
+             "catalog.list", "catalog.get", "translation.table"}
     tier2 = {"ui.open", "file.read", "loc.files", "loc.diagnose"}
     assert {n for n, m in METHODS.items() if m.tier == 1} == tier1
     assert {n for n, m in METHODS.items() if m.tier == 2} == tier2 and set(METHODS) == tier1 | tier2
@@ -257,3 +258,35 @@ def test_api_switch_storage_and_settings_panel(tmp_path):
         assert FileApiSettingsStorage(tmp_path).load() == ApiSettings()
     finally:
         window.close()
+
+
+def test_catalog_and_translation_reads(tmp_path):
+    root = tmp_path / "a"
+    (root / "trinkets").mkdir(parents=True)
+    (root / "trinkets/base.entries.trinkets.json").write_text(
+        '{"entries":[{"id":"sun_ring","rarity":"common","buffs":[],"hero_class_requirements":[]}]}', encoding="utf-8")
+    (root / "localization").mkdir()
+    (root / "localization/a.string_table.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?><root><language id="english"><entry id="str_inventory_title_trinketsun_ring">Sun Ring</entry></language>'
+        '<language id="koreana"></language></root>', encoding="utf-8")
+    session = create_read_session()
+    try:
+        register(session, root, SourceType.USER_CUSTOM)
+        api = ApiDispatcher(SessionExecutor(session))
+        conn = Connection()
+        call(api, conn, "session.hello", {"client": "t"})
+        listed = call(api, conn, "catalog.list", {"category": "trinket", "language": "english"})["result"]
+        assert listed["status"] in ("OK", "PARTIAL"), listed
+        assert call(api, conn, "catalog.list", {"category": "weapons", "language": "english"})["error"]["code"] == -32602
+        items = listed["data"]["items"]
+        assert len(items) == 1
+        detail = call(api, conn, "catalog.get", {"record_ref": items[0]["ref"], "language": "english",
+                                                 "index_revision": listed["data"]["index_revision"]})
+        assert detail["result"]["status"] in ("OK", "PARTIAL"), detail
+        table = call(api, conn, "translation.table", {"language": "koreana", "limit": 50})["result"]
+        assert table["status"] in ("OK", "PARTIAL"), table
+        assert call(api, conn, "translation.table", {"language": "english"})["result"]["status"] == "ERROR"
+        assert call(api, conn, "translation.table", {"language": "koreana", "limit": 0})["error"]["code"] == -32602
+        assert str(tmp_path) not in json.dumps(listed) + json.dumps(table)
+    finally:
+        session.close()

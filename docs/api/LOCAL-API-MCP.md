@@ -33,6 +33,8 @@ MCP 클라이언트 설정 예(stdio):
 | dd1.data.list | data.list |
 | dd1.data.get | data.get |
 | dd1.hero.get / build / codex / skins | hero.get / hero.build / hero.codex / hero.skins |
+| dd1.catalog.list / dd1.catalog.get | catalog.list / catalog.get — 장신구·몬스터·던전·마을 건물·기벽·골동품·질병 도감 (목록 항목의 `ref`를 `record_ref`로) |
+| dd1.translation.table | translation.table — 파일별 번역 키와 상태(누락, 원문과 같음, 기호 불일치 등) |
 | dd1.ui.open (2등급) | ui.open — `dd1://` 주소의 화면을 앱에 띄움 |
 | dd1.file.read (2등급) | file.read — 영웅 관련 파일의 확정된 텍스트 미리보기(128KB까지) |
 | dd1.loc.files / dd1.loc.diagnose (2등급) | loc.files / loc.diagnose — 번역 파일 목록·누락 검사 |
