@@ -18,7 +18,7 @@ from dd_viewer.shared.models.acquisition import (CopyMode, CopyStatus, CopyReque
     SelectedInput, ObservedInput)
 from dd_viewer.backend.workspace.draft import new_draft
 from dd_viewer.backend.workspace.acquisition import plan_copy, stage_copy, project_staged
-from dd_viewer.backend.workspace.serializer import TEXT, MAX_BYTES
+from dd_viewer.backend.workspace.serializer import TEXT, MAX_BYTES, copyable
 from dd_viewer.shared.contracts.workspace_project import ProjectIntent,ProjectOperation,ProjectTarget
 from dd_viewer.backend.runtime.workspace_project_session import ProjectEditor
 from dd_viewer.backend.runtime.skin_plan_session import SkinPlanDraftSession
@@ -85,7 +85,7 @@ class WorkspaceCopySession:
             if scope.root_identity is None:
                 continue
             for entry in self._index.list_inventory(scope.ref.source_id):
-                if (entry.kind not in TEXT or entry.hash_status is not HashStatus.VERIFIED or
+                if (not copyable(entry.kind,entry.ref.path) or entry.hash_status is not HashStatus.VERIFIED or
                     entry.ref.fingerprint is None or entry.size_bytes>MAX_BYTES):
                     continue
                 if len(self._rows)>=MAX_ROWS:
@@ -146,7 +146,7 @@ class WorkspaceCopySession:
             notes.append(f"BLOCKED: {len(entries)} files exceed current 16-file staging limit")
             self._scope_blocked=True
         for entry in entries[:250]:
-            if (entry.kind not in TEXT or entry.hash_status is not HashStatus.VERIFIED or
+            if (not copyable(entry.kind,entry.ref.path) or entry.hash_status is not HashStatus.VERIFIED or
                 entry.ref.fingerprint is None or entry.size_bytes>MAX_BYTES):
                 notes.append("UNSUPPORTED: "+entry.ref.path)
                 self._scope_blocked=True
@@ -173,10 +173,19 @@ class WorkspaceCopySession:
             raise ValueError("source or index selection stale")
         scope = matches[0]
         snapshot = self._index.file_snapshot(entry.ref)
+        if entry.kind is FileKind.LOCALIZATION:
+            # String tables are read by the localization reader, not the generic parser.
+            from dd_viewer.shared.models.localization import LocalizationStatus
+            loc = self._index.localization_snapshot(scope.ref.source_id)
+            reports = [r for r in loc.reports if r.file_ref.path==entry.ref.path]
+            parsed_ok = (not loc.stale and loc.index_revision==self._list_revision and len(reports)==1
+                and reports[0].status is LocalizationStatus.OK and reports[0].file_ref==entry.ref)
+        else:
+            parsed_ok = (snapshot is not None and snapshot.parsed is not None and snapshot.parsed.status is ParseStatus.OK
+                and snapshot.parsed.fingerprint==entry.ref.fingerprint)
         if (snapshot is None or snapshot.stale or snapshot.entry!=entry or
             snapshot.source_revision!=scope.ref.source_revision or snapshot.index_revision!=self._list_revision or
-            snapshot.parsed is None or snapshot.parsed.status is not ParseStatus.OK or
-            snapshot.parsed.fingerprint!=entry.ref.fingerprint):
+            not parsed_ok):
             raise ValueError("indexed text snapshot not verified")
         observation, valid = revalidate(scope.ref.source_id)
         if not valid or observation.root_identity!=scope.root_identity:

@@ -41,6 +41,7 @@ class ProjectIntent:
     preview_id: UUID|None=None
     confirmed: bool=False
     discard_from: tuple[UUID,int]|None=None
+    locate: tuple[str,str,int]|None=None     # OPEN only: (language, key, occurrence) of a string-table entry
 
     def __post_init__(self):
         if not isinstance(self.operation,ProjectOperation) or type(self.confirmed) is not bool:
@@ -65,6 +66,11 @@ class ProjectIntent:
             require_revision(self.discard_from[1],"discard generation")
             if self.discard_from[0]==self.workspace_id:
                 raise ValueError("cannot discard the target")
+        if self.locate is not None:
+            if (self.operation is not ProjectOperation.OPEN or type(self.locate) is not tuple or len(self.locate)!=3
+                or any(type(v) is not str or not v.strip() or len(v)>256 for v in self.locate[:2])
+                or type(self.locate[2]) is not int or not 0<=self.locate[2]<10000):
+                raise ValueError("exact localization entry required")
         if self.confirmed != (self.operation is ProjectOperation.APPLY or self.discard_from is not None):
             raise ValueError("explicit approval required")
 

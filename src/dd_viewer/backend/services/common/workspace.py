@@ -233,6 +233,25 @@ class IsolatedWorkspaceService:
                 raise LookupError("unknown draft copy")
             return self._serializer.editable_tokens(d.workspace_id,f)
 
+    def _draft_copy(self, file_id):
+        d=self._session.draft
+        f=next((f for f in d.files if f.file_id==file_id),None)
+        if f is None:
+            raise LookupError("unknown draft copy")
+        return d,f
+
+    def is_editable_token(self, file_id, start, end, raw):
+        """Uncapped exact span check used before a preview (the UI list is bounded)."""
+        with self._guard():
+            d,f=self._draft_copy(file_id)
+            return self._serializer.is_editable_token(d.workspace_id,f,start,end,raw)
+
+    def localization_token(self, file_id, language, key, occurrence=0):
+        """Editable span of one string-table entry in this draft copy, or None."""
+        with self._guard():
+            d,f=self._draft_copy(file_id)
+            return self._serializer.localization_token(d.workspace_id,f,language,key,occurrence)
+
     def draft_file(self, file_id):
         """Exact immutable copy for a trusted local adapter; not a public DTO."""
         with self._guard():
