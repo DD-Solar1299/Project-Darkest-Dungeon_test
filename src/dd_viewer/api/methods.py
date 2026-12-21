@@ -1,0 +1,124 @@
+"""Public method table. ReadOperation names stay internal; only these names are API.
+
+Tier 1 = external read, tier 2 = separate permission, tier 3 = preview only
+(apply requires approval in the app), tier 4 = never exposed.
+"""
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from typing import Any
+
+from dd_viewer.api.codec import _int, record_ref
+from dd_viewer.shared.contracts.query import PageCursor, PageRequest, Query
+from dd_viewer.shared.contracts.read_session import SOURCE_TYPES, ReadCommand, ReadOperation
+from dd_viewer.shared.models.identity import SourceType
+
+MAX_PAGE = 200
+
+
+class InvalidParams(ValueError):
+    pass
+
+
+@dataclass(frozen=True, slots=True)
+class Method:
+    name: str
+    tier: int
+    build: Callable[[Mapping[str, Any], Callable[[Any], PageCursor | None]], ReadCommand] | None = None
+
+
+def _text(p: Mapping[str, Any], key: str, default: str | None = None, *, limit: int = 256) -> str:
+    value = p.get(key, default)
+    if not isinstance(value, str) or not value.strip() or len(value) > limit:
+        raise InvalidParams(f"{key} must be non-empty text")
+    return value
+
+
+def _types(p: Mapping[str, Any]) -> tuple[SourceType, ...]:
+    raw = p.get("source_types")
+    if raw is None:
+        return SOURCE_TYPES
+    if not isinstance(raw, list):
+        raise InvalidParams("source_types must be a list")
+    types = tuple(SourceType(t) for t in raw)
+    if any(t not in SOURCE_TYPES for t in types) or len(set(types)) != len(types):
+        raise InvalidParams("unsupported or duplicate source type")
+    return types
+
+
+def _page(p: Mapping[str, Any], cursor: Callable[[Any], PageCursor | None]) -> PageRequest:
+    page = p.get("page") or {}
+    if not isinstance(page, Mapping):
+        raise InvalidParams("page must be an object")
+    limit = page.get("limit", 50)
+    if type(limit) is not int or not 1 <= limit <= MAX_PAGE:
+        raise InvalidParams(f"page.limit must be 1..{MAX_PAGE}")
+    return PageRequest(limit, cursor(page.get("cursor")))
+
+
+def _filters(p: Mapping[str, Any]) -> Mapping[str, Any]:
+    filters = p.get("filters") or {}
+    if not isinstance(filters, Mapping):
+        raise InvalidParams("filters must be an object")
+    return filters
+
+
+def _search(p, cursor):
+    query = Query("GLOBAL", _text(p, "language"), text=p.get("text"), filters=_filters(p), page_request=_page(p, cursor))
+    return ReadCommand(ReadOperation.SEARCH, query=query, source_types=_types(p))
+
+
+def _list(p, cursor):
+    sort = p.get("sort") or []
+    if not isinstance(sort, list):
+        raise InvalidParams("sort must be a list")
+    query = Query(_text(p, "scope", limit=64), _text(p, "language"), text=p.get("text"), filters=_filters(p),
+                  sort=tuple(sort), page_request=_page(p, cursor))
+    return ReadCommand(ReadOperation.VIEW_LIST, query=query, source_types=_types(p))
+
+
+def _revision(p) -> int | None:
+    value = p.get("index_revision")
+    return None if value is None else _int(value, "index_revision")
+
+
+def _get(p, cursor):
+    return ReadCommand(ReadOperation.DETAIL, record_ref=record_ref(p.get("record_ref")),
+                       expected_index_revision=_revision(p), source_types=_types(p))
+
+
+def _hero(op: ReadOperation):
+    def build(p, cursor):
+        revision = _revision(p)
+        if revision is None:
+            raise InvalidParams("index_revision required")
+        reference = p.get("reference_language")
+        return ReadCommand(op, record_ref=record_ref(p.get("record_ref")), expected_index_revision=revision,
+                           hero_language=_text(p, "language", limit=64),
+                           hero_reference_language=None if reference is None else _text(p, "reference_language", limit=64),
+                           source_types=_types(p))
+    return build
+
+
+def _skins(p, cursor):
+    revision = _revision(p)
+    if revision is None:
+        raise InvalidParams("index_revision required")
+    return ReadCommand(ReadOperation.HERO_SKINS, record_ref=record_ref(p.get("record_ref")),
+                       expected_index_revision=revision, source_types=_types(p))
+
+
+METHODS: dict[str, Method] = {m.name: m for m in (
+    Method("session.hello", 1),
+    Method("system.capabilities", 1),
+    Method("system.status", 1),
+    Method("source.list", 1, lambda p, c: ReadCommand(ReadOperation.LIST)),
+    Method("data.search", 1, _search),
+    Method("data.list", 1, _list),
+    Method("data.get", 1, _get),
+    Method("hero.get", 1, _hero(ReadOperation.HERO_DETAIL)),
+    Method("hero.build", 1, _hero(ReadOperation.HERO_BUILD)),
+    Method("hero.codex", 1, _hero(ReadOperation.HERO_CODEX)),
+    Method("hero.skins", 1, _skins),
+)}

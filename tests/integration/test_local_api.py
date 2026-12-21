@@ -1,0 +1,190 @@
+"""API stage 4: local read-only JSON-RPC API over Qt IPC (synthetic roots only)."""
+import os
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+import json
+import time
+from uuid import uuid4
+
+from PySide6.QtNetwork import QLocalSocket
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication
+
+from dd_viewer.api.dispatcher import ApiDispatcher, Connection, SessionExecutor
+from dd_viewer.api.methods import METHODS
+from dd_viewer.api.server import ApiServer
+from dd_viewer.bootstrap import create_read_session
+from dd_viewer.frontend.app.task_bridge import TaskBridge
+from dd_viewer.shared.contracts.read_session import ReadCommand, ReadOperation, SourceUpdate
+from dd_viewer.shared.contracts.result import Result, ResultStatus
+from dd_viewer.shared.models.identity import SourceType
+
+
+def fixture(root, data_id="same"):
+    (root / "effects").mkdir(parents=True)
+    (root / "effects/a.effects.darkest").write_bytes(f'effect: .name "{data_id}" .buff_ids "sharp"'.encode())
+
+
+def register(session, root, kind):
+    preview = session.execute(ReadCommand(ReadOperation.PREVIEW, path=str(root), source_type=kind), lambda: False).data
+    ref = session.execute(ReadCommand(ReadOperation.REGISTER, token=preview.token, confirmed=True), lambda: False).data.refresh_ref
+    session.execute(ReadCommand(ReadOperation.REFRESH, source_id=ref.source_id, source_revision=ref.source_revision, confirmed=True), lambda: False)
+
+
+def call(dispatcher, conn, method, params=None, rid=1):
+    out = []
+    line = json.dumps({"jsonrpc": "2.0", "id": rid, "method": method, "params": params or {}}).encode()
+    dispatcher.handle_line(line, conn, out.append)
+    assert len(out) == 1
+    json.dumps(out[0])  # always JSON-serializable
+    return out[0]
+
+
+def wait_for(predicate, timeout=8):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        QApplication.processEvents()
+        if predicate():
+            return
+        QTest.qWait(10)
+        time.sleep(.001)
+    assert predicate(), "timed out"
+
+
+def test_method_table_is_tier_one_and_hides_internal_names():
+    assert set(METHODS) == {"session.hello", "system.capabilities", "system.status", "source.list", "data.search",
+                            "data.list", "data.get", "hero.get", "hero.build", "hero.codex", "hero.skins"}
+    assert all(m.tier == 1 for m in METHODS.values())
+    assert not any(op.value in METHODS or op.value.lower() in METHODS for op in ReadOperation)
+
+
+def test_dispatcher_read_flow_hides_paths_and_pages_with_opaque_cursors(tmp_path):
+    a, b = tmp_path / "a", tmp_path / "b"
+    fixture(a)
+    fixture(b)
+    session = create_read_session()
+    try:
+        register(session, a, SourceType.USER_CUSTOM)
+        register(session, b, SourceType.LOCAL_MOD)
+        api = ApiDispatcher(SessionExecutor(session), app_version="test")
+        conn = Connection()
+        denied = call(api, conn, "source.list")["result"]
+        assert denied["status"] == "ERROR" and denied["errors"][0]["code"] == "ACCESS_DENIED"
+        assert call(api, conn, "session.hello", {"client": ""})["result"]["errors"][0]["code"] == "INVALID_INPUT"
+        assert call(api, conn, "session.hello", {"client": "t", "api_version": "2.0"})["result"]["errors"][0]["code"] == "UNSUPPORTED"
+        hello = call(api, conn, "session.hello", {"client": "pytest", "api_version": "1.0"})["result"]
+        assert hello["status"] == "OK" and "data.search" in hello["data"]["methods"] and hello["api_version"] == "1.0"
+        assert call(api, conn, "system.status")["result"]["data"]["busy"] is False
+
+        sources = call(api, conn, "source.list")
+        assert sources["result"]["status"] == "OK" and len(sources["result"]["data"]["rows"]) == 2
+        dumped = json.dumps(sources)
+        assert str(tmp_path) not in dumped and '"path"' not in dumped
+
+        first = call(api, conn, "data.search", {"language": "koreana", "text": "same", "page": {"limit": 1}})["result"]
+        assert first["status"] == "OK" and first["data"]["total"] == 2
+        cursor = first["data"]["next_cursor"]
+        assert isinstance(cursor, str) and len(cursor) == 32
+        second = call(api, conn, "data.search", {"language": "koreana", "text": "same", "page": {"limit": 1, "cursor": cursor}})["result"]
+        assert first["data"]["items"][0]["record_ref"]["source_id"] != second["data"]["items"][0]["record_ref"]["source_id"]
+        only = call(api, conn, "data.search", {"language": "koreana", "text": "same", "source_types": ["local_mod"]})["result"]
+        assert only["data"]["total"] == 1
+
+        ref = first["data"]["items"][0]["record_ref"]
+        detail = call(api, conn, "data.get", {"record_ref": ref, "index_revision": first["data"]["index_revision"]})
+        assert detail["result"]["status"] in ("OK", "PARTIAL"), detail
+        assert str(tmp_path) not in json.dumps(detail) and "raw_data" not in json.dumps(detail)
+
+        assert call(api, conn, "data.search", {"language": "koreana", "page": {"cursor": "forged"}})["error"]["code"] == -32602
+        assert call(api, conn, "data.search", {"language": "koreana", "page": {"limit": 10_000}})["error"]["code"] == -32602
+        assert call(api, conn, "data.search", {"language": "koreana", "source_types": ["save"]})["error"]["code"] == -32602
+        assert call(api, conn, "hero.get", {"record_ref": ref, "language": "koreana"})["error"]["code"] == -32602
+        assert call(api, conn, "workspace.apply")["error"]["code"] == -32601
+        assert call(api, conn, "LIST")["error"]["code"] == -32601
+    finally:
+        session.close()
+
+
+def test_dispatcher_rejects_malformed_requests_and_denied_tiers():
+    api = ApiDispatcher(SessionExecutor(None))
+    out = []
+    api.handle_line(b"{not json", Connection(), out.append)
+    api.handle_line(b'{"id":1,"method":"system.status"}', Connection(), out.append)
+    api.handle_line(b'{"jsonrpc":"2.0","method":"system.status"}', Connection(), out.append)  # notification: no reply
+    api.handle_line(b'{"jsonrpc":"2.0","id":2,"method":"system.status","params":[]}', Connection(), out.append)
+    assert [o["error"]["code"] for o in out] == [-32700, -32600, -32602]
+    none = Connection(tiers=frozenset())
+    assert call(api, none, "session.hello", {"client": "x"})["result"]["errors"][0]["code"] == "ACCESS_DENIED"
+
+
+def test_bridge_external_reads_do_not_reach_ui_completion_or_run_while_busy():
+    from dd_viewer.api.bridge import BridgeExecutor
+    app = QApplication.instance() or QApplication([])
+
+    class Session:
+        def execute(self, command, cancelled):
+            return Result(ResultStatus.OK, SourceUpdate((), message_key="source.list"))
+
+        def close(self):
+            pass
+
+    bridge = TaskBridge(Session)
+    ui, api_results = [], []
+    bridge.completed.connect(lambda e, r: ui.append(r))
+    executor = BridgeExecutor(bridge)
+    try:
+        wait_for(lambda: bridge.accepting)
+        executor.submit(ReadCommand(ReadOperation.LIST), api_results.append)
+        busy = []
+        executor.submit(ReadCommand(ReadOperation.LIST), busy.append)
+        assert busy[0].errors[0].code.value == "CONFLICT" and busy[0].errors[0].retryable
+        wait_for(lambda: bool(api_results))
+        assert api_results[0].status is ResultStatus.OK and ui == []
+        bridge.submit(ReadCommand(ReadOperation.LIST))
+        wait_for(lambda: bool(ui))
+        assert len(api_results) == 1
+    finally:
+        wait_for(lambda: not bridge.busy)
+        assert bridge.shutdown()
+
+
+def test_server_round_trip_over_local_socket(tmp_path):
+    app = QApplication.instance() or QApplication([])
+    fixture(tmp_path / "a")
+    session = create_read_session()
+    register(session, tmp_path / "a", SourceType.USER_CUSTOM)
+    server = ApiServer(ApiDispatcher(SessionExecutor(session), app_version="test"), name=f"dd1-api-test-{uuid4().hex[:8]}")
+    sock = QLocalSocket()
+    try:
+        assert server.start() and server.listening
+        sock.connectToServer(server.name)
+        wait_for(lambda: sock.state() == QLocalSocket.LocalSocketState.ConnectedState)
+        requests = [
+            {"jsonrpc": "2.0", "id": 1, "method": "session.hello", "params": {"client": "pytest"}},
+            {"jsonrpc": "2.0", "id": 2, "method": "data.search", "params": {"language": "koreana", "text": "same"}},
+            {"jsonrpc": "2.0", "id": 3, "method": "nope"},
+        ]
+        sock.write(b"".join(json.dumps(r).encode() + b"\n" for r in requests))
+        buf = bytearray()
+        replies = {}
+
+        def pump():
+            buf.extend(bytes(sock.readAll()))
+            while b"\n" in buf:
+                line, _, rest = bytes(buf).partition(b"\n")
+                buf[:] = rest
+                msg = json.loads(line)
+                replies[msg["id"]] = msg
+            return len(replies) == 3
+
+        wait_for(pump)
+        assert replies[1]["result"]["status"] == "OK"
+        assert replies[2]["result"]["data"]["total"] == 1
+        assert replies[3]["error"]["code"] == -32601
+        assert str(tmp_path) not in json.dumps(replies)
+    finally:
+        sock.abort()
+        server.close()
+        QTest.qWait(20)
+        server.deleteLater()
+        QTest.qWait(20)
+        session.close()

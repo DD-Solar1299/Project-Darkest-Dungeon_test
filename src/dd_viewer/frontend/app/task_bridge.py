@@ -65,6 +65,9 @@ class _Thread(QThread):
 class TaskBridge(QObject):
     event=Signal(object)
     completed=Signal(object,object)
+    # Local API reads finish here instead of ``completed`` so UI panels never
+    # treat an external read as a foreign change to their own projection.
+    external_completed=Signal(object,object)
     diagnostics_changed=Signal()
 
     def __init__(self,factory,parent=None,*,diagnostics=None):
@@ -77,6 +80,7 @@ class TaskBridge(QObject):
         self._thread.finished.connect(self._finished,Qt.ConnectionType.QueuedConnection)
         self._active=None
         self._command=None
+        self._external=False
         self._cancel=None
         self._sequence=-1
         self._generation=0
@@ -113,8 +117,8 @@ class TaskBridge(QObject):
             self.diagnostics_available=False
         self.diagnostics_changed.emit()
 
-    def submit(self,command):
-        if not isinstance(command,ReadCommand) or not self.accepting:
+    def submit(self,command,*,external=False):
+        if not isinstance(command,ReadCommand) or type(external) is not bool or not self.accepting:
             raise ValueError("worker unavailable or busy")
         source_revision=command.source_revision if command.operation in (ReadOperation.REFRESH,ReadOperation.REMOVE) else None
         task=TaskRef(uuid4(),TaskState.QUEUED,self._generation,RevisionContext(source_revision=source_revision,index_revision=command.expected_index_revision if command.operation in (ReadOperation.LOC_DIAGNOSE,ReadOperation.DETAIL,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX,ReadOperation.HERO_SKINS,ReadOperation.HERO_SKIN_IMAGE) else None,
@@ -122,6 +126,7 @@ class TaskBridge(QObject):
         self._generation+=1
         self._active=task
         self._command=command
+        self._external=external
         self._cancel=Event()
         self._sequence=0
         event=TaskEvent(task,0,"task.queued")
@@ -165,14 +170,16 @@ class TaskBridge(QObject):
             self.event.emit(event)
             return
         self._delivering_terminal=True
+        external=self._external
         self._active=None
         self._command=None
+        self._external=False
         self._cancel=None
         try:
             self.event.emit(event)
         finally:
             self._delivering_terminal=False
-        self.completed.emit(event,result)
+        (self.external_completed if external else self.completed).emit(event,result)
 
     @Slot()
     def _close_failed(self):
