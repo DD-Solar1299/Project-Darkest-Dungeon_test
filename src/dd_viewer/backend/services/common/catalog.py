@@ -1,0 +1,385 @@
+"""Catalog read service (V1 viewer breadth for non-hero categories).
+
+Reads committed index records only (no filesystem, no UI). One service answers list and
+detail for every catalog category and builds the links between them as internal dd1://
+addresses, so buttons, the API and MCP can share the same entry points
+(commands ``catalog.list`` / ``catalog.get``).
+
+Rules kept from the index contracts:
+- every item is one exact record from one source; when a mod repeats a base ID both rows are
+  listed with their source (no winner is chosen here);
+- display names come from the observed localization key of the category; when the record's
+  own source has no entry, other allowed sources are tried and the name is marked
+  FALLBACK_SOURCE; otherwise the DataID is shown (MISSING);
+- values are shown as written; spawn odds, effective stats and game rules are not computed.
+"""
+from collections.abc import Mapping
+from dd_viewer.shared.contracts.result import Result, ResultStatus
+from dd_viewer.shared.errors import ErrorCode, ErrorCategory, Severity, ErrorInfo
+from dd_viewer.shared.models.address import Address
+from dd_viewer.shared.models.catalog import (CATEGORY_BY_ID, CATEGORY_BY_ENTITY, CatalogItem, CatalogList,
+    CatalogDetail, CatalogSection, CatalogLink, category_for_scope, MAX_TEXT, MAX_ITEMS)
+from dd_viewer.shared.models.identity import RecordRef, SourceType
+from dd_viewer.shared.models.snapshot import Verification
+
+COMMANDS = {
+    "catalog.list": {"access": "read", "summary": "List records of one catalog category"},
+    "catalog.get": {"access": "read", "summary": "Detail of one catalog record with links"},
+}
+
+
+def failure(code, key):
+    return Result(ResultStatus.ERROR, errors=(ErrorInfo(code, ErrorCategory.IDENTITY, Severity.ERROR, key),))
+
+
+def record_address(category_id, data_id, source_id=None):
+    category = CATEGORY_BY_ID[category_id]
+    params = (("id", data_id),) + ((("source", str(source_id)),) if source_id is not None else ())
+    return Address(category.route_id, params).format()
+
+
+def search_address(category_id, text):
+    return Address(CATEGORY_BY_ID[category_id].route_id, (("q", text),)).format()
+
+
+def _pairs(value):
+    """Index JSON projection {"object_pairs": ...} → dict (first key wins), else {}."""
+    if isinstance(value, Mapping) and "object_pairs" in value:
+        out = {}
+        for k, v in value["object_pairs"]:
+            out.setdefault(k, v)
+        return out
+    return {}
+
+
+def _text(value):
+    if isinstance(value, Mapping) and "object_pairs" in value:
+        return "{" + ", ".join(f"{k}: {_text(v)}" for k, v in value["object_pairs"]) + "}"
+    if isinstance(value, (tuple, list)):
+        return ", ".join(_text(v) for v in value)
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return "" if value is None else str(value)
+
+
+class CatalogService:
+    def __init__(self, store):
+        self._store = store
+
+    # -- helpers ------------------------------------------------------
+    def _refs(self, category, allowed):
+        allowed = set(allowed)
+        refs = []
+        for entity in category.entity_types:
+            refs.extend(r for r in self._store.list_refs(data_type=entity) if r.source_id in allowed)
+        return refs
+
+    def _names(self, category, refs, language, allowed):
+        """{(source_id, data_id): (text, status)} using one batched lookup per source."""
+        wanted = {}
+        for ref in refs:
+            wanted.setdefault(ref.source_id, set()).add(ref.data_id)
+        found = {}
+        languages = tuple(dict.fromkeys(x.casefold() for x in (language, "english") if x))
+        for sid, ids in wanted.items():
+            keys = {category.name_for(i): i for i in ids if category.name_key}
+            for lang in languages:
+                texts = self._store.localization_texts(sid, lang, keys)
+                for key, values in texts.items():
+                    if (sid, keys[key]) not in found and len(values) == 1 and values[0].strip():
+                        found[(sid, keys[key])] = (values[0], "OK")
+        missing = [(sid, i) for sid, ids in wanted.items() for i in ids if (sid, i) not in found]
+        if missing and category.name_key:
+            for other in allowed:
+                pending = [(sid, i) for sid, i in missing if (sid, i) not in found and sid != other]
+                if not pending:
+                    continue
+                keys = {category.name_for(i): i for _, i in pending}
+                for lang in languages:
+                    texts = self._store.localization_texts(other, lang, keys)
+                    for sid, i in pending:
+                        values = texts.get(category.name_for(i))
+                        if (sid, i) not in found and values and len(values) == 1 and values[0].strip():
+                            found[(sid, i)] = (values[0], "FALLBACK_SOURCE")
+        return found
+
+    def _one_text(self, sid, language, key, allowed):
+        if not key:
+            return None
+        for source in (sid, *[s for s in allowed if s != sid]):
+            for lang in dict.fromkeys(x.casefold() for x in (language, "english") if x):
+                values = self._store.localization_texts(source, lang, (key,)).get(key)
+                if values and len(values) == 1 and values[0].strip():
+                    return values[0]
+        return None
+
+    @staticmethod
+    def _source_label(ref):
+        return ref.source.value + (" · " + ref.source_mod_id if ref.source_mod_id else "")
+
+    # -- list ---------------------------------------------------------
+    def list(self, query, *, allowed_sources):
+        category = category_for_scope(getattr(query, "scope", None))
+        if category is None:
+            return failure(ErrorCode.INVALID_INPUT, "alpha.catalog.unknown_category")
+        text = (query.text or "").strip()
+        if len(text) > MAX_TEXT:
+            return failure(ErrorCode.INVALID_INPUT, "alpha.catalog.query_too_long")
+        allowed = tuple(allowed_sources) if query.source_filter is None else tuple(
+            s for s in query.source_filter if s in set(allowed_sources))
+        revision = self._store.revision
+        refs = self._refs(category, allowed)
+        # Dungeons span three entity types; one row per (source, dungeon id), dungeon.json first.
+        primary = {}
+        for ref in sorted(refs, key=lambda r: (category.entity_types.index(r.entity_type), r.data_id)):
+            primary.setdefault((ref.source_id, ref.data_id), ref)
+        refs = list(primary.values())
+        names = self._names(category, refs, query.language, allowed)
+        folded = text.casefold()
+        items = []
+        for ref in refs:
+            name, status = names.get((ref.source_id, ref.data_id), (ref.data_id, "MISSING"))
+            snapshot = self._store.get(ref)
+            summary = self._summary(category.category_id, snapshot.parsed_data if snapshot else {})
+            if folded and folded not in name.casefold() and folded not in ref.data_id.casefold() and folded not in summary.casefold():
+                continue
+            items.append(CatalogItem(category.category_id, ref, ref.data_id, name, status, summary, self._source_label(ref)))
+        items.sort(key=lambda i: (i.name.casefold(), i.data_id.casefold(), i.ref.source.value, str(i.ref.source_id)))
+        total = len(items)
+        data = CatalogList(category.category_id, tuple(items[:MAX_ITEMS]), revision, total, total > MAX_ITEMS)
+        if self._store.revision != revision:
+            return failure(ErrorCode.STALE_REVISION, "alpha.catalog.revision_changed")
+        return Result(ResultStatus.OK, data, verification=Verification.UNVERIFIED)
+
+    def find(self, category_id, data_id, *, allowed_sources, source_id=None):
+        """Exact DataID lookup used by addresses (?id=). Several sources → several refs."""
+        category = CATEGORY_BY_ID.get(category_id)
+        if category is None or not isinstance(data_id, str) or not data_id:
+            return ()
+        refs = [r for r in self._refs(category, allowed_sources) if r.data_id == data_id
+            and (source_id is None or str(r.source_id) == str(source_id))]
+        refs.sort(key=lambda r: (category.entity_types.index(r.entity_type), r.source is not SourceType.BASE_GAME, str(r.source_id)))
+        seen, out = set(), []
+        for r in refs:
+            if r.source_id not in seen:
+                seen.add(r.source_id)
+                out.append(r)
+        return tuple(out)
+
+    def _summary(self, category_id, parsed):
+        if not isinstance(parsed, Mapping):
+            return ""
+        if category_id == "trinket":
+            d = _pairs(parsed.get("definition"))
+            parts = [_text(d.get("rarity"))]
+            if parsed.get("class_ids"):
+                parts.append("/".join(parsed["class_ids"]))
+            return " · ".join(p for p in parts if p)
+        if category_id == "monster":
+            stats = parsed.get("stats") or {}
+            parts = [", ".join(parsed.get("enemy_types") or ()), "HP " + stats["hp"] if "hp" in stats else "",
+                "SPD " + stats["spd"] if "spd" in stats else ""]
+            return " · ".join(p for p in parts if p)
+        if category_id in ("quirk", "disease"):
+            positive = parsed.get("is_positive")
+            return "" if positive is None else ("+" if positive else "−")
+        if category_id == "building":
+            return ", ".join(parsed.get("activities") or ())
+        if category_id == "dungeon":
+            groups = parsed.get("groups")
+            return f"{len(groups)}" if isinstance(groups, tuple) else ""
+        return ""
+
+    # -- detail -------------------------------------------------------
+    def detail(self, ref, *, allowed_sources, language, expected_index_revision=None):
+        if not isinstance(ref, RecordRef) or ref.record_revision is None:
+            return failure(ErrorCode.INVALID_INPUT, "alpha.catalog.exact_record_required")
+        category = CATEGORY_BY_ENTITY.get(ref.entity_type)
+        if category is None:
+            return failure(ErrorCode.UNSUPPORTED, "alpha.catalog.unknown_category")
+        allowed = tuple(allowed_sources)
+        if ref.source_id not in allowed:
+            return failure(ErrorCode.ACCESS_DENIED, "alpha.catalog.scope_denied")
+        revision = self._store.revision
+        if expected_index_revision is not None and expected_index_revision != revision:
+            return failure(ErrorCode.STALE_REVISION, "alpha.catalog.revision_changed")
+        snapshot = self._store.get(ref)
+        if snapshot is None:
+            return failure(ErrorCode.NOT_FOUND, "alpha.catalog.record_missing")
+        names = self._names(category, (ref,), language, allowed)
+        name, status = names.get((ref.source_id, ref.data_id), (ref.data_id, "MISSING"))
+        description = self._one_text(ref.source_id, language, category.description_for(ref.data_id), allowed)
+        files = [f.path for f in snapshot.related_files]
+        builder = getattr(self, "_detail_" + category.category_id)
+        sections, extra_files = builder(ref, snapshot, allowed, language)
+        files.extend(p for p in extra_files if p not in files)
+        others = tuple(CatalogLink(self._source_label(r), record_address(category.category_id, r.data_id, r.source_id),
+            category.category_id, r.data_id) for r in self.find(category.category_id, ref.data_id, allowed_sources=allowed)
+            if r.source_id != ref.source_id)
+        data = CatalogDetail(category.category_id, ref, ref.data_id, name, status, description, self._source_label(ref),
+            tuple(sections), tuple(files), revision, others)
+        if self._store.revision != revision:
+            return failure(ErrorCode.STALE_REVISION, "alpha.catalog.revision_changed")
+        return Result(ResultStatus.OK, data, verification=Verification.UNVERIFIED)
+
+    def _link(self, category_id, data_id, allowed, language, source_id=None):
+        category = CATEGORY_BY_ID[category_id]
+        refs = self.find(category_id, data_id, allowed_sources=allowed, source_id=source_id) or \
+            self.find(category_id, data_id, allowed_sources=allowed)
+        if not refs:
+            return None
+        names = self._names(category, refs[:1], language, allowed)
+        label = names.get((refs[0].source_id, data_id), (data_id, ""))[0]
+        return CatalogLink(label if label == data_id else f"{label} ({data_id})",
+            record_address(category_id, data_id, refs[0].source_id), category_id, data_id)
+
+    def _detail_trinket(self, ref, snapshot, allowed, language):
+        parsed = snapshot.parsed_data
+        d = _pairs(parsed.get("definition"))
+        rows = tuple((k, _text(d[k])) for k in ("rarity", "price", "limit", "origin_dungeon", "quest_uses", "trigger_limit")
+            if k in d and _text(d[k]) != "")
+        sections = [CatalogSection("alpha.catalog.section.basic", rows)]
+        classes = parsed.get("class_ids") or ()
+        if classes:
+            sections.append(CatalogSection("alpha.catalog.section.class_requirement", tuple(("hero", c) for c in classes),
+                tuple(CatalogLink(c, Address("hero.list", (("q", c),)).format()) for c in classes)))
+        buffs = parsed.get("buff_ids") or ()
+        if buffs:
+            sections.append(CatalogSection("alpha.catalog.section.buffs", tuple((str(i + 1), b) for i, b in enumerate(buffs))))
+        set_id = parsed.get("set_id")
+        if set_id:
+            sections.append(CatalogSection("alpha.catalog.section.set", (("set_id", set_id),)))
+        extra = tuple((k, _text(v)) for k, v in d.items() if k.endswith("_additional_effects") or k.startswith("transform"))
+        if extra:
+            sections.append(CatalogSection("alpha.catalog.section.special", extra))
+        return sections, ()
+
+    def _detail_quirk(self, ref, snapshot, allowed, language):
+        parsed = snapshot.parsed_data
+        d = _pairs(parsed.get("definition"))
+        rows = tuple((k, _text(d[k])) for k in ("is_positive", "is_disease", "classification", "keep_loot", "random_chance")
+            if k in d)
+        sections = [CatalogSection("alpha.catalog.section.basic", rows)]
+        buffs = parsed.get("buff_ids") or ()
+        if buffs:
+            sections.append(CatalogSection("alpha.catalog.section.buffs", tuple((str(i + 1), b) for i, b in enumerate(buffs))))
+        incompatible = parsed.get("incompatible_ids") or ()
+        if incompatible:
+            links = tuple(l for l in (self._link("quirk", q, allowed, language) or self._link("disease", q, allowed, language)
+                for q in incompatible) if l)
+            sections.append(CatalogSection("alpha.catalog.section.incompatible", tuple(("id", q) for q in incompatible), links))
+        return sections, ()
+
+    _detail_disease = _detail_quirk
+
+    def _detail_monster(self, ref, snapshot, allowed, language):
+        parsed = snapshot.parsed_data
+        stats = parsed.get("stats") or {}
+        basic = [("species", parsed.get("species") or ""), ("size", parsed.get("size") or ""),
+            ("enemy_type", ", ".join(parsed.get("enemy_types") or ())), ("brain", parsed.get("brain") or "")]
+        sections = [CatalogSection("alpha.catalog.section.basic", tuple((k, v) for k, v in basic if v)),
+            CatalogSection("alpha.catalog.section.stats", tuple((k, stats[k]) for k in stats))]
+        skills = []
+        for skill in parsed.get("skills") or ():
+            facts = " · ".join(f"{k} {skill[k]}" for k in ("type", "atk", "dmg", "crit", "launch", "target", "move") if skill.get(k))
+            effects = ", ".join(skill.get("effects") or ())
+            skills.append((skill["id"], facts + (" | " + effects if effects else "")))
+        if skills:
+            sections.append(CatalogSection("alpha.catalog.section.skills", tuple(skills), note_key="alpha.catalog.note.values_as_written"))
+        links = []
+        death = parsed.get("death_class")
+        if death:
+            link = self._link("monster", death, allowed, language, ref.source_id)
+            if link:
+                links.append(link)
+        # Dungeons whose monster groups name this variant or its species (as written in .mash files).
+        names = {ref.data_id, parsed.get("species")} - {None}
+        dungeons = {}
+        for mash in self._refs(CATEGORY_BY_ID["dungeon"], allowed):
+            if mash.entity_type != "dungeon_mash":
+                continue
+            snap = self._store.get(mash)
+            groups = snap.parsed_data.get("groups") if snap else ()
+            if any(t in names for g in groups or () for t in g["types"]):
+                dungeons.setdefault((mash.source_id, mash.data_id), mash)
+        dungeon_links = []
+        for (sid, did) in sorted(dungeons, key=lambda k: k[1]):
+            link = self._link("dungeon", did, allowed, language, sid)
+            if link and link not in dungeon_links:
+                dungeon_links.append(link)
+        if dungeon_links:
+            sections.append(CatalogSection("alpha.catalog.section.appears_in", (), tuple(dungeon_links),
+                note_key="alpha.catalog.note.mash_as_written"))
+        if links:
+            sections.append(CatalogSection("alpha.catalog.section.related", (), tuple(links)))
+        # Monster art (.art.darkest) of the same variant and source.
+        extra = []
+        for art in self._store.list_refs(source_id=ref.source_id, data_type="monster_art"):
+            if art.data_id == ref.data_id:
+                snap = self._store.get(art)
+                if snap:
+                    extra.extend(f.path for f in snap.related_files)
+                    rows = tuple((s["id"], " · ".join(f"{k} {s[k]}" for k in ("anim", "fx") if s.get(k)))
+                        for s in snap.parsed_data.get("skills") or ())
+                    if rows:
+                        sections.append(CatalogSection("alpha.catalog.section.art", rows))
+        return sections, tuple(extra)
+
+    def _detail_dungeon(self, ref, snapshot, allowed, language):
+        sections, files = [], []
+        records = [r for r in self._store.list_refs(source_id=ref.source_id) if r.data_id == ref.data_id
+            and r.entity_type in ("dungeon", "dungeon_mash", "dungeon_props")]
+        monster_index = {}
+        for m in self._refs(CATEGORY_BY_ID["monster"], allowed):
+            snap = self._store.get(m)
+            species = snap.parsed_data.get("species") if snap else None
+            monster_index.setdefault(m.data_id, []).append(m)
+            if species:
+                monster_index.setdefault(species, []).append(m)
+        for record in sorted(records, key=lambda r: (("dungeon", "dungeon_mash", "dungeon_props").index(r.entity_type), r.record_id)):
+            snap = self._store.get(record)
+            if snap is None:
+                continue
+            files.extend(f.path for f in snap.related_files)
+            parsed = snap.parsed_data
+            if record.entity_type == "dungeon":
+                sections.append(CatalogSection("alpha.catalog.section.basic", tuple((k, _text(v)) for k, v in parsed.get("fields") or ())))
+            elif record.entity_type == "dungeon_mash":
+                rows = tuple((f"{g['slot']} ×{g['chance']}" if g["chance"] else g["slot"], " ".join(g["types"]))
+                    for g in parsed.get("groups") or ())
+                seen, links = set(), []
+                for g in parsed.get("groups") or ():
+                    for t in g["types"]:
+                        if t in seen:
+                            continue
+                        seen.add(t)
+                        targets = monster_index.get(t, [])
+                        if any(m.data_id == t for m in targets):
+                            link = self._link("monster", t, allowed, language, record.source_id)
+                        elif targets:
+                            link = CatalogLink(t, search_address("monster", t), "monster", None)
+                        else:
+                            link = None
+                        if link:
+                            links.append(link)
+                variant = parsed.get("variant")
+                sections.append(CatalogSection("alpha.catalog.section.monster_groups" if not variant else "alpha.catalog.section.monster_groups_variant",
+                    rows, tuple(links), note_key="alpha.catalog.note.mash_as_written"))
+                if variant:
+                    sections[-1] = CatalogSection(sections[-1].title_key, (("variant", variant),) + rows, sections[-1].links, sections[-1].note_key)
+            else:
+                rows = tuple((f"{g['slot']} ×{g['chance']}" if g["chance"] else g["slot"], " ".join(g["types"]))
+                    for g in parsed.get("groups") or ())
+                sections.append(CatalogSection("alpha.catalog.section.curios", rows))
+        return sections, tuple(files)
+
+    def _detail_building(self, ref, snapshot, allowed, language):
+        parsed = snapshot.parsed_data
+        sections = [CatalogSection("alpha.catalog.section.requirements", tuple((k, _text(v)) for k, v in parsed.get("requirements") or ()))]
+        if parsed.get("activities"):
+            sections.append(CatalogSection("alpha.catalog.section.activities", tuple(("id", a) for a in parsed["activities"])))
+        if parsed.get("upgrade_groups"):
+            sections.append(CatalogSection("alpha.catalog.section.upgrade_groups", tuple(("group", g) for g in parsed["upgrade_groups"])))
+        if parsed.get("upgrade_trees"):
+            sections.append(CatalogSection("alpha.catalog.section.upgrade_trees", tuple(("tree", t) for t in parsed["upgrade_trees"])))
+        return sections, ()

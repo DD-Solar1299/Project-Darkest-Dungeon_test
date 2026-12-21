@@ -1,0 +1,138 @@
+"""Catalog screen (monsters/dungeons/buildings/trinkets): session commands + Qt panel, offscreen.
+
+The worker is replaced by a synchronous in-test bridge over a real read session so the panel,
+addresses and cross-links are exercised end to end without timing-sensitive threads.
+"""
+import os
+os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
+from types import SimpleNamespace
+from uuid import uuid4
+from PySide6.QtCore import QObject,Signal,QTimer
+from PySide6.QtWidgets import QApplication
+from dd_viewer.bootstrap import create_read_session,create_preferences,READ_ROUTES
+from dd_viewer.backend.services.common.navigation import RouteRegistry
+from dd_viewer.frontend.app.shell import AppShell
+from dd_viewer.frontend.app.catalog_panel import CatalogPanel
+from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R
+from dd_viewer.shared.contracts.query import Query
+from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.models.identity import SourceType
+from tests.unit.test_catalog import base_fixture
+
+app=QApplication.instance() or QApplication([])
+CATALOG_ROUTES=("monster.list","dungeon.list","hamlet.list","codex.trinket","codex.quirk","codex.disease")
+
+
+class SyncBridge(QObject):
+    completed=Signal(object,object)
+    event=Signal(object)
+    external_completed=Signal(object,object)
+    diagnostics_changed=Signal()
+
+    def __init__(self,session):
+        super().__init__()
+        self.session=session
+        self.diagnostics=None
+        self.accepting=True
+        self.busy=False
+        self.active=None
+        self.cancellable=False
+        self.diagnostics_available=False
+        self.commands=[]
+
+    def cancel(self,operation_id=None):
+        return False
+
+    def submit(self,command,*,external=False):
+        task=SimpleNamespace(operation_id=uuid4())
+        self.commands.append(command)
+        result=self.session.execute(command,lambda:False)
+        QTimer.singleShot(0,lambda:self.completed.emit(SimpleNamespace(task=task),result))
+        return task
+
+    def shutdown(self):
+        return True
+
+
+def register(session,root):
+    run=lambda c:session.execute(c,lambda:False)
+    p=run(ReadCommand(R.PREVIEW,path=str(root),source_type=SourceType.LOCAL_MOD)).data
+    ref=run(ReadCommand(R.REGISTER,token=p.token,confirmed=True)).data.refresh_ref
+    assert run(ReadCommand(R.REFRESH,source_id=ref.source_id,source_revision=ref.source_revision,confirmed=True)).status is ResultStatus.OK
+    return ref
+
+
+def settle():
+    for _ in range(5):
+        app.processEvents()
+
+
+def test_session_catalog_commands(tmp_path):
+    session=create_read_session()
+    try:
+        base_fixture(tmp_path/"game")
+        register(session,tmp_path/"game")
+        run=lambda c:session.execute(c,lambda:False)
+        listing=run(ReadCommand(R.CATALOG_LIST,query=Query("catalog.monster","english"),source_types=(SourceType.LOCAL_MOD,)))
+        assert listing.status is ResultStatus.OK and {i.data_id for i in listing.data.items}=={"skeleton_defender_A","corpse_A"}
+        by_id=run(ReadCommand(R.CATALOG_LIST,query=Query("catalog.dungeon","english",filters={"id":"crypts"}),source_types=(SourceType.LOCAL_MOD,)))
+        assert by_id.data.name=="Ruins"
+        missing=run(ReadCommand(R.CATALOG_LIST,query=Query("catalog.dungeon","english",filters={"id":"nope"}),source_types=(SourceType.LOCAL_MOD,)))
+        assert missing.status is ResultStatus.ERROR
+        detail=run(ReadCommand(R.CATALOG_DETAIL,query=Query("catalog.detail","english"),record_ref=listing.data.items[0].ref,
+            source_types=(SourceType.LOCAL_MOD,)))
+        assert detail.status is ResultStatus.OK
+        # Source-type scope applies: a mod record is invisible when only the base game is selected.
+        assert run(ReadCommand(R.CATALOG_LIST,query=Query("catalog.monster","english"),source_types=(SourceType.BASE_GAME,))).data.items==()
+    finally:
+        session.close()
+
+
+def test_catalog_panel_list_detail_links_and_history(tmp_path):
+    session=create_read_session()
+    base_fixture(tmp_path/"game")
+    register(session,tmp_path/"game")
+    bridge=SyncBridge(session)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,*CATALOG_ROUTES))
+    fav,settings=create_preferences(nav,ui_language="english")
+    w=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        panel=w.catalog_panel
+        assert isinstance(panel,CatalogPanel) and panel.isHidden()
+        assert w.open_route("monster.list").supported
+        settle()
+        assert not panel.isHidden() and panel.list.count()==2
+        assert any("Bone Defender" in panel.list.item(i).text() for i in range(panel.list.count()))
+        row=next(i for i in range(panel.list.count()) if "Bone Defender" in panel.list.item(i).text())
+        panel.list.setCurrentRow(row)
+        settle()
+        assert panel.detail is not None and panel.detail.data_id=="skeleton_defender_A"
+        links=[b for b in panel.detail_host.findChildren(type(panel.search_button)) if b.objectName()=="catalogLink"]
+        dungeon=next(b for b in links if b.property("catalogAddress").startswith("dd1://dungeon.list?id=crypts"))
+        assert dungeon.text()=="Ruins (crypts)"
+        dungeon.click()
+        settle()
+        assert w.state.active_route=="dungeon.list" and panel.detail.data_id=="crypts"
+        w.go_back()
+        settle()
+        assert w.state.active_route=="monster.list"
+        # Address entry: search and exact record.
+        assert w.open_address("dd1://monster.list?q=corpse").supported
+        settle()
+        assert panel.query.text()=="corpse" and panel.list.count()==1
+        assert w.open_address("dd1://hamlet.list?id=blacksmith").supported
+        settle()
+        assert w.state.active_route=="hamlet.list" and panel.detail.name=="Blacksmith"
+        assert not w.open_address("dd1://hamlet.list?hero=x").supported
+        assert w.open_route("codex.trinket").supported
+        settle()
+        assert panel.list.count()==1 and "Sun Ring" in panel.list.item(0).text()
+        for width,height in ((1280,800),(800,600)):
+            w.resize(width,height)
+            settle()
+            assert not w.grab().isNull()
+        w.open_route("home")
+        assert panel.isHidden()
+    finally:
+        w.close()
+        session.close()

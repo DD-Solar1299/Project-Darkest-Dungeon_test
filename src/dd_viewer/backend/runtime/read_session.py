@@ -23,13 +23,14 @@ def problem(code,key):
 
 
 class LocalReadSession:
-    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None,localization=None):
+    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None,localization=None,catalog=None):
         self._source=source
         self._registry=registry
         self._index=index
         self._search=search
         self._viewer=viewer
         self._localization=localization
+        self._catalog=catalog
         self._workspace=workspace
         self._workspace_copy=workspace_copy
         self._close_index=close_index
@@ -240,6 +241,26 @@ class LocalReadSession:
                         page=Page(result.data.items,result.data.index_revision,None,result.data.next_cursor)
                         result=Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
                             errors=result.errors,verification=result.verification,revision=result.revision)
+                return Result(ResultStatus.CANCELLED) if cancelled() else result
+            if op in (ReadOperation.CATALOG_LIST,ReadOperation.CATALOG_DETAIL):
+                if self._catalog is None:
+                    return problem(ErrorCode.UNSUPPORTED,"session.unsupported")
+                scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)
+                ids=tuple(s.ref.source_id for s in scopes if s.ref.source_id not in self._blocked)
+                if op is ReadOperation.CATALOG_LIST:
+                    if command.query.filters.get("id"):
+                        # Address ?id= lookup: exact DataID, optional exact source.
+                        category=command.query.scope[len("catalog."):]
+                        refs=self._catalog.find(category,command.query.filters["id"],allowed_sources=ids,
+                            source_id=command.query.filters.get("source"))
+                        if not refs:
+                            return problem(ErrorCode.NOT_FOUND,"alpha.catalog.record_missing")
+                        result=self._catalog.detail(refs[0],allowed_sources=ids,language=command.query.language)
+                    else:
+                        result=self._catalog.list(command.query,allowed_sources=ids)
+                else:
+                    result=self._catalog.detail(command.record_ref,allowed_sources=ids,language=command.query.language,
+                        expected_index_revision=command.expected_index_revision)
                 return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op is ReadOperation.SEARCH:
                 scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)

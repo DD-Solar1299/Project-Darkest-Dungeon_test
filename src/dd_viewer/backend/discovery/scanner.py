@@ -10,7 +10,7 @@ from dd_viewer.shared.models.file_ref import FileRef, FileType, ReadStatus
 from dd_viewer.shared.models.identity import Fingerprint, require_revision
 from dd_viewer.shared.models.inventory import FileKind, ScanMode, HashStatus, ScanStatus, DeltaKind, FileEntry, FileDelta, ScanReport
 
-CLASSIFIER_VERSION = "4"
+CLASSIFIER_VERSION = "5"
 _SUFFIXES = (
     (".info.darkest", FileKind.HERO_INFO, FileType.INFO_DARKEST),
     (".art.darkest", FileKind.HERO_ART, FileType.ART_DARKEST),
@@ -42,8 +42,22 @@ def classify(path):
     # normalization contract; preserve these as generic parsed DARKest files.
     # The nearest explicit actor domain wins, never a filename substring.
     actor_domain = next((p for p in reversed(directories) if p in ("heroes", "monsters")), None)
-    if actor_domain == "monsters" and name.endswith((".info.darkest", ".art.darkest")):
-        return FileKind.DARKEST, FileType.OTHER
+    if actor_domain == "monsters" and name.endswith(".info.darkest"):
+        return FileKind.MONSTER_INFO, FileType.OTHER
+    if actor_domain == "monsters" and name.endswith(".art.darkest"):
+        return FileKind.MONSTER_ART, FileType.OTHER
+    # Catalog domains: explicit folder + suffix, observed in the base install
+    # (dungeons/<d>/<d>.dungeon.json, <d>[.N].mash.darkest, <d>.props.darkest,
+    # campaign/town/buildings/<b>/<b>.building.json).
+    if "dungeons" in directories:
+        if name.endswith(".dungeon.json"):
+            return FileKind.DUNGEON, FileType.OTHER
+        if name.endswith(".mash.darkest"):
+            return FileKind.DUNGEON_MASH, FileType.OTHER
+        if name.endswith(".props.darkest"):
+            return FileKind.DUNGEON_PROPS, FileType.OTHER
+    if "buildings" in directories and name.endswith(".building.json"):
+        return FileKind.TOWN_BUILDING, FileType.OTHER
     # Installation starting-save templates are not domain definition arrays.
     # They are generic JSON observations, never live Save registration.
     if name.endswith(".json") and any(

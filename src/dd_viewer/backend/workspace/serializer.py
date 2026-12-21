@@ -15,8 +15,8 @@ from dd_viewer.shared.models.parsed import ParseResult,ParseStatus
 from dd_viewer.shared.models.serialization import TokenEdit,FileInspection
 from dd_viewer.shared.models.validation import RuleVerification
 
-DARKEST=frozenset((FileKind.HERO_INFO,FileKind.HERO_ART,FileKind.EFFECT,FileKind.DARKEST))
-JSON_KINDS=frozenset((FileKind.BUFF,FileKind.UPGRADE,FileKind.TRINKET,FileKind.TRINKET_SET,FileKind.QUIRK_LIBRARY,FileKind.JSON))
+DARKEST=frozenset((FileKind.HERO_INFO,FileKind.HERO_ART,FileKind.EFFECT,FileKind.DARKEST,FileKind.MONSTER_INFO,FileKind.MONSTER_ART,FileKind.DUNGEON_MASH,FileKind.DUNGEON_PROPS))
+JSON_KINDS=frozenset((FileKind.BUFF,FileKind.UPGRADE,FileKind.TRINKET,FileKind.TRINKET_SET,FileKind.QUIRK_LIBRARY,FileKind.JSON,FileKind.DUNGEON,FileKind.TOWN_BUILDING))
 XML_KINDS=frozenset((FileKind.XML,FileKind.MOD_METADATA))
 TEXT=DARKEST|JSON_KINDS|XML_KINDS
 MAX_BYTES=8*1024*1024

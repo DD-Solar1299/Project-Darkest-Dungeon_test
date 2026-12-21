@@ -34,6 +34,14 @@ _ATTACHED_NUMERIC_FIELD = re.compile(
 )
 
 
+
+# Text grammars per file kind. Catalog kinds (monsters, dungeons, town buildings) reuse the
+# same .darkest / JSON readers as their former generic kinds.
+DARKEST_KINDS = frozenset((FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.DARKEST,
+    FileKind.MONSTER_INFO, FileKind.MONSTER_ART, FileKind.DUNGEON_MASH, FileKind.DUNGEON_PROPS))
+JSON_KINDS = frozenset((FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY,
+    FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT, FileKind.JSON, FileKind.DUNGEON, FileKind.TOWN_BUILDING))
+
 def _ambiguous_attached_field(field, raw):
     if field not in _ATTACHED_VALUE_FIELDS:
         return False
@@ -189,16 +197,15 @@ def parse_bytes(ref, kind, raw, *, expected=None):
     wanted = expected if expected is not None else ref.fingerprint
     if wanted is not None and wanted != actual:
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.STALE, raw, diagnostics=("fingerprint changed",))
-    if kind not in (FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.DARKEST,
-                    FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT, FileKind.JSON, FileKind.MOD_METADATA, FileKind.XML):
+    if kind not in DARKEST_KINDS | JSON_KINDS | frozenset((FileKind.MOD_METADATA, FileKind.XML)):
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.UNSUPPORTED, raw, diagnostics=("dedicated adapter or unsupported",))
     try:
         text = raw.decode("utf-8-sig")
-        if kind in (FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.DARKEST):
+        if kind in DARKEST_KINDS:
             nodes, errors = parse_darkest(text, effect_name_boundary=kind is FileKind.EFFECT)
             status = ParseStatus.PARTIAL if errors and nodes else ParseStatus.ERROR if errors else ParseStatus.OK
             return ParseResult(ref, kind, actual, PARSER_VERSION, status, raw, nodes, diagnostics=errors)
-        data = parse_json(text) if kind in (FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT, FileKind.JSON) else parse_xml(text)
+        data = parse_json(text) if kind in JSON_KINDS else parse_xml(text)
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.OK, raw, structured=data)
     except (UnicodeError, ValueError, ET.ParseError, RecursionError):
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.ERROR, raw, diagnostics=("encoding, syntax or structure limit",))

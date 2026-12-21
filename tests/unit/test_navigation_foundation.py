@@ -17,7 +17,9 @@ def test_registry_order_count_and_v1_boundary():
     assert registry.resolve_menu("home").supported
     assert not registry.resolve_menu("unknown").supported
     assert registry.resolve_menu("hero.viewer").reason=="not_implemented"
-    assert registry.resolve_menu("monster.list").reason=="deferred_v2"
+    # Release scope: catalog list routes are implementable; other monster screens stay deferred.
+    assert registry.resolve_menu("monster.list").reason=="not_implemented"
+    assert registry.resolve_menu("monster.codex").reason=="deferred_v2"
 
 
 def test_navigation_preserves_context_for_pending_and_unknown():
