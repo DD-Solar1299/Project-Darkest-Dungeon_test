@@ -1,6 +1,6 @@
 """P01 AppShell functional first slice, using shared navigation contract only."""
 from PySide6.QtCore import Qt,QTimer
-from PySide6.QtGui import QColor,QIcon,QPainter,QPen,QPixmap,QPolygonF
+from PySide6.QtGui import QColor,QIcon,QPainter,QPen,QPixmap,QPolygonF,QShortcut,QKeySequence
 from PySide6.QtCore import QPointF,QRectF
 from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabel,QToolButton,
     QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy,QStyle)
@@ -19,6 +19,9 @@ from dd_viewer.shared.models.preferences import FavoriteKind,FavoriteTarget,Sett
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.address import Address,AddressError,parse_address
 from dd_viewer.frontend.app.shortcut_panel import ShortcutBoard,ShortcutDialog
+from dd_viewer.frontend.app.home_purpose_panel import HomePurposePanel
+from dd_viewer.frontend.app.quick_lookup import QuickLookupWindow
+from dd_viewer.shared.models.home_purpose import QUICK_ROUTE
 
 
 def _icon(key):
@@ -111,12 +114,23 @@ class GroupWidget(QFrame):
 
 
 class AppShell(QMainWindow):
-    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None):
+    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None,ui_layout=None,resume=None):
         super().__init__()
         self.state=NavigationState(navigation)
         self.favorites=favorites
         self.settings_service=settings_service
         self.app_data_root=app_data_root
+        if ui_layout is None:
+            # Composition root normally injects this; session-only fallback for direct construction.
+            from dd_viewer.backend.services.common.ui_layout import UiLayoutService
+            ui_layout=UiLayoutService()
+        self.ui_layout=ui_layout
+        if resume is None:
+            from dd_viewer.backend.services.common.resume import ResumeService
+            resume=ResumeService()
+        self.resume_service=resume
+        self.resume_panel=None
+        self.quick_window=None
         self.preference_panel=None
         self.diagnostic_panel=None
         self.applied_settings=settings_service.get().data if settings_service is not None else None
@@ -140,6 +154,10 @@ class AppShell(QMainWindow):
         self.shortcut_dialog=None
         self.shortcut_button=self._button("+",self.show_shortcuts)
         self.shortcut_button.setObjectName("shortcutButton")
+        self.quick_button=self._button("⚡",self.show_quick_lookup)
+        self.quick_button.setObjectName("quickButton")
+        self.quick_shortcut=QShortcut(QKeySequence("Ctrl+Shift+F"),self)
+        self.quick_shortcut.activated.connect(self.show_quick_lookup)
         self.current=self._button('',self.show_location_menu)
         self.current.setFixedWidth(190)
         self.search=CommittedSearchInput()
@@ -157,7 +175,7 @@ class AppShell(QMainWindow):
         self.favorite.setEnabled(favorites is not None)
         self.settings=self._button("⚙",lambda:self.open_route("settings"))
         self.exit=self._button("×",self.close)
-        for widget in (self.logo,self.shortcut_button,self.current):
+        for widget in (self.logo,self.shortcut_button,self.quick_button,self.current):
             top.addWidget(widget)
         top.addWidget(self.search,1)
         top.addWidget(self.search_button)
@@ -208,7 +226,8 @@ class AppShell(QMainWindow):
         self.notice.setWordWrap(True)
         self.notice.setObjectName("notice")
         self.home_card=SummaryCard(self.camp,self.summary)
-        for w in (self.page_title,self.home_card,self.notice):
+        self.home_purpose=HomePurposePanel(self,self.ui_layout)
+        for w in (self.page_title,self.home_card,self.home_purpose,self.notice):
             self.page_layout.addWidget(w)
         self.read_panel=None
         self.workspace_page=None
@@ -255,6 +274,10 @@ class AppShell(QMainWindow):
             self.diagnostic_panel=DiagnosticsPanel(self,self.bridge)
             self.page_layout.addWidget(self.diagnostic_panel)
             self.diagnostic_panel.hide()
+        if navigation.resolve_menu('resume').supported:
+            from dd_viewer.frontend.app.resume_panel import ResumePanel
+            self.resume_panel=ResumePanel(self,self.resume_service)
+            self.page_layout.addWidget(self.resume_panel)
         self.page_layout.addStretch()
         main_scroll.setWidget(page)
         body.addWidget(main_scroll,1)
@@ -315,7 +338,10 @@ class AppShell(QMainWindow):
         menu.deleteLater()
 
     def route_label(self,route):
-        return ui_text(self.language,'menu.'+(getattr(route,'route_id',None) or route.group_id))
+        key='menu.'+(getattr(route,'route_id',None) or route.group_id)
+        text=ui_text(self.language,key)
+        # Routes added after the standard catalog (e.g. resume) keep their label in the Alpha delta.
+        return ui_text(self.language,'alpha.'+key) if text==key else text
 
     def ui(self,key):
         return ui_text(self.language,key)
@@ -353,6 +379,10 @@ class AppShell(QMainWindow):
     def preview_theme(self,theme):
         if hasattr(self,"_system_dark"):
             self.setStyleSheet(stylesheet(theme,system_dark=self._system_dark))
+            if getattr(self,"quick_window",None) is not None:
+                # The quick window is a separate top-level window (stays visible while the main
+                # window is minimized), so it does not inherit the stylesheet by parenting.
+                self.quick_window.setStyleSheet(self.styleSheet())
 
     def install_settings(self,snapshot):
         previous=self.applied_settings
@@ -433,12 +463,16 @@ class AppShell(QMainWindow):
         for b,key in ((self.logo,"label.home"),(self.favorite,"label.page_favorite"),(self.settings,"menu.settings"),(self.exit,"label.exit"),(self.hamburger,"label.toggle_sidebar"),(self.back_button,"label.back")):
             b.setToolTip(self.ui(key));b.setAccessibleName(self.ui(key))
         self.lang.setAccessibleName(self.ui("language.program_language"))
-        for b,key in ((self.forward_button,"alpha.shell.forward"),(self.shortcut_button,"alpha.shortcut.title")):
+        for b,key in ((self.forward_button,"alpha.shell.forward"),(self.shortcut_button,"alpha.shortcut.title"),(self.quick_button,"alpha.quick.open")):
             b.setToolTip(self.ui(key));b.setAccessibleName(self.ui(key))
         self.page_title.setText(label)
         self.home_card.setVisible(self.state.active_route=="home")
         self.camp.setVisible(self.state.active_route=="home")
         self.summary.setVisible(self.state.active_route=="home")
+        self.home_purpose.setVisible(self.state.active_route=="home")
+        self.home_purpose.render()
+        if self.quick_window is not None:
+            self.quick_window.translate()
         self.camp.setText(self.ui("label.camp_image_not_supplied"))
         self.update_home_sources()
         self.notice.clear()
@@ -481,6 +515,9 @@ class AppShell(QMainWindow):
         if self.hero_comic_settings_panel is not None:
             self.hero_comic_settings_panel.translate()
             self.hero_comic_settings_panel.show_route(self.state.active_route)
+        if self.resume_panel is not None:
+            self.resume_panel.translate()
+            self.resume_panel.show_route(self.state.active_route)
         self.update_favorites()
         if self.diagnostic_panel is not None:
             self.diagnostic_panel.translate()
@@ -667,11 +704,27 @@ class AppShell(QMainWindow):
         except AddressError as error:
             self.notice.setText(self.ui("alpha.address.invalid"))
             return RouteResolution(None,False,"invalid_address:"+error.reason)
+        if address.route_id==QUICK_ROUTE:
+            if set(k for k,_ in address.params)-{"query"}:
+                self.notice.setText(self.ui("alpha.address.unsupported"))
+                return RouteResolution(QUICK_ROUTE,False,"address_params_not_supported")
+            self.show_quick_lookup(address.param("query"))
+            return RouteResolution(QUICK_ROUTE,True)
         if address.params:
             # Record parameters need exact RecordRef resolution; never guessed from text.
             self.notice.setText(self.ui("alpha.address.unsupported"))
             return RouteResolution(address.route_id,False,"address_params_not_supported")
         return self.open_route(address.route_id)
+
+    def show_quick_lookup(self,query=None):
+        """SCN-QUICK: open the read-only quick lookup window (optionally with a query)."""
+        if self.quick_window is None:
+            self.quick_window=QuickLookupWindow(self,self.bridge,self.ui_layout)
+            self.quick_window.setStyleSheet(self.styleSheet())
+        self.quick_window.present()
+        if isinstance(query,str) and query.strip():
+            self.quick_window.search_for(query.strip())
+        return self.quick_window
 
     def show_shortcuts(self):
         if self.shortcut_dialog is None:
@@ -731,4 +784,6 @@ class AppShell(QMainWindow):
             self.notice.setText(self.ui("label.task_running_finish_or_cancel_before_closing"))
             event.ignore()
             return
+        if self.quick_window is not None:
+            self.quick_window.close()
         super().closeEvent(event)

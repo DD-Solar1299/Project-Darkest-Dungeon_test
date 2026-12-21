@@ -46,7 +46,9 @@ _DEFERRED = frozenset(("monster","curio","dungeon","hamlet","codex"))
 class RouteRegistry:
     def __init__(self, *, enabled_routes=()):
         self._routes = {"home":Route("home",None,"홈","Home",RouteSupport.READY),
-            "settings":Route("settings",None,"설정","Settings",RouteSupport.PENDING)}
+            "settings":Route("settings",None,"설정","Settings",RouteSupport.PENDING),
+            # SCN-RESUME (CR-UX-SCN-001): top-level page, reached from Home doors and shortcuts.
+            "resume":Route("resume",None,"이어서 플레이","Continue Playing",RouteSupport.PENDING)}
         for group in _GROUPS:
             self._routes[group.group_id]=Route(group.group_id,None,group.ko,group.en,
                 RouteSupport.DEFERRED if group.group_id in _DEFERRED else RouteSupport.PENDING)

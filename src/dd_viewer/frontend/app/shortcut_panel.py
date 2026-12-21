@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QDialog,QVBoxLayout,QGridLayout,QHBoxLayout,QWidge
 from dd_viewer.frontend.components.primitives import ActionButton,IntentToolButton,TextField,label as plain_label
 from dd_viewer.shared.models.address import Address
 
-DEFAULT_SHORTCUTS=("home","hero.list","hero.viewer","hero.build","hero.codex","hero.skin","hero.settings",
+DEFAULT_SHORTCUTS=("home","resume","hero.list","hero.viewer","hero.build","hero.codex","hero.skin","hero.settings",
     "data.workspace","favorites","settings")
 MAX_SHORTCUTS=48
 COLUMNS=3
