@@ -68,3 +68,27 @@ def _int(value: Any, name: str) -> int:
     if type(value) is not int or value < 0:
         raise ValueError(f"{name} must be a non-negative integer")
     return value
+
+
+def file_ref(value: Any):
+    """FileRef exactly as returned by the API (absolute paths are never accepted)."""
+    from dd_viewer.shared.models.file_ref import FileRef, FileType, ReadStatus
+    from dd_viewer.shared.models.identity import Fingerprint
+    if not isinstance(value, Mapping) or "absolute_path" in value:
+        raise TypeError("file_ref object required")
+    fingerprint = value.get("fingerprint")
+    if fingerprint is not None:
+        if not isinstance(fingerprint, Mapping):
+            raise TypeError("fingerprint object required")
+        fingerprint = Fingerprint(fingerprint["digest"], fingerprint.get("algorithm", "sha256"))
+    source_id = value.get("source_id")
+    status = value.get("read_status")
+    return FileRef(
+        path=value["path"],
+        file_type=FileType(value.get("file_type", "other")),
+        source=SourceType(value["source"]),
+        exists=value.get("exists"),
+        source_id=None if source_id is None else UUID(source_id),
+        read_status=None if status is None else ReadStatus(status),
+        fingerprint=fingerprint,
+    )

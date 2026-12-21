@@ -108,12 +108,18 @@ def create_diagnostics():
     return DiagnosticService(SessionDiagnosticStorage())
 
 
-def start_api(bridge,app_version,*,name=None):
-    """Local API is off by default; only an explicit launch option opens it (tier 1 reads)."""
+def create_api_settings(app_root=None):
+    from dd_viewer.backend.settings.api_settings_storage import FileApiSettingsStorage,SessionApiSettingsStorage
+    return FileApiSettingsStorage(app_root) if app_root is not None else SessionApiSettingsStorage()
+
+
+def start_api(bridge,app_version,*,name=None,tiers=frozenset({1}),ui_open=None):
+    """Local API is off by default; the settings switch or --api opens it for the same user only."""
     from dd_viewer.api.bridge import BridgeExecutor
     from dd_viewer.api.dispatcher import ApiDispatcher
     from dd_viewer.api.server import ApiServer
-    server=ApiServer(ApiDispatcher(BridgeExecutor(bridge),app_version=app_version),name=name,parent=bridge)
+    dispatcher=ApiDispatcher(BridgeExecutor(bridge),app_version=app_version,ui_open=ui_open)
+    server=ApiServer(dispatcher,name=name,parent=bridge,tiers=tiers)
     return server if server.start() else None
 
 
@@ -139,9 +145,12 @@ def main(argv=None,*,app_root=None):
         storage=None
     bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected),registration_storage=storage),diagnostics=diagnostics)
     favorites,settings=create_preferences(navigation,ui_language=ui_language,storage=storage)
+    api_settings=create_api_settings(app_root)
     window=AppShell(navigation,app_version,bridge,favorites=favorites,settings_service=settings,app_data_root=app_root,
-        ui_layout=create_ui_layout(app_root),resume=create_resume(app_root))
-    api=start_api(bridge,app_version) if "--api" in args else None
+        ui_layout=create_ui_layout(app_root),resume=create_resume(app_root),api_settings=api_settings)
+    switch=api_settings.load()
+    api=start_api(bridge,app_version,tiers=switch.tiers,ui_open=window.open_address) if switch.enabled or "--api" in args else None
+    window.api_running=api is not None
     window.show()
     if "--smoke" in args:
         QTimer.singleShot(0,window.close)

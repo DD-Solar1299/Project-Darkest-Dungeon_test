@@ -13,7 +13,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from dd_viewer.api.dispatcher import ApiDispatcher, SessionExecutor
-from dd_viewer.api.mcp_adapter import LATEST, TOOLS, ApiUnavailable, McpServer
+from dd_viewer.api.mcp_adapter import LATEST, TIER1, TOOLS, ApiUnavailable, McpServer
 from dd_viewer.api.methods import METHODS
 from dd_viewer.api.server import ApiServer
 from dd_viewer.bootstrap import create_read_session
@@ -27,11 +27,14 @@ def rpc(server, method, params=None, rid=1):
 
 def test_handshake_tool_list_and_error_mapping_without_app():
     calls = []
+    allowed = []
 
     def fake(method, params):
         calls.append((method, dict(params)))
         if method == "data.get":
             raise ApiUnavailable("not running")
+        if method == "system.capabilities":
+            return {"jsonrpc": "2.0", "id": 1, "result": {"status": "OK", "data": {"methods": allowed}}}
         if method == "hero.get":
             return {"jsonrpc": "2.0", "id": 1, "error": {"code": -32602, "message": "Invalid params: index_revision required"}}
         return {"jsonrpc": "2.0", "id": 1, "result": {"status": "OK", "data": {"x": 1}}}
@@ -42,9 +45,13 @@ def test_handshake_tool_list_and_error_mapping_without_app():
     assert rpc(mcp, "initialize", {"protocolVersion": "1999-01-01"})["result"]["protocolVersion"] == LATEST
     assert mcp.handle({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
     tools = rpc(mcp, "tools/list")["result"]["tools"]
-    assert [t["name"] for t in tools] == list(TOOLS)
+    assert [t["name"] for t in tools] == list(TIER1) and "dd1.ui.open" not in TIER1
+    allowed[:] = ["ui.open", "loc.files"]
+    names = [t["name"] for t in rpc(mcp, "tools/list")["result"]["tools"]]
+    assert names == [*TIER1, "dd1.ui.open", "dd1.loc.files"]
+    tools = rpc(mcp, "tools/list")["result"]["tools"]
     assert all(t["annotations"]["readOnlyHint"] and t["inputSchema"]["type"] == "object" for t in tools)
-    assert {api for api, _ in TOOLS.values()} <= set(METHODS) and "session.hello" not in {api for api, _ in TOOLS.values()}
+    assert {api for api, _ in TOOLS.values()} == set(METHODS) - {"session.hello", "system.capabilities"}
 
     ok = rpc(mcp, "tools/call", {"name": "dd1.data.search", "arguments": {"language": "koreana"}})["result"]
     assert ok["isError"] is False and ok["structuredContent"]["data"] == {"x": 1}

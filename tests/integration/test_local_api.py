@@ -50,10 +50,12 @@ def wait_for(predicate, timeout=8):
     assert predicate(), "timed out"
 
 
-def test_method_table_is_tier_one_and_hides_internal_names():
-    assert set(METHODS) == {"session.hello", "system.capabilities", "system.status", "source.list", "data.search",
-                            "data.list", "data.get", "hero.get", "hero.build", "hero.codex", "hero.skins"}
-    assert all(m.tier == 1 for m in METHODS.values())
+def test_method_table_tiers_and_hides_internal_names():
+    tier1 = {"session.hello", "system.capabilities", "system.status", "source.list", "data.search",
+             "data.list", "data.get", "hero.get", "hero.build", "hero.codex", "hero.skins"}
+    tier2 = {"ui.open", "file.read", "loc.files", "loc.diagnose"}
+    assert {n for n, m in METHODS.items() if m.tier == 1} == tier1
+    assert {n for n, m in METHODS.items() if m.tier == 2} == tier2 and set(METHODS) == tier1 | tier2
     assert not any(op.value in METHODS or op.value.lower() in METHODS for op in ReadOperation)
 
 
@@ -188,3 +190,70 @@ def test_server_round_trip_over_local_socket(tmp_path):
         server.deleteLater()
         QTest.qWait(20)
         session.close()
+
+
+def test_tier_two_needs_extended_permission_and_ui_open_uses_app_hook(tmp_path):
+    from types import SimpleNamespace
+    fixture(tmp_path / "a")
+    session = create_read_session()
+    try:
+        register(session, tmp_path / "a", SourceType.USER_CUSTOM)
+        opened = []
+
+        def ui_open(address):
+            opened.append(address)
+            return SimpleNamespace(route_id="hero.list", supported=address == "dd1://hero.list", reason="address_params_not_supported")
+
+        api = ApiDispatcher(SessionExecutor(session), ui_open=ui_open)
+        basic = Connection()
+        call(api, basic, "session.hello", {"client": "t"})
+        assert "ui.open" not in call(api, basic, "system.capabilities")["result"]["data"]["methods"]
+        assert call(api, basic, "ui.open", {"address": "dd1://hero.list"})["result"]["errors"][0]["code"] == "ACCESS_DENIED"
+        assert opened == []
+
+        extended = Connection(tiers=frozenset({1, 2}))
+        caps = call(api, extended, "session.hello", {"client": "t"})["result"]["data"]
+        assert {"ui.open", "file.read", "loc.files", "loc.diagnose"} <= set(caps["methods"]) and caps["tiers"] == [1, 2]
+        assert call(api, extended, "ui.open", {"address": "dd1://hero.list"})["result"]["data"] == {"route_id": "hero.list"}
+        assert call(api, extended, "ui.open", {"address": "dd1://hero.list?x=1"})["result"]["errors"][0]["code"] == "UNSUPPORTED"
+        assert call(api, extended, "ui.open", {"address": "https://example.com"})["result"]["errors"][0]["code"] == "INVALID_INPUT"
+        assert opened == ["dd1://hero.list", "dd1://hero.list?x=1"]
+
+        source_id = call(api, extended, "source.list")["result"]["data"]["rows"][0]["ref"]["source_id"]
+        files = call(api, extended, "loc.files", {"source_id": source_id, "source_type": "user_custom"})["result"]
+        assert files["status"] in ("OK", "PARTIAL") and str(tmp_path) not in json.dumps(files)
+        assert call(api, extended, "loc.files", {"source_id": source_id, "source_type": "save"})["error"]["code"] == -32602
+        assert call(api, extended, "file.read", {"index_revision": 1, "record_ref": {}})["error"]["code"] == -32602
+        assert call(api, extended, "file.read", {"index_revision": 1, "record_ref": {}, "file_ref": {"path": "a", "absolute_path": "/x", "source": "base_game"}})["error"]["code"] == -32602
+    finally:
+        session.close()
+
+
+def test_api_switch_storage_and_settings_panel(tmp_path):
+    from dd_viewer.backend.settings.api_settings_storage import ApiSettings, FileApiSettingsStorage
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.bootstrap import READ_ROUTES, create_preferences
+    from dd_viewer.frontend.app.shell import AppShell
+    app = QApplication.instance() or QApplication([])
+    storage = FileApiSettingsStorage(tmp_path)
+    assert storage.load() == ApiSettings() and storage.load().tiers == frozenset({1})
+    (tmp_path / "api_settings.json").write_text("{broken", encoding="utf-8")
+    assert FileApiSettingsStorage(tmp_path).load() == ApiSettings()
+
+    navigation = RouteRegistry(enabled_routes=(*READ_ROUTES, "favorites"))
+    favorites, settings = create_preferences(navigation)
+    window = AppShell(navigation, "test", favorites=favorites, settings_service=settings, api_settings=storage)
+    try:
+        window.open_route("settings")
+        panel = window.preference_panel
+        panel.sections.setCurrentIndex([panel.sections.itemData(i) for i in range(panel.sections.count())].index("CFG-09"))
+        assert panel.api_enable.isVisibleTo(panel) and not panel.api_extended.isEnabled()
+        assert panel.pending.text() == window.ui("alpha.api.stopped")
+        panel.api_enable.setChecked(True)
+        panel.api_extended.setChecked(True)
+        assert FileApiSettingsStorage(tmp_path).load() == ApiSettings(enabled=True, extended=True)
+        assert FileApiSettingsStorage(tmp_path).load().tiers == frozenset({1, 2})
+        panel.api_enable.setChecked(False)
+        assert FileApiSettingsStorage(tmp_path).load() == ApiSettings()
+    finally:
+        window.close()

@@ -63,7 +63,23 @@ TOOLS: dict[str, tuple[str, dict]] = {
     "dd1.hero.skins": ("hero.skins", {"description": "Skins available for a hero class (metadata only, no images).",
                                       "inputSchema": _schema({"record_ref": _REF, "index_revision": _REV, "source_types": _TYPES},
                                                              ("record_ref", "index_revision"))}),
+    # Tier 2: listed only while the user allows extended access in the app settings.
+    "dd1.ui.open": ("ui.open", {"description": "Show a screen in the user's app, e.g. dd1://hero.list.",
+                                "inputSchema": _schema({"address": {"type": "string", "pattern": "^dd1://"}}, ("address",))}),
+    "dd1.file.read": ("file.read", {"description": "Committed text preview (max 128 KB) of a file related to a hero record.",
+                                    "inputSchema": _schema({"record_ref": _REF, "file_ref": {"type": "object"}, "index_revision": _REV},
+                                                           ("record_ref", "file_ref", "index_revision"))}),
+    "dd1.loc.files": ("loc.files", {"description": "Localization files of one source for translation checks.",
+                                    "inputSchema": _schema({"source_id": {"type": "string"}, "source_type": {"type": "string"}},
+                                                           ("source_id", "source_type"))}),
+    "dd1.loc.diagnose": ("loc.diagnose", {"description": "Missing or mismatched translations in one localization file.",
+                                          "inputSchema": _schema({"source_id": {"type": "string"}, "source_type": {"type": "string"},
+                                                                  "file_ref": {"type": "object"}, "index_revision": _REV,
+                                                                  "source_language": _LANG, "target_language": _LANG},
+                                                                 ("source_id", "source_type", "file_ref", "index_revision",
+                                                                  "source_language", "target_language"))}),
 }
+TIER1 = tuple(n for n in TOOLS if not n.startswith(("dd1.ui.", "dd1.file.", "dd1.loc.")))
 
 
 class ApiUnavailable(RuntimeError):
@@ -145,10 +161,20 @@ class McpServer:
         if method == "ping":
             return _ok(rid, {})
         if method == "tools/list":
-            return _ok(rid, {"tools": [{"name": n, "title": n, **d, "annotations": _RO} for n, (_, d) in TOOLS.items()]})
+            allowed = self._allowed()
+            return _ok(rid, {"tools": [{"name": n, "title": n, **d, "annotations": _RO}
+                                       for n, (api, d) in TOOLS.items() if n in TIER1 or api in allowed]})
         if method == "tools/call":
             return self._tool(rid, params)
         return _error(rid, -32601, "Method not found")
+
+    def _allowed(self) -> set[str]:
+        """Methods the app currently allows; tier-1 tools are listed even while the app is closed."""
+        try:
+            reply = self.call("system.capabilities", {})
+            return set(reply.get("result", {}).get("data", {}).get("methods", ()))
+        except ApiUnavailable:
+            return set()
 
     def _tool(self, rid: Any, params: Any) -> dict:
         if not isinstance(params, Mapping) or params.get("name") not in TOOLS:

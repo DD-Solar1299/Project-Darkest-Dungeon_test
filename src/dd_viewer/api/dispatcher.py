@@ -48,9 +48,11 @@ def problem(code: ErrorCode, category: ErrorCategory, key: str, *, retryable: bo
 
 
 class ApiDispatcher:
-    def __init__(self, executor: Executor, *, app_version: str = "unknown"):
+    def __init__(self, executor: Executor, *, app_version: str = "unknown",
+                 ui_open: Callable[[str], Any] | None = None):
         self.executor = executor
         self.app_version = app_version
+        self.ui_open = ui_open
 
     def methods(self, conn: Connection) -> list[str]:
         return sorted(name for name, m in METHODS.items() if m.tier in conn.tiers)
@@ -109,6 +111,8 @@ class ApiDispatcher:
             if not isinstance(requested, str) or requested.split(".")[0] != API_VERSION.split(".")[0]:
                 return problem(ErrorCode.UNSUPPORTED, ErrorCategory.VALIDATION, "api.version_unsupported")
             conn.client, conn.hello = client, True
+        if name == "ui.open":
+            return self._open(params)
         data = {"api_version": API_VERSION, "app_version": self.app_version}
         if name in ("session.hello", "system.capabilities"):
             data["methods"] = self.methods(conn)
@@ -116,6 +120,17 @@ class ApiDispatcher:
         if name == "system.status":
             data["busy"] = bool(self.executor.busy)
         return Result(ResultStatus.OK, data)
+
+    def _open(self, params: Mapping[str, Any]) -> Result:
+        address = params.get("address")
+        if not isinstance(address, str) or not address.startswith("dd1://") or len(address) > 2048:
+            return problem(ErrorCode.INVALID_INPUT, ErrorCategory.VALIDATION, "api.address_required")
+        if self.ui_open is None:
+            return problem(ErrorCode.UNSUPPORTED, ErrorCategory.VALIDATION, "api.ui_unavailable")
+        resolution = self.ui_open(address)
+        if not getattr(resolution, "supported", False):
+            return problem(ErrorCode.UNSUPPORTED, ErrorCategory.VALIDATION, getattr(resolution, "reason", None) or "api.address_unsupported")
+        return Result(ResultStatus.OK, {"route_id": resolution.route_id})
 
     def _cursor(self, token: Any, conn: Connection) -> PageCursor | None:
         if token is None:
