@@ -32,8 +32,17 @@ def stylesheet(theme,*,system_dark=True):
         QMainWindow,QWidget {{ background:{c['bg_app']}; color:{c['text_primary']}; }}
         QFrame#toolbar,QFrame#statusbar,QFrame[component="summaryCard"] {{ background:{c['surface_panel']}; }}
         QFrame#sidebar {{ background:{c['surface_sidebar']}; }}
-        QToolButton,QPushButton {{ padding:4px; border:1px solid transparent; }}
+        QToolButton,QPushButton {{ padding:5px 8px; border:1px solid {c['border_default']}; border-radius:3px; }}
+        QFrame#sidebar QToolButton {{ text-align:left; border-color:transparent; }}
+        QFrame#sidebar QToolButton[activeRoute="true"] {{ background:{c['surface_raised']}; border:1px solid {c['border_focus']}; font-weight:bold; }}
+        QFrame#sidebar QScrollBar:vertical {{ width:5px; background:transparent; }}
+        QFrame#sidebar QScrollBar::handle:vertical {{ background:{c['border_divider']}; min-height:24px; }}
+        QFrame#sidebar QScrollBar::add-line:vertical,QFrame#sidebar QScrollBar::sub-line:vertical {{ height:0; }}
         QPushButton {{ border-color:{c['border_default']}; }}
+        QPushButton[actionRole="primary"]:enabled {{ background:{c['surface_raised']}; border-color:{c['border_focus']}; font-weight:bold; }}
+        QPushButton[actionRole="secondary"]:enabled {{ border-color:{c['border_default']}; }}
+        QPushButton[intentSelected="true"]:enabled {{ background:{c['surface_raised']}; border-color:{c['border_focus']}; font-weight:bold; }}
+        QPushButton[actionRole="primary"]:focus,QPushButton[intentSelected="true"]:focus {{ border:2px solid {c['border_focus']}; }}
         QDialog#shortcutDialog QToolButton {{ border-color:{c['border_default']}; border-radius:6px; padding:8px; }}
         QToolButton:hover,QPushButton:hover,QTabBar::tab:hover {{ background:{c['surface_raised']}; }}
         QToolButton:pressed,QPushButton:pressed {{ background:{c['surface_panel']}; border-color:{c['border_focus']}; }}
@@ -46,6 +55,7 @@ def stylesheet(theme,*,system_dark=True):
         QLabel#notice {{ color:{c['warning']}; }}
         QLineEdit,QComboBox,QPlainTextEdit,QListWidget {{ border:1px solid {c['border_default']}; padding:4px; }}
         QListWidget::item:selected,QTabBar::tab:selected {{ background:{c['surface_raised']}; color:{c['selection_text']}; }}
+        QLabel[statusBadge="true"] {{ background:{c['surface_panel']}; border:1px solid {c['border_default']}; padding:4px; }}
         QLabel[dataState="ERROR"],QLabel[dataState="UNAVAILABLE"] {{ color:{c['error']}; }}
         QLabel[dataState="PARTIAL"],QLabel[dataState="STALE"],QLabel[dataState="UNSUPPORTED"] {{ color:{c['warning']}; }}
         QLabel[dataState="LOADING"] {{ color:{c['info']}; }}

@@ -6,6 +6,8 @@ from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout
     QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy,QStyle)
 from dd_viewer.frontend.components.primitives import IntentToolButton,SelectField,ScrollContainer,SummaryCard,label as plain_label,CommittedSearchInput
 from dd_viewer.frontend.components.state import count_text
+from dd_viewer.frontend.ui_language import ui_text
+from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
 from dd_viewer.frontend.app.navigation_state import NavigationState
 from dd_viewer.shared.models.navigation import RouteSupport,RouteResolution
 from dd_viewer.frontend.app.read_panel import ReadPanel
@@ -80,47 +82,41 @@ class GroupWidget(QFrame):
             children.addWidget(button)
             self.items.append((route,button))
         layout.addWidget(self.sub)
-        self.enter_timer=QTimer(self)
-        self.enter_timer.setSingleShot(True)
-        self.enter_timer.timeout.connect(lambda: shell.hover_enter(group.group_id))
-        self.leave_timer=QTimer(self)
-        self.leave_timer.setSingleShot(True)
-        self.leave_timer.timeout.connect(lambda: shell.hover_leave(group.group_id))
 
     def enterEvent(self,event):
-        self.leave_timer.stop()
-        if self.group.routes and not self.shell.state.collapsed:
-            self.enter_timer.start(200)
         super().enterEvent(event)
 
     def leaveEvent(self,event):
-        self.enter_timer.stop()
-        self.leave_timer.start(150)
         super().leaveEvent(event)
 
     def update_view(self):
         state=self.shell.state
-        name=self.group.label(self.shell.language)
-        self.button.setText("" if state.collapsed else name)
+        name=self.shell.route_label(self.group)
+        marker = ("▾ " if state.expanded(self.group.group_id) else "▸ ") if self.group.routes else ""
+        self.button.setText("" if state.collapsed else marker+name)
         self.button.setAccessibleName(name)
         self.button.setToolTip(name)
         self.button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly if state.collapsed else Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.sub.setVisible(bool(self.group.routes) and state.expanded(self.group.group_id))
         for route,button in self.items:
-            label=route.label(self.shell.language)
+            label=self.shell.route_label(route)
             button.setText(label)
             button.setAccessibleName(label)
             # Deferred routes remain visible but cannot open V2 screens.
-            button.setEnabled(route.support is not RouteSupport.DEFERRED)
+            button.setEnabled(route.support is RouteSupport.READY)
+            button.setProperty('activeRoute',state.active_route==route.route_id)
+            button.style().unpolish(button)
+            button.style().polish(button)
             button.setToolTip(label if route.support is RouteSupport.READY else self.shell.reason(route.support))
 
 
 class AppShell(QMainWindow):
-    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None):
+    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None):
         super().__init__()
         self.state=NavigationState(navigation)
         self.favorites=favorites
         self.settings_service=settings_service
+        self.app_data_root=app_data_root
         self.preference_panel=None
         self.diagnostic_panel=None
         self.applied_settings=settings_service.get().data if settings_service is not None else None
@@ -144,14 +140,17 @@ class AppShell(QMainWindow):
         self.shortcut_dialog=None
         self.shortcut_button=self._button("+",self.show_shortcuts)
         self.shortcut_button.setObjectName("shortcutButton")
-        self.current=plain_label(wrap=False)
-        self.current.setMaximumWidth(135)
+        self.current=self._button('',self.show_location_menu)
+        self.current.setFixedWidth(190)
         self.search=CommittedSearchInput()
         self.search.setEnabled(bridge is not None)
         self.search.setMaxLength(256)
+        self.search.setClearButtonEnabled(True)
+        self.search_button=self._button('⌕',lambda:self.read_panel.enter_search() if self.read_panel else None)
+        self.search_options_button=self._button('⌨',self.show_search_options)
         self.lang=SelectField()
-        self.lang.addItem("한국어","koreana")
-        self.lang.addItem("English","english")
+        for value,name in UI_LANGUAGE_OPTIONS:
+            self.lang.addItem(name,value)
         self.lang.setCurrentIndex(self.lang.findData(self.language))
         self.lang.currentIndexChanged.connect(self.change_language)
         self.favorite=self._button("☆",self.toggle_page_favorite)
@@ -161,6 +160,8 @@ class AppShell(QMainWindow):
         for widget in (self.logo,self.shortcut_button,self.current):
             top.addWidget(widget)
         top.addWidget(self.search,1)
+        top.addWidget(self.search_button)
+        top.addWidget(self.search_options_button)
         if self.settings_service is not None:
             self.history_button=self._button('▾',self.show_history)
             top.addWidget(self.history_button)
@@ -265,12 +266,13 @@ class AppShell(QMainWindow):
         status.setContentsMargins(8,0,8,0)
         self.labels=[plain_label(wrap=False) for _ in range(5)]
         if self.diagnostic_panel is not None:
-            self.labels[0]=self._button(self.version,lambda:self.open_diagnostics(0))
+            self.labels[0]=self._button("Alpha",lambda:self.open_diagnostics(0))
             self.labels[4]=self._button('',lambda:self.open_diagnostics(1))
         for i,label in enumerate(self.labels):
             status.addWidget(label)
             if i==1 and self.read_panel is not None:
-                self.scope_button=self._button('▾',self.read_panel.choose_scope)
+                self.scope_button=self._button('',self.read_panel.choose_scope)
+                label.hide()
                 status.addWidget(self.scope_button)
         if self.diagnostic_panel is not None:
             self.task_button=self._button('',lambda:self.open_diagnostics(3))
@@ -292,11 +294,37 @@ class AppShell(QMainWindow):
     def _button(self,text,slot):
         return IntentToolButton(text,slot)
 
+    def show_location_menu(self):
+        route=self.state.service.route(self.state.active_route)
+        group=next((g for g in self.state.service.groups() if route and g.group_id==route.group_id),None)
+        if group is not None:
+            menu=self.build_group_menu(group)
+            menu.exec(self.current.mapToGlobal(self.current.rect().bottomLeft()))
+            menu.deleteLater()
+
+    def show_search_options(self):
+        if self.read_panel is None:return
+        from PySide6.QtWidgets import QMenu,QWidgetAction
+        menu=QMenu(self)
+        action=QWidgetAction(menu)
+        action.setDefaultWidget(self.read_panel.search_options)
+        menu.addAction(action)
+        menu.exec(self.search_options_button.mapToGlobal(self.search_options_button.rect().bottomLeft()))
+        self.read_panel.search_options.setParent(self.read_panel)
+        self.read_panel.search_options.hide()
+        menu.deleteLater()
+
+    def route_label(self,route):
+        return ui_text(self.language,'menu.'+(getattr(route,'route_id',None) or route.group_id))
+
+    def ui(self,key):
+        return ui_text(self.language,key)
+
     def tr_pair(self,ko,en):
-        return ko if self.language=="koreana" else en
+        return ko if self.language in ("ko","koreana","ko-x-project") else en
 
     def reason(self,support):
-        return self.tr_pair("V2 예정 — 현재 미지원","V2 — unsupported in V1") if support is RouteSupport.DEFERRED else self.tr_pair("기능 구현 대기","Implementation pending")
+        return self.ui("label.v2_unsupported_in_v1") if support is RouteSupport.DEFERRED else self.ui("label.implementation_pending")
 
     def change_language(self,*_):
         language=self.lang.currentData()
@@ -381,7 +409,7 @@ class AppShell(QMainWindow):
             action=menu.addAction(text)
             action.triggered.connect(lambda checked=False,value=text:self.use_history(value))
         if not menu.actions():
-            menu.addAction(self.tr_pair("최근 검색 없음","No recent searches")).setEnabled(False)
+            menu.addAction(self.ui("label.no_recent_searches")).setEnabled(False)
         menu.exec(self.history_button.mapToGlobal(self.history_button.rect().bottomLeft()))
 
     def use_history(self,text):
@@ -393,26 +421,29 @@ class AppShell(QMainWindow):
         t=self.tr_pair
         route=self.state.service.route(self.state.active_route)
         group=self.state.service.route(route.group_id) if route and route.group_id else None
-        label=route.label(self.language) if route else t("홈","Home")
-        self.current.setText(group.label(self.language)+" : "+label if group else label)
+        label=self.route_label(route) if route else self.ui("menu.home")
+        self.current.setText(self.route_label(group)+" : "+label if group else label)
         self.current.setToolTip(self.current.text())
-        self.search.setPlaceholderText(t("통합검색","Global search") if self.bridge is not None else t("통합검색 — 연결 대기","Global search — pending"))
-        self.search.setAccessibleName(t("통합검색","Global search"))
-        for b,ko,en in ((self.logo,"홈","Home"),(self.favorite,"페이지 즐겨찾기","Page favorite"),
-                       (self.settings,"설정","Settings"),(self.exit,"종료","Exit"),(self.hamburger,"사이드바 접기/펼치기","Toggle sidebar"),
-                       (self.back_button,"뒤로","Back"),(self.forward_button,"앞으로","Forward"),
-                       (self.shortcut_button,"바로가기","Shortcuts")):
-            b.setToolTip(t(ko,en));b.setAccessibleName(t(ko,en))
-        self.lang.setAccessibleName(t("UI 언어","UI language"))
+        self.search.setPlaceholderText(self.ui("hint.global_search") if self.bridge is not None else self.ui("hint.global_search_pending"))
+        self.search.setAccessibleName(self.ui("hint.global_search"))
+        self.search_button.setToolTip(self.ui("alpha.fa08.shell.9"))
+        self.search_button.setAccessibleName(self.search_button.toolTip())
+        self.search_options_button.setToolTip(self.ui("alpha.fa08.shell.10"))
+        self.search_options_button.setAccessibleName(self.search_options_button.toolTip())
+        for b,key in ((self.logo,"label.home"),(self.favorite,"label.page_favorite"),(self.settings,"menu.settings"),(self.exit,"label.exit"),(self.hamburger,"label.toggle_sidebar"),(self.back_button,"label.back")):
+            b.setToolTip(self.ui(key));b.setAccessibleName(self.ui(key))
+        self.lang.setAccessibleName(self.ui("language.program_language"))
+        for b,key in ((self.forward_button,"alpha.shell.forward"),(self.shortcut_button,"alpha.shortcut.title")):
+            b.setToolTip(self.ui(key));b.setAccessibleName(self.ui(key))
         self.page_title.setText(label)
         self.home_card.setVisible(self.state.active_route=="home")
         self.camp.setVisible(self.state.active_route=="home")
         self.summary.setVisible(self.state.active_route=="home")
-        self.camp.setText(t("야영지 이미지 미제공","Camp image not supplied"))
+        self.camp.setText(self.ui("label.camp_image_not_supplied"))
         self.update_home_sources()
         self.notice.clear()
-        values=(self.version,t("출처: 미조회","Sources: unknown"),t("레코드: —","Records: —"),
-                t("읽기 전용","READ ONLY"),t("진단: —","Diagnostics: —"))
+        values=("Alpha",self.ui("label.sources_unknown"),self.ui("label.records.ece84ae1"),
+                self.ui("common.read_only"),self.ui("label.diagnostics"))
         for label,value in zip(self.labels,values):
             label.setText(value)
         self.update_history_buttons()
@@ -421,11 +452,12 @@ class AppShell(QMainWindow):
         if self.preference_panel is not None:
             self.preference_panel.translate()
             self.preference_panel.show_route(self.state.active_route)
-            self.history_button.setToolTip(t("최근 검색 (세션)","Recent searches (session)"))
-            self.history_button.setAccessibleName(t("최근 검색","Recent searches"))
+            self.history_button.setToolTip(self.ui("hint.recent_searches_session"))
+            self.history_button.setAccessibleName(self.ui("hint.recent_searches"))
         if self.read_panel is not None:
-            self.scope_button.setToolTip(t("출처 선택","Select sources"))
-            self.scope_button.setAccessibleName(t("출처 선택","Select sources"))
+            self.scope_button.setToolTip(self.ui("hint.select_sources"))
+            self.scope_button.setAccessibleName(self.ui("hint.select_sources"))
+            self.scope_button.setText(self.ui('hint.select_sources')+' ▾')
             self.read_panel.translate()
             self.read_panel.show_route(self.state.active_route)
         if self.workspace_page is not None:
@@ -459,14 +491,12 @@ class AppShell(QMainWindow):
         t=self.tr_pair
         panel=self.read_panel
         if panel is None or not panel.rows_observed:
-            source=t("출처 미조회","Sources not queried")
+            source=self.ui("label.sources_not_queried")
         else:
             ready=sum(row.scan_state=="READY" for row in panel.rows)
             selected=sum(row.ref.source_type in panel.selected_types for row in panel.rows)
-            source=t(f"세션 등록 출처 {len(panel.rows)} · 검증 갱신 완료 {ready} · 선택 범위 {selected}",
-                f"Session sources {len(panel.rows)} · verified refresh ready {ready} · selected {selected}")
-        self.summary.setText(t(f"프로그램 {self.version} · 게임 버전 미확인\n{source}\n모드/Workspace 완료 집계 미확인",
-            f"Application {self.version} · Game version unknown\n{source}\nMod/Workspace completion counts unknown"))
+            source=self.ui("label.session_sources_value_verified_refresh_ready_value_selected_value").format(panel_rows_count=len(panel.rows),ready=ready,selected=selected)
+        self.summary.setText(self.ui("status.application_value_game_version_unknown_value_mod_workspace_completion_").format(self_version=self.version,source=source))
 
     def show_diagnostics_section(self):
         if self.diagnostic_panel is not None:
@@ -490,17 +520,17 @@ class AppShell(QMainWindow):
         except Exception:
             snapshot=None
         count=count_text(None if snapshot is None else snapshot.issue_count)
-        label=self.tr_pair("미해결 오류: "+count,"Unresolved: "+count)
+        label=self.ui("label.unresolved")+count
         self.labels[4].setText(label)
         self.labels[4].setAccessibleName(label)
-        self.labels[4].setToolTip(self.tr_pair("미해결 오류 목록","Unresolved issues"))
-        self.labels[0].setToolTip(self.tr_pair("프로그램 정보","Program information"))
-        self.labels[0].setAccessibleName(self.tr_pair("프로그램 정보","Program information"))
+        self.labels[4].setToolTip(self.ui("hint.unresolved_issues"))
+        self.labels[0].setToolTip(self.ui("hint.program_information"))
+        self.labels[0].setAccessibleName(self.ui("hint.program_information"))
         task=self.bridge.active
-        state=self.tr_pair(*STATE_LABELS[task.state.value]) if task is not None else self.tr_pair("대기","Idle")
-        self.task_button.setText(self.tr_pair("작업: ","Task: ")+state)
+        state=self.ui("state.taskstate."+task.state.value.lower()) if task is not None else self.ui("status.idle")
+        self.task_button.setText(self.ui("label.task")+state)
         self.task_button.setAccessibleName(self.task_button.text())
-        self.task_button.setToolTip(self.tr_pair("작업 이력 및 취소","Task history and cancel"))
+        self.task_button.setToolTip(self.ui("hint.task_history_and_cancel"))
 
     def update_sidebar(self):
         self.sidebar.setFixedWidth(56 if self.state.collapsed else 240)
@@ -518,19 +548,34 @@ class AppShell(QMainWindow):
         self.update_sidebar()
 
     def group_clicked(self,group):
-        if self.state.collapsed or not group.routes:
+        if not group.routes:
             self.open_route(group.group_id)
+        elif self.state.collapsed:
+            route=next((r for r in group.routes if r.support is RouteSupport.READY),None)
+            if route is not None:self.open_route(route.route_id)
+            else:self.notice.setText(self.reason(self.state.service.route(group.group_id).support))
         else:
             self.state.toggle_group(group.group_id)
             self.update_sidebar()
 
+    def build_group_menu(self,group):
+        """Expose existing V1 routes in collapsed mode without bypassing resolution."""
+        menu=QMenu(self)
+        menu.setToolTipsVisible(True)
+        menu.setTitle(self.route_label(group))
+        for route in group.routes:
+            action=menu.addAction(self.route_label(route))
+            action.setData(route.route_id)
+            action.setEnabled(route.support is RouteSupport.READY)
+            if route.support is not RouteSupport.READY:action.setToolTip(self.reason(route.support))
+            action.triggered.connect(lambda checked=False,key=route.route_id:self.open_route(key))
+        return menu
+
     def hover_enter(self,key):
-        self.state.enter(key)
-        self.update_sidebar()
+        pass  # FA-08: navigation expands on explicit clicks only.
 
     def hover_leave(self,key):
-        self.state.leave(key)
-        self.update_sidebar()
+        pass
 
     def open_hero_record(self,ref,index_revision):
         resolution=self.state.service.resolve_record(ref,"hero.viewer")
@@ -607,8 +652,8 @@ class AppShell(QMainWindow):
             self.notice.clear()
         else:
             route=self.state.service.route(key)
-            self.notice.setText((route.label(self.language)+": "+self.reason(route.support)) if route else
-                self.tr_pair("알 수 없는 메뉴","Unknown menu"))
+            self.notice.setText((self.route_label(route)+": "+self.reason(route.support)) if route else
+                self.ui("label.unknown_menu"))
         self.update_history_buttons()
         return result
 
@@ -620,11 +665,11 @@ class AppShell(QMainWindow):
         try:
             address=parse_address(text)
         except AddressError as error:
-            self.notice.setText(self.tr_pair("잘못된 주소","Invalid address"))
+            self.notice.setText(self.ui("alpha.address.invalid"))
             return RouteResolution(None,False,"invalid_address:"+error.reason)
         if address.params:
             # Record parameters need exact RecordRef resolution; never guessed from text.
-            self.notice.setText(self.tr_pair("이 주소 형식은 아직 지원하지 않습니다","This address form is not supported yet"))
+            self.notice.setText(self.ui("alpha.address.unsupported"))
             return RouteResolution(address.route_id,False,"address_params_not_supported")
         return self.open_route(address.route_id)
 
@@ -683,7 +728,7 @@ class AppShell(QMainWindow):
             self.read_panel.timer.stop()
             self.read_panel.pending_search=False
         if self.bridge is not None and not self.bridge.shutdown():
-            self.notice.setText(self.tr_pair("작업 진행 중 — 완료 또는 취소 후 종료","Task running — finish or cancel before closing"))
+            self.notice.setText(self.ui("label.task_running_finish_or_cancel_before_closing"))
             event.ignore()
             return
         super().closeEvent(event)

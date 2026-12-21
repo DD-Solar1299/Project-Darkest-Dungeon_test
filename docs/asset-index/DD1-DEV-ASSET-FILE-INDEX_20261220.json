@@ -1,0 +1,3088 @@
+{
+ "generated": "2026-12-20",
+ "source": "Notion 개발 자산 통합 및 AI 활용 효율화 (432c68f5db4c81a6b6bed75cde30a2f9) 정리 전 본문, 이력 보관본 43bc68f5db4c8103be27eeec0ebc1364",
+ "note": "행 내용은 원문 표 그대로. 해시·크기는 기록 당시 Drive 보고값이며 제품 채택/실게임 검증 아님.",
+ "records": [
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "원본 공통 사전·생성 규격",
+   "links": [
+    {
+     "text": "v1.0.zip",
+     "url": "http://v1.0.zip"
+    },
+    {
+     "text": "v0.1.zip",
+     "url": "http://v0.1.zip"
+    },
+    {
+     "text": "GR 통합 보존 ZIP",
+     "url": "https://drive.google.com/file/d/1gw32YjOMUKzTcg-rbk3BJfor2nPlLl8o/view"
+    },
+    {
+     "text": "GR 기준판",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0ce83a53e782e692b7674e7fd265f5ec89dd4630/docs/architecture/DD1-GAME-RULES-DATA-DICTIONARY_v1.0.md"
+    },
+    {
+     "text": "MOD-SPEC v0.1",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/83293b204d788d33f1004460c39b2f757d119bf1/docs/architecture/DD1-MOD-CREATION-DATA-SPEC_v0.1.md"
+    }
+   ],
+   "sha256": [
+    "a27141bc81fe5e4666ef40292b3035848056adae0cf22d3f31ae18c0ab170ad6"
+   ],
+   "columns": {
+    "검색 주제": "원본 공통 사전·생성 규격",
+    "재사용할 분석 결과·내부 조회 지점": "GR v1.0 / MOD-SPEC v0.1, 1911 관측행, MC25/ST73, 398 범위; 실제 소비는 기존 DA-02/03. 내부 GR-01\\_12\\_Dictionary\\_[v1.0.zip](http://v1.0.zip) / campaign\\_values\\_unified.csv; DD1\\_Mod\\_Creation\\_Spec\\_[v0.1.zip](http://v0.1.zip) / observed\\_field\\_catalog.csv, field\\_validation\\_rules.csv, static\\_validation\\_cases.csv",
+    "실제 저장 위치·크기·SHA256": "[GR 통합 보존 ZIP](https://drive.google.com/file/d/1gw32YjOMUKzTcg-rbk3BJfor2nPlLl8o/view); 1658253 B; <code>a27141bc81fe5e4666ef40292b3035848056adae0cf22d3f31ae18c0ab170ad6</code>",
+    "원문/고정 Revision": "[GR 기준판](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0ce83a53e782e692b7674e7fd265f5ec89dd4630/docs/architecture/DD1-GAME-RULES-DATA-DICTIONARY_v1.0.md) / [MOD-SPEC v0.1](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/83293b204d788d33f1004460c39b2f757d119bf1/docs/architecture/DD1-MOD-CREATION-DATA-SPEC_v0.1.md)",
+    "공동 소비 및 검증 한계": "2026-12-11 후속: Drive ID 대소문자 오기 정정, 직접 raw 다운로드 성공; 1658253 B, 기존 SHA256 일치 및 외부/내부 ZIP CRC 확인. 기존 GR-02/08 내부 원장 직접 조회. 동일 SHA 재사용, 원본 재분석 금지"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "원본 데이터 관계",
+   "links": [
+    {
+     "text": "GR 관계 감사",
+     "url": "https://drive.google.com/file/d/12RkFeLcHopjxXrf_r1wyzIIQohiro5-2/view"
+    },
+    {
+     "text": "PR82 고정 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/3151edef6a38486ab30bb3dcc08157ce9901f193/docs/architecture/DD1-GR-RELATIONSHIP-INTEGRATION-AUDIT_20261211.md"
+    }
+   ],
+   "sha256": [
+    "dad393e0acd9cf084aa6c8201a60f4ebb9b49f10f9fd92a42278431d85294221"
+   ],
+   "columns": {
+    "검색 주제": "원본 데이터 관계",
+    "재사용할 분석 결과·내부 조회 지점": "46 관계 분류(24 기존+22 보완), 16 정적 검사. existing\\_relationship\\_review.csv / supplemental\\_relationship\\_guide.csv / new\\_reference\\_occurrences.csv / localization\\_candidates.csv",
+    "실제 저장 위치·크기·SHA256": "[GR 관계 감사](https://drive.google.com/file/d/12RkFeLcHopjxXrf_r1wyzIIQohiro5-2/view); 42157 B; <code>dad393e0acd9cf084aa6c8201a60f4ebb9b49f10f9fd92a42278431d85294221</code>",
+    "원문/고정 Revision": "[PR82 고정 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/3151edef6a38486ab30bb3dcc08157ce9901f193/docs/architecture/DD1-GR-RELATIONSHIP-INTEGRATION-AUDIT_20261211.md)",
+    "공동 소비 및 검증 한계": "GR/MA/DRE/T02: 역사 projection, actual loader 및 제품 관계 수락 별도"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "원본 리소스/설치 경계",
+   "links": [
+    {
+     "text": "GR 리소스 초기 감사",
+     "url": "https://drive.google.com/file/d/12msl8aoOA7HbqPyY7zy_UA_EPnNbf5Hb/view"
+    },
+    {
+     "text": "GR 추가 감사 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/533db3744c5fd1096de8fdfe71ea3e84e2f8727b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md"
+    }
+   ],
+   "sha256": [
+    "6081d678beda18f307ed8fd3633ec8056dda7556fee50c27e3727c62e280376a"
+   ],
+   "columns": {
+    "검색 주제": "원본 리소스/설치 경계",
+    "재사용할 분석 결과·내부 조회 지점": "41 roots/3597 dirs 역사 트리, art608/atlas210/resource1128 초기 감사, mod\\_install\\_boundaries.csv10행; directory\\_index.csv, folder\\_coverage.csv",
+    "실제 저장 위치·크기·SHA256": "[GR 리소스 초기 감사](https://drive.google.com/file/d/12msl8aoOA7HbqPyY7zy_UA_EPnNbf5Hb/view); 115714 B; <code>6081d678beda18f307ed8fd3633ec8056dda7556fee50c27e3727c62e280376a</code>",
+    "원문/고정 Revision": "[GR 추가 감사 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/533db3744c5fd1096de8fdfe71ea3e84e2f8727b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md) 초기 audit 절",
+    "공동 소비 및 검증 한계": "이후 delta 우선; I07/Resource/THM/A05, 실제 적용 미검증"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "영웅 Art·퀘스트/이벤트 원본 기준",
+   "links": [
+    {
+     "text": "GR 리소스 coverage delta",
+     "url": "https://drive.google.com/file/d/1kfkKoTAn1IFtL9nrvnP8QGk7R_1UBdQJ/view"
+    },
+    {
+     "text": "GR 추가 감사 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/533db3744c5fd1096de8fdfe71ea3e84e2f8727b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md"
+    }
+   ],
+   "sha256": [
+    "2e9cfdeb9910a6d21f8aa655a816856a18c1436cbb5c0dfe4a74f7d9ef7ba112"
+   ],
+   "columns": {
+    "검색 주제": "영웅 Art·퀘스트/이벤트 원본 기준",
+    "재사용할 분석 결과·내부 조회 지점": "15 info/15 art, Art653 occurrences, atlas235 pages/535 경로; campaign 보존 projection 44행(8 수량+12 난이도+24 event), 8 selectors. r7 입력으로 재사용",
+    "실제 저장 위치·크기·SHA256": "[GR 리소스 coverage delta](https://drive.google.com/file/d/1kfkKoTAn1IFtL9nrvnP8QGk7R_1UBdQJ/view); 25069 B; <code>2e9cfdeb9910a6d21f8aa655a816856a18c1436cbb5c0dfe4a74f7d9ef7ba112</code>",
+    "원문/고정 Revision": "[GR 추가 감사 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/533db3744c5fd1096de8fdfe71ea3e84e2f8727b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md) Hive Mind delta/RESPONSE 절",
+    "공동 소비 및 검증 한계": "T05/MA/THM; 동일 GR source/hash의 44 projection 중복 생성 금지. RESPONSE 원문 수치와 ZIP의 실제 포함 범위는 필요시 manifest 확인"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "Buff·Quirk·scripts/셰이더",
+   "links": [
+    {
+     "text": "GR 추가 폴더 감사",
+     "url": "https://drive.google.com/file/d/1dLYDpNvjMA1Ngo8bBo1EmVpHC141WV61/view"
+    },
+    {
+     "text": "GR 추가 감사 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/533db3744c5fd1096de8fdfe71ea3e84e2f8727b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md"
+    }
+   ],
+   "sha256": [
+    "8bdeadec3b0d7419927afaa3d695afc9f24c7d0be6f1104c47bcfcd7c0d58670"
+   ],
+   "columns": {
+    "검색 주제": "Buff·Quirk·scripts/셰이더",
+    "재사용할 분석 결과·내부 조회 지점": "Buff2022/2019 ID, amount int148/float1874, Quirk170/195 Buff ref/130 exclusion; -.1/-.2 중복 정의 보존; 423 파일/227 PNG 정적",
+    "실제 저장 위치·크기·SHA256": "[GR 추가 폴더 감사](https://drive.google.com/file/d/1dLYDpNvjMA1Ngo8bBo1EmVpHC141WV61/view); 67409 B; <code>8bdeadec3b0d7419927afaa3d695afc9f24c7d0be6f1104c47bcfcd7c0d58670</code>",
+    "원문/고정 Revision": "[GR 추가 감사 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/533db3744c5fd1096de8fdfe71ea3e84e2f8727b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md) Additional original-folder 절",
+    "공동 소비 및 검증 한계": "GR04/07, HB/SET/MA; 원본 3파일 SHA 일치, 중복 winner/스택/필수 의미 미확인"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "공용 리소스·전체 파일 트리",
+   "links": [
+    {
+     "text": "GR resource link delta",
+     "url": "https://drive.google.com/file/d/1_D1gOsfXSUiqSEnUgSHqhq4-4rRr1WmD/view"
+    },
+    {
+     "text": "GR 추가 감사 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/533db3744c5fd1096de8fdfe71ea3e84e2f8727b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md"
+    }
+   ],
+   "sha256": [
+    "b2f1301f9f9f386a3854a520468149612c9bd020bf47f198aa6df740b2e3bb6f"
+   ],
+   "columns": {
+    "검색 주제": "공용 리소스·전체 파일 트리",
+    "재사용할 분석 결과·내부 조회 지점": "12953 files/2327 directories/42 roots의 별도 제공 scope. 10 ZIP/1894 members, 1355 PNG/TGA 구조. Trinket490/1964 Buff 참조. fonts·FX·prop·audio·video 관측",
+    "실제 저장 위치·크기·SHA256": "[GR resource link delta](https://drive.google.com/file/d/1_D1gOsfXSUiqSEnUgSHqhq4-4rRr1WmD/view); 212649 B; <code>b2f1301f9f9f386a3854a520468149612c9bd020bf47f198aa6df740b2e3bb6f</code>",
+    "원문/고정 Revision": "[GR 추가 감사 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/533db3744c5fd1096de8fdfe71ea3e84e2f8727b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md) Original resource links 절",
+    "공동 소비 및 검증 한계": "I07/Resource/THM, 이전 41 root 트리와 별도 snapshot. 실효 적용 미검증"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "DLC 확장 필드·참조",
+   "links": [
+    {
+     "text": "GR DLC 원본 감사",
+     "url": "https://drive.google.com/file/d/195ZcfSKJxn0p8EfLy4zNBstaq5NfWrJe/view"
+    },
+    {
+     "text": "GR 추가 감사 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/533db3744c5fd1096de8fdfe71ea3e84e2f8727b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md"
+    }
+   ],
+   "sha256": [
+    "669c62a505b14ad23d8cdccc1643114b6db281537c43516b93c70f5245e443b5"
+   ],
+   "columns": {
+    "검색 주제": "DLC 확장 필드·참조",
+    "재사용할 분석 결과·내부 조회 지점": "4699 unique file paths/1480 bytes CRC SHA 확인, 3219 metadata only. DLC Buff8/Trinket29 추가 관측 필드, 559 참조(558 유일/1 복수). 원본/BM 비교용",
+    "실제 저장 위치·크기·SHA256": "[GR DLC 원본 감사](https://drive.google.com/file/d/195ZcfSKJxn0p8EfLy4zNBstaq5NfWrJe/view); 258626 B; <code>669c62a505b14ad23d8cdccc1643114b6db281537c43516b93c70f5245e443b5</code>",
+    "원문/고정 Revision": "[GR 추가 감사 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/533db3744c5fd1096de8fdfe71ea3e84e2f8727b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md) DLC supplied-source audit",
+    "공동 소비 및 검증 한계": "DLC variant/원본 기준·MC 생성 후보, 1480+3219 범위 분리; default/실효 불명"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "원본·DLC Localization 공동 자산",
+   "links": [
+    {
+     "text": "공유 LOC 응답",
+     "url": "https://drive.google.com/file/d/1n26ZZg9RpohuDVmQvbcRpUwQFfDnSiGl/view"
+    },
+    {
+     "text": "호환성 r1\\~8·LOC 응답 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "143fb9cfe104b4a116e2125119f682d91962b53e6a4afefe74cd10f9ebed11e0"
+   ],
+   "columns": {
+    "검색 주제": "원본·DLC Localization 공동 자산",
+    "재사용할 분석 결과·내부 조회 지점": "366 files/XML25/12 languages, EN/KO38462 occurrences, GR29 후보18 exact/11 미발견. 03\\_EN\\_KO\\_Occurrence\\_Hashes.csv, 07\\_GR\\_29\\_Key\\_Response.csv, 12\\_GR\\_Prior\\_Byte\\_Matches.csv. paired LOC2 이름27",
+    "실제 저장 위치·크기·SHA256": "[공유 LOC 응답](https://drive.google.com/file/d/1n26ZZg9RpohuDVmQvbcRpUwQFfDnSiGl/view); 1896541 B; <code>143fb9cfe104b4a116e2125119f682d91962b53e6a4afefe74cd10f9ebed11e0</code>",
+    "원문/고정 Revision": "[호환성 r1\\~8·LOC 응답 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) 마지막 LOC RESPONSE",
+    "공동 소비 및 검증 한계": "원본 분석/개별 BM/호환성/LOC가 동일 투영 사용; value hash≠번역 원문/품질. A04/RIGHTS 별도"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "장신구·기벽 최소 생성 연구",
+   "links": [
+    {
+     "text": "TQ lab",
+     "url": "https://drive.google.com/file/d/1IOXPDynsp2ImiVHqOPKhkecBN5iz_GlI/view"
+    },
+    {
+     "text": "MOD-SPEC v0.3",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e5e26b4e176e1e24f9af72666c9f462fad0769c2/docs/architecture/DD1-MOD-CREATION-DATA-SPEC_v0.3-TRINKET-QUIRK-LAB.md"
+    }
+   ],
+   "sha256": [
+    "1328d06e78f45dc8d4d6741a51b7851c8db30a8a277c3d97782e1a189ef010cf"
+   ],
+   "columns": {
+    "검색 주제": "장신구·기벽 최소 생성 연구",
+    "재사용할 분석 결과·내부 조회 지점": "TQ 기존 30 omission 후보/43 정적/39 런타임 NOT\\_RUN; GR/MOD-SPEC 참조",
+    "실제 저장 위치·크기·SHA256": "[TQ lab](https://drive.google.com/file/d/1IOXPDynsp2ImiVHqOPKhkecBN5iz_GlI/view); 20031 B; <code>1328d06e78f45dc8d4d6741a51b7851c8db30a8a277c3d97782e1a189ef010cf</code>",
+    "원문/고정 Revision": "[MOD-SPEC v0.3](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e5e26b4e176e1e24f9af72666c9f462fad0769c2/docs/architecture/DD1-MOD-CREATION-DATA-SPEC_v0.3-TRINKET-QUIRK-LAB.md)",
+    "공동 소비 및 검증 한계": "V1 HB/SET/Creator, 실제 필수/기본값/발동 미확인"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "GR03\\_Effect\\_Field\\_Spec\\_20261211.csv",
+   "links": [
+    {
+     "text": "GR03\\_Effect\\_Field\\_Spec\\_20261211.csv",
+     "url": "https://drive.google.com/file/d/1hloaIW2Jni-60y_cLoHJgoOVshiGaflO/view"
+    }
+   ],
+   "sha256": [
+    "5991b2dd4f04f95fc5d3a30ea8e30fd73e9354402171a246b0c01c57605d1f20"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[GR03\\_Effect\\_Field\\_Spec\\_20261211.csv](https://drive.google.com/file/d/1hloaIW2Jni-60y_cLoHJgoOVshiGaflO/view)",
+    "크기·SHA256": "81016 B; <code>5991b2dd4f04f95fc5d3a30ea8e30fd73e9354402171a246b0c01c57605d1f20</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "DD1\\_GR\\_MODSPEC\\_Integrated\\_Baseline\\_20261211.zip",
+   "links": [
+    {
+     "text": "DD1\\_GR\\_MODSPEC\\_Integrated\\_Baseline\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/13PwFpgQNNBnEB0blKSYuxkNZp2xGDdWY/view"
+    }
+   ],
+   "sha256": [
+    "3e79d3b8cdb5b517eebc968fcfad434e744300d701bc188929de4276b08c0d49"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[DD1\\_GR\\_MODSPEC\\_Integrated\\_Baseline\\_20261211.zip](https://drive.google.com/file/d/13PwFpgQNNBnEB0blKSYuxkNZp2xGDdWY/view)",
+    "크기·SHA256": "21445 B; <code>3e79d3b8cdb5b517eebc968fcfad434e744300d701bc188929de4276b08c0d49</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "DD1\\_GR\\_Original\\_DLC\\_Integration\\_Review\\_20261211.zip",
+   "links": [
+    {
+     "text": "DD1\\_GR\\_Original\\_DLC\\_Integration\\_Review\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/176hwiiCEf0pRhVIk-nfwTZsUMajNl91k/view"
+    }
+   ],
+   "sha256": [
+    "33b82e2deeca3a4b4dbda32f64d9596bdaf1cbe1e2aca851c130070fca92ee9d"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[DD1\\_GR\\_Original\\_DLC\\_Integration\\_Review\\_20261211.zip](https://drive.google.com/file/d/176hwiiCEf0pRhVIk-nfwTZsUMajNl91k/view)",
+    "크기·SHA256": "96830 B; <code>33b82e2deeca3a4b4dbda32f64d9596bdaf1cbe1e2aca851c130070fca92ee9d</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "GR03\\_04\\_06\\_07\\_Source\\_Reconciliation\\_20261209.zip",
+   "links": [
+    {
+     "text": "GR03\\_04\\_06\\_07\\_Source\\_Reconciliation\\_20261209.zip",
+     "url": "https://drive.google.com/file/d/1uonWYV7Y2P8LRUZn7TkoYMd0wm7LnjcD/view"
+    }
+   ],
+   "sha256": [
+    "fd13631ee0b493b178f0ef91d4d788ce97ef456d85fede18155386836e56012f"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[GR03\\_04\\_06\\_07\\_Source\\_Reconciliation\\_20261209.zip](https://drive.google.com/file/d/1uonWYV7Y2P8LRUZn7TkoYMd0wm7LnjcD/view)",
+    "크기·SHA256": "15505 B; <code>fd13631ee0b493b178f0ef91d4d788ce97ef456d85fede18155386836e56012f</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "사용자 제공 원본 (DA-06 \"원본 및 파생의 분리\" 표에서 옮김)",
+   "name": "사용자 재제공 heroes.zip (2026-12-11 15:44 KST; 첨부 file\\_00000000b8e48206a2dde0bac6836261; 개인 Library libfile\\_ebce5a22f40c8191afa0c232d194da1a)",
+   "links": [
+    {
+     "text": "heroes.zip",
+     "url": "http://heroes.zip"
+    }
+   ],
+   "sha256": [
+    "62dd641c521da4222505f629ee16d90d56a570477f34b0e419a24879ea4c25a3"
+   ],
+   "columns": {
+    "기존 자산 / 출처": "사용자 재제공 [heroes.zip](http://heroes.zip) (2026-12-11 15:44 KST; 첨부 file\\_00000000b8e48206a2dde0bac6836261; 개인 Library libfile\\_ebce5a22f40c8191afa0c232d194da1a)",
+    "원본 식별 (bytes / SHA-256)": "303620854 / 62dd641c521da4222505f629ee16d90d56a570477f34b0e419a24879ea4c25a3",
+    "실제 접근·권리 및 재사용": "RAW\\_READBACK\\_VERIFIED: ZIP 2131항목(파일1950/디렉터리181), CRC 오류0, 기존 성전사87경로·크기·SHA 일치. 현행 접근 가능한 원본으로 지정, 이전 불완전 227950592B 사본은 역사. 게임 build/전체 게임 구성 미확인, 타 대화 raw 접근 미확인. 권리 미확인 원본은 기존 Library/첨부 유지, Drive/GitHub 재업로드 금지. I07/T05/HS/I09/ENV 담당 재사용."
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "사용자 제공 원본 (DA-06 \"원본 및 파생의 분리\" 표에서 옮김)",
+   "name": "사용자 제공 localization(1).zip (현 대화 첨부 file\\_000000007c348206aa482f2fdaa10e51)",
+   "links": [],
+   "sha256": [
+    "520159006e91bfaf7aa6b83612c46f4b896703bb141b186ec0b8039658a4a240"
+   ],
+   "columns": {
+    "기존 자산 / 출처": "사용자 제공 localization(1).zip (현 대화 첨부 file\\_000000007c348206aa482f2fdaa10e51)",
+    "원본 식별 (bytes / SHA-256)": "10024287 / 520159006e91bfaf7aa6b83612c46f4b896703bb141b186ec0b8039658a4a240",
+    "실제 접근·권리 및 재사용": "모드호환성 대화 실제 바이트 재해시 일치. GR/Data 타 대화 원문 접근 제한 보고. 공용 Drive 원본 저장 미확인; 원본/권리 정책에 따라 재업로드 안 함. 공유 분석 ZIP의 source inventory/EN-KO hash를 우선 소비"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "사용자 제공 원본 (DA-06 \"원본 및 파생의 분리\" 표에서 옮김)",
+   "name": "사용자 제공 dlc-localization.zip (현 대화 첨부 file\\_000000009c088206b53098d63e8cbff7)",
+   "links": [
+    {
+     "text": "dlc-localization.zip",
+     "url": "http://dlc-localization.zip"
+    }
+   ],
+   "sha256": [
+    "ed72b8789e6857447fa0255f9a7b54b74df9357a03fa16cf99c69c6f876646f3"
+   ],
+   "columns": {
+    "기존 자산 / 출처": "사용자 제공 [dlc-localization.zip](http://dlc-localization.zip) (현 대화 첨부 file\\_000000009c088206b53098d63e8cbff7)",
+    "원본 식별 (bytes / SHA-256)": "3335658 / ed72b8789e6857447fa0255f9a7b54b74df9357a03fa16cf99c69c6f876646f3",
+    "실제 접근·권리 및 재사용": "동일 조건. 두 원본은 출처·스냅샷 보존, 현재 게임 build 일치 미확인. 파일 ID는 출처 식별자이지 다른 대화의 다운로드 권한 증거 아님"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "사용자 제공 원본 (DA-06 \"원본 및 파생의 분리\" 표에서 옮김)",
+   "name": "GR 기존 DLC 감사",
+   "links": [
+    {
+     "text": "공용 ZIP",
+     "url": "https://drive.google.com/file/d/195ZcfSKJxn0p8EfLy4zNBstaq5NfWrJe/view"
+    }
+   ],
+   "sha256": [
+    "669c62a505b14ad23d8cdccc1643114b6db281537c43516b93c70f5245e443b5"
+   ],
+   "columns": {
+    "기존 자산 / 출처": "GR 기존 DLC 감사",
+    "원본 식별 (bytes / SHA-256)": "[공용 ZIP](https://drive.google.com/file/d/195ZcfSKJxn0p8EfLy4zNBstaq5NfWrJe/view) / 258626 bytes / 669c62a505b14ad23d8cdccc1643114b6db281537c43516b93c70f5245e443b5",
+    "실제 접근·권리 및 재사용": "기존 분석 자료, LOC 응답의 12\\_GR\\_Prior\\_Byte\\_Matches.csv로 25 파일 basename/size/hash 동일 후보 연결. 전체 원본 동일성/실효 로더 아님"
+   }
+  },
+  {
+   "area": "01 원본 게임 분석",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "원본/DLC LOC 요청 응답",
+   "links": [
+    {
+     "text": "원본/DLC LOC 요청 응답",
+     "url": "https://drive.google.com/file/d/1n26ZZg9RpohuDVmQvbcRpUwQFfDnSiGl/view"
+    }
+   ],
+   "sha256": [
+    "143fb9cfe104b4a116e2125119f682d91962b53e6a4afefe74cd10f9ebed11e0"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[원본/DLC LOC 요청 응답](https://drive.google.com/file/d/1n26ZZg9RpohuDVmQvbcRpUwQFfDnSiGl/view)",
+    "bytes": "1896541",
+    "SHA-256": "143fb9cfe104b4a116e2125119f682d91962b53e6a4afefe74cd10f9ebed11e0",
+    "내부 선택 조회 / 실제 readback 근거": "01\\_Source\\_Inventory.csv / 03\\_EN\\_KO\\_Occurrence\\_Hashes.csv / 07\\_GR\\_29\\_Key\\_Response.csv / 09\\_LOC2\\_Name\\_Pair\\_Candidates.csv / 10\\_Summary.json / 12\\_GR\\_Prior\\_Byte\\_Matches.csv; 이번 readback 13/13"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "개별 모드 파일·필드·기법",
+   "links": [
+    {
+     "text": "BM r26 고정 색인",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    },
+    {
+     "text": "BM 통합 감사",
+     "url": "https://drive.google.com/file/d/13ZT_iJdLDzuMeqz9Tau85Rr_b2DF01tW/view"
+    },
+    {
+     "text": "BM 기존 기계판독 색인 r2",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/c013891c20a2ea7b20ebd1e7727343e8ac47bdac/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "3cebef704ac9d6ed82707169a2c9140c11f70bb5620abff8e0531415201b5163"
+   ],
+   "columns": {
+    "검색 주제": "개별 모드 파일·필드·기법",
+    "재사용할 분석 결과·내부 조회 지점": "BM01\\~12 제공범위 11/12 정적, 확장 원본11/11·제공범위 정적9/11·부분2 (별도 분모), 최신 [BM r26 고정 색인](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json), Full/Review 11쌍423 공통, 28 Drive ZIP/27 과거 재해시, manifest1294. Artifact\\_Integrity\\_Audit.json(개별 archive 28 위치/해시), Common\\_Base\\_Reported\\_Hash\\_Audit.csv(17036 역사 Base 경로), Schema\\_Reuse\\_Coverage.csv, Related\\_Mod\\_Registry.csv",
+    "실제 저장 위치·크기·SHA256": "[BM 통합 감사](https://drive.google.com/file/d/13ZT_iJdLDzuMeqz9Tau85Rr_b2DF01tW/view); 812656 B; <code>3cebef704ac9d6ed82707169a2c9140c11f70bb5620abff8e0531415201b5163</code>",
+    "원문/고정 Revision": "[BM 기존 기계판독 색인 r2](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/c013891c20a2ea7b20ebd1e7727343e8ac47bdac/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json)",
+    "공동 소비 및 검증 한계": "BM/GR/호환성: 이 manifest에서 개별 Full/Review를 선택; BM01 Full의 GPT 직접 접근413은 역사, r21 Codex 선택6 member 복원·증거 수신 검증/BM04 보류/BM07 원본·복구판 분리, BM12≠SFM"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "확장 2205584144 — KCC Monsters In Endless · BM03/BM10",
+   "links": [
+    {
+     "text": "기존 Delta ZIP",
+     "url": "https://drive.google.com/file/d/10I29HzcRnlBhiAjr57IrUQThZWb84rMX/view"
+    },
+    {
+     "text": "BM r10 고정 색인",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "5ee83bf8690ffb849ae77ae60c84f9e894c5c91511939518e79654e2af2d5907",
+    "c15f0e6aef432a1e5e9b8920240fecbcf2b0cb5af8c1c4da9b831f6f890d467a"
+   ],
+   "columns": {
+    "검색 주제": "확장 2205584144 — KCC Monsters In Endless · BM03/BM10",
+    "재사용할 분석 결과·내부 조회 지점": "5 wave 파일/386 선언, 1228 actor refs 역사 후보. 동일 게임경로 없음≠pool 경쟁 없음; 순서/가중치/recurring 조건 보존",
+    "실제 저장 위치·크기·SHA256": "[기존 Delta ZIP](https://drive.google.com/file/d/10I29HzcRnlBhiAjr57IrUQThZWb84rMX/view); 43042 B; <code>5ee83bf8690ffb849ae77ae60c84f9e894c5c91511939518e79654e2af2d5907</code>",
+    "원문/고정 Revision": "[BM r10 고정 색인](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → current\\_extension\\_stage1.first; 원본 118909 B SHA256 <code>c15f0e6aef432a1e5e9b8920240fecbcf2b0cb5af8c1c4da9b831f6f890d467a</code>",
+    "공동 소비 및 검증 한계": "owner raw SHA/CRC/manifest 12/12 확인 기록, 이번 DA Drive metadata 일치. 정적 연구, 실제 로드/게임 및 제품 채택 미확인"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "확장 2121246993 — Nightmare–Sunward Isles · BM02/BM06",
+   "links": [
+    {
+     "text": "기존 Delta ZIP",
+     "url": "https://drive.google.com/file/d/1gYR2kObNxWdhJyo7_NC_7Dp_mja0w92s/view"
+    },
+    {
+     "text": "BM r10 고정 색인",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "0c5e69a63508d13b5c1e2eab90e3d8fe205ebe9c5f58d455fe49d9b6e9079fe3",
+    "a647df6ae8f58828ffcac24c6408a7e4d2c1c5e758b32ac82c0a5dbfe11517d4"
+   ],
+   "columns": {
+    "검색 주제": "확장 2121246993 — Nightmare–Sunward Isles · BM02/BM06",
+    "재사용할 분석 결과·내부 조회 지점": "331 mash의 부모 N→C 순서/chance 대응, 50×8 전역 count, Art3 수정. 난이도7/variant/loot/실효 로드 미검증",
+    "실제 저장 위치·크기·SHA256": "[기존 Delta ZIP](https://drive.google.com/file/d/1gYR2kObNxWdhJyo7_NC_7Dp_mja0w92s/view); 65157 B; <code>a647df6ae8f58828ffcac24c6408a7e4d2c1c5e758b32ac82c0a5dbfe11517d4</code>",
+    "원문/고정 Revision": "[BM r10 고정 색인](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → current\\_extension\\_stage1.second; 원본 321314 B SHA256 <code>0c5e69a63508d13b5c1e2eab90e3d8fe205ebe9c5f58d455fe49d9b6e9079fe3</code>",
+    "공동 소비 및 검증 한계": "owner raw SHA/CRC/manifest 17/17 확인 기록, 이번 DA Drive metadata 일치. 정적 연구, 실제 로드/게임 및 제품 채택 미확인"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "확장 2926834466 — Vermintide & Sunward Quest Map · BM02/BM07",
+   "links": [
+    {
+     "text": "기존 Delta ZIP",
+     "url": "https://drive.google.com/file/d/1izIadVTpqxWTVl1Ujv6bvtRoISVJgfcE/view"
+    },
+    {
+     "text": "BM r10 고정 색인",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "316083daf81acab381af974978fd32afddb23969ab23aa2532e6acb7b0ef5f3e",
+    "34fc46c144b99d2051cd9f8b5e1c2427b5ef9e32757f34a8cc5120fa59f08b3a"
+   ],
+   "columns": {
+    "검색 주제": "확장 2926834466 — Vermintide & Sunward Quest Map · BM02/BM07",
+    "재사용할 분석 결과·내부 조회 지점": "공용 PNG1 대체, 부모 배치5건 변경 없음. 배경 승자·버튼/좌표/권리 검토, 자동 이미지 합성 금지",
+    "실제 저장 위치·크기·SHA256": "[기존 Delta ZIP](https://drive.google.com/file/d/1izIadVTpqxWTVl1Ujv6bvtRoISVJgfcE/view); 6280 B; <code>34fc46c144b99d2051cd9f8b5e1c2427b5ef9e32757f34a8cc5120fa59f08b3a</code>",
+    "원문/고정 Revision": "[BM r10 고정 색인](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → current\\_extension\\_stage1.third; 원본 1557111 B SHA256 <code>316083daf81acab381af974978fd32afddb23969ab23aa2532e6acb7b0ef5f3e</code>",
+    "공동 소비 및 검증 한계": "owner raw SHA/CRC/manifest 7/7 확인 기록, 이번 DA Drive metadata 일치. 정적 연구, 실제 로드/게임 및 제품 채택 미확인"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "확장 3136100640 — Vermintide Sunward Music · BM02/BM07",
+   "links": [
+    {
+     "text": "기존 Delta ZIP",
+     "url": "https://drive.google.com/file/d/1Dot_CbZuItJYTltPXR6YbaaKRFsVtQur/view"
+    },
+    {
+     "text": "BM r10 고정 색인",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "1398a58d3006885fca0c12e3040692481b7dd2458b2cb763bafb0e012e653e16",
+    "f3416fc87e65312b4f6b7674720855473a721dbc2e07288c183ca082abf9e189"
+   ],
+   "columns": {
+    "검색 주제": "확장 3136100640 — Vermintide Sunward Music · BM02/BM07",
+    "재사용할 분석 결과·내부 조회 지점": "Bank/Event GUID 유지·sample60, 일반49+plot4 torch 선언, plot\\_bozu1 duplicate key. GUID/parameter/quest 보존, 재생/idle crash 미검증",
+    "실제 저장 위치·크기·SHA256": "[기존 Delta ZIP](https://drive.google.com/file/d/1Dot_CbZuItJYTltPXR6YbaaKRFsVtQur/view); 70145 B; <code>1398a58d3006885fca0c12e3040692481b7dd2458b2cb763bafb0e012e653e16</code>",
+    "원문/고정 Revision": "[BM r10 고정 색인](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → current\\_extension\\_stage1.fourth; 원본 28503618 B SHA256 <code>f3416fc87e65312b4f6b7674720855473a721dbc2e07288c183ca082abf9e189</code>",
+    "공동 소비 및 검증 한계": "owner raw SHA/CRC/manifest 11/11 확인 기록, 이번 DA Drive metadata 일치. 정적 연구, 실제 로드/게임 및 제품 채택 미확인"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "확장 3456026751 — KCC Color of Madness · BM03/BM10",
+   "links": [
+    {
+     "text": "기존 Delta ZIP",
+     "url": "https://drive.google.com/file/d/1zX3pmEcNJx1T3jUdPT08nJOqwQfHTcxK/view"
+    },
+    {
+     "text": "BM r10 고정 색인",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "ad33b26294021ce51ba0cd3047ff8b8b21840788edd394573fa346a2c21c9d80",
+    "f0e3a185dc6ac0d7b0f01eaf5be7fa062b5bf551f934a43bc95a5716721f3184"
+   ],
+   "columns": {
+    "검색 주제": "확장 3456026751 — KCC Color of Madness · BM03/BM10",
+    "재사용할 분석 결과·내부 조회 지점": "KCC 공유19 동일, Farmstead 공통경로0, Effect 11 payload·4 반복속성, unresolved9/resource36 및 mute bank. pool/ID/오디오 로드 검토",
+    "실제 저장 위치·크기·SHA256": "[기존 Delta ZIP](https://drive.google.com/file/d/1zX3pmEcNJx1T3jUdPT08nJOqwQfHTcxK/view); 597338 B; <code>f0e3a185dc6ac0d7b0f01eaf5be7fa062b5bf551f934a43bc95a5716721f3184</code>",
+    "원문/고정 Revision": "[BM r10 고정 색인](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → current\\_extension\\_stage1.fifth; 원본 23370032 B SHA256 <code>ad33b26294021ce51ba0cd3047ff8b8b21840788edd394573fa346a2c21c9d80</code>",
+    "공동 소비 및 검증 한계": "owner raw SHA/CRC/manifest 20/20 확인 기록, 이번 DA Drive metadata 일치. 정적 연구, 실제 로드/게임 및 제품 채택 미확인"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "확장 2115544857 — Night Parade · BM02/BM10",
+   "links": [
+    {
+     "text": "기존 Delta ZIP",
+     "url": "https://drive.google.com/file/d/14iuj9FBUKfOngjewiDEvVdobbHoCwVlY/view"
+    },
+    {
+     "text": "BM r10 고정 색인",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "05272eb8f3f1e8bef0dbe508f3c5411711d085d12d9b43cb72f33314c0a03657",
+    "ea0fa383605695ebbae4a8d993cf1adf7f0370315ffc055cc0c8dfb0cb4cdfcf"
+   ],
+   "columns": {
+    "검색 주제": "확장 2115544857 — Night Parade · BM02/BM10",
+    "재사용할 분석 결과·내부 조회 지점": "r10 신규: 527파일·7767 전투 선언/511 반복, ship.1/3/5 부모220/290/338→792/1217/1280(순서+chance156/290/338), BM02 공용9 중3 동일/6 상이, transition4 town→town\\_wave, 부모 torch2 미등장, GUID172(170 local+2 historical), actor2 미해결. 기존 기능 보존/전역 설정·음악·wave pool·로드 순서 교차 검토",
+    "실제 저장 위치·크기·SHA256": "[기존 Delta ZIP](https://drive.google.com/file/d/14iuj9FBUKfOngjewiDEvVdobbHoCwVlY/view); 604191 B; <code>ea0fa383605695ebbae4a8d993cf1adf7f0370315ffc055cc0c8dfb0cb4cdfcf</code>",
+    "원문/고정 Revision": "[BM r10 고정 색인](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → current\\_extension\\_stage1.sixth; 원본 79194403 B SHA256 <code>05272eb8f3f1e8bef0dbe508f3c5411711d085d12d9b43cb72f33314c0a03657</code>",
+    "공동 소비 및 검증 한계": "owner raw SHA/CRC/manifest 22/22 확인 기록, 이번 DA Drive metadata 일치. 정적 연구, 실제 로드/게임 및 제품 채택 미확인"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "확장 3022161159 — Sunward Isles Refreshed",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/15DLjBiGge88DPShyK2mSgFqgeWmlyUgw/view?usp=drivesdk"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "f1f4b3a7f4ed9cbf1b43e0bfc39044f966e5114979eb43fe0625be9efbfd94dd"
+   ],
+   "columns": {
+    "검색 주제": "확장 3022161159 — Sunward Isles Refreshed",
+    "재사용할 분석 결과·내부 조회 지점": "HP 반응200·처치→보상 소환→자기 제거, 광량 Buff50, 부모 비교 및 미관측79",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/15DLjBiGge88DPShyK2mSgFqgeWmlyUgw/view?usp=drivesdk); 100237 B; <code>f1f4b3a7f4ed9cbf1b43e0bfc39044f966e5114979eb43fe0625be9efbfd94dd</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → current\\_extension\\_stage1.seventh",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 17/17 CRC PASS; 전투/영웅/장신구·GR/호환성; 과거 raw readback 기록 재사용. 제품 미채택"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "확장 3136101611 — Night Parade Music",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/1FRJIT5WEmh1oDAAzxk6oOCjZpbsHLYvE/view?usp=drivesdk"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "2bde11838adb1cb9087442539565bb4fd2db2fe7795da48e4bb735ff4e04aae8"
+   ],
+   "columns": {
+    "검색 주제": "확장 3136101611 — Night Parade Music",
+    "재사용할 분석 결과·내부 조회 지점": "plot4 중 torch2 변경, 나머지299 leaf 동일; 부모 제공 ZIP 내부10/10 동일 재사용",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/1FRJIT5WEmh1oDAAzxk6oOCjZpbsHLYvE/view?usp=drivesdk); 6021 B; <code>2bde11838adb1cb9087442539565bb4fd2db2fe7795da48e4bb735ff4e04aae8</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → current\\_extension\\_stage1.eighth",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 7/7 CRC PASS; 퀘스트/오디오/호환성; 과거 raw readback 기록 재사용; 음악만의 변경 아님. 제품 미채택"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "확장 9\\~11 및 Frostbite — HBM/KCC·Arduous·동상",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/1Eoe54YlxAjtxGLokDIiC7Gec_QLz1rur/view"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    },
+    {
+     "text": "Stage1",
+     "url": "https://drive.google.com/file/d/1Aa1bsxiz--5h5NgAx7or_-eLvVmgR2GB/view"
+    },
+    {
+     "text": "Stage2",
+     "url": "https://drive.google.com/file/d/109tgDoVoz05OGzdmZ5ZV5B3J1Mu7OsSH/view"
+    },
+    {
+     "text": "REPORT.md",
+     "url": "http://REPORT.md"
+    }
+   ],
+   "sha256": [
+    "8e62eca8ea8134428f80cda6a141e39e4926c1604e2f33c68d8e75796d02e49f",
+    "a00311cca21fce2a385eb2d3681bb563158d2d1f87f564e4219ada1183fdc0c2",
+    "f4a2d559c3dd1b9c69d3a3425179d9995ffef3234f91de524f11915d59f290fc"
+   ],
+   "columns": {
+    "검색 주제": "확장 9\\~11 및 Frostbite — HBM/KCC·Arduous·동상",
+    "재사용할 분석 결과·내부 조회 지점": "HBM 혼합 전투1901/2047, 질병 연계; Arduous 6849/171 파일 부분 분석; Frostbite 상태 진화 역전",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/1Eoe54YlxAjtxGLokDIiC7Gec_QLz1rur/view); 612567 B; <code>a00311cca21fce2a385eb2d3681bb563158d2d1f87f564e4219ada1183fdc0c2</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → current\\_extension\\_stage1.ninth / tenth / eleventh / latest\\_supplement",
+    "공동 소비 및 검증 한계": "DA 기존 r14 owner Manifest17/17 유지; Codex 상세 자료 2종 수신·직접 raw readback 완료(2026-12-13 KST): [Stage1](https://drive.google.com/file/d/1Aa1bsxiz--5h5NgAx7or_-eLvVmgR2GB/view) 1,221,773 B SHA256 <code>f4a2d559c3dd1b9c69d3a3425179d9995ffef3234f91de524f11915d59f290fc</code> CRC PASS/manifest31/31; [Stage2](https://drive.google.com/file/d/109tgDoVoz05OGzdmZ5ZV5B3J1Mu7OsSH/view) 11,305,697 B SHA256 <code>8e62eca8ea8134428f80cda6a141e39e4926c1604e2f33c68d8e75796d02e49f</code> CRC PASS/manifest46/46, 두 ZIP 기존 지정 parent 일치, 비공유 상태는 발신 보고(현재 ACL 직접 재검사 안 함), 권한 확대/재업로드 없음. Stage2는 증분, 둘 유지. 본편1443535842 설명29.6d/project0.0 6849파일·패치3176516267 project1.1 171파일 역사 SHA 일치 보고, 현 원문 경로 BLOCKED\\_SOURCE\\_PATH, 실제 게임/제품 채택 없음. 전체 Rev4 PARTIAL/HOLD, RIGHTS OPEN. Stage2 내부 선택 조회: results/32\\_Reuse\\_Index.json, 33\\_Artifact\\_Storage\\_Manifest.json, [REPORT.md](http://REPORT.md); results/30\\_Reusable\\_Technical\\_Evidence.jsonl 6, 31\\_Reusable\\_Relation\\_Chains.jsonl 75(직접 행수 확인); typed-definitions.jsonl.gz 49633, typed-relations.jsonl.gz 1481781 후보(발신 검증 재사용), gr-definition-row-links.jsonl.gz 5168 직접 행수, snapshot-modspec-field-links.csv195/ode-87-row-coverage.csv87/snapshot-ode-field-links.csv3 직접 행수(aggregate, 원문 occurrence 미완), atlas-skin-provider-relations.json 총사 A–D 1038×533 누락 후보 철회, loc2-value-hashes.csv110824/91 파일, spine-prefix-validation.json1044/1077, audio-fsb-samples.csv271/GUID2493/2747 후보, parent-feature-preservation-review.csv128(16 동일/3 빈/109 변경), patch-unresolved-context-review.csv71(31 owner/33 cross owner/7 잔여), map-file-provider-followup.csv(4/5 파일 후보), hero-template-provider-review.csv(93 upgrade와 class template 공급 구분). Stage1 focused-compatibility-findings.json 전역 배열 Arduous2..25/More Quests2..80, Vermintide plot2→5, Sunward Music torch49 누락 후보. 중간 exact-link-summary의 MODSPEC/Ode0은 원문 접근 차단 단계, 최종 snapshot-field-link-summary195/3 aggregate가 보완(동일 의미·엔진 지원 확정 아님). 내부 저장 manifest의 upload/readback PENDING은 포장 당시 역사, 이번 독립 재다운로드로 해당 ZIP 무결성 확인. 전체 그래프 FK/원본 재해시·실제 재생/실효 승자·제품 검증 신규 실행 없음. GR/Data/MOD-SPEC/LOC/A03/오디오/호환성 각 담당이 내부 member 단위 재사용; 기존 BM r26 색인의 evidence pending은 본 수신 근거로 해소(소유자 색인 개정은 BM 담당), 원문 재요청/중복 분석 금지. 정적9번 완료, 10/11 부분·전체 HOLD."
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "Spider Nests 2",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/1z-2IoeKVD30I9oAkESpOZToK1oPXMpnN/view"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "c2af52960aab483ca0afa3ae3eb676821f7c2474d2d0de4e72e05a5e54eda791"
+   ],
+   "columns": {
+    "검색 주제": "Spider Nests 2",
+    "재사용할 분석 결과·내부 조회 지점": "영웅 소환 장신구25, 개체 AI/수명/자기 제거·조건부 효과; DM/XML 후속은 r21 참조",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/1z-2IoeKVD30I9oAkESpOZToK1oPXMpnN/view); 401754 B; <code>c2af52960aab483ca0afa3ae3eb676821f7c2474d2d0de4e72e05a5e54eda791</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → additional\\_spider\\_nests\\_2",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 15/15 CRC PASS; 전투/Effect/AI/리소스; 진영·실효 소환 미검증. 제품 미채택"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "Spider Patch / More Quests",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/1e270aT0v-YZEY8IYH-cMvqOGx27p63ce/view"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "0419f52603eb60167f69d3fb5f05af90ee74d8cefd8699167c55f9d01f95d3e2"
+   ],
+   "columns": {
+    "검색 주제": "Spider Patch / More Quests",
+    "재사용할 분석 결과·내부 조회 지점": "공통 종족→Buff17/세트5, 퀘스트 수 배열·상한/하수도 해금·torch49 미선언",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/1e270aT0v-YZEY8IYH-cMvqOGx27p63ce/view); 10201 B; <code>0419f52603eb60167f69d3fb5f05af90ee74d8cefd8699167c55f9d01f95d3e2</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → additional\\_extension\\_delta",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 8/8 CRC PASS; 종족/퀘스트/호환성; Pet Cemetery 부모 미확보. 제품 미채택"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "Bristle and Bone 본편",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/19amRHbF3ytDtdbQbVBP01tHWx6B5r0OB/view"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "f1371a0f316511e6832055174bd9894458df8cbf39ba6ca18581203da91cc21c"
+   ],
+   "columns": {
+    "검색 주제": "Bristle and Bone 본편",
+    "재사용할 분석 결과·내부 조회 지점": "사망 후 개체 전환·Mode/체력 반응·Actor DOT 종료·고유 Loot limit1·공용 FX",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/19amRHbF3ytDtdbQbVBP01tHWx6B5r0OB/view); 452032 B; <code>f1371a0f316511e6832055174bd9894458df8cbf39ba6ca18581203da91cc21c</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → additional\\_bristle\\_and\\_bone\\_candidate",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 16/16 CRC PASS; RESEARCH\\_ONLY; B&B 유래 자산 직접 사용/배포/후원 상품 제외. 제품 미채택"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "추가 표본 10종",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/1rSV3i-MLYPdWaaqMjk1HRHQ79GExIZAO/view?usp=drivesdk"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "734a149a55241a404eaeb0d91dbdffd83b96d142444ae66668a862bc7474aa1e"
+   ],
+   "columns": {
+    "검색 주제": "추가 표본 10종",
+    "재사용할 분석 결과·내부 조회 지점": "Curio→named Mash20, 광량 조건64, Hedgeknight HP/Mode·skin-relative14, Kraken summon28, B&B–HBM 혼합30·FX6",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/1rSV3i-MLYPdWaaqMjk1HRHQ79GExIZAO/view?usp=drivesdk); 579722 B; <code>734a149a55241a404eaeb0d91dbdffd83b96d142444ae66668a862bc7474aa1e</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → additional\\_ten\\_mod\\_research / jelloskeleton\\_related\\_technique\\_triage",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 17/17 CRC PASS; 전투/골동품/영웅/리소스; r20 Tooltip59 근거는 기존 ZIP 및 색인 locator; B&B 유래 제한 유지. 제품 미채택"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "B&B–DD2 Warrens Patch",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/1_ohVkgAtnU5vjt6kAp_t4IU8dw7wb3rY/view"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "8afce0385c0b358d5c1565adcc9d0bc115f9a3288b4d5c3bd1740fe86a471b32"
+   ],
+   "columns": {
+    "검색 주제": "B&B–DD2 Warrens Patch",
+    "재사용할 분석 결과·내부 조회 지점": "DD2 재제공133/133 동일; 혼合153/158, FX9 경로/3 payload; HBM 패치 동일 기법 재사용",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/1_ohVkgAtnU5vjt6kAp_t4IU8dw7wb3rY/view); 12549 B; <code>8afce0385c0b358d5c1565adcc9d0bc115f9a3288b4d5c3bd1740fe86a471b32</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → additional\\_bnb\\_dd2\\_patch",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 7/7 CRC PASS; 기존 FX 연결 추가 근거; B&B 유래 RESEARCH\\_ONLY. 제품 미채택"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "Codex 독립 기술 검증",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/11QxTiWwN_QXAt6ZxUfdyUfcumon3bJHi/view"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "1ab39ea1a8b7915badb3236df46638b939d2ca3fa9f46196eccb53dd0d7aeb6c"
+   ],
+   "columns": {
+    "검색 주제": "Codex 독립 기술 검증",
+    "재사용할 분석 결과·내부 조회 지점": "LLE literal 근거 복원·DM21/29880 offset·XML10 원인/메모리 시험·BM06 host PNG·GR777 중776 일치",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/11QxTiWwN_QXAt6ZxUfdyUfcumon3bJHi/view); 976692 B; <code>1ab39ea1a8b7915badb3236df46638b939d2ca3fa9f46196eccb53dd0d7aeb6c</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → independent\\_codex\\_verification\\_delta",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 58/58 CRC PASS; GPT 과거 재다운로드 Manifest58/58 확인; DM 값/좌표 및 실제 게임 미검증, 격리 차단. 제품 미채택"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "JelloSkeleton 연관 12종 — 5대 기법",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/1rsXvFuRyuaD54FpLuFCnTdoWEfaGDzf2/view"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [
+    "4f1d7f397dee1c7f259b2465c7e49a5cfca205003898e1f2c45e951d6d26b501"
+   ],
+   "columns": {
+    "검색 주제": "JelloSkeleton 연관 12종 — 5대 기법",
+    "재사용할 분석 결과·내부 조회 지점": "Tooltip397/키376, Mode 카운터, 수동 대상 선택, 직업 연계6 ID, 로밍 동일 ID 대체 조우; Backfire/extra loot/LoF",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/1rsXvFuRyuaD54FpLuFCnTdoWEfaGDzf2/view); 1834659 B; <code>4f1d7f397dee1c7f259b2465c7e49a5cfca205003898e1f2c45e951d6d26b501</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → jelloskeleton\\_five\\_techniques",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 16/16 CRC PASS; 영웅/전투/Save/호환성; B&B 유래 RESEARCH\\_ONLY·제거 모드 private; 실제 안전 제거 미검증. 제품 미채택"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "구역 건물·영지 확장 10종",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/1nQ2A87kCCX_NMHimzfDVXOKtAfazrKfA/view"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    },
+    {
+     "text": "교차 호환성 연구",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f42758ae5ac5b6503a47940d2c82c525f3e8b46e/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "2756ead72933062d3a56b899718f3e448541694f93b89e915bbbe5b4aa6a36bf"
+   ],
+   "columns": {
+    "검색 주제": "구역 건물·영지 확장 10종",
+    "재사용할 분석 결과·내부 조회 지점": "건물97/고유85·효과191/11종; hero tag, 소모품 Effect 교체, 광량/경제/허기, 설계도/역마차/포로",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/1nQ2A87kCCX_NMHimzfDVXOKtAfazrKfA/view); 139960 B; <code>2756ead72933062d3a56b899718f3e448541694f93b89e915bbbe5b4aa6a36bf</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → additional\\_district\\_estate\\_expansion",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 18/18 CRC PASS; Hamlet/District/ECO/영웅/퀘스트; 건설 및 Save 상태·실효 로드 미검증. 제품 미채택 / [교차 호환성 연구](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f42758ae5ac5b6503a47940d2c82c525f3e8b46e/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md): 기존 ZIP18/18 직접 readback, 10종 내부45쌍 데이터104(96 동일/8 상이), 주요11종과110쌍 86 상이 경로, 건물97/85·비용361·효과191, Buff 중복28(상이9)/참조18, HED-Hero 비용/은행·극장 provider, GR 역마차/포로 대조, 정적14/14. 소모품·설계도·영입의 owner 상세 projection 한계 유지. 기존24표본 매트릭스와 별도 분모; 실제 로드/게임/Save 미검증, 제품 NONE."
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "Marvin Seo 공용 모듈 6종",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/1CwGWI1yrAYdPecadP-gvTlc_fJoFUb-U/view?usp=drivesdk"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    },
+    {
+     "text": "공용 모듈 교차 연구",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9d7d2de002a5ec499d3809117293e6fabbf12e6e/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "4dbc55b92e47ca2047cf5a6c11e7acfe552def80ffd8e1a9507e30b527743fd3"
+   ],
+   "columns": {
+    "검색 주제": "Marvin Seo 공용 모듈 6종",
+    "재사용할 분석 결과·내부 조회 지점": "Shared 기존 직업 공격286→442·town8→18, Act-out/DLC, Banshee 단계 제어, Lamia/건물 태그",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/1CwGWI1yrAYdPecadP-gvTlc_fJoFUb-U/view?usp=drivesdk); 305152 B; <code>4dbc55b92e47ca2047cf5a6c11e7acfe552def80ffd8e1a9507e30b527743fd3</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → additional\\_marvin\\_seo\\_modular",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 14/14 CRC PASS; 영웅/성향/공용 제공자/호환성; 미관측797은 오류 확정 아님. 제품 미채택 / [공용 모듈 교차 연구](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9d7d2de002a5ec499d3809117293e6fabbf12e6e/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md): ZIP14+16/16 직접 검증(합30/30), 908 Act-out 중 nonempty848 전부 정적 후보(51 모듈/697 GR/100 역사 DLC), 빈60 별도. 기존286 유지+156, town8 유지+10, 주요11종 교차66쌍42경로(상이16), 영지10종60쌍 공통0, SWF12쌍22경로(상이15). Banshee 15 info의 선언 개수 동일/내용 미확정. 별도 분모, 실제 제공자·로드·게임 미검증, 연구 전용."
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "SWF V0.4 및 KCC 패치",
+   "links": [
+    {
+     "text": "기존 연구 ZIP",
+     "url": "https://drive.google.com/file/d/1VRFROqHpIMbUWPYWpj3RPnlNsHOytDpi/view"
+    },
+    {
+     "text": "BM r26",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    },
+    {
+     "text": "전역 규칙·복합 퀘스트·KCC 교차 연구",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0aaad097f4a560197167f1f810d1fe611f65da95/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "42b3a731045048b91dfd71200c9e939d57230d976d58c236a1e1bf66e59a2e9f"
+   ],
+   "columns": {
+    "검색 주제": "SWF V0.4 및 KCC 패치",
+    "재사용할 분석 결과·내부 조회 지점": "복합 목표13·지도196/생성792, 공통 기절/DOT 규칙·starting\\_save4, KCC Siren remap2·auto-open1",
+    "실제 저장 위치·크기·SHA256": "[기존 연구 ZIP](https://drive.google.com/file/d/1VRFROqHpIMbUWPYWpj3RPnlNsHOytDpi/view); 238091 B; <code>42b3a731045048b91dfd71200c9e939d57230d976d58c236a1e1bf66e59a2e9f</code>",
+    "원문/고정 Revision": "[BM r26](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) → additional\\_swf\\_kcc",
+    "공동 소비 및 검증 한계": "DA 이번 metadata 일치, owner Manifest 16/16 CRC PASS; 퀘스트/지도/Save/공통 규칙; KCC 역사 투영 비교 한정; 비교 불가53(CSV/색인 우선, README52 오기). 제품 미채택 / [전역 규칙·복합 퀘스트·KCC 교차 연구](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0aaad097f4a560197167f1f810d1fe611f65da95/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md): 파생ZIP16/16 직접 readback, 11개 주요 모드와22쌍507경로(상이484), GR 기절/고통/치유/퇴각 비교, 80 goal refs/40쌍 및 case mismatch1(생성 후보12), KCC 역사 root56/56·기존 생략 Boolean53/53 canonical SHA 일치·실제 delta3. 중요: 09\\_Map\\_Profiles.csv 196행 전부 동일(고유1), 792 지도 연결 재현 불가, 기존 owner 수치는 보고 범위로 유지하고 정확 projection 요청. 원본 SWF 결함으로 판정 금지. 실제 Siren 목표 제공자·로드·게임/Save 미검증, 제품 NONE."
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "개별 모드 규격 연결 보완",
+   "links": [
+    {
+     "text": "BM09-2 linkage",
+     "url": "https://drive.google.com/file/d/1b_sJV7m6NsZ_Tmdtjsc5jpjU0ck6WNvT/view"
+    },
+    {
+     "text": "BM 연구 정본",
+     "url": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c"
+    }
+   ],
+   "sha256": [
+    "8710573261a059c0f2b92445b906088920e5b42019a839e3c96b50bb7da6e285"
+   ],
+   "columns": {
+    "검색 주제": "개별 모드 규격 연결 보완",
+    "재사용할 분석 결과·내부 조회 지점": "BM09-2 GR/MOD-SPEC/Ode 연결, 6 manifest. 기존 BM 원문에 연결된 증거",
+    "실제 저장 위치·크기·SHA256": "[BM09-2 linkage](https://drive.google.com/file/d/1b_sJV7m6NsZ_Tmdtjsc5jpjU0ck6WNvT/view); 20206 B; <code>8710573261a059c0f2b92445b906088920e5b42019a839e3c96b50bb7da6e285</code>",
+    "원문/고정 Revision": "[BM 연구 정본](https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c) Hive Mind 연결 보완 절",
+    "공동 소비 및 검증 한계": "기법/필드 근거, 값·의미·실효 미검증"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "개별 모드 품질 보완",
+   "links": [
+    {
+     "text": "BM quality followup",
+     "url": "https://drive.google.com/file/d/17WDW2GTdHSsPy91CEBE8t_grdqy5A3uf/view"
+    },
+    {
+     "text": "BM 연구 정본",
+     "url": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c"
+    }
+   ],
+   "sha256": [
+    "cd76716dcabdaa898d98b9dbf5a3c22e423cd02aa5d47c455dedacd8bfb49ea1"
+   ],
+   "columns": {
+    "검색 주제": "개별 모드 품질 보완",
+    "재사용할 분석 결과·내부 조회 지점": "BM 연구 연계 및 추가 field/literal 근거, manifest14/14 기록",
+    "실제 저장 위치·크기·SHA256": "[BM quality followup](https://drive.google.com/file/d/17WDW2GTdHSsPy91CEBE8t_grdqy5A3uf/view); 126941 B; <code>cd76716dcabdaa898d98b9dbf5a3c22e423cd02aa5d47c455dedacd8bfb49ea1</code>",
+    "원문/고정 Revision": "[BM 연구 정본](https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c) 연구 연결·품질 보완 절",
+    "공동 소비 및 검증 한계": "기존 BM field 증거 overlay, 새로운 전체 분석 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "모드 변경/경로·DLL 후보",
+   "links": [
+    {
+     "text": "호환성 r1",
+     "url": "https://drive.google.com/file/d/1B0wCN947ZPcHxSQvE9ypUH9ksdSAwDHm/view"
+    },
+    {
+     "text": "호환성 r1\\~8·LOC 응답 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "620d919b5940a403c51cbcaefae2142fdbec1ee592a0b22b8c929aa26663dbf1"
+   ],
+   "columns": {
+    "검색 주제": "모드 변경/경로·DLL 후보",
+    "재사용할 분석 결과·내부 조회 지점": "r1 7표본/21쌍, 705 pair rows(고유563), 양쪽205/동일220/한쪽44/Base 부족179/package57; Binary Evidence6행. 경로 중복≠실효 충돌",
+    "실제 저장 위치·크기·SHA256": "[호환성 r1](https://drive.google.com/file/d/1B0wCN947ZPcHxSQvE9ypUH9ksdSAwDHm/view); 60070 B; <code>620d919b5940a403c51cbcaefae2142fdbec1ee592a0b22b8c929aa26663dbf1</code>",
+    "원문/고정 Revision": "[호환성 r1\\~8·LOC 응답 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) r1 절",
+    "공동 소비 및 검증 한계": "MA/AMM/THM, G14 엔진/정적 범위 유지"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "퀘스트 생성·이벤트 병합",
+   "links": [
+    {
+     "text": "호환성 r2",
+     "url": "https://drive.google.com/file/d/1b6oyu2EwfyrIWzIYtnpsjvxd9lpmdhTu/view"
+    },
+    {
+     "text": "호환성 r1\\~8·LOC 응답 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "3a49bf5d9d0a9187bd2c408bf760a5b1d38b4cf4d32cb24921c57ad335346dca"
+   ],
+   "columns": {
+    "검색 주제": "퀘스트 생성·이벤트 병합",
+    "재사용할 분석 결과·내부 조회 지점": "r2 Base/BM02/05/06 array 및 BM08 비교, 경쟁 4 selector, Base absent4/new27. 21/21 연구 사례. 배열 전체 경쟁 POLICY\\_REQUIRED; 누락=삭제 아님",
+    "실제 저장 위치·크기·SHA256": "[호환성 r2](https://drive.google.com/file/d/1b6oyu2EwfyrIWzIYtnpsjvxd9lpmdhTu/view); 12701 B; <code>3a49bf5d9d0a9187bd2c408bf760a5b1d38b4cf4d32cb24921c57ad335346dca</code>",
+    "원문/고정 Revision": "[호환성 r1\\~8·LOC 응답 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) r2 절",
+    "공동 소비 및 검증 한계": "GR10/11 원본·BM 모드 field 재사용; MA/AMM/DRE/THM 후보. BM01/BM08 baseline 미해결"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "지역·진행·퀘스트 연쇄",
+   "links": [
+    {
+     "text": "호환성 r3",
+     "url": "https://drive.google.com/file/d/1778tv7LwlcW_vi8lKz5R2O7j2foa10T4/view"
+    },
+    {
+     "text": "호환성 r1\\~8·LOC 응답 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "21d50a12fb44ad1575a65f6ee2b15b364acf72a88efa45d41bd2c6382d999142"
+   ],
+   "columns": {
+    "검색 주제": "지역·진행·퀘스트 연쇄",
+    "재사용할 분석 결과·내부 조회 지점": "r3 plot36/prerequisite18/type424/event guarantee19/reward97; relation391(254 local/14 multiple/99 cross/23 historical/1 unresolved). 22 연구 시험; Ship/Mine/Mountain/Farm 사례",
+    "실제 저장 위치·크기·SHA256": "[호환성 r3](https://drive.google.com/file/d/1778tv7LwlcW_vi8lKz5R2O7j2foa10T4/view); 51665 B; <code>21d50a12fb44ad1575a65f6ee2b15b364acf72a88efa45d41bd2c6382d999142</code>",
+    "원문/고정 Revision": "[호환성 r1\\~8·LOC 응답 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) r3 절",
+    "공동 소비 및 검증 한계": "GR09\\~11/BM02/07/08/10 관계, DRE/THM/DUN/SYS; 실제 gate/발동 미확인"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "밸런스·게임 시스템",
+   "links": [
+    {
+     "text": "호환성 r4",
+     "url": "https://drive.google.com/file/d/1p_zuPkMTkHQNfG5KIOXAqzMrDDLJN9U7/view"
+    },
+    {
+     "text": "호환성 r1\\~8·LOC 응답 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "22225566699385b7eea4ababd3871310a6ed0079305dce974457236859ccc9db"
+   ],
+   "columns": {
+    "검색 주제": "밸런스·게임 시스템",
+    "재사용할 분석 결과·내부 조회 지점": "r4 23 수치 슬롯/13 changed/10 unchanged, 난이도38 scalar, 수량/보정24 scalar. 26 연구 시험. 기존 BM05 수치 및 GR mode 비교 재사용",
+    "실제 저장 위치·크기·SHA256": "[호환성 r4](https://drive.google.com/file/d/1p_zuPkMTkHQNfG5KIOXAqzMrDDLJN9U7/view); 11877 B; <code>22225566699385b7eea4ababd3871310a6ed0079305dce974457236859ccc9db</code>",
+    "원문/고정 Revision": "[호환성 r1\\~8·LOC 응답 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) r4 절",
+    "공동 소비 및 검증 한계": "BA/CS/MA/SYS/ECO; unit·array 의미·mode 미검증. 자동 평균/누적 금지"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "모드 번역·테마·영상/오디오",
+   "links": [
+    {
+     "text": "호환성 r5",
+     "url": "https://drive.google.com/file/d/1kcvmdqrMwfxs09zktKIEIIHCih8VMoMj/view"
+    },
+    {
+     "text": "호환성 r1\\~8·LOC 응답 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "c964cc774a0bf73973d924d0294501eb8b92f7cfaf01382e6b535a3d21b8c1b8"
+   ],
+   "columns": {
+    "검색 주제": "모드 번역·테마·영상/오디오",
+    "재사용할 분석 결과·내부 조회 지점": "r5 617 key 교집합(517 상이), 3640 token 차이(역사148 별도), journal/media/GUID/slot 근거; 25 연구 시험. BM03 journal\\_page\\_localization\\_candidates.jsonl, BM12 06\\_Profile\\_Video\\_Mapping.csv는 해당 BM 원문에서 재사용",
+    "실제 저장 위치·크기·SHA256": "[호환성 r5](https://drive.google.com/file/d/1kcvmdqrMwfxs09zktKIEIIHCih8VMoMj/view); 1195279 B; <code>c964cc774a0bf73973d924d0294501eb8b92f7cfaf01382e6b535a3d21b8c1b8</code>",
+    "원문/고정 Revision": "[호환성 r1\\~8·LOC 응답 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) r5 절",
+    "공동 소비 및 검증 한계": "LOC/THM/STY/CM; 원문/권리/실효/서사 품질 불명. BM12≠SFM"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "공통 통합 guard",
+   "links": [
+    {
+     "text": "호환성 r6",
+     "url": "https://drive.google.com/file/d/16OGGnhxqlsLk0Y8Qsau3mlWplMqkTbqb/view"
+    },
+    {
+     "text": "호환성 r1\\~8·LOC 응답 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "719868f8aebf4652d23b9e46d7379042147e8d5c051ec0124629d2deac3b2c8f"
+   ],
+   "columns": {
+    "검색 주제": "공통 통합 guard",
+    "재사용할 분석 결과·내부 조회 지점": "r6 r1\\~5 5 archive/54 manifest 과거 재검증, 기존73+spot4, 신규38, 제한5. 연구 guard/검수 및 probe",
+    "실제 저장 위치·크기·SHA256": "[호환성 r6](https://drive.google.com/file/d/16OGGnhxqlsLk0Y8Qsau3mlWplMqkTbqb/view); 9563 B; <code>719868f8aebf4652d23b9e46d7379042147e8d5c051ec0124629d2deac3b2c8f</code>",
+    "원문/고정 Revision": "[호환성 r1\\~8·LOC 응답 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) r6 절",
+    "공동 소비 및 검증 한계": "Validation/MA/AMM 후보; 기존 연구 알고리즘 재사용, 제품 guard 채택 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "패치 후보·변경 복원",
+   "links": [
+    {
+     "text": "호환성 r7",
+     "url": "https://drive.google.com/file/d/1X78gSU9W8Djika0dEPGu-rdjZjQfiL66/view"
+    },
+    {
+     "text": "호환성 r1\\~8·LOC 응답 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "29b8141044a06ee486c75426fbe729cea52c86ad39d3fd51a9a7fa23c3aba9b6"
+   ],
+   "columns": {
+    "검색 주제": "패치 후보·변경 복원",
+    "재사용할 분석 결과·내부 조회 지점": "r7 ADD/REPLACE/FIELD 합성 JSON, before/after hash와 reverse; 51/51 중 실제 근거8 차단. 배열/REMOVE/원문 보존 serializer 미지원",
+    "실제 저장 위치·크기·SHA256": "[호환성 r7](https://drive.google.com/file/d/1X78gSU9W8Djika0dEPGu-rdjZjQfiL66/view); 15125 B; <code>29b8141044a06ee486c75426fbe729cea52c86ad39d3fd51a9a7fa23c3aba9b6</code>",
+    "원문/고정 Revision": "[호환성 r1\\~8·LOC 응답 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) r7 절",
+    "공동 소비 및 검증 한계": "기존 I08/A14/Creator 비교, 실제 파일 출력·제품 채택 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "게임 검증 준비",
+   "links": [
+    {
+     "text": "호환성 r8",
+     "url": "https://drive.google.com/file/d/1SYvUcA4DqOmPQ8uS3XM31eQfToZsstGr/view"
+    },
+    {
+     "text": "호환성 r1\\~8·LOC 응답 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "9f033468e8428d8f53b5acc1a35ab92b3c015ad246859a1d23c16fa9acc4abd3"
+   ],
+   "columns": {
+    "검색 주제": "게임 검증 준비",
+    "재사용할 분석 결과·내부 조회 지점": "r8 7 profile/20 scenario CSV, 47 합성 시험, 20 NOT\\_RUN/BLOCKED, 실행/쓰기/출력 false",
+    "실제 저장 위치·크기·SHA256": "[호환성 r8](https://drive.google.com/file/d/1SYvUcA4DqOmPQ8uS3XM31eQfToZsstGr/view); 12028 B; <code>9f033468e8428d8f53b5acc1a35ab92b3c015ad246859a1d23c16fa9acc4abd3</code>",
+    "원문/고정 Revision": "[호환성 r1\\~8·LOC 응답 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) r8 절",
+    "공동 소비 및 검증 한계": "기존 A01/A04/A05/A06/G14/RIGHTS에 연결, 승인·실행 대체 금지"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "확대 파일 경로·해결 유형 매트릭스",
+   "links": [
+    {
+     "text": "기존 확대 ZIP",
+     "url": "https://drive.google.com/file/d/1Ob5354JiHN0XkxO7duqcATac8eNQKHi6/view"
+    },
+    {
+     "text": "고정 매트릭스",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/23bd2b54ea8d631e6a30ac6ba1a0addc228a07c2/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "455f729f31602c0f10f1a016a6897fb0e6603e0aeadf1325dd25e8a18c52d195"
+   ],
+   "columns": {
+    "검색 주제": "확대 파일 경로·해결 유형 매트릭스",
+    "재사용할 분석 결과·내부 조회 지점": "24표본/276쌍/22,255 inventory/1,919 pair-path; package805·diagnostic76 제외 데이터1,038(동일405/상이633); r1 705/705 재현. 01\\_Input\\_Manifest, 02\\_Pair\\_Summary, 03\\_Path\\_Overlap\\_Candidates, 04\\_Resolution\\_Cases(14유형)",
+    "실제 저장 위치·크기·SHA256": "[기존 확대 ZIP](https://drive.google.com/file/d/1Ob5354JiHN0XkxO7duqcATac8eNQKHi6/view); 108165 B; <code>455f729f31602c0f10f1a016a6897fb0e6603e0aeadf1325dd25e8a18c52d195</code>",
+    "원문/고정 Revision": "[고정 매트릭스](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/23bd2b54ea8d631e6a30ac6ba1a0addc228a07c2/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md)",
+    "공동 소비 및 검증 한계": "MA/AMM/THM/Validation. 기존 결과 manifest5/5 및 이번 Drive metadata 크기/SHA/parent 일치; 동일 경로≠실효 충돌. Arduous2·BM04/SFM·비공개 Frostbite 등 제외."
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "타입별 ID·참조·의존성 매트릭스",
+   "links": [
+    {
+     "text": "기존 타입별 ZIP",
+     "url": "https://drive.google.com/file/d/1jtIHJ-V_2koRNn2Lgomqrtw9vzhfq9wR/view"
+    },
+    {
+     "text": "정의·방향 비교 고정 근거",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1b4def68d7f89ccd503017cad991aeeaa81dd10e/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "c29de05e21f6c721a8536d53ca76888cd791b236d59c52067ab69d7a7238bafd"
+   ],
+   "columns": {
+    "검색 주제": "타입별 ID·참조·의존성 매트릭스",
+    "재사용할 분석 결과·내부 조회 지점": "같은 24표본, 정의·제공자 후보7,783, pair-key269(다른 경로8), 참조202,938/6,252 그룹, 방향552(선택 조사322/미조사230). 경로 없는27쌍도 참조 후보. ZIP 내 definition/ID pair/directional/07\\_Reference\\_Path\\_Counts 및 coverage 조회",
+    "실제 저장 위치·크기·SHA256": "[기존 타입별 ZIP](https://drive.google.com/file/d/1jtIHJ-V_2koRNn2Lgomqrtw9vzhfq9wR/view); 619107 B; <code>c29de05e21f6c721a8536d53ca76888cd791b236d59c52067ab69d7a7238bafd</code>",
+    "원문/고정 Revision": "[정의·방향 비교 고정 근거](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1b4def68d7f89ccd503017cad991aeeaa81dd10e/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md)",
+    "공동 소비 및 검증 한계": "DRE/MA/AMM/Data/GR. 기존 manifest8/8, 이번 metadata 일치. 선택 색인/namespace별 범위 상이, 활성 provider/필수 의존성 미확정. B&B RESEARCH\\_ONLY."
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "미확인 참조 재분류·원본 사전 연결",
+   "links": [
+    {
+     "text": "기존 재분류 ZIP",
+     "url": "https://drive.google.com/file/d/1dmDf2NhbOCWM0WWbUsTaw4BsWjl1JeRt/view"
+    },
+    {
+     "text": "첫 재분류",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/329913eb499c96ecb834413b465e497d7eef69b7/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    },
+    {
+     "text": "현행 후속80",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0e2e3e2b1dc7bd07d23621a0b94e09208694b52d/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "8995d2bc7d79415bd31328f8a1a025ec0b58bf3c4556a7bc121990d2b6a8bb16"
+   ],
+   "columns": {
+    "검색 주제": "미확인 참조 재분류·원본 사전 연결",
+    "재사용할 분석 결과·내부 조회 지점": "이전 NO\\_MATCH 1,129 그룹/2,579회; 첫 재분류2,309(89.53%); 후속80 추가하여 현행2,389/2,579(92.63%). 남은 item 유형21+미확인169(Effect22/Buff71/monster65/기벽7/던전3/이벤트1), 특수 구문11은 169에 포함. 첫 ZIP의 summary/group delta/README를 읽고 후속 원문 변경분 적용",
+    "실제 저장 위치·크기·SHA256": "[기존 재분류 ZIP](https://drive.google.com/file/d/1dmDf2NhbOCWM0WWbUsTaw4BsWjl1JeRt/view); 82478 B; <code>8995d2bc7d79415bd31328f8a1a025ec0b58bf3c4556a7bc121990d2b6a8bb16</code>",
+    "원문/고정 Revision": "[첫 재분류](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/329913eb499c96ecb834413b465e497d7eef69b7/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) / [현행 후속80](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0e2e3e2b1dc7bd07d23621a0b94e09208694b52d/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md)",
+    "공동 소비 및 검증 한계": "GR/Data/Validation/DRE/AMM. 기존 manifest3/3, 이번 metadata 일치; ZIP은 첫 판, 후속80은 GitHub에만 존재. 실제 누락/등록 확정 아님."
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "실제 동일 ID 내용·제공자 판별",
+   "links": [
+    {
+     "text": "레코드 비교·제공자 근거",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1af68e8d47c170db5ace142dfba11db56c2e7413/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [],
+   "columns": {
+    "검색 주제": "실제 동일 ID 내용·제공자 판별",
+    "재사용할 분석 결과·내부 조회 지점": "서로 다른 경로8건 중 동일5/상이1/부분2, mask\\_playtest\\_buff\\_2 기능 차이5필드, Tinnitus disease/Buff 동일이나 act-out→Effect 연쇄, fishman 진화/제거, HBM–KCC 선택 제공자 가정. 나머지261 비교 미심층",
+    "실제 저장 위치·크기·SHA256": "기존 타입별 ZIP 및 BM02/03 Full 등 해당 원문 보존본 재사용(별도 ZIP 없음)",
+    "원문/고정 Revision": "[레코드 비교·제공자 근거](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1af68e8d47c170db5ace142dfba11db56c2e7413/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md)",
+    "공동 소비 및 검증 한계": "AMM-003\\~009/DRE/GR. record hash7/7 및 가정 기반14/14, 실제 우선권 UNKNOWN. 동일 payload≠동일 등록·의존성."
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "기능 보존·호환 패치 사례",
+   "links": [
+    {
+     "text": "퀘스트/지역",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/c9b184500d0c77b7d5184b74f84aba6338020d99/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    },
+    {
+     "text": "전투 의존성",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/415297b8a43c4b2d709ffa583d13a845b45d7214/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    },
+    {
+     "text": "소환/상태 보존",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9bf24ba715e98685a9b8db66ec61de34063529b5/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    },
+    {
+     "text": "HBM-KCC",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/36b5a68b409dcb15b679f33f9f5291295445c504/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    },
+    {
+     "text": "Spider/MoreQuests",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/ec771d51e18d5481165f75376700a26e65d66f06/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [],
+   "columns": {
+    "검색 주제": "기능 보존·호환 패치 사례",
+    "재사용할 분석 결과·내부 조회 지점": "Nightmare/SI/NP 난이도·quest·wave·음악; NP 추가942 편성 기존 C→N 완전 대응0, 3변형 제공자 미확인; 6표본 소환/상태/보상 비교81선언(loot true31/false50); HBM-KCC 혼합1901/2047, Spider 종족 양방향, MoreQuests+Music 공통 부모50개 비경쟁 leaf 추가 후보",
+    "실제 저장 위치·크기·SHA256": "위 BM 개별 Delta ZIP 및 r2/r3/r6/r7/r8, GR 원문 재사용; 별도 중복 파일 없음",
+    "원문/고정 Revision": "[퀘스트/지역](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/c9b184500d0c77b7d5184b74f84aba6338020d99/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) · [전투 의존성](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/415297b8a43c4b2d709ffa583d13a845b45d7214/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) · [소환/상태 보존](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9bf24ba715e98685a9b8db66ec61de34063529b5/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) · [HBM-KCC](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/36b5a68b409dcb15b679f33f9f5291295445c504/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) · [Spider/MoreQuests](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/ec771d51e18d5481165f75376700a26e65d66f06/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md)",
+    "공동 소비 및 검증 한계": "THM/DUN/SYS/CS/BA/AMM/DRE/Creator. 연구 정적·합성 범위만. 상태 초기화·순서·반복·생략·조건·보상 유지, 일괄 배율/ID 변경 금지. r7 신규 leaf 삽입 미지원; 실제 패치 없음."
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "경제·성장·Loot 복합 조건 보존",
+   "links": [
+    {
+     "text": "r24 구역 연구 ZIP",
+     "url": "https://drive.google.com/file/d/1nQ2A87kCCX_NMHimzfDVXOKtAfazrKfA/view"
+    },
+    {
+     "text": "경제/성장",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/17e1b9199aa1234a85eba148efe087b84eeaf926/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    },
+    {
+     "text": "데이터 호환성 현행 누적 근거",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/15a6714dc8791ef12dc8cbc62dccedee5bff6d61/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [],
+   "columns": {
+    "검색 주제": "경제·성장·Loot 복합 조건 보존",
+    "재사용할 분석 결과·내부 조회 지점": "PBD 가격/stack/실패 손실/성장 연계, Arduous 초기 r14 비교만. GR+11모드 Loot295/1,033 entry/176 ID; cross-ID362, 관측3필드 동일0, cc\\_invite infestation 추가 조건, 중첩93(38/50/5 J), zero188/zero-sum2, Courtyard 역사29 중26 동일/3 상이. r24 건물·영지/Blueprint 연결",
+    "실제 저장 위치·크기·SHA256": "r4/GR-09\\_10\\_11/BM 기존 자료와 [r24 구역 연구 ZIP](https://drive.google.com/file/d/1nQ2A87kCCX_NMHimzfDVXOKtAfazrKfA/view) 재사용; 별도 ZIP 없음",
+    "원문/고정 Revision": "[경제/성장](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/17e1b9199aa1234a85eba148efe087b84eeaf926/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) · [데이터 호환성 현행 누적 근거](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/15a6714dc8791ef12dc8cbc62dccedee5bff6d61/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md)",
+    "공동 소비 및 검증 한계": "ECO/SYS/BA/THM/AMM/DRE/GR. record102/102·역사185/185·합성13/13 기록, 확률/실효 selector/로더 미검증. r24 Blueprint 상세 payload 미확보, Arduous Codex 증거 대기."
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "Arduous\\_Stage1\\_Stage2\\_Drive\\_Readback\\_20261212.json",
+   "links": [
+    {
+     "text": "Arduous\\_Stage1\\_Stage2\\_Drive\\_Readback\\_20261212.json",
+     "url": "https://drive.google.com/file/d/1jFTsJMxVfFE37qJLViKuAy9EFHtfBLaA/view"
+    }
+   ],
+   "sha256": [
+    "a543f31b1913dc65f1c230570d138ef151a2c388c0db5bbcd1a6df8125d50fc0"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[Arduous\\_Stage1\\_Stage2\\_Drive\\_Readback\\_20261212.json](https://drive.google.com/file/d/1jFTsJMxVfFE37qJLViKuAy9EFHtfBLaA/view)",
+    "크기·SHA256": "1322 B; <code>a543f31b1913dc65f1c230570d138ef151a2c388c0db5bbcd1a6df8125d50fc0</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "Codex\\_Arduous\\_Handoff\\_Addendum.md",
+   "links": [
+    {
+     "text": "Codex\\_Arduous\\_Handoff\\_Addendum.md",
+     "url": "https://drive.google.com/file/d/1j0J_TfkZub1BC0CovcWO8-EFhMlGhSrB/view"
+    }
+   ],
+   "sha256": [
+    "5d0efc7edb9e2c9d786f393a39c512aa4773b8c27b6f5b5bc6b724b8b297b812"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[Codex\\_Arduous\\_Handoff\\_Addendum.md](https://drive.google.com/file/d/1j0J_TfkZub1BC0CovcWO8-EFhMlGhSrB/view)",
+    "크기·SHA256": "1471 B; <code>5d0efc7edb9e2c9d786f393a39c512aa4773b8c27b6f5b5bc6b724b8b297b812</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM12\\_Subtitle\\_OGV\\_Verified\\_Supplement\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM12\\_Subtitle\\_OGV\\_Verified\\_Supplement\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/1_AWVsCDM1BDxtr5D7yZs4bb_HoC5LnOf/view"
+    }
+   ],
+   "sha256": [
+    "f0548aea19957964aa05f6efe354ddec41917f0efaf82e829dbc121e2dc7552c"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM12\\_Subtitle\\_OGV\\_Verified\\_Supplement\\_20261211.zip](https://drive.google.com/file/d/1_AWVsCDM1BDxtr5D7yZs4bb_HoC5LnOf/view)",
+    "크기·SHA256": "5343 B; <code>f0548aea19957964aa05f6efe354ddec41917f0efaf82e829dbc121e2dc7552c</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM12\\_Subtitle\\_SFM\\_Comparison\\_Supplement\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM12\\_Subtitle\\_SFM\\_Comparison\\_Supplement\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/10vMGSzbbfrGjAXlKf8b9vKtT0764m7YH/view"
+    }
+   ],
+   "sha256": [
+    "03b117c702745b876f439e3a7b9f01ef46293ad7e01723c7bde6e846462265ec"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM12\\_Subtitle\\_SFM\\_Comparison\\_Supplement\\_20261211.zip](https://drive.google.com/file/d/10vMGSzbbfrGjAXlKf8b9vKtT0764m7YH/view)",
+    "크기·SHA256": "139677 B; <code>03b117c702745b876f439e3a7b9f01ef46293ad7e01723c7bde6e846462265ec</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM09\\_2\\_New\\_Shadow\\_GPT\\_Review\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM09\\_2\\_New\\_Shadow\\_GPT\\_Review\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/1Gtqkj0rxDAA2iuNB2tW1iuePF6KcHum6/view"
+    }
+   ],
+   "sha256": [
+    "d7c7776c61d31f5ec60ed59924ad6f90fc8cbad6d7323ad6da62fee9f3bb42f1"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM09\\_2\\_New\\_Shadow\\_GPT\\_Review\\_20261211.zip](https://drive.google.com/file/d/1Gtqkj0rxDAA2iuNB2tW1iuePF6KcHum6/view)",
+    "크기·SHA256": "47821 B; <code>d7c7776c61d31f5ec60ed59924ad6f90fc8cbad6d7323ad6da62fee9f3bb42f1</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM09\\_2\\_New\\_Shadow\\_Full\\_Analysis\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM09\\_2\\_New\\_Shadow\\_Full\\_Analysis\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/17uMb7gBL-W-MWTqYEXxOXESKIzmBsTCI/view"
+    }
+   ],
+   "sha256": [
+    "4bb4539eac4d8b1bb93f93531d8867da09469251582abf4897e0cd15769dfd54"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM09\\_2\\_New\\_Shadow\\_Full\\_Analysis\\_20261211.zip](https://drive.google.com/file/d/17uMb7gBL-W-MWTqYEXxOXESKIzmBsTCI/view)",
+    "크기·SHA256": "377503 B; <code>4bb4539eac4d8b1bb93f93531d8867da09469251582abf4897e0cd15769dfd54</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM12\\_Lore\\_Video\\_HD\\_Report\\_20261211.md",
+   "links": [
+    {
+     "text": "BM12\\_Lore\\_Video\\_HD\\_Report\\_20261211.md",
+     "url": "https://drive.google.com/file/d/1ie5uWs2s1_rwc9M6WlBZvIJMTkK2-1Wm/view"
+    }
+   ],
+   "sha256": [
+    "61fcf6a272a044e02efbf2cc6dfaf8b549f1c3ca5e2c55cc916b61eb805ce772"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM12\\_Lore\\_Video\\_HD\\_Report\\_20261211.md](https://drive.google.com/file/d/1ie5uWs2s1_rwc9M6WlBZvIJMTkK2-1Wm/view)",
+    "크기·SHA256": "5896 B; <code>61fcf6a272a044e02efbf2cc6dfaf8b549f1c3ca5e2c55cc916b61eb805ce772</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM12\\_Lore\\_Video\\_HD\\_GPT\\_Review\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM12\\_Lore\\_Video\\_HD\\_GPT\\_Review\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/19CAd7KBDlhHguG69Jn7M0l7Ga_2xhWXs/view"
+    }
+   ],
+   "sha256": [
+    "f54720f1a23b1efc67bc79d1e7d2fe53e6b8545b135d466745089ea958f73c00"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM12\\_Lore\\_Video\\_HD\\_GPT\\_Review\\_20261211.zip](https://drive.google.com/file/d/19CAd7KBDlhHguG69Jn7M0l7Ga_2xhWXs/view)",
+    "크기·SHA256": "20254 B; <code>f54720f1a23b1efc67bc79d1e7d2fe53e6b8545b135d466745089ea958f73c00</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM12\\_Lore\\_Video\\_HD\\_Full\\_Analysis\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM12\\_Lore\\_Video\\_HD\\_Full\\_Analysis\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/1tNJ0diCgG_RAFL9ZCafXz4YCo5FwQcIH/view"
+    }
+   ],
+   "sha256": [
+    "f02ed18f30265247347a6a4a4989ed3ec8f7e919d9ea4357e69969b3669a2b48"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM12\\_Lore\\_Video\\_HD\\_Full\\_Analysis\\_20261211.zip](https://drive.google.com/file/d/1tNJ0diCgG_RAFL9ZCafXz4YCo5FwQcIH/view)",
+    "크기·SHA256": "257395 B; <code>f02ed18f30265247347a6a4a4989ed3ec8f7e919d9ea4357e69969b3669a2b48</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM11\\_Courtyard\\_Plus\\_Report\\_20261211.md",
+   "links": [
+    {
+     "text": "BM11\\_Courtyard\\_Plus\\_Report\\_20261211.md",
+     "url": "https://drive.google.com/file/d/1Ci1J042iuxAzi0ilNq_3-r23SoVi9wKX/view"
+    }
+   ],
+   "sha256": [
+    "af99f5bdff8f02614d06c745c0991be3de8116234eb0b16140dd7215354ec5e3"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM11\\_Courtyard\\_Plus\\_Report\\_20261211.md](https://drive.google.com/file/d/1Ci1J042iuxAzi0ilNq_3-r23SoVi9wKX/view)",
+    "크기·SHA256": "5700 B; <code>af99f5bdff8f02614d06c745c0991be3de8116234eb0b16140dd7215354ec5e3</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM11\\_Courtyard\\_Plus\\_GPT\\_Review\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM11\\_Courtyard\\_Plus\\_GPT\\_Review\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/1LomwVvCcXHr_xsfTc-gNuqDqE24LG9My/view"
+    }
+   ],
+   "sha256": [
+    "5b0a073cca10fa8e0eb14ca84633980093a60de9fbed1db6c29253f7d4122cd6"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM11\\_Courtyard\\_Plus\\_GPT\\_Review\\_20261211.zip](https://drive.google.com/file/d/1LomwVvCcXHr_xsfTc-gNuqDqE24LG9My/view)",
+    "크기·SHA256": "82683 B; <code>5b0a073cca10fa8e0eb14ca84633980093a60de9fbed1db6c29253f7d4122cd6</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM11\\_Courtyard\\_Plus\\_Full\\_Analysis\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM11\\_Courtyard\\_Plus\\_Full\\_Analysis\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/1Wu-yqcNrNaAHdIHdMqsz5J-5QrgSJtwx/view"
+    }
+   ],
+   "sha256": [
+    "ba349dd6089780e57d1e470406fe3b7338d6a9879d9595152999f98aaecc9226"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM11\\_Courtyard\\_Plus\\_Full\\_Analysis\\_20261211.zip](https://drive.google.com/file/d/1Wu-yqcNrNaAHdIHdMqsz5J-5QrgSJtwx/view)",
+    "크기·SHA256": "5047228 B; <code>ba349dd6089780e57d1e470406fe3b7338d6a9879d9595152999f98aaecc9226</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM10\\_Farmstead\\_Plus\\_Report\\_20261211.md",
+   "links": [
+    {
+     "text": "BM10\\_Farmstead\\_Plus\\_Report\\_20261211.md",
+     "url": "https://drive.google.com/file/d/1XfBpXf3OVXnELbx-9HQ1tCQj71kpx7yW/view"
+    }
+   ],
+   "sha256": [
+    "cf902b964d3f731f08db32413fe81982579c177b15a89f9cd94dc331a54ab40d"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM10\\_Farmstead\\_Plus\\_Report\\_20261211.md](https://drive.google.com/file/d/1XfBpXf3OVXnELbx-9HQ1tCQj71kpx7yW/view)",
+    "크기·SHA256": "7666 B; <code>cf902b964d3f731f08db32413fe81982579c177b15a89f9cd94dc331a54ab40d</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM10\\_Farmstead\\_Plus\\_GPT\\_Review\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM10\\_Farmstead\\_Plus\\_GPT\\_Review\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/1pVfY0DgjygKgFghKV-5CKcOTkVXfPLUA/view"
+    }
+   ],
+   "sha256": [
+    "775c1c670f3b8575cb307729ba651aa6253b08da8c529745e0de44b657d973b6"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM10\\_Farmstead\\_Plus\\_GPT\\_Review\\_20261211.zip](https://drive.google.com/file/d/1pVfY0DgjygKgFghKV-5CKcOTkVXfPLUA/view)",
+    "크기·SHA256": "73942 B; <code>775c1c670f3b8575cb307729ba651aa6253b08da8c529745e0de44b657d973b6</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM10\\_Farmstead\\_Plus\\_Full\\_Analysis\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM10\\_Farmstead\\_Plus\\_Full\\_Analysis\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/1eOim3mhKHoJA2_TCVWMQth9zn-DJCym2/view"
+    }
+   ],
+   "sha256": [
+    "43aee641233acac262c602dfbf0ee8739aca8386c1c901165ed8946e31e08f0f"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM10\\_Farmstead\\_Plus\\_Full\\_Analysis\\_20261211.zip](https://drive.google.com/file/d/1eOim3mhKHoJA2_TCVWMQth9zn-DJCym2/view)",
+    "크기·SHA256": "544916 B; <code>43aee641233acac262c602dfbf0ee8739aca8386c1c901165ed8946e31e08f0f</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM09\\_Here\\_Be\\_Monsters\\_Full\\_Release\\_Report\\_20261211.md",
+   "links": [
+    {
+     "text": "BM09\\_Here\\_Be\\_Monsters\\_Full\\_Release\\_Report\\_20261211.md",
+     "url": "https://drive.google.com/file/d/1U1gpRaowyJvm6DhMA8UCx7WxgUXGdA6Y/view"
+    }
+   ],
+   "sha256": [
+    "9db4c88e1eced9e4f377e6444579f0426084abb12304369d7cba791df48679fb"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM09\\_Here\\_Be\\_Monsters\\_Full\\_Release\\_Report\\_20261211.md](https://drive.google.com/file/d/1U1gpRaowyJvm6DhMA8UCx7WxgUXGdA6Y/view)",
+    "크기·SHA256": "10508 B; <code>9db4c88e1eced9e4f377e6444579f0426084abb12304369d7cba791df48679fb</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM09\\_Here\\_Be\\_Monsters\\_Full\\_Release\\_GPT\\_Review\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM09\\_Here\\_Be\\_Monsters\\_Full\\_Release\\_GPT\\_Review\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/11XpKpr4agjBYPeXplWHUk0TeReB3ZmIc/view"
+    }
+   ],
+   "sha256": [
+    "18aa13d0716e1b11e5a9e6b41a0aae071b64b41f4411476075bfde4d7fc4e22e"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM09\\_Here\\_Be\\_Monsters\\_Full\\_Release\\_GPT\\_Review\\_20261211.zip](https://drive.google.com/file/d/11XpKpr4agjBYPeXplWHUk0TeReB3ZmIc/view)",
+    "크기·SHA256": "81712 B; <code>18aa13d0716e1b11e5a9e6b41a0aae071b64b41f4411476075bfde4d7fc4e22e</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM09\\_Here\\_Be\\_Monsters\\_Full\\_Release\\_Full\\_Analysis\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM09\\_Here\\_Be\\_Monsters\\_Full\\_Release\\_Full\\_Analysis\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/1SIUEItwGvz_BQNgIJNAb1ZwFrIJjbe7N/view"
+    }
+   ],
+   "sha256": [
+    "5ef01b3502ddff63fbe60f68d928287da24a6a4c9aa26fd49ac912f6cf7fc926"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM09\\_Here\\_Be\\_Monsters\\_Full\\_Release\\_Full\\_Analysis\\_20261211.zip](https://drive.google.com/file/d/1SIUEItwGvz_BQNgIJNAb1ZwFrIJjbe7N/view)",
+    "크기·SHA256": "642101 B; <code>5ef01b3502ddff63fbe60f68d928287da24a6a4c9aa26fd49ac912f6cf7fc926</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM01-12\\_Codex\\_Continuation\\_Handoff\\_20261211.md",
+   "links": [
+    {
+     "text": "BM01-12\\_Codex\\_Continuation\\_Handoff\\_20261211.md",
+     "url": "https://drive.google.com/file/d/1hdBejntkZ451MDCgGfODVbqeoZHL5aXw/view"
+    }
+   ],
+   "sha256": [
+    "a1cd89d3940bf584e0d8f2e7fbd172024033c1ca4eecb39a1ce1a13a31182ece"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM01-12\\_Codex\\_Continuation\\_Handoff\\_20261211.md](https://drive.google.com/file/d/1hdBejntkZ451MDCgGfODVbqeoZHL5aXw/view)",
+    "크기·SHA256": "12882 B; <code>a1cd89d3940bf584e0d8f2e7fbd172024033c1ca4eecb39a1ce1a13a31182ece</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "DD1\\_Ode\\_to\\_Mods\\_Delta\\_v0.1.csv",
+   "links": [
+    {
+     "text": "DD1\\_Ode\\_to\\_Mods\\_Delta\\_v0.1.csv",
+     "url": "https://drive.google.com/file/d/1221jimnlSb6IF4RggFtOjNuWJeCMz9X6/view"
+    }
+   ],
+   "sha256": [
+    "a8a9cebd8dc49b47d2c35cdd0275f4ea47cab5fb6811fd35c4f6f67c069da2b7"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[DD1\\_Ode\\_to\\_Mods\\_Delta\\_v0.1.csv](https://drive.google.com/file/d/1221jimnlSb6IF4RggFtOjNuWJeCMz9X6/view)",
+    "크기·SHA256": "17791 B; <code>a8a9cebd8dc49b47d2c35cdd0275f4ea47cab5fb6811fd35c4f6f67c069da2b7</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM07\\_Reference\\_Reuse\\_Supplement\\_20261209.zip",
+   "links": [
+    {
+     "text": "BM07\\_Reference\\_Reuse\\_Supplement\\_20261209.zip",
+     "url": "https://drive.google.com/file/d/1R1azPyeY447AD_1iF82lysPIxJLmdCtM/view"
+    }
+   ],
+   "sha256": [
+    "933c17c5622b21cfaff4587af0042176a4f364db9548fe81b06d4d41caf32f68"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM07\\_Reference\\_Reuse\\_Supplement\\_20261209.zip](https://drive.google.com/file/d/1R1azPyeY447AD_1iF82lysPIxJLmdCtM/view)",
+    "크기·SHA256": "178160 B; <code>933c17c5622b21cfaff4587af0042176a4f364db9548fe81b06d4d41caf32f68</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM07\\_Vermintide\\_GPT\\_Review\\_20261209.zip",
+   "links": [
+    {
+     "text": "BM07\\_Vermintide\\_GPT\\_Review\\_20261209.zip",
+     "url": "https://drive.google.com/file/d/1cmb2-FXnu3zhED38D4AMK88feJIAzf0m/view"
+    }
+   ],
+   "sha256": [
+    "164978bbc494009feef601ebbd0b62ca5407a9d4c94c64494a39f1f877d2fefd"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM07\\_Vermintide\\_GPT\\_Review\\_20261209.zip](https://drive.google.com/file/d/1cmb2-FXnu3zhED38D4AMK88feJIAzf0m/view)",
+    "크기·SHA256": "6277478 B; <code>164978bbc494009feef601ebbd0b62ca5407a9d4c94c64494a39f1f877d2fefd</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM08\\_The\\_Mountain\\_Report\\_20261211.md",
+   "links": [
+    {
+     "text": "BM08\\_The\\_Mountain\\_Report\\_20261211.md",
+     "url": "https://drive.google.com/file/d/1_HIeyFe1JUxTu4Ns2HvjbxpoJaYicGRK/view"
+    }
+   ],
+   "sha256": [
+    "4d99a94014479fcdd8c378e1073e3a75ca0f4e1322d60a5d821336d82eb86284"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM08\\_The\\_Mountain\\_Report\\_20261211.md](https://drive.google.com/file/d/1_HIeyFe1JUxTu4Ns2HvjbxpoJaYicGRK/view)",
+    "크기·SHA256": "9477 B; <code>4d99a94014479fcdd8c378e1073e3a75ca0f4e1322d60a5d821336d82eb86284</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM08\\_The\\_Mountain\\_Full\\_Analysis\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM08\\_The\\_Mountain\\_Full\\_Analysis\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/1YWbLI9gt4QZ-eAY16PaLfx8gheRG7YnB/view"
+    }
+   ],
+   "sha256": [
+    "03f4bc0e0fa14f4e5884b05386f4f416d2305fdcd4de7ebe040b21b0d63be26f"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM08\\_The\\_Mountain\\_Full\\_Analysis\\_20261211.zip](https://drive.google.com/file/d/1YWbLI9gt4QZ-eAY16PaLfx8gheRG7YnB/view)",
+    "크기·SHA256": "400709 B; <code>03f4bc0e0fa14f4e5884b05386f4f416d2305fdcd4de7ebe040b21b0d63be26f</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM08\\_The\\_Mountain\\_GPT\\_Review\\_20261211.zip",
+   "links": [
+    {
+     "text": "BM08\\_The\\_Mountain\\_GPT\\_Review\\_20261211.zip",
+     "url": "https://drive.google.com/file/d/1c7rHA4jRQLZ2_M3HrAZzglC_quIiETSL/view"
+    }
+   ],
+   "sha256": [
+    "577780428447d08fa675d4976371cea1136813fde7be7cb19e8617dba586ab9f"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM08\\_The\\_Mountain\\_GPT\\_Review\\_20261211.zip](https://drive.google.com/file/d/1c7rHA4jRQLZ2_M3HrAZzglC_quIiETSL/view)",
+    "크기·SHA256": "24718 B; <code>577780428447d08fa675d4976371cea1136813fde7be7cb19e8617dba586ab9f</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "DD1\\_LLE\\_Analysis\\_Full\\_20261207.zip",
+   "links": [
+    {
+     "text": "DD1\\_LLE\\_Analysis\\_Full\\_20261207.zip",
+     "url": "https://drive.google.com/file/d/1PeY9d1_g5Yee_MqxWztFB4fkoI928OoS/view"
+    }
+   ],
+   "sha256": [
+    "344cd34dcb4353e63d92df12eab74e0cdffeb79216b716e7ca092ed23e9371fc"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[DD1\\_LLE\\_Analysis\\_Full\\_20261207.zip](https://drive.google.com/file/d/1PeY9d1_g5Yee_MqxWztFB4fkoI928OoS/view)",
+    "크기·SHA256": "303947297 B; <code>344cd34dcb4353e63d92df12eab74e0cdffeb79216b716e7ca092ed23e9371fc</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "DD1\\_LLE\\_GPT\\_Review\\_20261207.zip",
+   "links": [
+    {
+     "text": "DD1\\_LLE\\_GPT\\_Review\\_20261207.zip",
+     "url": "https://drive.google.com/file/d/1GqEI-kll6iVHjJtWIdZJTX7JISAnebDh/view"
+    }
+   ],
+   "sha256": [
+    "f6352a3a9dd4e23dee51e47d359ff7244cf5d3d49c538a523d802e054259b240"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[DD1\\_LLE\\_GPT\\_Review\\_20261207.zip](https://drive.google.com/file/d/1GqEI-kll6iVHjJtWIdZJTX7JISAnebDh/view)",
+    "크기·SHA256": "3534987 B; <code>f6352a3a9dd4e23dee51e47d359ff7244cf5d3d49c538a523d802e054259b240</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM07\\_Vermintide\\_Full\\_Analysis\\_20261209.zip",
+   "links": [
+    {
+     "text": "BM07\\_Vermintide\\_Full\\_Analysis\\_20261209.zip",
+     "url": "https://drive.google.com/file/d/1_ajiV3eAhkarnx5WudEC8TYPoMLC-LuW/view"
+    }
+   ],
+   "sha256": [
+    "5a113e564e4cce9af150fc2d7743eae79282f39bc75e1bf6e48102af45f2ecee"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM07\\_Vermintide\\_Full\\_Analysis\\_20261209.zip](https://drive.google.com/file/d/1_ajiV3eAhkarnx5WudEC8TYPoMLC-LuW/view)",
+    "크기·SHA256": "149148854 B; <code>5a113e564e4cce9af150fc2d7743eae79282f39bc75e1bf6e48102af45f2ecee</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM06\\_The\\_Nightmare\\_Full\\_Analysis\\_20261209.zip",
+   "links": [
+    {
+     "text": "BM06\\_The\\_Nightmare\\_Full\\_Analysis\\_20261209.zip",
+     "url": "https://drive.google.com/file/d/1d1MQDGjwf3PzJmRxUcqc8OodIJFrvhRF/view"
+    }
+   ],
+   "sha256": [
+    "d2c1cb860c83b27dac606af41e51f99d2ae4238cbffa0f18a8acc481d16299e6"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM06\\_The\\_Nightmare\\_Full\\_Analysis\\_20261209.zip](https://drive.google.com/file/d/1d1MQDGjwf3PzJmRxUcqc8OodIJFrvhRF/view)",
+    "크기·SHA256": "69839893 B; <code>d2c1cb860c83b27dac606af41e51f99d2ae4238cbffa0f18a8acc481d16299e6</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM07\\_Reference\\_Reuse\\_Supplement\\_20261209\\_RECONSTRUCTED\\_20261210\\_r1.zip",
+   "links": [
+    {
+     "text": "BM07\\_Reference\\_Reuse\\_Supplement\\_20261209\\_RECONSTRUCTED\\_20261210\\_r1.zip",
+     "url": "https://drive.google.com/file/d/18kiPLxMO5Rs7bYUc2Gkc5nj5xgEjYZxe/view"
+    }
+   ],
+   "sha256": [
+    "671ca01a85953faeddcc2b8bcd8c78a4faf5a3ba4b18749b09dcacc98a475df7"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM07\\_Reference\\_Reuse\\_Supplement\\_20261209\\_RECONSTRUCTED\\_20261210\\_r1.zip](https://drive.google.com/file/d/18kiPLxMO5Rs7bYUc2Gkc5nj5xgEjYZxe/view)",
+    "크기·SHA256": "243234 B; <code>671ca01a85953faeddcc2b8bcd8c78a4faf5a3ba4b18749b09dcacc98a475df7</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM06\\_The\\_Nightmare\\_GPT\\_Review\\_20261209.zip",
+   "links": [
+    {
+     "text": "BM06\\_The\\_Nightmare\\_GPT\\_Review\\_20261209.zip",
+     "url": "https://drive.google.com/file/d/1_0fm_GJL35Bk-qeeESlFk2IWgUTodMAm/view"
+    }
+   ],
+   "sha256": [
+    "881658ea8d933ff4f9d793a875dd254c13c6d2860277b9cd061feb678c0a8fe0"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM06\\_The\\_Nightmare\\_GPT\\_Review\\_20261209.zip](https://drive.google.com/file/d/1_0fm_GJL35Bk-qeeESlFk2IWgUTodMAm/view)",
+    "크기·SHA256": "2544190 B; <code>881658ea8d933ff4f9d793a875dd254c13c6d2860277b9cd061feb678c0a8fe0</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM03\\_KCC\\_Full\\_Analysis\\_20261209.zip",
+   "links": [
+    {
+     "text": "BM03\\_KCC\\_Full\\_Analysis\\_20261209.zip",
+     "url": "https://drive.google.com/file/d/1STq2aNcuZjRBpUUsyig_G9erzKY6-FBP/view"
+    }
+   ],
+   "sha256": [
+    "71ddbd83b8dc5ea41992b55f7211c1ac96bcb7a9783153c7f6c845b8822f4390"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM03\\_KCC\\_Full\\_Analysis\\_20261209.zip](https://drive.google.com/file/d/1STq2aNcuZjRBpUUsyig_G9erzKY6-FBP/view)",
+    "크기·SHA256": "71958302 B; <code>71ddbd83b8dc5ea41992b55f7211c1ac96bcb7a9783153c7f6c845b8822f4390</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM05\\_Pitch\\_Black\\_Dungeon\\_Full\\_Analysis\\_20261209.zip",
+   "links": [
+    {
+     "text": "BM05\\_Pitch\\_Black\\_Dungeon\\_Full\\_Analysis\\_20261209.zip",
+     "url": "https://drive.google.com/file/d/1YgvvpmdrbP3s4pVxBGkzkf77TjZ9XxYN/view"
+    }
+   ],
+   "sha256": [
+    "ddb767ee2a9aded8e1e6f9dbf3a41797d5ba692961be800a2510dcdab86c7505"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM05\\_Pitch\\_Black\\_Dungeon\\_Full\\_Analysis\\_20261209.zip](https://drive.google.com/file/d/1YgvvpmdrbP3s4pVxBGkzkf77TjZ9XxYN/view)",
+    "크기·SHA256": "149383817 B; <code>ddb767ee2a9aded8e1e6f9dbf3a41797d5ba692961be800a2510dcdab86c7505</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM05\\_Pitch\\_Black\\_Dungeon\\_GPT\\_Review\\_20261209.zip",
+   "links": [
+    {
+     "text": "BM05\\_Pitch\\_Black\\_Dungeon\\_GPT\\_Review\\_20261209.zip",
+     "url": "https://drive.google.com/file/d/1l4XDQUsxEtyUWGRvho1mS5W-CkLWGcAp/view"
+    }
+   ],
+   "sha256": [
+    "1022389687eded87f6e6b993c734c08177ef8cada90ecd4b87a59ae2b8c37e52"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM05\\_Pitch\\_Black\\_Dungeon\\_GPT\\_Review\\_20261209.zip](https://drive.google.com/file/d/1l4XDQUsxEtyUWGRvho1mS5W-CkLWGcAp/view)",
+    "크기·SHA256": "3189217 B; <code>1022389687eded87f6e6b993c734c08177ef8cada90ecd4b87a59ae2b8c37e52</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM02\\_Sunward\\_Isles\\_Full\\_Analysis\\_20261208.zip",
+   "links": [
+    {
+     "text": "BM02\\_Sunward\\_Isles\\_Full\\_Analysis\\_20261208.zip",
+     "url": "https://drive.google.com/file/d/1Vgm83qyZoGavhLR6pPSFPJhtW61tUWRN/view"
+    }
+   ],
+   "sha256": [
+    "5a9c1f3ca424b20d9612fa7c44249902a39fa7f9d716f21b9192ca6c435c1b5b"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM02\\_Sunward\\_Isles\\_Full\\_Analysis\\_20261208.zip](https://drive.google.com/file/d/1Vgm83qyZoGavhLR6pPSFPJhtW61tUWRN/view)",
+    "크기·SHA256": "63627474 B; <code>5a9c1f3ca424b20d9612fa7c44249902a39fa7f9d716f21b9192ca6c435c1b5b</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM03\\_KCC\\_GPT\\_Review\\_20261209.zip",
+   "links": [
+    {
+     "text": "BM03\\_KCC\\_GPT\\_Review\\_20261209.zip",
+     "url": "https://drive.google.com/file/d/1X2ucKNxWUxjKnWwBQ93vdu0tIOdVecu8/view"
+    }
+   ],
+   "sha256": [
+    "a72913170a4e0bdffea558e31c4be3c5cdfb9cb4bc2d8720fb480847150b71d9"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM03\\_KCC\\_GPT\\_Review\\_20261209.zip](https://drive.google.com/file/d/1X2ucKNxWUxjKnWwBQ93vdu0tIOdVecu8/view)",
+    "크기·SHA256": "2288883 B; <code>a72913170a4e0bdffea558e31c4be3c5cdfb9cb4bc2d8720fb480847150b71d9</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "BM02\\_Sunward\\_Isles\\_GPT\\_Review\\_20261208.zip",
+   "links": [
+    {
+     "text": "BM02\\_Sunward\\_Isles\\_GPT\\_Review\\_20261208.zip",
+     "url": "https://drive.google.com/file/d/1UCUbV8yV5uY-l_HgZCljjo7EmFLZ0zjF/view"
+    }
+   ],
+   "sha256": [
+    "bbd5624d24ba4efb419b1ef9ce3924d9b8f4dec1be026597e34dd19c21dcac71"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[BM02\\_Sunward\\_Isles\\_GPT\\_Review\\_20261208.zip](https://drive.google.com/file/d/1UCUbV8yV5uY-l_HgZCljjo7EmFLZ0zjF/view)",
+    "크기·SHA256": "2151519 B; <code>bbd5624d24ba4efb419b1ef9ce3924d9b8f4dec1be026597e34dd19c21dcac71</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "사용자 제공 원본 (DA-06 \"원본 및 파생의 분리\" 표에서 옮김)",
+   "name": "기존 BM 및 GR/MOD-SPEC 원문·산출물",
+   "links": [
+    {
+     "text": "BM r26 고정 색인",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json"
+    }
+   ],
+   "sha256": [],
+   "columns": {
+    "기존 자산 / 출처": "기존 BM 및 GR/MOD-SPEC 원문·산출물",
+    "원본 식별 (bytes / SHA-256)": "[BM r26 고정 색인](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cc64261a58884c068e7cb33990d8af5ce505cd2a/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) 및 기존 DA-06 A의 정본",
+    "실제 접근·권리 및 재사용": "원본/분석 구분과 권리·실제 readback 상태는 해당 색인/담당자 최신 delta 사용. 이 절에서 기존 색인의 전체 항목 복제 금지"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "r1 파일·모드 구성",
+   "links": [
+    {
+     "text": "r1 파일·모드 구성",
+     "url": "https://drive.google.com/file/d/1B0wCN947ZPcHxSQvE9ypUH9ksdSAwDHm/view"
+    }
+   ],
+   "sha256": [
+    "620d919b5940a403c51cbcaefae2142fdbec1ee592a0b22b8c929aa26663dbf1"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[r1 파일·모드 구성](https://drive.google.com/file/d/1B0wCN947ZPcHxSQvE9ypUH9ksdSAwDHm/view)",
+    "bytes": "60070",
+    "SHA-256": "620d919b5940a403c51cbcaefae2142fdbec1ee592a0b22b8c929aa26663dbf1",
+    "내부 선택 조회 / 실제 readback 근거": "경로/제공자 비교, 기존 705행; r6 readback 5/5"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "r2 필드·quest/event",
+   "links": [
+    {
+     "text": "r2 필드·quest/event",
+     "url": "https://drive.google.com/file/d/1b6oyu2EwfyrIWzIYtnpsjvxd9lpmdhTu/view"
+    }
+   ],
+   "sha256": [
+    "3a49bf5d9d0a9187bd2c408bf760a5b1d38b4cf4d32cb24921c57ad335346dca"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[r2 필드·quest/event](https://drive.google.com/file/d/1b6oyu2EwfyrIWzIYtnpsjvxd9lpmdhTu/view)",
+    "bytes": "12701",
+    "SHA-256": "3a49bf5d9d0a9187bd2c408bf760a5b1d38b4cf4d32cb24921c57ad335346dca",
+    "내부 선택 조회 / 실제 readback 근거": "배열/selector 비교, 21 기록; r6 readback 6/6"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "r3 연쇄 관계",
+   "links": [
+    {
+     "text": "r3 연쇄 관계",
+     "url": "https://drive.google.com/file/d/1778tv7LwlcW_vi8lKz5R2O7j2foa10T4/view"
+    }
+   ],
+   "sha256": [
+    "21d50a12fb44ad1575a65f6ee2b15b364acf72a88efa45d41bd2c6382d999142"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[r3 연쇄 관계](https://drive.google.com/file/d/1778tv7LwlcW_vi8lKz5R2O7j2foa10T4/view)",
+    "bytes": "51665",
+    "SHA-256": "21d50a12fb44ad1575a65f6ee2b15b364acf72a88efa45d41bd2c6382d999142",
+    "내부 선택 조회 / 실제 readback 근거": "관계 후보/plot/reward/guarantee; r6 readback 15/15"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "r4 시스템·밸런스",
+   "links": [
+    {
+     "text": "r4 시스템·밸런스",
+     "url": "https://drive.google.com/file/d/1p_zuPkMTkHQNfG5KIOXAqzMrDDLJN9U7/view"
+    }
+   ],
+   "sha256": [
+    "22225566699385b7eea4ababd3871310a6ed0079305dce974457236859ccc9db"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[r4 시스템·밸런스](https://drive.google.com/file/d/1p_zuPkMTkHQNfG5KIOXAqzMrDDLJN9U7/view)",
+    "bytes": "11877",
+    "SHA-256": "22225566699385b7eea4ababd3871310a6ed0079305dce974457236859ccc9db",
+    "내부 선택 조회 / 실제 readback 근거": "경제·성장·난이도 비교; r6 readback 11/11"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "r5 테마·Localization",
+   "links": [
+    {
+     "text": "r5 테마·Localization",
+     "url": "https://drive.google.com/file/d/1kcvmdqrMwfxs09zktKIEIIHCih8VMoMj/view"
+    }
+   ],
+   "sha256": [
+    "c964cc774a0bf73973d924d0294501eb8b92f7cfaf01382e6b535a3d21b8c1b8"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[r5 테마·Localization](https://drive.google.com/file/d/1kcvmdqrMwfxs09zktKIEIIHCih8VMoMj/view)",
+    "bytes": "1195279",
+    "SHA-256": "c964cc774a0bf73973d924d0294501eb8b92f7cfaf01382e6b535a3d21b8c1b8",
+    "내부 선택 조회 / 실제 readback 근거": "모드 키/토큰/미디어 관계; r6 readback 17/17"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "r6 통합 검수",
+   "links": [
+    {
+     "text": "r6 통합 검수",
+     "url": "https://drive.google.com/file/d/16OGGnhxqlsLk0Y8Qsau3mlWplMqkTbqb/view"
+    }
+   ],
+   "sha256": [
+    "719868f8aebf4652d23b9e46d7379042147e8d5c051ec0124629d2deac3b2c8f"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[r6 통합 검수](https://drive.google.com/file/d/16OGGnhxqlsLk0Y8Qsau3mlWplMqkTbqb/view)",
+    "bytes": "9563",
+    "SHA-256": "719868f8aebf4652d23b9e46d7379042147e8d5c051ec0124629d2deac3b2c8f",
+    "내부 선택 조회 / 실제 readback 근거": "공통 guard·기존 한계5; r7 readback 10/10"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "r7 합성 패치",
+   "links": [
+    {
+     "text": "r7 합성 패치",
+     "url": "https://drive.google.com/file/d/1X78gSU9W8Djika0dEPGu-rdjZjQfiL66/view"
+    }
+   ],
+   "sha256": [
+    "29b8141044a06ee486c75426fbe729cea52c86ad39d3fd51a9a7fa23c3aba9b6"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[r7 합성 패치](https://drive.google.com/file/d/1X78gSU9W8Djika0dEPGu-rdjZjQfiL66/view)",
+    "bytes": "15125",
+    "SHA-256": "29b8141044a06ee486c75426fbe729cea52c86ad39d3fd51a9a7fa23c3aba9b6",
+    "내부 선택 조회 / 실제 readback 근거": "합성 patch·역변경·안전성; r8 readback 12/12"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "r8 실제 시험 계획",
+   "links": [
+    {
+     "text": "r8 실제 시험 계획",
+     "url": "https://drive.google.com/file/d/1SYvUcA4DqOmPQ8uS3XM31eQfToZsstGr/view"
+    }
+   ],
+   "sha256": [
+    "9f033468e8428d8f53b5acc1a35ab92b3c015ad246859a1d23c16fa9acc4abd3"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[r8 실제 시험 계획](https://drive.google.com/file/d/1SYvUcA4DqOmPQ8uS3XM31eQfToZsstGr/view)",
+    "bytes": "12028",
+    "SHA-256": "9f033468e8428d8f53b5acc1a35ab92b3c015ad246859a1d23c16fa9acc4abd3",
+    "내부 선택 조회 / 실제 readback 근거": "02\\_Scenario\\_Matrix.csv / 03\\_Gate\\_References.json / 04\\_Observation\\_Template.json; 이번 readback 10/10"
+   }
+  },
+  {
+   "area": "02 모드 분석 및 통합 연구",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "로컬 이전 보완",
+   "links": [
+    {
+     "text": "로컬 이전 보완",
+     "url": "https://drive.google.com/file/d/1wb862BptVLdLJqKGHzTTGqzaP769x11m/view"
+    }
+   ],
+   "sha256": [
+    "85e448aa76de5cf50b398de3f6beaffbc40550a2d35a10595df2c9014c24ce2e"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[로컬 이전 보완](https://drive.google.com/file/d/1wb862BptVLdLJqKGHzTTGqzaP769x11m/view)",
+    "bytes": "5765",
+    "SHA-256": "85e448aa76de5cf50b398de3f6beaffbc40550a2d35a10595df2c9014c24ce2e",
+    "내부 선택 조회 / 실제 readback 근거": "02\\_Evidence\\_to\\_R8.csv / 03\\_Remaining\\_Input.json; 이번 readback 5/5"
+   }
+  },
+  {
+   "area": "03 외부 개발 참고 자산",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "Red Hook 공식 설계 워크북·제작 설명서",
+   "links": [
+    {
+     "text": "워크북 ZIP",
+     "url": "https://drive.google.com/file/d/1OHYtvqaYCjmWPyKDb1-YBqbHbk1qBDPB/view"
+    },
+    {
+     "text": "설명서 DOCX",
+     "url": "https://docs.google.com/document/d/1vUHqCFMCoUWj5na0u3XJ7FpeHuE11F_u/edit"
+    },
+    {
+     "text": "고정 연구 근거",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/87d1a9da88d3bd93a9eb4f7ab0b7958ff54d77e2/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#gr020304-and-mod-spec--supplied-official-design-workbooks-and-partial-dlc-raw-recovery-2026-12-11"
+    },
+    {
+     "text": "정적 상세 비교",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/bd3ee3f254e228aab8f54771a6676b9635ffe0f1/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#official-design-tools--field-authoring-formula-and-export-contract-comparison-2026-12-11"
+    },
+    {
+     "text": "GR01\\~04 통합 계산 연구",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/878e1492fc8032e270aca0ae8466383f0083610b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#gr0104-integrated-stat-and-combat-calculation-research--2026-12-11"
+    },
+    {
+     "text": "GR05\\~07 연결 연구",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/06842dbe5920225f769d23feba8497f902cb00cc/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#gr0507-growth-equipment-loadout-quirk-and-disease-integration-with-gr0104-2026-12-11"
+    },
+    {
+     "text": "GR08 특수 전투 연결 연구",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7fd5038e193f1db049d7f96c7c965bb88de7d4e2/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#gr08-combat-state-special-mechanics-and-ai-integration-with-gr0107-2026-12-11"
+    },
+    {
+     "text": "GR09·10 원정 통합",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/d9bd255322eb0a99a04ceada30d80a2a25250a78/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#gr0910-expedition-curios-inventory-loot-monsters-and-encounters-integration-with-gr0108-2026-12-11"
+    }
+   ],
+   "sha256": [
+    "8728e0e69b2ed1a5ebfb33a1f9c99c1ee18a9e7b35f48fe7646e92db3b64065b",
+    "9d16ce24ee4569abe0db3d534ded95f11d489fcd88f77d6ef064778e2e8620c0"
+   ],
+   "columns": {
+    "검색 주제": "Red Hook 공식 설계 워크북·제작 설명서",
+    "재사용할 분석 결과·내부 조회 지점": "XLSM 6/46 sheet/44031 수식 셀, 정적 OOXML·CRC 확인. Monster scaling·스킬 rank·Buff lists·Loot·Quirk·Trinket·Mashes 제작 규칙. 외부 참조6023/수식 #REF!132/캐시 오류605; 매크로·실행 미검증",
+    "실제 저장 위치·크기·SHA256": "[워크북 ZIP](https://drive.google.com/file/d/1OHYtvqaYCjmWPyKDb1-YBqbHbk1qBDPB/view); 2820343 B; <code>8728e0e69b2ed1a5ebfb33a1f9c99c1ee18a9e7b35f48fe7646e92db3b64065b</code><br />[설명서 DOCX](https://docs.google.com/document/d/1vUHqCFMCoUWj5na0u3XJ7FpeHuE11F_u/edit); 411618 B; <code>9d16ce24ee4569abe0db3d534ded95f11d489fcd88f77d6ef064778e2e8620c0</code>",
+    "원문/고정 Revision": "[고정 연구 근거](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/87d1a9da88d3bd93a9eb4f7ab0b7958ff54d77e2/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#gr020304-and-mod-spec--supplied-official-design-workbooks-and-partial-dlc-raw-recovery-2026-12-11); Drive 지정 폴더 metadata SHA/크기 일치; 사용자 제공 원본",
+    "공동 소비 및 검증 한계": "GR01/02/03/04/06/07/08/09/10·MOD-SPEC·모드 생성 제작자 가이드 공통 참조. 개인 비상업적 이용만 허용; 제품/재배포·실행 별도. 신규 제품 채택 없음  / 최신 [정적 상세 비교](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/bd3ee3f254e228aab8f54771a6676b9635ffe0f1/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#official-design-tools--field-authoring-formula-and-export-contract-comparison-2026-12-11): Buff stat43/rule31/duration9/source28, Base+DLC2267 유일쌍 stat/subtype/amount 일치·rule39 차이, Monster 계산24/24, 6도구 제작 데이터·참조·출력 규격 분리. GR/MOD-SPEC/모드 생성 공용 조회. 현재 제품 미채택, 실게임·매크로·전체 수식 계보 미검증.  / [GR01\\~04 통합 계산 연구](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/878e1492fc8032e270aca0ae8466383f0083610b/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#gr0104-integrated-stat-and-combat-calculation-research--2026-12-11): 영웅15 SHA 일치, 316 Actor→Effect→Buff 경로 발생, 설계 수식 신규21/21, rules 3 profile 14키 일치 및 darkness 차이, DEV 제작 지표와 실제 전투 분리. 동일 원문/연구만 재사용; 제품 미채택·실게임 미검증.  / [GR05\\~07 연결 연구](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/06842dbe5920225f769d23feba8497f902cb00cc/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#gr0507-growth-equipment-loadout-quirk-and-disease-integration-with-gr0104-2026-12-11): 성장744노드/1138 edges, 2159 Buff 참조/2193 후보 확인, 공식 Trinket490/490 및 Quirk169/170 ordered list 일치, meditator 1 추가. 기존 자료 재사용, 런타임 및 제품 채택 미확정.  / [GR08 특수 전투 연결 연구](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7fd5038e193f1db049d7f96c7c965bb88de7d4e2/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#gr08-combat-state-special-mechanics-and-ai-integration-with-gr0107-2026-12-11): 영웅15 원문 SHA, 변신45/죽음 Buff225/치명 Buff19 경로, AI950 설정 재현, Shieldbreaker DLC 은신 Buff+.12 실제 값 확인. 기존 자산 재사용, 현재 엔진 및 제품 적용 미확정.  / [GR09·10 원정 통합](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/d9bd255322eb0a99a04ceada30d80a2a25250a78/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md#gr0910-expedition-curios-inventory-loot-monsters-and-encounters-integration-with-gr0108-2026-12-11): 골동품139/139, Effect62, Loot61/61·공식 A9/9, Encounter4315/4315·점유1410/1410, 보상 경로4286, Quest34. 기존 자산 재사용 및 예외 유지; 실제 런타임·제품 채택 미확정."
+   }
+  },
+  {
+   "area": "03 외부 개발 참고 자산",
+   "source_table": "분석 결과 묶음 (DA-06 \"공동 분석 자산\" 표에서 옮김)",
+   "name": "공개 근거·도구·빌드 보완",
+   "links": [
+    {
+     "text": "호환성 prelocal",
+     "url": "https://drive.google.com/file/d/1wb862BptVLdLJqKGHzTTGqzaP769x11m/view"
+    },
+    {
+     "text": "호환성 r1\\~8·LOC 응답 원문",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md"
+    }
+   ],
+   "sha256": [
+    "85e448aa76de5cf50b398de3f6beaffbc40550a2d35a10595df2c9014c24ce2e"
+   ],
+   "columns": {
+    "검색 주제": "공개 근거·도구·빌드 보완",
+    "재사용할 분석 결과·내부 조회 지점": "r8 prelocal 근거17행/source refs10; 제3자 build/소비자·모드 매니저·DLL 진단 문헌",
+    "실제 저장 위치·크기·SHA256": "[호환성 prelocal](https://drive.google.com/file/d/1wb862BptVLdLJqKGHzTTGqzaP769x11m/view); 5765 B; <code>85e448aa76de5cf50b398de3f6beaffbc40550a2d35a10595df2c9014c24ce2e</code>",
+    "원문/고정 Revision": "[호환성 r1\\~8·LOC 응답 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c31a1965e892f1ad5c9b9ab3792e9bf560e60cf/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md) r8 후속 절",
+    "공동 소비 및 검증 한계": "A05/G14/LOC, DOCUMENTARY/정적 근거만"
+   }
+  },
+  {
+   "area": "03 외부 개발 참고 자산",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "DD1\\_OSS\\_R01\\_R03\\_R04\\_Lab\\_v0.1.zip",
+   "links": [
+    {
+     "text": "DD1\\_OSS\\_R01\\_R03\\_R04\\_Lab\\_v0.1.zip",
+     "url": "https://drive.google.com/file/d/1kiD0uMbw3JLTNIZ265xnMGeryXEkewcq/view"
+    }
+   ],
+   "sha256": [
+    "dbf6932164d29e3c22f3a5109a9c6880e7e9981a55ec76bdf6760c87d516a018"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[DD1\\_OSS\\_R01\\_R03\\_R04\\_Lab\\_v0.1.zip](https://drive.google.com/file/d/1kiD0uMbw3JLTNIZ265xnMGeryXEkewcq/view)",
+    "크기·SHA256": "12316 B; <code>dbf6932164d29e3c22f3a5109a9c6880e7e9981a55ec76bdf6760c87d516a018</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "03 외부 개발 참고 자산",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "DD1\\_OSS\\_R08\\_Lab\\_v0.1.zip",
+   "links": [
+    {
+     "text": "DD1\\_OSS\\_R08\\_Lab\\_v0.1.zip",
+     "url": "https://drive.google.com/file/d/1k3meQdwSqfHFn6QhZatfvt6P_Go0s6Ct/view"
+    }
+   ],
+   "sha256": [
+    "3046cd37568ea25bdc67d211e45a97a49d19952f10d9281b82daad0e96947476"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[DD1\\_OSS\\_R08\\_Lab\\_v0.1.zip](https://drive.google.com/file/d/1k3meQdwSqfHFn6QhZatfvt6P_Go0s6Ct/view)",
+    "크기·SHA256": "7671 B; <code>3046cd37568ea25bdc67d211e45a97a49d19952f10d9281b82daad0e96947476</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "03 외부 개발 참고 자산",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "DD1\\_OSS\\_R06\\_R07\\_Lab\\_v0.1.zip",
+   "links": [
+    {
+     "text": "DD1\\_OSS\\_R06\\_R07\\_Lab\\_v0.1.zip",
+     "url": "https://drive.google.com/file/d/1bEXGjcjVNyL-YD6LCOACNNTjknXhnlrC/view"
+    }
+   ],
+   "sha256": [
+    "0fde5cc97af750996786604261a25653df87e9154533eea4ce7dee213a041155"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[DD1\\_OSS\\_R06\\_R07\\_Lab\\_v0.1.zip](https://drive.google.com/file/d/1bEXGjcjVNyL-YD6LCOACNNTjknXhnlrC/view)",
+    "크기·SHA256": "8119 B; <code>0fde5cc97af750996786604261a25653df87e9154533eea4ce7dee213a041155</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "03 외부 개발 참고 자산",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "DD1\\_OSS\\_R02\\_R05\\_Lab\\_v0.1.zip",
+   "links": [
+    {
+     "text": "DD1\\_OSS\\_R02\\_R05\\_Lab\\_v0.1.zip",
+     "url": "https://drive.google.com/file/d/18oU-fW7ap8TWhlSihfFo065ZUfD3ytgo/view"
+    }
+   ],
+   "sha256": [
+    "6ddf4268765a823a025e521ac5788a03b87ed30b8afd69103409e50e0ea6f3e0"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[DD1\\_OSS\\_R02\\_R05\\_Lab\\_v0.1.zip](https://drive.google.com/file/d/18oU-fW7ap8TWhlSihfFo065ZUfD3ytgo/view)",
+    "크기·SHA256": "8924 B; <code>6ddf4268765a823a025e521ac5788a03b87ed30b8afd69103409e50e0ea6f3e0</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "04 공통 개발 자산",
+   "source_table": "OSS 연구 → 제품 반영 추적 (DA-06 \"B\" 표에서 옮김)",
+   "name": "R01 — attached numeric 경계 진단/보존",
+   "links": [
+    {
+     "text": "6f9291d",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/6f9291dca90250b24cf966f9320584aeea919414"
+    },
+    {
+     "text": "995d816",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/995d816ee5aa940df02b414714f738110b4e71f5"
+    }
+   ],
+   "sha256": [],
+   "columns": {
+    "R-ID / 적용 범위": "R01 — attached numeric 경계 진단/보존",
+    "연구 고정 근거": "[6f9291d](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/6f9291dca90250b24cf966f9320584aeea919414) R01/03/04 보고서",
+    "제품 병합 Revision 및 기존 CI": "PR71 [995d816](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/995d816ee5aa940df02b414714f738110b4e71f5) · CI118 425 PASS"
+   }
+  },
+  {
+   "area": "04 공통 개발 자산",
+   "source_table": "OSS 연구 → 제품 반영 추적 (DA-06 \"B\" 표에서 옮김)",
+   "name": "R02 — exact direct 및 제한 2-hop 관계",
+   "links": [
+    {
+     "text": "c72a5b8",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/c72a5b8b0e47b194a047dd28dc9999fab81f77e3"
+    },
+    {
+     "text": "b6a8564",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/b6a85648fe3d6e42afc0b32c8cf50ea14eaab370"
+    }
+   ],
+   "sha256": [],
+   "columns": {
+    "R-ID / 적용 범위": "R02 — exact direct 및 제한 2-hop 관계",
+    "연구 고정 근거": "[c72a5b8](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/c72a5b8b0e47b194a047dd28dc9999fab81f77e3) R02/05 보고서",
+    "제품 병합 Revision 및 기존 CI": "PR72 [b6a8564](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/b6a85648fe3d6e42afc0b32c8cf50ea14eaab370) · CI119 427 PASS"
+   }
+  },
+  {
+   "area": "04 공통 개발 자산",
+   "source_table": "OSS 연구 → 제품 반영 추적 (DA-06 \"B\" 표에서 옮김)",
+   "name": "R05 — raw declaration 설명",
+   "links": [
+    {
+     "text": "dbd4472",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/dbd4472f701d4009c51c5627d9b2e109f65505c9"
+    },
+    {
+     "text": "92377af",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/92377af33b4f2e64ed998dd6e39f93f56f42882d"
+    }
+   ],
+   "sha256": [],
+   "columns": {
+    "R-ID / 적용 범위": "R05 — raw declaration 설명",
+    "연구 고정 근거": "위 R02/05 및 [dbd4472](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/dbd4472f701d4009c51c5627d9b2e109f65505c9) Buff/XML 검토",
+    "제품 병합 Revision 및 기존 CI": "PR74 [92377af](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/92377af33b4f2e64ed998dd6e39f93f56f42882d) · CI120 429 PASS"
+   }
+  },
+  {
+   "area": "04 공통 개발 자산",
+   "source_table": "OSS 연구 → 제품 반영 추적 (DA-06 \"B\" 표에서 옮김)",
+   "name": "R06/07 — RO token/colour/LF, 무결성·양방향 진단",
+   "links": [
+    {
+     "text": "2463f28",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/2463f28209ead2e1c05a110696656978ca2ce218"
+    },
+    {
+     "text": "8e0c635",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/8e0c635c380480f2fe00b8bebb2ded4b4255ad58"
+    },
+    {
+     "text": "81e21c0",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/81e21c07e6b7ed2a9e4f441281ff7e138d186443"
+    }
+   ],
+   "sha256": [],
+   "columns": {
+    "R-ID / 적용 범위": "R06/07 — RO token/colour/LF, 무결성·양방향 진단",
+    "연구 고정 근거": "[2463f28](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/2463f28209ead2e1c05a110696656978ca2ce218) R06/07 보고서",
+    "제품 병합 Revision 및 기존 CI": "PR75 [8e0c635](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/8e0c635c380480f2fe00b8bebb2ded4b4255ad58) · CI121 448 PASS; PR76 [81e21c0](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/81e21c07e6b7ed2a9e4f441281ff7e138d186443) · CI122 450 PASS (공유, 중복 합산 금지)"
+   }
+  },
+  {
+   "area": "04 공통 개발 자산",
+   "source_table": "OSS 연구 → 제품 반영 추적 (DA-06 \"B\" 표에서 옮김)",
+   "name": "R03/04 — DSON",
+   "links": [],
+   "sha256": [],
+   "columns": {
+    "R-ID / 적용 범위": "R03/04 — DSON",
+    "연구 고정 근거": "위 R01/03/04 보고서",
+    "제품 병합 Revision 및 기존 CI": "제품 미반영; 기존 A06 인계"
+   }
+  },
+  {
+   "area": "04 공통 개발 자산",
+   "source_table": "OSS 연구 → 제품 반영 추적 (DA-06 \"B\" 표에서 옮김)",
+   "name": "R08 — 비율 일괄 조정",
+   "links": [
+    {
+     "text": "8859ac3",
+     "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/8859ac350a4ee8ad767c4e64c4a05ef58d7e6140"
+    }
+   ],
+   "sha256": [],
+   "columns": {
+    "R-ID / 적용 범위": "R08 — 비율 일괄 조정",
+    "연구 고정 근거": "[8859ac3](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/commit/8859ac350a4ee8ad767c4e64c4a05ef58d7e6140) R08 보고서",
+    "제품 병합 Revision 및 기존 CI": "제품 미반영; V2 수동/V3 자동화 후보"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "Drive 보존 파일 (12-14 \"공용 자료 현행 감사\" 표에서 옮김)",
+   "name": "dd1-alpha-fa08-windows-review.zip",
+   "links": [
+    {
+     "text": "dd1-alpha-fa08-windows-review.zip",
+     "url": "https://drive.google.com/file/d/1nYrzGIzRJGwJsRQ3wnQtGN5HPiMsrpKA/view"
+    }
+   ],
+   "sha256": [
+    "2b5fb9db72a667fccdddb336e227d33c2366c3f58d358119273311d91034edae"
+   ],
+   "columns": {
+    "기존 소유자 파일": "[dd1-alpha-fa08-windows-review.zip](https://drive.google.com/file/d/1nYrzGIzRJGwJsRQ3wnQtGN5HPiMsrpKA/view)",
+    "크기·SHA256": "883379 B; <code>2b5fb9db72a667fccdddb336e227d33c2366c3f58d358119273311d91034edae</code>",
+    "확인 상태": "metadata 크기/parent/SHA 확인, 비공유; 바이트 재시험 아님"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "성전사 실제 파일 검증 JSON",
+   "links": [
+    {
+     "text": "성전사 실제 파일 검증 JSON",
+     "url": "https://drive.google.com/file/d/1CfAi0VfaF4E4q6uqWBcLVOj7ts8Z5oa6/view"
+    }
+   ],
+   "sha256": [
+    "573b5d6b59eac92e815b8860cb0c6541afb323681345187cd9c88ffa5e80f449"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[성전사 실제 파일 검증 JSON](https://drive.google.com/file/d/1CfAi0VfaF4E4q6uqWBcLVOj7ts8Z5oa6/view)",
+    "bytes": "24576",
+    "SHA-256": "573b5d6b59eac92e815b8860cb0c6541afb323681345187cd9c88ffa5e80f449",
+    "내부 선택 조회 / 실제 readback 근거": "payload87 path/size/SHA·static·metadata; Linux 실제 I09 격리 후보 증거. 새 원본87/87 일치. 원본 게임 바이트 미포함"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "실제 자료 로컬 검증 코드 kit 2665c5e",
+   "links": [
+    {
+     "text": "실제 자료 로컬 검증 코드 kit 2665c5e",
+     "url": "https://drive.google.com/file/d/1S2ADHM9pxjI9wMk1jQ7CCVomJ67EezoA/view"
+    },
+    {
+     "text": "probe.py",
+     "url": "http://probe.py"
+    }
+   ],
+   "sha256": [
+    "d9807459d2ff83d507991c5909cf56ccfa85107b14053025ef809b632a273809"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[실제 자료 로컬 검증 코드 kit 2665c5e](https://drive.google.com/file/d/1S2ADHM9pxjI9wMk1jQ7CCVomJ67EezoA/view)",
+    "bytes": "478867",
+    "SHA-256": "d9807459d2ff83d507991c5909cf56ccfa85107b14053025ef809b632a273809",
+    "내부 선택 조회 / 실제 readback 근거": "CODE-MANIFEST.json, local\\_real\\_export\\_[probe.py](http://probe.py), source-only 224항목, 기존 Main+PR89. CI48729381724; 실제 OS 간 raw 시험 미완"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "I09/I10 Linux x64 산출물",
+   "links": [
+    {
+     "text": "I09/I10 Linux x64 산출물",
+     "url": "https://drive.google.com/file/d/1PHeWOfjgdB9WKNZGWqAV8fnD-FOrYrB0/view"
+    }
+   ],
+   "sha256": [
+    "2af6d9b3f799f9de55418e438a29c27cf1f8d81658debab2e2633d6e81cb383c"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[I09/I10 Linux x64 산출물](https://drive.google.com/file/d/1PHeWOfjgdB9WKNZGWqAV8fnD-FOrYrB0/view)",
+    "bytes": "70411",
+    "SHA-256": "2af6d9b3f799f9de55418e438a29c27cf1f8d81658debab2e2633d6e81cb383c",
+    "내부 선택 조회 / 실제 readback 근거": "CI48727184194, 8 members: synthetic mod 3파일/Manifest, report.docx/xlsx/pptx/txt"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "I09/I10 Windows x64 산출물",
+   "links": [
+    {
+     "text": "I09/I10 Windows x64 산출물",
+     "url": "https://drive.google.com/file/d/1NJ3CDaTLl15rk1yqJhZtznRnT8IGpz-k/view"
+    }
+   ],
+   "sha256": [
+    "52a4651805c872770525289d8cf245219890cb3355c169235a81666812c51669"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[I09/I10 Windows x64 산출물](https://drive.google.com/file/d/1NJ3CDaTLl15rk1yqJhZtznRnT8IGpz-k/view)",
+    "bytes": "70166",
+    "SHA-256": "52a4651805c872770525289d8cf245219890cb3355c169235a81666812c51669",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI/8 members"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "I09/I10 macOS Intel 산출물",
+   "links": [
+    {
+     "text": "I09/I10 macOS Intel 산출물",
+     "url": "https://drive.google.com/file/d/1ubCd-T3bck9xnlGTvGXrrs_ajskzmOl6/view"
+    }
+   ],
+   "sha256": [
+    "554456685d4e0d10e06a8a38e90dd4a063f8b4aa87a669f4d21fe515152c06b1"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[I09/I10 macOS Intel 산출물](https://drive.google.com/file/d/1ubCd-T3bck9xnlGTvGXrrs_ajskzmOl6/view)",
+    "bytes": "70409",
+    "SHA-256": "554456685d4e0d10e06a8a38e90dd4a063f8b4aa87a669f4d21fe515152c06b1",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI/8 members"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "I09/I10 macOS ARM64 산출물",
+   "links": [
+    {
+     "text": "I09/I10 macOS ARM64 산출물",
+     "url": "https://drive.google.com/file/d/1ThMux-cBjOcf1U4GuKi43zDtwvWOZ9gj/view"
+    }
+   ],
+   "sha256": [
+    "3d20bee9767f7a6da4b767f30a31b3acc8610dd3b11045a208589d3c22ad4f89"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[I09/I10 macOS ARM64 산출물](https://drive.google.com/file/d/1ThMux-cBjOcf1U4GuKi43zDtwvWOZ9gj/view)",
+    "bytes": "70408",
+    "SHA-256": "3d20bee9767f7a6da4b767f30a31b3acc8610dd3b11045a208589d3c22ad4f89",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI/8 members"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Unicode Windows x64",
+   "links": [
+    {
+     "text": "ENV-10 Unicode Windows x64",
+     "url": "https://drive.google.com/file/d/1ZF5amEngiK5p9XqImpYqoOp8-3LQMLfC/view"
+    }
+   ],
+   "sha256": [
+    "00a092dd0010590194d45ecdd9e56fa97abbde1da4ba6d5608b8cedcdcebf243"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Unicode Windows x64](https://drive.google.com/file/d/1ZF5amEngiK5p9XqImpYqoOp8-3LQMLfC/view)",
+    "bytes": "1499",
+    "SHA-256": "00a092dd0010590194d45ecdd9e56fa97abbde1da4ba6d5608b8cedcdcebf243",
+    "내부 선택 조회 / 실제 readback 근거": "unicode-report.json; CI48756274758; logical/physical/I09 synthetic evidence"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Unicode Linux x64",
+   "links": [
+    {
+     "text": "ENV-10 Unicode Linux x64",
+     "url": "https://drive.google.com/file/d/11bAeqVycFeUd6WydUczuTgUxMY90sR-M/view"
+    }
+   ],
+   "sha256": [
+    "c4b695408de38c3c8d79ad5313f2487e2729e6426fbe1c33e6d4d035281a2da0"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Unicode Linux x64](https://drive.google.com/file/d/11bAeqVycFeUd6WydUczuTgUxMY90sR-M/view)",
+    "bytes": "1489",
+    "SHA-256": "c4b695408de38c3c8d79ad5313f2487e2729e6426fbe1c33e6d4d035281a2da0",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI, host 별 물리 관측 구분"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Unicode macOS ARM64",
+   "links": [
+    {
+     "text": "ENV-10 Unicode macOS ARM64",
+     "url": "https://drive.google.com/file/d/1nPN2q2Ob5OrNSSef5UGPmd-K5oNSVi9B/view"
+    }
+   ],
+   "sha256": [
+    "eb484ff207bc43060b6027b6035f8e6bb32e4c650212995eab9dfa2090a55fe5"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Unicode macOS ARM64](https://drive.google.com/file/d/1nPN2q2Ob5OrNSSef5UGPmd-K5oNSVi9B/view)",
+    "bytes": "1479",
+    "SHA-256": "eb484ff207bc43060b6027b6035f8e6bb32e4c650212995eab9dfa2090a55fe5",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI, host 별 물리 관측 구분"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Unicode macOS Intel",
+   "links": [
+    {
+     "text": "ENV-10 Unicode macOS Intel",
+     "url": "https://drive.google.com/file/d/1Sux3bIqsd29FQysdiwIkYmgS90T-P1jg/view"
+    }
+   ],
+   "sha256": [
+    "c7114899001f2fb3d1e8a504da49a355f143aa62c0f531c8f405778b24e7372c"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Unicode macOS Intel](https://drive.google.com/file/d/1Sux3bIqsd29FQysdiwIkYmgS90T-P1jg/view)",
+    "bytes": "1480",
+    "SHA-256": "c7114899001f2fb3d1e8a504da49a355f143aa62c0f531c8f405778b24e7372c",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI, host 별 물리 관측 구분"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Persistence Windows x64",
+   "links": [
+    {
+     "text": "ENV-10 Persistence Windows x64",
+     "url": "https://drive.google.com/file/d/1oWFxZ-9inUtWZZOT9JlRJQooY-IGltVj/view"
+    }
+   ],
+   "sha256": [
+    "d4e6c8dc089adefe3d87a1792c0904f36490eca63c6dd3bf1de78bacc06f3edc"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Persistence Windows x64](https://drive.google.com/file/d/1oWFxZ-9inUtWZZOT9JlRJQooY-IGltVj/view)",
+    "bytes": "45495",
+    "SHA-256": "d4e6c8dc089adefe3d87a1792c0904f36490eca63c6dd3bf1de78bacc06f3edc",
+    "내부 선택 조회 / 실제 readback 근거": "CI48759478507; 75 synthetic files; readback CRC·SHA·manifest74/74"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Persistence Linux x64",
+   "links": [
+    {
+     "text": "ENV-10 Persistence Linux x64",
+     "url": "https://drive.google.com/file/d/1MjLkF--CmSSBVAmXgFPXk5wps5t3R7vF/view"
+    }
+   ],
+   "sha256": [
+    "e4657b26936651f2898ee5bfb040b17400a26dd342b68b919eaec5099bb56b40"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Persistence Linux x64](https://drive.google.com/file/d/1MjLkF--CmSSBVAmXgFPXk5wps5t3R7vF/view)",
+    "bytes": "44131",
+    "SHA-256": "e4657b26936651f2898ee5bfb040b17400a26dd342b68b919eaec5099bb56b40",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI; manifest74/74"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Persistence macOS ARM64",
+   "links": [
+    {
+     "text": "ENV-10 Persistence macOS ARM64",
+     "url": "https://drive.google.com/file/d/170W4hgxdXYolBRuEF81YPMXOld6xORyn/view"
+    }
+   ],
+   "sha256": [
+    "4d1f08291c2fb27486ca772d40f51927426a9290924388e11eb69ff7d3151ac2"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Persistence macOS ARM64](https://drive.google.com/file/d/170W4hgxdXYolBRuEF81YPMXOld6xORyn/view)",
+    "bytes": "45467",
+    "SHA-256": "4d1f08291c2fb27486ca772d40f51927426a9290924388e11eb69ff7d3151ac2",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI; manifest74/74"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Persistence macOS Intel",
+   "links": [
+    {
+     "text": "ENV-10 Persistence macOS Intel",
+     "url": "https://drive.google.com/file/d/1x2OR24YmoXtLv_Zqop-zwMBRru-zPlSH/view"
+    }
+   ],
+   "sha256": [
+    "53db089d97f87968c69efe88ace32213f7eda61690423b9a05089368b6fc5cf6"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Persistence macOS Intel](https://drive.google.com/file/d/1x2OR24YmoXtLv_Zqop-zwMBRru-zPlSH/view)",
+    "bytes": "45464",
+    "SHA-256": "53db089d97f87968c69efe88ace32213f7eda61690423b9a05089368b6fc5cf6",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI; manifest74/74"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 FA08 Alpha Windows x64",
+   "links": [
+    {
+     "text": "ENV-10 FA08 Alpha Windows x64",
+     "url": "https://drive.google.com/file/d/130LmN1hjjTB5_uknY-BrnWT9Hf2nvfqj/view"
+    }
+   ],
+   "sha256": [
+    "1afb1c0f7a93e7f5a6b068e21e65e941f59ef80566725d9c7929a0bae9ca94f7"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 FA08 Alpha Windows x64](https://drive.google.com/file/d/130LmN1hjjTB5_uknY-BrnWT9Hf2nvfqj/view)",
+    "bytes": "887467",
+    "SHA-256": "1afb1c0f7a93e7f5a6b068e21e65e941f59ef80566725d9c7929a0bae9ca94f7",
+    "내부 선택 조회 / 실제 readback 근거": "PR88 22de711; CI48761996486; setup/offscreen/data E2E PASS; 9 members; readback SHA/CRC"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 FA08 Alpha Linux x64",
+   "links": [
+    {
+     "text": "ENV-10 FA08 Alpha Linux x64",
+     "url": "https://drive.google.com/file/d/1q8Tyh43qSg1-Lu-yNjGZmCona8a0-VHd/view"
+    }
+   ],
+   "sha256": [
+    "4e8d7b2407530ce1d2c075f59a5ae1619a087ae24dee918bf258474b71c0baca"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 FA08 Alpha Linux x64](https://drive.google.com/file/d/1q8Tyh43qSg1-Lu-yNjGZmCona8a0-VHd/view)",
+    "bytes": "884033",
+    "SHA-256": "4e8d7b2407530ce1d2c075f59a5ae1619a087ae24dee918bf258474b71c0baca",
+    "내부 선택 조회 / 실제 readback 근거": "동일 후보/CI; 독립 설치 PASS"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 FA08 Alpha macOS ARM64",
+   "links": [
+    {
+     "text": "ENV-10 FA08 Alpha macOS ARM64",
+     "url": "https://drive.google.com/file/d/1x0Acb8kDCX7sP76zvjO1vQDbUaB2GmL5/view"
+    }
+   ],
+   "sha256": [
+    "69d33bcebb238bc87d6f3e00acf94b34d6a26f7383b85575fd0ebe2e661c9003"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 FA08 Alpha macOS ARM64](https://drive.google.com/file/d/1x0Acb8kDCX7sP76zvjO1vQDbUaB2GmL5/view)",
+    "bytes": "884028",
+    "SHA-256": "69d33bcebb238bc87d6f3e00acf94b34d6a26f7383b85575fd0ebe2e661c9003",
+    "내부 선택 조회 / 실제 readback 근거": "동일 후보/CI; 독립 설치 PASS"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 FA08 Alpha macOS Intel",
+   "links": [
+    {
+     "text": "ENV-10 FA08 Alpha macOS Intel",
+     "url": "https://drive.google.com/file/d/1v0m7lRao-7zfgZH9-eE8RfjX9kH5FMgn/view"
+    }
+   ],
+   "sha256": [
+    "8fcc9798bf1799a19c6241c42f013e959859bd39fa877d666ffbff1c36a6d9f5"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 FA08 Alpha macOS Intel](https://drive.google.com/file/d/1v0m7lRao-7zfgZH9-eE8RfjX9kH5FMgn/view)",
+    "bytes": "884034",
+    "SHA-256": "8fcc9798bf1799a19c6241c42f013e959859bd39fa877d666ffbff1c36a6d9f5",
+    "내부 선택 조회 / 실제 readback 근거": "동일 후보/CI; 독립 설치 PASS"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Version 초기 Linux x64",
+   "links": [
+    {
+     "text": "ENV-10 Version 초기 Linux x64",
+     "url": "https://drive.google.com/file/d/1vM8yTVfumvNVN7CqH3TOZa8GsiHH9CSR/view"
+    }
+   ],
+   "sha256": [
+    "81665546e16a8b6f1244777abcd3f27d44801a1b77bcb01901e80f45f3fcab4f"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Version 초기 Linux x64](https://drive.google.com/file/d/1vM8yTVfumvNVN7CqH3TOZa8GsiHH9CSR/view)",
+    "bytes": "2829",
+    "SHA-256": "81665546e16a8b6f1244777abcd3f27d44801a1b77bcb01901e80f45f3fcab4f",
+    "내부 선택 조회 / 실제 readback 근거": "CI48896082951; 설계 probe PASS, regression/GUI 환경 실패; 역사, metadata readback"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Version 초기 macOS ARM64",
+   "links": [
+    {
+     "text": "ENV-10 Version 초기 macOS ARM64",
+     "url": "https://drive.google.com/file/d/1vMdKe31Uwt4tb4LtIfcjnjeGVDbw47Qy/view"
+    }
+   ],
+   "sha256": [
+    "b1c77c05c838b56cac2ded295a2efc73db4454af659adad59fab8ed546a2da1b"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Version 초기 macOS ARM64](https://drive.google.com/file/d/1vMdKe31Uwt4tb4LtIfcjnjeGVDbw47Qy/view)",
+    "bytes": "21831",
+    "SHA-256": "b1c77c05c838b56cac2ded295a2efc73db4454af659adad59fab8ed546a2da1b",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI; 설계 PASS, 809 PASS/104 SKIP/1 FAIL; 역사"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Version 초기 macOS Intel",
+   "links": [
+    {
+     "text": "ENV-10 Version 초기 macOS Intel",
+     "url": "https://drive.google.com/file/d/1VlBQH9nKcryM59_4Z2UgYkHRFbMaPY4F/view"
+    }
+   ],
+   "sha256": [
+    "ed27247e1dc84074cfd4e7f035d6e6fd0ba6a19fe99542fb0724248bf72428ea"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Version 초기 macOS Intel](https://drive.google.com/file/d/1VlBQH9nKcryM59_4Z2UgYkHRFbMaPY4F/view)",
+    "bytes": "22379",
+    "SHA-256": "ed27247e1dc84074cfd4e7f035d6e6fd0ba6a19fe99542fb0724248bf72428ea",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI; 설계 PASS, 809 PASS/104 SKIP/1 FAIL; 역사"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Version 수정 Windows x64",
+   "links": [
+    {
+     "text": "ENV-10 Version 수정 Windows x64",
+     "url": "https://drive.google.com/file/d/1mexhbntiJkqwDP_z1Ez7eHdZ1ifRup7i/view"
+    }
+   ],
+   "sha256": [
+    "9bf1a4033bd9313b6020e782fa1c4a33607c217f8ef5fcee7f363dcb71ded2bd"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Version 수정 Windows x64](https://drive.google.com/file/d/1mexhbntiJkqwDP_z1Ez7eHdZ1ifRup7i/view)",
+    "bytes": "19934",
+    "SHA-256": "9bf1a4033bd9313b6020e782fa1c4a33607c217f8ef5fcee7f363dcb71ded2bd",
+    "내부 선택 조회 / 실제 readback 근거": "CI48896340336; 914 PASS, design PASS 출력 후 SQLite cleanup FAIL; metadata SHA 일치"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Version 수정 Linux x64",
+   "links": [
+    {
+     "text": "ENV-10 Version 수정 Linux x64",
+     "url": "https://drive.google.com/file/d/1ajAvcbaDJ2fFP5Z6OjB_OqRnF90fcEn0/view"
+    }
+   ],
+   "sha256": [
+    "85e9a3de8db20694400d424f14651f04f294d004ad7662db56faef3130b28048"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Version 수정 Linux x64](https://drive.google.com/file/d/1ajAvcbaDJ2fFP5Z6OjB_OqRnF90fcEn0/view)",
+    "bytes": "20071",
+    "SHA-256": "85e9a3de8db20694400d424f14651f04f294d004ad7662db56faef3130b28048",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI 810 PASS/104 SKIP, design PASS"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Version 수정 macOS ARM64",
+   "links": [
+    {
+     "text": "ENV-10 Version 수정 macOS ARM64",
+     "url": "https://drive.google.com/file/d/11KObgeu4YLuU0Gwj9BukWKgbrj2diODW/view"
+    }
+   ],
+   "sha256": [
+    "797bf3bb66c387341f37574efcd63159ecc79864bfe49d4c3b5564b88500f8bd"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Version 수정 macOS ARM64](https://drive.google.com/file/d/11KObgeu4YLuU0Gwj9BukWKgbrj2diODW/view)",
+    "bytes": "20005",
+    "SHA-256": "797bf3bb66c387341f37574efcd63159ecc79864bfe49d4c3b5564b88500f8bd",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI 810 PASS/104 SKIP, design PASS"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 Version 수정 macOS Intel",
+   "links": [
+    {
+     "text": "ENV-10 Version 수정 macOS Intel",
+     "url": "https://drive.google.com/file/d/1pagAQONF_uZetOEz8hIECYdch4qFpjhV/view"
+    }
+   ],
+   "sha256": [
+    "e60ab1fea72893c23016fc2f9e37e4e9766432f349154f9835eb4e78cde2fa27"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 Version 수정 macOS Intel](https://drive.google.com/file/d/1pagAQONF_uZetOEz8hIECYdch4qFpjhV/view)",
+    "bytes": "20650",
+    "SHA-256": "e60ab1fea72893c23016fc2f9e37e4e9766432f349154f9835eb4e78cde2fa27",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI 810 PASS/104 SKIP, design PASS"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 누적 Alpha Linux x64",
+   "links": [
+    {
+     "text": "ENV-10 누적 Alpha Linux x64",
+     "url": "https://drive.google.com/file/d/1S3f4bbVgtb7cf_JC3uzmJ_Wpysda9DGG/view"
+    }
+   ],
+   "sha256": [
+    "fc19794aa0851b33e3818041aa1c351884cbaee5dd795b3d6b0d8d6508a568ac"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 누적 Alpha Linux x64](https://drive.google.com/file/d/1S3f4bbVgtb7cf_JC3uzmJ_Wpysda9DGG/view)",
+    "bytes": "39260",
+    "SHA-256": "fc19794aa0851b33e3818041aa1c351884cbaee5dd795b3d6b0d8d6508a568ac",
+    "내부 선택 조회 / 실제 readback 근거": "CI49234846377; exact502 blobs/160 delta; 859 PASS/116 SKIP"
+   }
+  },
+  {
+   "area": "06 검증 및 시험 자산",
+   "source_table": "공용 분석 산출물 (DA-06 \"공용 분석 산출물\" 표에서 옮김)",
+   "name": "ENV-10 누적 Alpha macOS ARM64",
+   "links": [
+    {
+     "text": "ENV-10 누적 Alpha macOS ARM64",
+     "url": "https://drive.google.com/file/d/1EN1pkiRK-iO2eDc0gTmLx6RPgkfYz_sF/view"
+    }
+   ],
+   "sha256": [
+    "bbe743af8993d8a7b8637357a81d0d3148b6c8147f5576975aa2b52f67d6e29b"
+   ],
+   "columns": {
+    "범위 / 기존 Drive 파일": "[ENV-10 누적 Alpha macOS ARM64](https://drive.google.com/file/d/1EN1pkiRK-iO2eDc0gTmLx6RPgkfYz_sF/view)",
+    "bytes": "40341",
+    "SHA-256": "bbe743af8993d8a7b8637357a81d0d3148b6c8147f5576975aa2b52f67d6e29b",
+    "내부 선택 조회 / 실제 readback 근거": "동일 CI exact502 blobs; 857 PASS/116 SKIP/2 timeout FAIL"
+   }
+  }
+ ]
+}

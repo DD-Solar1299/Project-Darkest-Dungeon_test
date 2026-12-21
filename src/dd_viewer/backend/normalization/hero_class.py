@@ -6,7 +6,7 @@ from decimal import Decimal, InvalidOperation
 from dd_viewer.shared.models.identity import RecordKey
 from dd_viewer.shared.models.evidence import Evidence,EvidenceType
 from dd_viewer.shared.models.snapshot import Verification
-from dd_viewer.shared.models.normalized import RecordCandidate
+from dd_viewer.shared.models.normalized import RecordCandidate, ReferenceClaim
 from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.parsed import ParseStatus
 
@@ -88,9 +88,37 @@ def class_candidate(result):
     for label,name in (("Stun","stun"),("Debuff","debuff"),("Move","move"),("Blight","poison"),
                        ("Disease","disease"),("Bleed","bleed"),("Deathblow","death_blow"),("Trap","trap")):
         field(label,"resistances",name,1,"percent")
+    # Direct declarations observed in the 15 supplied hero info files and
+    # GR preserved relationship projections. Preserve each token's provenance;
+    # no assumption about timing, amount, activation or applied effect.
+    declarations, claims = [], []
+    for node_name, field_name, target_type in (
+        ("crit", "effects", "effect"),
+        ("deaths_door", "buffs", "buff"),
+        ("deaths_door", "recovery_buffs", "buff"),
+        ("deaths_door", "recovery_heart_attack_buffs", "buff"),
+    ):
+        group = tuple(n for n in result.nodes if n.name == node_name)
+        fields = tuple(f for n in group for f in n.fields if f.name == field_name)
+        label = node_name + "." + field_name
+        if len(group) > 1 or len(fields) > 1:
+            raise ValueError("ambiguous hero declaration: " + label)
+        if not fields:
+            declarations.append((label, "MISSING", ()))
+            continue
+        tokens = fields[0].values
+        if any(not t.value.strip() for t in tokens):
+            raise ValueError("blank hero reference: " + label)
+        declarations.append((label, "DECLARED" if tokens else "EMPTY",
+            tuple((t.raw, t.value, f"line:{t.line}:col:{t.column}") for t in tokens)))
+        for token in tokens:
+            ev = _evidence(result, token, EvidenceType.DIRECT_ID)
+            evidence.append(ev)
+            claims.append(ReferenceClaim(target_type, token.value, ev))
     # Use standard field tuple payload for existing search ingestion.
     raw=tuple((f.name,tuple(t.raw for t in f.values)) for n in result.nodes if n.name=="id_index" for f in n.fields)
     parsed={"class_identity":"DOCUMENTED_PATH_WITH_INDEX","id_index":idx.value,
-        "stat_fields":tuple(rows),"localization_key_candidate":"hero_class_name_"+key}
+        "stat_fields":tuple(rows),"localization_key_candidate":"hero_class_name_"+key,
+        "declared_references":tuple(declarations)}
     return RecordCandidate(RecordKey(result.ref.source_id,"hero_class",key,result.ref.path),
-        result.ref,raw,parsed,tuple(evidence))
+        result.ref,raw,parsed,tuple(evidence),tuple(claims))

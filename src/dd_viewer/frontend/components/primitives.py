@@ -1,7 +1,7 @@
 """Common intent-only widgets. Controllers own all service calls."""
 from PySide6.QtCore import Qt,Signal
 from PySide6.QtWidgets import (QLabel,QLineEdit,QPlainTextEdit,QPushButton,QToolButton,QComboBox,
-    QTabBar,QTabWidget,QCheckBox,QScrollArea,QFrame,QVBoxLayout)
+    QTabBar,QTabWidget,QCheckBox,QScrollArea,QFrame,QVBoxLayout,QHBoxLayout)
 
 
 def label(text="",*,wrap=True):
@@ -18,10 +18,23 @@ def bind_label(widget,text):
 
 
 class ActionButton(QPushButton):
-    def __init__(self,text="",parent=None):
+    def __init__(self,text="",parent=None,*,role=None):
         super().__init__(text,parent)
         self.setAutoDefault(False)
         self.setAccessibleName(text)
+        if role not in (None,"primary","secondary"):
+            raise ValueError("unknown action role")
+        if role is not None:
+            self.setProperty("actionRole",role)
+
+
+def present_toggle(button,selected,action_text):
+    """Render confirmed selection, not a speculative click or new permission."""
+    button.setProperty("intentSelected",bool(selected))
+    button.setAccessibleName(action_text)
+    button.setToolTip(action_text)
+    button.style().unpolish(button)
+    button.style().polish(button)
 
 
 class IntentToolButton(QToolButton):
@@ -68,6 +81,25 @@ class SelectField(QComboBox):
         self.setMaxVisibleItems(12)
 
 
+def add_exact_picker_rows(layout,search,source,load,next_button,choices,open_button):
+    """Keep long exact record identities in the model; compact the visible picker."""
+    first=QHBoxLayout()
+    second=QHBoxLayout()
+    for combo in (source,choices):
+        combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        combo.setMinimumContentsLength(8)
+        combo.setMinimumWidth(0)
+        combo.currentTextChanged.connect(combo.setToolTip)
+    first.addWidget(search,1)
+    first.addWidget(source,1)
+    first.addWidget(load)
+    first.addWidget(next_button)
+    second.addWidget(choices,1)
+    second.addWidget(open_button)
+    layout.addLayout(first)
+    layout.addLayout(second)
+
+
 class ChoiceField(QCheckBox):
     """Text is both visible label and keyboard-accessible name."""
     def __init__(self,text="",parent=None):
@@ -80,6 +112,31 @@ class SegmentBar(QTabBar):
         super().__init__(parent)
         self.setUsesScrollButtons(True)
         self.setElideMode(Qt.TextElideMode.ElideRight)
+
+
+class SegmentChoice(SegmentBar):
+    """Stable typed choice values; disabled choices cannot be user selected."""
+    @property
+    def currentIndexChanged(self):
+        return self.currentChanged
+
+    def addItem(self,text,value):
+        index=self.addTab(text)
+        self.setTabData(index,value)
+        return index
+
+    def findData(self,value):
+        return next((i for i in range(self.count()) if self.tabData(i)==value),-1)
+
+    def currentData(self):
+        return self.tabData(self.currentIndex()) if self.currentIndex()>=0 else None
+
+    def itemText(self,index):
+        return self.tabText(index)
+
+    def setItemText(self,index,text):
+        self.setTabText(index,text)
+        self.setTabToolTip(index,text)
 
 
 class DetailTabs(QTabWidget):

@@ -10,6 +10,8 @@ class BuildLibraryPanel(QWidget):
     def __init__(self,panel,service):
         super().__init__()
         self.panel,self.service=panel,service
+        self._message_key="label.session_only_restarting_discards_data_no_disk_writes"
+        self._message_suffix=False
         self.library=None
         self.context=None
         self.meta_key=None
@@ -19,11 +21,12 @@ class BuildLibraryPanel(QWidget):
         self.pending=False
         self.ready=False
         layout=QVBoxLayout(self)
-        self.message=QLabel("Session only — restarting discards data; no disk writes")
+        self.message=QLabel(self.panel.shell.ui(self._message_key))
         self.message.setTextFormat(Qt.TextFormat.PlainText)
         self.message.setWordWrap(True)
         layout.addWidget(self.message)
-        box=QGroupBox("Hero metadata — user values only")
+        box=QGroupBox()
+        self.metadata_box=box
         group=QVBoxLayout(box)
         self.recommendation=QLabel()
         self.recommendation.setTextFormat(Qt.TextFormat.PlainText)
@@ -41,7 +44,8 @@ class BuildLibraryPanel(QWidget):
             self.roles[role]=combo
         group.addLayout(row)
         row=QHBoxLayout()
-        row.addWidget(QLabel("User recommended ranks"))
+        self.ranks_label=QLabel()
+        row.addWidget(self.ranks_label)
         self.ranks=tuple(QCheckBox(str(n)) for n in range(1,5))
         for w in self.ranks:row.addWidget(w)
         group.addLayout(row)
@@ -87,6 +91,32 @@ class BuildLibraryPanel(QWidget):
         self.delete_saved.clicked.connect(self.delete_record)
         self.save_partial.clicked.connect(self.commit_partial)
         self.refresh()
+        self.translate()
+
+    def translate(self):
+        ui=self.panel.shell.ui
+        self.metadata_box.setTitle(ui("label.hero_metadata_user_values_only"))
+        self.ranks_label.setText(ui("label.user_recommended_ranks"))
+        self.tags.setPlaceholderText(ui("hint.user_tags_one_per_line"))
+        self.name.setPlaceholderText(ui("hint.build_name"))
+        for widget,key in ((self.save_meta,"action.save_user_roles_tags_session"),(self.save_new,"action.save_new"),(self.update_saved,"action.update_selected"),(self.load_saved,"action.load_recheck"),(self.copy_saved,"action.duplicate"),(self.delete_saved,"action.delete"),(self.save_partial,"action.save_checked_partial_copy")):
+            widget.setText(ui(key))
+        for combo in self.roles.values():
+            combo.setItemText(1,ui("field.primary"))
+            combo.setItemText(2,ui("field.secondary"))
+        if self.records.count():self.records.setItemText(0,ui("field.select_saved_build"))
+        self.render_recommendation()
+        self.render_message()
+        self.show_record(self.selected())
+        if self.checked is not None and self.check_target is not None:
+            self.render_check(self.checked)
+
+    def render_message(self):
+        self.message.setText(self.panel.shell.ui(self._message_key)+(self.panel.shell.ui("label.session_only") if self._message_suffix else ""))
+
+    def set_message(self,key,session=False):
+        self._message_key,self._message_suffix=key,session
+        self.render_message()
 
     def refresh(self):
         if self.service is None:return
@@ -101,7 +131,7 @@ class BuildLibraryPanel(QWidget):
         old=self.records.currentData()
         self.records.blockSignals(True)
         self.records.clear()
-        self.records.addItem("Select saved build",None)
+        self.records.addItem(self.panel.shell.ui("field.select_saved_build"),None)
         for record in self.library.records:
             d=record.draft
             self.records.addItem(f"{d.name} | {d.hero_ref.data_id} | {record.build_id} | r{record.revision} | {d.dependency_status}",record.build_id)
@@ -120,7 +150,7 @@ class BuildLibraryPanel(QWidget):
         self.meta_key=None
         self.checked=None
         self.check_target=None
-        self.recommendation.setText("No current exact hero")
+        self.recommendation.setText(self.panel.shell.ui("label.no_current_exact_hero"))
         self.load_meta_fields(None)
         self.refresh_buttons()
 
@@ -131,9 +161,16 @@ class BuildLibraryPanel(QWidget):
             self.meta_key=key
             value=next((x for x in self.library.metadata if hero_key(x.hero_ref)==key),None) if self.library else None
             self.load_meta_fields(value)
+        self.render_recommendation()
+
+    def render_recommendation(self):
+        snapshot=self.context
+        if snapshot is None:
+            self.recommendation.setText(self.panel.shell.ui("label.no_current_exact_hero"))
+            return
         rec=snapshot.initial_recommendation
-        label="User-provided initial recommendation (not official): "+(" | ".join(rec) if rec else "NO BOUND ROW")
-        self.recommendation.setText(label+"\nOriginal game tags: "+snapshot.original_tags_status+" | Analysis: "+snapshot.analysis_tags_status)
+        label=self.panel.shell.ui("label.user_provided_initial_recommendation_not_official")+(" | ".join(rec) if rec else "NO BOUND ROW")
+        self.recommendation.setText(label+self.panel.shell.ui("status.original_game_tags")+snapshot.original_tags_status+self.panel.shell.ui("status.analysis")+snapshot.analysis_tags_status)
 
     def load_meta_fields(self,value):
         for role,combo in self.roles.items():
@@ -142,7 +179,7 @@ class BuildLibraryPanel(QWidget):
         for n,w in enumerate(self.ranks,1):w.setChecked(value is not None and n in value.recommended_ranks)
         self.tags.setPlainText("\n".join(value.tags) if value is not None else "")
         labels=(*value.primary,*value.secondary,*value.tags) if value is not None else ()
-        self.hashtags.setText("Saved user tags: "+" ".join("#"+x for x in labels))
+        self.hashtags.setText(self.panel.shell.ui("label.saved_user_tags")+" ".join("#"+x for x in labels))
 
     def record_changed(self,*_):
         self.checked=None
@@ -155,13 +192,14 @@ class BuildLibraryPanel(QWidget):
     def show_record(self,record):
         if record is None:self.details.clear();return
         d=record.draft
-        self.details.setPlainText(f"Session only | {record.storage_status} | {d.dependency_status}\n"
-            f"Build {record.build_id} | revision {record.revision} | input generation {d.selection.generation}\n"
-            f"Observed index revision {d.observed_index_revision} (must recheck)\n"
-            f"Virtual Resolve {d.selection.resolve_level} | direct {d.selection.direct_mode}\n"
+        ui=self.panel.shell.ui
+        self.details.setPlainText(ui("status.session_only_value_value").format(record_storage_status=record.storage_status,d_dependency_status=d.dependency_status)
+            +ui("field.build_value_revision_value_input_generation_value").format(record_build_id=record.build_id,record_revision=record.revision,selection_generation=d.selection.generation)
+            +ui("field.observed_index_revision_value_must_recheck").format(d_observed_index_revision=d.observed_index_revision)
+            +ui("label.virtual_resolve_value_direct_value").format(selection_resolve_level=d.selection.resolve_level,direct_mode=d.selection.direct_mode,selection_direct_mode=d.selection.direct_mode)
             +"\n".join(f"{r.entity_type} | {r.data_id} | {r.source_id} | {r.record_id} | r{r.record_revision}" for r in d.references)
-            +"\n"+"\n".join(f"UNRESOLVED {i.ref.data_id}: {i.reason}" for i in d.issues)
-            +"\nExecution BLOCKED; no calculated values stored.")
+            +"\n"+"\n".join(ui("label.unresolved_value_value").format(ref_data_id=i.ref.data_id,i_reason=i.reason) for i in d.issues)
+            +ui("status.execution_blocked_no_calculated_values_stored"))
 
     def update_buttons(self,*,valid,pending,ready):
         self.valid,self.pending,self.ready=valid,pending,ready
@@ -189,9 +227,9 @@ class BuildLibraryPanel(QWidget):
         if result.status is ResultStatus.OK:
             self.library=result.data
             self.populate_records()
-            self.message.setText(message+" — session only")
+            self.set_message(message,session=True)
         else:
-            self.message.setText(result.errors[0].message_key if result.errors else result.status.value)
+            self.set_message(result.errors[0].message_key if result.errors else result.status.value)
             self.refresh()
         self.refresh_buttons()
 
@@ -203,9 +241,9 @@ class BuildLibraryPanel(QWidget):
                 tuple(r for r,w in self.roles.items() if w.currentData()=="SECONDARY"),
                 tuple(n for n,w in enumerate(self.ranks,1) if w.isChecked()),
                 tuple(line.strip() for line in self.tags.toPlainText().splitlines() if line.strip()))
-        except ValueError as exc:self.message.setText(str(exc));return
+        except ValueError as exc:self.set_message(str(exc));return
         result=self.service.save_hero_metadata(value,expected_revision=self.library.revision,confirmed=True)
-        self.accept_result(result,"Metadata saved")
+        self.accept_result(result,"label.metadata_saved")
         if result.status is ResultStatus.OK:self.load_meta_fields(value)
 
     def commit_build(self,update):
@@ -214,11 +252,11 @@ class BuildLibraryPanel(QWidget):
         record=self.selected() if update else None
         v=self.context
         try:draft=BuildDraft(self.name.text().strip(),v.hero_ref,v.selection,v.index_revision)
-        except ValueError as exc:self.message.setText(str(exc));return
-        if record is not None and QMessageBox.question(self,"Update saved build","Replace this session build?")!=QMessageBox.StandardButton.Yes:return
+        except ValueError as exc:self.set_message(str(exc));return
+        if record is not None and QMessageBox.question(self,self.panel.shell.ui("action.update_saved_build"),self.panel.shell.ui("action.replace_this_session_build"))!=QMessageBox.StandardButton.Yes:return
         result=self.service.save_build(draft,expected_revision=self.library.revision,confirmed=True,
             build_id=record.build_id if record else None,expected_build_revision=record.revision if record else None)
-        self.accept_result(result,"Build stored (partial / recheck required)")
+        self.accept_result(result,"label.build_stored_partial_recheck_required")
 
     def load_record(self):
         if self.load_saved.isEnabled():self.panel.load_saved_build(self.selected())
@@ -227,28 +265,32 @@ class BuildLibraryPanel(QWidget):
         self.check_target=record
         self.checked=check
         self.show_record(record)
-        self.details.appendPlainText("\nCurrent check r"+str(check.index_revision)+": "+
-            ("UNRESOLVED — all saved refs retained" if check.issues else "Exact refs observed; game rules still unverified"))
-        for issue in check.issues:self.details.appendPlainText(f"{issue.ref.entity_type} | {issue.ref.data_id} | {issue.ref.record_id}: {issue.reason}")
+        self.render_check(check)
         self.refresh_buttons()
+
+    def render_check(self,check):
+        ui=self.panel.shell.ui
+        self.details.appendPlainText(ui("label.current_check_r")+str(check.index_revision)+": "+
+            ui("label.unresolved_all_saved_refs_retained" if check.issues else "status.exact_refs_observed_game_rules_still_unverified"))
+        for issue in check.issues:self.details.appendPlainText(f"{issue.ref.entity_type} | {issue.ref.data_id} | {issue.ref.record_id}: {issue.reason}")
 
     def commit_partial(self):
         if not self.save_partial.isEnabled():return
         record=self.selected()
         try:draft=replace(record.draft,name=self.name.text().strip(),issues=self.checked.issues,
             observed_index_revision=self.checked.index_revision)
-        except ValueError as exc:self.message.setText(str(exc));return
-        self.accept_result(self.service.save_build(draft,expected_revision=self.library.revision,confirmed=True),"Partial copy stored, unresolved refs retained")
+        except ValueError as exc:self.set_message(str(exc));return
+        self.accept_result(self.service.save_build(draft,expected_revision=self.library.revision,confirmed=True),"action.partial_copy_stored_unresolved_refs_retained")
 
     def copy_record(self):
         if not self.copy_saved.isEnabled():return
         record=self.selected()
         self.accept_result(self.service.copy_build(record.build_id,self.name.text().strip(),expected_revision=self.library.revision,
-            expected_build_revision=record.revision,confirmed=True),"Independent copy stored")
+            expected_build_revision=record.revision,confirmed=True),"action.independent_copy_stored")
 
     def delete_record(self):
         if not self.delete_saved.isEnabled():return
         record=self.selected()
-        if QMessageBox.question(self,"Delete session build","Delete this app-only session build?")!=QMessageBox.StandardButton.Yes:return
+        if QMessageBox.question(self,self.panel.shell.ui("action.delete_session_build"),self.panel.shell.ui("action.delete_this_app_only_session_build"))!=QMessageBox.StandardButton.Yes:return
         self.accept_result(self.service.delete_build(record.build_id,expected_revision=self.library.revision,
-            expected_build_revision=record.revision,confirmed=True),"Session build removed")
+            expected_build_revision=record.revision,confirmed=True),"label.session_build_removed")

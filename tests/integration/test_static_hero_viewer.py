@@ -163,3 +163,101 @@ def test_r02_effect_buff_declarations_and_level_isolation(tmp_path):
         assert info.read_bytes()==original
     finally:
         session.close()
+
+
+def test_hero_class_declarations_render_exact_and_unknown(tmp_path):
+    """Exercise both legacy absence and the v5 real worker projection, no rule inference."""
+    import os
+    os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
+    from dataclasses import replace
+    from PySide6.QtWidgets import QApplication
+    from dd_viewer.bootstrap import create_preferences,create_diagnostics,READ_ROUTES
+    from dd_viewer.backend.parser.formats import PARSER_VERSION
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.frontend.app.shell import AppShell
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    from dd_viewer.frontend.app.hero_viewer_panel import hero_declaration_lines
+    from dd_viewer.shared.contracts.query import Page
+    from dd_viewer.shared.models.related import RelatedItem,RelationRef,RelationDirection,RelationStatus
+    from dd_viewer.shared.models.evidence import Evidence,EvidenceType
+    from dd_viewer.shared.models.identity import RecordRef
+    from uuid import uuid4
+
+    app=QApplication.instance() or QApplication([])
+    session=create_read_session()
+    bridge=TaskBridge(create_read_session,diagnostics=create_diagnostics())
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.viewer"))
+    fav,settings=create_preferences(nav,ui_language="english")
+    window=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        def run(cmd):return session.execute(cmd,lambda:False)
+        root=tmp_path/"source"
+        folder=root/"heroes"/"alpha"
+        folder.mkdir(parents=True)
+        info=folder/"alpha.info.darkest"
+        original=b'id_index: .index 0\ncrit: .effects "one" "not_found"\ndeaths_door: .buffs "sharp" .recovery_buffs\n'
+        info.write_bytes(original)
+        (root/"effects").mkdir()
+        (root/"effects"/"a.effects.darkest").write_text('effect: .name "one" .chance 100%',encoding="utf-8")
+        (root/"shared"/"buffs").mkdir(parents=True)
+        (root/"shared"/"buffs"/"a.buffs.json").write_text('{"buffs":[{"id":"sharp"}]}',encoding="utf-8")
+        p=run(ReadCommand(R.PREVIEW,path=str(root),source_type=SourceType.LOCAL_MOD)).data
+        source=run(ReadCommand(R.REGISTER,token=p.token,confirmed=True)).data.refresh_ref
+        assert run(ReadCommand(R.REFRESH,source_id=source.source_id,source_revision=source.source_revision,confirmed=True)).status is ResultStatus.OK
+        page=run(ReadCommand(R.VIEW_LIST,query=Query("hero_list","english",page_request=PageRequest(24)),source_types=(SourceType.LOCAL_MOD,))).data
+        ref=page.items[0].record_ref
+        v=run(ReadCommand(R.HERO_DETAIL,record_ref=ref,expected_index_revision=page.index_revision,hero_language="english",source_types=(SourceType.LOCAL_MOD,))).data
+        detail=v.detail
+        rev=page.index_revision
+        ui=window.ui
+        if PARSER_VERSION=="4":
+            assert "declared_references" not in detail.record.parsed_data
+            assert hero_declaration_lines(detail,rev,ui)[-1]==ui("display.state.unknown")
+            # Explicit synthetic typed projection exercises the independent FE consumer on v4.
+            file=detail.record.related_files[0]
+            declarations=(("crit.effects","DECLARED",(('"one"',"one","line:2:col:16"),('"not_found"',"not_found","line:2:col:22"))),
+                ("deaths_door.buffs","DECLARED",(('"sharp"',"sharp","line:3:col:21"),)),
+                ("deaths_door.recovery_buffs","EMPTY",()),
+                ("deaths_door.recovery_heart_attack_buffs","MISSING",()))
+            def edge(kind,value,raw,span,status):
+                ev=Evidence(ref.source_id,file,span,raw,EvidenceType.DIRECT_ID)
+                target=RecordRef(kind,uuid4(),value,ref.source,ref.source_id,record_revision=1) if status is RelationStatus.RESOLVED else None
+                return RelatedItem(RelationDirection.OUTGOING,RelationRef(ref,kind,value,target,(),status,ev,rev))
+            items=(edge("effect","one",'"one"',"line:2:col:16",RelationStatus.RESOLVED),
+                edge("effect","not_found",'"not_found"',"line:2:col:22",RelationStatus.MISSING),
+                edge("buff","sharp",'"sharp"',"line:3:col:21",RelationStatus.RESOLVED))
+            detail=replace(detail,record=replace(detail.record,parsed_data={**detail.record.parsed_data,"declared_references":declarations}),related=Page(items=items,index_revision=rev,total=3))
+            v=replace(v,detail=detail)
+        else:
+            assert "declared_references" in detail.record.parsed_data
+        lines="\n".join(hero_declaration_lines(detail,rev,ui))
+        assert "crit.effects: DECLARED" in lines
+        assert "effect: one | RESOLVED |" in lines
+        assert "effect: not_found | MISSING |" in lines
+        assert "buff: sharp | RESOLVED |" in lines
+        assert "deaths_door.recovery_buffs: EMPTY" in lines
+        assert "deaths_door.recovery_heart_attack_buffs: MISSING" in lines
+        assert ui("alpha.declaration.unverified") in lines
+        incomplete=replace(detail,related=Page(items=(),index_revision=rev,total=0))
+        assert "effect: one | UNKNOWN |" in "\n".join(hero_declaration_lines(incomplete,rev,ui))
+        assert hero_declaration_lines(detail,rev,ui,stale=True)[-1]==ui("display.state.unknown")
+        window.show()
+        window.open_route("hero.viewer")
+        panel=window.hero_viewer_panel
+        panel.expected=(ref,rev)
+        panel.stale=False
+        panel.render_context_reports(v)
+        panel.tabs.setCurrentIndex(7)
+        assert panel.panes["Related"].isReadOnly()
+        assert lines in panel.panes["Related"].toPlainText()
+        for width,height in ((1280,800),(800,600)):
+            window.resize(width,height)
+            app.processEvents()
+            assert not window.grab().isNull()
+        panel.clear_snapshot()
+        assert not panel.panes["Related"].toPlainText()
+        assert info.read_bytes()==original
+    finally:
+        window.close()
+        assert bridge.shutdown()
+        session.close()

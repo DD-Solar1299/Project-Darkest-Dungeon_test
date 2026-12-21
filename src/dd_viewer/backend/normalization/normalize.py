@@ -72,6 +72,8 @@ def normalize(result):
         claims = []
         for f in node.fields:
             target = ("effect" if entity in ("combat_skill", "combat_move_skill", "riposte_skill") and f.name == "effect"
+                else "effect" if entity == "combat_skill" and f.name in ("human_effects", "beast_effects")
+                else "effect" if entity == "effect" and f.name == "riposte_effect"
                 else "buff" if entity == "effect" and f.name == "buff_ids"
                 else "upgrade_requirement" if entity in ("weapon", "armour") and f.name == "upgradeRequirementCode"
                 else None)
@@ -79,7 +81,7 @@ def normalize(result):
                 # Empty/whitespace-only direct IDs cannot form ReferenceClaim.
                 # Keep their original fields below; never trim a nonblank ID.
                 claims.extend(ReferenceClaim(target, v.value, _evidence(result, v)) for v in f.values
-                    if (v.value.strip() if target in ("effect", "buff") else v.value))
+                    if v.value.strip())
         # Preserve raw token order and empty fields; no integer coercion of IDs or rank strings.
         raw = tuple((f.name, tuple(v.raw for v in f.values)) for f in node.fields)
         parsed = {"node": node.name, "fields": tuple((f.name, tuple(v.value for v in f.values)) for f in node.fields)}
@@ -87,7 +89,10 @@ def normalize(result):
     if errors:
         return NormalizationReport((), tuple(errors), False)
     if result.kind is FileKind.HERO_INFO:
-        hero=class_candidate(result)
+        try:
+            hero=class_candidate(result)
+        except ValueError as exc:
+            return NormalizationReport((), (str(exc),), False)
         if hero is not None:
             candidates.append(hero)
     return NormalizationReport(tuple(candidates), (), True)
@@ -111,18 +116,22 @@ def _buffs(result):
     buffs = _object_value(result.structured, "buffs")
     if not isinstance(buffs, tuple):
         return NormalizationReport((), ("missing or ambiguous buffs array",), False)
-    out, seen = [], set()
+    out, seen, errors = [], {}, []
     for i, buff in enumerate(buffs):
         data_id = _object_value(buff, "id")
-        if not isinstance(data_id, str) or not data_id.strip() or data_id in seen:
-            return NormalizationReport((), ("missing or ambiguous buff identity",), False)
-        seen.add(data_id)
+        if not isinstance(data_id, str) or not data_id.strip():
+            errors.append(f"missing or ambiguous buff identity at buffs[{i}].id")
+            continue
+        if data_id in seen:
+            errors.append(f"duplicate buff identity {data_id!r}: buffs[{seen[data_id]}].id and buffs[{i}].id")
+            continue
+        seen[data_id] = i
         key = RecordKey(result.ref.source_id, "buff", data_id, result.ref.path)
         evidence = Evidence(result.ref.source_id, result.ref, f"buffs[{i}].id", data_id,
             EvidenceType.DIRECT_ID, Verification.UNVERIFIED, result.parser_version, fingerprint=result.fingerprint)
         raw = _json_projection(buff)
         out.append(RecordCandidate(key, result.ref, raw, {"buff": raw}, (evidence,)))
-    return NormalizationReport(tuple(out), (), True)
+    return NormalizationReport((), tuple(errors), False) if errors else NormalizationReport(tuple(out), (), True)
 
 
 def _upgrades(result):

@@ -165,3 +165,38 @@ def test_localization_diagnostic_session_scope_revision_and_binary(tmp_path):
         assert execute(session,ReadOperation.REMOVE,source_id=source.source_id,source_revision=0,confirmed=True).status is ResultStatus.OK
         assert execute(session,ReadOperation.LOC_DIAGNOSE,**params).errors[0].code is ErrorCode.ACCESS_DENIED
     finally:session.close()
+
+def test_external_import_status_preserves_registered_copy_preview(tmp_path):
+    from dd_viewer.shared.contracts.workspace_copy import CopyIntent, CopyOperation as Op
+
+    root = tmp_path / "mod"
+    (root / "heroes").mkdir(parents=True)
+    original = root / "a.json"
+    original.write_bytes(b'{"name":"original"}')
+    before = hashlib.sha256(original.read_bytes()).hexdigest()
+    session = create_read_session()
+    try:
+        ref = register(session, root, SourceType.LOCAL_MOD)
+        assert refresh(session, ref).status is ResultStatus.OK
+
+        def run(op, **kwargs):
+            result = execute(session, ReadOperation.WORKSPACE,
+                             workspace=CopyIntent(op, **kwargs))
+            assert result.status is ResultStatus.OK
+            return result.data
+
+        listed = run(Op.LIST)
+        selected = next(row for row in listed.sources if row.path == "a.json")
+        pending = run(Op.PREVIEW, selections=(selected.selection_id,))
+        assert pending.plan_id is not None and pending.outcome == "PREVIEW"
+        for _ in range(2):
+            blocked = run(Op.IMPORT_STATUS)
+            assert blocked == replace(pending, outcome="IMPORT_BLOCKED")
+            assert blocked.import_blocker.startswith("A01_UNVERIFIED")
+        staged = run(Op.APPLY, plan_id=pending.plan_id, confirmed=True)
+        assert staged.outcome == "STAGED" and len(staged.drafts) == 1
+        assert not staged.registered
+        assert run(Op.IMPORT_STATUS) == replace(staged, outcome="IMPORT_BLOCKED")
+        assert hashlib.sha256(original.read_bytes()).hexdigest() == before
+    finally:
+        session.close()

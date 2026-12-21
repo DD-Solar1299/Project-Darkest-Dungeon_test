@@ -3,6 +3,8 @@ from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QComboBox,QLineEdit,QPushButton
 from dd_viewer.frontend.app.workspace_panel import WorkspaceStatusPanel
 from dd_viewer.frontend.components.dialogs import confirm
+from dd_viewer.frontend.components.primitives import ActionButton
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
 from dd_viewer.shared.contracts.workspace_project import ProjectIntent,ProjectOperation as Op,ProjectEditView,ProjectTarget
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -23,19 +25,21 @@ class WorkspaceProjectPanel(QWidget):
         self.note=QLabel()
         self.note.setTextFormat(Qt.TextFormat.PlainText)
         self.note.setWordWrap(True)
-        self.state=WorkspaceStatusPanel()
+        self.state=WorkspaceStatusPanel(ui=shell.ui)
         layout=QVBoxLayout(self)
         for w in (self.note,self.targets,self.tokens,self.input):
             layout.addWidget(w)
         self.buttons={}
         row=QHBoxLayout()
         for op in Op:
-            b=QPushButton()
+            b=ActionButton(role="primary" if op is Op.APPLY else "secondary" if op is Op.CANCEL else None)
             b.setObjectName("project_"+op.value.lower())
             b.clicked.connect(lambda checked=False,o=op:self.request(o))
             self.buttons[op]=b
             row.addWidget(b)
         layout.addLayout(row)
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
         layout.addWidget(self.state)
         self.targets.currentIndexChanged.connect(self.update_buttons)
         self.tokens.currentIndexChanged.connect(self.update_buttons)
@@ -48,25 +52,35 @@ class WorkspaceProjectPanel(QWidget):
         return self.shell.tr_pair(ko,en)
 
     def translate(self):
-        labels={Op.OPEN:("파일 열기 / 갱신","Open / refresh file"),Op.PREVIEW:("변경 미리보기","Preview"),
-            Op.APPLY:("승인 및 적용","Approve and apply"),Op.CANCEL:("취소","Cancel"),
-            Op.UNDO:("Undo","Undo"),Op.REDO:("Redo","Redo"),Op.VALIDATE:("프로젝트 검증","Validate project")}
+        labels={Op.OPEN:"label.open_refresh_file",Op.PREVIEW:"action.preview",
+            Op.APPLY:"label.approve_and_apply",Op.CANCEL:"common.cancel",
+            Op.UNDO:"common.undo",Op.REDO:"common.redo",Op.VALIDATE:"label.validate_project"}
         for op,b in self.buttons.items():
-            b.setText(self.t(*labels[op]))
-        self.input.setPlaceholderText(self.t("정확한 토큰 원문 (JSON 문자열은 따옴표 포함)","Exact raw token (JSON strings include quotes)"))
-        self.targets.setAccessibleName(self.t("프로젝트 복사 파일","Project copied file"))
-        self.tokens.setAccessibleName(self.t("편집 가능한 값 토큰","Editable value token"))
+            b.setText(self.shell.ui(labels[op]))
+            b.setAccessibleName(b.text())
+        self.input.setPlaceholderText(self.shell.ui("hint.exact_raw_token_json_strings_include_quotes"))
+        self.targets.setAccessibleName(self.shell.ui("hint.project_copied_file"))
+        self.tokens.setAccessibleName(self.shell.ui("hint.editable_value_token"))
+        old=self.targets.blockSignals(True)
+        try:
+            for i in range(self.targets.count()):
+                target=self.targets.itemData(i)
+                self.targets.setItemText(i,self.target_text(target) if target is not None else self.shell.ui("field.select_project_file"))
+        finally:self.targets.blockSignals(old)
         self.render()
 
     def show_route(self,active):
         self.active=active
         self.update_buttons()
 
+    def target_text(self,t):
+        return self.shell.ui("field.value_generation_value").format(draft_workspace_id=t.workspace_id,draft_generation=t.generation)+f" / {t.path} / {t.reason}"
+
     def offer(self,copy_view,*,auto=False):
         prev=self.targets.currentData()
         self.targets.blockSignals(True)
         self.targets.clear()
-        self.targets.addItem(self.t("프로젝트 파일 선택","Select project file"),None)
+        self.targets.addItem(self.shell.ui("field.select_project_file"),None)
         # Successful copy result choices first, other draft files remain selectable.
         targets=list(copy_view.targets)
         keys={(t.workspace_id,t.file_id) for t in targets}
@@ -75,7 +89,7 @@ class WorkspaceProjectPanel(QWidget):
                 if (d.workspace_id,f.file_id) not in keys:
                     targets.append(ProjectTarget(d.workspace_id,d.generation,f.file_id,f.path,True,"inspect_exact_file"))
         for t in targets:
-            self.targets.addItem(f"{t.workspace_id} / {t.path} / gen {t.generation} / {t.reason}",t)
+            self.targets.addItem(self.target_text(t),t)
         idx=next((i for i in range(1,self.targets.count()) if prev is not None and
             (self.targets.itemData(i).workspace_id,self.targets.itemData(i).file_id)==(prev.workspace_id,prev.file_id)),0)
         self.targets.setCurrentIndex(idx)
@@ -95,22 +109,25 @@ class WorkspaceProjectPanel(QWidget):
 
     def render(self):
         v=self.view
-        text=self.t("Workspace 내부 편집 Viewer · 전용 Viewer 연결 미지원 · 원본/물리 저장 차단",
-                    "Workspace internal edit viewer · domain Viewer unavailable · original and physical save blocked")
+        text=self.shell.ui("status.workspace_internal_edit_viewer_domain_viewer_unavailable_original_and_")
         if self.stale:
-            text+="\n"+self.t("이전 결과 — 프로젝트 목록/파일 갱신 필요","Historical result — refresh project list/file")
+            text+="\n"+self.shell.ui("label.historical_result_refresh_project_list_file")
         if v is not None:
-            text+=f"\n{v.target.path} | {v.target.workspace_id} | gen {v.state.generation} | {v.target.reason}"
+            text+="\n"+v.target.path+" | "+self.shell.ui("field.value_generation_value").format(draft_workspace_id=v.target.workspace_id,draft_generation=v.state.generation)+" | "+v.target.reason
             if v.truncated:
-                text+=" | "+self.t("일부 토큰","Partial token list")
+                text+=" | "+self.shell.ui("label.partial_token_list")
             if v.proposed is not None:
                 text+="\n"+v.proposed[0]+" → "+v.proposed[1]
-        self.note.setText(text)
+        present_status_badge(self.note,text,state=DataState.STALE if self.stale and v is not None else DataState.PARTIAL if v is not None and v.truncated else None)
+        previous_token=self.tokens.currentData()
         self.tokens.blockSignals(True)
         self.tokens.clear()
         if v is not None:
             for token in v.tokens:
                 self.tokens.addItem(f"{token.start}:{token.end} | {token.raw}",token)
+        if previous_token is not None:
+            index=next((i for i in range(self.tokens.count()) if self.tokens.itemData(i)==previous_token),-1)
+            if index>=0:self.tokens.setCurrentIndex(index)
         self.tokens.blockSignals(False)
         state=v.state if v else None
         if self.stale and state is not None:
@@ -121,6 +138,7 @@ class WorkspaceProjectPanel(QWidget):
         self.update_buttons()
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         v=self.view
         ready=self.active and self.task_id is None and self.bridge.accepting
         selected=self.targets.currentData()
@@ -149,9 +167,8 @@ class WorkspaceProjectPanel(QWidget):
             if v.state.preview is not None:
                 return
             # Save is unavailable until A01. No implicit discard on selection.
-            message=self.t("실제 저장은 차단되어 있어. 현재 미등록 초안 전체와 편집 이력을 폐기하고 다른 프로젝트를 열까?",
-                           "Physical save is blocked. Discard the entire current unregistered draft and edit history, then switch projects?")
-            if not confirm(self,self.t("미저장 프로젝트 전환 (저장 불가)","Unsaved project switch (save unavailable)"),message):
+            message=self.shell.ui("status.physical_save_is_blocked_discard_the_entire_current_unregistered_draft")
+            if not confirm(self,self.shell.ui("label.unsaved_project_switch_save_unavailable"),message):
                 self.targets.setCurrentIndex(next((i for i in range(1,self.targets.count()) if
                     self.targets.itemData(i).workspace_id==v.target.workspace_id and self.targets.itemData(i).file_id==v.target.file_id),0))
                 return
@@ -163,7 +180,7 @@ class WorkspaceProjectPanel(QWidget):
         if op in (Op.APPLY,Op.CANCEL):
             kw["preview_id"]=v.state.preview.preview_id
         if op is Op.APPLY:
-            if not confirm(self,self.t("프로젝트 변경 승인","Approve project change"),v.proposed[0]+" → "+v.proposed[1]):
+            if not confirm(self,self.shell.ui("label.approve_project_change"),v.proposed[0]+" → "+v.proposed[1]):
                 return
             if not self.bridge.accepting or self.stale or self.view!=v:
                 return

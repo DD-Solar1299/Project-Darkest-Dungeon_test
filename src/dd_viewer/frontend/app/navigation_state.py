@@ -45,10 +45,7 @@ class NavigationState:
         return True
 
     def enter(self,key):
-        if not self.collapsed and key not in self.pinned and key!=self.suppressed:
-            self.hover=key
-        elif self.hover!=key:
-            self.hover=None
+        self.hover=None
 
     def leave(self,key):
         if self.hover==key:
@@ -57,7 +54,7 @@ class NavigationState:
             self.suppressed=None
 
     def expanded(self,key):
-        return not self.collapsed and (key in self.pinned or self.hover==key)
+        return not self.collapsed and key in self.pinned
 
     def navigate(self,route_id,context=None):
         resolution=self.service.resolve_menu(route_id)

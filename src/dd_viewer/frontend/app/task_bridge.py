@@ -3,6 +3,7 @@ from queue import Queue
 from threading import Event
 from dataclasses import replace
 from uuid import uuid4
+import logging
 from PySide6.QtCore import QObject,QThread,Signal,Slot,Qt
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
 from dd_viewer.shared.contracts.task import TaskRef,TaskEvent,TaskState,is_current,accept_transition
@@ -33,19 +34,23 @@ class _Thread(QThread):
             try:
                 session=self.factory()
             except Exception:
+                logging.getLogger('dd_viewer').exception('Read service initialization failed')
                 session=None
             while True:
                 job=self.queue.get()
                 if job is None:
                     break
                 task,command,cancel=job
+                logging.getLogger('dd_viewer').info('Task %s %s started',task.operation_id,command.operation.value)
                 self.delivered.emit(TaskEvent(replace(task,state=TaskState.RUNNING),1,"task.running"),None)
                 try:
                     result=session.execute(command,cancel.is_set) if session is not None else failed("worker.start_failed")
                     if not isinstance(result,Result):
                         result=failed()
                 except Exception:
+                    logging.getLogger('dd_viewer').exception('Read service task failed')
                     result=failed()
+                logging.getLogger('dd_viewer').info('Task %s finished %s',task.operation_id,result.status.value)
                 result=replace(result,operation_id=task.operation_id)
                 self.delivered.emit(TaskEvent(replace(task,state=TERMINAL[result.status]),3,
                     "task."+TERMINAL[result.status].value.lower(),result_ref=task.operation_id),result)

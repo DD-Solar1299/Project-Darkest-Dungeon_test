@@ -10,7 +10,7 @@ from dd_viewer.shared.models.file_ref import FileRef, FileType, ReadStatus
 from dd_viewer.shared.models.identity import Fingerprint, require_revision
 from dd_viewer.shared.models.inventory import FileKind, ScanMode, HashStatus, ScanStatus, DeltaKind, FileEntry, FileDelta, ScanReport
 
-CLASSIFIER_VERSION = "3"
+CLASSIFIER_VERSION = "4"
 _SUFFIXES = (
     (".info.darkest", FileKind.HERO_INFO, FileType.INFO_DARKEST),
     (".art.darkest", FileKind.HERO_ART, FileType.ART_DARKEST),
@@ -35,7 +35,21 @@ _SUFFIXES = (
 
 
 def classify(path):
-    name = path.rsplit("/", 1)[-1].casefold()
+    parts = path.casefold().split("/")
+    name = parts[-1]
+    directories = parts[:-1]
+    # Same suffix is used for monster definitions. V1 has no monster
+    # normalization contract; preserve these as generic parsed DARKest files.
+    # The nearest explicit actor domain wins, never a filename substring.
+    actor_domain = next((p for p in reversed(directories) if p in ("heroes", "monsters")), None)
+    if actor_domain == "monsters" and name.endswith((".info.darkest", ".art.darkest")):
+        return FileKind.DARKEST, FileType.OTHER
+    # Installation starting-save templates are not domain definition arrays.
+    # They are generic JSON observations, never live Save registration.
+    if name.endswith(".json") and any(
+            a == "scripts" and b == "starting_save"
+            for a, b in zip(directories, directories[1:])):
+        return FileKind.JSON, FileType.OTHER
     if name == "project.xml":
         return FileKind.MOD_METADATA, FileType.OTHER
     if name == "modfiles.txt":
@@ -87,9 +101,10 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
             prefix = stack.pop()
             try:
                 folder = root if not prefix else under(root, prefix, directory=True)
-                visited_dirs[prefix] = signature(folder.lstat())
+                before_dir = signature(folder.lstat())
                 with os.scandir(folder) as children:
                     names = sorted((c.name for c in children), key=lambda n: (n.casefold(), n))
+                visited_dirs[prefix] = (before_dir, tuple(names))
             except (OSError, ValueError):
                 diagnostics.append("directory unavailable:" + prefix)
                 continue
@@ -111,17 +126,25 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
                         under(root, path, directory=True)
                         stack.append(path)
                         continue
-                    under(root, path)
                     previous_entry = old.get(path)
                     kind, file_type = classify(path)
                     metadata_same = previous_entry is not None and (
                         previous_entry.size_bytes, previous_entry.mtime_ns, previous_entry.file_identity
                     ) == (st.st_size, st.st_mtime_ns, (st.st_dev, st.st_ino))
                     if mode is ScanMode.INCREMENTAL and metadata_same and previous_entry.ref.fingerprint is not None:
+                        checked = under(root, path).lstat()
+                        if signature(checked) != signature(st):
+                            raise UnsafePath("entry changed before metadata reuse")
                         fingerprint = previous_entry.ref.fingerprint
                         hash_status = HashStatus.METADATA_ONLY
                     else:
+                        # digest_checked already performs checked_path/under,
+                        # handle identity and post-read path rechecks. Avoid a
+                        # redundant walk of all ancestors for verified reads.
+                        initial = signature(st)
                         digest, st = digest_checked(root, path, cancelled=cancelled)
+                        if signature(st) != initial:
+                            raise UnsafePath("entry changed before hashing")
                         fingerprint = Fingerprint(digest)
                         hash_status = HashStatus.VERIFIED
                     ref = FileRef(path, file_type=file_type, source=scope.ref.source_type, exists=True,
@@ -144,13 +167,36 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
                     diagnostics.append("entry unavailable:" + path)
         # Recheck enumerated directory and file metadata before declaring coverage.
         # This catches observed mutations, not an OS handle/race safety proof.
-        for relative, before in visited_dirs.items():
+        for relative, (before, names) in visited_dirs.items():
             if cancelled():
                 raise InterruptedError
             try:
-                folder = root if not relative else under(root, relative, directory=True)
-                if signature(folder.lstat()) != before:
+                folder = checked_path(root, directory=True) if not relative else under(root, relative, directory=True)
+                after = signature(folder.lstat())
+                # Directory allocation size is not content length on Windows.
+                # Always re-enumerate the same directory and verify identity and
+                # mtime around enumeration; membership changes remain fatal.
+                current_names = None
+                if before[:2] == after[:2]:
+                    with os.scandir(folder) as children:
+                        current_names = {c.name for c in children}
+                    final = signature(folder.lstat())
+                else:
+                    final = after
+                stable = (before[:2] == after[:2] == final[:2]
+                    and before[3] == after[3] == final[3]
+                    and current_names == set(names))
+                if not stable:
                     diagnostics.append("directory changed:" + relative)
+                    fields = ",".join(label for label, a, b in zip(
+                        ("device", "inode", "size", "mtime_ns"), before, final) if a != b)
+                    detail = "directory change detail:" + relative + " fields=" + fields
+                    # Reuse the observed membership; never enumerate again
+                    # after detecting that the directory was replaced.
+                    if current_names is not None:
+                        previous_names = set(names)
+                        detail += f" added={len(current_names - previous_names)} removed={len(previous_names - current_names)}"
+                    diagnostics.append(detail)
             except (OSError, ValueError):
                 diagnostics.append("directory changed or unavailable:" + relative)
         for entry in entries:

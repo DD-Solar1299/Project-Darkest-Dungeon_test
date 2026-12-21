@@ -92,10 +92,9 @@ class ShortcutDialog(QDialog):
             and (not needle or needle in self.label_for(a).casefold()))
 
     def render(self,*_):
-        t=self.shell.tr_pair
-        self.setWindowTitle(t("바로가기","Shortcuts"))
-        self.filter.setPlaceholderText(t("바로가기 검색","Search shortcuts"))
-        self.filter.setAccessibleName(t("바로가기 검색","Search shortcuts"))
+        self.setWindowTitle(self.shell.ui("alpha.shortcut.title"))
+        self.filter.setPlaceholderText(self.shell.ui("alpha.shortcut.search"))
+        self.filter.setAccessibleName(self.shell.ui("alpha.shortcut.search"))
         while self.grid.count():
             item=self.grid.takeAt(0)
             if item.widget() is not None:
@@ -115,9 +114,9 @@ class ShortcutDialog(QDialog):
             self.grid.addWidget(button,index//COLUMNS,index%COLUMNS)
             self.buttons[address]=button
         self.empty.setVisible(not items)
-        self.empty.setText(t("표시할 바로가기가 없습니다","No shortcuts to show"))
+        self.empty.setText(self.shell.ui("alpha.shortcut.empty"))
         current=self.shell.current_address()
-        self.add_current.setText(t("현재 화면 추가","Add current screen"))
+        self.add_current.setText(self.shell.ui("alpha.shortcut.add_current"))
         self.add_current.setAccessibleName(self.add_current.text())
         self.add_current.setEnabled(not self.board.contains(current))
 
@@ -137,6 +136,6 @@ class ShortcutDialog(QDialog):
 
     def show_menu(self,address,button,pos):
         menu=QMenu(self)
-        action=menu.addAction(self.shell.tr_pair("바로가기에서 제거","Remove shortcut"))
+        action=menu.addAction(self.shell.ui("alpha.shortcut.remove"))
         action.triggered.connect(lambda checked=False:self.remove(address))
         menu.exec(button.mapToGlobal(pos))

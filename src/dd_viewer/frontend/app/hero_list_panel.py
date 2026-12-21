@@ -9,6 +9,8 @@ from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.preferences import Pin,FavoriteTarget,FavoriteKind
 from dd_viewer.frontend.app.hero_image_preview import set_standing
+from dd_viewer.frontend.components.primitives import present_toggle
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.frontend.app.hero_card import HeroCardDialog,HeroListReturnContext
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent,CopyOperation,CopyProjectsView
 
@@ -19,6 +21,7 @@ class HeroListPanel(QWidget):
         self.active=False
         self.task_id=None
         self.page=None
+        self._page_status=None
         self.stale=True
         self._columns=0
         self._items=()
@@ -37,6 +40,8 @@ class HeroListPanel(QWidget):
         self._requested_conditions=None
         self._shown_conditions=None
         self._selected=None
+        self._cursor_history=[]
+        self._requested_previous=False
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
         self.search=QLineEdit()
@@ -47,13 +52,30 @@ class HeroListPanel(QWidget):
         self.reference=QComboBox()
         self.refresh=QPushButton()
         self.next=QPushButton()
-        for w in (self.search,self.source,self.order,self.mode,self.reference,self.refresh,self.next):
-            row.addWidget(w)
+        self.previous=QPushButton()
+        self.page_size=QComboBox()
+        for count in (12,24,48,96):self.page_size.addItem(str(count),count)
+        self.page_size.setCurrentIndex(1)
+        self.page_size.setAccessibleName('페이지당 카드 수 / Cards per page')
+        self.filter_button=QPushButton()
+        self.filter_button.clicked.connect(lambda:self.filter_box.setVisible(not self.filter_box.isVisible()))
+        for w in (self.search,self.refresh,self.filter_button):row.addWidget(w)
         layout.addLayout(row)
+        self.filter_box=QWidget()
+        filters=QGridLayout(self.filter_box)
+        self._filter_controls=(self.source,self.order,self.mode,self.reference,self.page_size)
+        for i,w in enumerate(self._filter_controls):
+            w.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+            w.setMinimumContentsLength(8)
+            w.currentTextChanged.connect(w.setToolTip)
+            filters.addWidget(w,i//3,i%3)
+        layout.addWidget(self.filter_box)
         self.note=QLabel()
         self.note.setTextFormat(Qt.TextFormat.PlainText)
         self.note.setWordWrap(True)
         layout.addWidget(self.note)
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
         self.scroll=QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.body=QWidget()
@@ -61,8 +83,13 @@ class HeroListPanel(QWidget):
         self.grid.setAlignment(Qt.AlignmentFlag.AlignTop|Qt.AlignmentFlag.AlignLeft)
         self.scroll.setWidget(self.body)
         layout.addWidget(self.scroll)
+        pagination=QHBoxLayout()
+        pagination.addStretch();pagination.addWidget(self.previous);pagination.addWidget(self.next)
+        layout.addLayout(pagination)
         self.refresh.clicked.connect(lambda:self.request(None))
         self.next.clicked.connect(lambda:self.request(self.page.next_cursor if self.page else None))
+        self.previous.clicked.connect(lambda:self.request(self._cursor_history[-1],previous=True) if self._cursor_history else None)
+        self.page_size.currentIndexChanged.connect(self.invalidate)
         self.search.returnPressed.connect(lambda:self.request(None))
         self.search.textChanged.connect(self.invalidate)
         self.source.currentIndexChanged.connect(self.invalidate)
@@ -82,9 +109,11 @@ class HeroListPanel(QWidget):
     def translate(self):
         if self._shown_language is not None and self._shown_language!=self.game_language():
             self.stale=True
-        for combo,options in ((self.source,[(self.t("전체","All"),None),*((s.value,s) for s in SOURCE_TYPES)]),
-                              (self.order,[(self.t(ko,en)+arrow,prefix+key) for key,ko,en in (
-                                  ("name","이름","Name"),("data_id","Data ID","Data ID"),("hp","원문 HP","Raw HP"),
+        order_keys={"name":"label.name","data_id":"common.data_id","hp":"label.raw_hp","dmg":"label.raw_mean_dmg","protection":"label.raw_prot","dodge":"label.raw_dodge","crit":"label.raw_crit","spd":"label.spd_unknown","acc":"label.acc_unknown","virtue":"label.virtue_unknown","trinkets":"label.trinkets_unknown","buffs":"label.buffs_unknown","debuffs":"label.debuffs_unknown","dialogues":"label.dialogues_unknown","skins":"label.skins_unknown"}
+        order_keys['source']='hint.select_sources'
+        for combo,options in ((self.source,[(self.shell.ui("field.all"),None),*((self.shell.ui({"base_game":"label.base_game","local_mod":"label.local_mods","steam_mod":"label.steam_workshop_mods","user_custom":"label.user_custom_mods"}[s.value]),s) for s in SOURCE_TYPES)]),
+                              (self.order,[(self.shell.ui(order_keys[key])+arrow,prefix+key) for key,ko,en in (
+                                  ("name","이름","Name"),("data_id","Data ID","Data ID"),("source","출처","Source"),("hp","원문 HP","Raw HP"),
                                   ("dmg","원문 DMG 평균","Raw DMG mean"),("protection","원문 PROT","Raw PROT"),
                                   ("dodge","원문 DODGE","Raw DODGE"),("crit","원문 CRIT","Raw CRIT"),
                                   ("spd","SPD (미확인)","SPD (unknown)"),("acc","ACC (미확인)","ACC (unknown)"),
@@ -92,17 +121,19 @@ class HeroListPanel(QWidget):
                                   ("buffs","버프 (미확인)","Buffs (unknown)"),("debuffs","디버프 (미확인)","Debuffs (unknown)"),
                                   ("dialogues","대사 (미확인)","Dialogues (unknown)"),("skins","스킨 (미확인)","Skins (unknown)"))
                                   for arrow,prefix in ((" ↑",""),(" ↓","-"))]),
-                              (self.mode,[(self.t("그리드","Grid"),"grid"),(self.t("횡스크롤","Horizontal"),"horizontal")]),
-                              (self.reference,[(self.t("참조 언어 없음","No reference language"),None),("English","english"),("한국어","koreana")])):
+                              (self.mode,[(self.shell.ui("label.grid"),"grid"),(self.shell.ui("label.horizontal"),"horizontal")]),
+                              (self.reference,[(self.shell.ui("label.no_reference_language"),None),("English","english"),("한국어","koreana")])):
             old=combo.currentData()
             combo.blockSignals(True)
             combo.clear()
             for text,value in options: combo.addItem(text,value)
             combo.setCurrentIndex(max(0,combo.findData(old)))
             combo.blockSignals(False)
-        self.search.setPlaceholderText(self.t("영웅 이름 / ID 검색","Search hero name / ID"))
-        self.refresh.setText(self.t("목록 조회","Load list"))
-        self.next.setText(self.t("다음 페이지","Next page"))
+        self.search.setPlaceholderText(self.shell.ui("hint.search_hero_name_or_id"))
+        self.refresh.setText(self.shell.ui("action.load_list"))
+        self.next.setText(self.shell.ui("action.next_page"))
+        self.previous.setText(self.shell.ui("alpha.fa08.hero_list_panel.1"))
+        self.filter_button.setText(self.shell.ui("alpha.fa08.hero_list_panel.2"))
         self.render()
 
     def show_route(self,route):
@@ -118,9 +149,12 @@ class HeroListPanel(QWidget):
         self.render()
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         ready=self.active and self.task_id is None and self.bridge.accepting
         self.refresh.setEnabled(ready)
         self.next.setEnabled(ready and not self.stale and self.page is not None and self.page.next_cursor is not None)
+        self.previous.setEnabled(ready and not self.stale and bool(self._cursor_history))
+        self.page_size.setEnabled(ready)
         self.search.setEnabled(ready)
         self.source.setEnabled(ready)
         self.order.setEnabled(ready)
@@ -130,16 +164,20 @@ class HeroListPanel(QWidget):
             if w is not None: w.setEnabled(ready and not self.stale)
 
     def conditions(self):
-        return (self.search.text(),self.source.currentData(),self.order.currentData(),self.reference.currentData())
+        scope=self.shell.read_panel.selected_types if self.shell.read_panel is not None else SOURCE_TYPES
+        return (self.search.text(),self.source.currentData(),self.order.currentData(),self.reference.currentData(),self.page_size.currentData(),scope)
 
-    def request(self,cursor):
+    def request(self,cursor,*,previous=False):
         if not self.active or self.task_id is not None or not self.bridge.accepting:
             return
         source=self.source.currentData()
         types=SOURCE_TYPES if source is None else (SourceType(source),)
+        if self.shell.read_panel is not None:
+            types=tuple(kind for kind in types if kind in self.shell.read_panel.selected_types)
         lang=self.game_language()
         self._requested_language=lang
         self._requested_cursor=cursor
+        self._requested_previous=previous
         self._requested_conditions=self.conditions()
         filters={"reference_language":self.reference.currentData()} if self.reference.currentData() else {}
         snapshot=self.preference_snapshot()
@@ -148,7 +186,7 @@ class HeroListPanel(QWidget):
             filters.update(pins=tuple(p for p in snapshot.pins if p.view=="hero.list" and p.record_ref.entity_type=="hero_class"),
                 preference_revision=snapshot.revision)
         cmd=ReadCommand(ReadOperation.VIEW_LIST,query=Query("hero_list",lang,text=self.search.text(),filters=filters,
-            sort=(self.order.currentData(),),page_request=PageRequest(24,cursor)),source_types=types)
+            sort=(self.order.currentData(),),page_request=PageRequest(self.page_size.currentData(),cursor)),source_types=types)
         try:
             self.task_id=self.bridge.submit(cmd).operation_id
         except (ValueError,TypeError):
@@ -193,7 +231,14 @@ class HeroListPanel(QWidget):
             return
         self.task_id=None
         if result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,Page) and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
+            if self._requested_previous:
+                self._cursor_history.pop()
+            elif self._requested_cursor is not None:
+                self._cursor_history.append(self._shown_cursor)
+            else:
+                self._cursor_history.clear()
             self.page=result.data
+            self._page_status=result.status
             self._items=self.page.items
             self._shown_language=self._requested_language
             self._shown_cursor=self._requested_cursor
@@ -245,18 +290,23 @@ class HeroListPanel(QWidget):
             self.shell.toggle_favorite(self.target(item))
 
     def render(self):
-        msg=self.t("읽기 전용 · 클래스 정의/미확인 후보 · 원문 스탯 · 게임 계산/Spine 미검증",
-                   "READ ONLY · class definitions/unbound candidates · raw stats · game calculations/Spine unverified")
-        if self.task_id is not None: msg+=" | "+self.t("조회 중","Loading")
-        elif self.stale: msg+=" | "+self.t("조회 필요 / 이전 결과","Refresh required / historical results")
+        msg=self.shell.ui("status.read_only_class_definitions_unbound_candidates_raw_stats_game_calculat")
+        if self.task_id is not None: msg+=" | "+self.shell.ui("status.loading")
+        elif self.stale: msg+=" | "+self.shell.ui("label.refresh_required_historical_results")
         elif self.page is not None:
             msg+=f" | {len(self.page.items)} / "+(str(self.page.total) if self.page.total is not None else "?")
-            msg+=f" | rev {self.page.index_revision}"
+            msg+=self.shell.ui("label.rev_value").format(page_index_revision=self.page.index_revision)
         if self.error_key:
-            msg+=' | '+self.error_key
-        if self.page is not None and not self.stale and self.page.total==0:
-            msg+=' | '+self.t('해당 파일 후보 없음','No matching file candidates')
-        self.note.setText(msg)
+            msg+=' | '+self.shell.ui(self.error_key)
+        if self.page is not None and not self.stale and self.task_id is None and not self.error_key:
+            if self._page_status is ResultStatus.PARTIAL:
+                msg+=' | '+self.shell.ui("display.state.partial")
+            elif self._page_status is ResultStatus.OK and self.page.total==0:
+                msg+=' | '+self.shell.ui("label.no_matching_file_candidates")
+        state=(DataState.LOADING if self.task_id is not None else DataState.STALE if self.stale and self.page is not None else
+            DataState.PARTIAL if not self.error_key and self._page_status is ResultStatus.PARTIAL else
+            DataState.EMPTY if not self.error_key and self._page_status is ResultStatus.OK and self.page is not None and self.page.total==0 else None)
+        present_status_badge(self.note,msg,state=state)
         self.render_items()
 
     def render_items(self,*_):
@@ -276,15 +326,18 @@ class HeroListPanel(QWidget):
             asset=item.images.standing if item.images else None
             available=set_standing(button,asset,stale=self.stale)
             status=asset.status if asset else 'UNKNOWN'
-            button.setToolTip(c.info_ref.path+' | Standing: '+status+('' if available else ' | Placeholder / Spine blocked'))
+            button.setToolTip(c.info_ref.path+self.shell.ui("hint.standing")+status+('' if available else self.shell.ui("hint.placeholder_spine_blocked")))
             button.clicked.connect(lambda checked=False,row=item:self.open_card(row))
             card=QWidget()
             layout=QVBoxLayout(card)
             layout.setContentsMargins(0,0,0,0)
             layout.addWidget(button)
             actions=QHBoxLayout()
-            pin=QPushButton(self.t("고정 해제","Unpin") if item.pinned else self.t("고정","Pin"))
-            favorite=QPushButton("★" if self.shell.is_favorite(self.target(item)) else "☆")
+            pin=QPushButton(self.shell.ui("action.unpin") if item.pinned else self.shell.ui("action.pin"))
+            favored=self.shell.is_favorite(self.target(item))
+            favorite=QPushButton("★" if favored else "☆")
+            present_toggle(pin,item.pinned,self.shell.ui("action.unpin" if item.pinned else "action.pin"))
+            present_toggle(favorite,favored,self.shell.ui("label.remove_record_favorite" if favored else "label.add_record_favorite"))
             pin.setObjectName("hero_pin")
             favorite.setObjectName("hero_favorite")
             enabled=item.record_ref is not None and self.shell.favorites is not None

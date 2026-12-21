@@ -9,7 +9,7 @@ from dd_viewer.shared.models.preferences import Pin
 from dd_viewer.backend.index.store import StaleCursor
 
 MAX_CANDIDATES=1000
-SORT_FIELDS=("name","data_id","hp","dmg","protection","dodge","spd","acc","crit","virtue",
+SORT_FIELDS=("name","data_id","source","hp","dmg","protection","dodge","spd","acc","crit","virtue",
              "trinkets","buffs","debuffs","dialogues","skins")
 
 # DATA-HERO-NAME-001 (2026-11-26); IDs corroborated by supplied 15 info paths.
@@ -74,6 +74,8 @@ def _metric(row,key):
         return (row.display_name or row.record_ref.data_id).casefold()
     if key=="data_id":
         return row.record_ref.data_id.casefold()
+    if key=="source":
+        return (row.record_ref.source.value,(row.record_ref.source_mod_id or '').casefold(),str(row.record_ref.source_id))
     # Only raw rank-zero numeric observations; do not calculate effective SPD/ACC,
     # virtue or relation counts without verified coverage.
     label={"hp":"Max HP","dmg":"DMG","protection":"Protection","dodge":"DODGE","crit":"CRIT"}.get(key)

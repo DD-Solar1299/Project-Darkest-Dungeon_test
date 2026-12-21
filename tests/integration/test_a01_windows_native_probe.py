@@ -265,16 +265,20 @@ def test_ntfs_junction_target_and_link_have_distinct_handle_identity(ntfs_root):
 @contextmanager
 def _ready_child(script, args, ready):
     """Bounded handshake; kill only the exact child created by this probe."""
-    proc = subprocess.Popen([sys.executable, "-c", script, *map(str, args)],
+    # Windows venv python.exe may redirect to a second interpreter process.
+    # These stdlib-only probes must kill the actual lock/SQLite writer holder.
+    executable = getattr(sys, "_base_executable", sys.executable)
+    proc = subprocess.Popen([executable, "-c", script, *map(str, args)],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         until = monotonic() + 15
-        while not ready.exists():
+        while not ready.exists() or not ready.read_text(encoding="ascii"):
             assert proc.poll() is None, f"fixture child exited before ready: {proc.returncode}"
             if monotonic() >= until:
                 pytest.fail("fixture child readiness timeout")
             sleep(.025)
         assert proc.poll() is None
+        assert int(ready.read_text(encoding="ascii")) == proc.pid
         yield proc
     finally:
         if proc.poll() is None:
@@ -283,12 +287,12 @@ def _ready_child(script, args, ready):
 
 
 _LOCK_HOLDER = """
-import msvcrt, sys, time
+import msvcrt, os, sys, time
 from pathlib import Path
 with open(sys.argv[1], "r+b", buffering=0) as f:
     f.seek(0)
     msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
-    Path(sys.argv[2]).touch(exist_ok=False)
+    Path(sys.argv[2]).write_text(str(os.getpid()), encoding="ascii")
     time.sleep(60)
 """
 
@@ -313,12 +317,12 @@ def test_ntfs_lock_is_released_after_exact_holder_termination(ntfs_root):
 
 
 _SQLITE_INTERRUPTED = """
-import sqlite3, sys, time
+import os, sqlite3, sys, time
 from pathlib import Path
 db = sqlite3.connect(sys.argv[1], timeout=5)
 db.execute("BEGIN IMMEDIATE")
 db.execute("UPDATE derived_index SET revision=2 WHERE id=1")
-Path(sys.argv[2]).touch(exist_ok=False)
+Path(sys.argv[2]).write_text(str(os.getpid()), encoding="ascii")
 time.sleep(60)
 db.commit()
 db.close()
@@ -370,7 +374,7 @@ def test_ntfs_interrupted_index_writer_preserves_committed_snapshot(ntfs_root):
 _NATIVE_LEASE_CHILD = """
 import ctypes as C
 from ctypes import wintypes as W
-import msvcrt, sys, time
+import msvcrt, os, sys, time
 from pathlib import Path
 
 class Overlapped(C.Structure):
@@ -393,7 +397,7 @@ with open(sys.argv[1], "r+b", buffering=0) as f:
         raise C.WinError(err)
     try:
         if len(sys.argv) == 5:
-            Path(sys.argv[3]).touch(exist_ok=False)
+            Path(sys.argv[3]).write_text(str(os.getpid()), encoding="ascii")
             until = time.monotonic() + 60
             while not Path(sys.argv[4]).exists():
                 if time.monotonic() >= until:

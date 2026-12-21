@@ -5,6 +5,8 @@ from dd_viewer.frontend.app.workspace_panel import WorkspaceStatusPanel
 from dd_viewer.frontend.app.workspace_copy_panel import WorkspaceCopyPanel
 from dd_viewer.frontend.app.workspace_project_panel import WorkspaceProjectPanel
 from dd_viewer.frontend.components.dialogs import confirm
+from dd_viewer.frontend.components.primitives import ActionButton
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.shared.contracts.read_session import ReadCommand, ReadOperation
 from dd_viewer.shared.contracts.workspace_session import WorkspaceIntent, WorkspaceOperation as Op, WorkspaceView
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -35,7 +37,7 @@ class WorkspacePage(QWidget):
         for ops in ((Op.START, Op.STATUS, Op.VALIDATE), (Op.PREVIEW, Op.APPLY, Op.CANCEL), (Op.UNDO, Op.REDO)):
             row = QHBoxLayout()
             for op in ops:
-                b = QPushButton()
+                b = ActionButton(role="primary" if op is Op.APPLY else "secondary" if op is Op.CANCEL else None)
                 b.setObjectName("workspace_"+op.value.lower())
                 b.clicked.connect(lambda checked=False,o=op:self.request(o))
                 self.buttons[op] = b
@@ -45,7 +47,9 @@ class WorkspacePage(QWidget):
         self.message.setTextFormat(Qt.TextFormat.PlainText)
         self.message.setWordWrap(True)
         layout.addWidget(self.message)
-        self.panel = WorkspaceStatusPanel()
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
+        self.panel = WorkspaceStatusPanel(ui=shell.ui)
         layout.addWidget(self.panel)
         self.copy_panel=WorkspaceCopyPanel(shell,bridge)
         layout.insertWidget(0,self.copy_panel)
@@ -62,16 +66,16 @@ class WorkspacePage(QWidget):
         return self.shell.tr_pair(ko,en)
 
     def translate(self):
-        self.note.setText(self.t("임시 샘플 전용 · 실제 Workspace 등록/저장 없음 · 종료 시 소실",
-                                 "Volatile sample only · no real Workspace registration or save · lost on exit"))
-        self.input.setPlaceholderText(self.t("샘플 문자열 변경", "Change sample string"))
+        self.note.setText(self.shell.ui("label.volatile_sample_only_no_real_workspace_registration_or_save_lost_on_ex"))
+        self.input.setPlaceholderText(self.shell.ui("hint.change_sample_string"))
         self.input.setAccessibleName(self.input.placeholderText())
-        labels = {Op.START:("임시 샘플 생성","Create temporary sample"),Op.STATUS:("상태 갱신","Refresh status"),
-                  Op.VALIDATE:("검증","Validate"),Op.PREVIEW:("변경 미리보기","Preview"),
-                  Op.APPLY:("승인 및 적용","Approve and apply"),Op.CANCEL:("미리보기 취소","Cancel preview"),
-                  Op.UNDO:("실행 취소","Undo"),Op.REDO:("다시 실행","Redo")}
+        labels = {Op.START:"status.create_temporary_sample",Op.STATUS:"status.refresh_status",
+                  Op.VALIDATE:"common.validate",Op.PREVIEW:"action.preview",
+                  Op.APPLY:"label.approve_and_apply",Op.CANCEL:"label.cancel_preview",
+                  Op.UNDO:"common.undo",Op.REDO:"common.redo"}
         for op,b in self.buttons.items():
-            b.setText(self.t(*labels[op]))
+            b.setText(self.shell.ui(labels[op]))
+            b.setAccessibleName(b.text())
         self.copy_panel.translate()
         self.project_panel.translate()
         self.render()
@@ -86,14 +90,14 @@ class WorkspacePage(QWidget):
     def render(self):
         v = self.view
         if v.state is None:
-            text = self.t("등록된 샘플 없음", "No sample created")
+            text = self.shell.ui("label.no_sample_created")
         else:
-            text = self.t("현재 샘플 값: ", "Current sample value: ") + v.value
+            text = self.shell.ui("label.current_sample_value") + v.value
             if v.proposed is not None:
-                text += "\n" + self.t("미리보기: ", "Preview: ") + v.value + " → " + v.proposed
+                text += "\n" + self.shell.ui("label.preview.ebcffb5") + v.value + " → " + v.proposed
         if self.needs_refresh:
-            text += "\n" + self.t("상태 재조회 필요 — 이전 결과만 표시", "Refresh required — historical results only")
-        self.current.setText(text)
+            text += "\n" + self.shell.ui("label.refresh_required_historical_results_only")
+        present_status_badge(self.current,text,state=DataState.STALE if self.needs_refresh and v.state is not None else None)
         from dataclasses import replace
         state = v.state
         if state is not None and self.needs_refresh:
@@ -103,6 +107,7 @@ class WorkspacePage(QWidget):
         self.update_buttons()
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         s = self.view.state
         ready = self.active and self.task_id is None and self.bridge.accepting
         fresh = ready and not self.needs_refresh and s is not None
@@ -130,9 +135,9 @@ class WorkspacePage(QWidget):
         if op in (Op.APPLY,Op.CANCEL):
             kwargs["preview_id"] = s.preview.preview_id
         if op is Op.APPLY:
-            message = self.t("임시 샘플에만 적용할까?\n","Apply to temporary sample only?\n")
+            message = self.shell.ui("label.apply_to_temporary_sample_only")
             message += self.view.value + " → " + self.view.proposed
-            if not confirm(self,self.t("변경 승인","Approve change"),message):
+            if not confirm(self,self.shell.ui("label.approve_change"),message):
                 return
             kwargs["confirmed"] = True
             # Modal may have processed events; exact worker checks are still required.
@@ -144,9 +149,9 @@ class WorkspacePage(QWidget):
             self.task_id = task.operation_id
             if op is Op.START:
                 self.possibly_dirty = True
-            self.message.setText(self.t("작업 진행 중","Task running"))
+            self.message.setText(self.shell.ui("label.task_running"))
         except (ValueError,TypeError):
-            self.message.setText(self.t("요청 거부","Request rejected"))
+            self.message.setText(self.shell.ui("status.request_rejected"))
         self.update_buttons()
 
     def task_event(self,event):
@@ -165,15 +170,14 @@ class WorkspacePage(QWidget):
             self.view = result.data
             self.possibly_dirty = self.view.state is not None and self.view.state.dirty
             self.needs_refresh = False
-            self.message.setText(self.t("작업 완료 — 임시 메모리만","Task finished — volatile memory only"))
+            self.message.setText(self.shell.ui("label.task_finished_volatile_memory_only"))
         else:
             self.needs_refresh = True
-            self.message.setText(self.t("작업 실패 — 상태 갱신 필요","Task failed — refresh required"))
+            self.message.setText(self.shell.ui("error.task_failed_refresh_required"))
         self.render()
 
     def can_close(self):
         if not self.possibly_dirty and not self.copy_panel.possibly_dirty:
             return True
-        return confirm(self,self.t("미저장 Workspace 초안","Unsaved Workspace drafts"),
-            self.t("실제 저장은 차단되어 있어. 임시 변경을 버리고 종료할까?",
-                   "Physical save is blocked. Discard temporary changes and exit?"))
+        return confirm(self,self.shell.ui("label.unsaved_workspace_drafts"),
+            self.shell.ui("status.physical_save_is_blocked_discard_temporary_changes_and_exit"))

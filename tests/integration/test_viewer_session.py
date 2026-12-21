@@ -56,7 +56,8 @@ def wait_for(predicate):
         QApplication.processEvents()
         if predicate():
             return
-        time.sleep(0.01)  # QTest.qWait holds the GIL and starves the worker thread
+        QTest.qWait(10)
+        time.sleep(.001)
     assert predicate(),"Qt result timeout"
 
 
@@ -92,9 +93,9 @@ def test_search_and_favorite_inspector_related_back_and_scope(tmp_path):
         wait_for(lambda:preview.result is not None and not bridge.busy)
         assert preview.tabs.count()==6 and preview.result.data.record.ref==target.record_ref
         assert preview.relation_list.count()==2
-        assert "observed declarations, not applied effects" in preview.texts[0].toPlainText()
+        assert window.ui("alpha.declaration.observed_only") in preview.texts[0].toPlainText()
         assert "amount: DECLARED | 0" in preview.texts[0].toPlainText()
-        assert "Buff reference: missing | MISSING" in preview.texts[0].toPlainText()
+        assert window.ui("alpha.declaration.buff_reference")+": missing | MISSING" in preview.texts[0].toPlainText()
         for row in range(preview.relation_list.count()):
             preview.relation_list.setCurrentRow(row)
             if preview.selected_relation().other_ref is not None:

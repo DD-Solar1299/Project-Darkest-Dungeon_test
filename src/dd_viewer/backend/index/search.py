@@ -177,6 +177,14 @@ def search_page(store, query, *, allowed_sources):
     order = ",".join(c+(" DESC" if descending else " ASC") for c in columns)
     rows = db.execute("SELECT "+select+" FROM "+from_sql+" WHERE "+where+" ORDER BY "+order+" LIMIT ?",(*params,limit+1)).fetchall()
     current, hits = rows[:limit],[]
+    # DataID has one canonical indexed value per record. Batch the page only;
+    # raw/all still stream per record to retain the existing highlight bound.
+    id_values = {}
+    if not translation and field == "data_id" and current:
+        for value in db.execute("SELECT * FROM search_values WHERE field_name='data_id' AND record_id IN (" +
+                                ",".join("?" for _ in current) + ") ORDER BY record_id,ordinal",
+                                tuple(row["record_id"] for row in current)):
+            id_values.setdefault(value["record_id"], []).append(value)
     for row in current:
         stale = bool(states[row["source_id"]][2])
         matches=[]
@@ -191,15 +199,17 @@ def search_page(store, query, *, allowed_sources):
                     matches.append(SearchMatch(name,value,value,entry.span,spans))
             hits.append(SearchHit(None,entry,ref,entry.key,tuple(matches),entry.language,stale,False))
         else:
-            snapshot = store.get(store._ref(row))
-            values = db.execute("SELECT * FROM search_values v WHERE record_id=?"+field_clause+" ORDER BY ordinal",(row["record_id"],))
+            ref, _, file, _ = store._decode(row)
+            values = (id_values.get(row["record_id"], ()) if field == "data_id" else
+                      db.execute("SELECT * FROM search_values v WHERE record_id=?"+field_clause+
+                                 " ORDER BY ordinal", (row["record_id"],)))
             for value in values:
                 spans = _highlights(value["value"],terms,mode)
                 if spans or (not terms and not matches):
                     matches.append(SearchMatch(value["field_name"],value["value"],value["raw"],value["span"],spans))
                 if len(matches)>32:
                     break
-            hits.append(SearchHit(snapshot.ref,None,snapshot.related_files[0],snapshot.ref.data_id,tuple(matches[:32]),None,stale,True,
+            hits.append(SearchHit(ref,None,file,ref.data_id,tuple(matches[:32]),None,stale,True,
                 matches_truncated=len(matches)>32))
     next_cursor = None
     if len(rows)>limit:

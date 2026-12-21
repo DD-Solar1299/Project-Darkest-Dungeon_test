@@ -1,0 +1,103 @@
+name: DD Viewer V1 regression and V2 V3 compatibility design probe
+on:
+  push:
+    branches: [docs/env-cross-platform]
+    paths: ['.github/workflows/version-compatibility-probe.yml','scripts/version_compatibility_probe.py']
+permissions:
+  contents: read
+concurrency:
+  group: dd-version-compat-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    name: V1 regression + design probe ${{ matrix.slug }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: windows-x64
+            runner: windows-latest
+            arch: x64
+          - slug: linux-x64
+            runner: ubuntu-24.04
+            arch: x64
+          - slug: macos-arm64
+            runner: macos-15
+            arch: arm64
+          - slug: macos-intel
+            runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d00733b3ee127ce0536c4f036119da206d0f7bf1
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 52f64e3dd43174aa33e48d22188f513ce8fe470a
+          path: b03-source
+          persist-credentials: false
+          sparse-checkout: |
+            docs/architecture/B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2
+          path: p09-source
+          persist-credentials: false
+          sparse-checkout: |
+            docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: ${{ matrix.arch }}
+      - name: Verify exact inputs and fixed dependencies
+        run: |
+          python -c "import sys,subprocess; assert sys.version_info[:3]==(3,14,10); pins={'candidate':'d00733b3ee127ce0536c4f036119da206d0f7bf1','b03-source':'52f64e3dd43174aa33e48d22188f513ce8fe470a','p09-source':'e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2'}; assert all(subprocess.check_output(['git','-C',k,'rev-parse','HEAD'],text=True).strip()==v for k,v in pins.items())"
+          python -m pip install PySide6==6.11.3 pytest==9.2.0 python-pptx==1.0.2 openpyxl==3.1.5 python-docx==1.2.0
+          python -m pip install --no-deps -e ./candidate
+          python -m pip check
+          python -m pip freeze
+      - name: Linux Qt runtime prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libdbus-1-3
+      - name: Canonical CI-only temp on macOS
+        if: runner.os == 'macOS'
+        run: |
+          python -c "import os,tempfile; from pathlib import Path; p=Path(tempfile.mkdtemp(prefix='dd-version-ci-',dir=Path(os.environ['RUNNER_TEMP']).resolve(strict=True))); open(os.environ['GITHUB_ENV'],'a',encoding='utf-8').write('TMPDIR='+str(p)+'\n')"
+      - name: Run existing V1 full regression
+        working-directory: candidate
+        run: python -m pytest -q --junitxml=../regression.xml
+      - name: Isolated B03 and P09 design compatibility
+        if: always() && !cancelled()
+        working-directory: candidate
+        run: |
+          PYTHONPATH=src python ../scripts/version_compatibility_probe.py ../b03-source/docs/architecture/B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json ../p09-source/docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json ../version-report.json
+      - name: Existing GUI startup
+        if: always() && !cancelled()
+        working-directory: candidate
+        run: PYTHONPATH=src python -m dd_viewer --smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: version-compat-${{ matrix.slug }}
+          path: |
+            regression.xml
+            version-report.json
+          if-no-files-found: error
+          retention-days: 14

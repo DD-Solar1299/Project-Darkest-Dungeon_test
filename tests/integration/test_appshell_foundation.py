@@ -33,7 +33,7 @@ def test_shell_geometry_navigation_and_language():
         app.processEvents()
         assert window.sidebar.width()==240 and window.groups[0].sub.isVisible()
         window.lang.setCurrentIndex(1)
-        assert window.current.text()=="Home" and window.groups[0].button.text()=="Data Files"
+        assert window.current.text()=="Home" and window.groups[0].button.text()=="▾ Data Files"
         assert "unknown" in window.summary.text()
     finally:
         window.close()
