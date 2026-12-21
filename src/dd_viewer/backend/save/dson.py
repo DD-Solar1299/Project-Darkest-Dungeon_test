@@ -151,7 +151,7 @@ def decode(data, *, _depth=0):
             raise DsonError("bad_field")
         path = tuple(s[0] for s in stack) + (name,)
         if is_object:
-            index = info >> 11
+            index = (info >> 11) & 0xFFFFF  # documented 20-bit index; bit 31 is an extra flag in real files
             if not 0 <= index < meta1_count:
                 raise DsonError("bad_object")
             value = {}

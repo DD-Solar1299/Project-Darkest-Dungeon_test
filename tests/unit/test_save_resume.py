@@ -133,3 +133,18 @@ def test_notes_persist_in_app_data_only(tmp_path):
     with pytest.raises(ValueError):
         ResumeNotes(hero_notes=((1, "a"), (1, "b")))
     assert ResumeNotes(hero_notes=((1, "a"),)).with_hero_note(1, "") == ()
+
+
+def test_object_info_high_flag_bit_and_string_hero_class(tmp_path):
+    """Real saves set bit 31 in some object field infos and store heroClass as text."""
+    import struct
+    data = bytearray(estate())
+    meta2_offset = struct.unpack_from("<i", data, 8 + 4 * 9)[0]
+    info = struct.unpack_from("<I", data, meta2_offset + 8)[0]
+    struct.pack_into("<I", data, meta2_offset + 8, info | 0x80000000)
+    assert decode(bytes(data))["base_root"]["wallet"]["0"]["type"] == "gold"
+    text_roster = encode({"base_root": {"heroes": {"5": {"hero_file_data": FILE({"base_root": {
+        "heroClass": S("duelist"), "actor": {"name": S("Mod Hero")}}})}}}})
+    folder = write_profile(tmp_path / "p", **{"persist.roster.json": text_roster})
+    h = ResumeService().read(folder).data.heroes[0]
+    assert h.hero_class == "duelist" and h.class_hash is None and h.hp is None and h.quirks is None

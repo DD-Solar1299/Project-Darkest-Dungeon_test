@@ -20,7 +20,8 @@ from dd_viewer.shared.models.resume import (ResumeHero, ResumeMission, ResumeQui
                                             SaveFileInfo, SAVE_FILES)
 
 MAX_SAVE_BYTES = 32 * 1024 * 1024
-# Exact-hash lookups only; an unmatched hash is shown as unknown, never approximated.
+# Real rosters store heroClass as text (mod classes included); a hashed value is resolved by exact
+# match only and otherwise shown as unknown. Dungeon types in the campaign log are hashed.
 BASE_HERO_CLASSES = ("crusader", "hellion", "highwayman", "plague_doctor", "vestal", "houndmaster", "jester",
                      "leper", "man_at_arms", "occultist", "grave_robber", "bounty_hunter", "abomination",
                      "antiquarian", "arbalest", "musketeer", "flagellant", "shieldbreaker")
