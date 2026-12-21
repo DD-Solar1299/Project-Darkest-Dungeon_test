@@ -2,9 +2,11 @@
 
     python scripts/hero_template.py catalog
     python scripts/hero_template.py plan <hero_id> <empty_output_folder> [--title T] [--name N]
-        [--base crusader --game "<DD1 install folder>"] [--protect <folder> ...]
+        [--base crusader --game "<DD1 install folder>"] [--borrow-art] [--protect <folder> ...]
     python scripts/hero_template.py check <hero_id> <mod_folder> [--game "<DD1 install folder>"]
 
+--borrow-art copies the base hero's art (renamed) for the author's own local game test.
+Such a package contains original game art and must not be shared or committed.
 The game folder and mod folders are only read. Output goes to a new empty folder.
 """
 import argparse
@@ -49,6 +51,8 @@ def main(argv=None):
     pp.add_argument("--base")
     pp.add_argument("--game")
     pp.add_argument("--all", action="store_true", help="include every optional component")
+    pp.add_argument("--components", help="comma-separated component keys (default: required + text)")
+    pp.add_argument("--borrow-art", action="store_true", help="copy base hero art for a local test only")
     pp.add_argument("--protect", action="append", default=[])
     cp = sub.add_parser("check")
     cp.add_argument("hero_id")
@@ -60,14 +64,26 @@ def main(argv=None):
         return 0
     if a.cmd == "plan":
         base_texts = _read_base(a.game, a.base) if a.base and a.game else None
-        comps = [c.key for c in ht.CATALOG] if a.all else None
+        comps = [c.key for c in ht.CATALOG] if a.all else (a.components.split(",") if a.components else None)
         plan = ht.plan(a.hero_id, mod_title=a.title, display_name=a.name, components=comps,
                        base_id=a.base, base_texts=base_texts)
         print(json.dumps(plan.as_dict(), ensure_ascii=False, indent=2))
         if not plan.ok:
             return 1
         protect = list(a.protect) + ([a.game] if a.game else [])
-        print(json.dumps(ht.write(plan, a.output, protected_roots=protect), ensure_ascii=False, indent=2))
+        borrowed, read_base = (), None
+        if a.borrow_art and a.base and a.game:
+            game = Path(a.game)
+            hero_dir = game / "heroes" / a.base
+            rels = [p.relative_to(game).as_posix() for p in hero_dir.rglob("*") if p.is_file()]
+            camp_src = "raid/camping/default.camping_skills.json"
+            own = ht.base_own_camping_ids(base_texts[camp_src], a.base) if camp_src in (base_texts or {}) else []
+            rels += [ht.CAMP_ICON.format(x) for x in own if (game / ht.CAMP_ICON.format(x)).is_file()]
+            borrowed = ht.borrow_map(a.base, a.hero_id, rels, own)
+            read_base = lambda rel: (game / rel).read_bytes()
+        result = ht.write(plan, a.output, protected_roots=protect, borrowed=borrowed, read_base=read_base,
+                          base_id=a.base)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     root = Path(a.folder)
     files = {}

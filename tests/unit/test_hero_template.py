@@ -202,3 +202,55 @@ def test_patch_only_and_unread_trait_name():
                                "shared/trait/hawk.trait_library.override.json": '{"traits": []}'})
     codes = _codes(report["findings"])
     assert {"info_only_patch", "unread_name"} <= codes
+
+
+def test_borrowed_art_is_renamed_and_never_overwrites(tmp_path):
+    base = {
+        "heroes/crusader/crusader.info.darkest": b"x",
+        "heroes/crusader/anim/crusader.sprite.idle.atlas": b"\ncrusader.sprite.idle.png\nsize: 2,2\n",
+        "heroes/crusader/anim/crusader.sprite.idle.skel": b"\x00\x01",
+        "heroes/crusader/crusader_A/anim/crusader.sprite.idle.png": b"png",
+        "heroes/fcrusader/x.png": b"no",
+    }
+    base["raid/camping/skill_icons/camp_skill_stand_tall.png"] = b"icon"
+    mapping = ht.borrow_map("crusader", "testknight", base, ["stand_tall", "zealous_vigil"])
+    dsts = {d for _, d, _ in mapping}
+    assert dsts == {"raid/camping/skill_icons/camp_skill_testknight_stand_tall.png","heroes/testknight/anim/testknight.sprite.idle.atlas",
+                    "heroes/testknight/anim/testknight.sprite.idle.skel",
+                    "heroes/testknight/testknight_A/anim/testknight.sprite.idle.png"}
+    p = ht.plan("testknight", components=["info", "art", "anim"])
+    out = tmp_path / "out"
+    res = ht.write(p, out, borrowed=mapping, read_base=base.__getitem__, base_id="crusader")
+    atlas = (out / "heroes/testknight/anim/testknight.sprite.idle.atlas").read_text()
+    assert "testknight.sprite.idle.png" in atlas and "crusader" not in atlas
+    assert (out / "heroes/testknight/anim/testknight.sprite.idle.skel").read_bytes() == b"\x00\x01"
+    assert set(res["borrowed_art"]) == dsts
+    assert "heroes/testknight/anim/testknight.sprite.idle.skel" not in res["resources_to_supply"]
+    with pytest.raises(ht.WriteRefused):
+        ht.write(p, out, borrowed=mapping, read_base=base.__getitem__, base_id="crusader")
+    with pytest.raises(ht.WriteRefused):
+        ht.write(p, tmp_path / "o2", borrowed=[("a", "../evil", False)], read_base=lambda r: b"",
+                 base_id="crusader")
+
+
+def test_base_sound_events_and_bloodmoon_dlc_path():
+    art = 'combat_skill: .id "smite" .anim "attack_sword"\nact_out_display: .attack_friendly_anim "attack_sword" .attack_friendly_sfx "/char/ally/crusader_smite"\n'
+    bm = "dlc/580100_crimson_court/features/crimson_court/modes/bloodmoon/upgrades/heroes/crusader.upgrades.json"
+    assert bm in ht.base_hero_paths("crusader")
+    texts = {"heroes/crusader/crusader.info.darkest": BASE_INFO, "heroes/crusader/crusader.art.darkest": art,
+             "upgrades/heroes/crusader.upgrades.json": BASE_UP, bm: BASE_UP}
+    keys = ["info", "art", "anim", "upgrades", "mode_upgrades"]
+    by = {f.path: f for f in ht.plan("tk", base_id="crusader", base_texts=texts, components=keys).files}
+    assert '"/char/ally/crusader_smite"' in by["heroes/tk/tk.art.darkest"].content  # no own bank yet
+    assert by["modes/bloodmoon/upgrades/heroes/tk.upgrades.json"].origin == "base:crusader"
+    assert "heroes/tk/anim/tk.sprite.attack_sword.skel" in by  # anim list follows the art file
+    by = {f.path: f for f in ht.plan("tk", base_id="crusader", base_texts=texts, components=keys + ["audio"]).files}
+    assert '"/char/ally/tk_smite"' in by["heroes/tk/tk.art.darkest"].content
+
+
+def test_camping_icon_paths_follow_derived_ids():
+    texts = {"raid/camping/default.camping_skills.json": BASE_CAMP}
+    assert ht.base_own_camping_ids(BASE_CAMP, "crusader") == ["zealous_speech"]
+    paths = {f.path for f in ht.plan("tk", base_id="crusader", base_texts=texts).files}
+    assert "raid/camping/skill_icons/camp_skill_tk_zealous_speech.png" in paths
+    assert not any("<" in p for p in paths)

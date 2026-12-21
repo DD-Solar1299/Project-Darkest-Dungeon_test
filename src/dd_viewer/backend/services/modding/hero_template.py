@@ -26,7 +26,7 @@ from xml.sax.saxutils import escape
 
 from dd_viewer.backend.parser.formats import parse_darkest, parse_json, parse_xml
 from dd_viewer.shared.models.hero_template import (
-    BASE_HERO_IDS, CATALOG, COMPONENTS, DEATHS_DOOR, DEFAULT_KEYS, GAME_MODES, HERO_ID,
+    ANIMS, BASE_HERO_IDS, CATALOG, COMPONENTS, DEATHS_DOOR, DEFAULT_KEYS, GAME_MODES, HERO_ID,
     KNOWN_MOD_HERO_IDS, REQUIRED_KEYS, SHARED_OVERWRITE_PATHS, SKILL_LEVELS,
     SKILL_SLOTS, SKILL_WORDS, WEAPON_LEVELS, ComponentKind,
 )
@@ -183,10 +183,12 @@ def _skeleton_camping(h):
                       ensure_ascii=False, indent=2) + "\n"
 
 
-def _skeleton_loc(h, display_name):
+def _skeleton_loc(h, display_name, skill_ids=None, camping_ids=None):
+    skill_ids = skill_ids or [_skill_id(h, n) for n in range(SKILL_SLOTS)]
+    camping_ids = camping_ids or [f"{h}_camp_{SKILL_WORDS[n]}" for n in range(4)]
     keys = [(f"hero_class_name_{h}", display_name)]
-    keys += [(f"combat_skill_name_{h}_{_skill_id(h, n)}", f"{display_name} skill {n + 1}") for n in range(SKILL_SLOTS)]
-    keys += [(f"camping_skill_name_{h}_camp_{SKILL_WORDS[n]}", f"{display_name} camp {n + 1}") for n in range(4)]
+    keys += [(f"combat_skill_name_{h}_{sid}", f"{display_name} {sid}") for sid in skill_ids]
+    keys += [(f"camping_skill_name_{cid}", f"{display_name} {cid}") for cid in camping_ids]
     keys += [(f"str_inventory_title_{h}_weapon_{lv}", f"{display_name} weapon {lv}") for lv in range(WEAPON_LEVELS)]
     keys += [(f"str_inventory_title_{h}_armour_{lv}", f"{display_name} armour {lv}") for lv in range(WEAPON_LEVELS)]
     out = ['<?xml version="1.0" encoding="UTF-8"?>', "<root>"]
@@ -240,10 +242,21 @@ _BASE_PATHS = {
 }
 
 
+# Blood Moon costs of base heroes ship inside the Crimson Court DLC folder (observed in the
+# installed game); a copy at modes/bloodmoon/ is used first when present.
+_MODE_DLC = {"bloodmoon": "dlc/580100_crimson_court/features/crimson_court/"}
+
+
+def _mode_base_paths(mode):
+    rel = f"modes/{mode}/upgrades/heroes/{{b}}.upgrades.json"
+    return (rel,) + ((_MODE_DLC[mode] + rel,) if mode in _MODE_DLC else ())
+
+
 def base_hero_paths(base_id):
     """Original-game relative paths a caller should read to derive from ``base_id``."""
     paths = [p.replace("{b}", base_id) for p in _BASE_PATHS.values()]
-    paths += [f"modes/{m}/upgrades/heroes/{base_id}.upgrades.json" for m in GAME_MODES]
+    for m in GAME_MODES:
+        paths += [t.replace("{b}", base_id) for t in _mode_base_paths(m)]
     paths.append("raid/camping/default.camping_skills.json")
     return tuple(paths)
 
@@ -274,6 +287,57 @@ def _derive_camping(text, base_id, hero_id):
         out.append(s)
     config = data.get("configuration", {"class_specific_number_of_classes_threshold": 4})
     return json.dumps({"configuration": config, "skills": out}, ensure_ascii=False, indent=2) + "\n", len(out)
+
+
+CAMP_ICON = "raid/camping/skill_icons/camp_skill_{}.png"
+
+
+def base_own_camping_ids(camping_text, base_id):
+    """Camping skill ids only ``base_id`` uses (they get a '<hero>_' id when derived)."""
+    return [s["id"] for s in json.loads(camping_text).get("skills", []) if (s.get("hero_classes") or []) == [base_id]]
+
+
+def borrow_map(base_id, hero_id, base_paths, own_camping_ids=()):
+    """Map a base hero's art files to the new hero (temporary art for testing).
+
+    ``base_paths`` are original-game relative paths under ``heroes/<base>/``. File and
+    folder names are renamed (crusader_A -> <hero>_A, crusader.sprite.x -> <hero>.sprite.x);
+    .atlas text is rewritten too because its first line names the png. The result is for
+    the author's own local test only: original art must not be redistributed.
+    """
+    out = []
+    prefix = f"heroes/{base_id}/"
+    for src in sorted(base_paths):
+        if not src.lower().startswith(prefix) or src.lower().endswith((".darkest",)):
+            continue
+        dst = f"heroes/{hero_id}/" + _rename(src[len(prefix):], base_id, hero_id)
+        out.append((src, dst, src.lower().endswith(".atlas")))
+    have = set(base_paths)
+    for sid in own_camping_ids:  # camping icon file name = camp_skill_<skill id>.png
+        src = CAMP_ICON.format(sid)
+        if src in have:
+            out.append((src, CAMP_ICON.format(f"{hero_id}_{sid}"), False))
+    return out
+
+
+def _anim_paths(h, art_text):
+    """Anim files the art file actually asks for (base-derived art names its own anims)."""
+    names = [a for a in ANIMS if not re.fullmatch(r"sk\d", a)]
+    for m in re.finditer(r'\.anim\s+"?([A-Za-z0-9_]+)', art_text):
+        if m.group(1) not in names:
+            names.append(m.group(1))
+    return tuple(f"heroes/{h}/anim/{h}.sprite.{a}.{ext}" for a in names for ext in ("skel", "atlas")) \
+        + tuple(f"heroes/{h}/{h}_A/anim/{h}.sprite.{a}.png" for a in names)
+
+
+def _fx_paths(h, art_text):
+    """Hero fx files named by the art file (.fx/.targfx/.targheadfx; chest fx such as
+    blood_splatter are shared game effects)."""
+    names = []
+    for m in re.finditer(r'\.(?:fx|targfx|targheadfx)\s+"?([A-Za-z0-9_]+)', art_text):
+        if m.group(1) not in names:
+            names.append(m.group(1))
+    return tuple(f"heroes/{h}/fx/{h}.sprite.{n}.{ext}" for n in names for ext in ("skel", "atlas", "png"))
 
 
 # ---------------------------------------------------------------- plan
@@ -309,14 +373,23 @@ def plan(hero_id, *, mod_title=None, display_name=None, components=None, base_id
     def from_base(key, path_tpl):
         src = path_tpl.replace("{b}", base_id) if base_id else None
         if src and src in base_texts:
-            return _rename(base_texts[src], base_id, h), f"base:{base_id}"
+            text = _rename(base_texts[src], base_id, h)
+            if "audio" not in keys:  # no own sound bank: keep the base hero's sound events
+                text = re.sub(rf"(/char/[A-Za-z_]+/){re.escape(h)}(?![A-Za-z0-9])", rf"\g<1>{base_id}", text)
+            return text, f"base:{base_id}"
         return None, None
 
     for key in keys:
         comp = COMPONENTS[key]
         if comp.kind is not ComponentKind.TEXT:
             origin = "resource" if comp.kind is ComponentKind.RESOURCE else "guide"
-            files += [PlannedFile(p, key, origin) for p in comp.output_paths(h)]
+            paths = comp.output_paths(h)
+            art = next((f.content for f in files if f.component == "art"), None)
+            if key == "anim" and art:
+                paths = _anim_paths(h, art)
+            elif key == "fx" and art:
+                paths = _fx_paths(h, art) or paths
+            files += [PlannedFile(p, key, origin) for p in paths]
             continue
         path = comp.output_paths(h)
         if key in ("info", "art", "upgrades"):
@@ -327,8 +400,9 @@ def plan(hero_id, *, mod_title=None, display_name=None, components=None, base_id
             files.append(PlannedFile(path[0], key, origin, text))
         elif key == "mode_upgrades":
             for m, p in zip(GAME_MODES, path):
-                src = f"modes/{m}/upgrades/heroes/{base_id}.upgrades.json" if base_id else None
-                if src and src in base_texts:
+                src = next((t.replace("{b}", base_id) for t in _mode_base_paths(m)
+                            if t.replace("{b}", base_id) in base_texts), None) if base_id else None
+                if src:
                     files.append(PlannedFile(p, key, f"base:{base_id}", _rename(base_texts[src], base_id, h)))
                 else:
                     scale = {"radiant": 0.5, "bloodmoon": 1.0, "new_game_plus": 1.5}[m]
@@ -343,11 +417,22 @@ def plan(hero_id, *, mod_title=None, display_name=None, components=None, base_id
                     text, origin = None, "skeleton"
             files.append(PlannedFile(path[0], key, origin, text or _skeleton_camping(h)))
         elif key == "loc":
-            files.append(PlannedFile(path[0], key, "skeleton", _skeleton_loc(h, name)))
+            info = next((f.content for f in files if f.component == "info"), None)
+            camp = next((f.content for f in files if f.component == "camping"), None)
+            skill_ids = sorted(_darkest_ids(info, "combat_skill")[0]) if info else None
+            camp_ids = [x["id"] for x in json.loads(camp)["skills"] if x["hero_classes"] == [h] and x["id"].startswith(h)] if camp else None
+            files.append(PlannedFile(path[0], key, "skeleton", _skeleton_loc(h, name, skill_ids, camp_ids)))
         elif key == "effects":
             files.append(PlannedFile(path[0], key, "skeleton", _skeleton_effects(h)))
         else:
             files.append(PlannedFile(path[0], key, "skeleton", _skeleton_json(h, key)))
+    camp = next((f.content for f in files if f.component == "camping" and f.content), None)
+    if camp:  # name the real camping icon files instead of the placeholder
+        ids = [x["id"] for x in json.loads(camp)["skills"] if x["id"].startswith(h + "_")]
+        placeholder = [f for f in files if f.origin == "resource" and "<" in f.path and "skill_icons" in f.path]
+        for f in placeholder:
+            i = files.index(f)
+            files[i:i + 1] = [PlannedFile(CAMP_ICON.format(x), f.component, "resource") for x in ids]
     if any(f.origin == "skeleton" and f.component in ("info", "art", "upgrades", "mode_upgrades") for f in files):
         findings.append(Finding("info", "skeleton_unverified",
                                 "기본 틀(info·art·업그레이드)은 실제 영웅 모드 구조를 따라 만든 형식 후보이며 게임 실행으로 확인하지 않았다. id_index는 4000 이상 임시 번호다. "
@@ -574,7 +659,8 @@ def _inside(child, parent):
         return False
 
 
-def write(hero_plan, destination, *, protected_roots=(), original_hashes=None):
+def write(hero_plan, destination, *, protected_roots=(), original_hashes=None, borrowed=(), read_base=None,
+          base_id=None):
     """Write ``hero_plan`` text files under ``destination/<hero_id>_mod`` style folder.
 
     ``destination`` must be a new or empty directory outside every protected root
@@ -613,8 +699,26 @@ def write(hero_plan, destination, *, protected_roots=(), original_hashes=None):
         with open(target, "xb") as fh:  # never overwrite
             fh.write(raw)
         written.append(f.path)
+    borrowed_out = []
+    for src, dst, is_atlas in borrowed:
+        rel = Path(dst)
+        if rel.is_absolute() or ".." in rel.parts:
+            raise WriteRefused("unsafe_path", dst)
+        raw = read_base(src)
+        if is_atlas:
+            raw = _rename(raw.decode("utf-8"), base_id, hero_plan.hero_id).encode("utf-8")
+        target = (dest / dst).resolve()
+        if not _inside(target, dest):
+            raise WriteRefused("unsafe_path", dst)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with open(target, "xb") as fh:
+            fh.write(raw)
+        borrowed_out.append(dst)
+    have = set(written) | set(borrowed_out)
     return {"destination": str(dest), "written": written, "skipped_identical": skipped,
-            "resources_to_supply": [f.path for f in hero_plan.files if f.origin == "resource"]}
+            "borrowed_art": borrowed_out,
+            "resources_to_supply": [f.path for f in hero_plan.files if f.origin == "resource" and f.path not in have
+                                    and not (f.path.endswith("/") and any(x.startswith(f.path) for x in have))]}
 
 
 # ---------------------------------------------------------------- commands

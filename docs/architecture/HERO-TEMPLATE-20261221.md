@@ -50,3 +50,8 @@
 
 ## 일괄 검사
 신규 영웅 74명 결과와 규칙 보정: `HERO-TEMPLATE-BATCH-20261221.md`.
+
+## 시험 영웅 (2026-12-22, 2단계)
+- 개인 시험용 그림 빌리기: `plan ... --base crusader --game <게임 폴더> --borrow-art`. 기준 영웅 폴더(`heroes/<기준>/`)의 그림·skel·atlas·fx와 전용 캠핑 아이콘(`camp_skill_<id>.png`)을 새 id 이름으로 복사하고, .atlas 첫 줄 png 이름도 바꾼다. 원본 그림이 들어가므로 저장소·공유 금지(묶음은 사용자 개인 시험용).
+- 보정: 기준 영웅에서 만들면 anim·fx 경로를 art.darkest의 `.anim`·`.fx`·`.targfx`·`.targheadfx` 값에서 뽑는다(sk1~7 대신 attack_sword 등). 피의 달 비용은 `dlc/580100_crimson_court/features/crimson_court/modes/bloodmoon/`에서도 찾는다. 소리 구성 요소를 고르지 않으면 `/char/<종류>/<기준>_...` 소리 이벤트는 기준 영웅 것을 그대로 쓴다(새 bank가 없으므로). 캠핑 아이콘 경로는 실제 캠핑 스킬 id로 적는다.
+- 시험 묶음 `testknight`(성기사 기준, 구성 요소 10종): 글자 파일 10 + 빌린 그림 137, 직접 준비할 파일 0, 자체 check 오류·경고 0(정보 3 = 공용 캠핑 스킬). 게임 안 실행은 사용자 확인 대기(미검증). 알려진 한계: 이름은 .loc2가 없어 키로 보일 수 있음.
