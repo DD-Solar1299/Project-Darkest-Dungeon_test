@@ -114,7 +114,7 @@ class GroupWidget(QFrame):
 
 
 class AppShell(QMainWindow):
-    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None,ui_layout=None):
+    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None,ui_layout=None,resume=None):
         super().__init__()
         self.state=NavigationState(navigation)
         self.favorites=favorites
@@ -125,6 +125,11 @@ class AppShell(QMainWindow):
             from dd_viewer.backend.services.common.ui_layout import UiLayoutService
             ui_layout=UiLayoutService()
         self.ui_layout=ui_layout
+        if resume is None:
+            from dd_viewer.backend.services.common.resume import ResumeService
+            resume=ResumeService()
+        self.resume_service=resume
+        self.resume_panel=None
         self.quick_window=None
         self.preference_panel=None
         self.diagnostic_panel=None
@@ -269,6 +274,10 @@ class AppShell(QMainWindow):
             self.diagnostic_panel=DiagnosticsPanel(self,self.bridge)
             self.page_layout.addWidget(self.diagnostic_panel)
             self.diagnostic_panel.hide()
+        if navigation.resolve_menu('resume').supported:
+            from dd_viewer.frontend.app.resume_panel import ResumePanel
+            self.resume_panel=ResumePanel(self,self.resume_service)
+            self.page_layout.addWidget(self.resume_panel)
         self.page_layout.addStretch()
         main_scroll.setWidget(page)
         body.addWidget(main_scroll,1)
@@ -329,7 +338,10 @@ class AppShell(QMainWindow):
         menu.deleteLater()
 
     def route_label(self,route):
-        return ui_text(self.language,'menu.'+(getattr(route,'route_id',None) or route.group_id))
+        key='menu.'+(getattr(route,'route_id',None) or route.group_id)
+        text=ui_text(self.language,key)
+        # Routes added after the standard catalog (e.g. resume) keep their label in the Alpha delta.
+        return ui_text(self.language,'alpha.'+key) if text==key else text
 
     def ui(self,key):
         return ui_text(self.language,key)
@@ -503,6 +515,9 @@ class AppShell(QMainWindow):
         if self.hero_comic_settings_panel is not None:
             self.hero_comic_settings_panel.translate()
             self.hero_comic_settings_panel.show_route(self.state.active_route)
+        if self.resume_panel is not None:
+            self.resume_panel.translate()
+            self.resume_panel.show_route(self.state.active_route)
         self.update_favorites()
         if self.diagnostic_panel is not None:
             self.diagnostic_panel.translate()

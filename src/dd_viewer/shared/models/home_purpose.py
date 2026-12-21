@@ -33,7 +33,7 @@ PURPOSES = (
     _entry("c", "C", "data.workspace", "tools.mod_builder", "hero.skin", "data.export"),
     _entry("d", "D", "hero.viewer", "hero.skin", "hero.codex"),
     _entry("e", "E", "hero.viewer", "hero.build", "favorites"),
-    _entry("f", "F", "hero.build", "hero.codex", "codex.skill"),
+    _entry("f", "F", "resume", "hero.build", "hero.codex", "codex.skill"),
     _entry("g", "G", "tools.mod_manager", "data.custom", "tools.translation"),
     _entry("h", "H", QUICK_ROUTE, "favorites", "hero.list"),
 )
