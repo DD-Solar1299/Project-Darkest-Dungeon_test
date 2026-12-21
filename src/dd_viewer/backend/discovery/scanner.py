@@ -10,7 +10,7 @@ from dd_viewer.shared.models.file_ref import FileRef, FileType, ReadStatus
 from dd_viewer.shared.models.identity import Fingerprint, require_revision
 from dd_viewer.shared.models.inventory import FileKind, ScanMode, HashStatus, ScanStatus, DeltaKind, FileEntry, FileDelta, ScanReport
 
-CLASSIFIER_VERSION = "5"
+CLASSIFIER_VERSION = "6"
 _SUFFIXES = (
     (".info.darkest", FileKind.HERO_INFO, FileType.INFO_DARKEST),
     (".art.darkest", FileKind.HERO_ART, FileType.ART_DARKEST),
@@ -58,6 +58,13 @@ def classify(path):
             return FileKind.DUNGEON_PROPS, FileType.OTHER
     if "buildings" in directories and name.endswith(".building.json"):
         return FileKind.TOWN_BUILDING, FileType.OTHER
+    # curios/curio_type_library.csv (spreadsheet export, one block per curio) and
+    # curios/curio_props.csv (dungeon prop name -> curio type), observed in the base install.
+    if "curios" in directories:
+        if name.endswith("curio_type_library.csv"):
+            return FileKind.CURIO_LIBRARY, FileType.OTHER
+        if name.endswith("curio_props.csv"):
+            return FileKind.CURIO_PROPS, FileType.OTHER
     # Installation starting-save templates are not domain definition arrays.
     # They are generic JSON observations, never live Save registration.
     if name.endswith(".json") and any(

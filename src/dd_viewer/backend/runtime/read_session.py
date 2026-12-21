@@ -261,6 +261,10 @@ class LocalReadSession:
                 else:
                     result=self._catalog.detail(command.record_ref,allowed_sources=ids,language=command.query.language,
                         expected_index_revision=command.expected_index_revision)
+                if result.status is ResultStatus.OK and result.data is not None and hasattr(result.data,"sections"):
+                    from dd_viewer.backend.resources.catalog_images import attach_icon
+                    result=replace(result,data=attach_icon(result.data,store=self._catalog.store,
+                        scopes=tuple(s for s in scopes if s.ref.source_id in ids)))
                 return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op is ReadOperation.SEARCH:
                 scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)

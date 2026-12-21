@@ -10,6 +10,7 @@ Observed layouts (user install copy, 2026-12-21):
   monsters/<species>/<species>_A/<species>_A.art.darkest   (skill .anim/.fx)
   dungeons/<d>/<d>.dungeon.json, <d>[.<n>].mash.darkest, <d>.props.darkest
   campaign/town/buildings/<b>/<b>.building.json
+  curios/curio_type_library.csv (spreadsheet export: one block per curio), curios/curio_props.csv
 """
 from dd_viewer.shared.models.identity import RecordKey
 from dd_viewer.shared.models.evidence import Evidence, EvidenceType
@@ -19,11 +20,12 @@ from dd_viewer.shared.models.parsed import ParseStatus, JsonObject
 from dd_viewer.shared.models.inventory import FileKind
 
 CATALOG_FILE_KINDS = frozenset((FileKind.MONSTER_INFO, FileKind.MONSTER_ART, FileKind.DUNGEON,
-    FileKind.DUNGEON_MASH, FileKind.DUNGEON_PROPS, FileKind.TOWN_BUILDING))
+    FileKind.DUNGEON_MASH, FileKind.DUNGEON_PROPS, FileKind.TOWN_BUILDING, FileKind.CURIO_LIBRARY, FileKind.CURIO_PROPS))
 
 _SUFFIX = {FileKind.MONSTER_INFO: ".info.darkest", FileKind.MONSTER_ART: ".art.darkest",
     FileKind.DUNGEON: ".dungeon.json", FileKind.DUNGEON_MASH: ".mash.darkest",
-    FileKind.DUNGEON_PROPS: ".props.darkest", FileKind.TOWN_BUILDING: ".building.json"}
+    FileKind.DUNGEON_PROPS: ".props.darkest", FileKind.TOWN_BUILDING: ".building.json",
+    FileKind.CURIO_LIBRARY: "curio_type_library.csv", FileKind.CURIO_PROPS: "curio_props.csv"}
 MONSTER_SKILL_KEYS = ("type", "atk", "dmg", "crit", "launch", "target", "move", "is_crit_valid", "self_target_valid")
 STAT_ORDER = ("hp", "def", "prot", "spd", "stun_resist", "poison_resist", "bleed_resist", "debuff_resist", "move_resist")
 _GROUP_NODES_MASH = ("hall", "room", "boss", "named")
@@ -84,12 +86,15 @@ def normalize_catalog(result):
     if result.status not in (ParseStatus.OK, ParseStatus.PARTIAL):
         return NormalizationReport((), ("catalog file not parsed; skipped",), True)
     data_id = _stem(result.ref.path, result.kind)
+    if data_id is None and result.kind in (FileKind.CURIO_LIBRARY, FileKind.CURIO_PROPS):
+        data_id = ""   # one file holds many curios; identity comes from each row
     if data_id is None:
         return NormalizationReport((), ("catalog file name has no identity; skipped",), True)
     try:
         handler = {FileKind.MONSTER_INFO: _monster, FileKind.MONSTER_ART: _monster_art,
             FileKind.DUNGEON: _dungeon, FileKind.DUNGEON_MASH: _mash, FileKind.DUNGEON_PROPS: _props,
-            FileKind.TOWN_BUILDING: _building}[result.kind]
+            FileKind.TOWN_BUILDING: _building, FileKind.CURIO_LIBRARY: _curio_library,
+            FileKind.CURIO_PROPS: _curio_props}[result.kind]
         candidates, diagnostics = handler(result, data_id)
     except (TypeError, ValueError) as exc:
         return NormalizationReport((), ("catalog definition skipped: " + str(exc),), True)
@@ -244,3 +249,110 @@ def _building(result, data_id):
         "data_keys": tuple(data), "definition": _project(value)}
     claims = [ReferenceClaim("upgrade_tree", t, _evidence(result, "upgrade_tree_id", t)) for t in trees]
     return [_candidate(result, "town_building", data_id, _project(value), parsed, claims)], []
+
+
+# -- curios ---------------------------------------------------------------
+# curio_type_library.csv is a spreadsheet export. Observed block layout (column numbers from 0):
+#   row  ,<n>,<Title>,,<Good|Mixed|Bad|...>          block start (col 1 = number, col 2 = title)
+#   row  ,,ID STRING / REGION FOUND / FULL CURIO? / TAGS   label in col 2, value(s) in col 2 below
+#   rows col 4 = result type (Nothing, Loot, Quirk, Effect, Purge, Scouting, Teleport, Disease),
+#        col 5 weight, col 6 chance, then (result, weight, chance) x3 in cols 7-15,
+#        col 16 tracker id, col 17 text, col 18 notes
+#   row  ,,Item Interactions  then col 4 item id, col 5 result type, results cols 7-15, col 16 tracker.
+_CURIO_LABELS = {"ID STRING": "id", "REGION FOUND": "region", "FULL CURIO?": "full_curio", "TAGS": "tags"}
+_CURIO_RESULT_TYPES = frozenset(("Nothing", "Loot", "Quirk", "Effect", "Purge", "Scouting", "Teleport", "Disease",
+    "Summon", "Buff", "Debuff", "Stress", "Heal", "Item"))
+
+
+def _cell(row, i):
+    return row[i].strip() if i < len(row) else ""
+
+
+def _results(row):
+    out = []
+    for start in (7, 10, 13):
+        name = _cell(row, start)
+        if name and name not in ("N/A",):
+            out.append({"result": name, "weight": _cell(row, start + 1), "chance": _cell(row, start + 2)})
+    return tuple(out)
+
+
+def _curio_blocks(rows):
+    blocks, current = [], None
+    for number, row in enumerate(rows, 1):
+        first, title = _cell(row, 1), _cell(row, 2)
+        if first.isdigit() and title:
+            current = {"number": first, "title": title, "alignment": _cell(row, 4), "start": number,
+                "id": None, "region": [], "full_curio": None, "tags": [], "results": [], "items": [], "rows": []}
+            blocks.append(current)
+            label, mode = None, "results"
+            continue
+        if current is None:
+            continue
+        current["rows"].append(row)
+        if title in _CURIO_LABELS:
+            label = _CURIO_LABELS[title]
+        elif title == "Item Interactions":
+            label, mode = None, "items"
+            continue
+        elif title and label:
+            if label == "id" and current["id"] is None:
+                current["id"] = title
+            elif label == "full_curio" and current["full_curio"] is None:
+                current["full_curio"] = title
+            elif label in ("region", "tags"):
+                current[label].append(title)
+        elif not title and label in ("region", "tags"):
+            label = None
+        kind = _cell(row, 4)
+        if mode == "results" and kind in _CURIO_RESULT_TYPES and (_cell(row, 5) or _cell(row, 6)):
+            current["results"].append({"type": kind, "weight": _cell(row, 5), "chance": _cell(row, 6),
+                "outcomes": _results(row), "tracker": _cell(row, 16), "line": number})
+        elif mode == "items" and kind and _cell(row, 5):
+            current["items"].append({"item": kind, "type": _cell(row, 5), "outcomes": _results(row),
+                "tracker": _cell(row, 16), "line": number})
+    return blocks
+
+
+def _curio_library(result, _data_id):
+    rows = result.structured
+    if not isinstance(rows, tuple):
+        raise ValueError("curio library must be rows")
+    candidates, diagnostics, seen = [], [], set()
+    for block in _curio_blocks(rows):
+        cid = block["id"]
+        if not cid:
+            diagnostics.append(f"line {block['start']}: curio block without ID STRING; skipped")
+            continue
+        if cid in seen:
+            diagnostics.append(f"line {block['start']}: duplicate curio id {cid}; first kept")
+            continue
+        seen.add(cid)
+        parsed = {"title": block["title"], "number": block["number"], "alignment": block["alignment"],
+            "region": tuple(block["region"]), "full_curio": block["full_curio"], "tags": tuple(block["tags"]),
+            "results": tuple(block["results"]), "items": tuple(block["items"])}
+        claims = [ReferenceClaim("item", i["item"], _evidence(result, f"line:{i['line']}", i["item"]))
+            for i in block["items"]]
+        candidates.append(_candidate(result, "curio", cid, tuple(block["rows"]), parsed, claims, span=f"line:{block['start']}"))
+    return candidates, diagnostics
+
+
+def _curio_props(result, _data_id):
+    rows = result.structured
+    if not isinstance(rows, tuple):
+        raise ValueError("curio props must be rows")
+    candidates, diagnostics, seen = [], [], set()
+    for number, row in enumerate(rows, 1):
+        prop = _cell(row, 0)
+        if not prop or number == 1 and prop.casefold().startswith("curio prop"):
+            continue
+        if prop in seen:
+            diagnostics.append(f"line {number}: duplicate curio prop {prop}; first kept")
+            continue
+        seen.add(prop)
+        parsed = {"prop": prop, "sprite": _cell(row, 1), "curio_type": _cell(row, 2), "ui_string": _cell(row, 3),
+            "audio": _cell(row, 4)}
+        claims = [ReferenceClaim("curio", parsed["curio_type"], _evidence(result, f"line:{number}", parsed["curio_type"]))] \
+            if parsed["curio_type"] else []
+        candidates.append(_candidate(result, "curio_prop", prop, row, parsed, claims, span=f"line:{number}"))
+    return candidates, diagnostics

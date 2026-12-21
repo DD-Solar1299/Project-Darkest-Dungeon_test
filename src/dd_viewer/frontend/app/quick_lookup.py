@@ -13,6 +13,7 @@ from dd_viewer.shared.contracts.query import Query,PageRequest
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.ui_layout import QuickPin,MAX_QUICK_PINS,MAX_PIN_TEXT,MIN_OPACITY
+from dd_viewer.shared.models.catalog import CATEGORY_BY_ENTITY,record_address
 
 RESULT_LIMIT=20
 MAX_QUERY=128
@@ -271,6 +272,10 @@ class QuickLookupWindow(QWidget):
         result=None
         if ref.entity_type=="hero_class" and ref.record_revision is not None and self.shell.hero_viewer_panel is not None:
             result=self.shell.open_hero_record(ref,self.index_revision)
+        elif ref.entity_type in CATEGORY_BY_ENTITY and getattr(self.shell,"catalog_panel",None) is not None:
+            # Non-hero categories open the shared catalog detail through its internal address.
+            category=CATEGORY_BY_ENTITY[ref.entity_type]
+            result=self.shell.open_address(record_address(category.category_id,ref.data_id,ref.source_id))
         if result is None or not result.supported:
             # Fall back to the main window's search for the exact DataID.
             if self.shell.read_panel is not None and self.bridge is not None and self.bridge.accepting:

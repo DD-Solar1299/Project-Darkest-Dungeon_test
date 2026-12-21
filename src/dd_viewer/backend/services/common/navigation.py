@@ -13,7 +13,7 @@ def _group(key, ko, en, icon, children, deferred=False):
 
 # Release scope (2026-12-21): the catalog screen serves these non-hero routes. The rest of
 # each deferred group stays deferred until its own screen exists.
-_CATALOG_ROUTES = frozenset(("monster.list","dungeon.list","hamlet.list","codex.trinket","codex.quirk","codex.disease"))
+_CATALOG_ROUTES = frozenset(("monster.list","dungeon.list","hamlet.list","codex.trinket","codex.quirk","codex.disease","curio.list"))
 
 
 _GROUPS = (
@@ -46,7 +46,7 @@ _GROUPS = (
         ("translation","번역 도구","Translation"),("mod_manager","모드 관리","Mod Manager"),
         ("mod_builder","모드 생성","Mod Builder"),("document_export","내보내기","Document Export"))),
 )
-_DEFERRED = frozenset(("curio",))
+_DEFERRED = frozenset()
 
 
 class RouteRegistry:

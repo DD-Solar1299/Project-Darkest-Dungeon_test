@@ -200,3 +200,110 @@ def test_mod_repeat_lists_both_sources_and_falls_back_for_name(tmp_path):
     assert [parse_address(l.address).param("source") for l in detail.other_sources] == [str(scopes[0].ref.source_id)]
     denied = catalog.detail(mod_ref, allowed_sources=(scopes[0].ref.source_id,), language="english")
     assert denied.status is ResultStatus.ERROR
+
+
+CURIO_LIBRARY = b''',,,,,,,,,,,,,,,,,,
+,1,Discarded Pack,,Good,,,,,,,,,,,,,,
+,,ID STRING,,RESULT TYPES,WEIGHT,% CHANCE,RESULT 1,R1 WEIGHT,R1 %,RESULT 2,R2 WEIGHT,R2 %,RESULT 3,R3 WEIGHT,R3 %,CURIO TRACKER ID,STRING,NOTES
+,,discarded_pack,,Nothing,1,25.00%,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,,,
+,,REGION FOUND,,Loot,3,75.00%,A,2,<- # Draws,,,<- # Draws,,,<- # Draws,,,
+,,ALL,,Quirk,,,,,,,,,,,,,,
+,,FULL CURIO?,,Effect,,,,,,,,,,,,,,
+,,Yes,,Purge,,,,,,,,,,,,,,
+,,TAGS,,Scouting,,,,,,,,,,,,,,
+,,Treasure,All,Teleport,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,Item Interactions,,ITEM,RESULT TYPE,,RESULT 1,R1 WEIGHT,R1 %,RESULT 2,R2 WEIGHT,R2 %,RESULT 3,R3 WEIGHT,R3 %,CURIO TRACKER ID,STRING,NOTES
+,,,,skeleton_key,Loot,,A,3,<- # Draws,,,<- # Draws,,,,loot,The key opens it.,
+,2,Heirloom Chest,,Mixed,,,,,,,,,,,,,,
+,,ID STRING,,RESULT TYPES,WEIGHT,% CHANCE,RESULT 1,R1 WEIGHT,R1 %,RESULT 2,R2 WEIGHT,R2 %,RESULT 3,R3 WEIGHT,R3 %,CURIO TRACKER ID,STRING,NOTES
+,,heirloom_chest,,Loot,1,50.00%,A,2,<- # Draws,,,<- # Draws,,,<- # Draws,,,
+,,REGION FOUND,,Effect,1,50.00%,Blight 1,1,50.00%,Bleed 1,1,50.00%,,,,,,
+,,ALL,,,,,,,,,,,,,,,,
+,3,No Id Block,,Bad,,,,,,,,,,,,,,
+'''
+CURIO_PROPS = b'''Curio Prop Name,Sprite Reference,Curio Type,UI String Name,Audio Event Name
+discarded_pack,discarded_pack,discarded_pack,discarded_pack,discarded_pack
+old_chest,heirloom_chest,heirloom_chest,heirloom_chest,heirloom_chest
+,,,,
+'''
+CURIO_LOC = '''<?xml version="1.0" encoding="UTF-8"?>
+<root><language id="english">
+<entry id="str_curio_title_discarded_pack"><![CDATA[Discarded Pack]]></entry>
+<entry id="str_curio_content_discarded_pack"><![CDATA[A traveller's pack.]]></entry>
+</language></root>'''.encode()
+
+
+def _png(width=2, height=2):
+    import struct, zlib
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
+    rows = b"".join(b"\x00" + b"\x00\x00\x00\xff" * width for _ in range(height))
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+
+
+def curio_mod(tmp):
+    s = scope(tmp / "curio_mod", SourceType.LOCAL_MOD)
+    put(s.root, "curios/curio_type_library.csv", CURIO_LIBRARY)
+    put(s.root, "curios/curio_props.csv", CURIO_PROPS)
+    put(s.root, "localization/curios.string_table.xml", CURIO_LOC)
+    put(s.root, "panels/icons_equip/trinket/inv_trinket+sun_ring.png", _png())
+    put(s.root, "trinkets/mod.entries.trinkets.json", TRINKETS.replace(b'"price":3000', b'"price":5000'))
+    return s
+
+
+def test_curio_classification():
+    assert classify("curios/curio_type_library.csv")[0] is FileKind.CURIO_LIBRARY
+    assert classify("curios/curio_props.csv")[0] is FileKind.CURIO_PROPS
+    assert classify("other/curio_props.csv")[0] is not FileKind.CURIO_PROPS
+
+
+def test_curio_library_blocks_props_and_dungeon_links(tmp_path):
+    store, scopes = index(tmp_path, curio_mod)
+    catalog = CatalogService(store)
+    allowed = tuple(s.ref.source_id for s in scopes)
+    curios = catalog.list(Query("catalog.curio", "english"), allowed_sources=allowed).data.items
+    assert sorted((i.data_id, i.name, i.name_status) for i in curios) == [
+        ("discarded_pack", "Discarded Pack", "OK"), ("heirloom_chest", "Heirloom Chest", "FILE_TITLE")]
+    ref = catalog.find("curio", "discarded_pack", allowed_sources=allowed)[0]
+    detail = catalog.detail(ref, allowed_sources=allowed, language="english").data
+    assert detail.description == "A traveller's pack."
+    sections = {s.title_key: s for s in detail.sections}
+    basic = dict(sections["alpha.catalog.section.basic"].rows)
+    assert basic["alignment"] == "Good" and basic["region"] == "ALL" and basic["tags"] == "Treasure"
+    results = dict(sections["alpha.catalog.section.curio_results"].rows)
+    assert results["Loot 75.00%"] == "A ×2" and "Nothing 25.00%" in results
+    assert dict(sections["alpha.catalog.section.curio_items"].rows)["skeleton_key"].startswith("Loot")
+    # The base dungeon's props list names discarded_pack → link back to the dungeon.
+    assert [l.data_id for l in sections["alpha.catalog.section.appears_in"].links] == ["crypts"]
+    chest = catalog.detail(catalog.find("curio", "heirloom_chest", allowed_sources=allowed)[0],
+        allowed_sources=allowed, language="english").data
+    csec = {s.title_key: s for s in chest.sections}
+    assert ("prop", "old_chest") in csec["alpha.catalog.section.appears_in"].rows
+    effect = dict(csec["alpha.catalog.section.curio_results"].rows)["Effect 50.00%"]
+    assert effect == "Blight 1 (50.00%), Bleed 1 (50.00%)"
+    # Dungeon curio section links to the curio records (prop name resolved through curio_props).
+    dref = catalog.find("dungeon", "crypts", allowed_sources=allowed)[0]
+    dsec = {s.title_key: s for s in catalog.detail(dref, allowed_sources=allowed, language="english").data.sections}
+    assert sorted(l.data_id for l in dsec["alpha.catalog.section.curios"].links) == ["discarded_pack", "heirloom_chest"]
+
+
+def test_compare_with_original_and_trinket_icon(tmp_path):
+    from dd_viewer.backend.resources.catalog_images import attach_icon
+    store, scopes = index(tmp_path, curio_mod)
+    catalog = CatalogService(store)
+    allowed = tuple(s.ref.source_id for s in scopes)
+    refs = catalog.find("trinket", "sun_ring", allowed_sources=allowed)
+    base, mod = refs[0], refs[1]
+    detail = catalog.detail(mod, allowed_sources=allowed, language="english").data
+    compare = {s.title_key: s for s in detail.sections}["alpha.catalog.section.compare_base"]
+    assert ("definition.price", "3000 → 5000") in compare.rows
+    assert parse_address(compare.links[0].address).param("source") == str(base.source_id)
+    original = catalog.detail(base, allowed_sources=allowed, language="english").data
+    assert "alpha.catalog.section.compare_base" not in {s.title_key for s in original.sections}
+    # Icon: only from the record's own source; the base fixture has none.
+    with_icon = attach_icon(detail, store=store, scopes=scopes)
+    assert with_icon.image.status == "PNG_READY" and with_icon.image.dimensions == (2, 2)
+    assert with_icon.image_path == "panels/icons_equip/trinket/inv_trinket+sun_ring.png"
+    assert attach_icon(original, store=store, scopes=scopes).image.status == "MISSING"

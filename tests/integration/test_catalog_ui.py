@@ -17,10 +17,10 @@ from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.identity import SourceType
-from tests.unit.test_catalog import base_fixture
+from tests.unit.test_catalog import base_fixture,curio_mod
 
 app=QApplication.instance() or QApplication([])
-CATALOG_ROUTES=("monster.list","dungeon.list","hamlet.list","codex.trinket","codex.quirk","codex.disease")
+CATALOG_ROUTES=("monster.list","dungeon.list","hamlet.list","codex.trinket","codex.quirk","codex.disease","curio.list")
 
 
 class SyncBridge(QObject):
@@ -133,6 +133,45 @@ def test_catalog_panel_list_detail_links_and_history(tmp_path):
             assert not w.grab().isNull()
         w.open_route("home")
         assert panel.isHidden()
+    finally:
+        w.close()
+        session.close()
+
+
+def test_curio_screen_and_quick_lookup_details_open_catalog(tmp_path):
+    session=create_read_session()
+    base_fixture(tmp_path/"game")
+    register(session,tmp_path/"game")
+    register(session,curio_mod(tmp_path).root)
+    bridge=SyncBridge(session)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,*CATALOG_ROUTES))
+    fav,settings=create_preferences(nav,ui_language="english")
+    w=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        panel=w.catalog_panel
+        assert w.open_address("dd1://curio.list?id=discarded_pack").supported
+        settle()
+        assert w.state.active_route=="curio.list" and panel.detail.name=="Discarded Pack"
+        # A trinket in two sources (both registered as local mods here, so no base comparison);
+        # the source with the icon file shows it.
+        icons=0
+        listing=session.execute(ReadCommand(R.CATALOG_LIST,query=Query("catalog.trinket","english"),
+            source_types=(SourceType.LOCAL_MOD,)),lambda:False).data
+        hits=[SimpleNamespace(record_ref=i.ref,display_name=i.name,stale=False) for i in listing.items]
+        w.show_quick_lookup()
+        quick=w.quick_window
+        quick.show_hits(hits)
+        for row,item in enumerate(listing.items):
+            quick.results.setCurrentRow(row)
+            result=quick.open_details()
+            settle()
+            assert result.supported and w.state.active_route=="codex.trinket"
+            assert panel.detail.ref==item.ref
+            if panel.detail.image is not None and panel.detail.image.status=="PNG_READY":
+                assert panel.detail_host.findChild(type(panel.status),"catalogIcon") is not None
+                icons+=1
+        assert len(listing.items)==2 and icons==1
+        quick.close()
     finally:
         w.close()
         session.close()

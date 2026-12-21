@@ -1,4 +1,5 @@
-"""Catalog screen for non-hero categories (trinkets, monsters, dungeons, town buildings, quirks, diseases).
+"""Catalog screen for non-hero categories (trinkets, monsters, dungeons, town buildings, curios,
+quirks, diseases).
 
 One screen serves every category: a searchable list on the left and the selected record on
 the right. Every cross-reference is a button whose internal dd1:// address is opened through
@@ -14,6 +15,7 @@ from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE,CatalogList,CatalogDetail,MAX_TEXT
+from dd_viewer.frontend.app.hero_image_preview import preview
 
 MAX_LINKS=40
 
@@ -255,9 +257,16 @@ class CatalogPanel(QWidget):
         title.setTextFormat(Qt.TextFormat.PlainText)
         title.setWordWrap(True)
         self.detail_layout.addWidget(title)
+        pixmap=preview(detail.image,96,192) if detail.image is not None else None
+        if pixmap is not None:
+            icon=QLabel()
+            icon.setObjectName("catalogIcon")
+            icon.setPixmap(pixmap)
+            icon.setToolTip(detail.image_path or "")
+            self.detail_layout.addWidget(icon)
         meta=plain_label()
         meta.setWordWrap(True)
-        status_key={"OK":None,"FALLBACK_SOURCE":"alpha.catalog.name_fallback","MISSING":"alpha.catalog.name_missing"}.get(detail.name_status)
+        status_key={"OK":None,"FALLBACK_SOURCE":"alpha.catalog.name_fallback","FILE_TITLE":"alpha.catalog.name_file_title","MISSING":"alpha.catalog.name_missing"}.get(detail.name_status)
         meta.setText(" · ".join(x for x in (detail.data_id,detail.source_label,self.ui(status_key) if status_key else "") if x))
         self.detail_layout.addWidget(meta)
         if detail.description:

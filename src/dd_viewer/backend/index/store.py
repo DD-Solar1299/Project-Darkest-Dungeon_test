@@ -22,10 +22,11 @@ from dd_viewer.shared.models.localization import LocalizationStatus, Localizatio
 from dd_viewer.shared.models.resource_metadata import ResourceFileObservation, MetadataStatus
 
 SUPPORTED = frozenset((FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT,
-    FileKind.MONSTER_INFO, FileKind.MONSTER_ART, FileKind.DUNGEON, FileKind.DUNGEON_MASH, FileKind.DUNGEON_PROPS, FileKind.TOWN_BUILDING))
+    FileKind.MONSTER_INFO, FileKind.MONSTER_ART, FileKind.DUNGEON, FileKind.DUNGEON_MASH, FileKind.DUNGEON_PROPS, FileKind.TOWN_BUILDING,
+    FileKind.CURIO_LIBRARY, FileKind.CURIO_PROPS))
 PARSABLE = SUPPORTED | frozenset((FileKind.DARKEST, FileKind.JSON, FileKind.MOD_METADATA, FileKind.XML))
 ENTITY_TYPES = frozenset(("combat_skill", "combat_move_skill", "skill_art", "move_skill_art", "effect", "buff", "upgrade_tree", "upgrade_requirement", "weapon", "armour", "weapon_art", "armour_art", "riposte_skill", "riposte_skill_art", "hero_mode", "hero_class", "trinket", "trinket_set", "quirk", "disease", "party_definition", "town_event",
-    "monster", "monster_art", "dungeon", "dungeon_mash", "dungeon_props", "town_building"))
+    "monster", "monster_art", "dungeon", "dungeon_mash", "dungeon_props", "town_building", "curio", "curio_prop"))
 
 
 class StaleCursor(ValueError):
@@ -1155,6 +1156,17 @@ class IndexStore:
             observed=self.resource_observation(entry.ref)
             items.append((entry,observed[0] if observed is not None and not observed[2] else None))
         return tuple(items),True
+
+    def resource_entry(self, source_id, path):
+        """Committed RESOURCE file at an exact source-relative path: (entry, observation|None) or None."""
+        row = self._db.execute("SELECT * FROM files WHERE source_id=? AND path=?", (str(source_id), path)).fetchone()
+        if row is None:
+            return None
+        entry = self._file_entry(row)
+        if entry.kind is not FileKind.RESOURCE:
+            return None
+        observed = self.resource_observation(entry.ref)
+        return entry, (observed[0] if observed is not None and not observed[2] else None)
 
     def resource_observation(self, ref):
         ref.require_exact()

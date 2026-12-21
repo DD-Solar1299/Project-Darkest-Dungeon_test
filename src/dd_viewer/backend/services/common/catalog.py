@@ -18,7 +18,7 @@ from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode, ErrorCategory, Severity, ErrorInfo
 from dd_viewer.shared.models.address import Address
 from dd_viewer.shared.models.catalog import (CATEGORY_BY_ID, CATEGORY_BY_ENTITY, CatalogItem, CatalogList,
-    CatalogDetail, CatalogSection, CatalogLink, category_for_scope, MAX_TEXT, MAX_ITEMS)
+    CatalogDetail, CatalogSection, CatalogLink, category_for_scope, record_address, search_address, MAX_TEXT, MAX_ITEMS)
 from dd_viewer.shared.models.identity import RecordRef, SourceType
 from dd_viewer.shared.models.snapshot import Verification
 
@@ -30,16 +30,6 @@ COMMANDS = {
 
 def failure(code, key):
     return Result(ResultStatus.ERROR, errors=(ErrorInfo(code, ErrorCategory.IDENTITY, Severity.ERROR, key),))
-
-
-def record_address(category_id, data_id, source_id=None):
-    category = CATEGORY_BY_ID[category_id]
-    params = (("id", data_id),) + ((("source", str(source_id)),) if source_id is not None else ())
-    return Address(category.route_id, params).format()
-
-
-def search_address(category_id, text):
-    return Address(CATEGORY_BY_ID[category_id].route_id, (("q", text),)).format()
 
 
 def _pairs(value):
@@ -62,9 +52,57 @@ def _text(value):
     return "" if value is None else str(value)
 
 
+def _file_title(name, status, snapshot):
+    """No localization entry: use a title written in the definition file itself (curio table), if any."""
+    if status == "MISSING" and snapshot is not None and isinstance(snapshot.parsed_data, Mapping):
+        title = snapshot.parsed_data.get("title")
+        if isinstance(title, str) and title.strip():
+            return title.strip(), "FILE_TITLE"
+    return name, status
+
+
+COMPARE_SKIP = frozenset(("nodes",))     # monster raw nodes repeat the parsed facts
+MAX_COMPARE_ROWS = 80
+
+
+def flatten(value, prefix=""):
+    """Parsed record -> {dotted path: text}. Lists keep their order as [i]; objects by key."""
+    out = {}
+    if isinstance(value, Mapping) and "object_pairs" in value:
+        value = _pairs(value)
+    if isinstance(value, Mapping):
+        for k, v in value.items():
+            if not prefix and k in COMPARE_SKIP:
+                continue
+            out.update(flatten(v, f"{prefix}.{k}" if prefix else str(k)))
+    elif isinstance(value, (tuple, list)) and value and all(not isinstance(v, (Mapping, tuple, list)) for v in value):
+        out[prefix] = _text(value)
+    elif isinstance(value, (tuple, list)):
+        for i, v in enumerate(value):
+            out.update(flatten(v, f"{prefix}[{i}]"))
+    else:
+        out[prefix] = _text(value)
+    return out
+
+
+def compare_rows(base, other):
+    """Rows (path, "original → mod") for changed, added (∅ → v) and removed (v → ∅) values."""
+    a, b = flatten(base), flatten(other)
+    rows = []
+    for key in list(dict.fromkeys((*a, *b))):
+        left, right = a.get(key), b.get(key)
+        if left != right:
+            rows.append((key, f"{left if left not in (None, '') else '∅'} → {right if right not in (None, '') else '∅'}"))
+    return rows
+
+
 class CatalogService:
     def __init__(self, store):
         self._store = store
+
+    @property
+    def store(self):
+        return self._store
 
     # -- helpers ------------------------------------------------------
     def _refs(self, category, allowed):
@@ -140,6 +178,7 @@ class CatalogService:
         for ref in refs:
             name, status = names.get((ref.source_id, ref.data_id), (ref.data_id, "MISSING"))
             snapshot = self._store.get(ref)
+            name, status = _file_title(name, status, snapshot)
             summary = self._summary(category.category_id, snapshot.parsed_data if snapshot else {})
             if folded and folded not in name.casefold() and folded not in ref.data_id.casefold() and folded not in summary.casefold():
                 continue
@@ -185,6 +224,9 @@ class CatalogService:
             return "" if positive is None else ("+" if positive else "−")
         if category_id == "building":
             return ", ".join(parsed.get("activities") or ())
+        if category_id == "curio":
+            parts = [parsed.get("alignment") or "", ", ".join(parsed.get("tags") or ())]
+            return " · ".join(p for p in parts if p)
         if category_id == "dungeon":
             groups = parsed.get("groups")
             return f"{len(groups)}" if isinstance(groups, tuple) else ""
@@ -207,12 +249,15 @@ class CatalogService:
         if snapshot is None:
             return failure(ErrorCode.NOT_FOUND, "alpha.catalog.record_missing")
         names = self._names(category, (ref,), language, allowed)
-        name, status = names.get((ref.source_id, ref.data_id), (ref.data_id, "MISSING"))
+        name, status = _file_title(*names.get((ref.source_id, ref.data_id), (ref.data_id, "MISSING")), snapshot)
         description = self._one_text(ref.source_id, language, category.description_for(ref.data_id), allowed)
         files = [f.path for f in snapshot.related_files]
         builder = getattr(self, "_detail_" + category.category_id)
         sections, extra_files = builder(ref, snapshot, allowed, language)
         files.extend(p for p in extra_files if p not in files)
+        comparison = self._compare_with_base(ref, snapshot, allowed)
+        if comparison is not None:
+            sections.append(comparison)
         others = tuple(CatalogLink(self._source_label(r), record_address(category.category_id, r.data_id, r.source_id),
             category.category_id, r.data_id) for r in self.find(category.category_id, ref.data_id, allowed_sources=allowed)
             if r.source_id != ref.source_id)
@@ -221,6 +266,28 @@ class CatalogService:
         if self._store.revision != revision:
             return failure(ErrorCode.STALE_REVISION, "alpha.catalog.revision_changed")
         return Result(ResultStatus.OK, data, verification=Verification.UNVERIFIED)
+
+    def _compare_with_base(self, ref, snapshot, allowed):
+        """Original-vs-mod: when this record is not from the base game and the base game has the
+        same entity and DataID, list the parsed values that differ (as written, no rules applied)."""
+        if ref.source is SourceType.BASE_GAME:
+            return None
+        bases = [r for r in self._store.list_refs(data_type=ref.entity_type) if r.data_id == ref.data_id
+            and r.source is SourceType.BASE_GAME and r.source_id in set(allowed)]
+        if not bases:
+            return None
+        base_ref = sorted(bases, key=lambda r: str(r.source_id))[0]
+        base = self._store.get(base_ref)
+        if base is None:
+            return None
+        rows = compare_rows(base.parsed_data, snapshot.parsed_data)
+        category = CATEGORY_BY_ENTITY[ref.entity_type]
+        link = CatalogLink(self._source_label(base_ref), record_address(category.category_id, ref.data_id,
+            base_ref.source_id), category.category_id, ref.data_id)
+        if not rows:
+            return CatalogSection("alpha.catalog.section.compare_base", (), (link,), note_key="alpha.catalog.note.same_as_base")
+        note = "alpha.catalog.note.compare_truncated" if len(rows) > MAX_COMPARE_ROWS else "alpha.catalog.note.compare_as_written"
+        return CatalogSection("alpha.catalog.section.compare_base", tuple(rows[:MAX_COMPARE_ROWS]), (link,), note_key=note)
 
     def _link(self, category_id, data_id, allowed, language, source_id=None):
         category = CATEGORY_BY_ID[category_id]
@@ -370,7 +437,18 @@ class CatalogService:
             else:
                 rows = tuple((f"{g['slot']} ×{g['chance']}" if g["chance"] else g["slot"], " ".join(g["types"]))
                     for g in parsed.get("groups") or ())
-                sections.append(CatalogSection("alpha.catalog.section.curios", rows))
+                props = self._curio_props(allowed)
+                seen, links = set(), []
+                for g in parsed.get("groups") or ():
+                    for t in g["types"]:
+                        curio = props.get(t, t)
+                        if curio in seen:
+                            continue
+                        seen.add(curio)
+                        link = self._link("curio", curio, allowed, language, record.source_id)
+                        if link:
+                            links.append(link)
+                sections.append(CatalogSection("alpha.catalog.section.curios", rows, tuple(links)))
         return sections, tuple(files)
 
     def _detail_building(self, ref, snapshot, allowed, language):
@@ -382,4 +460,56 @@ class CatalogService:
             sections.append(CatalogSection("alpha.catalog.section.upgrade_groups", tuple(("group", g) for g in parsed["upgrade_groups"])))
         if parsed.get("upgrade_trees"):
             sections.append(CatalogSection("alpha.catalog.section.upgrade_trees", tuple(("tree", t) for t in parsed["upgrade_trees"])))
+        return sections, ()
+
+    def _curio_props(self, allowed):
+        """Dungeon prop name -> curio type (curio_props.csv); base game first, later sources fill gaps."""
+        out = {}
+        refs = [r for r in self._store.list_refs(data_type="curio_prop") if r.source_id in set(allowed)]
+        refs.sort(key=lambda r: (r.source is not SourceType.BASE_GAME, str(r.source_id)))
+        for r in refs:
+            snap = self._store.get(r)
+            if snap and snap.parsed_data.get("curio_type"):
+                out.setdefault(r.data_id, snap.parsed_data["curio_type"])
+        return out
+
+    def _detail_curio(self, ref, snapshot, allowed, language):
+        parsed = snapshot.parsed_data
+        basic = [("title", parsed.get("title") or ""), ("alignment", parsed.get("alignment") or ""),
+            ("region", ", ".join(parsed.get("region") or ())), ("full_curio", parsed.get("full_curio") or ""),
+            ("tags", ", ".join(parsed.get("tags") or ()))]
+        sections = [CatalogSection("alpha.catalog.section.basic", tuple((k, v) for k, v in basic if v))]
+
+        def outcome_text(entry):
+            return ", ".join(o["result"] + (f" ({o['chance']})" if o.get("chance") and "<-" not in o["chance"] else
+                f" ×{o['weight']}" if o.get("weight") else "") for o in entry.get("outcomes") or ())
+
+        results = tuple((f"{r['type']} {r['chance'] or ('×' + r['weight'])}".strip(), outcome_text(r))
+            for r in parsed.get("results") or ())
+        if results:
+            sections.append(CatalogSection("alpha.catalog.section.curio_results", results,
+                note_key="alpha.catalog.note.values_as_written"))
+        items = tuple((r["item"], (r["type"] + (": " + outcome_text(r) if r.get("outcomes") else "")))
+            for r in parsed.get("items") or ())
+        if items:
+            sections.append(CatalogSection("alpha.catalog.section.curio_items", items))
+        props = self._curio_props(allowed)
+        names = {ref.data_id} | {p for p, c in props.items() if c == ref.data_id}
+        prop_rows = tuple(("prop", p) for p in sorted(names - {ref.data_id}))
+        dungeons = {}
+        for record in self._refs(CATEGORY_BY_ID["dungeon"], allowed):
+            if record.entity_type != "dungeon_props":
+                continue
+            snap = self._store.get(record)
+            groups = snap.parsed_data.get("groups") if snap else ()
+            if any(t in names for g in groups or () for t in g["types"]):
+                dungeons.setdefault((record.source_id, record.data_id), record)
+        links = []
+        for sid, did in sorted(dungeons, key=lambda k: k[1]):
+            link = self._link("dungeon", did, allowed, language, sid)
+            if link and link not in links:
+                links.append(link)
+        if links or prop_rows:
+            sections.append(CatalogSection("alpha.catalog.section.appears_in", prop_rows, tuple(links),
+                note_key="alpha.catalog.note.props_as_written"))
         return sections, ()

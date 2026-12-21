@@ -1,5 +1,7 @@
 """I03. Strict input; preserve duplicate fields, raw bytes and lexical values."""
+import csv
 import hashlib
+import io
 import json
 import math
 import re
@@ -9,7 +11,7 @@ from dd_viewer.shared.models.parsed import Token, Field, Node, JsonObject, Parse
 from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.identity import Fingerprint
 
-PARSER_VERSION = "7"
+PARSER_VERSION = "8"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_TOKENS = 250_000
 MAX_DEPTH = 64
@@ -41,6 +43,17 @@ DARKEST_KINDS = frozenset((FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFEC
     FileKind.MONSTER_INFO, FileKind.MONSTER_ART, FileKind.DUNGEON_MASH, FileKind.DUNGEON_PROPS))
 JSON_KINDS = frozenset((FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY,
     FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT, FileKind.JSON, FileKind.DUNGEON, FileKind.TOWN_BUILDING))
+# Spreadsheet exports (curios). Rows are kept as written: tuple of string cells per line.
+CSV_KINDS = frozenset((FileKind.CURIO_LIBRARY, FileKind.CURIO_PROPS))
+
+
+def parse_csv(text):
+    rows = []
+    for row in csv.reader(io.StringIO(text, newline="")):
+        rows.append(tuple(row))
+        if len(rows) > MAX_TOKENS:
+            raise ValueError("row limit")
+    return tuple(rows)
 
 def _ambiguous_attached_field(field, raw):
     if field not in _ATTACHED_VALUE_FIELDS:
@@ -197,10 +210,12 @@ def parse_bytes(ref, kind, raw, *, expected=None):
     wanted = expected if expected is not None else ref.fingerprint
     if wanted is not None and wanted != actual:
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.STALE, raw, diagnostics=("fingerprint changed",))
-    if kind not in DARKEST_KINDS | JSON_KINDS | frozenset((FileKind.MOD_METADATA, FileKind.XML)):
+    if kind not in DARKEST_KINDS | JSON_KINDS | CSV_KINDS | frozenset((FileKind.MOD_METADATA, FileKind.XML)):
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.UNSUPPORTED, raw, diagnostics=("dedicated adapter or unsupported",))
     try:
         text = raw.decode("utf-8-sig")
+        if kind in CSV_KINDS:
+            return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.OK, raw, structured=parse_csv(text))
         if kind in DARKEST_KINDS:
             nodes, errors = parse_darkest(text, effect_name_boundary=kind is FileKind.EFFECT)
             status = ParseStatus.PARTIAL if errors and nodes else ParseStatus.ERROR if errors else ParseStatus.OK
