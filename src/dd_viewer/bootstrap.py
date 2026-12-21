@@ -108,6 +108,15 @@ def create_diagnostics():
     return DiagnosticService(SessionDiagnosticStorage())
 
 
+def start_api(bridge,app_version,*,name=None):
+    """Local API is off by default; only an explicit launch option opens it (tier 1 reads)."""
+    from dd_viewer.api.bridge import BridgeExecutor
+    from dd_viewer.api.dispatcher import ApiDispatcher
+    from dd_viewer.api.server import ApiServer
+    server=ApiServer(ApiDispatcher(BridgeExecutor(bridge),app_version=app_version),name=name,parent=bridge)
+    return server if server.start() else None
+
+
 def main(argv=None,*,app_root=None):
     args=list(sys.argv[1:] if argv is None else argv)
     app=QApplication([sys.argv[0]])
@@ -132,6 +141,7 @@ def main(argv=None,*,app_root=None):
     favorites,settings=create_preferences(navigation,ui_language=ui_language,storage=storage)
     window=AppShell(navigation,app_version,bridge,favorites=favorites,settings_service=settings,app_data_root=app_root,
         ui_layout=create_ui_layout(app_root),resume=create_resume(app_root))
+    api=start_api(bridge,app_version) if "--api" in args else None
     window.show()
     if "--smoke" in args:
         QTimer.singleShot(0,window.close)
