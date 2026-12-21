@@ -26,7 +26,7 @@ from xml.sax.saxutils import escape
 
 from dd_viewer.backend.parser.formats import parse_darkest, parse_json, parse_xml
 from dd_viewer.shared.models.hero_template import (
-    BASE_HERO_IDS, CATALOG, COMPONENTS, DEFAULT_KEYS, GAME_MODES, HERO_ID,
+    BASE_HERO_IDS, CATALOG, COMPONENTS, DEATHS_DOOR, DEFAULT_KEYS, GAME_MODES, HERO_ID,
     KNOWN_MOD_HERO_IDS, REQUIRED_KEYS, SHARED_OVERWRITE_PATHS, SKILL_LEVELS,
     SKILL_SLOTS, SKILL_WORDS, WEAPON_LEVELS, ComponentKind,
 )
@@ -117,7 +117,9 @@ def _skeleton_info(h):
                 f'.target {"1234" if ranged else "12"} .is_crit_valid True')
     lines += [
         'combat_move_skill: .id "move" .level 0 .type "move" .move 1 1 .launch 4321',
+        "deaths_door: " + DEATHS_DOOR,
         "controlled: .target_rank 2",
+        f"id_index: .index {id_index(h)}",
         "skill_selection: .can_select_combat_skills true .number_of_selected_combat_skills_max 4",
         "generation: .is_generation_enabled true .number_of_positive_quirks_min 1 .number_of_positive_quirks_max 2 "
         ".number_of_negative_quirks_min 0 .number_of_negative_quirks_max 1 .number_of_class_specific_camping_skills 2 "
@@ -126,29 +128,45 @@ def _skeleton_info(h):
     return "\n".join(lines) + "\n"
 
 
+def id_index(h):
+    """Stable high id_index candidate (observed mods use 4000+ to stay clear of originals)."""
+    return 4000 + int(hashlib.sha256(h.encode()).hexdigest(), 16) % 5000
+
+
 def _skeleton_art(h):
     lines = ["commonfx: .deathfx death_medium"]
+    lines += [f'weapon: .name "{h}_weapon_{lv}" .icon "eqp_weapon_{lv}.png"' for lv in range(WEAPON_LEVELS)]
+    lines += [f'armour: .name "{h}_armour_{lv}" .icon "eqp_armour_{lv}.png"' for lv in range(WEAPON_LEVELS)]
     for n in range(SKILL_SLOTS):
-        lines.append(f'combat_skill: .id "{_skill_id(h, n)}" .anim "attack_{SKILL_WORDS[n]}" .fx "" .targchestfx "" .icon "{SKILL_WORDS[n]}"')
-    lines.append('combat_move_skill: .id "move" .anim "combat" .icon "move"')
+        lines.append(f'combat_skill: .id "{_skill_id(h, n)}" .icon "{SKILL_WORDS[n]}" .anim "sk{n + 1}" .targfx "fx_sk{n + 1}"')
+    lines.append('combat_move_skill: .id "move" .icon "move" .anim "combat"')
     return "\n".join(lines) + "\n"
 
 
-def _requirement(code, gold, tree=None, req=None, resolve=0):
-    pre = [{"tree_id": tree, "requirement_code": req}] if tree else []
+def _requirement(code, gold, prereqs=(), resolve=0):
     return {"code": str(code), "currency_cost": [{"type": "gold", "amount": gold}],
-            "prerequisite_requirements": pre, "prerequisite_resolve_level": resolve}
+            "prerequisite_requirements": [{"tree_id": t, "requirement_code": c} for t, c in prereqs],
+            "prerequisite_resolve_level": resolve}
 
 
 def _skeleton_upgrades(h, scale=1.0):
+    # Shape follows observed hero mods: instanced trees, chained codes "0".."3",
+    # blacksmith/guild building letters a..d. Costs are placeholders.
     letters = "abcd"
     trees = []
-    for part, building in (("weapon", "blacksmith.weapon"), ("armour", "blacksmith.armour")):
-        trees.append({"id": f"{h}.{part}", "requirements": [
-            _requirement(i, int((750 + 1000 * i) * scale), building, letters[i], i + 1) for i in range(WEAPON_LEVELS - 1)]})
+    for part in ("weapon", "armour"):
+        tid = f"{h}.{part}"
+        reqs = [_requirement(i, int((750 + 1000 * i) * scale),
+                             ([(tid, str(i - 1))] if i else []) + [(f"blacksmith.{part}", letters[i])], i + 1)
+                for i in range(WEAPON_LEVELS - 1)]
+        trees.append({"id": tid, "is_instanced": True, "tags": [part, "first_level_not_upgrade"], "requirements": reqs})
     for n in range(SKILL_SLOTS):
-        trees.append({"id": f"{h}.{_skill_id(h, n)}", "requirements": [
-            _requirement(i, int((500 + 1000 * i) * scale), "guild.skill_levels", letters[i], i + 1) for i in range(SKILL_LEVELS - 1)]})
+        tid = f"{h}.{_skill_id(h, n)}"
+        reqs = [_requirement(0, int(1000 * scale))]
+        reqs += [_requirement(i, int((250 + 500 * (i - 1)) * scale),
+                              [(tid, str(i - 1)), ("guild.skill_levels", letters[i - 1])], i)
+                 for i in range(1, SKILL_LEVELS)]
+        trees.append({"id": tid, "is_instanced": True, "tags": ["combat_skill"], "requirements": reqs})
     return json.dumps({"trees": trees}, ensure_ascii=False, indent=2) + "\n"
 
 
@@ -160,7 +178,8 @@ def _skeleton_camping(h):
                        "effects": [{"selection": "self", "requirements": [], "chance": {"code": "", "amount": 1},
                                     "type": "stress_heal_amount", "sub_type": "", "amount": 10}],
                        "upgrade_requirements": [_requirement(0, 1750)]})
-    return json.dumps({"skills": skills}, ensure_ascii=False, indent=2) + "\n"
+    return json.dumps({"configuration": {"class_specific_number_of_classes_threshold": 4}, "skills": skills},
+                      ensure_ascii=False, indent=2) + "\n"
 
 
 def _skeleton_loc(h, display_name):
@@ -206,8 +225,9 @@ def _project_xml(title, h):
             f"    <Title>{escape(title)}</Title>\n    <Language>english</Language>\n"
             "    <UpdateDetails></UpdateDetails>\n    <Visibility>private</Visibility>\n"
             "    <UploadMode>dont_submit</UploadMode>\n"
-            f"    <ItemDescription>New hero class: {escape(h)}</ItemDescription>\n"
-            "    <TagsList>\n        <Tags>New Class</Tags>\n    </TagsList>\n</project>\n")
+            "    <VersionMajor>0</VersionMajor>\n    <VersionMinor>1</VersionMinor>\n    <TargetBuild>0</TargetBuild>\n"
+            "    <Tags>\n        <Tags>class</Tags>\n        <Tags>hero</Tags>\n    </Tags>\n"
+            f"    <ItemDescription>New hero class: {escape(h)}</ItemDescription>\n</project>\n")
 
 
 # ---------------------------------------------------------------- base hero
@@ -316,7 +336,7 @@ def plan(hero_id, *, mod_title=None, display_name=None, components=None, base_id
             files.append(PlannedFile(path[0], key, "skeleton", _skeleton_json(h, key)))
     if any(f.origin == "skeleton" and f.component in ("info", "art", "upgrades", "mode_upgrades") for f in files):
         findings.append(Finding("info", "skeleton_unverified",
-                                "기본 틀(info·art·업그레이드)은 관측된 필드로 만든 형식 후보이며 게임 실행으로 확인하지 않았다. 죽음의 문턱(deaths_door)·id_index·태그는 넣지 않았다. "
+                                "기본 틀(info·art·업그레이드)은 실제 영웅 모드 구조를 따라 만든 형식 후보이며 게임 실행으로 확인하지 않았다. id_index는 4000 이상 임시 번호다. "
                                 "기준 영웅을 고르면 원본 구조를 복사해 id만 바꾼다."))
     draft = HeroPlan(h, title, keys, tuple(files), tuple(findings))
     files.append(PlannedFile(CHECKLIST_NAME, "checklist", "skeleton", render_checklist(draft)))
@@ -368,14 +388,16 @@ def _darkest_ids(text, header):
     return ids, errors
 
 
-def check(hero_id, files, *, original_hashes=None, extra_known_ids=()):
+def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, extra_known_ids=()):
     """Check a hero mod folder.
 
     ``files`` maps mod-relative paths (``/`` separated) to text content, or ``None``
     for files whose content is not needed (art, sound). ``original_hashes`` maps
     original-game relative paths to sha256 hex of the original bytes.
     """
-    findings = list(check_hero_id(hero_id, extra_known=extra_known_ids))
+    # In a check the mod's own id is expected to be "known"; keep it as a reminder only.
+    findings = [Finding("info", f.code, f.message) if f.code == "known_mod_id" else f
+                for f in check_hero_id(hero_id, extra_known=extra_known_ids)]
     if any(f.level == "error" and f.code == "invalid_id" for f in findings):
         return {"hero_id": hero_id, "components": [], "findings": [f.as_dict() for f in findings], "exclude": []}
     norm = {p.replace("\\", "/").lstrip("/"): v for p, v in files.items()}
@@ -434,6 +456,24 @@ def check(hero_id, files, *, original_hashes=None, extra_known_ids=()):
                     findings.append(Finding("error", "parse_error", e, path))
         except (ValueError, SyntaxError) as exc:  # json errors are ValueError, XML ParseError is SyntaxError
             findings.append(Finding("error", "parse_error", f"{type(exc).__name__}: {exc}", path))
+    for path, text in sorted(norm.items()):
+        if isinstance(text, str) and path.lower().startswith("raid/camping/") and path.lower().endswith(".camping_skills.json") \
+                and not path.lower().endswith("default.camping_skills.json"):
+            try:
+                skills = dict(parse_json(text).pairs).get("skills", ())
+            except (ValueError, AttributeError):
+                continue
+            ids = [dict(s.pairs).get("id") for s in skills if hasattr(s, "pairs")]
+            known = set(original_camping_ids or ())
+            for sid in ids:
+                if not isinstance(sid, str):
+                    continue
+                if sid in known:
+                    findings.append(Finding("warning", "camping_id_redefined",
+                                            f"캠핑 스킬 '{sid}'는 원본 스킬 id다. 다시 정의하면 원래 쓰던 직업에서 빠질 수 있다.", path))
+                elif not known and not sid.startswith(hero_id):
+                    findings.append(Finding("info", "camping_id_unprefixed",
+                                            f"캠핑 스킬 '{sid}'가 영웅 id로 시작하지 않는다. 원본 스킬 id 재정의인지 확인한다.", path))
     exclude = []
     for path, text in sorted(norm.items()):
         want = (original_hashes or {}).get(path) or (original_hashes or {}).get(path.lower())

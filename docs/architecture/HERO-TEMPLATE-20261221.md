@@ -13,7 +13,7 @@
 | `src/dd_viewer/shared/models/hero_template.py` | 구성 요소 17종 목록(필수 후보 7종, 비율, 설명, 출력 경로, 감지 규칙), 원본·DLC 영웅 id 20개, 모드 영웅 id 68개 |
 | `src/dd_viewer/backend/services/modding/hero_template.py` | `plan`(파일 묶음 만들기) · `check`(기존 영웅 모드 검사) · `write`(빈 새 폴더에만 쓰기) · `COMMANDS` |
 | `scripts/hero_template.py` | 같은 명령의 명령줄 실행기 |
-| `tests/unit/test_hero_template.py` | 합성 데이터 시험 14개 |
+| `tests/unit/test_hero_template.py` | 합성 데이터 시험 16개 |
 
 ## 명령 (공통 주소/명령 계층에 그대로 등록할 이름)
 | 명령 | 접근 | 내용 |
@@ -37,7 +37,13 @@
 - info 스킬 id ↔ art 스킬 id 불일치, 업그레이드 트리 id 접두사 불일치
 - .darkest·JSON·XML 문법 오류, 원본과 같은 사본(출력 제외 목록)
 
+## 실데이터 대조 (2026-12-21, 사용자 PC 읽기 전용)
+표본: 영웅 모드 "Eos_Fantasi 1.31"(영웅 id `fantasi`). 파일 목록 전체와 글자 파일 12개만 읽음(내용은 저장소에 넣지 않음).
+- 검사 결과: 17개 요소 중 15개 있음. 없음 = 게임 모드별 업그레이드, 파티 이름. 문법 오류 0, info↔art 스킬 불일치 0.
+- 경고: `colours/base.colours.darkest` 통째 덮어쓰기(공용 목록). 캠핑 스킬 파일에 원본 공용 스킬 id(encourage·first_aid·pep_talk)를 `hero_classes: [fantasi]`로 다시 정의 → 엔진이 합치는지 바꾸는지 미확인, 검사 규칙 `camping_id_redefined`/`camping_id_unprefixed`로 표시.
+- 틀 보정(이 표본 근거): 스킨 폴더 대문자 `_A~_D`, 그림 png는 스킨 폴더 `anim/`에·skel/atlas는 `heroes/<id>/anim/`에, 동작 `idle`·`sk1~sk7`, art의 무기·방어구 `.icon "eqp_weapon_N.png"`, 업그레이드 트리 `is_instanced`·`tags`·이전 단계 연쇄 조건, 캠핑 `configuration`, 죽음의 문턱 표준 버프 id, id_index 4000 이상, 소리 `audio/secondary_banks/`, 캠핑 아이콘 `raid/camping/skill_icons/`, project.xml `Tags`·버전 필드.
+
 ## 상태
 - 구현 완료: 목록·plan·check·write·명령줄. 합성 시험 통과.
-- 미검증: 기본 틀의 게임 실행, 실제 영웅 모드(예: falconer) 대상 check — 사용자 PC 자료 필요.
+- 실데이터: fantasi 1종 check 완료(위 절). 미검증: 기본 틀의 게임 실행, 여러 영웅 모드 일괄 check.
 - 다음: 모드 생성 화면(마법사) 연결, 공통 명령 계층 등록, .loc2 빌드를 번역 기능과 연결.

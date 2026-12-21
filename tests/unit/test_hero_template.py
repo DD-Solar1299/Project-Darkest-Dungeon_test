@@ -159,3 +159,26 @@ def test_commands_are_registered_once():
     assert ht.COMMANDS["mod.hero_template.write"]["access"] == "approved_write"
     out = ht.COMMANDS["mod.hero_template.plan"]["handler"](hero_id="tinker")
     assert out["ok"] and json.dumps(out, ensure_ascii=False)
+
+
+def test_camping_skill_id_reuse():
+    text = json.dumps({"skills": [{"id": "encourage", "hero_classes": ["hawk"]}, {"id": "hawk_rest", "hero_classes": ["hawk"]}]})
+    files = {"raid/camping/hawk.camping_skills.json": text}
+    codes = [f["code"] for f in ht.check("hawk", files)["findings"]]
+    assert codes.count("camping_id_unprefixed") == 1
+    report = ht.check("hawk", files, original_camping_ids=["encourage", "first_aid"])
+    hits = [f for f in report["findings"] if f["code"] == "camping_id_redefined"]
+    assert len(hits) == 1 and "encourage" in hits[0]["message"]
+
+
+def test_skeleton_follows_observed_hero_mod_shape():
+    p = ht.plan("tinker")
+    by = {f.path: f.content for f in p.files}
+    up = json.loads(by["upgrades/heroes/tinker.upgrades.json"])
+    weapon = up["trees"][0]
+    assert weapon["is_instanced"] and weapon["tags"] == ["weapon", "first_level_not_upgrade"]
+    assert weapon["requirements"][1]["prerequisite_requirements"][0] == {"tree_id": "tinker.weapon", "requirement_code": "0"}
+    assert "deaths_door: .buffs deathsdoorACCDebuff" in by["heroes/tinker/tinker.info.darkest"]
+    assert 'weapon: .name "tinker_weapon_0" .icon "eqp_weapon_0.png"' in by["heroes/tinker/tinker.art.darkest"]
+    assert "configuration" in json.loads(by["raid/camping/tinker.camping_skills.json"])
+    assert any(f.path == "heroes/tinker/tinker_A/anim/tinker.sprite.sk1.png" for f in p.files)

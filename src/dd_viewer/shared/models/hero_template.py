@@ -58,6 +58,13 @@ WEAPON_LEVELS = 5
 SKILL_LEVELS = 5
 SKILL_SLOTS = 7
 SKILL_WORDS = ("one", "two", "three", "four", "five", "six", "seven")
+ANIMS = ("combat", "idle", "walk", "afflicted", "camp", "defend", "heroic", "investigate",
+         "sk1", "sk2", "sk3", "sk4", "sk5", "sk6", "sk7")
+# Standard death's door buff ids (observed identical in hero mods that copy a base hero).
+DEATHS_DOOR = (
+    ".buffs deathsdoorACCDebuff deathsdoorDMGLowDebuff deathsdoorDMGHighDebuff deathsdoorSPDDebuff deathsdoorSRDebuff"
+    " .recovery_buffs mortalityACCDebuff mortalityDMGLowDebuff mortalityDMGHighDebuff mortalitySPDDebuff mortalitySRDebuff"
+    " .recovery_heart_attack_buffs heartattackACCDebuff heartattackDMGLowDebuff heartattackDMGHighDebuff heartattackSPDDebuff heartattackSRDebuff")
 
 # Hero class ids of the base game and official DLC. A new hero must not reuse them.
 BASE_HERO_IDS = frozenset((
@@ -98,30 +105,30 @@ CATALOG = (
         "새 ID 폴더", "info에 있는 스킬 id가 art에 없으면 스킬 연출이 비어 보인다."),
     HeroComponent(
         "anim", "기본 애니메이션 (스파인 skel·atlas·png)", Group.LOOK, R, True, 0.94,
-        "전투·걷기·캠프·조사·고난·영웅적 순간·방어 등 동작별 스파인 파일. 동작 이름은 art.darkest의 .anim 값과 같아야 한다.",
-        ("heroes/{h}/anim/{h}.sprite.combat.skel", "heroes/{h}/anim/{h}.sprite.combat.atlas",
-         "heroes/{h}/anim/{h}.sprite.combat.png", "heroes/{h}/anim/{h}.sprite.walk.skel",
-         "heroes/{h}/anim/{h}.sprite.afflicted.skel", "heroes/{h}/anim/{h}.sprite.camp.skel",
-         "heroes/{h}/anim/{h}.sprite.defend.skel", "heroes/{h}/anim/{h}.sprite.heroic.skel",
-         "heroes/{h}/anim/{h}.sprite.investigate.skel", "heroes/{h}/anim/{h}.sprite.riposte.skel"),
+        "동작별 스파인 파일. skel·atlas는 heroes/<id>/anim/에, 그림(png)은 스킨 폴더(<id>_A 등)의 anim/에 둔다. 스킬 동작 이름(예: sk1)은 art.darkest의 .anim 값과 같아야 한다.",
+        tuple(f"heroes/{{h}}/anim/{{h}}.sprite.{a}.{ext}" for a in ANIMS for ext in ("skel", "atlas"))
+        + tuple(f"heroes/{{h}}/{{h}}_A/anim/{{h}}.sprite.{a}.png" for a in ANIMS),
         r"heroes/{h}/anim/{h}\.sprite\.[a-z_]+\.skel$", "새 ID 폴더",
         "프로그램은 그림을 만들지 않는다. 스파인 편집기에서 만든 파일을 넣는다."),
     HeroComponent(
         "skins", "스킨 변형 폴더 (_a~_d)", Group.LOOK, R, False, 0.94,
-        "색·의상 변형 4종. 각 폴더에 같은 이름 구조의 anim·초상화가 들어간다. 영웅 스킨 기능(요구사항 1)에서 미리 볼 수 있다.",
-        ("heroes/{h}/{h}_a/", "heroes/{h}/{h}_b/", "heroes/{h}/{h}_c/", "heroes/{h}/{h}_d/"),
+        "색·의상 변형(보통 3~4종). 각 폴더에 anim/<id>.sprite.<동작>.png와 명부 초상화가 들어간다. 영웅 스킨 기능(요구사항 1)에서 미리 볼 수 있다.",
+        ("heroes/{h}/{h}_A/", "heroes/{h}/{h}_B/", "heroes/{h}/{h}_C/", "heroes/{h}/{h}_D/"),
         r"heroes/{h}/{h}_[a-z]/", "새 ID 폴더"),
     HeroComponent(
         "icons", "장비·스킬 아이콘·초상화", Group.LOOK, R, True, 0.94,
-        "무기·방어구 5단계 아이콘, 스킬 7개 아이콘, 명부 초상화. art.darkest의 .icon 값과 이름이 맞아야 한다.",
-        ("heroes/{h}/icons_equip/eqp_weapon_0.png", "heroes/{h}/icons_equip/eqp_armour_0.png",
-         "heroes/{h}/{h}.ability.one.png", "heroes/{h}/{h}_a/{h}_portrait_roster.png"),
+        "무기·방어구 5단계 아이콘, 스킬 7개 아이콘(<id>.ability.one~seven), 스킨별 명부 초상화, 길드 머리 그림, 캠핑 스킬 아이콘. art.darkest의 .icon 값과 이름이 맞아야 한다.",
+        tuple(f"heroes/{{h}}/icons_equip/eqp_{p}_{i}.png" for p in ("weapon", "armour") for i in range(WEAPON_LEVELS))
+        + tuple(f"heroes/{{h}}/{{h}}.ability.{w}.png" for w in SKILL_WORDS)
+        + ("heroes/{h}/{h}_A/{h}_portrait_roster.png", "heroes/{h}/{h}_guild_header.png",
+           "raid/camping/skill_icons/camp_skill_{h}_<캠핑 스킬>.png"),
         r"heroes/{h}/(icons_equip|.*skill|.*ability).*\.png$", "새 ID 폴더",
-        "목록은 대표 이름만 적는다. 단계·스킬 수만큼 같은 규칙으로 늘린다."),
+        "캠핑 스킬 아이콘은 캠핑 스킬 id마다 하나씩 만든다."),
     HeroComponent(
         "fx", "스킬 효과 fx", Group.LOOK, R, False, 0.90,
         "스킬 시전·피격 효과 스파인. art.darkest의 .fx·.targchestfx 이름과 맞춘다.",
-        ("heroes/{h}/fx/",), r"heroes/{h}/fx/", "새 ID 폴더"),
+        ("heroes/{h}/fx/{h}.sprite.fx_sk1.skel", "heroes/{h}/fx/{h}.sprite.fx_sk1.atlas", "heroes/{h}/fx/{h}.sprite.fx_sk1.png"),
+        r"heroes/{h}/fx/", "새 ID 폴더"),
     HeroComponent(
         "upgrades", "마을 업그레이드 트리 (upgrades.json)", Group.PROGRESSION, C, True, 0.93,
         "대장간(무기·방어구)과 길드(스킬 레벨)에서 강화할 때의 비용·선행 조건.",
@@ -135,12 +142,12 @@ CATALOG = (
         "없으면 그 모드에서 강화 비용이 비어 보일 수 있다(관측 근거: 영웅 모드 다수 누락, 게임 안 동작 미확인)."),
     HeroComponent(
         "camping", "캠핑 스킬", Group.PROGRESSION, C, True, 0.95,
-        "이 영웅만 쓰는 캠핑 스킬(보통 4개)과 비용·효과. hero_classes에 새 영웅 id를 넣는다.",
+        "이 영웅만 쓰는 캠핑 스킬(보통 4개)과 비용·효과. hero_classes에 새 영웅 id를 넣고, 스킬 id는 영웅 id로 시작하게 한다.",
         ("raid/camping/{h}.camping_skills.json",), r"raid/camping/[^/]*\.camping_skills\.json$",
-        "접미사 추가형", "공용 캠핑 스킬에 새 영웅을 넣으려면 default.camping_skills.json 덮어쓰기가 필요해 다른 모드와 충돌한다(병합 패치 대상)."),
+        "접미사 추가형", "원본 공용 스킬 id(encourage 등)를 이 파일에 다시 쓰면 ID 재정의가 되어 원래 쓰던 직업에서 사라질 수 있다. 공용 캠핑 스킬에 새 영웅을 넣으려면 default.camping_skills.json 덮어쓰기가 필요해 다른 모드와 충돌한다(병합 패치 대상)."),
     HeroComponent(
         "loc", "현지화 (이름·스킬 설명)", Group.TEXT, C, True, 0.95,
-        "영웅 이름, 스킬·캠핑 스킬 이름과 설명, 무기·방어구 이름. string_table.xml을 쓰고 번역 기능으로 .loc2를 만든다.",
+        "영웅 이름, 스킬·캠핑 스킬 이름과 설명, 무기·방어구 이름. string_table.xml을 쓰고 번역 기능으로 언어별 <id>_<언어>.loc2를 만든다.",
         ("localization/{h}.string_table.xml",), r"localization/.*\.(string_table\.xml|loc2)$",
         "접미사 추가형", "게임이 읽는 것은 .loc2다. 번역 도구(요구사항 1)에서 언어별 .loc2로 빌드한다."),
     HeroComponent(
@@ -161,7 +168,7 @@ CATALOG = (
     HeroComponent(
         "audio", "소리 (bank·guid)", Group.EXTRA, R, False, 0.90,
         "FMOD bank와 소리 id 연결표. 없으면 원본 소리를 빌려 쓰게 art에서 지정할 수 있다.",
-        ("audio/{h}.bank", "audio/{h}.strings.bank", "audio/{h}.campaign.guid_overrides.json"),
+        ("audio/secondary_banks/{h}.bank", "audio/{h}.campaign.guid_overrides.json", "audio/{h}.campaign.load_order.json"),
         r"audio/.*{h}.*\.(bank|json)$", "접미사 추가형"),
     HeroComponent(
         "trinkets", "전용 장신구", Group.EXTRA, C, False, 0.94,
