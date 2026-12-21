@@ -9,7 +9,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from dd_viewer.api.codec import _int, record_ref
+from dd_viewer.api.codec import _int, file_ref, record_ref
 from dd_viewer.shared.contracts.query import PageCursor, PageRequest, Query
 from dd_viewer.shared.contracts.read_session import SOURCE_TYPES, ReadCommand, ReadOperation
 from dd_viewer.shared.models.identity import SourceType
@@ -109,6 +109,41 @@ def _skins(p, cursor):
                        expected_index_revision=revision, source_types=_types(p))
 
 
+def _one_type(p) -> tuple[SourceType, ...]:
+    kind = SourceType(_text(p, "source_type", limit=32))
+    if kind not in SOURCE_TYPES:
+        raise InvalidParams("unsupported source type")
+    return (kind,)
+
+
+def _uuid(p, key):
+    from uuid import UUID
+    return UUID(_text(p, key, limit=64))
+
+
+def _file_read(p, cursor):
+    revision = _revision(p)
+    if revision is None:
+        raise InvalidParams("index_revision required")
+    ref = record_ref(p.get("record_ref"))
+    return ReadCommand(ReadOperation.HERO_FILE, record_ref=ref, hero_file=file_ref(p.get("file_ref")),
+                       expected_index_revision=revision, source_types=(ref.source,))
+
+
+def _loc_files(p, cursor):
+    return ReadCommand(ReadOperation.LOC_FILES, source_id=_uuid(p, "source_id"), source_types=_one_type(p))
+
+
+def _loc_diagnose(p, cursor):
+    revision = _revision(p)
+    if revision is None:
+        raise InvalidParams("index_revision required")
+    return ReadCommand(ReadOperation.LOC_DIAGNOSE, source_id=_uuid(p, "source_id"), source_types=_one_type(p),
+                       loc_file=file_ref(p.get("file_ref")), expected_index_revision=revision,
+                       loc_source_language=_text(p, "source_language", limit=64),
+                       loc_target_language=_text(p, "target_language", limit=64))
+
+
 METHODS: dict[str, Method] = {m.name: m for m in (
     Method("session.hello", 1),
     Method("system.capabilities", 1),
@@ -121,4 +156,9 @@ METHODS: dict[str, Method] = {m.name: m for m in (
     Method("hero.build", 1, _hero(ReadOperation.HERO_BUILD)),
     Method("hero.codex", 1, _hero(ReadOperation.HERO_CODEX)),
     Method("hero.skins", 1, _skins),
+    # Tier 2: only when the user allows extended access in the app settings.
+    Method("ui.open", 2),
+    Method("file.read", 2, _file_read),
+    Method("loc.files", 2, _loc_files),
+    Method("loc.diagnose", 2, _loc_diagnose),
 )}
