@@ -133,6 +133,8 @@ class AppShell(QMainWindow):
             resume=ResumeService()
         self.resume_service=resume
         self.resume_panel=None
+        self.catalog_panel=None
+        self.translation_panel=None
         self.quick_window=None
         self.preference_panel=None
         self.diagnostic_panel=None
@@ -277,6 +279,16 @@ class AppShell(QMainWindow):
             self.diagnostic_panel=DiagnosticsPanel(self,self.bridge)
             self.page_layout.addWidget(self.diagnostic_panel)
             self.diagnostic_panel.hide()
+        if bridge is not None:
+            from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE
+            if any(navigation.resolve_menu(r).supported for r in CATEGORY_BY_ROUTE):
+                from dd_viewer.frontend.app.catalog_panel import CatalogPanel
+                self.catalog_panel=CatalogPanel(self,bridge)
+                self.page_layout.addWidget(self.catalog_panel)
+            if navigation.resolve_menu('tools.translation').supported:
+                from dd_viewer.frontend.app.translation_panel import TranslationPanel
+                self.translation_panel=TranslationPanel(self,bridge)
+                self.page_layout.addWidget(self.translation_panel)
         if navigation.resolve_menu('resume').supported:
             from dd_viewer.frontend.app.resume_panel import ResumePanel
             self.resume_panel=ResumePanel(self,self.resume_service)
@@ -518,6 +530,12 @@ class AppShell(QMainWindow):
         if self.hero_comic_settings_panel is not None:
             self.hero_comic_settings_panel.translate()
             self.hero_comic_settings_panel.show_route(self.state.active_route)
+        if self.catalog_panel is not None:
+            self.catalog_panel.translate()
+            self.catalog_panel.show_route(self.state.active_route)
+        if self.translation_panel is not None:
+            self.translation_panel.translate()
+            self.translation_panel.show_route(self.state.active_route)
         if self.resume_panel is not None:
             self.resume_panel.translate()
             self.resume_panel.show_route(self.state.active_route)
@@ -713,6 +731,14 @@ class AppShell(QMainWindow):
                 return RouteResolution(QUICK_ROUTE,False,"address_params_not_supported")
             self.show_quick_lookup(address.param("query"))
             return RouteResolution(QUICK_ROUTE,True)
+        if address.params and self.catalog_panel is not None:
+            from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE
+            if address.route_id in CATEGORY_BY_ROUTE and set(k for k,_ in address.params)<={"id","q","source"}:
+                # Catalog record/search address: the catalog resolves ?id= to exact records itself.
+                result=self.open_route(address.route_id)
+                if result.supported:
+                    self.catalog_panel.open_params(address.route_id,address.params)
+                return result
         if address.params:
             # Record parameters need exact RecordRef resolution; never guessed from text.
             self.notice.setText(self.ui("alpha.address.unsupported"))

@@ -141,9 +141,9 @@ def test_classifier(path, kind):
 
 
 @pytest.mark.parametrize("path,kind", [
-    ("monsters/brigand/brigand.info.darkest", FileKind.DARKEST),
-    ("dlc/dlc/123/monsters/a/a.art.darkest", FileKind.DARKEST),
-    ("modes/stygian/monsters/a/a.info.darkest", FileKind.DARKEST),
+    ("monsters/brigand/brigand.info.darkest", FileKind.MONSTER_INFO),
+    ("dlc/dlc/123/monsters/a/a.art.darkest", FileKind.MONSTER_ART),
+    ("modes/stygian/monsters/a/a.info.darkest", FileKind.MONSTER_INFO),
     ("heroes/monsterslayer/monsterslayer.info.darkest", FileKind.HERO_INFO),
     ("dlc/dlc/123/heroes/a/a.art.darkest", FileKind.HERO_ART),
     ("scripts/starting_save/template.buffs.json", FileKind.JSON),
@@ -222,7 +222,7 @@ def test_release_monster_and_template_raw_not_hero_normalization(tmp_path):
     store, service = setup_index(s)
     try:
         entries = {e.ref.path: e for e in store.list_inventory(s.ref.source_id)}
-        for p, kind in ((monster, FileKind.DARKEST), (template, FileKind.JSON)):
+        for p, kind in ((monster, FileKind.MONSTER_INFO), (template, FileKind.JSON)):
             entry = entries[p.relative_to(s.root).as_posix()]
             assert entry.kind is kind
             parsed = store.file_snapshot(entry.ref).parsed

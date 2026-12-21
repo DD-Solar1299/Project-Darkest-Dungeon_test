@@ -19,6 +19,10 @@ def _evidence(result, token):
 
 
 def normalize(result):
+    from dd_viewer.backend.normalization.catalog_content import CATALOG_FILE_KINDS, normalize_catalog
+    if result.kind in CATALOG_FILE_KINDS:
+        # Lenient catalog tier: never blocks a source refresh (see catalog_content).
+        return normalize_catalog(result)
     if result.status is not ParseStatus.OK:
         return NormalizationReport((), ("parse not complete; previous records must be retained",), False)
     if result.kind in (FileKind.TRINKET,FileKind.TRINKET_SET,FileKind.QUIRK_LIBRARY):

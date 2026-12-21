@@ -7,7 +7,13 @@ from dd_viewer.shared.models.identity import RecordRef
 # PLAN05-04 order is authoritative. Deferred categories are sidebar-only in V1.
 def _group(key, ko, en, icon, children, deferred=False):
     support = RouteSupport.DEFERRED if deferred else RouteSupport.PENDING
-    return RouteGroup(key,ko,en,icon,tuple(Route(key+"."+child,key,k,e,support) for child,k,e in children))
+    return RouteGroup(key,ko,en,icon,tuple(Route(key+"."+child,key,k,e,
+        RouteSupport.PENDING if key+"."+child in _CATALOG_ROUTES else support) for child,k,e in children))
+
+
+# Release scope (2026-12-21): the catalog screen serves these non-hero routes. The rest of
+# each deferred group stays deferred until its own screen exists.
+_CATALOG_ROUTES = frozenset(("monster.list","dungeon.list","hamlet.list","codex.trinket","codex.quirk","codex.disease","curio.list"))
 
 
 _GROUPS = (
@@ -40,7 +46,7 @@ _GROUPS = (
         ("translation","번역 도구","Translation"),("mod_manager","모드 관리","Mod Manager"),
         ("mod_builder","모드 생성","Mod Builder"),("document_export","내보내기","Document Export"))),
 )
-_DEFERRED = frozenset(("monster","curio","dungeon","hamlet","codex"))
+_DEFERRED = frozenset()
 
 
 class RouteRegistry:
