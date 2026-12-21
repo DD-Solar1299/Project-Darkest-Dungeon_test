@@ -21,9 +21,12 @@ from dd_viewer.shared.models.parsed import ParseResult, ParseStatus, JsonObject,
 from dd_viewer.shared.models.localization import LocalizationStatus, LocalizationEntry, LocalizationReport, LocalizationSnapshot, LocalizationSearch
 from dd_viewer.shared.models.resource_metadata import ResourceFileObservation, MetadataStatus
 
-SUPPORTED = frozenset((FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT))
+SUPPORTED = frozenset((FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT,
+    FileKind.MONSTER_INFO, FileKind.MONSTER_ART, FileKind.DUNGEON, FileKind.DUNGEON_MASH, FileKind.DUNGEON_PROPS, FileKind.TOWN_BUILDING,
+    FileKind.CURIO_LIBRARY, FileKind.CURIO_PROPS))
 PARSABLE = SUPPORTED | frozenset((FileKind.DARKEST, FileKind.JSON, FileKind.MOD_METADATA, FileKind.XML))
-ENTITY_TYPES = frozenset(("combat_skill", "combat_move_skill", "skill_art", "move_skill_art", "effect", "buff", "upgrade_tree", "upgrade_requirement", "weapon", "armour", "weapon_art", "armour_art", "riposte_skill", "riposte_skill_art", "hero_mode", "hero_class", "trinket", "trinket_set", "quirk", "disease", "party_definition", "town_event"))
+ENTITY_TYPES = frozenset(("combat_skill", "combat_move_skill", "skill_art", "move_skill_art", "effect", "buff", "upgrade_tree", "upgrade_requirement", "weapon", "armour", "weapon_art", "armour_art", "riposte_skill", "riposte_skill_art", "hero_mode", "hero_class", "trinket", "trinket_set", "quirk", "disease", "party_definition", "town_event",
+    "monster", "monster_art", "dungeon", "dungeon_mash", "dungeon_props", "town_building", "curio", "curio_prop"))
 
 
 class StaleCursor(ValueError):
@@ -981,6 +984,38 @@ class IndexStore:
             results.append(LanguageKeyObservation(lang,status,count,empty,files,observed,entries,count>limit))
         return RecordKeyAudit(origin,self.revision,key,association,complete,tuple(results))
 
+    def localization_texts(self, source_id, language, keys):
+        """Catalog name lookup: exact committed entries for given keys in one language.
+
+        Returns {key: (text, ...)} with every distinct text observed (several = ambiguous).
+        No fallback, no key inference; the caller owns the key convention.
+        """
+        keys = tuple(dict.fromkeys(k for k in keys if isinstance(k, str) and k))
+        out = {}
+        for i in range(0, len(keys), 500):
+            chunk = keys[i:i + 500]
+            rows = self._db.execute("SELECT entry_key,text FROM localization_entries WHERE source_id=? AND language=? AND entry_key IN ("
+                + ",".join("?" * len(chunk)) + ") ORDER BY path,rowid", (str(source_id), language.casefold(), *chunk)).fetchall()
+            for row in rows:
+                texts = out.setdefault(row["entry_key"], ())
+                if row["text"] not in texts:
+                    out[row["entry_key"]] = texts + (row["text"],)
+        return out
+
+    def localization_rows(self, source_id, languages):
+        """Translation table input: committed entries of one source in the given languages,
+        in file/document order: (path, language, key, text)."""
+        langs = tuple(dict.fromkeys(l.casefold() for l in languages if isinstance(l, str) and l))
+        if not langs:
+            return ()
+        rows = self._db.execute("SELECT path,language,entry_key,text FROM localization_entries WHERE source_id=? AND language IN ("
+            + ",".join("?" * len(langs)) + ") ORDER BY path,rowid", (str(source_id), *langs)).fetchall()
+        return tuple((r["path"], r["language"], r["entry_key"], r["text"]) for r in rows)
+
+    def localization_languages(self, source_id):
+        return tuple(r[0] for r in self._db.execute(
+            "SELECT DISTINCT language FROM localization_entries WHERE source_id=? ORDER BY language", (str(source_id),)))
+
     def localization_snapshot(self, source_id):
         """Read exact committed localization revision, not a fresh filesystem lookup."""
         sid = str(source_id)
@@ -1135,6 +1170,17 @@ class IndexStore:
             observed=self.resource_observation(entry.ref)
             items.append((entry,observed[0] if observed is not None and not observed[2] else None))
         return tuple(items),True
+
+    def resource_entry(self, source_id, path):
+        """Committed RESOURCE file at an exact source-relative path: (entry, observation|None) or None."""
+        row = self._db.execute("SELECT * FROM files WHERE source_id=? AND path=?", (str(source_id), path)).fetchone()
+        if row is None:
+            return None
+        entry = self._file_entry(row)
+        if entry.kind is not FileKind.RESOURCE:
+            return None
+        observed = self.resource_observation(entry.ref)
+        return entry, (observed[0] if observed is not None and not observed[2] else None)
 
     def resource_observation(self, ref):
         ref.require_exact()
