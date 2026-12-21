@@ -90,6 +90,13 @@ def create_preferences(navigation,*,ui_language="english",storage=None):
     return FavoriteService(storage,menu_routes=tuple(routes)),SettingsService(storage)
 
 
+def create_ui_layout(app_root=None):
+    """SCN-HOME/SCN-QUICK presentation layout; file-backed only inside the app data directory."""
+    from dd_viewer.backend.services.common.ui_layout import UiLayoutService
+    from dd_viewer.backend.settings.ui_layout_storage import FileUiLayoutStorage
+    return UiLayoutService(FileUiLayoutStorage(app_root) if app_root is not None else None)
+
+
 def create_diagnostics():
     return DiagnosticService(SessionDiagnosticStorage())
 
@@ -116,7 +123,8 @@ def main(argv=None,*,app_root=None):
         storage=None
     bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected),registration_storage=storage),diagnostics=diagnostics)
     favorites,settings=create_preferences(navigation,ui_language=ui_language,storage=storage)
-    window=AppShell(navigation,app_version,bridge,favorites=favorites,settings_service=settings,app_data_root=app_root)
+    window=AppShell(navigation,app_version,bridge,favorites=favorites,settings_service=settings,app_data_root=app_root,
+        ui_layout=create_ui_layout(app_root))
     window.show()
     if "--smoke" in args:
         QTimer.singleShot(0,window.close)
