@@ -12,6 +12,9 @@ dependencies = []
 [project.gui-scripts]
 dd-viewer = "dd_viewer.launcher:main"
 
+[project.scripts]
+dd1-mcp = "dd_viewer.api.mcp_adapter:main"
+
 [project.optional-dependencies]
 gui = ["PySide6==6.11.3"]
 dev = ["pytest==9.2.0"]

@@ -1,0 +1,210 @@
+"""MCP stdio adapter: a separate small program that forwards MCP tool calls to the
+running DD1 app over the local API (Qt IPC). It holds no game data and no authority
+of its own; the app decides what each call may do.
+
+Run: ``dd1-mcp`` or ``python -m dd_viewer.api.mcp_adapter [--server-name NAME]``.
+Speaks MCP 2025-11-25 (initialize handshake, newline-delimited JSON on stdio);
+also answers clients that request 2025-06-18, 2025-03-26 or 2024-11-05.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Callable, Mapping
+from typing import Any, TextIO
+
+from dd_viewer.api import API_VERSION
+
+LATEST = "2025-11-25"
+SUPPORTED = (LATEST, "2025-06-18", "2025-03-26", "2024-11-05")
+SERVER_INFO = {"name": "dd1-viewer", "title": "Darkest Dungeon 1 Viewer (read-only)", "version": API_VERSION}
+INSTRUCTIONS = ("Read-only access to the Darkest Dungeon 1 data loaded in the user's running DD Viewer app. "
+                "Start with dd1.data.search, then pass an item's record_ref and the page's index_revision to "
+                "dd1.data.get or dd1.hero.*. The app must be started with --api.")
+
+_TYPES = {"type": "array", "items": {"enum": ["base_game", "local_mod", "steam_mod", "user_custom"]},
+          "description": "Source kinds to include (default: all)."}
+_LANG = {"type": "string", "description": "Game language key, e.g. koreana or english."}
+_PAGE = {"type": "object", "properties": {"limit": {"type": "integer", "minimum": 1, "maximum": 200},
+                                          "cursor": {"type": ["string", "null"]}}}
+_REF = {"type": "object", "description": "record_ref exactly as returned by a search or list item.",
+        "required": ["entity_type", "record_id", "data_id", "source", "source_id"]}
+_REV = {"type": "integer", "minimum": 0, "description": "index_revision from the page that returned record_ref."}
+_RO = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
+
+
+def _schema(props: dict, required: tuple[str, ...] = ()) -> dict:
+    return {"type": "object", "properties": props, "required": list(required), "additionalProperties": False}
+
+
+def _hero(desc: str) -> dict:
+    return {"description": desc, "inputSchema": _schema({"record_ref": _REF, "index_revision": _REV, "language": _LANG,
+            "reference_language": _LANG, "source_types": _TYPES}, ("record_ref", "index_revision", "language"))}
+
+
+# MCP tool name -> (API method, definition). Order is deterministic for client caching.
+TOOLS: dict[str, tuple[str, dict]] = {
+    "dd1.system.status": ("system.status", {"description": "App and API version and whether the app is busy.",
+                                            "inputSchema": _schema({})}),
+    "dd1.source.list": ("source.list", {"description": "Registered data sources (game, mods) and scan state. Paths are hidden.",
+                                        "inputSchema": _schema({})}),
+    "dd1.data.search": ("data.search", {"description": "Search all loaded records by text.", "inputSchema": _schema(
+        {"language": _LANG, "text": {"type": "string"}, "filters": {"type": "object"}, "source_types": _TYPES, "page": _PAGE},
+        ("language",))}),
+    "dd1.data.list": ("data.list", {"description": "List records of one view scope, e.g. hero_list.", "inputSchema": _schema(
+        {"scope": {"type": "string"}, "language": _LANG, "text": {"type": "string"}, "filters": {"type": "object"},
+         "sort": {"type": "array", "items": {"type": "string"}}, "source_types": _TYPES, "page": _PAGE}, ("scope", "language"))}),
+    "dd1.data.get": ("data.get", {"description": "Parsed detail of one record (no raw file contents).", "inputSchema": _schema(
+        {"record_ref": _REF, "index_revision": _REV, "source_types": _TYPES}, ("record_ref",))}),
+    "dd1.hero.get": ("hero.get", _hero("Hero class detail: stats, skills, localized text.")),
+    "dd1.hero.build": ("hero.build", _hero("Computed hero build values; unverified numbers are flagged.")),
+    "dd1.hero.codex": ("hero.codex", _hero("Hero codex/lore entries.")),
+    "dd1.hero.skins": ("hero.skins", {"description": "Skins available for a hero class (metadata only, no images).",
+                                      "inputSchema": _schema({"record_ref": _REF, "index_revision": _REV, "source_types": _TYPES},
+                                                             ("record_ref", "index_revision"))}),
+}
+
+
+class ApiUnavailable(RuntimeError):
+    pass
+
+
+class ApiClient:
+    """Blocking local API client (one request at a time)."""
+
+    def __init__(self, server_name: str | None = None, timeout_ms: int = 30000):
+        from PySide6.QtCore import QCoreApplication
+        from dd_viewer.api.server import default_server_name
+        self.app = QCoreApplication.instance() or QCoreApplication([])
+        self.name = server_name or default_server_name()
+        self.timeout = timeout_ms
+        self.sock = None
+        self.buf = bytearray()
+        self.next_id = 0
+
+    def _connect(self) -> None:
+        from PySide6.QtNetwork import QLocalSocket
+        sock = QLocalSocket()
+        sock.connectToServer(self.name)
+        if not sock.waitForConnected(2000):
+            raise ApiUnavailable("DD Viewer is not running with the local API enabled (start it with --api).")
+        self.sock, self.buf = sock, bytearray()
+        hello = self._send("session.hello", {"client": "dd1-mcp", "api_version": API_VERSION})
+        if hello.get("result", {}).get("status") != "OK":
+            self.close()
+            raise ApiUnavailable("The app refused the MCP adapter session.")
+
+    def call(self, method: str, params: Mapping[str, Any]) -> dict:
+        from PySide6.QtNetwork import QLocalSocket
+        if self.sock is None or self.sock.state() != QLocalSocket.LocalSocketState.ConnectedState:
+            self._connect()
+        return self._send(method, params)
+
+    def _send(self, method: str, params: Mapping[str, Any]) -> dict:
+        self.next_id += 1
+        rid = self.next_id
+        self.sock.write(json.dumps({"jsonrpc": "2.0", "id": rid, "method": method, "params": params}).encode() + b"\n")
+        self.sock.flush()
+        while True:
+            end = self.buf.find(b"\n")
+            while end >= 0:
+                line = bytes(self.buf[:end])
+                del self.buf[:end + 1]
+                if line.strip():
+                    message = json.loads(line)
+                    if message.get("id") == rid:
+                        return message
+                end = self.buf.find(b"\n")
+            if not self.sock.waitForReadyRead(self.timeout):
+                self.close()
+                raise ApiUnavailable("No answer from DD Viewer (closed or timed out).")
+            self.buf.extend(bytes(self.sock.readAll()))
+
+    def close(self) -> None:
+        if self.sock is not None:
+            self.sock.abort()
+        self.sock = None
+
+
+class McpServer:
+    def __init__(self, call: Callable[[str, Mapping[str, Any]], dict]):
+        self.call = call
+
+    def handle(self, message: Any) -> dict | None:
+        if not isinstance(message, Mapping) or message.get("jsonrpc") != "2.0" or not isinstance(message.get("method"), str):
+            return _error(message.get("id") if isinstance(message, Mapping) else None, -32600, "Invalid Request")
+        if "id" not in message:
+            return None  # notifications/initialized, cancellations: nothing to answer
+        rid, method, params = message["id"], message["method"], message.get("params") or {}
+        if method == "initialize":
+            requested = params.get("protocolVersion") if isinstance(params, Mapping) else None
+            return _ok(rid, {"protocolVersion": requested if requested in SUPPORTED else LATEST,
+                             "capabilities": {"tools": {"listChanged": False}},
+                             "serverInfo": SERVER_INFO, "instructions": INSTRUCTIONS})
+        if method == "ping":
+            return _ok(rid, {})
+        if method == "tools/list":
+            return _ok(rid, {"tools": [{"name": n, "title": n, **d, "annotations": _RO} for n, (_, d) in TOOLS.items()]})
+        if method == "tools/call":
+            return self._tool(rid, params)
+        return _error(rid, -32601, "Method not found")
+
+    def _tool(self, rid: Any, params: Any) -> dict:
+        if not isinstance(params, Mapping) or params.get("name") not in TOOLS:
+            return _error(rid, -32602, "Unknown tool")
+        arguments = params.get("arguments") or {}
+        if not isinstance(arguments, Mapping):
+            return _error(rid, -32602, "arguments must be an object")
+        method = TOOLS[params["name"]][0]
+        try:
+            reply = self.call(method, arguments)
+        except ApiUnavailable as exc:
+            return _ok(rid, {"content": [{"type": "text", "text": str(exc)}], "isError": True})
+        if "error" in reply:
+            return _ok(rid, {"content": [{"type": "text", "text": reply["error"].get("message", "error")}], "isError": True})
+        result = reply.get("result", {})
+        return _ok(rid, {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}],
+                         "structuredContent": result, "isError": result.get("status") == "ERROR"})
+
+
+def _ok(rid: Any, result: dict) -> dict:
+    return {"jsonrpc": "2.0", "id": rid, "result": result}
+
+
+def _error(rid: Any, code: int, message: str) -> dict:
+    return {"jsonrpc": "2.0", "id": rid, "error": {"code": code, "message": message}}
+
+
+def serve(stdin: TextIO, stdout: TextIO, call: Callable[[str, Mapping[str, Any]], dict]) -> None:
+    server = McpServer(call)
+    for line in stdin:
+        if not line.strip():
+            continue
+        try:
+            message = json.loads(line)
+        except ValueError:
+            reply = _error(None, -32700, "Parse error")
+        else:
+            reply = server.handle(message)
+        if reply is not None:
+            stdout.write(json.dumps(reply, ensure_ascii=False) + "\n")
+            stdout.flush()
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="dd1-mcp", description=__doc__.splitlines()[0])
+    parser.add_argument("--server-name", help="local API server name (default: per-user name used by the app)")
+    args = parser.parse_args(argv)
+    client = ApiClient(args.server_name)
+    stdin = open(sys.stdin.fileno(), encoding="utf-8", closefd=False)
+    stdout = open(sys.stdout.fileno(), "w", encoding="utf-8", newline="\n", closefd=False)
+    try:
+        serve(stdin, stdout, client.call)
+    finally:
+        client.close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
