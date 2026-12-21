@@ -114,8 +114,11 @@ class GroupWidget(QFrame):
 
 
 class AppShell(QMainWindow):
-    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None,ui_layout=None,resume=None,hero_template=None):
+    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None,ui_layout=None,resume=None,api_settings=None,hero_template=None):
         super().__init__()
+        # Local API switch (read at next start); None hides the settings controls.
+        self.api_settings=api_settings
+        self.api_running=False
         self.state=NavigationState(navigation)
         self.favorites=favorites
         self.settings_service=settings_service
