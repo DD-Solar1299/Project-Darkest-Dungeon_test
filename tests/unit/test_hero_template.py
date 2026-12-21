@@ -154,12 +154,31 @@ def test_write_is_guarded(tmp_path):
     assert not (out / "heroes/tinker/anim").exists()
 
 
-def test_commands_are_registered_once():
-    assert set(ht.COMMANDS) == {"mod.hero_template.catalog", "mod.hero_template.plan",
-                                "mod.hero_template.check", "mod.hero_template.write"}
-    assert ht.COMMANDS["mod.hero_template.write"]["access"] == "approved_write"
-    out = ht.COMMANDS["mod.hero_template.plan"]["handler"](hero_id="tinker")
+def test_commands_are_registered_once(tmp_path):
+    from dd_viewer.backend.services.modding import hero_template_io as hio
+    assert set(hio.COMMANDS) == {"mod.hero_template.catalog", "mod.hero_template.check_id", "mod.hero_template.plan",
+                                 "mod.hero_template.check", "mod.hero_template.write"}
+    assert hio.COMMANDS["mod.hero_template.write"]["access"] == "approved_write"
+    assert all(v["access"] == "read" for k, v in hio.COMMANDS.items() if k != "mod.hero_template.write")
+    svc = hio.HeroTemplateService()
+    out = hio.COMMANDS["mod.hero_template.plan"]["handler"](svc, hero_id="tinker")
     assert out["ok"] and json.dumps(out, ensure_ascii=False)
+    made = hio.COMMANDS["mod.hero_template.write"]["handler"](svc, hero_id="tinker", output=str(tmp_path / "o"))
+    assert made["refused"] is None and json.dumps(made, ensure_ascii=False)
+    report = hio.COMMANDS["mod.hero_template.check"]["handler"](svc, hero_id="tinker", folder=str(tmp_path / "o"))
+    assert not [f for f in report["findings"] if f["level"] == "error"]
+    again = svc.write(hero_id="tinker", output=str(tmp_path / "o"))
+    assert again["refused"] == "destination_not_empty"
+
+
+def test_game_folder_and_steam_library_are_protected(tmp_path):
+    from dd_viewer.backend.services.modding import hero_template_io as hio
+    game = tmp_path / "steamapps" / "common" / "DarkestDungeon"
+    (game / "mods").mkdir(parents=True)
+    svc = hio.HeroTemplateService()
+    assert svc.write(hero_id="tinker", output=str(game / "mods" / "x"), game=str(game))["refused"] == "protected_overlap"
+    ws = tmp_path / "steamapps" / "workshop" / "content" / "262060" / "new"
+    assert svc.write(hero_id="tinker", output=str(ws), game=str(game))["refused"] == "protected_overlap"
 
 
 def test_camping_skill_id_reuse():

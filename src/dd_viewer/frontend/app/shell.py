@@ -114,7 +114,7 @@ class GroupWidget(QFrame):
 
 
 class AppShell(QMainWindow):
-    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None,ui_layout=None,resume=None):
+    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None,ui_layout=None,resume=None,hero_template=None):
         super().__init__()
         self.state=NavigationState(navigation)
         self.favorites=favorites
@@ -130,6 +130,8 @@ class AppShell(QMainWindow):
             resume=ResumeService()
         self.resume_service=resume
         self.resume_panel=None
+        self.hero_template_service=hero_template
+        self.hero_template_panel=None
         self.quick_window=None
         self.preference_panel=None
         self.diagnostic_panel=None
@@ -278,6 +280,14 @@ class AppShell(QMainWindow):
             from dd_viewer.frontend.app.resume_panel import ResumePanel
             self.resume_panel=ResumePanel(self,self.resume_service)
             self.page_layout.addWidget(self.resume_panel)
+        if navigation.resolve_menu('tools.mod_builder').supported:
+            if self.hero_template_service is None:
+                # Composition root normally injects this (with the app's protected folders).
+                from dd_viewer.backend.services.modding.hero_template_io import HeroTemplateService
+                self.hero_template_service=HeroTemplateService()
+            from dd_viewer.frontend.app.hero_template_panel import HeroTemplatePanel
+            self.hero_template_panel=HeroTemplatePanel(self,self.hero_template_service)
+            self.page_layout.addWidget(self.hero_template_panel)
         self.page_layout.addStretch()
         main_scroll.setWidget(page)
         body.addWidget(main_scroll,1)
@@ -518,6 +528,9 @@ class AppShell(QMainWindow):
         if self.resume_panel is not None:
             self.resume_panel.translate()
             self.resume_panel.show_route(self.state.active_route)
+        if self.hero_template_panel is not None:
+            self.hero_template_panel.translate()
+            self.hero_template_panel.show_route(self.state.active_route)
         self.update_favorites()
         if self.diagnostic_panel is not None:
             self.diagnostic_panel.translate()
@@ -710,6 +723,15 @@ class AppShell(QMainWindow):
                 return RouteResolution(QUICK_ROUTE,False,"address_params_not_supported")
             self.show_quick_lookup(address.param("query"))
             return RouteResolution(QUICK_ROUTE,True)
+        if address.route_id=='tools.mod_builder' and address.params and self.hero_template_panel is not None:
+            # dd1://tools.mod_builder?kind=hero[&id=..&base=..] only fills the wizard form.
+            names={k for k,_ in address.params}
+            if dict(address.params).get("kind")!="hero" or not names<={"kind","id","base"}:
+                return RouteResolution(address.route_id,False,"address_params_not_supported")
+            result=self.open_route(address.route_id)
+            if result.supported:
+                self.hero_template_panel.open_params(address.params)
+            return result
         if address.params:
             # Record parameters need exact RecordRef resolution; never guessed from text.
             self.notice.setText(self.ui("alpha.address.unsupported"))

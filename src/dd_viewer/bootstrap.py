@@ -129,7 +129,7 @@ def main(argv=None,*,app_root=None):
     if local and Path(local).is_absolute():
         protected.append(Path(local)/"DDViewer")
     diagnostics=create_diagnostics()
-    navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','resume','hero.list','hero.viewer','hero.build','hero.codex','hero.skin','hero.settings'))
+    navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','resume','hero.list','hero.viewer','hero.build','hero.codex','hero.skin','hero.settings','tools.mod_builder'))
     ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
     if app_root is not None:
         from dd_viewer.backend.settings.app_preferences import AppPreferencesStorage
@@ -139,8 +139,9 @@ def main(argv=None,*,app_root=None):
         storage=None
     bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected),registration_storage=storage),diagnostics=diagnostics)
     favorites,settings=create_preferences(navigation,ui_language=ui_language,storage=storage)
+    from dd_viewer.backend.services.modding.hero_template_io import HeroTemplateService
     window=AppShell(navigation,app_version,bridge,favorites=favorites,settings_service=settings,app_data_root=app_root,
-        ui_layout=create_ui_layout(app_root),resume=create_resume(app_root))
+        ui_layout=create_ui_layout(app_root),resume=create_resume(app_root),hero_template=HeroTemplateService(protected))
     api=start_api(bridge,app_version) if "--api" in args else None
     window.show()
     if "--smoke" in args:

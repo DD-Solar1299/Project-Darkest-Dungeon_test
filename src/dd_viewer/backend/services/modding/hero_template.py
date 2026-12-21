@@ -731,12 +731,5 @@ def catalog():
             "source": "modding techniques 2026-12-21, 83 new heroes in 161 mods"}
 
 
-# Command names for the shared address/command layer. Read-only commands may be
-# exposed to API/MCP directly; ``write`` needs explicit user approval in the app.
-COMMANDS = {
-    "mod.hero_template.catalog": {"handler": catalog, "access": "read"},
-    "mod.hero_template.plan": {"handler": lambda **kw: plan(**kw).as_dict(), "access": "read"},
-    "mod.hero_template.check": {"handler": check, "access": "read"},
-    "mod.hero_template.write": {"handler": write, "access": "approved_write"},
-}
+# Command names and handlers live in hero_template_io.COMMANDS (folder-based, JSON-able).
 ADDRESS = "dd1://tools.mod_builder?kind=hero"
