@@ -175,3 +175,53 @@ def test_curio_screen_and_quick_lookup_details_open_catalog(tmp_path):
     finally:
         w.close()
         session.close()
+
+
+def test_translation_tool_table_filter_and_viewer_link(tmp_path):
+    from dd_viewer.frontend.app.translation_panel import TranslationPanel
+    from tests.unit.test_translation import LOC
+    from tests.unit.test_catalog import put
+    session=create_read_session()
+    base_fixture(tmp_path/"game")
+    put(tmp_path/"game","localization/test.string_table.xml",LOC)
+    register(session,tmp_path/"game")
+    bridge=SyncBridge(session)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,*CATALOG_ROUTES,"tools.translation"))
+    fav,settings=create_preferences(nav,ui_language="english")
+    w=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        panel=w.translation_panel
+        assert isinstance(panel,TranslationPanel) and panel.isHidden()
+        assert w.open_route("tools.translation").supported
+        settle()
+        assert not panel.isHidden() and panel.page is not None
+        keys=[panel.table.item(i,0).text() for i in range(panel.table.rowCount())]
+        assert "str_monstername_skeleton_defender_A" in keys and "bark [2/2]" in keys
+        assert "translated" in panel.status.text()
+        panel.status_filter.setCurrentIndex(panel.status_filter.findData("MISSING"))
+        settle()
+        missing=[panel.table.item(i,0).text() for i in range(panel.table.rowCount())]
+        assert "only_en" in missing and "skill_desc" not in missing
+        assert {panel.table.item(i,3).text() for i in range(panel.table.rowCount())}=={"Missing"}
+        panel.status_filter.setCurrentIndex(panel.status_filter.findData("ALL"))
+        panel.query.setText("Bone")
+        panel.run_search()
+        settle()
+        assert panel.table.rowCount()==2     # same key in two files of one source = two rows
+        row=next(i for i,r in enumerate(panel.page.rows) if r.file_path.endswith("test.string_table.xml"))
+        panel.table.setCurrentCell(row,0)
+        settle()
+        assert panel.detail_target.toPlainText()=="해골 방패병" and not panel.link_button.isHidden()
+        panel.link_button.click()
+        settle()
+        assert w.state.active_route=="monster.list" and w.catalog_panel.detail.data_id=="skeleton_defender_A"
+        assert panel.isHidden()
+        w.go_back()
+        settle()
+        assert w.state.active_route=="tools.translation" and not panel.isHidden()
+        for width,height in ((1280,800),(800,600)):
+            w.resize(width,height);settle()
+            assert not w.grab().isNull()
+    finally:
+        w.close()
+        session.close()

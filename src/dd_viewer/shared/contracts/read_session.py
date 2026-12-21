@@ -39,6 +39,7 @@ class ReadOperation(str,Enum):
     WORKSPACE="WORKSPACE"
     CATALOG_LIST="CATALOG_LIST"
     CATALOG_DETAIL="CATALOG_DETAIL"
+    TRANSLATION_TABLE="TRANSLATION_TABLE"
 
 
 @dataclass(frozen=True,slots=True)
@@ -189,6 +190,12 @@ class ReadCommand:
                     raise ValueError("exact versioned record required")
             elif self.record_ref is not None:
                 raise ValueError("unexpected record for catalog list")
+        if self.operation is ReadOperation.TRANSLATION_TABLE:
+            # Translation table: Query scope "translation", language = target; source_filter optional.
+            if (not isinstance(self.query,Query) or self.query.scope!="translation" or self.confirmed
+                or not isinstance(self.source_types,tuple) or not self.source_types or self.record_ref is not None
+                or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.workspace))):
+                raise ValueError("translation read request required")
         if self.operation is ReadOperation.WORKSPACE:
             if not isinstance(self.workspace, (WorkspaceIntent, CopyIntent, ProjectIntent, SkinPlanIntent)) or self.confirmed or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.query,self.record_ref,self.expected_index_revision)) or self.source_types:
                 raise ValueError('workspace envelope must contain only typed intent')

@@ -49,8 +49,9 @@ def create_read_session(*, protected_roots=(), registration_storage=None):
     workspace = LocalWorkspaceSession(factory)
     localization=LocalizationService(store)
     from dd_viewer.backend.services.common.catalog import CatalogService
+    from dd_viewer.backend.services.common.translation import TranslationService
     return LocalReadSession(source,registry,index,SearchService(index),store.close,protected_roots=protected_roots,
-        viewer=ViewerService(index,RelationService(store),localization,ResourceService()),workspace=workspace,localization=localization,catalog=CatalogService(store),
+        viewer=ViewerService(index,RelationService(store),localization,ResourceService()),workspace=workspace,localization=localization,catalog=CatalogService(store),translation=TranslationService(store),
         workspace_copy=WorkspaceCopySession(store,memory,read_scope,editor_factory=factory,
             serializer=LexicalSerializer(classify=classify,parse=parse_bytes)))
 
@@ -131,7 +132,7 @@ def main(argv=None,*,app_root=None):
         protected.append(Path(local)/"DDViewer")
     diagnostics=create_diagnostics()
     navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','resume','hero.list','hero.viewer','hero.build','hero.codex','hero.skin','hero.settings',
-        'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','curio.list'))
+        'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','curio.list','tools.translation'))
     ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
     if app_root is not None:
         from dd_viewer.backend.settings.app_preferences import AppPreferencesStorage

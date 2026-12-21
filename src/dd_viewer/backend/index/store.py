@@ -1002,6 +1002,20 @@ class IndexStore:
                     out[row["entry_key"]] = texts + (row["text"],)
         return out
 
+    def localization_rows(self, source_id, languages):
+        """Translation table input: committed entries of one source in the given languages,
+        in file/document order: (path, language, key, text)."""
+        langs = tuple(dict.fromkeys(l.casefold() for l in languages if isinstance(l, str) and l))
+        if not langs:
+            return ()
+        rows = self._db.execute("SELECT path,language,entry_key,text FROM localization_entries WHERE source_id=? AND language IN ("
+            + ",".join("?" * len(langs)) + ") ORDER BY path,rowid", (str(source_id), *langs)).fetchall()
+        return tuple((r["path"], r["language"], r["entry_key"], r["text"]) for r in rows)
+
+    def localization_languages(self, source_id):
+        return tuple(r[0] for r in self._db.execute(
+            "SELECT DISTINCT language FROM localization_entries WHERE source_id=? ORDER BY language", (str(source_id),)))
+
     def localization_snapshot(self, source_id):
         """Read exact committed localization revision, not a fresh filesystem lookup."""
         sid = str(source_id)

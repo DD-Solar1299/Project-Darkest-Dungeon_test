@@ -131,6 +131,7 @@ class AppShell(QMainWindow):
         self.resume_service=resume
         self.resume_panel=None
         self.catalog_panel=None
+        self.translation_panel=None
         self.quick_window=None
         self.preference_panel=None
         self.diagnostic_panel=None
@@ -281,6 +282,10 @@ class AppShell(QMainWindow):
                 from dd_viewer.frontend.app.catalog_panel import CatalogPanel
                 self.catalog_panel=CatalogPanel(self,bridge)
                 self.page_layout.addWidget(self.catalog_panel)
+            if navigation.resolve_menu('tools.translation').supported:
+                from dd_viewer.frontend.app.translation_panel import TranslationPanel
+                self.translation_panel=TranslationPanel(self,bridge)
+                self.page_layout.addWidget(self.translation_panel)
         if navigation.resolve_menu('resume').supported:
             from dd_viewer.frontend.app.resume_panel import ResumePanel
             self.resume_panel=ResumePanel(self,self.resume_service)
@@ -525,6 +530,9 @@ class AppShell(QMainWindow):
         if self.catalog_panel is not None:
             self.catalog_panel.translate()
             self.catalog_panel.show_route(self.state.active_route)
+        if self.translation_panel is not None:
+            self.translation_panel.translate()
+            self.translation_panel.show_route(self.state.active_route)
         if self.resume_panel is not None:
             self.resume_panel.translate()
             self.resume_panel.show_route(self.state.active_route)
