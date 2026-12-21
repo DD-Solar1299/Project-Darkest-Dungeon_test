@@ -1,0 +1,43 @@
+# 영웅 제작 틀 (요구사항 2 · V2 모드 제작) — 2026-12-21
+
+새 영웅 모드의 **파일 묶음 틀 + 항목 설명**. 영웅 제작 마법사 화면의 바탕이다.
+
+## 근거
+- 모딩 기법 정리 4절 "새 영웅 구성 요소"(새 영웅 83명, 모드 161종): Viewer `claude/project-thread-jujzxx` `docs/architecture/Modding-Techniques-20261221/`.
+- 공식 DLC 영웅 경로(musketeer·flagellant·shieldbreaker·duelist·runaway): `DD1_in_frame_support_catalog_20261219.json`의 경로·필드 집계.
+- 출력 규칙(모딩 기법 5절): 새 항목은 새 ID 폴더·접미사 추가형 파일, 원본 공용 목록 덮어쓰기 금지, 원본과 같은 사본 제외.
+
+## 구성
+| 파일 | 역할 |
+|---|---|
+| `src/dd_viewer/shared/models/hero_template.py` | 구성 요소 17종 목록(필수 후보 7종, 비율, 설명, 출력 경로, 감지 규칙), 원본·DLC 영웅 id 20개, 모드 영웅 id 68개 |
+| `src/dd_viewer/backend/services/modding/hero_template.py` | `plan`(파일 묶음 만들기) · `check`(기존 영웅 모드 검사) · `write`(빈 새 폴더에만 쓰기) · `COMMANDS` |
+| `scripts/hero_template.py` | 같은 명령의 명령줄 실행기 |
+| `tests/unit/test_hero_template.py` | 합성 데이터 시험 14개 |
+
+## 명령 (공통 주소/명령 계층에 그대로 등록할 이름)
+| 명령 | 접근 | 내용 |
+|---|---|---|
+| `mod.hero_template.catalog` | 읽기 | 구성 요소 목록·설명·기본 선택 |
+| `mod.hero_template.plan` | 읽기 | 영웅 id·제목·선택 요소·기준 영웅 → 파일 목록과 내용, 알림 |
+| `mod.hero_template.check` | 읽기 | 폴더 목록·내용 → 요소별 있음/없음, 경고, 출력에서 뺄 원본 사본 |
+| `mod.hero_template.write` | 승인 쓰기 | 계획을 빈 새 폴더에 씀(앱 화면 승인 필요) |
+
+화면 주소: `dd1://tools.mod_builder?kind=hero` (화면 연결은 다음 단계).
+
+## 만드는 방식
+1. **기준 영웅에서 만들기(권장)**: 원본 영웅(예: crusader)의 info·art·업그레이드(+모드별)·전용 캠핑 스킬을 읽기 전용으로 받아 id만 바꾼다. `crusader` → 새 id, 단어 경계 기준(`fcrusader` 같은 다른 id는 안 바꿈). 캠핑 스킬은 그 영웅 전용(`hero_classes == [기준]`)만 새 파일로 옮긴다.
+2. **기본 틀**: 기준 영웅 자료가 없을 때 관측 필드로 만든 시작 파일. 형식 후보이며 게임 실행 미확인. 죽음의 문턱·id_index·태그는 넣지 않는다.
+3. 그림·애니메이션·아이콘·소리는 만들지 않고 넣을 경로만 체크리스트에 적는다.
+
+## 검사 항목 (`check`)
+- 필수 후보 누락(info·art·anim·icons·upgrades·camping·loc), 게임 모드별 업그레이드 누락(정보)
+- 원본 공용 목록 통째 덮어쓰기(trait_library·default.camping_skills·base.buffs·base.effects·base.colours)
+- id 규칙 위반·원본/DLC id 사용(오류), 다른 영웅 모드 id 재사용(경고)
+- info 스킬 id ↔ art 스킬 id 불일치, 업그레이드 트리 id 접두사 불일치
+- .darkest·JSON·XML 문법 오류, 원본과 같은 사본(출력 제외 목록)
+
+## 상태
+- 구현 완료: 목록·plan·check·write·명령줄. 합성 시험 통과.
+- 미검증: 기본 틀의 게임 실행, 실제 영웅 모드(예: falconer) 대상 check — 사용자 PC 자료 필요.
+- 다음: 모드 생성 화면(마법사) 연결, 공통 명령 계층 등록, .loc2 빌드를 번역 기능과 연결.

@@ -1,0 +1,534 @@
+"""V2 hero template service: plan, check and write a new-hero mod file bundle.
+
+Three operations, each JSON-friendly so the same functions back the wizard screen,
+the IPC API and the MCP adapter (see ``COMMANDS``):
+
+* ``plan``  - build the file bundle for a new hero id. Text files are generated
+  either from a base hero the caller read (recommended: real game structure, ids
+  renamed) or from a built-in starter skeleton (format candidate, not verified in
+  game). Art and sound are listed as paths the author must supply.
+* ``check`` - compare any hero mod folder listing against the 17-item checklist and
+  report missing required parts, risky shared-file overwrites, id collisions,
+  unmatched skill ids and copies identical to the original.
+* ``write`` - write a plan into a new, empty folder outside every protected source.
+  It never overwrites, never writes into game/mod/save folders and skips files whose
+  bytes equal the original they came from.
+
+The service never reads game files itself; callers pass the text they read through
+the read-only data layer. This keeps originals read-only (AGENTS.md safety rules).
+"""
+from dataclasses import dataclass, field
+import hashlib
+import json
+from pathlib import Path
+import re
+from xml.sax.saxutils import escape
+
+from dd_viewer.backend.parser.formats import parse_darkest, parse_json, parse_xml
+from dd_viewer.shared.models.hero_template import (
+    BASE_HERO_IDS, CATALOG, COMPONENTS, DEFAULT_KEYS, GAME_MODES, HERO_ID,
+    KNOWN_MOD_HERO_IDS, REQUIRED_KEYS, SHARED_OVERWRITE_PATHS, SKILL_LEVELS,
+    SKILL_SLOTS, SKILL_WORDS, WEAPON_LEVELS, ComponentKind,
+)
+
+CHECKLIST_NAME = "HERO_TEMPLATE_CHECKLIST.md"
+
+
+@dataclass(frozen=True, slots=True)
+class Finding:
+    level: str  # error | warning | info
+    code: str
+    message: str
+    path: str = ""
+
+    def as_dict(self):
+        return {"level": self.level, "code": self.code, "message": self.message, "path": self.path}
+
+
+@dataclass(frozen=True, slots=True)
+class PlannedFile:
+    path: str
+    component: str
+    origin: str  # skeleton | base:<id> | resource | guide
+    content: str | None = field(default=None, repr=False)
+
+    def as_dict(self, with_content=False):
+        row = {"path": self.path, "component": self.component, "origin": self.origin,
+               "writes": self.content is not None}
+        if with_content:
+            row["content"] = self.content
+        return row
+
+
+@dataclass(frozen=True, slots=True)
+class HeroPlan:
+    hero_id: str
+    mod_title: str
+    components: tuple[str, ...]
+    files: tuple[PlannedFile, ...]
+    findings: tuple[Finding, ...]
+
+    @property
+    def ok(self):
+        return not any(f.level == "error" for f in self.findings)
+
+    def as_dict(self, with_content=False):
+        return {"hero_id": self.hero_id, "mod_title": self.mod_title, "ok": self.ok,
+                "components": list(self.components),
+                "files": [f.as_dict(with_content) for f in self.files],
+                "findings": [f.as_dict() for f in self.findings]}
+
+
+# ---------------------------------------------------------------- id checks
+
+def check_hero_id(hero_id, *, extra_known=()):
+    if not isinstance(hero_id, str) or not HERO_ID.fullmatch(hero_id):
+        return (Finding("error", "invalid_id",
+                        "영웅 id는 영문 소문자로 시작하고 소문자·숫자·밑줄만 2~32자로 쓴다."),)
+    if hero_id in BASE_HERO_IDS:
+        return (Finding("error", "base_id",
+                        f"'{hero_id}'는 원본 게임·공식 DLC 영웅 id다. 새 영웅은 다른 id를 써야 한다."),)
+    if hero_id in KNOWN_MOD_HERO_IDS or hero_id in set(extra_known):
+        return (Finding("warning", "known_mod_id",
+                        f"'{hero_id}'는 이미 다른 영웅 모드가 쓰는 id다. 함께 켜면 나중에 읽힌 쪽이 이긴다."),)
+    return ()
+
+
+# ---------------------------------------------------------------- skeleton
+
+def _skill_id(h, n):
+    return f"{h}_{SKILL_WORDS[n]}"
+
+
+def _skeleton_info(h):
+    lines = ["resistances: .stun 40% .poison 30% .bleed 30% .disease 30% .move 40% .debuff 30% .death_blow 67% .trap 10%"]
+    for lv in range(WEAPON_LEVELS):
+        code = f" .upgradeRequirementCode {lv - 1}" if lv else ""
+        lines.append(f'weapon: .name "{h}_weapon_{lv}" .atk {lv * 5}% .dmg {6 + lv} {12 + 2 * lv} .crit {2 + lv}% .spd {1 + lv // 2}{code}')
+    for lv in range(WEAPON_LEVELS):
+        code = f" .upgradeRequirementCode {lv - 1}" if lv else ""
+        lines.append(f'armour: .name "{h}_armour_{lv}" .def {5 * (lv + 1)}% .prot 0 .hp {30 + 6 * lv} .spd 0{code}')
+    for n in range(SKILL_SLOTS):
+        ranged = n >= 4
+        for lv in range(SKILL_LEVELS):
+            lines.append(
+                f'combat_skill: .id "{_skill_id(h, n)}" .level {lv} .type "{"ranged" if ranged else "melee"}" '
+                f'.atk {85 + 5 * lv}% .dmg 0% .crit {lv}% .launch {"4321" if ranged else "21"} '
+                f'.target {"1234" if ranged else "12"} .is_crit_valid True')
+    lines += [
+        'combat_move_skill: .id "move" .level 0 .type "move" .move 1 1 .launch 4321',
+        "controlled: .target_rank 2",
+        "skill_selection: .can_select_combat_skills true .number_of_selected_combat_skills_max 4",
+        "generation: .is_generation_enabled true .number_of_positive_quirks_min 1 .number_of_positive_quirks_max 2 "
+        ".number_of_negative_quirks_min 0 .number_of_negative_quirks_max 1 .number_of_class_specific_camping_skills 2 "
+        ".number_of_shared_camping_skills 1 .number_of_random_combat_skills 4 .number_of_cards_in_deck 2 .card_chance 1",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _skeleton_art(h):
+    lines = ["commonfx: .deathfx death_medium"]
+    for n in range(SKILL_SLOTS):
+        lines.append(f'combat_skill: .id "{_skill_id(h, n)}" .anim "attack_{SKILL_WORDS[n]}" .fx "" .targchestfx "" .icon "{SKILL_WORDS[n]}"')
+    lines.append('combat_move_skill: .id "move" .anim "combat" .icon "move"')
+    return "\n".join(lines) + "\n"
+
+
+def _requirement(code, gold, tree=None, req=None, resolve=0):
+    pre = [{"tree_id": tree, "requirement_code": req}] if tree else []
+    return {"code": str(code), "currency_cost": [{"type": "gold", "amount": gold}],
+            "prerequisite_requirements": pre, "prerequisite_resolve_level": resolve}
+
+
+def _skeleton_upgrades(h, scale=1.0):
+    letters = "abcd"
+    trees = []
+    for part, building in (("weapon", "blacksmith.weapon"), ("armour", "blacksmith.armour")):
+        trees.append({"id": f"{h}.{part}", "requirements": [
+            _requirement(i, int((750 + 1000 * i) * scale), building, letters[i], i + 1) for i in range(WEAPON_LEVELS - 1)]})
+    for n in range(SKILL_SLOTS):
+        trees.append({"id": f"{h}.{_skill_id(h, n)}", "requirements": [
+            _requirement(i, int((500 + 1000 * i) * scale), "guild.skill_levels", letters[i], i + 1) for i in range(SKILL_LEVELS - 1)]})
+    return json.dumps({"trees": trees}, ensure_ascii=False, indent=2) + "\n"
+
+
+def _skeleton_camping(h):
+    skills = []
+    for n in range(4):
+        skills.append({"id": f"{h}_camp_{SKILL_WORDS[n]}", "level": 0, "cost": 3, "use_limit": 1,
+                       "hero_classes": [h],
+                       "effects": [{"selection": "self", "requirements": [], "chance": {"code": "", "amount": 1},
+                                    "type": "stress_heal_amount", "sub_type": "", "amount": 10}],
+                       "upgrade_requirements": [_requirement(0, 1750)]})
+    return json.dumps({"skills": skills}, ensure_ascii=False, indent=2) + "\n"
+
+
+def _skeleton_loc(h, display_name):
+    keys = [(f"hero_class_name_{h}", display_name)]
+    keys += [(f"combat_skill_name_{h}_{_skill_id(h, n)}", f"{display_name} skill {n + 1}") for n in range(SKILL_SLOTS)]
+    keys += [(f"camping_skill_name_{h}_camp_{SKILL_WORDS[n]}", f"{display_name} camp {n + 1}") for n in range(4)]
+    keys += [(f"str_inventory_title_{h}_weapon_{lv}", f"{display_name} weapon {lv}") for lv in range(WEAPON_LEVELS)]
+    keys += [(f"str_inventory_title_{h}_armour_{lv}", f"{display_name} armour {lv}") for lv in range(WEAPON_LEVELS)]
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', "<root>"]
+    for lang in ("english", "koreana"):
+        out.append(f'  <language id="{lang}">')
+        for key, text in keys:
+            out.append(f'    <entry id="{key}"><![CDATA[{text}]]></entry>')
+        out.append("  </language>")
+    out.append("</root>")
+    return "\n".join(out) + "\n"
+
+
+def _skeleton_json(h, component):
+    if component == "buffs":
+        data = {"buffs": [{"id": f"{h}_example_buff", "stat_type": "combat_stat_add", "stat_sub_type": "attack_rating",
+                           "amount": 0.05, "remove_if_not_active": False, "rule_type": "always",
+                           "is_false_rule": False, "rule_data": {"float": 0, "string": ""}}]}
+    elif component == "traits":
+        data = {"traits": []}
+    elif component == "trinkets":
+        data = {"entries": [{"id": f"{h}_example_trinket", "buffs": [f"{h}_example_buff"], "hero_class_requirements": [h],
+                             "rarity": "common", "price": 1000, "limit": 1, "origin_dungeon": ""}]}
+    elif component == "party_name":
+        data = {"party_names": [{"id": f"party_name_{h}_1", "required_hero_class": h}]}
+    else:
+        raise KeyError(component)
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def _skeleton_effects(h):
+    return f'effect: .name "{h}_example_stun" .target "target" .curio_result_type "negative" .chance 100% .stun 1 .on_hit true .on_miss false\n'
+
+
+def _project_xml(title, h):
+    return ("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<project>\n"
+            "    <PreviewIconFile>preview_icon.png</PreviewIconFile>\n"
+            f"    <Title>{escape(title)}</Title>\n    <Language>english</Language>\n"
+            "    <UpdateDetails></UpdateDetails>\n    <Visibility>private</Visibility>\n"
+            "    <UploadMode>dont_submit</UploadMode>\n"
+            f"    <ItemDescription>New hero class: {escape(h)}</ItemDescription>\n"
+            "    <TagsList>\n        <Tags>New Class</Tags>\n    </TagsList>\n</project>\n")
+
+
+# ---------------------------------------------------------------- base hero
+
+_BASE_PATHS = {
+    "info": "heroes/{b}/{b}.info.darkest",
+    "art": "heroes/{b}/{b}.art.darkest",
+    "upgrades": "upgrades/heroes/{b}.upgrades.json",
+}
+
+
+def base_hero_paths(base_id):
+    """Original-game relative paths a caller should read to derive from ``base_id``."""
+    paths = [p.replace("{b}", base_id) for p in _BASE_PATHS.values()]
+    paths += [f"modes/{m}/upgrades/heroes/{base_id}.upgrades.json" for m in GAME_MODES]
+    paths.append("raid/camping/default.camping_skills.json")
+    return tuple(paths)
+
+
+def _rename(text, base_id, hero_id):
+    # Rename whole-word occurrences and '<base>_' / '<base>.' prefixes; never touch
+    # substrings of other identifiers (e.g. 'crusader' inside 'fcrusader').
+    return re.sub(rf"(?<![A-Za-z0-9]){re.escape(base_id)}(?![A-Za-z0-9])", hero_id, text)
+
+
+def _derive_camping(text, base_id, hero_id):
+    data = json.loads(text)
+    own = [s for s in data.get("skills", []) if s.get("hero_classes") == [base_id]]
+    for s in own:
+        s["hero_classes"] = [hero_id]
+        s["id"] = f"{hero_id}_{s['id']}"
+    return json.dumps({"skills": own}, ensure_ascii=False, indent=2) + "\n", len(own)
+
+
+# ---------------------------------------------------------------- plan
+
+def plan(hero_id, *, mod_title=None, display_name=None, components=None, base_id=None, base_texts=None,
+         extra_known_ids=()):
+    findings = list(check_hero_id(hero_id, extra_known=extra_known_ids))
+    keys = tuple(DEFAULT_KEYS if components is None else components)
+    unknown = [k for k in keys if k not in COMPONENTS]
+    if unknown:
+        findings.append(Finding("error", "unknown_component", "알 수 없는 구성 요소: " + ", ".join(unknown)))
+    keys = tuple(c.key for c in CATALOG if c.key in keys)  # catalog order
+    for k in REQUIRED_KEYS:
+        if k not in keys:
+            findings.append(Finding("warning", "required_skipped",
+                                    f"필수 후보 '{COMPONENTS[k].name}'을 뺐다. 영웅 모드 {int(COMPONENTS[k].coverage * 100)}%가 넣는 항목이다."))
+    if any(f.level == "error" for f in findings):
+        return HeroPlan(hero_id if isinstance(hero_id, str) else "", mod_title or "", keys, (), tuple(findings))
+    h = hero_id
+    title = mod_title or f"New Hero - {h}"
+    name = display_name or h.replace("_", " ").title()
+    base_texts = dict(base_texts or {})
+    if base_id is not None:
+        if base_id not in BASE_HERO_IDS:
+            findings.append(Finding("error", "unknown_base", f"기준 영웅 '{base_id}'는 원본·DLC 영웅 id가 아니다."))
+            return HeroPlan(h, title, keys, (), tuple(findings))
+        missing = [p for p in base_hero_paths(base_id)[:3] if p not in base_texts]
+        if missing:
+            findings.append(Finding("warning", "base_incomplete",
+                                    "기준 영웅 파일을 못 받아 기본 틀로 대신 만든다: " + ", ".join(missing)))
+    files = [PlannedFile("project.xml", "project", "skeleton", _project_xml(title, h))]
+
+    def from_base(key, path_tpl):
+        src = path_tpl.replace("{b}", base_id) if base_id else None
+        if src and src in base_texts:
+            return _rename(base_texts[src], base_id, h), f"base:{base_id}"
+        return None, None
+
+    for key in keys:
+        comp = COMPONENTS[key]
+        if comp.kind is not ComponentKind.TEXT:
+            origin = "resource" if comp.kind is ComponentKind.RESOURCE else "guide"
+            files += [PlannedFile(p, key, origin) for p in comp.output_paths(h)]
+            continue
+        path = comp.output_paths(h)
+        if key in ("info", "art", "upgrades"):
+            text, origin = from_base(key, _BASE_PATHS[key])
+            if text is None:
+                text = {"info": _skeleton_info, "art": _skeleton_art, "upgrades": _skeleton_upgrades}[key](h)
+                origin = "skeleton"
+            files.append(PlannedFile(path[0], key, origin, text))
+        elif key == "mode_upgrades":
+            for m, p in zip(GAME_MODES, path):
+                src = f"modes/{m}/upgrades/heroes/{base_id}.upgrades.json" if base_id else None
+                if src and src in base_texts:
+                    files.append(PlannedFile(p, key, f"base:{base_id}", _rename(base_texts[src], base_id, h)))
+                else:
+                    scale = {"radiant": 0.5, "bloodmoon": 1.0, "new_game_plus": 1.5}[m]
+                    files.append(PlannedFile(p, key, "skeleton", _skeleton_upgrades(h, scale)))
+        elif key == "camping":
+            src = "raid/camping/default.camping_skills.json"
+            text, origin = None, "skeleton"
+            if base_id and src in base_texts:
+                text, count = _derive_camping(base_texts[src], base_id, h)
+                origin = f"base:{base_id}"
+                if not count:
+                    text, origin = None, "skeleton"
+            files.append(PlannedFile(path[0], key, origin, text or _skeleton_camping(h)))
+        elif key == "loc":
+            files.append(PlannedFile(path[0], key, "skeleton", _skeleton_loc(h, name)))
+        elif key == "effects":
+            files.append(PlannedFile(path[0], key, "skeleton", _skeleton_effects(h)))
+        else:
+            files.append(PlannedFile(path[0], key, "skeleton", _skeleton_json(h, key)))
+    if any(f.origin == "skeleton" and f.component in ("info", "art", "upgrades", "mode_upgrades") for f in files):
+        findings.append(Finding("info", "skeleton_unverified",
+                                "기본 틀(info·art·업그레이드)은 관측된 필드로 만든 형식 후보이며 게임 실행으로 확인하지 않았다. 죽음의 문턱(deaths_door)·id_index·태그는 넣지 않았다. "
+                                "기준 영웅을 고르면 원본 구조를 복사해 id만 바꾼다."))
+    draft = HeroPlan(h, title, keys, tuple(files), tuple(findings))
+    files.append(PlannedFile(CHECKLIST_NAME, "checklist", "skeleton", render_checklist(draft)))
+    return HeroPlan(h, title, keys, tuple(files), tuple(findings))
+
+
+def render_checklist(hero_plan):
+    h = hero_plan.hero_id
+    out = [f"# 영웅 제작 체크리스트: {h}", "",
+           "이 파일은 게임이 읽지 않는 안내문이다. 배포 전에 지워도 된다.", "",
+           "| 구성 요소 | 필수 후보 | 영웅 모드 비율 | 이 묶음 | 파일 |", "|---|---|---|---|---|"]
+    by_comp = {}
+    for f in hero_plan.files:
+        by_comp.setdefault(f.component, []).append(f)
+    for comp in CATALOG:
+        rows = by_comp.get(comp.key, [])
+        if not rows:
+            state = "뺌"
+        elif comp.kind is ComponentKind.TEXT:
+            state = "시작 파일 생성(" + ", ".join(sorted({r.origin for r in rows})) + ")"
+        elif comp.kind is ComponentKind.RESOURCE:
+            state = "직접 준비(경로만)"
+        else:
+            state = "필요할 때 작성(안내만)"
+        paths = "<br>".join(r.path for r in rows) or "-"
+        out.append(f"| {comp.name} | {'예' if comp.required else ''} | {int(comp.coverage * 100)}% | {state} | {paths} |")
+    out += ["", "## 항목 설명", ""]
+    for comp in CATALOG:
+        out.append(f"- **{comp.name}** ({comp.rule}): {comp.purpose}" + (f" 주의: {comp.caution}" if comp.caution else ""))
+    out += ["", "## 출력 규칙", "",
+            "- 새 항목은 새 ID 폴더(heroes/<id>/)나 접미사 추가형 파일(<id>.<접미사>)로만 만든다.",
+            "- 원본 공용 목록 파일(" + ", ".join(SHARED_OVERWRITE_PATHS) + ")은 만들지 않는다. 꼭 바꿔야 하면 병합 패치를 쓴다.",
+            "- 원본과 바이트가 같은 사본은 출력에서 뺀다."]
+    if hero_plan.findings:
+        out += ["", "## 알림", ""] + [f"- [{f.level}] {f.message}" for f in hero_plan.findings]
+    return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------- check
+
+def _darkest_ids(text, header):
+    nodes, errors = parse_darkest(text)
+    ids = set()
+    for node in nodes:
+        if node.name == header:
+            for fld in node.fields:
+                if fld.name == "id" and fld.values:
+                    ids.add(fld.values[0].value)
+    return ids, errors
+
+
+def check(hero_id, files, *, original_hashes=None, extra_known_ids=()):
+    """Check a hero mod folder.
+
+    ``files`` maps mod-relative paths (``/`` separated) to text content, or ``None``
+    for files whose content is not needed (art, sound). ``original_hashes`` maps
+    original-game relative paths to sha256 hex of the original bytes.
+    """
+    findings = list(check_hero_id(hero_id, extra_known=extra_known_ids))
+    if any(f.level == "error" and f.code == "invalid_id" for f in findings):
+        return {"hero_id": hero_id, "components": [], "findings": [f.as_dict() for f in findings], "exclude": []}
+    norm = {p.replace("\\", "/").lstrip("/"): v for p, v in files.items()}
+    lower = {p.lower(): p for p in norm}
+    rows = []
+    for comp in CATALOG:
+        rx = comp.detector(hero_id)
+        hits = sorted(p for p in norm if rx.search(p))
+        rows.append({"key": comp.key, "name": comp.name, "required": comp.required,
+                     "coverage": comp.coverage, "present": bool(hits), "files": hits})
+        if comp.required and not hits:
+            findings.append(Finding("warning", "missing_required",
+                                    f"필수 후보 '{comp.name}'이 없다(영웅 모드 {int(comp.coverage * 100)}%가 넣음).",
+                                    comp.output_paths(hero_id)[0]))
+    present = {r["key"] for r in rows if r["present"]}
+    if "upgrades" in present and "mode_upgrades" not in present:
+        findings.append(Finding("info", "mode_upgrades_missing",
+                                "게임 모드별 업그레이드(광휘·피의 달·NG+)가 없다. 공식 DLC 영웅은 모두 갖췄다."))
+    for shared in SHARED_OVERWRITE_PATHS:
+        if shared in lower:
+            findings.append(Finding("warning", "shared_overwrite",
+                                    "원본 공용 목록을 통째로 덮어쓴다. 같은 파일을 가진 모든 모드와 충돌하고 원본 새 항목이 빠질 수 있다. "
+                                    "접미사 추가형 파일로 옮기거나 병합 패치를 쓴다.", lower[shared]))
+    info_p = f"heroes/{hero_id}/{hero_id}.info.darkest"
+    art_p = f"heroes/{hero_id}/{hero_id}.art.darkest"
+    info_ids = art_ids = None
+    info_real, art_real = lower.get(info_p.lower()), lower.get(art_p.lower())
+    if info_real and isinstance(norm[info_real], str):
+        info_ids, errs = _darkest_ids(norm[info_real], "combat_skill")
+        findings += [Finding("error", "parse_error", e, info_real) for e in errs[:5]]
+    if art_real and isinstance(norm[art_real], str):
+        art_ids, errs = _darkest_ids(norm[art_real], "combat_skill")
+        findings += [Finding("error", "parse_error", e, art_real) for e in errs[:5]]
+    if info_ids is not None and art_ids is not None:
+        for sid in sorted(info_ids - art_ids):
+            findings.append(Finding("warning", "skill_without_art", f"info의 스킬 '{sid}'이 art.darkest에 없다.", art_p))
+        for sid in sorted(art_ids - info_ids):
+            findings.append(Finding("info", "art_without_skill", f"art.darkest의 스킬 '{sid}'이 info에 없다.", art_p))
+    for path, text in sorted(norm.items()):
+        if not isinstance(text, str):
+            continue
+        low = path.lower()
+        try:
+            if low.endswith(".json"):
+                data = parse_json(text)
+                if low.startswith("upgrades/heroes/") or "/upgrades/heroes/" in low:
+                    for pair in _tree_ids(data):
+                        if not pair.startswith(hero_id + "."):
+                            findings.append(Finding("warning", "foreign_tree_id",
+                                                    f"업그레이드 트리 '{pair}'가 '{hero_id}.'로 시작하지 않는다.", path))
+            elif low.endswith(".xml"):
+                parse_xml(text)
+            elif low.endswith(".darkest") and path not in (info_real, art_real):
+                _, errs = parse_darkest(text, effect_name_boundary=low.endswith(".effects.darkest"))
+                for e in errs[:5]:
+                    findings.append(Finding("error", "parse_error", e, path))
+        except (ValueError, SyntaxError) as exc:  # json errors are ValueError, XML ParseError is SyntaxError
+            findings.append(Finding("error", "parse_error", f"{type(exc).__name__}: {exc}", path))
+    exclude = []
+    for path, text in sorted(norm.items()):
+        want = (original_hashes or {}).get(path) or (original_hashes or {}).get(path.lower())
+        if want and isinstance(text, (str, bytes)):
+            raw = text.encode("utf-8") if isinstance(text, str) else text
+            if hashlib.sha256(raw).hexdigest() == want:
+                exclude.append(path)
+                findings.append(Finding("warning", "identical_copy",
+                                        "원본과 같은 사본이다. 다른 모드의 변경을 되돌릴 수 있어 출력에서 뺀다.", path))
+    return {"hero_id": hero_id, "components": rows, "findings": [f.as_dict() for f in findings], "exclude": exclude}
+
+
+def _tree_ids(data):
+    pairs = dict(data.pairs) if hasattr(data, "pairs") else {}
+    for tree in pairs.get("trees", ()) or ():
+        tp = dict(tree.pairs) if hasattr(tree, "pairs") else {}
+        if isinstance(tp.get("id"), str):
+            yield tp["id"]
+
+
+# ---------------------------------------------------------------- write
+
+class WriteRefused(ValueError):
+    def __init__(self, reason, detail=""):
+        super().__init__(reason if not detail else f"{reason}: {detail}")
+        self.reason = reason
+
+
+def _inside(child, parent):
+    try:
+        child.relative_to(parent)
+        return True
+    except ValueError:
+        return False
+
+
+def write(hero_plan, destination, *, protected_roots=(), original_hashes=None):
+    """Write ``hero_plan`` text files under ``destination/<hero_id>_mod`` style folder.
+
+    ``destination`` must be a new or empty directory outside every protected root
+    (game install, mod folders, Workshop, save). Resource paths are not created.
+    Returns the written and skipped relative paths.
+    """
+    if not hero_plan.ok:
+        raise WriteRefused("plan_has_errors")
+    dest = Path(destination).resolve()
+    for root in protected_roots:
+        r = Path(root).resolve()
+        if _inside(dest, r) or _inside(r, dest):
+            raise WriteRefused("protected_overlap", str(r))
+    if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
+        raise WriteRefused("destination_not_empty", str(dest))
+    planned = []
+    for f in hero_plan.files:
+        if f.content is None:
+            continue
+        rel = Path(f.path)
+        if rel.is_absolute() or ".." in rel.parts:
+            raise WriteRefused("unsafe_path", f.path)
+        planned.append(f)
+    written, skipped = [], []
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in planned:
+        raw = f.content.encode("utf-8")
+        want = (original_hashes or {}).get(f.path)
+        if want and hashlib.sha256(raw).hexdigest() == want:
+            skipped.append(f.path)
+            continue
+        target = (dest / f.path).resolve()
+        if not _inside(target, dest):
+            raise WriteRefused("unsafe_path", f.path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with open(target, "xb") as fh:  # never overwrite
+            fh.write(raw)
+        written.append(f.path)
+    return {"destination": str(dest), "written": written, "skipped_identical": skipped,
+            "resources_to_supply": [f.path for f in hero_plan.files if f.origin == "resource"]}
+
+
+# ---------------------------------------------------------------- commands
+
+def catalog():
+    return {"components": [{"key": c.key, "name": c.name, "group": c.group.value, "kind": c.kind.value,
+                            "required": c.required, "coverage": c.coverage, "purpose": c.purpose,
+                            "outputs": list(c.outputs), "rule": c.rule, "caution": c.caution} for c in CATALOG],
+            "default": list(DEFAULT_KEYS), "base_heroes": sorted(BASE_HERO_IDS),
+            "source": "modding techniques 2026-12-21, 83 new heroes in 161 mods"}
+
+
+# Command names for the shared address/command layer. Read-only commands may be
+# exposed to API/MCP directly; ``write`` needs explicit user approval in the app.
+COMMANDS = {
+    "mod.hero_template.catalog": {"handler": catalog, "access": "read"},
+    "mod.hero_template.plan": {"handler": lambda **kw: plan(**kw).as_dict(), "access": "read"},
+    "mod.hero_template.check": {"handler": check, "access": "read"},
+    "mod.hero_template.write": {"handler": write, "access": "approved_write"},
+}
+ADDRESS = "dd1://tools.mod_builder?kind=hero"

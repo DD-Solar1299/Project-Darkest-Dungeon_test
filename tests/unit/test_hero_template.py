@@ -1,0 +1,161 @@
+"""V2 hero template: catalog, plan, check, guarded write (synthetic data only)."""
+import hashlib
+import json
+
+import pytest
+
+from dd_viewer.backend.parser.formats import parse_darkest, parse_json, parse_xml
+from dd_viewer.backend.services.modding import hero_template as ht
+from dd_viewer.shared.models.hero_template import CATALOG, REQUIRED_KEYS
+
+
+def _codes(findings):
+    return {f["code"] if isinstance(f, dict) else f.code for f in findings}
+
+
+def test_catalog_matches_survey_table():
+    assert len(CATALOG) == 17
+    assert set(REQUIRED_KEYS) == {"info", "art", "anim", "icons", "upgrades", "camping", "loc"}
+    cat = ht.catalog()
+    assert {c["key"] for c in cat["components"]} == {c.key for c in CATALOG}
+    json.dumps(cat, ensure_ascii=False)  # JSON-able for IPC/MCP
+
+
+@pytest.mark.parametrize("hero_id,code", [("Crusader", "invalid_id"), ("crusader", "base_id"),
+                                          ("falconer", "known_mod_id"), ("x", "invalid_id")])
+def test_hero_id_rules(hero_id, code):
+    assert code in _codes(ht.check_hero_id(hero_id))
+
+
+def test_skeleton_plan_files_parse_and_follow_output_rule():
+    p = ht.plan("tinker", mod_title="Tinker", display_name="Tinker")
+    assert p.ok
+    paths = {f.path for f in p.files}
+    assert "heroes/tinker/tinker.info.darkest" in paths
+    assert "raid/camping/tinker.camping_skills.json" in paths
+    assert "localization/tinker.string_table.xml" in paths
+    assert not paths & set(ht.SHARED_OVERWRITE_PATHS)
+    for f in p.files:
+        if f.content is None:
+            assert f.origin in ("resource", "guide")
+            continue
+        if f.path.endswith(".darkest"):
+            nodes, errors = parse_darkest(f.content, effect_name_boundary=f.path.endswith(".effects.darkest"))
+            assert nodes and not errors, f.path
+        elif f.path.endswith(".json"):
+            parse_json(f.content)
+        elif f.path.endswith(".xml"):
+            parse_xml(f.content)
+    assert "skeleton_unverified" in _codes(p.findings)
+    # Every new data file is in a new id folder or carries the hero id as suffix-file name.
+    for f in p.files:
+        if f.content is not None and f.path not in ("project.xml", ht.CHECKLIST_NAME):
+            assert "tinker" in f.path
+
+
+def test_generated_bundle_passes_its_own_check():
+    p = ht.plan("tinker", components=[c.key for c in CATALOG])
+    files = {f.path: f.content for f in p.files if f.content is not None}
+    report = ht.check("tinker", files)
+    missing = {r["key"] for r in report["components"] if not r["present"]}
+    # Only art/sound resources remain for the author to supply.
+    assert missing == {"anim", "skins", "icons", "fx", "audio", "town"}
+    codes = _codes(report["findings"])
+    assert "parse_error" not in codes and "skill_without_art" not in codes and "foreign_tree_id" not in codes
+    assert "mode_upgrades_missing" not in codes
+
+
+def test_required_skipped_warning():
+    p = ht.plan("tinker", components=["info"])
+    assert p.ok and "required_skipped" in _codes(p.findings)
+    assert "unknown_component" in _codes(ht.plan("tinker", components=["nope"]).findings)
+
+
+BASE_INFO = ('weapon: .name "crusader_weapon_0" .atk 0% .dmg 6 12 .crit 3% .spd 1\n'
+             'combat_skill: .id "smite" .level 0 .type "melee" .atk 85% .dmg 0% .crit 0% .launch 21 .target 12\n')
+BASE_ART = 'combat_skill: .id "smite" .anim "attack_sword" .icon "one"\n'
+BASE_UP = json.dumps({"trees": [{"id": "crusader.smite", "requirements": []}, {"id": "crusader.weapon", "requirements": []}]})
+BASE_CAMP = json.dumps({"skills": [{"id": "zealous_speech", "hero_classes": ["crusader"]},
+                                   {"id": "encourage", "hero_classes": ["crusader", "vestal"]},
+                                   {"id": "first_aid", "hero_classes": []}]})
+
+
+def test_plan_from_base_hero_renames_ids_only():
+    texts = {"heroes/crusader/crusader.info.darkest": BASE_INFO,
+             "heroes/crusader/crusader.art.darkest": BASE_ART,
+             "upgrades/heroes/crusader.upgrades.json": BASE_UP,
+             "raid/camping/default.camping_skills.json": BASE_CAMP}
+    p = ht.plan("fcrusader_x", base_id="crusader", base_texts=texts)
+    by = {f.path: f for f in p.files}
+    info = by["heroes/fcrusader_x/fcrusader_x.info.darkest"]
+    assert info.origin == "base:crusader" and '"fcrusader_x_weapon_0"' in info.content and '"smite"' in info.content
+    up = json.loads(by["upgrades/heroes/fcrusader_x.upgrades.json"].content)
+    assert [t["id"] for t in up["trees"]] == ["fcrusader_x.smite", "fcrusader_x.weapon"]
+    camp = json.loads(by["raid/camping/fcrusader_x.camping_skills.json"].content)
+    assert [s["id"] for s in camp["skills"]] == ["fcrusader_x_zealous_speech"]
+    assert camp["skills"][0]["hero_classes"] == ["fcrusader_x"]
+    report = ht.check("fcrusader_x", {k: v.content for k, v in by.items()})
+    assert "foreign_tree_id" not in _codes(report["findings"])
+
+
+def test_rename_respects_identifier_boundaries():
+    assert ht._rename("fcrusader crusader_a crusader.x crusaders", "crusader", "zz") == "fcrusader zz_a zz.x crusaders"
+
+
+def test_base_errors_and_fallback():
+    assert "unknown_base" in _codes(ht.plan("tinker", base_id="falconer").findings)
+    p = ht.plan("tinker", base_id="crusader", base_texts={})
+    assert p.ok and "base_incomplete" in _codes(p.findings)
+    assert ht.base_hero_paths("vestal")[0] == "heroes/vestal/vestal.info.darkest"
+
+
+def test_check_flags_risky_mod_layout():
+    files = {
+        "heroes/hawk/hawk.info.darkest": 'combat_skill: .id "peck" .level 0\ncombat_skill: .id "dive" .level 0\n',
+        "heroes/hawk/hawk.art.darkest": 'combat_skill: .id "peck" .anim "a"\n',
+        "upgrades/heroes/hawk.upgrades.json": json.dumps({"trees": [{"id": "crusader.peck"}]}),
+        "shared/trait/trait_library.json": "{}",
+        "Shared/Buffs/hawk.buffs.json": "{not json",
+        "heroes/crusader/crusader.art.darkest": "x: .a 1\n",
+    }
+    original = {"heroes/crusader/crusader.art.darkest": hashlib.sha256(b"x: .a 1\n").hexdigest()}
+    report = ht.check("hawk", files, original_hashes=original)
+    codes = _codes(report["findings"])
+    assert {"shared_overwrite", "skill_without_art", "foreign_tree_id", "parse_error",
+            "identical_copy", "missing_required", "mode_upgrades_missing"} <= codes
+    assert report["exclude"] == ["heroes/crusader/crusader.art.darkest"]
+    json.dumps(report, ensure_ascii=False)
+
+
+def test_write_is_guarded(tmp_path):
+    p = ht.plan("tinker")
+    game = tmp_path / "game"
+    (game / "mods").mkdir(parents=True)
+    with pytest.raises(ht.WriteRefused) as e:
+        ht.write(p, game / "mods" / "tinker", protected_roots=[game])
+    assert e.value.reason == "protected_overlap"
+    busy = tmp_path / "busy"
+    busy.mkdir()
+    (busy / "keep.txt").write_text("x")
+    with pytest.raises(ht.WriteRefused) as e:
+        ht.write(p, busy)
+    assert e.value.reason == "destination_not_empty"
+    with pytest.raises(ht.WriteRefused):
+        ht.write(ht.plan("crusader"), tmp_path / "bad")
+    out = tmp_path / "workspace" / "tinker"
+    eff = next(f for f in p.files if f.path.endswith(".effects.darkest"))
+    result = ht.write(p, out, protected_roots=[game],
+                      original_hashes={eff.path: hashlib.sha256(eff.content.encode()).hexdigest()})
+    assert eff.path in result["skipped_identical"] and not (out / eff.path).exists()
+    assert (out / "heroes/tinker/tinker.info.darkest").is_file()
+    assert (out / ht.CHECKLIST_NAME).read_text(encoding="utf-8").startswith("# 영웅 제작 체크리스트")
+    assert "heroes/tinker/anim/tinker.sprite.combat.skel" in result["resources_to_supply"]
+    assert not (out / "heroes/tinker/anim").exists()
+
+
+def test_commands_are_registered_once():
+    assert set(ht.COMMANDS) == {"mod.hero_template.catalog", "mod.hero_template.plan",
+                                "mod.hero_template.check", "mod.hero_template.write"}
+    assert ht.COMMANDS["mod.hero_template.write"]["access"] == "approved_write"
+    out = ht.COMMANDS["mod.hero_template.plan"]["handler"](hero_id="tinker")
+    assert out["ok"] and json.dumps(out, ensure_ascii=False)
