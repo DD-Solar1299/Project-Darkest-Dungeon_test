@@ -32,6 +32,7 @@ from dd_viewer.shared.models.hero_template import (
 )
 
 CHECKLIST_NAME = "HERO_TEMPLATE_CHECKLIST.md"
+CHECK_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,63}")
 
 
 @dataclass(frozen=True, slots=True)
@@ -254,12 +255,25 @@ def _rename(text, base_id, hero_id):
 
 
 def _derive_camping(text, base_id, hero_id):
+    """Copy the base hero's camping skills for the new hero.
+
+    Skills only the base hero uses get a new '<hero>_' id. Shared skills keep their id
+    with ``hero_classes: [hero]`` - the official Fire's Edge (duelist) pattern for giving
+    a new class the shared skills without replacing default.camping_skills.json.
+    """
     data = json.loads(text)
-    own = [s for s in data.get("skills", []) if s.get("hero_classes") == [base_id]]
-    for s in own:
+    out = []
+    for s in data.get("skills", []):
+        classes = s.get("hero_classes") or []
+        if base_id not in classes:
+            continue
+        s = dict(s)
+        if classes == [base_id]:
+            s["id"] = f"{hero_id}_{s['id']}"
         s["hero_classes"] = [hero_id]
-        s["id"] = f"{hero_id}_{s['id']}"
-    return json.dumps({"skills": own}, ensure_ascii=False, indent=2) + "\n", len(own)
+        out.append(s)
+    config = data.get("configuration", {"class_specific_number_of_classes_threshold": 4})
+    return json.dumps({"configuration": config, "skills": out}, ensure_ascii=False, indent=2) + "\n", len(out)
 
 
 # ---------------------------------------------------------------- plan
@@ -377,8 +391,37 @@ def render_checklist(hero_plan):
 
 # ---------------------------------------------------------------- check
 
+def _join_continuations(text):
+    """Join lines that start with '.field' onto the previous record.
+
+    Hero mods split long records over several lines (e.g. a deaths_door line followed by
+    a '.enter_effects ...' line) and still load in game; the strict viewer parser treats
+    them as separate unsupported lines. Comment lines in between are dropped.
+    """
+    out = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(".") and out:
+            out[-1] = out[-1].rstrip() + " " + stripped
+        elif stripped.startswith("//") and out:
+            continue
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
+def _syntax_findings(errors, path):
+    found = []
+    for e in errors[:5]:
+        code = "attached_field" if ("ambiguous attached" in e or "unsupported field/token" in e) else "syntax_warning"
+        msg = ("띄어쓰기가 빠져 값과 필드가 붙어 있다(예: \"...\".field). 게임은 읽을 수도 있지만 오타 후보다: " + e
+               if code == "attached_field" else "엄격한 문법 검사에서 읽지 못한 줄: " + e)
+        found.append(Finding("warning", code, msg, path))
+    return found
+
+
 def _darkest_ids(text, header):
-    nodes, errors = parse_darkest(text)
+    nodes, errors = parse_darkest(_join_continuations(text))
     ids = set()
     for node in nodes:
         if node.name == header:
@@ -396,15 +439,24 @@ def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, ex
     original-game relative paths to sha256 hex of the original bytes.
     """
     # In a check the mod's own id is expected to be "known"; keep it as a reminder only.
-    findings = [Finding("info", f.code, f.message) if f.code == "known_mod_id" else f
-                for f in check_hero_id(hero_id, extra_known=extra_known_ids)]
+    # Existing mods use mixed-case ids (e.g. "Scourge"); the game reads them, so only
+    # the plan step enforces the lowercase rule.
+    findings = []
+    if isinstance(hero_id, str) and CHECK_ID.fullmatch(hero_id):
+        for f in check_hero_id(hero_id.lower(), extra_known=extra_known_ids):
+            findings.append(Finding("info", f.code, f.message) if f.code in ("known_mod_id", "invalid_id") else f)
+        if hero_id != hero_id.lower():
+            findings.append(Finding("info", "mixed_case_id", f"영웅 id '{hero_id}'에 대문자가 있다. 새로 만들 때는 소문자 id를 권장한다."))
+    else:
+        findings.append(Finding("error", "invalid_id", "영웅 id 형식이 아니다."))
     if any(f.level == "error" and f.code == "invalid_id" for f in findings):
         return {"hero_id": hero_id, "components": [], "findings": [f.as_dict() for f in findings], "exclude": []}
     norm = {p.replace("\\", "/").lstrip("/"): v for p, v in files.items()}
+    hid = hero_id.lower()
     lower = {p.lower(): p for p in norm}
     rows = []
     for comp in CATALOG:
-        rx = comp.detector(hero_id)
+        rx = comp.detector(hid)
         hits = sorted(p for p in norm if rx.search(p))
         rows.append({"key": comp.key, "name": comp.name, "required": comp.required,
                      "coverage": comp.coverage, "present": bool(hits), "files": hits})
@@ -413,6 +465,14 @@ def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, ex
                                     f"필수 후보 '{comp.name}'이 없다(영웅 모드 {int(comp.coverage * 100)}%가 넣음).",
                                     comp.output_paths(hero_id)[0]))
     present = {r["key"] for r in rows if r["present"]}
+    if "info" in present and not present & {"art", "anim", "icons"}:
+        findings.append(Finding("info", "info_only_patch",
+                                "info만 있고 art·애니메이션·아이콘이 없다. 새 영웅이 아니라 다른 영웅 모드를 고치는 패치일 수 있다(그 모드가 먼저 있어야 함)."))
+    for path in norm:
+        low = path.lower()
+        if hid in low.rsplit("/", 1)[-1] and low.startswith("shared/trait/") and not low.endswith("trait_library.json"):
+            findings.append(Finding("warning", "unread_name",
+                                    "게임 파일 탐색 규칙(.*trait_library.json)에 맞지 않는 이름이라 읽히지 않을 수 있다.", path))
     if "upgrades" in present and "mode_upgrades" not in present:
         findings.append(Finding("info", "mode_upgrades_missing",
                                 "게임 모드별 업그레이드(광휘·피의 달·NG+)가 없다. 공식 DLC 영웅은 모두 갖췄다."))
@@ -421,16 +481,16 @@ def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, ex
             findings.append(Finding("warning", "shared_overwrite",
                                     "원본 공용 목록을 통째로 덮어쓴다. 같은 파일을 가진 모든 모드와 충돌하고 원본 새 항목이 빠질 수 있다. "
                                     "접미사 추가형 파일로 옮기거나 병합 패치를 쓴다.", lower[shared]))
-    info_p = f"heroes/{hero_id}/{hero_id}.info.darkest"
-    art_p = f"heroes/{hero_id}/{hero_id}.art.darkest"
+    info_p = f"heroes/{hid}/{hid}.info.darkest"
+    art_p = f"heroes/{hid}/{hid}.art.darkest"
     info_ids = art_ids = None
     info_real, art_real = lower.get(info_p.lower()), lower.get(art_p.lower())
     if info_real and isinstance(norm[info_real], str):
         info_ids, errs = _darkest_ids(norm[info_real], "combat_skill")
-        findings += [Finding("error", "parse_error", e, info_real) for e in errs[:5]]
+        findings += _syntax_findings(errs, info_real)
     if art_real and isinstance(norm[art_real], str):
         art_ids, errs = _darkest_ids(norm[art_real], "combat_skill")
-        findings += [Finding("error", "parse_error", e, art_real) for e in errs[:5]]
+        findings += _syntax_findings(errs, art_real)
     if info_ids is not None and art_ids is not None:
         for sid in sorted(info_ids - art_ids):
             findings.append(Finding("warning", "skill_without_art", f"info의 스킬 '{sid}'이 art.darkest에 없다.", art_p))
@@ -440,22 +500,26 @@ def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, ex
         if not isinstance(text, str):
             continue
         low = path.lower()
+        # Only this hero's files: its id folder or files named after it.
+        if not (low.startswith(f"heroes/{hid}/") or hid in low.rsplit("/", 1)[-1]):
+            continue
         try:
             if low.endswith(".json"):
                 data = parse_json(text)
                 if low.startswith("upgrades/heroes/") or "/upgrades/heroes/" in low:
                     for pair in _tree_ids(data):
-                        if not pair.startswith(hero_id + "."):
+                        if not pair.lower().startswith(hid + "."):
                             findings.append(Finding("warning", "foreign_tree_id",
                                                     f"업그레이드 트리 '{pair}'가 '{hero_id}.'로 시작하지 않는다.", path))
             elif low.endswith(".xml"):
                 parse_xml(text)
             elif low.endswith(".darkest") and path not in (info_real, art_real):
-                _, errs = parse_darkest(text, effect_name_boundary=low.endswith(".effects.darkest"))
-                for e in errs[:5]:
-                    findings.append(Finding("error", "parse_error", e, path))
-        except (ValueError, SyntaxError) as exc:  # json errors are ValueError, XML ParseError is SyntaxError
-            findings.append(Finding("error", "parse_error", f"{type(exc).__name__}: {exc}", path))
+                _, errs = parse_darkest(_join_continuations(text), effect_name_boundary=low.endswith(".effects.darkest"))
+                findings += _syntax_findings(errs, path)
+        except SyntaxError as exc:  # XML ParseError
+            findings.append(Finding("warning", "xml_syntax", f"XML 문법 오류(번역 빌드가 실패할 수 있음): {exc}", path))
+        except ValueError as exc:  # JSON
+            findings.append(Finding("error", "parse_error", f"JSON을 읽지 못함(게임이 이 파일을 못 읽을 수 있음): {exc}", path))
     for path, text in sorted(norm.items()):
         if isinstance(text, str) and path.lower().startswith("raid/camping/") and path.lower().endswith(".camping_skills.json") \
                 and not path.lower().endswith("default.camping_skills.json"):
@@ -469,11 +533,11 @@ def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, ex
                 if not isinstance(sid, str):
                     continue
                 if sid in known:
-                    findings.append(Finding("warning", "camping_id_redefined",
-                                            f"캠핑 스킬 '{sid}'는 원본 스킬 id다. 다시 정의하면 원래 쓰던 직업에서 빠질 수 있다.", path))
-                elif not known and not sid.startswith(hero_id):
+                    findings.append(Finding("info", "camping_shared_skill",
+                                            f"공용 캠핑 스킬 '{sid}'를 이 영웅에게도 준다(공식 Fire's Edge duelist와 같은 방식).", path))
+                elif not known and not sid.lower().startswith(hid):
                     findings.append(Finding("info", "camping_id_unprefixed",
-                                            f"캠핑 스킬 '{sid}'가 영웅 id로 시작하지 않는다. 원본 스킬 id 재정의인지 확인한다.", path))
+                                            f"캠핑 스킬 '{sid}'가 영웅 id로 시작하지 않는다. 공용 스킬을 주는 것인지, 다른 모드와 겹칠 새 id인지 확인한다.", path))
     exclude = []
     for path, text in sorted(norm.items()):
         want = (original_hashes or {}).get(path) or (original_hashes or {}).get(path.lower())

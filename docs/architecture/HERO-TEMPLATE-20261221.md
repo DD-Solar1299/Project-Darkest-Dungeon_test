@@ -13,7 +13,7 @@
 | `src/dd_viewer/shared/models/hero_template.py` | 구성 요소 17종 목록(필수 후보 7종, 비율, 설명, 출력 경로, 감지 규칙), 원본·DLC 영웅 id 20개, 모드 영웅 id 68개 |
 | `src/dd_viewer/backend/services/modding/hero_template.py` | `plan`(파일 묶음 만들기) · `check`(기존 영웅 모드 검사) · `write`(빈 새 폴더에만 쓰기) · `COMMANDS` |
 | `scripts/hero_template.py` | 같은 명령의 명령줄 실행기 |
-| `tests/unit/test_hero_template.py` | 합성 데이터 시험 16개 |
+| `tests/unit/test_hero_template.py` | 합성 데이터 시험 18개 |
 
 ## 명령 (공통 주소/명령 계층에 그대로 등록할 이름)
 | 명령 | 접근 | 내용 |
@@ -47,3 +47,6 @@
 - 구현 완료: 목록·plan·check·write·명령줄. 합성 시험 통과.
 - 실데이터: fantasi 1종 check 완료(위 절). 미검증: 기본 틀의 게임 실행, 여러 영웅 모드 일괄 check.
 - 다음: 모드 생성 화면(마법사) 연결, 공통 명령 계층 등록, .loc2 빌드를 번역 기능과 연결.
+
+## 일괄 검사
+신규 영웅 74명 결과와 규칙 보정: `HERO-TEMPLATE-BATCH-20261221.md`.

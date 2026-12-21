@@ -92,8 +92,9 @@ def test_plan_from_base_hero_renames_ids_only():
     up = json.loads(by["upgrades/heroes/fcrusader_x.upgrades.json"].content)
     assert [t["id"] for t in up["trees"]] == ["fcrusader_x.smite", "fcrusader_x.weapon"]
     camp = json.loads(by["raid/camping/fcrusader_x.camping_skills.json"].content)
-    assert [s["id"] for s in camp["skills"]] == ["fcrusader_x_zealous_speech"]
-    assert camp["skills"][0]["hero_classes"] == ["fcrusader_x"]
+    # own skill renamed, shared skill kept with the new class (Fire's Edge pattern), unrelated skill dropped
+    assert [s["id"] for s in camp["skills"]] == ["fcrusader_x_zealous_speech", "encourage"]
+    assert all(s["hero_classes"] == ["fcrusader_x"] for s in camp["skills"])
     report = ht.check("fcrusader_x", {k: v.content for k, v in by.items()})
     assert "foreign_tree_id" not in _codes(report["findings"])
 
@@ -167,8 +168,8 @@ def test_camping_skill_id_reuse():
     codes = [f["code"] for f in ht.check("hawk", files)["findings"]]
     assert codes.count("camping_id_unprefixed") == 1
     report = ht.check("hawk", files, original_camping_ids=["encourage", "first_aid"])
-    hits = [f for f in report["findings"] if f["code"] == "camping_id_redefined"]
-    assert len(hits) == 1 and "encourage" in hits[0]["message"]
+    hits = [f for f in report["findings"] if f["code"] == "camping_shared_skill"]
+    assert len(hits) == 1 and "encourage" in hits[0]["message"] and hits[0]["level"] == "info"
 
 
 def test_skeleton_follows_observed_hero_mod_shape():
@@ -182,3 +183,22 @@ def test_skeleton_follows_observed_hero_mod_shape():
     assert 'weapon: .name "tinker_weapon_0" .icon "eqp_weapon_0.png"' in by["heroes/tinker/tinker.art.darkest"]
     assert "configuration" in json.loads(by["raid/camping/tinker.camping_skills.json"])
     assert any(f.path == "heroes/tinker/tinker_A/anim/tinker.sprite.sk1.png" for f in p.files)
+
+
+def test_check_tolerates_continuation_lines_and_mixed_case_ids():
+    info = 'combat_skill: .id "a" .level 0\ndeaths_door: .buffs x\n//note\n.enter_effects "e1"\n'
+    art = 'combat_skill: .id "a" .anim "sk1"\n'
+    report = ht.check("Hawk", {"heroes/Hawk/Hawk.info.darkest": info, "heroes/Hawk/Hawk.art.darkest": art,
+                               "upgrades/heroes/Hawk.upgrades.json": json.dumps({"trees": [{"id": "Hawk.a"}]}),
+                               "heroes/Hawk/x.info.darkest": 'combat_skill: .effect "e".other "f"\n'})
+    codes = _codes(report["findings"])
+    assert "mixed_case_id" in codes and "foreign_tree_id" not in codes
+    assert "syntax_warning" not in codes and "attached_field" in codes
+    assert report["components"][0]["present"]
+
+
+def test_patch_only_and_unread_trait_name():
+    report = ht.check("hawk", {"heroes/hawk/hawk.info.darkest": 'combat_skill: .id "a"\n',
+                               "shared/trait/hawk.trait_library.override.json": '{"traits": []}'})
+    codes = _codes(report["findings"])
+    assert {"info_only_patch", "unread_name"} <= codes

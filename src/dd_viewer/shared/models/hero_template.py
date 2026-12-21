@@ -144,7 +144,7 @@ CATALOG = (
         "camping", "캠핑 스킬", Group.PROGRESSION, C, True, 0.95,
         "이 영웅만 쓰는 캠핑 스킬(보통 4개)과 비용·효과. hero_classes에 새 영웅 id를 넣고, 스킬 id는 영웅 id로 시작하게 한다.",
         ("raid/camping/{h}.camping_skills.json",), r"raid/camping/[^/]*\.camping_skills\.json$",
-        "접미사 추가형", "원본 공용 스킬 id(encourage 등)를 이 파일에 다시 쓰면 ID 재정의가 되어 원래 쓰던 직업에서 사라질 수 있다. 공용 캠핑 스킬에 새 영웅을 넣으려면 default.camping_skills.json 덮어쓰기가 필요해 다른 모드와 충돌한다(병합 패치 대상)."),
+        "접미사 추가형", "공용 캠핑 스킬(encourage·first_aid·pep_talk 등)을 새 영웅도 쓰게 하려면 같은 id를 hero_classes: [새 id]로 이 파일에 다시 적는다. 공식 DLC Fire's Edge(duelist)와 영웅 모드 51명이 쓰는 방식이다(엔진이 직업 목록을 합치는 것으로 추정). default.camping_skills.json 덮어쓰기는 하지 않는다."),
     HeroComponent(
         "loc", "현지화 (이름·스킬 설명)", Group.TEXT, C, True, 0.95,
         "영웅 이름, 스킬·캠핑 스킬 이름과 설명, 무기·방어구 이름. string_table.xml을 쓰고 번역 기능으로 언어별 <id>_<언어>.loc2를 만든다.",
