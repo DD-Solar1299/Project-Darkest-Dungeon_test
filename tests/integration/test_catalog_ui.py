@@ -122,7 +122,9 @@ def test_catalog_panel_list_detail_links_and_history(tmp_path):
         assert panel.query.text()=="corpse" and panel.list.count()==1
         assert w.open_address("dd1://hamlet.list?id=blacksmith").supported
         settle()
-        assert w.state.active_route=="hamlet.list" and panel.detail.name=="Blacksmith"
+        # The hamlet screen module owns this route and keeps accepting the catalog address.
+        town=w.module_panels["hamlet"]
+        assert w.state.active_route=="hamlet.list" and town.detail.item.name=="Blacksmith" and panel.isHidden()
         assert not w.open_address("dd1://hamlet.list?hero=x").supported
         assert w.open_route("codex.trinket").supported
         settle()
