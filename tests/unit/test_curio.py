@@ -289,3 +289,11 @@ def test_written_names_come_with_the_compiled_files_the_game_reads(data, tmp_pat
         assert path in made["result"]["written"]
         found = read_loc2((tmp_path / "named" / path).read_bytes())[key_hash("str_curio_title_old_chest")]
         assert [s.raw for s in found] == [encode_text(text)]
+
+
+@pytest.mark.parametrize("text", ["a\x01b", "a\ud800b"])
+def test_a_name_the_game_files_cannot_hold_stops_before_writing(data, tmp_path, text):
+    source = data("curio.source", id="old_chest").data
+    made = cm.create().write(source, {**cm.edit_from(source), "names": {"english": text}}, tmp_path / "bad")
+    assert made["refused"] == "plan_has_errors" and "loc2_failed" in {code for _, code, _ in made["plan"].findings}
+    assert not (tmp_path / "bad").exists()
