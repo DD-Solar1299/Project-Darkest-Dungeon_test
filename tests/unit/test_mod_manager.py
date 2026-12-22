@@ -1,5 +1,7 @@
 """Mod manager checks, plan and imports (REQ-MOD-001 MOD-001~005, SDD-V2-MM-001). Synthetic mods only."""
 import json
+from dataclasses import replace
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
@@ -331,6 +333,54 @@ def test_steam_and_non_steam_saves_find_the_same_mods(tmp_path):
         put(tmp_path / folder, "persist.game.json", j({"base_root": {"applied_ugcs_1_0": {"0": first, "1": row("Same"), "2": row("Same")}}}))
         order = ModPlanService().read_save(tmp_path / folder, mods).data
         assert order == SaveModOrder((farm.source_id, twin.source_id, other.source_id), ())
+
+
+def test_order_export_writes_what_the_game_and_the_mod_manager_read(tmp_path):
+    patch = info("patch", title="Merge Patch", game_name=" Merge Patch ")
+    steam = info("1419429961", SourceType.STEAM_MOD, title="Courtyard Plus")
+    off, twin = info("off", title="Off", game_name="Off"), info("copy", title="Merge Patch", game_name=" Merge Patch ")
+    gone, odd = ModInfo(uuid4(), SourceType.LOCAL_MOD, "gone"), info("untitled")
+    mods = tuple(replace(m, ready=m is not gone) for m in (patch, steam, off, twin, gone, odd))
+    service = ModPlanService()
+    service.set_enabled(mods, (off.source_id,), False)
+    source, out = tmp_path / "mods", tmp_path / "out"
+    source.mkdir(); out.mkdir()
+    export = lambda folder, **k: service.export_order(mods, str(folder), name="My: order", roots=(str(source),),
+        guide=lambda e: "\n".join(r.label for r in e.rows), **k)
+    done = export(out).data
+    folder = Path(done.folder)
+    assert folder.parent == out and sorted(p.name for p in folder.iterdir()) == ["README.txt", "launch_options.json", "mod_manager_profile.json"]
+    # The title keeps its spaces: the game compares it as written in project.xml.
+    assert json.loads(Path(done.launch_file).read_bytes()) == {"version": 1, "mods": [
+        {"name": " Merge Patch ", "source": "mod_local_source"}, {"name": "1419429961", "source": "Steam"}]}
+    assert [r for _, r in done.skipped] == ["same_title", "missing", "no_title"]
+    profile = json.loads(Path(done.profile_file).read_bytes())
+    assert (profile["version"], profile["name"], profile["groups"]) == (3, "My_ order", [])
+    local, workshop = profile["mods"]
+    assert local["name"] == local["saved_local_title"] == " Merge Patch " and local["provider_id"] == local["external_id"] == ""
+    assert (workshop["provider_id"], workshop["external_id"], workshop["name"]) == ("steam", "1419429961", "Courtyard Plus")
+    assert len(local) == 7 and len(workshop) == 6 and local["mod_guid"] != workshop["mod_guid"]
+    # Reading the same list back from a Save gives the same mods.
+    rows = {str(i): {"name": m["name"], "source": m["source"]} for i, m in enumerate(json.loads(Path(done.launch_file).read_bytes())["mods"])}
+    put(tmp_path / "save", "persist.game.json", j({"base_root": {"applied_ugcs_1_0": rows}}))
+    assert service.read_save(tmp_path / "save", mods).data.matched == (patch.source_id, steam.source_id)
+
+
+def test_order_export_refuses_game_steam_mod_and_save_folders(tmp_path):
+    mod = replace(info("a", title="A", game_name="A"), ready=True)
+    service = ModPlanService(protected=(tmp_path / "program",))
+    put(tmp_path / "game/_windows", "darkest.exe", b"x")
+    put(tmp_path / "save", "persist.game.json", b"{}")
+    for name, reason in (("game/mods", "game_folder"), ("save", "save_folder"), ("steamapps/common", "steam_library"),
+                         ("mods/one", "source_or_program_folder"), ("program", "source_or_program_folder"), ("missing", "not_written")):
+        if name != "missing":
+            (tmp_path / name).mkdir(parents=True, exist_ok=True)
+        before = sorted(tmp_path.rglob("*"))
+        result = service.export_order((mod,), str(tmp_path / name), name="x", guide=lambda e: "", roots=(str(tmp_path / "mods"),))
+        assert result.errors[0].message_key == "alpha.mods.export_refused." + reason
+        assert sorted(tmp_path.rglob("*")) == before
+    service.set_enabled((mod,), (mod.source_id,), False)
+    assert service.export_order((mod,), str(tmp_path), name="x", guide=lambda e: "").errors[0].message_key.endswith("nothing_on")
 
 
 def test_game_log_lines_map_to_rules(tmp_path):

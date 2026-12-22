@@ -3,7 +3,8 @@
 Three tabs: mods and their order (this program's own plan, profiles), check results with one
 plain explanation and the next step per problem, and a comparison with a game log. Reading runs
 on the worker through MODULE_READ (mods.list, mods.check) and MOD_FOLDER; the plan service writes app data only.
-Nothing here changes the game, a mod folder or a Save.
+The order can be exported as files into a folder the user picks. Nothing here changes the game, a mod
+folder or a Save.
 """
 from pathlib import Path
 from PySide6.QtCore import Qt,QTimer,QSignalBlocker
@@ -52,6 +53,7 @@ class ModManagerPanel(QWidget):
         self.service=service if service is not None else load("dd_viewer.backend.services.modding.mod_plan:create")()
         self.mods=()
         self.base_ready=False
+        self.roots=()                   # registered folders; an export never goes there
         self.report=None
         self.report_stale=False
         self.log=None
@@ -78,7 +80,7 @@ class ModManagerPanel(QWidget):
                 ("profile_delete",self.delete_profile)):
             top.addWidget(self._button(name,slot))
         top.addStretch(1)
-        for name,slot in (("add_folder",self.add_folder),("from_save",self.from_save)):
+        for name,slot in (("add_folder",self.add_folder),("from_save",self.from_save),("export_order",self.export_order)):
             top.addWidget(self._button(name,slot))
         top.addWidget(self._button("check",self.check,role="primary"))
         root.addLayout(top)
@@ -282,7 +284,7 @@ class ModManagerPanel(QWidget):
             first=not self.loaded
             self.loaded=True
             changed={m.source_id for m in self.mods}!={m.source_id for m in data.mods}
-            self.mods,self.base_ready=data.mods,data.base_ready
+            self.mods,self.base_ready,self.roots=data.mods,data.base_ready,data.roots
             if changed and self.report is not None:
                 self.report_stale=True
             if first or changed or self.message[0] in ("alpha.mods.hint","alpha.mods.empty"):
@@ -433,6 +435,42 @@ class ModManagerPanel(QWidget):
         if confirm(self,self.ui("alpha.mods.button.from_save"),text):
             self.edited(self.service.apply_order(self.mods,order))
             self.say("alpha.mods.save_done",count=len(order.matched),missing=len(order.missing))
+        return result
+
+    def skipped_text(self,skipped):
+        lines=[f"{label}: {self.ui('alpha.mods.export_skipped.'+reason)}" for label,reason in skipped]
+        return "\n".join(lines[:12])+("\n…" if len(lines)>12 else "")
+
+    def export_guide(self,export):
+        lines=[f"{i}. {r.label}" for i,r in enumerate(export.rows,1)]
+        text=self.ui("alpha.mods.export_guide").format(profile=self.profile_name(self.service.plans().active),
+            order="\n".join(lines),launch=export.launch_file)
+        if export.skipped:
+            text+="\n\n"+self.ui("alpha.mods.export_left_out")+"\n"+"\n".join(
+                f"- {label}: {self.ui('alpha.mods.export_skipped.'+reason)}" for label,reason in export.skipped)
+        return text+"\n"
+
+    def export_order(self):
+        rows,skipped=self.service.order_rows(self.mods)
+        if not rows:
+            self.say("alpha.mods.export_refused.nothing_on")
+            return None
+        title=self.ui("alpha.mods.button.export_order")
+        text=self.ui("alpha.mods.export_ask").format(count=len(rows))
+        if skipped:
+            text+="\n\n"+self.ui("alpha.mods.export_left_out")+"\n"+self.skipped_text(skipped)
+        if not confirm(self,title,text):
+            return None
+        folder=QFileDialog.getExistingDirectory(self,title)
+        return self.export_to(folder) if folder else None
+
+    def export_to(self,folder):
+        result=self.service.export_order(self.mods,folder,name=self.profile_name(self.service.plans().active),
+            guide=self.export_guide,roots=self.roots)
+        if result.status is not ResultStatus.OK:
+            self.say(result.errors[0].message_key)
+        else:
+            self.say("alpha.mods.export_done",count=len(result.data.rows),skipped=len(result.data.skipped),folder=result.data.folder)
         return result
 
     def choose_log(self):

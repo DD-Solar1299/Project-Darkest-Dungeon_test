@@ -1,7 +1,8 @@
-"""Mod plan (MOD-003/004, profiles) plus two read-only imports: Save mod order and game log.
+"""Mod plan (MOD-003/004, profiles), two read-only imports (Save mod order, game log), order export.
 
 Plans live in app data only. A Save folder and a log file are opened once per request through
-the read-only boundary and are never written. Applying a plan to the game is not offered.
+the read-only boundary and are never written. A plan leaves the app only as files in a new folder
+(``mod_order_export``); applying it to the game is left to the game or the official mod manager.
 """
 from collections import Counter, defaultdict
 from dataclasses import replace
@@ -10,6 +11,7 @@ import re
 
 from dd_viewer.backend.save.dson import DsonError, load
 from dd_viewer.backend.save.reader import read_profile
+from dd_viewer.backend.services.modding import mod_order_export
 from dd_viewer.backend.settings.mod_plan_storage import FileModPlanStorage, SessionModPlanStorage
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
@@ -51,12 +53,13 @@ def create():
     """Plan service for the running app: app data when there is a folder, memory only otherwise."""
     from dd_viewer.modules import app_context
     root = app_context().app_root
-    return ModPlanService(FileModPlanStorage(root) if root is not None else None)
+    return ModPlanService(FileModPlanStorage(root) if root is not None else None, app_context().protected_roots)
 
 
 class ModPlanService:
-    def __init__(self, storage=None):
+    def __init__(self, storage=None, protected=()):
         self._storage = storage if storage is not None else SessionModPlanStorage()
+        self._protected = tuple(protected)
 
     @property
     def persistent(self):
@@ -177,6 +180,20 @@ class ModPlanService:
         listed = {e.source_id for e in top}
         rest = tuple(replace(e, enabled=False) for e in self.view(mods).entries if e.source_id not in listed)
         return self._put(replace(self.current, entries=top + rest))
+
+    # -- order export ------------------------------------------------------
+    def order_rows(self, mods):
+        """What an export would hold: (rows, skipped). Reads nothing and writes nothing."""
+        return mod_order_export.plan(self.view(mods).entries, mods)
+
+    def export_order(self, mods, folder, *, name, guide, roots=()):
+        """approved_write: run only after the user picked the folder. ``guide(export)`` → README text."""
+        rows, skipped = self.order_rows(mods)
+        result, reason = mod_order_export.write(folder, name, rows, skipped, guide=guide,
+            protected=(*self._protected, *roots))
+        if reason:
+            return _error(ErrorCode.INVALID_INPUT, "alpha.mods.export_refused." + reason)
+        return Result(ResultStatus.OK, result)
 
     # -- game log (read only) --------------------------------------------
     def read_log(self, path):

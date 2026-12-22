@@ -109,6 +109,8 @@ def project_fields(raw):
         found = [e.text.strip() for e in root if e.tag == tag and e.text and e.text.strip()]
         if len(found) == 1:
             out[tag] = found[0]
+            if tag == "Title":
+                out["GameName"] = next(e.text for e in root if e.tag == tag and e.text and e.text.strip())
     tags = [e for e in root if e.tag == "Tags"]
     if len(tags) == 1:
         values = [t.text.strip() for t in tags[0] if t.text and t.text.strip()]
@@ -184,7 +186,8 @@ class ModCheckService:
                 return Result(ResultStatus.CANCELLED)
             kind, folder = scope.ref.source_type, scope.root.name
             out.append(self._info(mod, kind) if mod is not None else ModInfo(scope.ref.source_id, kind, folder))
-        return Result(ResultStatus.OK, ModList(tuple(out), base is not None), verification=Verification.UNVERIFIED)
+        return Result(ResultStatus.OK, ModList(tuple(out), base is not None,
+            tuple(str(s.root) for s in (*scopes, *((base,) if base is not None else ())))), verification=Verification.UNVERIFIED)
 
     @staticmethod
     def _info(mod, source_type):
@@ -206,7 +209,8 @@ class ModCheckService:
         return ModInfo(mod.id, source_type, mod.folder, fields.get("Title"), version, fields.get("Language"),
             fields.get("Tags", ()), fields.get("PublishedFileId"), True, len(mod.files),
             sum(p.endswith(DATA) for p in mod.files),
-            tuple((k, contents[k]) for k in ("hero", "monster", "dungeon", "text", "image") if contents[k]))
+            tuple((k, contents[k]) for k in ("hero", "monster", "dungeon", "text", "image") if contents[k]),
+            fields.get("GameName"))
 
     # -- check ---------------------------------------------------------
     def check(self, scopes, *, base=None, cancelled=lambda: False):
