@@ -14,10 +14,9 @@ Rules:
 """
 from collections.abc import Mapping
 from decimal import Decimal, InvalidOperation
-import hashlib
 
-from dd_viewer.backend.io_readonly import read_scope
 from dd_viewer.backend.parser.formats import parse_json
+from dd_viewer.backend.resources.exact_file import exact_bytes
 from dd_viewer.backend.resources.hero_images import exact_png
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
@@ -326,7 +325,7 @@ class MonsterService:
                     unread = True
                     continue
                 try:
-                    raw = self._bytes(scopes[source], entry.ref, budget)
+                    raw = exact_bytes(scopes[source], entry.ref, max_bytes=budget)
                     budget -= len(raw)
                     found = _find_object(parse_json(raw.decode("utf-8-sig")), brain)
                 except (OSError, ValueError, RecursionError):
@@ -336,13 +335,6 @@ class MonsterService:
                     rows = [(k, v) for k, v in _flatten(found) if k != "id"]
                     return tuple(rows[:MAX_AI_ROWS]), "OK"
         return (), "NOT_READ" if unread or not scopes else "NOT_FOUND"
-
-    @staticmethod
-    def _bytes(scope, file, limit):
-        raw = read_scope(scope, file, max_bytes=limit)
-        if file.fingerprint is None or hashlib.sha256(raw).hexdigest() != file.fingerprint.digest:
-            raise ValueError("file changed since the last refresh")
-        return raw
 
     def _viewer(self, query, data, scopes, cancelled):
         found = data.find(query.filters.get("id"), query.filters.get("source"))
@@ -525,8 +517,8 @@ class MonsterService:
         art = self._art(ref, file)
         art_file = art.related_files[0] if art else None
         try:
-            info_text = self._bytes(scope, file, MAX_DEFINITION_BYTES).decode("utf-8-sig")
-            art_text = self._bytes(scope, art_file, MAX_DEFINITION_BYTES).decode("utf-8-sig") if art_file else ""
+            info_text = exact_bytes(scope, file, max_bytes=MAX_DEFINITION_BYTES).decode("utf-8-sig")
+            art_text = exact_bytes(scope, art_file, max_bytes=MAX_DEFINITION_BYTES).decode("utf-8-sig") if art_file else ""
         except (OSError, ValueError):
             raise _Refused(ErrorCode.IO_ERROR, "alpha.monster.unreadable") from None
         resources, note = [], ""
@@ -539,13 +531,14 @@ class MonsterService:
                     for r in found:
                         if cancelled():
                             raise InterruptedError()
-                        resources.append(DraftResource(r[0].ref.path, self._bytes(scope, r[0].ref, MAX_BORROW_BYTES)))
+                        resources.append(DraftResource(r[0].ref.path, exact_bytes(scope, r[0].ref, max_bytes=MAX_BORROW_BYTES)))
                 except (OSError, ValueError) as error:
                     if isinstance(error, InterruptedError):
                         raise
                     resources, note = [], "unreadable"
         known = {m[0].data_id for m in data.monsters} | {m[1].get("species") for m in data.monsters} - {None}
         dungeons = {r.data_id for r in self._store.list_refs(data_type="dungeon") if r.source_id in data.allowed}
+        dungeons |= {d for found in data.in_dungeon.values() for d in found}      # a mash folder is evidence too
         return MonsterDraftSource(data.row(entry), data.name(ref)[0], file.path, info_text,
             art_file.path if art_file else "", art_text, frozenset(known), tuple(sorted(dungeons)),
             tuple(resources), note, tuple(str(s.root) for s in scopes.values()), data.revision)

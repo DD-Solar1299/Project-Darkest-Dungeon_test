@@ -20,7 +20,7 @@ from dd_viewer.backend.parser.formats import parse_darkest
 from dd_viewer.backend.services.modding import hero_template as ht
 from dd_viewer.backend.services.modding.hero_template import Finding, PlannedFile
 from dd_viewer.backend.settings.workspace_export import refuse_reason
-from dd_viewer.shared.models.monster import CORE_STATS, RESISTS, read_ranks
+from dd_viewer.shared.models.monster import CORE_STATS, RESISTS, MashEntry, MonsterEdit as Edit, read_ranks
 
 ADDRESS = "dd1://monster.settings"
 NEW_ID = re.compile(r"[a-z][a-z0-9_]{1,31}")
@@ -44,23 +44,6 @@ EDITABLE = {
     "initiative": ("number_of_turns_per_round",),
     "display": ("size",),
 }
-
-
-@dataclass(frozen=True, slots=True)
-class Edit:
-    line: str                 # stats | skill | initiative | display
-    field: str
-    value: str                # effect: one name per line; other fields: as it should be written
-    skill: str | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class MashEntry:
-    dungeon: str
-    level: str                # number in the mash file name
-    slot: str
-    chance: str
-    monsters: tuple[str, ...]  # "" stands for the new monster
 
 
 @dataclass(frozen=True, slots=True)
@@ -228,7 +211,7 @@ def _mash_file(entry, new_id, variant_id, source):
     return PlannedFile(path, "mash", "new", f"{entry.slot}: .chance {entry.chance} .types {' '.join(names)}\n"), findings
 
 
-def plan(source, *, kind, edits=(), new_id="", name="", mash=None):
+def plan(source, *, kind, edits=(), new_id="", name="", mash=None, borrow=True):
     """MonsterPlan for ``source`` (MonsterDraftSource)."""
     text, changes, found = apply_edits(source.info_text, edits)
     findings = list(found)
@@ -278,14 +261,14 @@ def plan(source, *, kind, edits=(), new_id="", name="", mash=None):
         findings.append(Finding("info", "no_mash", "등장 던전을 정하지 않아 던전에 나오지 않는다."))
     borrowed = []
     base = source.info_path.rsplit("/", 2)[0] + "/"
-    for resource in source.resources:
+    for resource in source.resources if borrow else ():
         inner = resource.path[len(base):] if resource.path.startswith(base) else resource.path.rsplit("/", 1)[-1]
         renamed = ht._rename(inner, species, new_id)
         borrowed.append((resource.path, f"monsters/{new_id}/{renamed}", resource.path.casefold().endswith(".atlas")))
     if borrowed:
         findings.append(Finding("warning", "borrowed_art", "원본 그림을 이름만 바꿔 복사한다. 내 컴퓨터에서 시험할 때만 쓰고 배포하지 않는다."))
     else:
-        if source.resource_note:
+        if borrow and source.resource_note:
             findings.append(Finding("warning", "art_" + source.resource_note, "원본 그림이 너무 크거나 읽을 수 없어 복사하지 못한다."))
         files.append(PlannedFile(f"{folder}/", "resource", "resource"))
         findings.append(Finding("warning", "needs_art", "그림(Spine skel·atlas·png)은 만들지 않는다. 직접 넣어야 게임에 보인다."))

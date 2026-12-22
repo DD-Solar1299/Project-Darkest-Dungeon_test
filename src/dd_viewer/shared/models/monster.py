@@ -210,3 +210,21 @@ class MonsterDraftSource:
     resource_note: str                        # "" | "too_large" | "unreadable"
     source_roots: tuple[str, ...] = field(repr=False)
     index_revision: int
+
+
+@dataclass(frozen=True, slots=True)
+class MonsterEdit:
+    """One value to change in the definition text."""
+    line: str                                 # stats | skill | initiative | display
+    field: str
+    value: str                                # effect: one name per line; others as it should be written
+    skill: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class MashEntry:
+    dungeon: str
+    level: str                                # number in the mash file name
+    slot: str
+    chance: str
+    monsters: tuple[str, ...]                 # "" stands for the new monster
