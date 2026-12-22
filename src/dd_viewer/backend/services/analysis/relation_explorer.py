@@ -13,6 +13,7 @@ One entry point, ``read(query, ...)``, dispatches on Query.scope:
 import re
 from collections import Counter, deque
 from dataclasses import dataclass
+from weakref import WeakKeyDictionary
 from dd_viewer.shared.contracts.query import ResolutionKind
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
@@ -79,6 +80,7 @@ class _Graph:
         self.nodes = {}                 # key -> [RecordRef, ...]
         self.by_name = {}               # (type, id) -> [key, ...]
         self.out, self.into = {}, {}
+        self.definitions = {}           # effect and buff refs -> snapshot, so the system explorer need not read them again
         self.incomplete = {s for s in allowed if store.resolve("buff", "\0", s).kind is ResolutionKind.UNKNOWN}
         self.has_base = False
         alias = {}                      # (type, written name) -> [key, ...]
@@ -108,6 +110,8 @@ class _Graph:
                 snapshot = store.get(ref)
                 if snapshot is None:
                     continue
+                if ref.entity_type in ("effect", "buff"):
+                    self.definitions[ref] = snapshot
                 parsed = snapshot.parsed_data
                 path = snapshot.related_files[0].path if snapshot.related_files else ""
                 for claim in store.claims(ref):
@@ -206,12 +210,23 @@ class _Graph:
         return found
 
 
+_GRAPHS = WeakKeyDictionary()           # store -> (stamp, graph); the analysis screens share the newest one
+
+
+def graph_for(store, allowed, cancelled=lambda: False):
+    stamp = (store.revision, allowed)
+    held = _GRAPHS.get(store)
+    if held is None or held[0] != stamp:
+        _GRAPHS.pop(store, None)            # free the old graph before building the next
+        held = _GRAPHS[store] = (stamp, _Graph(store, allowed, cancelled))
+    return held[1]
+
+
 class RelationExplorerService:
     scope_prefix = "analysis.relations"
 
     def __init__(self, store):
         self._store = store
-        self._cache = None
 
     def read(self, query, *, allowed_sources, scopes=(), cancelled=lambda: False):
         handler = {SCOPE_SEARCH: self._search, SCOPE_EXPLORE: self._explore,
@@ -224,7 +239,7 @@ class RelationExplorerService:
         if query.source_filter is not None:
             allowed = tuple(s for s in allowed if s in set(query.source_filter))
         try:
-            graph = self._graph(allowed, cancelled)
+            graph = graph_for(self._store, allowed, cancelled)
             result = handler(graph, query, allowed)
         except _Cancelled:
             return Result(ResultStatus.CANCELLED)
@@ -233,13 +248,6 @@ class RelationExplorerService:
         if self._store.revision != graph.revision:
             return _failure(ErrorCode.STALE_REVISION, "alpha.analysis.error.changed")
         return result
-
-    def _graph(self, allowed, cancelled):
-        stamp = (self._store.revision, allowed)
-        if self._cache is None or self._cache[0] != stamp:
-            self._cache = None
-            self._cache = (stamp, _Graph(self._store, allowed, cancelled))
-        return self._cache[1]
 
     def _ok(self, data):
         return Result(ResultStatus.OK, data, verification=Verification.UNVERIFIED,
