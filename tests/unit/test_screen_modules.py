@@ -43,7 +43,7 @@ def test_navigation_extension_adds_group_and_routes(sample):
     assert nav.resolve_menu("analysis.relations").supported
     assert nav.route("analysis.systems").support is RouteSupport.PENDING
     assert nav.route("codex.narration").support is RouteSupport.READY
-    assert base.route("codex.narration").support is RouteSupport.DEFERRED          # default registry unchanged
+    assert base.route("analysis.relations") is None and len(base.groups()) == 9      # default registry unchanged
     with pytest.raises(ValueError):
         RouteRegistry(extensions=(ScreenModule("bad", routes=(ModuleRoute("nogroup.x", "x", "x"),)),))
 
