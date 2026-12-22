@@ -151,7 +151,9 @@ def test_curio_screen_and_quick_lookup_details_open_catalog(tmp_path):
         panel=w.catalog_panel
         assert w.open_address("dd1://curio.list?id=discarded_pack").supported
         settle()
-        assert w.state.active_route=="curio.list" and panel.detail.name=="Discarded Pack"
+        # The curio screen module owns curio.list; ?id= links still show that curio.
+        curio=w.module_panels["curio"]
+        assert w.state.active_route=="curio.list" and curio.data.name=="Discarded Pack" and panel.isHidden()
         # A trinket in two sources (both registered as local mods here, so no base comparison);
         # the source with the icon file shows it.
         icons=0

@@ -294,10 +294,13 @@ def _results(row):
 
 
 def _curio_blocks(rows):
+    """Blocks start at the title row. Its number can be missing (Crimson Court key chests), so the
+    "ID STRING" row right below also marks a start."""
     blocks, current = [], None
     for number, row in enumerate(rows, 1):
         first, title = _cell(row, 1), _cell(row, 2)
-        if first.isdigit() and title:
+        below = _cell(rows[number], 2) if number < len(rows) else ""
+        if title and (first.isdigit() or below == "ID STRING"):
             current = {"number": first, "title": title, "alignment": _cell(row, 4), "start": number,
                 "id": None, "region": [], "full_curio": None, "tags": [], "results": [], "items": [], "rows": []}
             blocks.append(current)
