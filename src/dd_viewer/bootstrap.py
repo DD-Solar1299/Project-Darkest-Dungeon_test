@@ -138,7 +138,7 @@ def main(argv=None,*,app_root=None):
         protected.append(Path(local)/"DDViewer")
     diagnostics=create_diagnostics()
     navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','resume','hero.list','hero.viewer','hero.build','hero.codex','hero.skin','hero.settings',
-        'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','curio.list','tools.translation'))
+        'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','curio.list','tools.translation','tools.mod_builder'))
     ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
     if app_root is not None:
         from dd_viewer.backend.settings.app_preferences import AppPreferencesStorage
@@ -149,8 +149,10 @@ def main(argv=None,*,app_root=None):
     bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected),registration_storage=storage),diagnostics=diagnostics)
     favorites,settings=create_preferences(navigation,ui_language=ui_language,storage=storage)
     api_settings=create_api_settings(app_root)
+    from dd_viewer.backend.services.modding.hero_template_io import HeroTemplateService
     window=AppShell(navigation,app_version,bridge,favorites=favorites,settings_service=settings,app_data_root=app_root,
-        ui_layout=create_ui_layout(app_root),resume=create_resume(app_root),api_settings=api_settings)
+        ui_layout=create_ui_layout(app_root),resume=create_resume(app_root),api_settings=api_settings,
+        hero_template=HeroTemplateService(protected))
     switch=api_settings.load()
     api=start_api(bridge,app_version,tiers=switch.tiers,ui_open=window.open_address) if switch.enabled or "--api" in args else None
     window.api_running=api is not None
