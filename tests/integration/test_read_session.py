@@ -104,10 +104,10 @@ def test_failed_refresh_and_cancel_preserve_last_good(tmp_path):
         first=search(session).data.items[0].record_ref
         path.write_bytes(b"invalid header")
         result=refresh(session,ref)
-        assert result.status is ResultStatus.PARTIAL and result.data.rows[0].scan_state=="STALE"
-        stale=search(session)
-        assert stale.status is ResultStatus.PARTIAL and stale.data.items[0].stale
-        assert stale.data.items[0].record_ref==first
+        # Published as read in part: the source stays READY and the file is named in a warning.
+        assert result.status is ResultStatus.PARTIAL and result.data.rows[0].scan_state=="READY"
+        assert [w.safe_context["path"] for w in result.warnings if w.message_key=="source.file_partial"]==[path.relative_to(root).as_posix()]
+        assert search(session).data.items[0].record_ref==first   # the file keeps its last good records
         cancelled=session.execute(ReadCommand(ReadOperation.REFRESH,source_id=ref.source_id,source_revision=0,confirmed=True),lambda:True)
         assert cancelled.status is ResultStatus.CANCELLED
         path.write_bytes(b'effect: .name "same" .buff_ids "sharp"')

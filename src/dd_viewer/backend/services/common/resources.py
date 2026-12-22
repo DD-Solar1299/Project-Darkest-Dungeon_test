@@ -1,6 +1,7 @@
 """A12 static read-only metadata; never launches a renderer."""
 from dd_viewer.backend.resources.metadata import inspect_scope
-from dd_viewer.backend.resources.hero_images import resolve,preview_skin_asset,inspect_skin_spine
+from dd_viewer.backend.resources.hero_images import resolve,preview_skin_asset,inspect_skin_spine,exact_png
+from dd_viewer.shared.models.hero_images import MAX_IMAGE_BYTES
 
 
 class ResourceService:
@@ -12,6 +13,10 @@ class ResourceService:
 
     def inspect_skin_spine(self,scope,candidate,file,*,cancelled):
         return inspect_skin_spine(scope,candidate,file,cancelled=cancelled)
+
+    def preview_png(self,scope,entry,observation):
+        """Bounded exact PNG bytes of one committed file (resource browser)."""
+        return exact_png(scope,entry.ref,observation,role="RESOURCE",budget=[MAX_IMAGE_BYTES],size_bytes=entry.size_bytes)
 
     def inspect(self, scope, skel, atlas, textures):
         return inspect_scope(scope, skel, atlas, textures)

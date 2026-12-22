@@ -1,0 +1,171 @@
+"""Resource Manager screen: real read session + panel through a synchronous bridge, offscreen."""
+import os
+os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
+from PySide6.QtWidgets import QLabel
+from dd_viewer.bootstrap import create_read_session,create_preferences,READ_ROUTES
+from dd_viewer.backend.services.common.navigation import RouteRegistry
+from dd_viewer.frontend.app.resource_panel import ResourcePanel
+from dd_viewer.frontend.app.shell import AppShell
+from dd_viewer.frontend.components.primitives import ActionButton
+from dd_viewer.modules import modules
+from dd_viewer.shared.contracts.query import Query
+from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R
+from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.models.identity import SourceType
+from tests.integration.test_catalog_ui import SyncBridge,register,settle,app  # noqa: F401
+from tests.unit.test_catalog import base_fixture,put
+from tests.unit.test_resource_browser import fill_base,png
+
+ICON="panels/icons_equip/trinket/inv_trinket+sun_ring.png"
+
+
+def links(panel):
+    return {b.property("resourceAddress"):b for b in panel.detail_host.findChildren(ActionButton)
+        if b.objectName()=="resourceLink"}
+
+
+def paths(panel):
+    return [panel.table.item(i,0).text() for i in range(panel.table.rowCount())]
+
+
+def test_session_reads_preview_and_scope(tmp_path):
+    game=tmp_path/"game"
+    base_fixture(game);fill_base(game)
+    session=create_read_session()
+    try:
+        ref=register(session,game)
+        def detail(path,types=(SourceType.LOCAL_MOD,)):
+            return session.execute(ReadCommand(R.MODULE_READ,query=Query("resource.detail","english",
+                filters={"path":path,"source":str(ref.source_id)}),source_types=types),lambda:False)
+        found=detail(ICON)
+        assert found.status is ResultStatus.OK and found.data.image.status=="PNG_READY"
+        assert detail(ICON,(SourceType.BASE_GAME,)).status is ResultStatus.ERROR      # source type not selected
+        assert detail("audio/general.bank").data.image is None
+        put(game,ICON,png(4,4,200))                                                   # changed after the scan
+        assert detail(ICON).data.image.status=="STALE" and detail(ICON).data.image.png is None
+    finally:
+        session.close()
+
+
+def test_resource_panel(tmp_path):
+    game=tmp_path/"game"
+    base_fixture(game);fill_base(game)
+    session=create_read_session()
+    register(session,game)
+    bridge=SyncBridge(session)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"codex.trinket","tools.translation","tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        panel=w.module_panels["resource"]
+        assert isinstance(panel,ResourcePanel) and panel.isHidden()
+        assert w.open_route("tools.resource_manager").supported
+        settle()
+        assert not panel.isHidden() and ICON in paths(panel) and panel.page.issues_total==4
+        # Leaving and returning keeps the loaded list.
+        sent=len(bridge.commands)
+        w.open_route("tools.translation");settle()
+        middle=len(bridge.commands)
+        w.go_back();settle()
+        assert not panel.isHidden() and len(bridge.commands)==middle>=sent
+        panel.group.setCurrentIndex(panel.group.findData("MEDIA"));settle()
+        assert paths(panel)==["audio/general.bank"]
+        panel.group.setCurrentIndex(0);settle()
+        panel.issues.setChecked(True);settle()
+        assert panel.table.rowCount()==4 and all(panel.table.item(i,4).text() for i in range(4))
+        panel.issues.setChecked(False);settle()
+        # Select a file: preview and a button to the screen that uses it.
+        panel.table.setCurrentCell(paths(panel).index(ICON),0);settle()
+        assert panel.detail.row.path==ICON and panel.detail_host.findChild(QLabel,"resourceImage") is not None
+        links(panel)["dd1://codex.trinket?id=sun_ring"].click();settle()
+        assert w.state.active_route=="codex.trinket" and w.catalog_panel.detail.data_id=="sun_ring"
+        # Addresses: one file, a filtered list, and an undeclared parameter.
+        assert w.open_address("dd1://tools.resource_manager?path=fx/hit/hit.atlas").supported;settle()
+        assert panel.detail.row.path=="fx/hit/hit.atlas" and panel.detail.row.issue=="PAGE_NOT_FOUND"
+        texture=next(b for a,b in links(panel).items() if "hit.png" in a)
+        texture.click();settle()
+        assert panel.detail.row.path=="fx/hit/hit.png"
+        assert w.open_address("dd1://tools.resource_manager?q=sun_ring&group=image").supported;settle()
+        assert paths(panel)==[ICON] and panel.group.currentData()=="IMAGE"
+        assert not w.open_address("dd1://tools.resource_manager?hero=x").supported
+        w.lang.setCurrentIndex(w.lang.findData("english"));settle()
+        assert panel.table.horizontalHeaderItem(0).text()=="File"
+        for width,height in ((1280,800),(800,600)):
+            w.resize(width,height);settle()
+    finally:
+        w.close()
+        session.close()
+
+
+def test_saved_copy_edit_between_builder_and_export(tmp_path,monkeypatch):
+    import time
+    from uuid import uuid4
+    from dd_viewer.backend.settings.workspace_save_storage import SavedProject,now
+    from dd_viewer.frontend.app import saved_resources_view as module
+    from dd_viewer.modules import AppContext,app_context,set_app_context
+    from dd_viewer.shared.models.workspace import WorkspaceFile,validated_files
+    from tests.unit.test_saved_resources import FILES
+    root=tmp_path/"app";root.mkdir()
+    before=app_context()
+    set_app_context(AppContext(app_root=root))
+    session=create_read_session(app_root=root)
+    bridge=SyncBridge(session)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.mod_builder","tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        saves=app_context().workspace_saves()
+        ids=[]
+        for stamp in ("2026-01-01T00:00:00+00:00",now()):
+            files=validated_files([WorkspaceFile(uuid4(),p,raw) for p,raw in FILES.items()])
+            ids.append(uuid4());saves.save(SavedProject(ids[-1],0,stamp,files))
+        view=w.module_panels["resource"].saved_view
+        def ready():
+            for _ in range(200):
+                settle()
+                if not view.busy and view.task_id is None and not view.list_pending:
+                    settle()
+                    if not view.busy:return
+                time.sleep(.01)
+            raise AssertionError("saved copy view stayed busy")
+        # The address opens exactly the copy Mod Builder named, not the newest one.
+        assert w.open_address(f"dd1://tools.resource_manager?copy={ids[0]}").supported
+        ready()
+        assert not view.isHidden() and view.view.copy_id==ids[0] and view.table.rowCount()==len(FILES)
+        assert not view.builder_button.isHidden() and not view.export_button.isHidden()
+        row=next(i for i in range(view.table.rowCount()) if view.table.item(i,0).text()=="fx/hit/hit.png")
+        view.table.setCurrentCell(row,0);ready()
+        assert view.content.used_by and not view.image.isHidden()
+        new=tmp_path/"hit.png";new.write_bytes(png(16,8))
+        monkeypatch.setattr(module.QFileDialog,"getOpenFileName",lambda *a,**k:(str(new),""))
+        asked=[]
+        monkeypatch.setattr(module,"confirm",lambda _p,_t,text:asked.append(text) or len(asked)>1)
+        view.replace_button.click();ready()                       # first answer: no
+        assert "8×8" in asked[0] and "16×8" in asked[0] and saves.get(ids[0]).generation==0
+        view.replace_button.click();ready()
+        assert saves.get(ids[0]).generation==1 and saves.get(ids[1]).generation==0
+        assert view.selected_path()=="fx/hit/hit.png" and view.content.row.dimensions==(16,8)
+        # Export Mod reads the edited copy.
+        view.export_button.click();settle()
+        assert w.state.active_route=="data.export"
+        w.go_back();ready()
+        assert view.view.copy_id==ids[0]
+        view.undo_button.click();ready()
+        assert {f.path:f.content for f in saves.get(ids[0]).files}==FILES
+        # A copy open in the Workspace editor is view only.
+        from dd_viewer.shared.contracts.workspace_store import StoreIntent,StoreOperation
+        assert session.execute(ReadCommand(R.WORKSPACE,workspace=StoreIntent(StoreOperation.RESTORE,ids[0])),lambda:False).status is ResultStatus.OK
+        view.present();ready()
+        assert view.opened_elsewhere() and not any(b.isEnabled() for b in
+            (view.replace_button,view.add_button,view.remove_button,view.undo_button))
+        # An unknown copy is reported; no other copy is opened instead.
+        assert w.open_address(f"dd1://tools.resource_manager?copy={uuid4()}").supported
+        ready()
+        assert view.view is None and view.table.rowCount()==0 and not view.add_button.isEnabled()
+        # Back to the browser through its own address.
+        assert w.open_address("dd1://tools.resource_manager?q=x").supported;settle()
+        assert view.isHidden() and not w.module_panels["resource"].browser.isHidden()
+    finally:
+        w.close()
+        session.close()
+        set_app_context(before)

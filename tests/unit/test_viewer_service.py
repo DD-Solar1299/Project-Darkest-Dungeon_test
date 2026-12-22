@@ -86,7 +86,9 @@ def test_scope_revision_missing_and_stale_snapshot(tmp_path):
         assert viewer.get_data(replace(ref,record_id=uuid4()),allowed_sources=ids).errors[0].code is ErrorCode.NOT_FOUND
         old_revision=store.revision
         effect.write_bytes(b"bad header")
-        assert not index.refresh(scope,expected_revision=0,generation=1)[1]
+        # A broken file is published as read in part now; a refresh that does not finish
+        # (cancelled) still leaves the last good snapshot stale.
+        assert not index.refresh(scope,expected_revision=0,generation=1,cancelled=lambda:True)[1]
         stale=viewer.get_data(ref,allowed_sources=ids)
         assert stale.status is ResultStatus.PARTIAL and stale.data.record.metadata["stale"]
         assert all(i.other_ref is None for i in stale.data.related.items)

@@ -7,6 +7,7 @@ visibility are presentation preferences saved through UiLayoutService.
 """
 from PySide6.QtWidgets import QWidget,QGridLayout,QVBoxLayout,QHBoxLayout,QFrame,QSizePolicy
 from dd_viewer.frontend.components.primitives import ActionButton,IntentToolButton,ChoiceField,label as plain_label
+from dd_viewer.frontend.app.extension_panel import ExtensionHomeSection
 from dd_viewer.shared.models.home_purpose import PURPOSES,QUICK_ROUTE,purpose
 from dd_viewer.shared.contracts.result import ResultStatus
 
@@ -40,6 +41,8 @@ class HomePurposePanel(QWidget):
         for column in range(COLUMNS):
             self.grid.setColumnStretch(column,1)
         root.addWidget(self.grid_host)
+        self.extensions=ExtensionHomeSection(shell)
+        root.addWidget(self.extensions)
         self.cards={}
         self.target_buttons={}
         self.visibility={}
@@ -108,6 +111,8 @@ class HomePurposePanel(QWidget):
     def render(self,*_):
         ui=self.shell.ui
         self.heading.setText(ui("alpha.home.purpose_heading"))
+        if self.shell.state.active_route=="home":
+            self.extensions.render()
         self.edit_button.setText(ui("alpha.home.edit_done") if self.editing else ui("alpha.home.edit"))
         self.edit_button.setAccessibleName(self.edit_button.text())
         while self.grid.count():

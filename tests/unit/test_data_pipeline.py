@@ -230,12 +230,12 @@ def test_release_monster_and_template_raw_not_hero_normalization(tmp_path):
         assert store.resolve("hero_class", "crusader", s.ref.source_id).exact_ref
         assert store.resolve("combat_skill", "attack", s.ref.source_id).kind is ResolutionKind.MISSING
         assert all(p.read_bytes() == raw for p, raw in originals.items())
-        # Real unsupported supported-domain input must still fail atomically.
-        revision = store.revision
-        put(s.root, "shared/duplicate.buffs.json", b'{"buffs":[{"id":"dup"},{"id":"dup"}]}')
-        assert not service.refresh(s, expected_revision=0, generation=1)[1]
-        assert store.revision == revision
-        assert store.resolve("hero_class", "crusader", s.ref.source_id).kind is ResolutionKind.UNKNOWN
+        # A broken supported file no longer hides the whole source: it is published as
+        # "read in part" with its diagnostics, and the other files stay usable.
+        put(s.root, "shared/duplicate.buffs.json", b'{"buffs":[{"id":"ok"},{"id":""}]}')
+        assert service.refresh(s, expected_revision=0, generation=1)[1]
+        assert [p for p, _ in store.partial_files(s.ref.source_id)] == ["shared/duplicate.buffs.json"]
+        assert store.resolve("hero_class", "crusader", s.ref.source_id).exact_ref
     finally:
         store.close()
 
@@ -334,12 +334,16 @@ def test_json_duplicate_and_xml_security(tmp_path):
     assert parse_bytes(ref(s, "a.xml", raw), FileKind.XML, raw).status is ParseStatus.ERROR
 
 
-def test_normalization_duplicate_context_is_not_auto_merged(tmp_path):
+def test_normalization_duplicate_context_keeps_later_definition(tmp_path):
+    # Real game data (Crimson Court effects) repeats names in one file; the game loads it.
+    # Assumption: the later definition wins inside a file. The duplicate is reported, not fatal.
     s = scope(tmp_path / "root")
-    raw = b'combat_skill: .id smite .level 0\ncombat_skill: .id smite .level 0'
+    raw = b'combat_skill: .id smite .level 0 .dmg 1\ncombat_skill: .id smite .level 0 .dmg 2'
     r = parse_bytes(ref(s, "a.info.darkest", raw), FileKind.HERO_INFO, raw)
     n = normalize(r)
-    assert not n.complete and not n.candidates
+    smite = [c for c in n.candidates if c.key.data_type == "combat_skill"]
+    assert n.complete and len(smite) == 1 and dict(smite[0].parsed_data["fields"])["dmg"] == ("2",)
+    assert n.diagnostics == ("line 2: duplicate definition context (later definition kept)",)
 
 
 def fixture(s):
@@ -402,9 +406,11 @@ def test_index_failed_parse_and_cancel_preserve_snapshot(tmp_path):
     effect = store.resolve("effect", "hit", s.ref.source_id).exact_ref
     revision = store.revision
     put(s.root, "effects/a.effects.darkest", b"invalid")
-    assert not service.refresh(s, expected_revision=0, generation=1)[1]
-    assert store.revision == revision and store.get(effect).metadata["stale"]
-    assert store.resolve("effect", "hit", s.ref.source_id).kind is ResolutionKind.UNKNOWN
+    # The unreadable file is published as read in part; its records are gone, the file is listed.
+    assert service.refresh(s, expected_revision=0, generation=1)[1]
+    assert store.revision > revision and dict(store.partial_files(s.ref.source_id)).get("effects/a.effects.darkest")
+    assert store.resolve("effect", "hit", s.ref.source_id).exact_ref == effect   # last good of that file
+    revision = store.revision
     assert not service.refresh(s, expected_revision=0, generation=2, cancelled=lambda: True)[1]
     assert store.revision == revision
     with pytest.raises(ValueError):
@@ -568,9 +574,10 @@ def test_r01_index_last_good_and_stale_on_attached_field(tmp_path):
         revision=store.revision
         path=put(s.root,"effects/a.effects.darkest",b'effect: .name hit .buff_ids buff1 .chance 20.on_hit true')
         before=path.read_bytes()
-        assert not service.refresh(s,expected_revision=0,generation=1)[1]
-        assert store.revision==revision and store.get(effect).metadata["stale"]
-        assert store.resolve("effect","hit",s.ref.source_id).kind is ResolutionKind.UNKNOWN
+        # The uncertain record is not guessed: the file is listed as read in part, the record is absent.
+        assert service.refresh(s,expected_revision=0,generation=1)[1]
+        assert "effects/a.effects.darkest" in dict(store.partial_files(s.ref.source_id))
+        assert store.resolve("effect","hit",s.ref.source_id).exact_ref==effect
         assert path.read_bytes()==before
     finally:
         store.close()
@@ -593,12 +600,14 @@ def test_effect_mixed_separator_stays_blocked(tmp_path, separator):
     assert parsed.status is ParseStatus.ERROR and parsed.raw==separator
 
 
-def test_buff_duplicate_diagnostics_preserve_all_conflicts_and_block(tmp_path):
+def test_buff_duplicate_diagnostics_report_all_conflicts_and_keep_later(tmp_path):
+    # Base game shared/buffs/base.buffs.json repeats 3 ids; refusing it hid the whole game.
     s=scope(tmp_path / "root")
     raw=b'{"buffs":[{"id":"a","value":1},{"id":"a","value":2},{"id":"b"},{"id":"b"}]}'
     parsed=parse_bytes(ref(s,"shared/example.buffs.json",raw),FileKind.BUFF,raw)
     result=normalize(parsed)
-    assert not result.complete and not result.candidates and parsed.raw==raw
+    assert result.complete and parsed.raw==raw
+    assert [(c.key.data_id, c.evidence[0].span) for c in result.candidates]==[("a","buffs[1].id"),("b","buffs[3].id")]
     assert len(result.diagnostics)==2
     assert "buffs[0].id and buffs[1].id" in result.diagnostics[0]
     assert "buffs[2].id and buffs[3].id" in result.diagnostics[1]
@@ -796,3 +805,49 @@ def test_r07_indexed_diagnostic_scope_and_stale(tmp_path):
         assert changed.status=="ISSUES_OBSERVED"
         assert changed.issues[0].code=="PROTECTED_SIGNATURE_MISMATCH"
     finally:store.close()
+
+
+def test_color_of_madness_detached_chance_dot(tmp_path):
+    s=scope(tmp_path / "root")
+    raw=b'effect: .name "cm_x" .target "target". chance 100% .on_hit true'
+    f=ref(s,"effects/example.effects.darkest",raw)
+    parsed=parse_bytes(f,FileKind.EFFECT,raw)
+    assert parsed.status is ParseStatus.OK and parsed.raw==raw
+    fields=[(x.name,tuple(v.value for v in x.values)) for x in parsed.nodes[0].fields]
+    assert fields==[("name",("cm_x",)),("target",("target",)),("chance",("100%",)),("on_hit",("true",))]
+    other=b'effect: .name "cm_y" .target "target". other 1'
+    assert parse_bytes(ref(s,"effects/y.effects.darkest",other),FileKind.EFFECT,other).status is not ParseStatus.OK
+
+
+def test_refresh_lists_files_read_in_part(tmp_path):
+    from dd_viewer.backend.index.store import IndexStore
+    from dd_viewer.backend.services.common.index import IndexService
+    from dd_viewer.backend.services.common.scanner import ScannerService
+    from dd_viewer.backend.services.common.parser import ParserService
+    s = scope(tmp_path / "root")
+    fixture(s)
+    put(s.root, "shared/broken.buffs.json", b'{"buffs":[{"id":""}]}')
+    store = IndexStore()
+    service = IndexService(ScannerService(), ParserService(), store)
+    try:
+        assert service.refresh(s, expected_revision=0, generation=0)[1]
+        assert service.refusals(s.ref.source_id) == ()
+        [(path, reasons)] = store.partial_files(s.ref.source_id)
+        assert path == "shared/broken.buffs.json" and "buff identity" in reasons[0]
+    finally:
+        store.close()
+
+
+def test_resolve_is_unknown_not_missing_while_files_are_read_in_part(tmp_path):
+    s = scope(tmp_path / "root")
+    fixture(s)
+    store, service = setup_index(s)
+    try:
+        assert store.resolve("effect", "nope", s.ref.source_id).kind is ResolutionKind.MISSING
+        put(s.root, "effects/b.effects.darkest", b"invalid")
+        assert service.refresh(s, expected_revision=0, generation=1)[1]
+        assert store.has_partial_files(s.ref.source_id)
+        assert store.resolve("effect", "nope", s.ref.source_id).kind is ResolutionKind.UNKNOWN
+        assert store.resolve("effect", "hit", s.ref.source_id).exact_ref is not None
+    finally:
+        store.close()

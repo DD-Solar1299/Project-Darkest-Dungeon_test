@@ -24,6 +24,7 @@ from pathlib import Path
 import re
 from xml.sax.saxutils import escape
 
+from dd_viewer.backend.localization.loc2 import compile_string_table
 from dd_viewer.backend.parser.formats import parse_darkest, parse_json, parse_xml
 from dd_viewer.shared.models.hero_template import (
     ANIMS, BASE_HERO_IDS, CATALOG, COMPONENTS, DEATHS_DOOR, DEFAULT_KEYS, GAME_MODES, HERO_ID,
@@ -183,22 +184,58 @@ def _skeleton_camping(h):
                       ensure_ascii=False, indent=2) + "\n"
 
 
-def _skeleton_loc(h, display_name, skill_ids=None, camping_ids=None):
-    skill_ids = skill_ids or [_skill_id(h, n) for n in range(SKILL_SLOTS)]
-    camping_ids = camping_ids or [f"{h}_camp_{SKILL_WORDS[n]}" for n in range(4)]
+# Key names observed in the game's heroes.string_table.xml (crusader): hero_class_name_<h>,
+# combat_skill_name_<h>_<skill> (move too), camping_skill_name_<skill id>, <h>_weapon_<n>,
+# <h>_armour_<n>, upgrade_tree_name_<tree id>.
+def _loc_keys(h, display_name, skill_ids, camping_ids, tree_ids):
     keys = [(f"hero_class_name_{h}", display_name)]
     keys += [(f"combat_skill_name_{h}_{sid}", f"{display_name} {sid}") for sid in skill_ids]
     keys += [(f"camping_skill_name_{cid}", f"{display_name} {cid}") for cid in camping_ids]
-    keys += [(f"str_inventory_title_{h}_weapon_{lv}", f"{display_name} weapon {lv}") for lv in range(WEAPON_LEVELS)]
-    keys += [(f"str_inventory_title_{h}_armour_{lv}", f"{display_name} armour {lv}") for lv in range(WEAPON_LEVELS)]
+    keys += [(f"{h}_weapon_{lv}", f"{display_name} weapon {lv}") for lv in range(WEAPON_LEVELS)]
+    keys += [(f"{h}_armour_{lv}", f"{display_name} armour {lv}") for lv in range(WEAPON_LEVELS)]
+    keys += [(f"upgrade_tree_name_{t}", f"{display_name} {t.split('.', 1)[-1]}") for t in tree_ids]
+    return keys
+
+
+def _loc_xml(languages):
     out = ['<?xml version="1.0" encoding="UTF-8"?>', "<root>"]
-    for lang in ("english", "koreana"):
+    for lang, rows in languages:
         out.append(f'  <language id="{lang}">')
-        for key, text in keys:
-            out.append(f'    <entry id="{key}"><![CDATA[{text}]]></entry>')
+        for key, text in rows:
+            out.append(f'    <entry id="{escape(key)}"><![CDATA[{text.replace("]]>", "]]]]><![CDATA[>")}]]></entry>')
         out.append("  </language>")
     out.append("</root>")
     return "\n".join(out) + "\n"
+
+
+def _skeleton_loc(h, display_name, skill_ids=None, camping_ids=None, tree_ids=None):
+    skill_ids = skill_ids or [_skill_id(h, n) for n in range(SKILL_SLOTS)] + ["move"]
+    camping_ids = camping_ids or [f"{h}_camp_{SKILL_WORDS[n]}" for n in range(4)]
+    keys = _loc_keys(h, display_name, skill_ids, camping_ids, tree_ids or ())
+    return _loc_xml([("english", keys), ("koreana", keys)])
+
+
+def _derive_loc(table_xml, base_id, hero_id, display_name, own_camping_ids):
+    """Copy the base hero's own strings (every language) with the id renamed; the class name
+    becomes ``display_name``. Returns None when the table has none of them."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(table_xml.encode("utf-8") if isinstance(table_xml, str) else table_xml)
+    word = re.compile(rf"(?<![A-Za-z0-9]){re.escape(base_id)}(?![A-Za-z0-9])")
+    camp = {f"camping_skill_name_{s}": f"camping_skill_name_{hero_id}_{s}" for s in own_camping_ids}
+    languages = []
+    for lang in root.findall("language"):
+        rows = []
+        for e in lang.findall("entry"):
+            key = e.get("id") or ""
+            if "+" in key:  # per-class barks live in dialogue tables, not copied here
+                continue
+            new = camp.get(key) or (word.sub(hero_id, key) if word.search(key) else None)
+            if new is None:
+                continue
+            rows.append((new, display_name if new == f"hero_class_name_{hero_id}" else (e.text or "")))
+        if rows:
+            languages.append((lang.get("id"), rows))
+    return _loc_xml(languages) if languages else None
 
 
 def _skeleton_json(h, component):
@@ -252,12 +289,16 @@ def _mode_base_paths(mode):
     return (rel,) + ((_MODE_DLC[mode] + rel,) if mode in _MODE_DLC else ())
 
 
+BASE_LOC = "localization/heroes.string_table.xml"
+
+
 def base_hero_paths(base_id):
     """Original-game relative paths a caller should read to derive from ``base_id``."""
     paths = [p.replace("{b}", base_id) for p in _BASE_PATHS.values()]
     for m in GAME_MODES:
         paths += [t.replace("{b}", base_id) for t in _mode_base_paths(m)]
     paths.append("raid/camping/default.camping_skills.json")
+    paths.append(BASE_LOC)
     return tuple(paths)
 
 
@@ -419,9 +460,16 @@ def plan(hero_id, *, mod_title=None, display_name=None, components=None, base_id
         elif key == "loc":
             info = next((f.content for f in files if f.component == "info"), None)
             camp = next((f.content for f in files if f.component == "camping"), None)
-            skill_ids = sorted(_darkest_ids(info, "combat_skill")[0]) if info else None
+            ups = next((f.content for f in files if f.component == "upgrades"), None)
+            skill_ids = sorted(_darkest_ids(info, "combat_skill")[0]) + ["move"] if info else None
             camp_ids = [x["id"] for x in json.loads(camp)["skills"] if x["hero_classes"] == [h] and x["id"].startswith(h)] if camp else None
-            files.append(PlannedFile(path[0], key, "skeleton", _skeleton_loc(h, name, skill_ids, camp_ids)))
+            tree_ids = [t["id"] for t in json.loads(ups).get("trees", [])] if ups else None
+            text, origin = None, "skeleton"
+            if base_id and BASE_LOC in base_texts:
+                own = [c[len(h) + 1:] for c in camp_ids or ()]
+                text = _derive_loc(base_texts[BASE_LOC], base_id, h, name, own)
+                origin = f"base:{base_id}" if text else origin
+            files.append(PlannedFile(path[0], key, origin, text or _skeleton_loc(h, name, skill_ids, camp_ids, tree_ids)))
         elif key == "effects":
             files.append(PlannedFile(path[0], key, "skeleton", _skeleton_effects(h)))
         else:
@@ -699,6 +747,15 @@ def write(hero_plan, destination, *, protected_roots=(), original_hashes=None, b
         with open(target, "xb") as fh:  # never overwrite
             fh.write(raw)
         written.append(f.path)
+        if f.path.lower().endswith(".string_table.xml"):
+            # The game reads compiled <name>_<language>.loc2, not the XML.
+            for loc_path, loc_raw in compile_string_table(f.path, raw):
+                loc_target = (dest / loc_path).resolve()
+                if not _inside(loc_target, dest):
+                    raise WriteRefused("unsafe_path", loc_path)
+                with open(loc_target, "xb") as fh:
+                    fh.write(loc_raw)
+                written.append(loc_path)
     borrowed_out = []
     for src, dst, is_atlas in borrowed:
         rel = Path(dst)

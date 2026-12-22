@@ -124,12 +124,12 @@ def test_composed_source_search_favorite_back_recovery_and_read_only(tmp_path):
         wait_for(lambda:panel.current_page is not None and not bridge.busy)
         assert window.state.active_route=="home" and window.search.text()=="hit"
         assert panel.record_target()==target
-        # A failed refresh cannot be called a successful read or replace last good.
+        # A file read only in part is reported as an issue; the source stays readable.
         window.open_route("settings")
         pa.write_bytes(b"bad header")
         panel.submit_refresh(first)
         wait_for(lambda:not bridge.busy and diag.snapshot().data.issue_count==1)
-        assert next(r for r in panel.rows if r.ref.source_id==first.source_id).scan_state=="STALE"
+        assert next(r for r in panel.rows if r.ref.source_id==first.source_id).scan_state=="READY"
         window.open_diagnostics(2)
         dp=window.diagnostic_panel
         dp.confirm=lambda _:True

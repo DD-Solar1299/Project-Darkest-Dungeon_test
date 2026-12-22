@@ -67,3 +67,8 @@
 - 근거: REQ-HERO-SETTING-001(Confirmed) SET-01/02 — 신규 영웅 제작(마법사·ID 검사·참조 복사·검증)은 **영웅 > 영웅 설정** 책임, 영웅 설정은 직접 패키징하지 않음. **도구 > 모드 생성**은 여러 모드·영웅 통합, 의존성·충돌, 최종 메타데이터(사용자 2026-12-22: 각 대분류 설정에서 만든 모드들을 합치고 필요한 기능을 넣는 곳). 모드 출력은 **데이터 파일 > 모드 내보내기**(data.export), 도구 > 문서 내보내기(tools.document_export)는 문서용.
 - 변경: 마법사를 영웅 설정의 마지막 탭 "새 영웅 만들기"로 이동(기존 탭 순서 유지; 영웅 설정 화면이 없는 구성에서는 단독 표시). 주소 `dd1://hero.settings?new=hero[&id=..&base=..]`. `tools.mod_builder`는 다시 구현 예정 상태(통합 기능 자리, 병합 패치 연결 예정). 명령 5개는 그대로.
 - 가정: 작업공간 전달(SET-08)이 연결되기 전까지 "만들기"의 새 빈 폴더 출력을 기본 내보내기 경로로 본다.
+
+## 번역 파일 (2026-12-22)
+- 키 정정(게임 heroes.string_table.xml 성기사 관측): 무기·방어구 `<id>_weapon_N`/`<id>_armour_N`(이전 `str_inventory_title_...`는 틀림), `upgrade_tree_name_<트리 id>`, 이동 스킬 `combat_skill_name_<id>_move` 추가.
+- 기준 영웅을 고르면 게임 `localization/heroes.string_table.xml`에서 그 영웅 문자열(모든 언어, 클래스별 대사 `+` 키 제외)을 id만 바꿔 복사, 영웅 이름은 표시 이름으로.
+- 만들기(write)가 string_table.xml 옆에 언어별 `<id>_<언어>.loc2`를 만든다(backend/localization/loc2.py, PR 14). 실데이터: 성기사 기준 12개 언어 .loc2, verify IDENTICAL 12.

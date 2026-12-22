@@ -17,7 +17,7 @@ from dd_viewer.shared.models.serialization import TokenEdit,FileInspection
 from dd_viewer.shared.models.validation import RuleVerification
 
 DARKEST=frozenset((FileKind.HERO_INFO,FileKind.HERO_ART,FileKind.EFFECT,FileKind.DARKEST,FileKind.MONSTER_INFO,FileKind.MONSTER_ART,FileKind.DUNGEON_MASH,FileKind.DUNGEON_PROPS))
-JSON_KINDS=frozenset((FileKind.BUFF,FileKind.UPGRADE,FileKind.TRINKET,FileKind.TRINKET_SET,FileKind.QUIRK_LIBRARY,FileKind.JSON,FileKind.DUNGEON,FileKind.TOWN_BUILDING))
+JSON_KINDS=frozenset((FileKind.BUFF,FileKind.UPGRADE,FileKind.TRINKET,FileKind.TRINKET_SET,FileKind.QUIRK_LIBRARY,FileKind.PARTY_LIBRARY,FileKind.TOWN_EVENT,FileKind.JSON,FileKind.DUNGEON,FileKind.TOWN_BUILDING))
 XML_KINDS=frozenset((FileKind.XML,FileKind.MOD_METADATA))
 LOC_KINDS=frozenset((FileKind.LOCALIZATION,))
 TEXT=DARKEST|JSON_KINDS|XML_KINDS|LOC_KINDS

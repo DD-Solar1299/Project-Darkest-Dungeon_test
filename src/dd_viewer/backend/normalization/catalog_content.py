@@ -194,10 +194,26 @@ def _groups(result, allowed=None):
     return groups, diagnostics
 
 
+def _dungeon_folder(path, data_id):
+    """(dungeon id, file label). The folder below dungeons/ owns the file: DLC and mods add prefixed
+    files (dungeons/warrens/cc.warrens.conditional.5.mash.darkest), so the name alone is not the id."""
+    parts = path.split("/")
+    folded = [p.casefold() for p in parts[:-1]]
+    at = len(folded) - 1 - folded[::-1].index("dungeons") if "dungeons" in folded else -1
+    folder = parts[at + 1] if 0 <= at < len(parts) - 2 else None
+    if folder is None:
+        dungeon, _, variant = data_id.partition(".")
+        return dungeon, variant
+    labels = data_id.split(".")
+    if folder in labels:
+        labels.remove(folder)
+    return folder, ".".join(labels)
+
+
 def _mash(result, data_id):
     # crypts.mash.darkest → dungeon "crypts"; crypts.3.mash.darkest → variant "3";
     # crypts.conditional.1.mash.darkest → variant "conditional.1". Variants are file labels only.
-    dungeon, _, variant = data_id.partition(".")
+    dungeon, variant = _dungeon_folder(result.ref.path, data_id)
     groups, diagnostics = _groups(result)
     claims = []
     for group in groups:
@@ -209,7 +225,7 @@ def _mash(result, data_id):
 
 
 def _props(result, data_id):
-    dungeon = data_id.partition(".")[0]
+    dungeon = _dungeon_folder(result.ref.path, data_id)[0]
     groups, diagnostics = _groups(result)
     claims = []
     for group in groups:
@@ -233,6 +249,11 @@ def _walk_upgrade_trees(value, out):
 
 
 def _building(result, data_id):
+    # The building is named by its folder (campaign/town/buildings/<b>/...): a mod may add
+    # com.nomad_wagon.building.json beside nomad_wagon.building.json for the same building.
+    parts = result.ref.path.split("/")
+    if len(parts) >= 3 and parts[-3].casefold() == "buildings" and parts[-2]:
+        data_id = parts[-2]
     value = result.structured
     if not isinstance(value, JsonObject):
         raise ValueError("building definition must be an object")
@@ -278,10 +299,13 @@ def _results(row):
 
 
 def _curio_blocks(rows):
+    """Blocks start at the title row. Its number can be missing (Crimson Court key chests), so the
+    "ID STRING" row right below also marks a start."""
     blocks, current = [], None
     for number, row in enumerate(rows, 1):
         first, title = _cell(row, 1), _cell(row, 2)
-        if first.isdigit() and title:
+        below = _cell(rows[number], 2) if number < len(rows) else ""
+        if title and (first.isdigit() or below == "ID STRING"):
             current = {"number": first, "title": title, "alignment": _cell(row, 4), "start": number,
                 "id": None, "region": [], "full_curio": None, "tags": [], "results": [], "items": [], "rows": []}
             blocks.append(current)
