@@ -14,6 +14,8 @@ The app discovers every file in this package at start and merges what each decla
                  ``read_scope`` or starting with ``read_scope + "."`` is sent to
                  ``factory(store).read(query, allowed_sources=ids, scopes=SourceScopes, cancelled=fn)``
                  which returns a ``Result``. The factory is ``"package.module:factory"``.
+- ``app_context()`` gives panels and factories the app data folder, protected folders and the
+                 saved-Workspace storage (``app_context().workspace_saves()``).
 - ``strings``    a JSON file next to the module file: ``{"ko": {...}, "en": {...}}``. Keys start with
                  ``"alpha.<module_id>."``; other UI languages fall back to English.
 - ``categories`` extra shared-catalog categories as plain dicts (CatalogCategory fields), served by
@@ -92,6 +94,30 @@ class ScreenModule:
         if bool(self.categories) != bool(self.catalog_provider):
             raise ValueError(f"module {self.module_id}: categories and catalog_provider go together")
         return self
+
+
+@dataclass(frozen=True, slots=True)
+class AppContext:
+    """What the composition root knows and modules may need (e.g. saved Workspace copies)."""
+    app_root: object = None            # Path of the app data folder, or None (memory only)
+    protected_roots: tuple = ()        # folders the app must never write (program, game, ...)
+
+    def workspace_saves(self):
+        """The same saved-Workspace storage the Export screen uses."""
+        from dd_viewer.bootstrap import _workspace_saves
+        return _workspace_saves(self.app_root)
+
+
+_CONTEXT = [AppContext()]
+
+
+def set_app_context(context):
+    _CONTEXT[0] = context
+
+
+def app_context():
+    """Call from a module's panel or service factory: app data folder, protected folders, saves."""
+    return _CONTEXT[0]
 
 
 def load(reference):

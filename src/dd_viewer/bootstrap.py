@@ -172,7 +172,8 @@ def main(argv=None,*,app_root=None):
     if local and Path(local).is_absolute():
         protected.append(Path(local)/"DDViewer")
     diagnostics=create_diagnostics()
-    from dd_viewer.modules import modules
+    from dd_viewer.modules import modules,set_app_context,AppContext
+    set_app_context(AppContext(app_root=app_root,protected_roots=tuple(protected)))
     navigation=RouteRegistry(enabled_routes=(*APP_ROUTES,*module_routes()),extensions=modules())
     ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
     if app_root is not None:
