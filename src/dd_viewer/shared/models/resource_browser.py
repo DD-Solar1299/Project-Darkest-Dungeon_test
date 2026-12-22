@@ -1,0 +1,94 @@
+"""Resource Manager > resource browser (CR-V2-RES-001, S01/S02): pure row and detail projections.
+
+One row is one committed file of one registered source. Groups follow the file extension only.
+``issue`` describes what the committed inventory shows (a texture an atlas names was not found);
+it is not a verdict about whether the game can load the file.
+"""
+from dataclasses import dataclass, field
+from uuid import UUID
+from dd_viewer.shared.models.address import Address, MAX_LENGTH
+from dd_viewer.shared.models.catalog import CatalogLink, CatalogSection
+
+ROUTE = "tools.resource_manager"
+LIST_SCOPE = "resource.list"
+DETAIL_SCOPE = "resource.detail"
+GROUPS = ("IMAGE", "ANIMATION", "MEDIA", "TEXT", "FONT", "LAYOUT", "DATA", "OTHER")
+# What this program can do with the file today.
+SUPPORT = ("PREVIEW", "METADATA", "RECORDS", "TRANSLATION", "LIST_ONLY")
+ISSUES = ("PAGE_NOT_FOUND", "ATLAS_NOT_FOUND", "UNREADABLE", "UNSUPPORTED_VERSION")
+MAX_ROWS = 1000
+MAX_TEXT = 128
+MAX_LINKS = 40
+
+_SUFFIX_GROUPS = (
+    (".layout.darkest", "LAYOUT"), (".colours.darkest", "LAYOUT"),
+    (".string_table.xml", "TEXT"), (".loc2", "TEXT"), (".loc", "TEXT"),
+    (".png", "IMAGE"), (".jpg", "IMAGE"), (".jpeg", "IMAGE"), (".tga", "IMAGE"), (".dds", "IMAGE"),
+    (".skel", "ANIMATION"), (".atlas", "ANIMATION"),
+    (".bank", "MEDIA"), (".fsb", "MEDIA"), (".ogg", "MEDIA"), (".wav", "MEDIA"), (".mp3", "MEDIA"),
+    (".bik", "MEDIA"), (".bk2", "MEDIA"), (".mp4", "MEDIA"), (".webm", "MEDIA"), (".ogv", "MEDIA"),
+    (".fnt", "FONT"), (".ttf", "FONT"), (".otf", "FONT"),
+    (".darkest", "DATA"), (".json", "DATA"), (".csv", "DATA"), (".xml", "DATA"), (".txt", "DATA"),
+)
+
+
+def group_of(path):
+    name = path.casefold()
+    return next((group for suffix, group in _SUFFIX_GROUPS if name.endswith(suffix)), "OTHER")
+
+
+def support_of(path, has_records=False):
+    name = path.casefold()
+    if name.endswith(".png"):
+        return "PREVIEW"
+    if name.endswith((".skel", ".atlas")):
+        return "METADATA"
+    if name.endswith(".string_table.xml"):
+        return "TRANSLATION"
+    return "RECORDS" if has_records else "LIST_ONLY"
+
+
+def top_folder(path):
+    return path.split("/", 1)[0] if "/" in path else ""
+
+
+def resource_address(path, source_id=None):
+    """Internal address of one file, or None when it would exceed the address length limit."""
+    params = (("path", path),) + ((("source", str(source_id)),) if source_id is not None else ())
+    text = Address(ROUTE, params).format()
+    return text if len(text) <= MAX_LENGTH else None
+
+
+@dataclass(frozen=True, slots=True)
+class ResourceRow:
+    source_id: UUID
+    source_label: str
+    path: str
+    group: str
+    size_bytes: int
+    dimensions: tuple[int, int] | None = None
+    issue: str | None = None
+    same_path: int = 0              # other registered sources that hold a file at this path
+
+
+@dataclass(frozen=True, slots=True)
+class ResourcePage:
+    rows: tuple[ResourceRow, ...]
+    total: int                                 # rows matching every filter
+    counts: tuple[tuple[str, int], ...]        # group -> files in scope (before group/folder/text filters)
+    folders: tuple[str, ...]
+    files_total: int
+    issues_total: int
+    offset: int
+    index_revision: int
+    truncated: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class ResourceDetail:
+    row: ResourceRow
+    support: str
+    sections: tuple[CatalogSection, ...]
+    index_revision: int
+    links: tuple[CatalogLink, ...] = field(default=())   # screens that use this file
+    image: object = None                                 # HeroImage-shaped PNG preview (runtime attaches it)

@@ -1182,6 +1182,22 @@ class IndexStore:
         observed = self.resource_observation(entry.ref)
         return entry, (observed[0] if observed is not None and not observed[2] else None)
 
+    def resource_observations(self, source_id):
+        """Every committed static resource observation of one source (resource browser)."""
+        out = []
+        for row in self._db.execute("SELECT f.source_id,f.path,f.source_type,f.fingerprint,f.entry_payload,r.status,"
+                "r.metadata,r.diagnostics FROM files f JOIN resource_files r ON f.source_id=r.source_id AND f.path=r.path "
+                "WHERE f.source_id=?", (str(source_id),)):
+            out.append(ResourceFileObservation(self._file_entry(row).ref, MetadataStatus(row["status"]),
+                json.loads(row["metadata"]), tuple(json.loads(row["diagnostics"]))))
+        return tuple(out)
+
+    def records_for_file(self, source_id, path):
+        """Records parsed from one committed file, by the definition path in their payload."""
+        return tuple(self._ref(row) for row in self._db.execute(
+            "SELECT * FROM records WHERE source_id=? AND json_extract(payload,'$.path')=? ORDER BY data_type,data_id,record_id",
+            (str(source_id), path)))
+
     def resource_observation(self, ref):
         ref.require_exact()
         row = self._db.execute("SELECT f.*,r.status AS resource_status,r.metadata AS resource_metadata,r.diagnostics AS resource_diagnostics "
