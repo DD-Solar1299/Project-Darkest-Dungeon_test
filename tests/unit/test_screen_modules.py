@@ -95,6 +95,9 @@ def test_module_read_dispatch_and_shell_wiring(sample, tmp_path, monkeypatch):
         assert not window.open_address("dd1://analysis.relations?q=x").supported      # undeclared parameter
         window.open_route("curio.list")                                                # module wins over catalog
         assert not panel.isHidden() and window.catalog_panel.isHidden()
+        assert window.open_address("dd1://hero.list?q=crusader").supported           # hero list search address
+        assert window.hero_list_panel.search.text() == "crusader"
+        assert not window.open_address("dd1://hero.list?id=crusader").supported
         window.open_route("codex.trinket")
         assert panel.isHidden() and not window.catalog_panel.isHidden()
     finally:
