@@ -243,6 +243,12 @@ def observe_entry(scope, entry):
         return ResourceFileObservation(ref, MetadataStatus.UNKNOWN, diagnostics=("bounded read unavailable",))
     if hashlib.sha256(raw).hexdigest() != ref.fingerprint.digest:
         return ResourceFileObservation(ref, MetadataStatus.STALE, diagnostics=("fingerprint changed",))
+    return observe_bytes(ref, raw)
+
+
+def observe_bytes(ref, raw):
+    """Observation of bytes the caller has already matched to ``ref.fingerprint``."""
+    from dd_viewer.shared.models.resource_metadata import ResourceFileObservation, MetadataStatus
     try:
         path = ref.path.casefold()
         if path.endswith(".png"):

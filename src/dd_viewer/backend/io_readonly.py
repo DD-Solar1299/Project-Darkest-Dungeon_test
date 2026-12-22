@@ -65,7 +65,9 @@ def read_checked(root: Path, relative: str, *, max_bytes: int, expected_digest: 
     return data
 
 
-def digest_checked(root: Path, relative: str, *, cancelled=lambda: False):
+def digest_checked(root: Path, relative: str, *, cancelled=lambda: False, keep=None):
+    """(sha256, stat). ``keep`` is an optional list that receives the hashed blocks, so that a caller
+    that also needs the bytes does not read the file twice."""
     path = under(root, relative)
     before = path.lstat()
     digest = hashlib.sha256()
@@ -79,6 +81,8 @@ def digest_checked(root: Path, relative: str, *, cancelled=lambda: False):
             if not block:
                 break
             digest.update(block)
+            if keep is not None:
+                keep.append(block)
         if signature(os.fstat(stream.fileno())) != signature(before):
             raise UnsafePath("file changed during hash")
     if signature(under(root, relative).lstat()) != signature(before):
