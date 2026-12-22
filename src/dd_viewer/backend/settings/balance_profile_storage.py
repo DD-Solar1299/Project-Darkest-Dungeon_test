@@ -27,13 +27,20 @@ def encode(body):
     return _dump({**body, "sha256": sha256(_dump(body).encode()).hexdigest()}).encode()
 
 
-def decode(raw):
+def decode_body(raw, schema, keys):
     body = json.loads(raw.decode("utf-8"))
-    if not isinstance(body, dict) or body.get("schema") != SCHEMA:
-        raise ValueError("profile schema")
+    if not isinstance(body, dict) or body.get("schema") != schema:
+        raise ValueError("saved schema")
     if body.pop("sha256", None) != sha256(_dump(body).encode()).hexdigest():
-        raise ValueError("profile digest")
-    if set(body) != KEYS or not isinstance(body["filters"], dict) or not isinstance(body["rows"], dict):
+        raise ValueError("saved digest")
+    if set(body) != keys:
+        raise ValueError("saved fields")
+    return body
+
+
+def decode(raw):
+    body = decode_body(raw, SCHEMA, KEYS)
+    if not isinstance(body["filters"], dict) or not isinstance(body["rows"], dict):
         raise ValueError("profile fields")
     return body
 
