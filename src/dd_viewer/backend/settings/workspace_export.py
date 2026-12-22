@@ -9,6 +9,10 @@ must pass the same syntax check the editor uses; if any file fails, nothing is w
 The folder is filled under a temporary name and renamed when complete, so a half-written
 export never appears under its final name.
 
+A combined mod from Tools > Mod Builder also holds images, sounds and other files this program
+has no syntax check for. Those known types are written byte for byte and the manifest marks
+them ``"checked": false``; any other unreadable type still blocks the export.
+
 ``*.string_table.xml`` files are exported as XML. The game reads compiled ``.loc2``; building
 .loc2 is left to the game's own localization tool (format not verified here), and the guide
 file says so.
@@ -28,6 +32,7 @@ from dd_viewer.shared.models.parsed import ParseStatus
 
 FOLDER = "exports"
 RESERVED = ("manifest.json", "README_내보내기.txt")
+_RESERVED_KEYS = frozenset(name.casefold() for name in RESERVED)
 
 GUIDE = """DD Viewer 내보내기 / Export
 ==========================
@@ -48,6 +53,28 @@ the game, mod or Save folders. Copy the files into a mod folder keeping their su
 *.string_table.xml must be built into per-language .loc2 with the game's own localization
 tool (localization.exe in the game folder); the .loc2 format is not verified by this program. manifest.json lists SHA-256 digests.
 """
+
+
+# Types a mod carries that have no syntax reader here: copied as they are, never edited.
+OPAQUE = (".png", ".atlas", ".skel", ".loc2", ".bank", ".ogg", ".wav", ".mp3", ".ttf", ".fnt", ".font", ".bik",
+          ".mp4", ".wmv", ".csv", ".txt")
+
+
+def file_problem(inspect, workspace_id, file):
+    """(why the file may not be exported or None, whether its syntax was checked)."""
+    if file.path.casefold() in _RESERVED_KEYS:
+        return "RESERVED_NAME", False
+    try:
+        syntax = inspect(workspace_id, file).syntax
+    except (ValueError, TypeError, UnicodeError, RecursionError):
+        syntax = ParseStatus.ERROR
+    if syntax is ParseStatus.OK:
+        return None, True
+    if syntax is ParseStatus.UNSUPPORTED and file.path.casefold().endswith(OPAQUE):
+        if not file.content or (file.path.casefold().endswith(".png") and not file.content.startswith(b"\x89PNG\r\n\x1a\n")):
+            return ParseStatus.ERROR.value, False
+        return None, False
+    return syntax.value, False
 
 
 @dataclass(frozen=True, slots=True)
@@ -110,16 +137,11 @@ def refuse_reason(folder, forbidden=()):
 
 def export_project(root, project, *, inspect, forbidden=(), clock=None, destination=None):
     """Check every file, then write the whole copy or nothing. Returns ExportOutcome."""
-    blocked = []
+    blocked, checked = [], {}
     for f in project.files:
-        try:
-            syntax = inspect(project.workspace_id, f).syntax
-        except (ValueError, TypeError, UnicodeError, RecursionError):
-            syntax = ParseStatus.ERROR
-        if syntax is not ParseStatus.OK:
-            blocked.append((f.path, syntax.value))
-        elif f.path in RESERVED:
-            blocked.append((f.path, "RESERVED_NAME"))
+        problem, checked[f.path] = file_problem(inspect, project.workspace_id, f)
+        if problem is not None:
+            blocked.append((f.path, problem))
     tables = sum(1 for f in project.files if is_string_table(f.path))
     if blocked or not project.files:
         return ExportOutcome(None, (), tuple(blocked) or (("-", "EMPTY"),), tables)
@@ -156,6 +178,7 @@ def export_project(root, project, *, inspect, forbidden=(), clock=None, destinat
                 os.fsync(handle.fileno())
             o = f.origin
             rows.append({"path": f.path, "size": len(f.content), "sha256": sha256(f.content).hexdigest(),
+                         "checked": checked[f.path],
                          "source_type": o.source_ref.source_type.value if o else None,
                          "source_path": o.file_ref.path if o else None,
                          "source_sha256": o.file_ref.fingerprint.digest if o else None,
