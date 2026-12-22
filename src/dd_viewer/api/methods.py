@@ -26,6 +26,8 @@ class Method:
     name: str
     tier: int
     build: Callable[[Mapping[str, Any], Callable[[Any], PageCursor | None]], ReadCommand] | None = None
+    # Synchronous, read-only service call that needs no read session (JSON-able return value).
+    local: Callable[[Mapping[str, Any]], Any] | None = None
 
 
 def _text(p: Mapping[str, Any], key: str, default: str | None = None, *, limit: int = 256) -> str:
@@ -186,6 +188,20 @@ def _limit(p) -> int:
     return limit
 
 
+def _hero_template(name: str, allowed: tuple[str, ...]):
+    """mod.hero_template read commands (PR 8). ``write`` is never exposed: it needs approval in the app."""
+    def call(p):
+        unknown = set(p) - set(allowed)
+        if unknown:
+            raise InvalidParams(f"unexpected arguments: {sorted(unknown)}")
+        from dd_viewer.backend.services.modding.hero_template_io import COMMANDS, HeroTemplateService
+        spec = COMMANDS["mod.hero_template." + name]
+        if spec["access"] != "read":
+            raise InvalidParams("not a read command")
+        return spec["handler"](HeroTemplateService(), **dict(p))
+    return call
+
+
 METHODS: dict[str, Method] = {m.name: m for m in (
     Method("session.hello", 1),
     Method("system.capabilities", 1),
@@ -201,9 +217,15 @@ METHODS: dict[str, Method] = {m.name: m for m in (
     Method("catalog.list", 1, _catalog_list),
     Method("catalog.get", 1, _catalog_get),
     Method("translation.table", 1, _translation),
+    Method("mod.hero_template.catalog", 1, local=_hero_template("catalog", ())),
+    Method("mod.hero_template.check_id", 1, local=_hero_template("check_id", ("hero_id",))),
     # Tier 2: only when the user allows extended access in the app settings.
     Method("ui.open", 2),
     Method("file.read", 2, _file_read),
     Method("loc.files", 2, _loc_files),
     Method("loc.diagnose", 2, _loc_diagnose),
+    # Read files from folders the caller names (game folder, mod folder): extended access only.
+    Method("mod.hero_template.plan", 2, local=_hero_template(
+        "plan", ("hero_id", "game", "base", "components", "mod_title", "display_name"))),
+    Method("mod.hero_template.check", 2, local=_hero_template("check", ("hero_id", "folder", "game"))),
 )}

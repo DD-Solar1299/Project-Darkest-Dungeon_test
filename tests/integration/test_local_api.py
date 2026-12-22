@@ -53,8 +53,10 @@ def wait_for(predicate, timeout=8):
 def test_method_table_tiers_and_hides_internal_names():
     tier1 = {"session.hello", "system.capabilities", "system.status", "source.list", "data.search",
              "data.list", "data.get", "hero.get", "hero.build", "hero.codex", "hero.skins",
-             "catalog.list", "catalog.get", "translation.table"}
-    tier2 = {"ui.open", "file.read", "loc.files", "loc.diagnose"}
+             "catalog.list", "catalog.get", "translation.table",
+             "mod.hero_template.catalog", "mod.hero_template.check_id"}
+    tier2 = {"ui.open", "file.read", "loc.files", "loc.diagnose", "mod.hero_template.plan", "mod.hero_template.check"}
+    assert not any("write" in name for name in METHODS)
     assert {n for n, m in METHODS.items() if m.tier == 1} == tier1
     assert {n for n, m in METHODS.items() if m.tier == 2} == tier2 and set(METHODS) == tier1 | tier2
     assert not any(op.value in METHODS or op.value.lower() in METHODS for op in ReadOperation)
@@ -290,3 +292,26 @@ def test_catalog_and_translation_reads(tmp_path):
         assert str(tmp_path) not in json.dumps(listed) + json.dumps(table)
     finally:
         session.close()
+
+
+def test_hero_template_reads_and_write_is_never_exposed(tmp_path):
+    api = ApiDispatcher(SessionExecutor(None))
+    basic, extended = Connection(), Connection(tiers=frozenset({1, 2}))
+    for conn in (basic, extended):
+        call(api, conn, "session.hello", {"client": "t"})
+    catalog = call(api, basic, "mod.hero_template.catalog")["result"]
+    assert catalog["status"] == "OK" and catalog["data"]["components"]
+    assert call(api, basic, "mod.hero_template.check_id", {"hero_id": "my_hero"})["result"]["data"] == []
+    assert call(api, basic, "mod.hero_template.check_id", {"hero_id": "x", "game": "/"})["error"]["code"] == -32602
+    assert call(api, basic, "mod.hero_template.check_id")["error"]["code"] == -32602
+    denied = call(api, basic, "mod.hero_template.plan", {"hero_id": "my_hero"})["result"]
+    assert denied["errors"][0]["code"] == "ACCESS_DENIED"
+    plan = call(api, extended, "mod.hero_template.plan", {"hero_id": "my_hero", "mod_title": "Test"})["result"]
+    assert plan["status"] == "OK" and plan["data"]["hero_id"] == "my_hero" and plan["data"]["files"]
+    folder = tmp_path / "mod"
+    folder.mkdir()
+    before = sorted(p.name for p in folder.iterdir())
+    checked = call(api, extended, "mod.hero_template.check", {"hero_id": "my_hero", "folder": str(folder)})["result"]
+    assert checked["status"] == "OK" and sorted(p.name for p in folder.iterdir()) == before
+    assert call(api, extended, "mod.hero_template.write", {"hero_id": "my_hero", "output": str(tmp_path)})["error"]["code"] == -32601
+    assert not (tmp_path / "my_hero").exists()

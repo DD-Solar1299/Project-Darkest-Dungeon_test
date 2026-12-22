@@ -89,6 +89,9 @@ class ApiDispatcher:
         if method.tier not in conn.tiers:
             reply(self._result(rid, problem(ErrorCode.ACCESS_DENIED, ErrorCategory.AUTH, "api.tier_denied"), conn))
             return
+        if method.local is not None:
+            reply(self._service(rid, method.local, params, conn))
+            return
         if method.build is None:
             reply(self._result(rid, self._local(method.name, params, conn), conn))
             return
@@ -120,6 +123,17 @@ class ApiDispatcher:
         if name == "system.status":
             data["busy"] = bool(self.executor.busy)
         return Result(ResultStatus.OK, data)
+
+    def _service(self, rid: Any, call: Callable[[Mapping[str, Any]], Any], params: Mapping[str, Any], conn: Connection) -> dict:
+        try:
+            data = call(params)
+        except (InvalidParams, TypeError, KeyError) as exc:
+            return self._error(rid, INVALID_PARAMS, f"Invalid params: {exc}")
+        except ValueError:
+            return self._result(rid, problem(ErrorCode.INVALID_INPUT, ErrorCategory.VALIDATION, "api.invalid_input"), conn)
+        except OSError:
+            return self._result(rid, problem(ErrorCode.IO_ERROR, ErrorCategory.IO, "api.io_error"), conn)
+        return self._result(rid, Result(ResultStatus.OK, data), conn)
 
     def _open(self, params: Mapping[str, Any]) -> Result:
         address = params.get("address")

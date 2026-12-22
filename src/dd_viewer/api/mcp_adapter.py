@@ -15,6 +15,7 @@ from collections.abc import Callable, Mapping
 from typing import Any, TextIO
 
 from dd_viewer.api import API_VERSION
+from dd_viewer.api.methods import METHODS
 
 LATEST = "2025-11-25"
 SUPPORTED = (LATEST, "2025-06-18", "2025-03-26", "2024-11-05")
@@ -76,6 +77,10 @@ TOOLS: dict[str, tuple[str, dict]] = {
                                                                             "limit": {"type": "integer", "minimum": 1, "maximum": 200},
                                                                             "source_ids": {"type": "array", "items": {"type": "string"}},
                                                                             "source_types": _TYPES}, ("language",))}),
+    "dd1.hero_template.catalog": ("mod.hero_template.catalog", {"description": "Hero mod template: components, required files and rules for making a new hero.",
+                                                                "inputSchema": _schema({})}),
+    "dd1.hero_template.check_id": ("mod.hero_template.check_id", {"description": "Check whether a new hero id is valid and unused.",
+                                                                  "inputSchema": _schema({"hero_id": {"type": "string"}}, ("hero_id",))}),
     # Tier 2: listed only while the user allows extended access in the app settings.
     "dd1.ui.open": ("ui.open", {"description": "Show a screen in the user's app, e.g. dd1://hero.list.",
                                 "inputSchema": _schema({"address": {"type": "string", "pattern": "^dd1://"}}, ("address",))}),
@@ -91,8 +96,16 @@ TOOLS: dict[str, tuple[str, dict]] = {
                                                                   "source_language": _LANG, "target_language": _LANG},
                                                                  ("source_id", "source_type", "file_ref", "index_revision",
                                                                   "source_language", "target_language"))}),
+    "dd1.hero_template.plan": ("mod.hero_template.plan", {"description": "Plan (not write) the files of a new hero mod; optional game folder and base hero to copy texts from.",
+                                                          "inputSchema": _schema({"hero_id": {"type": "string"}, "game": {"type": "string"}, "base": {"type": "string"},
+                                                                                  "components": {"type": "array", "items": {"type": "string"}},
+                                                                                  "mod_title": {"type": "string"}, "display_name": {"type": "string"}}, ("hero_id",))}),
+    "dd1.hero_template.check": ("mod.hero_template.check", {"description": "Check an existing hero mod folder for missing or broken files (read-only).",
+                                                            "inputSchema": _schema({"hero_id": {"type": "string"}, "folder": {"type": "string"}, "game": {"type": "string"}},
+                                                                                   ("hero_id", "folder"))}),
 }
-TIER1 = tuple(n for n in TOOLS if not n.startswith(("dd1.ui.", "dd1.file.", "dd1.loc.")))
+# Tools always listed; the rest appear only while the app allows them (extended access).
+TIER1 = tuple(n for n, (api, _) in TOOLS.items() if METHODS[api].tier == 1)
 
 
 class ApiUnavailable(RuntimeError):
