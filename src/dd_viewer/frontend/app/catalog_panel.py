@@ -92,6 +92,9 @@ class CatalogPanel(QWidget):
     # -- routing --------------------------------------------------------
     def show_route(self,route):
         category=CATEGORY_BY_ROUTE.get(route)
+        owner=getattr(self.shell,"module_for_route",None)
+        if category is not None and owner is not None and owner(route) is not None:
+            category=None   # a screen module (dd_viewer.modules) owns this route
         self.setVisible(category is not None)
         if category is None:
             return

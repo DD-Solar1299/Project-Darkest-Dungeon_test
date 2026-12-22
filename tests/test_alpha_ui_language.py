@@ -19,7 +19,9 @@ def test_alpha_catalogs_and_route_keys():
 def test_alpha_delta_is_separate_complete_and_resolvable():
     from dd_viewer.frontend.ui_language import _delta
     keys=set(_delta("en"))
-    assert len(keys)==582
+    # Floor, not exact: new screens add strings in their own module file (dd_viewer.modules),
+    # so this shared test no longer changes with every screen.
+    assert len(keys)>=590
     for language in LANGUAGE_IDS:
         assert set(_delta(language))==keys
         assert keys.isdisjoint(_catalog(language))

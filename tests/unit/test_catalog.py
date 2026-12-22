@@ -307,3 +307,53 @@ def test_compare_with_original_and_trinket_icon(tmp_path):
     assert with_icon.image.status == "PNG_READY" and with_icon.image.dimensions == (2, 2)
     assert with_icon.image_path == "panels/icons_equip/trinket/inv_trinket+sun_ring.png"
     assert attach_icon(original, store=store, scopes=scopes).image.status == "MISSING"
+
+
+EFFECTS = b'''effect: .name "Stun 1" .target "target" .chance 100% .stun 1 .on_hit true .on_miss false
+effect: .name "Push 1A" .target "target" .chance 100% .push 1 .on_hit true .on_miss false
+effect: .name "Sun Ward" .target "performer" .chance 100% .buff_ids "sun_ring_1" .on_hit true
+'''
+BUFFS = b'{"buffs":[{"id":"sun_ring_1","stat_type":"combat_stat_multiply","stat_sub_type":"damage_low","amount":0.1,"remove_if_not_active":false,"rule_type":"always","is_false_rule":false,"rule_data":{"float":0,"string":""}}]}'
+
+
+def test_effect_and_buff_codex_link_both_ways(tmp_path):
+    def extra(tmp):
+        s = scope(tmp / "base2")
+        put(s.root, "effects/base.effects.darkest", EFFECTS)
+        put(s.root, "shared/buffs/base.buffs.json", BUFFS)
+        return s
+    store, scopes = index(tmp_path, extra)
+    catalog = CatalogService(store)
+    allowed = tuple(s.ref.source_id for s in scopes)
+    # Monster skill → effect links.
+    mref = catalog.find("monster", "skeleton_defender_A", allowed_sources=allowed)[0]
+    msec = {s.title_key: s for s in catalog.detail(mref, allowed_sources=allowed, language="english").data.sections}
+    assert [l.data_id for l in msec["alpha.catalog.section.skills"].links] == ["Stun 1", "Push 1A"]
+    eref = catalog.find("effect", "Stun 1", allowed_sources=allowed)[0]
+    edetail = catalog.detail(eref, allowed_sources=allowed, language="english").data
+    esec = {s.title_key: s for s in edetail.sections}
+    assert dict(esec["alpha.catalog.section.effect_fields"].rows)["stun"] == "1"
+    assert [l.data_id for l in esec["alpha.catalog.section.used_by_monsters"].links] == ["skeleton_defender_A"]
+    assert parse_address(esec["alpha.catalog.section.used_by_monsters"].links[0].address).route_id == "monster.list"
+    # Buff: values, and who uses it (trinket + effect).
+    bref = catalog.find("buff", "sun_ring_1", allowed_sources=allowed)[0]
+    bsec = {s.title_key: s for s in catalog.detail(bref, allowed_sources=allowed, language="english").data.sections}
+    assert dict(bsec["alpha.catalog.section.buff_fields"].rows)["stat_sub_type"] == "damage_low"
+    assert [l.data_id for l in bsec["alpha.catalog.section.used_by_trinkets"].links] == ["sun_ring"]
+    assert [l.data_id for l in bsec["alpha.catalog.section.used_by_effects"].links] == ["Sun Ward"]
+    tref = catalog.find("trinket", "sun_ring", allowed_sources=allowed)[0]
+    tsec = {s.title_key: s for s in catalog.detail(tref, allowed_sources=allowed, language="english").data.sections}
+    link = tsec["alpha.catalog.section.buffs"].links[0]
+    assert link.data_id == "sun_ring_1" and parse_address(link.address).route_id == "codex.buff"
+    from dd_viewer.shared.contracts.query import Query
+    listed = catalog.list(Query("catalog.effect", "english"), allowed_sources=allowed).data
+    assert {i.data_id for i in listed.items} == {"Stun 1", "Push 1A", "Sun Ward"}
+
+
+def test_app_routes_are_all_supported():
+    """The app's enabled route list must build (a bad route stops the app at start)."""
+    from dd_viewer.bootstrap import APP_ROUTES
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE
+    registry = RouteRegistry(enabled_routes=APP_ROUTES)
+    assert all(registry.resolve_menu(r).supported for r in CATEGORY_BY_ROUTE)
