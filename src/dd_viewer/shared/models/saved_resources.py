@@ -10,7 +10,8 @@ ACTIONS = ("REPLACE", "ADD", "REMOVE")
 # Shown to the user before the change; none of them blocks it.
 WARNINGS = ("SIZE_DIFFERS", "ATLAS_USES", "OLD_LOC2")
 REFUSALS = ("no_app_data", "copy_missing", "changed", "file_missing", "file_exists", "bad_path", "other_type",
-    "unreadable", "too_large", "last_file", "same_content", "nothing_to_undo", "not_saved", "bad_edit", "no_image_tool")
+    "unreadable", "too_large", "last_file", "same_content", "nothing_to_undo", "not_saved", "bad_edit", "no_image_tool",
+    "bad_hero", "bad_slot", "slot_taken", "same_slot", "no_images", "not_a_skin")
 
 
 @dataclass(frozen=True, slots=True)

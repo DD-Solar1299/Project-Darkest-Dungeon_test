@@ -88,7 +88,7 @@ class SavedResourceService:
         self._undo = {}                    # copy id -> [(token after the change, files before it)]
 
     # -- read ---------------------------------------------------------
-    def _load(self, copy_id):
+    def load(self, copy_id):
         if self._saves is None or not self._saves.persistent:
             raise Refused("no_app_data")
         try:
@@ -106,7 +106,7 @@ class SavedResourceService:
             tuple(_row(f.path, f.content) for f in project.files), bool(history) and history[-1][0] == token)
 
     def open(self, copy_id):
-        return self._view(self._load(copy_id))
+        return self._view(self.load(copy_id))
 
     @staticmethod
     def _file(project, path):
@@ -150,22 +150,29 @@ class SavedResourceService:
         return tuple(f.path for f in project.files if f.path.casefold() in built)
 
     def file(self, copy_id, path):
-        project = self._load(copy_id)
+        project = self.load(copy_id)
         f = self._file(project, path)
         row = _row(f.path, f.content)
-        return SavedFileContent(row, self._used_by(project, f.path), self._image(row, f.content))
+        return SavedFileContent(row, self._used_by(project, f.path), self.image_of_row(row, f.content))
 
     @staticmethod
-    def _image(row, content):
+    def image_of_row(row, content):
         if not row.dimensions:
             return None
         w, h = row.dimensions
         fits = len(content) <= MAX_IMAGE_BYTES and max(w, h) <= MAX_DIMENSION and w * h <= MAX_PIXELS
         return HeroImage("RESOURCE", "PNG_READY" if fits else "LIMIT", None, row.dimensions, content if fits else None)
 
+    def image_of(self, path, content):
+        return self.image_of_row(_row(path, content), content)
+
+    @staticmethod
+    def token_of(project):
+        return _token(project)
+
     def edit_image(self, copy_id, token, path, edit):
         """(change to approve, preview) for an ImageEdit of one PNG in the copy. Nothing is stored."""
-        project = self._load(copy_id)
+        project = self.load(copy_id)
         if _token(project) != token:
             raise Refused("changed")
         old = self._file(project, path)
@@ -179,9 +186,9 @@ class SavedResourceService:
             raise Refused("bad_edit", str(error)) from error
         if len(content) > MAX_FILE_BYTES:
             raise Refused("too_large", old.path)
-        self._check_format(project, old.path, content, old.path)
+        self.check_format(old.path, content, old.path)
         change = self._replacement(project, token, old, content)
-        return change, self._image(change.after, content)
+        return change, self.image_of_row(change.after, content)
 
     # -- change -------------------------------------------------------
     def _checked_content(self, project, path, source):
@@ -198,10 +205,10 @@ class SavedResourceService:
             raise Refused("too_large", source.name)
         if _suffix(path) != _suffix(source.name):
             raise Refused("other_type", source.name)
-        self._check_format(project, path, content, source.name)
+        self.check_format(path, content, source.name)
         return content
 
-    def _check_format(self, project, path, content, shown):
+    def check_format(self, path, content, shown):
         try:
             if not content:
                 raise ValueError("empty file")
@@ -212,14 +219,14 @@ class SavedResourceService:
             elif _suffix(path) == ".skel":
                 spine_header_version(content)
             # Same verdict as Export Mod, so a change accepted here is not blocked there.
-            if file_problem(self._inspect, project.workspace_id, WorkspaceFile(uuid4(), path, content))[0] is not None:
+            if file_problem(self._inspect, uuid4(), WorkspaceFile(uuid4(), path, content))[0] is not None:
                 raise ValueError("export check")
         except (ValueError, TypeError, RecursionError) as error:
             raise Refused("unreadable", shown) from error
 
     def check(self, action, copy_id, token, path, source=None):
         """Check one change. ``source`` is the file the user picked for REPLACE and ADD."""
-        project = self._load(copy_id)
+        project = self.load(copy_id)
         if _token(project) != token:
             raise Refused("changed")
         if action == "ADD":
@@ -275,20 +282,42 @@ class SavedResourceService:
 
     def _store(self, project, files):
         new = SavedProject(project.workspace_id, project.generation + 1, now(), files)
+        self._save(new)
+        return new
+
+    def _save(self, project):
         try:
-            self._saves.save(new)
+            self._saves.save(project)
         except (OSError, ValueError) as error:
             raise Refused("not_saved", str(error)) from error
-        return new
 
     def apply(self, change):
         """approved_write: store exactly what ``check`` returned."""
-        project = self._load(change.copy_id)
+        project = self.load(change.copy_id)
         if _token(project) != change.token:
             raise Refused("changed")
-        new = self._store(project, self._files(project, change.action, change.path, change.content))
+        return self._replace_files(project, self._files(project, change.action, change.path, change.content))
+
+    def store_files(self, copy_id, token, files):
+        """approved_write: a checked change of several files at once (saved_skins), undone as one step."""
+        project = self.load(copy_id)
+        if _token(project) != token:
+            raise Refused("changed")
+        return self._replace_files(project, files)
+
+    def create(self, copy_id, files):
+        """approved_write: a new saved copy that starts with these files."""
+        if self._saves is None or not self._saves.persistent:
+            raise Refused("no_app_data")
+        new = SavedProject(copy_id, 0, now(), files)
+        self._save(new)
+        return self._view(new)
+
+    def _replace_files(self, project, files):
+        token = _token(project)
+        new = self._store(project, files)
         history = self._undo.setdefault(project.workspace_id, [])
-        if history and history[-1][0] != change.token:
+        if history and history[-1][0] != token:
             history.clear()                # saved elsewhere in between: older steps no longer apply
         history.append((_token(new), project.files))
         del history[:-MAX_UNDO]
@@ -296,7 +325,7 @@ class SavedResourceService:
 
     def undo(self, copy_id, token):
         """approved_write: restore the files from before the last change made here."""
-        project = self._load(copy_id)
+        project = self.load(copy_id)
         history = self._undo.get(project.workspace_id)
         if _token(project) != token:
             raise Refused("changed")

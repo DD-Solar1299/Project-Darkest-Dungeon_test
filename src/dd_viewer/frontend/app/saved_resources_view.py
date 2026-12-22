@@ -12,7 +12,8 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTab
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.app.image_edit_dialog import ImageEditDialog
 from dd_viewer.frontend.components.dialogs import confirm
-from dd_viewer.frontend.components.primitives import ActionButton,SelectField,TextField,label as plain_label
+from dd_viewer.frontend.app.saved_skins_view import SavedSkinsView
+from dd_viewer.frontend.components.primitives import ActionButton,SegmentChoice,SelectField,TextField,label as plain_label
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.contracts.workspace_copy import CopyProjectsView
@@ -37,7 +38,7 @@ def row_size(row):
 class SavedResourcesView(QWidget):
     _done=Signal(object,object,object)     # (finish, result, error) from the worker thread
 
-    def __init__(self,shell,bridge,service):
+    def __init__(self,shell,bridge,service,skins):
         super().__init__()
         self.setObjectName("savedResources")
         self.shell,self.bridge,self.service=shell,bridge,service
@@ -60,7 +61,10 @@ class SavedResourcesView(QWidget):
         self.copy=SelectField();self.copy.setObjectName("savedCopy")
         self.group=SelectField();self.group.setObjectName("savedGroup")
         self.query=TextField();self.query.setObjectName("savedQuery")
-        top.addWidget(self.copy_label);top.addWidget(self.copy,2);top.addWidget(self.group);top.addWidget(self.query,1)
+        self.mode=SegmentChoice();self.mode.setObjectName("savedMode")
+        self.mode.addItem("","files");self.mode.addItem("","skins")
+        top.addWidget(self.copy_label);top.addWidget(self.copy,2);top.addWidget(self.mode)
+        top.addWidget(self.group);top.addWidget(self.query,1)
         root.addLayout(top)
         actions=QHBoxLayout()
         self.replace_button=self._button("savedReplace",lambda:self.replace_file(),"primary")
@@ -77,7 +81,9 @@ class SavedResourcesView(QWidget):
         root.addLayout(actions)
         self.status=plain_label();self.status.setObjectName("savedStatus");self.status.setWordWrap(True)
         root.addWidget(self.status)
-        body=QHBoxLayout()
+        self.file_view=QWidget()
+        body=QHBoxLayout(self.file_view)
+        body.setContentsMargins(0,0,0,0)
         self.table=QTableWidget(0,3)
         self.table.setObjectName("savedTable")
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -97,14 +103,26 @@ class SavedResourcesView(QWidget):
         self.info=plain_label();self.info.setWordWrap(True);self.info.setMinimumWidth(220)
         side.addWidget(self.image);side.addWidget(self.info);side.addStretch(1)
         body.addLayout(side,2)
-        root.addLayout(body,1)
+        root.addWidget(self.file_view,1)
+        self.skin_view=SavedSkinsView(self,skins)
+        root.addWidget(self.skin_view,1)
         self.copy.currentIndexChanged.connect(lambda *_:self.open_copy(self.copy.currentData()))
         self.group.currentIndexChanged.connect(self.render_files)
         self.query.textChanged.connect(self.render_files)
         self.table.currentCellChanged.connect(lambda r,_c,p,_p:self.select_row() if r!=p else None)
+        self.mode.currentIndexChanged.connect(lambda *_:self.show_mode())
+        self.show_mode()
         if bridge is not None:
             bridge.completed.connect(self.completed)
         self.translate()
+
+    def show_mode(self):
+        skins=self.mode.currentData()=="skins"
+        for widget in (self.file_view,self.group,self.query,self.replace_button,self.edit_button,self.add_button,self.remove_button):
+            widget.setVisible(not skins)
+        self.skin_view.setVisible(skins)
+        if skins:
+            self.skin_view.load()
 
     @staticmethod
     def _button(name,slot,role=None):
@@ -126,6 +144,8 @@ class SavedResourcesView(QWidget):
         for button,key in ((self.replace_button,"replace"),(self.edit_button,"edit_image"),(self.add_button,"add"),(self.remove_button,"remove"),
                 (self.undo_button,"undo"),(self.builder_button,"to_builder"),(self.export_button,"to_export")):
             button.setText(self.say(key));button.setAccessibleName(button.text())
+        self.mode.setItemText(0,self.say("mode.files"));self.mode.setItemText(1,self.say("mode.skins"))
+        self.skin_view.translate()
         current=self.group.currentData()
         self.group.blockSignals(True)
         self.group.clear()
@@ -183,12 +203,12 @@ class SavedResourcesView(QWidget):
         self.copy.blockSignals(False)
         if not self.saved:
             self.view=self.content=None
-            self.render_files();self.render_content()
+            self.render_files();self.render_content();self.skin_view.load()
             self.status.setText(self.say("none"))
         elif index<0:
             # An address or an earlier choice names a copy that is gone; never open another one silently.
             self.view=self.content=None
-            self.render_files();self.render_content()
+            self.render_files();self.render_content();self.skin_view.load()
             self.status.setText(self.say("refused.copy_missing"))
         else:
             self.open_copy(self.copy.currentData())
@@ -212,6 +232,8 @@ class SavedResourcesView(QWidget):
         else:
             self.status.setText(message or self.say("summary",title=view.title or self.say("untitled"),count=len(view.files),
                 size=size_text(sum(f.size_bytes for f in view.files))))
+        if self.mode.currentData()=="skins":
+            self.skin_view.load()
 
     # -- background work ------------------------------------------------
     def run(self,call,finish):
@@ -307,6 +329,7 @@ class SavedResourcesView(QWidget):
         self.remove_button.setEnabled(chosen and len(self.view.files)>1)
         self.add_button.setEnabled(ready)
         self.undo_button.setEnabled(ready and self.view.can_undo)
+        self.skin_view.update_buttons()
         routes=self.shell.state.service
         for button,address in ((self.builder_button,MOD_BUILDER_ADDRESS),(self.export_button,EXPORT_ADDRESS)):
             button.setVisible(routes.resolve_menu(parse_address(address).route_id).supported)

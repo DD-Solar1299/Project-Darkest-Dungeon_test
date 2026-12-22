@@ -196,3 +196,89 @@ def test_saved_copy_edit_between_builder_and_export(tmp_path,monkeypatch):
         w.close()
         session.close()
         set_app_context(before)
+
+
+def test_skins_of_a_saved_copy(tmp_path,monkeypatch):
+    import time
+    from dd_viewer.frontend.app import saved_skins_view as module
+    from dd_viewer.modules import AppContext,app_context,set_app_context
+    from tests.unit.test_saved_skins import skin_folder
+    root=tmp_path/"app";root.mkdir()
+    before=app_context()
+    set_app_context(AppContext(app_root=root))
+    session=create_read_session(app_root=root)
+    bridge=SyncBridge(session)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        owner=w.module_panels["resource"].saved_view
+        skins=owner.skin_view
+        def ready():
+            for _ in range(300):
+                settle()
+                if not owner.busy and owner.task_id is None and not owner.list_pending and not skins.pending:
+                    settle()
+                    if not owner.busy:return
+                time.sleep(.01)
+            raise AssertionError("skins view stayed busy")
+        w.open_address("dd1://tools.resource_manager")
+        panel=w.module_panels["resource"]
+        panel.tabs.setCurrentIndex(panel.tabs.findData("saved"));ready()
+        owner.mode.setCurrentIndex(owner.mode.findData("skins"));ready()
+        assert not skins.isHidden() and owner.file_view.isHidden()
+        assert skins.buttons["new_copy"].isEnabled() and not skins.buttons["add"].isEnabled()
+        folder=skin_folder(tmp_path/"mod")
+        monkeypatch.setattr(module.QFileDialog,"getExistingDirectory",lambda *a,**k:str(folder))
+        asked,answer=[],[True]
+        monkeypatch.setattr(module,"confirm",lambda _p,_t,text:asked.append(text) or answer[0])
+        seen=[]
+        def accept(slot=None,recolour=False):
+            def run(dialog):
+                seen.append((dialog.hero.text(),dialog.slot.currentData()))
+                if slot:dialog.slot.setCurrentIndex(dialog.slot.findData(slot))
+                dialog.recolour.setChecked(recolour)
+                return dialog.DialogCode.Accepted
+            monkeypatch.setattr(module.SkinSlotDialog,"exec",run)
+        accept()
+        skins.buttons["new_copy"].click();ready()
+        assert seen==[("crusader","B")] and len(owner.saved)==1
+        assert skins.table.rowCount()==1 and skins.table.item(0,3).text()=="B"
+        # Copy into the first free slot after the game's own, with other colours.
+        def colours(dialog):
+            dialog.show()
+            assert dialog.shape.isHidden()
+            for _ in range(300):
+                settle()
+                if dialog.ok.isEnabled():break
+                time.sleep(.01)
+            assert dialog.ok.isEnabled()                          # keeping the colours is allowed for a copy
+            dialog.values["brightness"].setValue(50)
+            assert not dialog.ok.isEnabled()
+            for _ in range(300):
+                settle()
+                if dialog.ok.isEnabled():break
+                time.sleep(.01)
+            dialog.accept()
+            return dialog.DialogCode.Accepted
+        monkeypatch.setattr(module.ImageEditDialog,"exec",colours)
+        accept(recolour=True)
+        skins.buttons["copy"].click();ready()
+        assert seen[-1]==("crusader","E") and [skins.table.item(i,3).text() for i in range(2)]==["B","E"]
+        # Saying no changes nothing; one undo takes back the whole skin.
+        answer[0]=False
+        skins.buttons["remove"].click();ready()
+        assert skins.table.rowCount()==2
+        answer[0]=True
+        accept("E")
+        skins.table.setCurrentCell(0,0)
+        skins.buttons["move"].click();ready()
+        assert "crusader_E" in asked[-1] and skins.table.rowCount()==2
+        owner.undo_button.click();ready();owner.undo_button.click();ready()
+        assert [skins.table.item(i,3).text() for i in range(skins.table.rowCount())]==["B"]
+        owner.mode.setCurrentIndex(owner.mode.findData("files"));ready()
+        assert owner.table.rowCount()==3 and skins.isHidden()
+    finally:
+        w.close()
+        session.close()
+        set_app_context(before)
