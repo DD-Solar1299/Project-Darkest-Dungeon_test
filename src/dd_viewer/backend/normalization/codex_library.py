@@ -19,6 +19,8 @@ READABLE = (ParseStatus.OK, ParseStatus.PARTIAL)
 SOUND_SUFFIXES = (".bank", ".fsb", ".ogg", ".wav", ".mp3")
 VIDEO_SUFFIXES = (".ogv", ".bik", ".webm", ".mp4")
 SUBTITLE_SUFFIXES = (".sub", ".srt")
+_COLOUR = re.compile(r"\{colour_start\|[^{}]*\}|\{colour_end\}")
+_NUMBER = re.compile(r"%(\+?)d(%%)?")
 _LINE_KEY = re.compile(r"str_(vo_.+?)(?:_(\d+))?")
 
 
@@ -165,6 +167,26 @@ def subtitle_line(key):
     """Localization key -> (voice line, part number), or None."""
     match = _LINE_KEY.fullmatch(key)
     return (match.group(1), int(match.group(2) or 0)) if match else None
+
+
+def readable(text):
+    """Game text without its colour marks ({colour_start|name}...{colour_end}); the words stay."""
+    return _COLOUR.sub("", text)
+
+
+def camping_effect_text(text, effect):
+    """Game sentence of one camping effect with its amount filled in.
+
+    Observed: "%d%%" sentences take fractions (0.15 = 15%), the others whole numbers. A buff's shown
+    number comes from the buff itself, so its sentence stays without a number. None = not understood."""
+    marks, amount = _NUMBER.findall(text), effect.get("amount")
+    if not marks:
+        return text if "%" not in text else None
+    if effect.get("type") == "buff" or len(marks) != 1 or type(amount) not in (int, float):
+        return None
+    sign, percent = marks[0]
+    value = amount * 100 if percent else amount
+    return _NUMBER.sub(lambda _: f"{value:{'+' if sign else ''}g}{'%' if percent else ''}", text)
 
 
 def position_text(raw):

@@ -194,7 +194,8 @@ def references(kind, text):
         "camping": (("hero_classes", "hero"),),
         "affliction": (("buff_ids", "buff"), ("curio_tag", "curio_tag"), ("effect", "effect"))}
     for key, target in keys["quirk" if kind.type_id == "disease" else kind.type_id]:
-        out += [(target, found, key) for found in _all(value, key)]
+        out += [(target, found, key) for found in _all(value, key)
+            if not (target == "curio_tag" and found.strip().casefold() == "none")]     # the game's own word for "no tag"
     if kind.type_id == "trinket":
         for key in value:
             if key.endswith("_additional_effects"):

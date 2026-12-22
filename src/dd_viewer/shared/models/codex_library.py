@@ -47,7 +47,7 @@ LABELS = {
     "rank": ("열", "rank"), "enemy": ("적", "Enemy"), "ally": ("아군", "Ally"), "self": ("자신", "Self"),
     "all": ("전체", "all"), "one": ("하나", "one"), "random": ("무작위", "random"),
     "hero": ("영웅", "Hero"), "monster": ("몬스터", "Monster"), "type": ("종류", "Type"),
-    "cost": ("야영 점수", "Camping points"), "use_limit": ("사용 횟수", "Uses"), "chance": ("확률", "Chance"),
+    "buff": ("강화", "buff"), "cost": ("야영 점수", "Camping points"), "use_limit": ("사용 횟수", "Uses"), "chance": ("확률", "Chance"),
     "weight": ("가중치", "Weight"), "condition": ("조건", "Condition"), "difficulty": ("난이도", "Difficulty"),
     "dungeon": ("던전", "Dungeon"), "amount": ("개수", "Amount"), "stack": ("한 칸 최대 개수", "Stack limit"),
     "buy": ("구매가", "Buy price"), "sell": ("판매가", "Sell price"), "page": ("쪽", "Page"),

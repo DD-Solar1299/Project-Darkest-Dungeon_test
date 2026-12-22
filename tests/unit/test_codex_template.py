@@ -3,7 +3,7 @@ import json
 import pytest
 from dd_viewer.backend.normalization import codex_library as read
 from dd_viewer.backend.services.common.codex_drafts import CodexDraftService
-from dd_viewer.backend.services.modding.codex_template import CodexTemplateService, DraftError, full_id, path_label, plan, rows, set_value
+from dd_viewer.backend.services.modding.codex_template import references, CodexTemplateService, DraftError, full_id, path_label, plan, rows, set_value
 from dd_viewer.backend.parser.formats import parse_darkest
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -122,6 +122,11 @@ def test_checks():
     quirk = DRAFT_BY_ID["quirk"]
     twice = plan((Draft("quirk", set_value(quirk, quirk.template, ("id",), "q")), Draft("disease", set_value(DRAFT_BY_ID["disease"], DRAFT_BY_ID["disease"].template, ("id",), "q"))), mod_id="mm")
     assert "repeated" in codes(twice, "error")
+
+
+def test_none_is_no_curio_tag():
+    text = set_value(DRAFT_BY_ID["affliction"], DRAFT_BY_ID["affliction"].template, ("curio_tag",), "none")
+    assert not [r for r in references(DRAFT_BY_ID["affliction"], text) if r[0] == "curio_tag"]
 
 
 def test_write_is_only_into_a_new_folder_outside_sources(tmp_path):

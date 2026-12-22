@@ -80,6 +80,7 @@ def codex_files(root):
     put(root, "curios/curio_type_library.csv", CURIO_LIBRARY)
     put(root, "shared/quirk/base.quirk_library.json", dump({"quirks": [{"id": "greedy", "is_positive": False, "is_disease": False,
         "buffs": ["brave"], "curio_tag": "treasure", "curio_tag_chance": 0.2}]}))
+    put(root, "raid/camping/skill_icons/camp_skill_pep_talk.png", _png())
     put(root, "panels/icons_equip/supply/inv_supply+torch_1.png", _png())
     put(root, "panels/icons_equip/supply/inv_supply+torch_0.png", _png())
     put(root, "localization/codex.string_table.xml", LOC.encode())
@@ -146,9 +147,21 @@ def test_hero_camp_and_monster_skill_details(tmp_path):
     assert ids(s["effects"]) == ["Stun 1"]
     detail, s = opened(catalog, allowed, "skill", "camp:pep_talk")
     assert s["effects"].rows == (("1", "One companion · buff · brave · 1 · Chance 75% · Condition afflicted"),)
+    assert detail.image_path == "raid/camping/skill_icons/camp_skill_pep_talk.png"
     assert ids(s["effects"]) == ["brave"] and s["upgrade_cost"].rows == (("0", "gold 1000"),)
     detail, s = opened(catalog, allowed, "skill", "monster:skeleton_defender_A:shield_bash")
     assert ids(s["basic"]) == ["skeleton_defender_A"] and ("2", "Push 1A") in s["effects"].rows
+
+
+def test_camping_effect_sentences():
+    """Sentences and amounts as observed in the original game's files."""
+    say = lambda text, **effect: read.camping_effect_text(read.readable(text), effect)
+    assert say("{colour_start|stressNOT1}Stress{colour_end} -%d", type="stress_heal_amount", amount=25) == "Stress -25"
+    assert say("Stress %+d", type="stress_damage_amount", amount=5) == "Stress +5"
+    assert say("Heal %d%% HP", type="health_heal_max_health_percent", amount=0.15) == "Heal 15% HP"
+    assert say("Cures disease", type="remove_disease", amount=0) == "Cures disease"
+    assert say("Buff +%d%%", type="buff", amount=-0.15) is None
+    assert say("Creates %s", type="item", amount=1) is None and say("Stress -%d", type="x") is None
 
 
 def test_affliction_and_virtue(tmp_path):

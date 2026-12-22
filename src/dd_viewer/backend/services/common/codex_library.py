@@ -192,6 +192,12 @@ def _percent(value):
     return f"{value * 100:g}%" if type(value) in (int, float) and 0 <= value <= 1 else _text(value)
 
 
+def _camp_effect(effect):
+    """Name in the effect's text key; loot effects have one text per loot table."""
+    kind, sub_type = effect.get("type"), effect.get("sub_type")
+    return f"{kind}_{sub_type}" if kind == "loot" and sub_type else kind
+
+
 class CodexLibraryService:
     def __init__(self, store):
         self._store = store
@@ -254,14 +260,14 @@ class CodexLibraryService:
             for lang in languages:
                 for key, values in self._store.localization_texts(sid, lang, keys).items():
                     if (sid, key) not in found and len(values) == 1 and values[0].strip():
-                        found[(sid, key)] = (values[0].strip(), "OK")
+                        found[(sid, key)] = (read.readable(values[0]).strip(), "OK")
         for other in allowed:
             for sid, keys in wanted.items():
                 pending = [k for k in keys if (sid, k) not in found] if sid != other else ()
                 for lang in languages if pending else ():
                     for key, values in self._store.localization_texts(other, lang, pending).items():
                         if (sid, key) not in found and len(values) == 1 and values[0].strip():
-                            found[(sid, key)] = (values[0].strip(), "FALLBACK_SOURCE")
+                            found[(sid, key)] = (read.readable(values[0]).strip(), "FALLBACK_SOURCE")
         return found
 
     def _text(self, sid, key, language, allowed):
@@ -503,14 +509,18 @@ class CodexLibraryService:
         effects, buffs, keys = [e for e in payload.get("effects") or () if isinstance(e, dict)], [], {}
         for effect in effects:
             keys.update({(kind, name): f"camping_skill_{kind}_{name}" for kind, names in (("selection", (effect.get("selection"),)),
-                ("requirement", effect.get("requirements") or ()), ("effect", (effect.get("type"),))) for name in names if name})
+                ("requirement", effect.get("requirements") or ()), ("effect", (_camp_effect(effect),))) for name in names if name})
         texts = self._texts({c.source_id: tuple(keys.values())}, c.language, c.allowed)
         say = lambda kind, name: texts.get((c.source_id, keys.get((kind, name))), (_text(name), ""))[0]
         lines = []
         for number, effect in enumerate(effects, 1):
             chance = effect.get("chance") if isinstance(effect.get("chance"), dict) else {}
-            parts = [say("selection", effect.get("selection")), say("effect", effect.get("type")), _text(effect.get("sub_type")),
-                _text(effect.get("amount")), f"{t('chance')} {_percent(chance['amount'])}" if "amount" in chance else "",
+            # The game's own sentence when its number can be filled in; the file values otherwise.
+            sentence = texts.get((c.source_id, keys.get(("effect", _camp_effect(effect)))), (None, ""))[0]
+            sentence = read.camping_effect_text(sentence, effect) if sentence else None
+            what = [sentence] if sentence else [t("buff") if effect.get("type") == "buff" else _text(effect.get("type")),
+                _text(effect.get("sub_type")), _text(effect.get("amount"))]
+            parts = [say("selection", effect.get("selection")).rstrip(" :"), *what, f"{t('chance')} {_percent(chance['amount'])}" if "amount" in chance else "",
                 " ".join([t("condition"), *(say("requirement", r) for r in effect["requirements"])]) if effect.get("requirements") else ""]
             lines.append((str(number), " · ".join(p for p in parts if p)))
             if effect.get("type") == "buff" and effect.get("sub_type"):
@@ -525,7 +535,9 @@ class CodexLibraryService:
                     for x in need.get("currency_cost") or () if isinstance(x, dict))))
         if costs:
             sections.append(section("upgrade_cost", costs))
-        return sections, None, None, ()
+        icon = f"raid/camping/skill_icons/camp_skill_{payload['id']}.png".casefold()
+        image = next((e.ref.path for e in self._library.entries(c.source_id) if e.ref.path.casefold() == icon), None)
+        return sections, None, image, ()
 
     def _skill_monster(self, payload, c):
         t = lambda key: label(key, c.language)
@@ -573,7 +585,7 @@ class CodexLibraryService:
         if tagged:
             sections.append(tagged)
         spoken = self._store.localization_texts(c.source_id, c.language, (f"str_afflicted_{c.data_id}", f"str_virtued_{c.data_id}"))
-        lines = [text for values in spoken.values() for text in values if text.strip()]
+        lines = [text for values in spoken.values() for text in map(read.readable, values) if text.strip()]
         if lines:
             sections.append(section("barks", ((str(i), line) for i, line in enumerate(lines[:MAX_ROWS], 1))))
         order = ("virtue", "affliction") if kind == "virtue" else ("affliction", "virtue")
@@ -583,7 +595,7 @@ class CodexLibraryService:
 
     def _tagged_curios(self, tag, c):
         """Curios that carry the tag this trait or quirk is drawn to (the file's special value "All" is not expanded)."""
-        if not isinstance(tag, str) or not tag.strip():
+        if not isinstance(tag, str) or tag.strip().casefold() in ("", "none"):
             return None
         same = lambda parsed: tag.casefold() in [x.casefold() for x in parsed.get("tags") or ()]
         links, more = self._records._used_by("curio", same, c.allowed, c.language)
@@ -674,7 +686,7 @@ class CodexLibraryService:
         for sid in dict.fromkeys((c.source_id, *c.allowed)):
             for language in dict.fromkeys((c.language, "english")):
                 texts = self._library.texts(sid, language)
-                parts = [texts[key].strip() for _, key in self._subtitle_keys(sid, line, language)]
+                parts = [read.readable(texts[key]).strip() for _, key in self._subtitle_keys(sid, line, language)]
                 if any(parts):
                     return " ".join(p for p in parts if p)
         return ""
