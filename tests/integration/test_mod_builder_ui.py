@@ -27,6 +27,7 @@ class Shell:
     def __init__(self, rows=(), language="ko"):
         self.read_panel = SimpleNamespace(rows=tuple(rows))
         self.language, self.opened = language, []
+        self.state = SimpleNamespace(service=SimpleNamespace(resolve_menu=lambda route: SimpleNamespace(supported=True)))
 
     def ui(self, key):
         return TEXTS[self.language][key]
@@ -185,6 +186,8 @@ def test_menu_opens_the_screen_and_export_lists_the_result(made, tmp_path, monke
     try:
         assert w.open_address("dd1://tools.mod_builder").supported
         p = w.module_panels["modbuild"]
+        ready = nav.resolve_menu("tools.resource_manager").supported
+        assert p.resource_button.isHidden() is not ready  # no button to a screen that is not there
         assert not p.isHidden() and "합" in TEXTS["ko"]["alpha.modbuild.intro"] and not p.intro.text().startswith("alpha.")
         for folder in (made.one, made.two):
             p.add({"kind": "folder", "path": str(folder)})

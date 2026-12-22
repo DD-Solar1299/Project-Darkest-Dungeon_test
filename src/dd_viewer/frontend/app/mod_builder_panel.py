@@ -633,6 +633,7 @@ class ModBuilderPanel(QWidget):
         p = self.plan
         self.save_button.setEnabled(idle and p is not None and not p.get("stale") and bool(p["files"]) and not p["blocked"]
                                     and not p["too_large"] and self.saved_id is None)
+        self.resource_button.setVisible(self.shell.state.service.resolve_menu(RESOURCE_ROUTE).supported)
         self.resource_button.setEnabled(idle and self.saved_id is not None)
         self.export_button.setEnabled(idle and self.saved_id is not None)
 
