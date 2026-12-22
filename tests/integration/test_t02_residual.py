@@ -152,7 +152,8 @@ def test_indexed_localization_korean_exact_empty_and_stale(tmp_path):
         found = service.search_indexed(scope.ref.source_id,language="koreana",text="시험",limit=1)
         assert found.coverage_complete and found.truncated and len(found.entries) == 1
         put(scope.root,"localization/a.string_table.xml",b"<invalid")
-        assert not index.refresh(scope,expected_revision=0,generation=1)[1]
+        # An unfinished refresh keeps the last good entries.
+        assert not index.refresh(scope,expected_revision=0,generation=1,cancelled=lambda:True)[1]
         old, still_revision = service.resolve_indexed(scope.ref.source_id,key="dialog",selected="koreana")
         assert old.status is LocalizationStatus.UNKNOWN and still_revision == revision
         assert [e.text for e in old.entries] == ["시험",""]
@@ -185,7 +186,7 @@ def test_resource_metadata_committed_revision_and_failed_refresh(tmp_path):
         skel = index.resource_observation(files["heroes/a/a.skel"])
         assert skel.data.metadata["header_version"] == "2.1.27"
         put(scope.root,"heroes/a/a.info.darkest",b"bad line")
-        assert not index.refresh(scope,expected_revision=0,generation=1)[1]
+        assert not index.refresh(scope,expected_revision=0,generation=1,cancelled=lambda:True)[1]
         stale = index.resource_observation(files["heroes/a/page.png"])
         assert stale.status is ResultStatus.PARTIAL and stale.data.status is MetadataStatus.READY
     finally:

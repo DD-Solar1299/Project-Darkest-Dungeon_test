@@ -160,7 +160,14 @@ class LocalReadSession:
                     self._counts[sid]=len(report.entries)
                     self._states[sid]="READY"
                     self._blocked.discard(sid)
-                    return self._update("source.refresh_committed")
+                    partial=getattr(self._index,"partial_files",lambda _sid:())(sid)
+                    if not partial:
+                        return self._update("source.refresh_committed")
+                    # Published, but some files were read only in part: say which (first 20).
+                    data=SourceUpdate(self._rows(),None,"alpha.source.refresh_partial")
+                    notes=tuple(ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,"source.file_partial",
+                        safe_context={"path":p[:260],"reason":"; ".join(d)[:300]},source_ref=scope.ref) for p,d in partial[:20])
+                    return Result(ResultStatus.PARTIAL,data,warnings=notes,verification=Verification.UNVERIFIED)
                 self._states[sid]="STALE" if sid in self._counts else "NOT_READY"
                 if observed_cancel or report.status.value=="CANCELLED":
                     # Return actual old-state snapshot, not a claimed rollback after commit.

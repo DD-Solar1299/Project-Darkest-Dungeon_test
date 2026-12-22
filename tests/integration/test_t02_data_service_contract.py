@@ -138,9 +138,10 @@ def test_public_read_session_current_data_pipeline(tmp_path):
         # Malformed verified data retains old snapshot; no fake successful refresh.
         raw_info=info.read_bytes()
         info.write_bytes(raw_info+b"\ncrit: .effects other")
+        # Published as read in part (warning names the file); the hero is not shown as complete.
         assert refresh(source).status is ResultStatus.PARTIAL
         assert run(R.HERO_DETAIL,hero_language="koreana",record_ref=hero,
-            expected_index_revision=listing().index_revision,source_types=types).status is ResultStatus.ERROR
+            expected_index_revision=listing().index_revision,source_types=types).status is not ResultStatus.OK
         info.write_bytes(raw_info)
         assert refresh(source).status is ResultStatus.OK
         assert listing().items[0].record_ref==hero

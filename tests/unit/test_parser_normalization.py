@@ -120,7 +120,8 @@ def test_hero_declarations_publish_and_reverse_resolve_with_same_source(tmp_path
         assert store.resolve("hero_class","sample",scope.ref.source_id).exact_ref == ref
         assert store.identity_checkpoint().entries == checkpoint.entries
         hero_file.write_bytes(raw + b'\ncrit: .effects other')
-        assert not service.refresh(scope, expected_revision=0, generation=2)[1]
+        # Unfinished refresh (cancelled) keeps the last good snapshot, marked stale.
+        assert not service.refresh(scope, expected_revision=0, generation=2, cancelled=lambda: True)[1]
         assert store.get(ref).metadata["stale"]
         assert all(edge.resolution is RelationStatus.UNKNOWN for edge in relations.outgoing(ref))
         assert store.identity_checkpoint().entries == checkpoint.entries

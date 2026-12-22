@@ -63,6 +63,10 @@ class IndexService:
         finally:
             self._store.abort(scope, generation)
 
+    def partial_files(self, source_id):
+        """Files of the published source read only in part: ((path, diagnostics), ...)."""
+        return self._store.partial_files(source_id)
+
     def refusals(self, source_id):
         """Files that stopped the last refresh of this source from publishing: ((path, reason), ...)."""
         return self._refusals.get(source_id, ())

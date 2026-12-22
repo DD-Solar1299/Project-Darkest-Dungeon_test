@@ -14,12 +14,14 @@ SAFE_KEYS=frozenset(("worker.failed","worker.start_failed","worker.close_failed"
     "session.invalid_or_stale","session.access_denied","session.io_error","session.unsupported",
     "source.protected_or_invalid_path","source.preview_stale","source.removed_index_pending",
     "source.revalidate_failed","source.refresh_conflict","source.refresh_not_published","source.refresh_outcome_unknown",
+    "source.file_partial","source.file_blocked",
     "search.source_unavailable","search.cursor_stale","search.query_unsupported","search.coverage_unknown",
     "viewer.exact_ref_required","viewer.scope_denied","viewer.index_stale","viewer.snapshot_stale","viewer.record_mismatch",
     "viewer.record_stale_revision","viewer.record_missing","viewer.record_unknown","viewer.relation_query","viewer.relation_cursor_stale",
     "viewer.relations_incomplete","viewer.raw_unavailable","viewer.raw_encoding","viewer.raw_preview_limited","viewer.relation_preview_limited",
     "localization.diagnostic_review","viewer.localization_binding_unknown","viewer.list_query","viewer.not_configured"))
-RECOVERABLE_REFRESH=frozenset(("source.revalidate_failed","source.refresh_not_published","source.refresh_conflict","source.refresh_outcome_unknown"))
+RECOVERABLE_REFRESH=frozenset(("source.revalidate_failed","source.refresh_not_published","source.refresh_conflict","source.refresh_outcome_unknown",
+    "source.file_partial","source.file_blocked"))
 TERMINAL={ResultStatus.OK:TaskState.SUCCEEDED,ResultStatus.PARTIAL:TaskState.PARTIAL,
     ResultStatus.ERROR:TaskState.FAILED,ResultStatus.CANCELLED:TaskState.CANCELLED}
 
@@ -61,7 +63,7 @@ class DiagnosticService:
         key=error.message_key if error.message_key in SAFE_KEYS else "diagnostics.redacted"
         # Coverage warnings aren't proof of an actual error. Only explicit failed
         # refresh/removal and ERROR diagnostics enter the unresolved collection.
-        actionable=error.severity is Severity.ERROR or key in ("source.revalidate_failed","source.refresh_not_published","source.refresh_outcome_unknown","source.removed_index_pending")
+        actionable=error.severity is Severity.ERROR or key in ("source.revalidate_failed","source.refresh_not_published","source.refresh_outcome_unknown","source.removed_index_pending","source.file_partial")
         issue_id=None
         if actionable:
             # Unknown targets cannot safely be equated. Do not merge all path errors.

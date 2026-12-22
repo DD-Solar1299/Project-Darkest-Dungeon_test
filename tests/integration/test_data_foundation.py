@@ -194,7 +194,8 @@ def test_replay_stale_scope_and_failed_publication(tmp_path):
         cursor = index.query(q).data.next_cursor
         previous = {e.ref.path: e.ref for e in store.list_inventory(s.ref.source_id)}
         put(s.root, "effects/a.effects.darkest", b"invalid line")
-        failed, ok = index.refresh(s, expected_revision=0, generation=1)
+        # An unfinished refresh (cancelled) keeps the last good snapshot, marked stale.
+        failed, ok = index.refresh(s, expected_revision=0, generation=1, cancelled=lambda: True)
         assert not ok and store.revision == revision
         assert store.get(ref).metadata["stale"]
         old_file = index.file_snapshot(previous["effects/a.effects.darkest"])

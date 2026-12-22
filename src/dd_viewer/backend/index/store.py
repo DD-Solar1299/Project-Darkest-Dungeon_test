@@ -147,6 +147,8 @@ class IndexStore:
             target_type TEXT NOT NULL, target_data_id TEXT NOT NULL,
             PRIMARY KEY(record_id,target_type,target_data_id));
         CREATE INDEX claims_lookup ON claim_targets(target_type,target_data_id,record_id);
+        CREATE TABLE partial_files(source_id TEXT NOT NULL,path TEXT NOT NULL,diagnostics TEXT NOT NULL,
+            PRIMARY KEY(source_id,path), FOREIGN KEY(source_id,path) REFERENCES files(source_id,path) ON DELETE CASCADE);
         CREATE TABLE index_meta(revision INTEGER NOT NULL);
         INSERT INTO index_meta VALUES(0);
         """)
@@ -255,6 +257,11 @@ class IndexStore:
             self._db.execute("UPDATE source_state SET pending=0 WHERE source_id=? AND source_revision=? AND generation=? AND scope_key=? AND pending=1",
                 (str(scope.ref.source_id), scope.ref.source_revision, generation, _scope_key(scope)))
 
+    def partial_files(self, source_id):
+        """Files of a published source that were read only in part: ((path, diagnostics), ...)."""
+        return tuple((r[0], tuple(json.loads(r[1]))) for r in self._db.execute(
+            "SELECT path,diagnostics FROM partial_files WHERE source_id=? ORDER BY path", (str(source_id),)))
+
     def publish(self, scope, scan_report, normalized_by_path, *, parsed_by_path=None, localization_by_path=None, resources_by_path=None, cancelled=lambda: False):
         """Publish only a complete supported-scope snapshot; failure retains last good."""
         sid = str(scope.ref.source_id)
@@ -281,9 +288,12 @@ class IndexStore:
             if any(p == x.casefold() or p.startswith(x.casefold() + "/") for x in scope.exclusions):
                 raise ValueError("excluded inventory path")
         expected = {entry.ref.path: entry for entry in scan_report.entries if entry.kind in SUPPORTED}
-        if set(expected) != set(normalized_by_path) or any(not r.complete for r in normalized_by_path.values()):
+        if set(expected) != set(normalized_by_path):
             self.abort(scope, scan_report.generation)
             return False
+        # One unreadable file (or line) must not hide a whole source: publish what was read and
+        # remember which files were read only in part, with their diagnostics (user decision pending, see docs).
+        partial = {path: tuple(r.diagnostics) or ("incomplete",) for path, r in normalized_by_path.items() if not r.complete}
         parse_expected = {entry.ref.path: entry for entry in entries if entry.kind in PARSABLE}
         if parsed_by_path is None or set(parsed_by_path) != set(parse_expected):
             self.abort(scope, scan_report.generation)
@@ -311,9 +321,12 @@ class IndexStore:
             entry = loc_expected[path]
             if not isinstance(report, LocalizationReport) or report.file_ref != entry.ref:
                 raise ValueError("localization provenance mismatch")
-            if report.status not in (LocalizationStatus.OK, LocalizationStatus.UNSUPPORTED):
+            if report.status is LocalizationStatus.STALE:
                 self.abort(scope, scan_report.generation)
                 return False
+            if report.status not in (LocalizationStatus.OK, LocalizationStatus.UNSUPPORTED):
+                # Kept as a file without entries; listed as read in part.
+                partial[path] = ("localization " + report.status.value, *tuple(report.diagnostics))
             if hashlib.sha256(report.raw).hexdigest() != entry.ref.fingerprint.digest:
                 self.abort(scope, scan_report.generation)
                 return False
@@ -400,12 +413,15 @@ class IndexStore:
                            OR localization_files.diagnostics IS NOT excluded.diagnostics""",
                         (sid, path, report.status.value, report.raw, json.dumps(report.diagnostics)))
                     wanted = tuple((sid, path, e.language_raw, e.language, e.key, e.occurrence, e.text, e.span)
-                                   for e in report.entries)
+                                   for e in report.entries) if report.status is LocalizationStatus.OK else ()
                     existing = tuple(tuple(r) for r in self._db.execute(
                         "SELECT * FROM localization_entries WHERE source_id=? AND path=? ORDER BY rowid", (sid, path)))
                     if existing != wanted:
                         self._db.execute("DELETE FROM localization_entries WHERE source_id=? AND path=?", (sid, path))
                         self._db.executemany("INSERT INTO localization_entries VALUES(?,?,?,?,?,?,?,?)", wanted)
+                self._db.execute("DELETE FROM partial_files WHERE source_id=?", (sid,))
+                self._db.executemany("INSERT INTO partial_files VALUES(?,?,?)",
+                    ((sid, path, json.dumps(list(diag), ensure_ascii=False)) for path, diag in sorted(partial.items())))
                 nodes_by_path = {path: {node.line: node for node in parsed.nodes} for path, parsed in parsed_by_path.items()}
                 old_ids = {r[0] for r in self._db.execute("SELECT record_id FROM records WHERE source_id=?", (sid,))}
                 retained = set()
@@ -456,6 +472,12 @@ class IndexStore:
                     self._db.executemany("INSERT INTO claim_targets VALUES(?,?,?)", sorted(wanted_claims - old_claims))
                 if cancelled():
                     raise InterruptedError("cancelled")
+                # A file read only in part keeps the records it had last time (last good per file),
+                # unless this read supplied them again. Its identities are never tombstoned for it.
+                for path in partial:
+                    retained.update(r[0] for r in self._db.execute(
+                        "SELECT record_id FROM identity_map WHERE source_id=? AND tombstone=0 AND (definition_context=? OR substr(definition_context,1,?)=?)",
+                        (sid, path, len(path) + 1, path + "#")) if r[0] in old_ids)
                 self._db.executemany("DELETE FROM records WHERE record_id=?", ((rid,) for rid in sorted(old_ids - retained)))
                 self._db.execute("UPDATE identity_map SET tombstone=1 WHERE source_id=? AND tombstone=0 AND record_id NOT IN (SELECT record_id FROM records WHERE source_id=?)", (sid, sid))
                 self._db.execute("UPDATE source_state SET stale=0,pending=0 WHERE source_id=?", (sid,))

@@ -678,7 +678,7 @@ class ReadPanel(QWidget):
             self.rows_observed=True
             self.render_sources()
             self.task_status.setText(self.shell.ui(data.message_key)+" · "+self.shell.ui("state.taskstate."+event.task.state.value.lower()))
-            blocked=[w.safe_context for w in result.warnings if w.message_key=="source.file_blocked"]
+            blocked=[w.safe_context for w in result.warnings if w.message_key in ("source.file_blocked","source.file_partial")]
             self.task_status.setToolTip("\n".join(f"{b.get('path')}: {b.get('reason')}" for b in blocked))
             if blocked:
                 # Name the files that kept this source from appearing (hover shows all with reasons).

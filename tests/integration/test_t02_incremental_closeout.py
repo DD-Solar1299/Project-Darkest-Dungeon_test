@@ -82,13 +82,15 @@ def test_parser_version_change_and_failed_refresh_last_good(tmp_path):
         parser.calls.clear()
         (scope.root/"effects/b.effects.darkest").write_bytes(b"bad header")
         report,ok=index.refresh(scope,expected_revision=0,generation=2)
-        assert not ok and store.revision==revision
-        assert parser.calls==["effects/b.effects.darkest"]
-        assert store.get(ref).metadata["stale"]
+        # Only the changed file is parsed again; it is published as read in part.
+        assert ok and parser.calls==["effects/b.effects.darkest"]
+        assert "effects/b.effects.darkest" in dict(store.partial_files(scope.ref.source_id))
+        assert store.resolve("effect","a",scope.ref.source_id).exact_ref is not None
         parser.calls.clear()
         (scope.root/"effects/b.effects.darkest").write_bytes(b"effect: .name b .buff_ids one")
         assert index.refresh(scope,expected_revision=0,generation=3)[1]
-        assert not parser.calls
+        assert parser.calls==["effects/b.effects.darkest"]     # the stored copy was the broken one
+        assert not store.partial_files(scope.ref.source_id)
         assert store.resolve("effect","a",scope.ref.source_id).exact_ref==ref
     finally:
         store.close()
