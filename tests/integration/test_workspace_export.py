@@ -112,7 +112,7 @@ def test_export_screen(tmp_path, monkeypatch):
         assert panel.view.outcome == "EXPORTED"
         assert panel.open_button.isEnabled()
         panel.open_button.click()
-        assert opened == [panel.folder] and (appdata / "exports") in [p.parent for p in [ep.Path(panel.folder)]]
+        assert [ep.Path(x) for x in opened] == [ep.Path(panel.folder)] and ep.Path(panel.folder).parent == appdata / "exports"
         shell.open_route("home")
         assert panel.isHidden()
     finally:
