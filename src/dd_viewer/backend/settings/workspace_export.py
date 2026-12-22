@@ -39,13 +39,14 @@ GUIDE = """DD Viewer 내보내기 / Export
 1. 이 폴더의 파일을 하위 경로 그대로 모드 폴더(예: 게임 폴더\\mods\\<모드 이름>\\)에 넣습니다.
    덮어쓰기 전에 기존 파일을 따로 보관하세요.
 2. *.string_table.xml(번역 파일)은 게임이 직접 읽지 않고 언어별 .loc2로 빌드해서 읽습니다.
-   게임에 포함된 공식 번역 빌드 도구로 .loc2를 만드세요. (.loc2 형식은 이 프로그램에서 검증하지 않았습니다.)
+   게임 폴더의 공식 번역 빌드 도구(localization.exe)로 언어별 .loc2를 만드세요.
+   (.loc2 형식은 이 프로그램에서 아직 검증하지 않았습니다.)
 3. manifest.json에 파일별 SHA-256과 원본 출처가 있습니다.
 
 This folder was produced from a checked DD Viewer Workspace save. The program never writes
 the game, mod or Save folders. Copy the files into a mod folder keeping their sub-paths.
 *.string_table.xml must be built into per-language .loc2 with the game's own localization
-tool (the .loc2 format is not verified by this program). manifest.json lists SHA-256 digests.
+tool (localization.exe in the game folder); the .loc2 format is not verified by this program. manifest.json lists SHA-256 digests.
 """
 
 
