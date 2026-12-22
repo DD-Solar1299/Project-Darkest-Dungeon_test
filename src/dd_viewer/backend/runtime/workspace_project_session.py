@@ -5,6 +5,7 @@ from dd_viewer.shared.contracts.workspace_project import (ProjectOperation as Op
 from dd_viewer.shared.contracts.context import RequestContext
 from dd_viewer.shared.models.serialization import TokenEdit
 from dd_viewer.shared.models.identity import SourceStatus
+from dd_viewer.backend.workspace import serializer as _serializer
 
 class ProjectEditor:
     def __init__(self,draft,factory,read):
@@ -34,7 +35,7 @@ class ProjectEditor:
         obs,valid=self._revalidate(scope.ref.source_id)
         if not valid or obs.root_identity!=scope.root_identity:
             return None
-        return self._read(scope,origin.file_ref,max_bytes=8*1024*1024)
+        return self._read(scope,origin.file_ref,max_bytes=_serializer.MAX_BYTES)
 
     def _view(self,file_id,locate=None):
         d=self.service.draft_snapshot()
