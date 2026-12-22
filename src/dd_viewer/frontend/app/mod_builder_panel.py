@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton, ChoiceField, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
 from dd_viewer.shared.models.identity import SourceType
@@ -286,6 +287,48 @@ class ModBuilderPanel(QWidget):
             self.render_edits()  # back from the Resource Manager
         self.update_buttons()
 
+    def open_params(self, route, params):
+        """dd1://tools.mod_builder?mods=<id>.<id> fills the list, highest first (Mod Manager sends it).
+
+        An id is a registered source id, or its first 8 or more characters when that is unique."""
+        wanted = [x for x in (dict(params).get("mods") or "").lower().split(".") if x]
+        if not wanted or self.job is not None:
+            return False
+        rows = [r for r in self.registered() if r.ref.source_type is not SourceType.BASE_GAME]
+        sources, lost = [], 0
+        for text in wanted:
+            found = [r for r in rows if len(text) >= 8 and str(r.ref.source_id).startswith(text)]
+            if len(found) == 1:
+                sources.append({"kind": "folder", "path": found[0].path})
+            else:
+                lost += 1
+        if not sources:
+            self.say("handed_none")
+            return False
+        have = [{k: v for k, v in m["source"].items() if k != "name"} for m in self.mods]
+        if have and have != sources and not confirm(self, self.words("handed_title"), self.words("handed_replace", count=len(have))):
+            return False
+        self.start(lambda: self.service.inspect_all(sources), lambda rows: self.handed(rows, lost), "reading")
+        return True
+
+    def handed(self, rows, lost):
+        """Start over with the mods another screen sent. A merge patch already holds the others' content."""
+        self.mods, self.choices, self.plan = [], {}, None
+        self.features.clear()
+        patches = 0
+        for row in rows:
+            if row["info"] is None:
+                lost += 1
+            elif row["info"]["patch"]:
+                patches += 1
+            else:
+                self.append(row["source"], row["info"])
+        self.mode.setCurrentIndex(self.mode.findData("patch"))
+        self.render_mods(0 if self.mods else -1)
+        self.invalidate()
+        self.render_plan()
+        self.say("handed", count=len(self.mods), patches=patches, lost=lost)
+
     # ------------------------------------------------------------ inputs
     def registered(self):
         panel = getattr(self.shell, "read_panel", None)
@@ -328,13 +371,17 @@ class ModBuilderPanel(QWidget):
             return
         self.start(lambda: self.service.inspect(source), lambda info: self.added(source, info), "reading")
 
-    def added(self, source, info):
+    def append(self, source, info):
+        """Add one mod to the list under a name no other mod there has."""
         names = {m["source"]["name"] for m in self.mods}
         name, n = info["name"], 2
         while name in names:
             name, n = f"{info['name']} ({n})", n + 1
         self.mods.append({"source": {**source, "name": name}, "info": info})
-        self.say("added", name=name, count=info["files"])
+        return name
+
+    def added(self, source, info):
+        self.say("added", name=self.append(source, info), count=info["files"])
         self.render_mods(len(self.mods) - 1)
         self.invalidate()
 
@@ -628,8 +675,7 @@ class ModBuilderPanel(QWidget):
         self.up_button.setEnabled(idle and at > 0)
         self.down_button.setEnabled(idle and 0 <= at < len(self.mods) - 1)
         self.remove_button.setEnabled(idle and at >= 0)
-        needed = 2 if self.mode.currentData() == "patch" else 1
-        self.preview_button.setEnabled(idle and len(self.mods) >= needed)
+        self.preview_button.setEnabled(idle and bool(self.mods))  # one mod alone: missing original entries
         p = self.plan
         self.save_button.setEnabled(idle and p is not None and not p.get("stale") and bool(p["files"]) and not p["blocked"]
                                     and not p["too_large"] and self.saved_id is None)

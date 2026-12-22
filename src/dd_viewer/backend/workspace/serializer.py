@@ -21,7 +21,7 @@ JSON_KINDS=frozenset((FileKind.BUFF,FileKind.UPGRADE,FileKind.TRINKET,FileKind.T
 XML_KINDS=frozenset((FileKind.XML,FileKind.MOD_METADATA))
 LOC_KINDS=frozenset((FileKind.LOCALIZATION,))
 TEXT=DARKEST|JSON_KINDS|XML_KINDS|LOC_KINDS
-MAX_BYTES=8*1024*1024
+MAX_BYTES=32*1024*1024 # must cover parser.formats.MAX_BYTES
 MAX_EDITS=256
 _JSON_STRING=re.compile(rb'"(?:\\.|[^"\\])*"')
 # Localization string tables (observed: <root><language id=".."><entry id=".."><![CDATA[..]]></entry>).

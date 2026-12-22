@@ -3,7 +3,8 @@
 Three tabs: mods and their order (this program's own plan, profiles), check results with one
 plain explanation and the next step per problem, and a comparison with a game log. Reading runs
 on the worker through MODULE_READ (mods.list, mods.check) and MOD_FOLDER; the plan service writes app data only.
-Nothing here changes the game, a mod folder or a Save.
+The order can be exported as files into a folder the user picks. Nothing here changes the game, a mod
+folder or a Save.
 """
 from pathlib import Path
 from PySide6.QtCore import Qt,QTimer,QSignalBlocker
@@ -15,7 +16,9 @@ from dd_viewer.modules import load
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
 from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.models.address import Address
 from dd_viewer.shared.models.identity import SourceType
+from dd_viewer.shared.models.mod_builder import MAX_MODS
 from dd_viewer.shared.models.mod_manager import DEFAULT_PROFILE,MAX_NAME,MOD_SOURCE_TYPES,ModCheckReport,ModFolderView,ModList
 from dd_viewer.shared.models.mod_rules import RULE_BY_ID
 
@@ -50,6 +53,7 @@ class ModManagerPanel(QWidget):
         self.service=service if service is not None else load("dd_viewer.backend.services.modding.mod_plan:create")()
         self.mods=()
         self.base_ready=False
+        self.roots=()                   # registered folders; an export never goes there
         self.report=None
         self.report_stale=False
         self.log=None
@@ -76,7 +80,7 @@ class ModManagerPanel(QWidget):
                 ("profile_delete",self.delete_profile)):
             top.addWidget(self._button(name,slot))
         top.addStretch(1)
-        for name,slot in (("add_folder",self.add_folder),("from_save",self.from_save)):
+        for name,slot in (("add_folder",self.add_folder),("from_save",self.from_save),("export_order",self.export_order)):
             top.addWidget(self._button(name,slot))
         top.addWidget(self._button("check",self.check,role="primary"))
         root.addLayout(top)
@@ -133,7 +137,7 @@ class ModManagerPanel(QWidget):
         row=QHBoxLayout()
         for name,slot in (("top",lambda:self.shift("top")),("up",lambda:self.shift("up")),("down",lambda:self.shift("down")),
                 ("bottom",lambda:self.shift("bottom")),("all_on",lambda:self.switch_all(True)),("all_off",lambda:self.switch_all(False)),
-                ("drop_missing",self.drop_missing)):
+                ("merge_enabled",lambda:self.merge(self.enabled())),("drop_missing",self.drop_missing)):
             row.addWidget(self._button(name,slot))
         row.addStretch(1)
         layout.addLayout(row)
@@ -166,7 +170,7 @@ class ModManagerPanel(QWidget):
         inner.addWidget(self.explain)
         actions=QHBoxLayout()
         for name,slot in (("raise_other",self.raise_other),("to_top",lambda:self.act_move("top")),("to_bottom",lambda:self.act_move("bottom")),
-                ("turn_off_other",self.turn_off_other),("open_builder",lambda:self.shell.open_route(BUILDER_ROUTE)),
+                ("turn_off_other",self.turn_off_other),("open_builder",self.merge_finding),
                 ("open_translation",lambda:self.shell.open_route(TRANSLATION_ROUTE))):
             actions.addWidget(self._button(name,slot))
         actions.addStretch(1)
@@ -280,7 +284,7 @@ class ModManagerPanel(QWidget):
             first=not self.loaded
             self.loaded=True
             changed={m.source_id for m in self.mods}!={m.source_id for m in data.mods}
-            self.mods,self.base_ready=data.mods,data.base_ready
+            self.mods,self.base_ready,self.roots=data.mods,data.base_ready,data.roots
             if changed and self.report is not None:
                 self.report_stale=True
             if first or changed or self.message[0] in ("alpha.mods.hint","alpha.mods.empty"):
@@ -433,6 +437,42 @@ class ModManagerPanel(QWidget):
             self.say("alpha.mods.save_done",count=len(order.matched),missing=len(order.missing))
         return result
 
+    def skipped_text(self,skipped):
+        lines=[f"{label}: {self.ui('alpha.mods.export_skipped.'+reason)}" for label,reason in skipped]
+        return "\n".join(lines[:12])+("\n…" if len(lines)>12 else "")
+
+    def export_guide(self,export):
+        lines=[f"{i}. {r.label}" for i,r in enumerate(export.rows,1)]
+        text=self.ui("alpha.mods.export_guide").format(profile=self.profile_name(self.service.plans().active),
+            order="\n".join(lines),launch=export.launch_file)
+        if export.skipped:
+            text+="\n\n"+self.ui("alpha.mods.export_left_out")+"\n"+"\n".join(
+                f"- {label}: {self.ui('alpha.mods.export_skipped.'+reason)}" for label,reason in export.skipped)
+        return text+"\n"
+
+    def export_order(self):
+        rows,skipped=self.service.order_rows(self.mods)
+        if not rows:
+            self.say("alpha.mods.export_refused.nothing_on")
+            return None
+        title=self.ui("alpha.mods.button.export_order")
+        text=self.ui("alpha.mods.export_ask").format(count=len(rows))
+        if skipped:
+            text+="\n\n"+self.ui("alpha.mods.export_left_out")+"\n"+self.skipped_text(skipped)
+        if not confirm(self,title,text):
+            return None
+        folder=QFileDialog.getExistingDirectory(self,title)
+        return self.export_to(folder) if folder else None
+
+    def export_to(self,folder):
+        result=self.service.export_order(self.mods,folder,name=self.profile_name(self.service.plans().active),
+            guide=self.export_guide,roots=self.roots)
+        if result.status is not ResultStatus.OK:
+            self.say(result.errors[0].message_key)
+        else:
+            self.say("alpha.mods.export_done",count=len(result.data.rows),skipped=len(result.data.skipped),folder=result.data.folder)
+        return result
+
     def choose_log(self):
         path,_=QFileDialog.getOpenFileName(self,self.ui("alpha.mods.button.open_log"),"","app.log (*.log *.txt)")
         return self.open_log(path) if path else None
@@ -468,6 +508,25 @@ class ModManagerPanel(QWidget):
     def turn_off_other(self):
         f=self.finding()
         return self.edited(self.service.set_enabled(self.mods,(f.others[0],),False),recheck=True) if f is not None and f.others else None
+
+    def merge(self,ids):
+        """Open the merge screen with these mods, highest first."""
+        if not ids:
+            self.say("alpha.mods.nothing_on")
+            return None
+        if len(ids)>MAX_MODS:
+            self.say("alpha.mods.too_many_to_merge",count=len(ids),most=MAX_MODS)
+            return None
+        # Eight characters keep 32 mods inside the address length limit; the merge screen refuses a tie.
+        return self.shell.open_address(Address(BUILDER_ROUTE,(("mods",".".join(str(i)[:8] for i in ids)),)).format())
+
+    def merge_finding(self):
+        """The mods of the problem. A patch that lost its mods is built again from all enabled ones."""
+        f=self.finding()
+        if f is None:
+            return None
+        order=self.enabled()
+        return self.merge(order if f.rule_id=="P02" else tuple(i for i in order if i==f.mod_id or i in f.others))
 
     # -- presentation -------------------------------------------------------
     def render(self):
@@ -527,6 +586,7 @@ class ModManagerPanel(QWidget):
             if current is not None:
                 self.select(current.source_id)
         self.buttons["drop_missing"].setVisible(self.loaded and any(e.source_id not in by_id for e in profile.entries))
+        self.buttons["merge_enabled"].setVisible(self.supported(BUILDER_ROUTE))
         self.show_mod()
 
     def show_mod(self):

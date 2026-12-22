@@ -1,7 +1,6 @@
 """Codex library: skills, virtue/affliction, items, narration, journals, media and extra sections.
 
 Synthetic files follow layouts observed in the research archive (2026-12); no game files are used.
-The narration.json fixture is an assumed shape: the reader accepts any array of objects with an id.
 """
 import json
 from dd_viewer.backend.normalization import codex_library as read
@@ -42,8 +41,9 @@ LOOT = {"loot_tables": [
         {"type": "journal_page", "chances": 1, "data": {"min_page_index": 0, "max_page_index": 1}}]}]}
 PROVISION = {"default_store_inventory_item_lists": [[{"type": "supply", "id": "torch", "amount": 12}]],
     "raid_starting_length_inventory_item_lists": [[{"type": "supply", "id": "torch", "amount": 1}]]}
-NARRATION = {"entries": [{"id": "combat_start", "tags": [{"id": "x", "chance": 1}],
-    "audio_events": [{"audio_event": "vo_ruin", "chance": 0.5}, {"audio_event": "vo_silent"}]}]}
+NARRATION = {"filters": [], "entries": [{"id": "combat_start", "tone": "neutral", "chance": 1,
+    "audio_events": [{"audio_event": "/vo/ruin", "chance": 0.5, "tags": ["crypts"], "max_raid_occurrences": 0, "filter": ""},
+        {"audio_event": "/vo/silent"}, {"audio_event": ""}]}]}
 LOC = '''<?xml version="1.0" encoding="UTF-8"?><root><language id="english">%s</language><language id="koreana">
 <entry id="combat_skill_name_crusader_smite"><![CDATA[강타]]></entry></language></root>''' % "".join(
     f'<entry id="{k}"><![CDATA[{v}]]></entry>' for k, v in {
@@ -52,7 +52,7 @@ LOC = '''<?xml version="1.0" encoding="UTF-8"?><root><language id="english">%s</
         "str_affliction_name_fearful": "Fearful", "str_affliction_description_fearful": "Runs away.",
         "str_afflicted_fearful": "I must flee!", "str_virtue_name_stalwart": "Stalwart",
         "str_inventory_title_supplytorch": "Torch", "str_inventory_description_supplytorch": "Light.",
-        "str_vo_ruin_0": "Ruin has come", "str_vo_ruin_1": "to our family.",
+        "str_vo_intro_0": "Once,", "str_vo_intro_1": "long ago.", "str_vo_ruin_0": "Ruin has come", "str_vo_ruin_1": "to our family.",
         "journal_page_title_0": "First", "journal_page_text_0": "Dear reader", "journal_page_title_1": "Second",
         "journal_page_title_10": "Tenth", "str_media_intro": "The Intro"}.items())
 
@@ -81,6 +81,7 @@ def codex_files(root):
     put(root, "shared/quirk/base.quirk_library.json", dump({"quirks": [{"id": "greedy", "is_positive": False, "is_disease": False,
         "buffs": ["brave"], "curio_tag": "treasure", "curio_tag_chance": 0.2}]}))
     put(root, "raid/camping/skill_icons/camp_skill_pep_talk.png", _png())
+    put(root, "dlc/1_x/features/y/panels/icons_equip/gold/inv_gold+_0.png", _png())
     put(root, "panels/icons_equip/supply/inv_supply+torch_1.png", _png())
     put(root, "panels/icons_equip/supply/inv_supply+torch_0.png", _png())
     put(root, "localization/codex.string_table.xml", LOC.encode())
@@ -190,19 +191,21 @@ def test_items(tmp_path):
     _, s = opened(catalog, allowed, "item", "supply:skeleton_key")
     assert ids(s["used_on_curios"]) == ["discarded_pack"]
     detail, _ = opened(catalog, allowed, "item", "gold")
-    assert detail.image_path is None
+    assert detail.image_path == "dlc/1_x/features/y/panels/icons_equip/gold/inv_gold+_0.png"
 
 
 def test_narration_and_lines(tmp_path):
     _, _, catalog, allowed = setup(tmp_path)
     items = listing(catalog, allowed, "narration")
-    assert [i.data_id for i in items] == ["entry:combat_start", "line:vo_ruin", "line:vo_silent"]
-    assert items[1].name == "Ruin has come" and items[2].name_status == "MISSING"
+    assert [i.data_id for i in items] == ["entry:combat_start", "line:vo_intro", "line:vo_ruin", "line:vo_silent"]
+    assert items[0].summary == "Situation · Combat start · Lines 2"
+    assert items[2].name == "Ruin has come" and items[3].name_status == "MISSING"
     _, s = opened(catalog, allowed, "narration", "entry:combat_start")
     assert s["lines"].rows == (("vo_ruin", "Ruin has come to our family."), ("vo_silent", ""))
     assert ids(s["lines"]) == ["line:vo_ruin", "line:vo_silent"]
     detail, s = opened(catalog, allowed, "narration", "line:vo_ruin")
     assert detail.description == "Ruin has come to our family." and ids(s["said_when"]) == ["entry:combat_start"]
+    assert s["said_when"].rows == (("Combat start", "Chance 0.5 · tags crypts"),)
     assert detail.files == ("audio/narration.json",)
 
 
@@ -224,6 +227,14 @@ def test_media(tmp_path):
     detail, s = opened(catalog, allowed, "media", "video/intro.ogv")
     assert detail.files == ("video/intro.ogv", "video/intro.sub", "campaign/town/statue_media_info.json")
     assert ("category", "c") in s["ancestor_statue"].rows
+    assert detail.description == "Once, long ago."
+
+
+def test_dlc_folders_and_event_names():
+    assert read.voice_line("/vo/load/crypts_01") == "vo_load_crypts_01" == read.voice_line("event:/vo/load/crypts_01")
+    icon = "raid/camping/skill_icons/a.png"
+    assert read.in_folder(icon, icon) and read.in_folder("dlc/1_x/features/y/" + icon, icon)
+    assert not read.in_folder("mods/x/" + icon, icon) and not read.in_folder("dlc/1_x/q" + icon, icon)
 
 
 def test_extra_sections_on_existing_categories(tmp_path):

@@ -214,6 +214,9 @@ def test_new_monster_package(world, tmp_path):
     assert (out / "monsters/bone_guard/anim/bone_guard.sprite.idle.atlas").read_text().startswith("bone_guard.sprite.idle.png")
     assert (out / "monsters/bone_guard/bone_guard_A/anim/bone_guard.sprite.idle.png").is_file()
     assert "localization/bone_guard.string_table.xml" in written["written"]
+    # The game's compiled name files are written too, so the note must not send the user to build them.
+    assert {"localization/bone_guard_english.loc2", "localization/bone_guard_koreana.loc2"} <= set(written["written"])
+    assert "localization.exe" not in "".join(f.message for f in plan.findings)
     # The package is a source this program reads back as one new monster.
     from dd_viewer.shared.models.identity import SourceType as T
     store, scopes = index(tmp_path / "again", lambda _: scope(out, T.USER_CUSTOM))
@@ -224,6 +227,11 @@ def test_new_monster_package(world, tmp_path):
     finally:
         store.close()
     assert service.write(source, plan, str(out))["refused"] == "destination_not_empty"
+
+
+def test_name_with_hidden_characters_is_refused_before_writing(world):
+    plan = mt.plan(draft(world), kind="new", new_id="bone_guard", name="Bone\x01Guard")
+    assert not plan.ok and "bad_name" in [f.code for f in plan.findings]
 
 
 def test_new_monster_refuses_used_ids_and_unknown_groups(world):

@@ -116,11 +116,25 @@ class CatalogService:
         return self._store
 
     # -- helpers ------------------------------------------------------
+    def _typed(self, entity):
+        """All refs of one data type, kept until the store is written again.
+        A detail with many links used to rebuild the whole list once per linked id."""
+        revision = getattr(self._store, "change_stamp", None)
+        if revision is None:  # stores without a stamp (test doubles): no caching
+            return tuple(self._store.list_refs(data_type=entity))
+        cache = getattr(self, "_typed_cache", None)
+        if cache is None or cache[0] != revision:
+            cache = self._typed_cache = (revision, {})
+        refs = cache[1].get(entity)
+        if refs is None:
+            refs = cache[1][entity] = tuple(self._store.list_refs(data_type=entity))
+        return refs
+
     def _refs(self, category, allowed):
         allowed = set(allowed)
         refs = []
         for entity in category.entity_types:
-            refs.extend(r for r in self._store.list_refs(data_type=entity) if r.source_id in allowed)
+            refs.extend(r for r in self._typed(entity) if r.source_id in allowed)
         return refs
 
     def _names(self, category, refs, language, allowed):
@@ -301,7 +315,7 @@ class CatalogService:
         same entity and DataID, list the parsed values that differ (as written, no rules applied)."""
         if ref.source is SourceType.BASE_GAME:
             return None
-        bases = [r for r in self._store.list_refs(data_type=ref.entity_type) if r.data_id == ref.data_id
+        bases = [r for r in self._typed(ref.entity_type) if r.data_id == ref.data_id
             and r.source is SourceType.BASE_GAME and r.source_id in set(allowed)]
         if not bases:
             return None
@@ -554,7 +568,7 @@ class CatalogService:
     def _curio_props(self, allowed):
         """Dungeon prop name -> curio type (curio_props.csv); base game first, later sources fill gaps."""
         out = {}
-        refs = [r for r in self._store.list_refs(data_type="curio_prop") if r.source_id in set(allowed)]
+        refs = [r for r in self._typed("curio_prop") if r.source_id in set(allowed)]
         refs.sort(key=lambda r: (r.source is not SourceType.BASE_GAME, str(r.source_id)))
         for r in refs:
             snap = self._store.get(r)

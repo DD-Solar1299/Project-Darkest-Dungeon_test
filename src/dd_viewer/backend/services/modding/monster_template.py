@@ -236,6 +236,8 @@ def plan(source, *, kind, edits=(), new_id="", name="", mash=None, borrow=True):
     known = {k.casefold() for k in source.known_ids}
     if new_id in known or variant.casefold() in known:
         findings.append(_error("used_id", f"'{new_id}'는 등록된 자료에 이미 있는 몬스터 id다."))
+    if not name.strip().isprintable():        # would break the name files half way through writing
+        findings.append(_error("bad_name", "보이는 이름에 줄바꿈이나 보이지 않는 글자가 있다. 지우고 다시 적는다."))
     mapping = {old_id: variant, species: new_id}
     text = _rename_ids(text, mapping)
     folder = f"monsters/{new_id}/{variant}"
@@ -251,7 +253,7 @@ def plan(source, *, kind, edits=(), new_id="", name="", mash=None, borrow=True):
     else:
         findings.append(Finding("warning", "no_art", "원본에서 art.darkest를 찾지 못했다. 직접 준비해야 한다."))
     files.append(PlannedFile(f"localization/{new_id}.string_table.xml", "loc", "new", _names_xml(variant, name.strip() or variant)))
-    findings.append(Finding("info", "loc_build", "이름은 string_table.xml로 만든다. 게임이 읽는 .loc2는 게임 폴더의 localization.exe로 빌드한다."))
+    findings.append(Finding("info", "loc_build", "이름은 string_table.xml과 게임이 읽는 .loc2 파일로 함께 만든다. 따로 빌드하지 않아도 된다."))
     if mash is not None:
         planned, more = _mash_file(mash, new_id, variant, source)
         findings += more

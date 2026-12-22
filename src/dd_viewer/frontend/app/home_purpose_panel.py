@@ -5,8 +5,8 @@ AppShell.open_address, the same entry point as shortcuts and future API/MCP call
 Unbuilt destinations stay visible but disabled with their reason. Door order and
 visibility are presentation preferences saved through UiLayoutService.
 """
-from PySide6.QtWidgets import QWidget,QGridLayout,QVBoxLayout,QHBoxLayout,QFrame,QSizePolicy
-from dd_viewer.frontend.components.primitives import ActionButton,IntentToolButton,ChoiceField,label as plain_label
+from PySide6.QtWidgets import QWidget,QGridLayout,QVBoxLayout,QHBoxLayout,QSizePolicy
+from dd_viewer.frontend.components.primitives import ActionButton,IntentToolButton,ChoiceField,titled_card,label as plain_label
 from dd_viewer.frontend.app.extension_panel import ExtensionHomeSection
 from dd_viewer.shared.models.home_purpose import PURPOSES,QUICK_ROUTE,purpose
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -37,6 +37,7 @@ class HomePurposePanel(QWidget):
         self.grid_host=QWidget()
         self.grid=QGridLayout(self.grid_host)
         self.grid.setContentsMargins(0,0,0,0)
+        self.grid.setSpacing(14)
         for column in range(COLUMNS):
             self.grid.setColumnStretch(column,1)
         root.addWidget(self.grid_host)
@@ -123,17 +124,17 @@ class HomePurposePanel(QWidget):
         keys=self.visible_keys()
         for index,key in enumerate(keys):
             entry=purpose(key)
-            card=QFrame()
-            card.setObjectName("homePurpose_"+key)
-            card.setProperty("component","summaryCard")
-            box=QVBoxLayout(card)
-            box.setContentsMargins(10,8,10,8)
-            card.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred)
             title=plain_label(ui("alpha.home.purpose."+key+".title"))
-            title.setObjectName("homePurposeTitle")
-            box.addWidget(title)
-            box.addWidget(plain_label(ui("alpha.home.purpose."+key+".desc")))
+            card,box=titled_card(title)
+            card.setObjectName("homePurpose_"+key)
+            card.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred)
+            description=plain_label(ui("alpha.home.purpose."+key+".desc"))
+            description.setProperty("tone","muted")
+            box.addWidget(description)
+            box.addStretch(1)
             row=QGridLayout()
+            row.setContentsMargins(0,6,0,0)
+            row.setSpacing(8)
             row.setColumnStretch(0,1);row.setColumnStretch(1,1)
             buttons=[]
             for address in entry.targets:

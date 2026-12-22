@@ -2,6 +2,7 @@
 from dd_viewer.frontend.ui_language import relabel_choice
 from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.frontend.components.primitives import add_exact_picker_rows
+from dd_viewer.frontend.components.window_frame import dress
 from PySide6.QtCore import Qt,QSize
 from PySide6.QtGui import QIcon,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,
@@ -394,6 +395,7 @@ class HeroViewerPanel(QWidget):
                 dialog.finished.connect(lambda _,d=dialog:self.clear_effect_dialog(d))
                 self.render_effect_dialog()
                 layout.addWidget(raw)
+                dress(dialog)
                 dialog.resize(700,480)
                 dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose,True)
                 dialog.open()

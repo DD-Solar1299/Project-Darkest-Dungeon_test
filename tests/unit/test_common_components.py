@@ -23,8 +23,8 @@ def test_theme_semantic_mapping_and_state_labels():
     assert set(DARK)==set(LIGHT)
     assert tokens("system",system_dark=True) is DARK
     assert tokens("system",system_dark=False) is LIGHT
-    assert "#f7f8fa" in stylesheet("light")
-    assert "#20242b" in stylesheet("dark")
+    assert LIGHT["bg_app"] in stylesheet("light") and DARK["bg_app"] not in stylesheet("light")
+    assert DARK["bg_app"] in stylesheet("dark")
     assert "QPushButton:focus" in stylesheet("dark")
     assert 'dataState="STALE"' in stylesheet("light")
 

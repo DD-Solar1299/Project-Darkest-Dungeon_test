@@ -3,7 +3,7 @@ import json
 import pytest
 from dd_viewer.backend.normalization import codex_library as read
 from dd_viewer.backend.services.common.codex_drafts import CodexDraftService
-from dd_viewer.backend.services.modding.codex_template import references, CodexTemplateService, DraftError, full_id, path_label, plan, rows, set_value
+from dd_viewer.backend.services.modding.codex_template import references, CodexTemplateService, DraftError, format_key, full_id, path_label, plan, rows, set_value
 from dd_viewer.backend.parser.formats import parse_darkest
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -142,6 +142,22 @@ def test_write_is_only_into_a_new_folder_outside_sources(tmp_path):
     assert sorted(done["written"]) == ["project.xml", "trinkets/mm.entries.trinkets.json"]
     assert service.write(made, str(out), (source,)) == {"refused": "destination_not_empty"}
     assert not list(source.iterdir())
+
+
+def test_names_are_written_as_the_files_the_game_reads(tmp_path):
+    draft = lambda name: Draft("trinket", new_trinket(), names=(("english", "Sun Ring", "Warm."), ("koreana", name, "")))
+    made = plan((draft("태양 반지"),), mod_id="mm", known=KNOWN)
+    note = next(f for f in made.findings if f.code == "loc_build")
+    assert "mm_english.loc2, mm_koreana.loc2" in note.message
+    done = CodexTemplateService().write(made, str(tmp_path / "out"))["result"]
+    assert {"localization/mm.string_table.xml", "localization/mm_english.loc2", "localization/mm_koreana.loc2"} <= set(done["written"])
+    from dd_viewer.backend.localization.loc2 import key_hash, read_loc2
+    stored = read_loc2((tmp_path / "out/localization/mm_koreana.loc2").read_bytes())
+    key = format_key(DRAFT_BY_ID["trinket"], DRAFT_BY_ID["trinket"].name_key, new_trinket())
+    assert stored[key_hash(key)][0].raw == "태양 반지".encode()
+    # Text the compiled format cannot hold stops the plan, not the writing.
+    for name in ("a\ue00db", "a\x01b"):
+        assert "bad_text" in codes(plan((draft(name),), mod_id="mm", known=KNOWN), "error")
 
 
 def test_read_service_choices_records_and_known_ids(tmp_path):

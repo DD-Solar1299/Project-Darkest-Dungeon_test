@@ -37,6 +37,7 @@ MCP 클라이언트 설정 예(stdio):
 | dd1.translation.table | translation.table — 파일별 번역 키와 상태(누락, 원문과 같음, 기호 불일치 등) |
 | dd1.hero_template.catalog / check_id | mod.hero_template.catalog / check_id — 새 영웅 모드 구성 요소 목록, 새 영웅 ID 검사 |
 | dd1.hero_template.plan / check (2등급) | mod.hero_template.plan / check — 영웅 모드 파일 계획(쓰지 않음), 기존 모드 폴더 검사. 사용자가 지정한 폴더를 읽으므로 확장 허용 필요 |
+| dd1.<화면 모듈 명령> | 화면 모듈이 자기 서비스의 `COMMANDS`에 "read"로 선언한 읽기 명령이 자동으로 붙는다(현재 31개): monster.list/viewer/build/codex/skin, dungeon.viewer/build/codex/skin, curio.list/viewer/codex/skin, hamlet.list/get, mods.list/check, resource.list/get, analysis.relations.*, analysis_systems.*, analysis_combat.*, analysis_balance.*. 인자는 공통(language, text, filters, sort, page, source_types, source_ids). 원본 바이트·원문 텍스트를 돌려주는 monster.image/settings, dungeon.image/settings, curio.source는 제외 |
 | dd1.ui.open (2등급) | ui.open — `dd1://` 주소의 화면을 앱에 띄움 |
 | dd1.file.read (2등급) | file.read — 영웅 관련 파일의 확정된 텍스트 미리보기(128KB까지) |
 | dd1.loc.files / dd1.loc.diagnose (2등급) | loc.files / loc.diagnose — 번역 파일 목록·누락 검사 |

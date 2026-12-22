@@ -7,7 +7,8 @@ Observed layouts (user install copy and the GR research archive, 2026-12):
   inventory/*.inventory.extra_stack_limits.darkest
   loot/*loot.json                       {"loot_tables": [{id, difficulty, dungeon, entries: [{type, chances, data}]}]}
   campaign/provision/*provision.json    lists of {type, id, amount}
-  audio/*narration.json                 entries with an id; the rest of the shape is read tolerantly
+  audio/*narration.json                 {"filters", "entries": [{id, tone, chance, audio_events: [{audio_event, chance, tags, ...}]}]}
+  dlc/<n>_<name>/[features/<name>/]...  the same folders again inside a DLC
   audio/*.load_order.json               ordered bank paths
 Values stay as written. Unreadable rows are skipped; nothing here can block a source refresh.
 """
@@ -150,7 +151,7 @@ def narration_events(entry):
     for path, text in strings(entry):
         if path == ("id",) or not text.strip():
             continue
-        named = any("event" in str(part).casefold() for part in path)
+        named = bool(path) and "event" in str(path[-1]).casefold()     # not the tags or filter beside it
         voice = text.rsplit("/", 1)[-1].casefold().startswith("vo_")
         if named or voice or text.startswith(("event:/", "/")):
             out.append(text)
@@ -158,9 +159,26 @@ def narration_events(entry):
 
 
 def voice_line(event):
-    """Audio event -> voice line name used by subtitle keys (str_vo_..._<n>)."""
-    tail = event.rsplit("/", 1)[-1].strip()
-    return tail if tail.startswith("vo_") else "vo_" + tail
+    """Audio event -> voice line name used by subtitle keys (str_vo_..._<n>).
+    Observed on every subtitled event: "/vo/load/crypts_01" -> vo_load_crypts_01."""
+    name = event.strip().removeprefix("event:").strip("/").replace("/", "_")
+    return name if name.startswith("vo_") else "vo_" + name
+
+
+def line_conditions(entry, line):
+    """When an entry may play a line: its audio events as (field, value) pairs, defaults left out."""
+    found = []
+    for event in entry.get("audio_events") or ():
+        if isinstance(event, dict) and isinstance(event.get("audio_event"), str) and voice_line(event["audio_event"]) == line:
+            found.append(tuple((k, event[k]) for k in ("chance", "tags", "filter", "max_raid_occurrences",
+                "max_town_visit_occurrences", "max_campaign_occurrences", "usage_restriction") if event.get(k)))
+    return tuple(found)
+
+
+def in_folder(path, relative):
+    """True when an indexed path is this game path, in the main game or inside a DLC folder."""
+    path, relative = path.casefold(), relative.casefold()
+    return path == relative or path.startswith("dlc/") and path.endswith("/" + relative)
 
 
 def subtitle_line(key):

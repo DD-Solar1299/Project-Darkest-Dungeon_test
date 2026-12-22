@@ -28,6 +28,7 @@ class Method:
     build: Callable[[Mapping[str, Any], Callable[[Any], PageCursor | None]], ReadCommand] | None = None
     # Synchronous, read-only service call that needs no read session (JSON-able return value).
     local: Callable[[Mapping[str, Any]], Any] | None = None
+    summary: str | None = None
 
 
 def _text(p: Mapping[str, Any], key: str, default: str | None = None, *, limit: int = 256) -> str:
@@ -202,6 +203,43 @@ def _hero_template(name: str, allowed: tuple[str, ...]):
     return call
 
 
+# Screen-module reads that return raw file bytes or raw source text for mod editing stay in the app.
+MODULE_EXCLUDED = frozenset({"monster.image", "monster.settings", "dungeon.image", "dungeon.settings", "curio.source"})
+
+
+def _module_read(scope: str):
+    def build(p, cursor):
+        sort = p.get("sort") or []
+        if not isinstance(sort, list):
+            raise InvalidParams("sort must be a list")
+        page = _page(p, cursor) if p.get("page") is not None else None
+        ids = p.get("source_ids")
+        if ids is not None and not isinstance(ids, list):
+            raise InvalidParams("source_ids must be a list")
+        from uuid import UUID
+        query = Query(scope, _text(p, "language", "english", limit=64), text=p.get("text"), filters=_filters(p),
+                      sort=tuple(sort), page_request=page,
+                      source_filter=None if ids is None else tuple(UUID(i) for i in ids))
+        return ReadCommand(ReadOperation.MODULE_READ, query=query, source_types=_types(p))
+    return build
+
+
+def module_methods() -> tuple[Method, ...]:
+    """Read commands that screen modules declare in their service's COMMANDS table (access "read")."""
+    from importlib import import_module
+    from dd_viewer.modules import modules
+    found = []
+    for module in modules():
+        if not module.read_scope:
+            continue
+        commands = getattr(import_module(module.service.split(":")[0]), "COMMANDS", None) or {}
+        for scope, spec in commands.items():
+            if (spec.get("access") == "read" and scope not in MODULE_EXCLUDED
+                    and (scope == module.read_scope or scope.startswith(module.read_scope + "."))):
+                found.append(Method(scope, 1, _module_read(scope), summary=spec.get("summary")))
+    return tuple(sorted(found, key=lambda m: m.name))
+
+
 METHODS: dict[str, Method] = {m.name: m for m in (
     Method("session.hello", 1),
     Method("system.capabilities", 1),
@@ -229,3 +267,5 @@ METHODS: dict[str, Method] = {m.name: m for m in (
         "plan", ("hero_id", "game", "base", "components", "mod_title", "display_name"))),
     Method("mod.hero_template.check", 2, local=_hero_template("check", ("hero_id", "folder", "game"))),
 )}
+for _method in module_methods():
+    METHODS.setdefault(_method.name, _method)

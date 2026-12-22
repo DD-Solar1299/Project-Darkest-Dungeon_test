@@ -78,6 +78,7 @@ class HeroListPanel(QWidget):
         layout.addWidget(self.task_progress)
         self.scroll=QScrollArea()
         self.scroll.setWidgetResizable(True)
+        self.scroll.setMinimumHeight(420)  # at least two rows of cards
         self.body=QWidget()
         self.grid=QGridLayout(self.body)
         self.grid.setAlignment(Qt.AlignmentFlag.AlignTop|Qt.AlignmentFlag.AlignLeft)
