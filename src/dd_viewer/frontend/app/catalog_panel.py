@@ -190,6 +190,8 @@ class CatalogPanel(QWidget):
             self.pending_select=None
             self.render_detail(result.data)
             self.select_ref(result.data.ref)
+            # The detail is open: drop the "loading…" text and show the list count again.
+            self.status.setText(getattr(self,"list_status","") or "")
         elif result.status is ResultStatus.CANCELLED:
             self.status.setText(self.ui("state.taskstate.cancelled"))
         else:
@@ -217,7 +219,8 @@ class CatalogPanel(QWidget):
             self.list.addItem(row)
         self.list.blockSignals(False)
         count=self.ui("alpha.catalog.count").format(count=len(data.items),total=data.total)
-        self.status.setText(count if data.items else self.ui("alpha.catalog.empty"))
+        self.list_status=count if data.items else self.ui("alpha.catalog.empty")
+        self.status.setText(self.list_status)
         if self.detail is not None:
             self.select_ref(self.detail.ref)
 

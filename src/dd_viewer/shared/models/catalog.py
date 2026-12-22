@@ -57,7 +57,7 @@ CATEGORY_BY_ID = {c.category_id: c for c in CATEGORIES}
 CATEGORY_BY_ROUTE = {c.route_id: c for c in CATEGORIES}
 CATEGORY_BY_ENTITY = {e: c for c in CATEGORIES for e in c.entity_types}
 MAX_TEXT = 128
-MAX_ITEMS = 2000
+MAX_ITEMS = 5000   # base game alone has 2,019 buffs
 
 
 def record_address(category_id, data_id, source_id=None):
