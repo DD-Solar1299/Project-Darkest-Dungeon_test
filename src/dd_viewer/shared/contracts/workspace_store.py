@@ -66,3 +66,4 @@ class ExportReceipt:
     files: tuple[str, ...]
     blocked: tuple[tuple[str, str], ...]
     string_tables: int
+    loc2_skipped: tuple[tuple[str, str], ...] = ()     # string tables without .loc2, with the reason
