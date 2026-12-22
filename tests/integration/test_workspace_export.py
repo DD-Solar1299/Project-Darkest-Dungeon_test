@@ -113,9 +113,75 @@ def test_export_screen(tmp_path, monkeypatch):
         assert panel.open_button.isEnabled()
         panel.open_button.click()
         assert [ep.Path(x) for x in opened] == [ep.Path(panel.folder)] and ep.Path(panel.folder).parent == appdata / "exports"
+        game = tmp_path / "DarkestDungeon"
+        (game / "_windows").mkdir(parents=True)
+        (game / "_windows" / "darkest.exe").write_bytes(b"")
+        monkeypatch.setattr(ep.QFileDialog, "getExistingDirectory", lambda *a: str(game))
+        panel.pick_button.click()
+        assert str(game) in panel.destination_label.text() and panel.default_button.isEnabled()
+        panel.export_button.click()
+        drain()
+        assert panel.status.text() == shell.ui("alpha.export.folder_refused")
+        assert [p.name for p in game.iterdir()] == ["_windows"]
+        picked = tmp_path / "picked"
+        picked.mkdir()
+        monkeypatch.setattr(ep.QFileDialog, "getExistingDirectory", lambda *a: str(picked))
+        panel.pick_button.click()
+        panel.export_button.click()
+        drain()
+        assert panel.view.outcome == "EXPORTED" and ep.Path(panel.folder).parent == picked
+        panel.default_button.click()
+        assert panel.destination is None
         shell.open_route("home")
         assert panel.isHidden()
     finally:
         drain()
         shell.close()
         assert bridge.shutdown()
+
+
+def test_export_to_picked_folder_and_refused_folders(tmp_path):
+    from dd_viewer.backend.discovery.scanner import classify
+    from dd_viewer.backend.parser.formats import parse_bytes
+    from dd_viewer.backend.workspace.serializer import LexicalSerializer
+    from dd_viewer.backend.settings.workspace_export import export_project, refuse_reason
+    from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
+    from dd_viewer.shared.models.workspace import WorkspaceFile
+    inspect = LexicalSerializer(classify=classify, parse=parse_bytes).inspect
+    project = SavedProject(uuid4(), 1, now(), (WorkspaceFile(uuid4(), "a.json", b'{"a":1}'),))
+    picked = tmp_path / "my exports"
+    picked.mkdir()
+    out = export_project(None, project, inspect=inspect, destination=str(picked))
+    assert ep_parent(out.folder) == picked and (picked / out.folder.split("\\")[-1].split("/")[-1] / "a.json").exists()
+    game = tmp_path / "Games" / "DarkestDungeon"
+    (game / "mods").mkdir(parents=True)
+    (game / "_windows").mkdir()
+    (game / "_windows" / "darkest.exe").write_bytes(b"")
+    saves = tmp_path / "Documents" / "Darkest" / "profile_0"
+    saves.mkdir(parents=True)
+    (saves / "persist.game.json").write_bytes(b"")
+    steam = tmp_path / "Steam" / "steamapps" / "workshop"
+    steam.mkdir(parents=True)
+    source = tmp_path / "some mod"
+    source.mkdir()
+    assert refuse_reason(game / "mods") == "game_folder"
+    assert refuse_reason(game.parent) == "game_folder"          # parent holding the install
+    assert refuse_reason(saves) == "save_folder" and refuse_reason(saves.parent) == "save_folder"
+    assert refuse_reason(steam) == "steam_library"
+    assert refuse_reason(source / "x", forbidden=(source,)) == "source_or_program_folder"
+    assert refuse_reason("relative/path") == "not_absolute"
+    assert refuse_reason(picked) is None
+    with pytest.raises(PermissionError):
+        export_project(None, project, inspect=inspect, destination=str(game / "mods"))
+    assert list((game / "mods").iterdir()) == []
+
+
+def ep_parent(folder):
+    from pathlib import Path
+    return Path(folder).parent
+
+
+def test_destination_only_for_export():
+    with pytest.raises(ValueError):
+        StoreIntent(S.SAVE, workspace_id=uuid4(), generation=0, confirmed=True, destination="C:/x")
+    StoreIntent(S.EXPORT, workspace_id=uuid4(), confirmed=True, destination="C:/x")

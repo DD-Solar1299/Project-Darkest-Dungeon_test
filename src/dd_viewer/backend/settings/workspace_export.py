@@ -1,7 +1,10 @@
 """Data Files > Export Mod (data.export): final check of a saved Workspace copy, then file output (requirement 1).
 
-Output goes only to ``<app data>/exports/<UTC time>_<id8>/``: never a game, mod, Save or
-registered source folder (the program does not install mods; type 5 = guide only). Every file
+Output goes to a new sub-folder ``<UTC time>_<id8>`` of ``<app data>/exports`` or of a folder the
+user picked. Never a game, mod, Save or registered source folder (the program does not install
+mods; type 5 = guide only): a picked folder is refused when it overlaps a registered source or
+program folder, sits in a Steam library, contains/is inside a game install (Darkest.exe), or
+contains/is inside a Save folder (persist.*.json, Steam userdata). Every file
 must pass the same syntax check the editor uses; if any file fails, nothing is written.
 The folder is filled under a temporary name and renamed when complete, so a half-written
 export never appears under its final name.
@@ -64,7 +67,47 @@ def _target(base, path):
     return out
 
 
-def export_project(root, project, *, inspect, forbidden=(), clock=None):
+SAVE_MARKERS = ("persist.game.json", "persist.roster.json", "persist.estate.json")
+
+
+def refuse_reason(folder, forbidden=()):
+    """Why a user-picked export folder is not allowed, or None. Checks the folder and every parent."""
+    here = Path(folder)
+    if not here.is_absolute():
+        return "not_absolute"
+    here = here.resolve()
+    for other in forbidden:
+        other = Path(other).resolve()
+        if here == other or here.is_relative_to(other) or other.is_relative_to(here):
+            return "source_or_program_folder"
+    parts = [p.lower() for p in here.parts]
+    if "steamapps" in parts:
+        return "steam_library"
+    if "userdata" in parts:
+        return "save_folder"
+    for level in (here, *here.parents):
+        try:
+            names = {p.name.lower() for p in level.iterdir()} if level.is_dir() else set()
+        except OSError:
+            continue
+        if "darkest.exe" in names or ("_windows" in names and (level / "_windows" / "darkest.exe").exists()):
+            return "game_folder"
+        if any(m in names for m in SAVE_MARKERS):
+            return "save_folder"
+    # Below the picked folder: refuse if it holds a game install or a Save folder directly.
+    try:
+        for child in (c for c in here.iterdir() if c.is_dir()) if here.is_dir() else ():
+            names = {p.name.lower() for p in child.iterdir()}
+            if "darkest.exe" in names or ("_windows" in names and (child / "_windows" / "darkest.exe").exists()):
+                return "game_folder"
+            if any(m in names for m in SAVE_MARKERS):
+                return "save_folder"
+    except OSError:
+        pass
+    return None
+
+
+def export_project(root, project, *, inspect, forbidden=(), clock=None, destination=None):
     """Check every file, then write the whole copy or nothing. Returns ExportOutcome."""
     blocked = []
     for f in project.files:
@@ -79,12 +122,20 @@ def export_project(root, project, *, inspect, forbidden=(), clock=None):
     tables = sum(1 for f in project.files if is_string_table(f.path))
     if blocked or not project.files:
         return ExportOutcome(None, (), tuple(blocked) or (("-", "EMPTY"),), tables)
-    base = _check_root(Path(root)) / FOLDER
-    for other in forbidden:
-        other = Path(other).resolve()
-        here = base.resolve() if base.exists() else base.absolute()
-        if here == other or here.is_relative_to(other) or other.is_relative_to(here):
-            raise PermissionError("export folder overlaps a source or protected folder")
+    if destination is not None:
+        reason = refuse_reason(destination, forbidden)
+        if reason is not None:
+            raise PermissionError("export folder refused: " + reason)
+        base = Path(destination).resolve()
+        if not base.is_dir():
+            raise FileNotFoundError("export folder does not exist")
+    else:
+        base = _check_root(Path(root)) / FOLDER
+        for other in forbidden:
+            other = Path(other).resolve()
+            here = base.resolve() if base.exists() else base.absolute()
+            if here == other or here.is_relative_to(other) or other.is_relative_to(here):
+                raise PermissionError("export folder overlaps a source or protected folder")
     stamp = (clock or (lambda: datetime.now(timezone.utc)))()
     name = f"{stamp.strftime('%Y%m%d-%H%M%S')}_{str(project.workspace_id)[:8]}"
     final = base / name
