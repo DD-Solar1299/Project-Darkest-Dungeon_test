@@ -10,6 +10,7 @@ from PySide6.QtCore import Qt,QPointF
 from PySide6.QtGui import QColor,QIcon,QPainter,QPen,QPixmap,QPolygonF
 from PySide6.QtWidgets import QDialog,QVBoxLayout,QGridLayout,QHBoxLayout,QWidget,QMenu,QSizePolicy
 from dd_viewer.frontend.components.primitives import ActionButton,IntentToolButton,TextField,label as plain_label,present_toggle
+from dd_viewer.frontend.components.window_frame import dress
 from dd_viewer.shared.models.address import Address
 from dd_viewer.shared.models.shortcuts import DEFAULT_SHORTCUTS,ShortcutSet,MAX_SHORTCUTS,MAX_PINNED
 
@@ -25,12 +26,12 @@ def shortcut_label(shell,address):
     return shell.route_label(group)+" > "+text if group else text
 
 
-def _pin_icon(filled):
+def _pin_icon(filled,color):
     pix=QPixmap(24,24)
     pix.fill(Qt.GlobalColor.transparent)
     p=QPainter(pix)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    color=QColor("#87a9df" if filled else "#8b94a3")
+    color=QColor(color)
     p.setPen(QPen(color,1.8,Qt.PenStyle.SolidLine,Qt.PenCapStyle.RoundCap,Qt.PenJoinStyle.RoundJoin))
     if filled:
         p.setBrush(color)
@@ -152,7 +153,7 @@ class ShortcutDialog(QDialog):
         layout.addLayout(row)
         self.status=plain_label()
         layout.addWidget(self.status)
-        self.pin_icons=(_pin_icon(False),_pin_icon(True))
+        dress(self)
         self.buttons={}
         self.pins={}
         self.render()
@@ -167,6 +168,8 @@ class ShortcutDialog(QDialog):
             and (not needle or needle in self.label_for(a).casefold()))
 
     def render(self,*_):
+        colors=self.shell.colors
+        self.pin_icons=(_pin_icon(False,colors["text_muted"]),_pin_icon(True,colors["accent"]))
         self.setWindowTitle(self.shell.ui("alpha.shortcut.title"))
         self.filter.setPlaceholderText(self.shell.ui("alpha.shortcut.search"))
         self.filter.setAccessibleName(self.shell.ui("alpha.shortcut.search"))

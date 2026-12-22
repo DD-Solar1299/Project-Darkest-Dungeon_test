@@ -161,6 +161,22 @@ class ScrollContainer(QScrollArea):
             self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
 
 
+def titled_card(title):
+    """Card with a title strip. Returns the card and the layout for its content."""
+    card=QFrame()
+    card.setProperty("component","summaryCard")
+    outer=QVBoxLayout(card)
+    outer.setContentsMargins(1,1,1,1)
+    outer.setSpacing(0)
+    title.setObjectName("homePurposeTitle")
+    outer.addWidget(title)
+    body=QVBoxLayout()
+    body.setContentsMargins(16,12,16,16)
+    body.setSpacing(8)
+    outer.addLayout(body,1)
+    return card,body
+
+
 class SummaryCard(QFrame):
     """Container only; content/permissions remain in parent screen."""
     def __init__(self,*widgets,parent=None):

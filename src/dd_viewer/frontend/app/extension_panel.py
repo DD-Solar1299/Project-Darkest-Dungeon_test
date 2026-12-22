@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (QComboBox, QFileDialog, QFrame, QGridLayout, QHBo
 
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.dialogs import confirm
-from dd_viewer.frontend.components.primitives import (ActionButton, ChoiceField, IntentToolButton, SelectField,
+from dd_viewer.frontend.components.primitives import (ActionButton, ChoiceField, IntentToolButton, SelectField, titled_card,
                                                       TextField, label as plain_label)
 from dd_viewer.modules import load
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -106,14 +106,8 @@ class ExtensionHomeSection(QWidget):
         self.setVisible(bool(shown))
 
     def _card(self, kind, rows):
-        card = QFrame()
+        card, box = titled_card(plain_label(self.shell.ui(P + "kind." + kind)))
         card.setObjectName("homeExtension_" + kind)
-        card.setProperty("component", "summaryCard")
-        box = QVBoxLayout(card)
-        box.setContentsMargins(10, 8, 10, 8)
-        title = plain_label(self.shell.ui(P + "kind." + kind))
-        title.setObjectName("homePurposeTitle")
-        box.addWidget(title)
         if kind == INTERNAL:
             for item, name, target, note in rows:
                 self._addon(box, item, name, target, note)

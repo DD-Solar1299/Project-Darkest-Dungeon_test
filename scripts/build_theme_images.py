@@ -23,7 +23,7 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         folder=Path(folder)
         names=[]
-        for theme,colors in (("dark",DARK),("light",LIGHT)):
+        for theme,colors in (("dark",DARK),("light",LIGHT),("brand",{key:DARK["on_brand"] for key in DARK})):
             for shape,points in SHAPES.items():
                 for scale in (1,2,3):
                     image=QImage(12*scale,12*scale,QImage.Format.Format_ARGB32_Premultiplied)

@@ -25,7 +25,8 @@ def test_text_is_readable_on_every_surface(colors):
             assert contrast(colors[text],colors[surface])>=4.5,(text,surface)
     for text,surface in (("on_accent","accent"),("on_accent","accent_hover"),("selection_text","accent_soft"),
             ("warning","accent_soft"),("warning","surface_panel"),("success","bg_app"),("error","bg_app"),
-            ("info","bg_app"),("accent","surface_panel")):
+            ("info","bg_app"),("accent","surface_panel"),("on_brand","brand"),("on_brand","brand_deep"),
+            ("on_brand_muted","brand"),("brand_text","brand_soft"),("brand_text","surface_sidebar"),("text_muted","brand_soft")):
         assert contrast(colors[text],colors[surface])>=4.5,(text,surface)
     assert contrast(colors["border_focus"],colors["bg_app"])>=3
 
@@ -33,7 +34,7 @@ def test_text_is_readable_on_every_surface(colors):
 def test_stylesheet_images_are_embedded():
     for theme in ("dark","light"):
         paths=set(re.findall(r"url\((:[^)]+)\)",stylesheet(theme)))
-        assert len(paths)==3
+        assert len(paths)==4
         for path in paths:
             assert QFile.exists(path) and QFile.exists(path.replace(".png","@2x.png"))
 
@@ -50,6 +51,23 @@ def test_icons_draw_and_follow_theme():
     tint(button,LIGHT)
     assert dark==DARK["accent"] and button.icon().pixmap(20,20).toImage().pixelColor(10,10).name()==LIGHT["accent"]
     assert button.text()=="★"
+
+
+def test_dialog_title_strip_follows_title_and_closes():
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QDialog,QVBoxLayout
+    from dd_viewer.frontend.components.window_frame import dress
+    app=QApplication.instance() or QApplication([])
+    dialog=QDialog()
+    QVBoxLayout(dialog)
+    header=dress(dialog)
+    dialog.setWindowTitle("<b>제목</b>")
+    dialog.show()
+    app.processEvents()
+    assert header.title.text()=="<b>제목</b>" and header.title.textFormat()==Qt.TextFormat.PlainText
+    assert header.isVisible() and header.width()==dialog.width()
+    header.close_button.click()
+    assert not dialog.isVisible()
 
 
 def test_sidebar_follows_page_and_notice_takes_no_space_when_empty():

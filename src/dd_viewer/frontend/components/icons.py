@@ -48,21 +48,28 @@ LINES={
     "menu":[[(4,7),(20,7)],[(4,12),(20,12)],[(4,17),(20,17)]],
     "back":[[(20,12),(4,12)],[(10.5,5.5),(4,12),(10.5,18.5)]],
     "forward":[[(4,12),(20,12)],[(13.5,5.5),(20,12),(13.5,18.5)]],
-    "chevron_right":[[(9.5,6.5),(15,12),(9.5,17.5)]],
+    "chevron_up":[[(6.5,14.5),(12,9),(17.5,14.5)]],
     "chevron_down":[[(6.5,9.5),(12,15),(17.5,9.5)]],
 }
 CIRCLES={"skull":[(12,10.5,8),(9,11,1.6),(15,11,1.6)],"search":[(10.5,10.5,6.5)],
-    "options":[(15,7,2.8),(9,17,2.8)],"history":[(12,12,9)],"settings":[(12,12,6.6),(12,12,2.6)],"dot":[(12,12,3)]}
-FILLED=frozenset({"star_filled","flame","dot"})
-KEYS=frozenset(LINES)|{"flame","dot"}
+    "options":[(15,7,2.8),(9,17,2.8)],"history":[(12,12,9)],"settings":[(12,12,6.6),(12,12,2.6)]}
+FILLED=frozenset({"star_filled","flame"})
+KEYS=frozenset(LINES)|{"flame","blank"}
 
 
-def _pixmap(key,color,gap=0):
+def _pixmap(key,color,gap=0,disc=None):
     pix=QPixmap(round((GRID+gap)*SCALE),GRID*SCALE)
     pix.fill(Qt.GlobalColor.transparent)
     painter=QPainter(pix)
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
     painter.scale(SCALE,SCALE)
+    if disc is not None:
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(QColor(disc))
+        painter.drawEllipse(QRectF(0,0,GRID,GRID))
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.translate(GRID*.21,GRID*.21)
+        painter.scale(.58,.58)
     painter.setPen(QPen(QColor(color),1.8,Qt.PenStyle.SolidLine,Qt.PenCapStyle.RoundCap,Qt.PenJoinStyle.RoundJoin))
     if key in FILLED:
         painter.setBrush(QBrush(QColor(color)))
@@ -78,21 +85,22 @@ def _pixmap(key,color,gap=0):
     return pix
 
 
-def icon(key,color,disabled=None,gap=0):
+def icon(key,color,disabled=None,gap=0,disc=None):
     # Unknown keys keep the neutral tool symbol, so a new menu group is never blank.
     key=key if key in KEYS else "wrench"
-    result=QIcon(_pixmap(key,color,gap))
+    result=QIcon(_pixmap(key,color,gap,disc))
     if disabled is not None:
-        result.addPixmap(_pixmap(key,disabled,gap),QIcon.Mode.Disabled)
+        result.addPixmap(_pixmap(key,disabled,gap,disc),QIcon.Mode.Disabled)
     return result
 
 
-def set_icon(button,key,*,tone="text_muted",size=20,only=True):
+def set_icon(button,key,*,tone="text_muted",size=20,only=True,disc=None):
     """Remember the icon on the button. Its text stays for accessibility and for callers."""
     gap=0 if only else 6  # empty space between icon and text; Qt has no setting for it
     button.setProperty("iconGap",gap*GRID/size)
     button.setProperty("iconKey",key)
     button.setProperty("iconTone",tone)
+    button.setProperty("iconDisc",disc)
     button.setIconSize(QSize(size+gap,size))
     button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly if only else Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
 
@@ -100,5 +108,6 @@ def set_icon(button,key,*,tone="text_muted",size=20,only=True):
 def tint(button,colors):
     key=button.property("iconKey")
     if key:
-        button.setIcon(icon(key,colors[button.property("iconTone")],colors["text_disabled"],
-            button.property("iconGap") or 0))
+        tone,disc=button.property("iconTone"),button.property("iconDisc")
+        disabled="on_brand_muted" if tone=="on_brand" else "text_disabled"
+        button.setIcon(icon(key,colors[tone],colors[disabled],button.property("iconGap") or 0,colors[disc] if disc else None))

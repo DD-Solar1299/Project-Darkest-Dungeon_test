@@ -3,7 +3,7 @@ from PySide6.QtCore import QPointF,QRectF,Qt
 from PySide6.QtGui import QColor,QLinearGradient,QPainter,QPainterPath,QPen,QPixmap,QRadialGradient
 from PySide6.QtWidgets import QFrame,QVBoxLayout
 
-RADIUS=14
+RADIUS=8
 STARS=((.05,.18),(.12,.38),(.19,.12),(.28,.27),(.35,.10),(.44,.22),(.52,.09),(.58,.30),(.66,.14),(.90,.12),(.96,.30),(.84,.24))
 
 

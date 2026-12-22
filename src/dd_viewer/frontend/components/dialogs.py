@@ -2,6 +2,7 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMessageBox,QDialog,QVBoxLayout,QHBoxLayout,QDialogButtonBox
 from dd_viewer.frontend.components.primitives import ChoiceField,ActionButton
+from dd_viewer.frontend.components.window_frame import dress
 
 
 def question(parent,title,message,*,allow_discard=False):
@@ -17,6 +18,7 @@ def question(parent,title,message,*,allow_discard=False):
     default=QMessageBox.StandardButton.Cancel if allow_discard else QMessageBox.StandardButton.No
     box.setDefaultButton(default)
     box.setEscapeButton(default)
+    dress(box)
     return QMessageBox.StandardButton(box.exec())
 
 
@@ -60,6 +62,7 @@ class MultiSelectDialog(QDialog):
         self.buttons.accepted.connect(self.accept)
         self.buttons.rejected.connect(self.reject)
         layout.addWidget(self.buttons)
+        dress(self)
 
     def set_all(self,enabled):
         for box in self._checks.values():

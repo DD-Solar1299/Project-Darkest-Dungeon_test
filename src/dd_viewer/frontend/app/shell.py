@@ -1,6 +1,6 @@
 """P01 AppShell functional first slice, using shared navigation contract only."""
-from PySide6.QtCore import QRect,Qt,QTimer
-from PySide6.QtGui import QPainter,QShortcut,QKeySequence
+from PySide6.QtCore import QPointF,QRect,Qt,QTimer
+from PySide6.QtGui import QColor,QPainter,QPen,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabel,QToolButton,
     QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy)
 from dd_viewer.frontend.components.primitives import IntentToolButton,SelectField,ScrollContainer,SummaryCard,label as plain_label,CommittedSearchInput
@@ -55,12 +55,42 @@ class GroupButton(QToolButton):
             painter.end()
 
 
+class RouteTree(QWidget):
+    """Pages of one menu group, joined by tree lines; the open page has a filled node."""
+    X=20
+
+    def __init__(self,shell):
+        super().__init__()
+        self.shell=shell
+        self.nodes=[]
+
+    def paintEvent(self,event):
+        nodes=[b for b in self.nodes if not b.isHidden()]
+        if not nodes:
+            return
+        colors=self.shell.colors
+        painter=QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(QPen(QColor(colors["border_default"]),1))
+        middle=[b.geometry().center().y() for b in nodes]
+        painter.drawLine(self.X,0,self.X,middle[-1])
+        for button,y in zip(nodes,middle):
+            painter.setPen(QPen(QColor(colors["border_default"]),1))
+            painter.drawLine(self.X,y,self.X+12,y)
+            active=button.property("activeRoute")
+            painter.setPen(QPen(QColor(colors["accent" if active else "scroll_handle"]),1.4))
+            painter.setBrush(QColor(colors["accent" if active else "surface_sidebar"]))
+            painter.drawEllipse(QPointF(self.X+15,y),3.5,3.5)
+        painter.end()
+
+
 class GroupWidget(QFrame):
     def __init__(self,shell,group):
         super().__init__()
         self.shell,self.group=shell,group
+        self.setObjectName("menuGroup")
         layout=QVBoxLayout(self)
-        layout.setContentsMargins(0,0,0,0)
+        layout.setContentsMargins(0,4,0,5)
         layout.setSpacing(2)
         self.button=GroupButton()
         self.button.setObjectName("group_"+group.group_id)
@@ -70,9 +100,9 @@ class GroupWidget(QFrame):
         self.button.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Fixed)
         self.button.clicked.connect(lambda: shell.group_clicked(group))
         layout.addWidget(self.button)
-        self.sub=QWidget()
+        self.sub=RouteTree(shell)
         children=QVBoxLayout(self.sub)
-        children.setContentsMargins(24,0,0,6)
+        children.setContentsMargins(42,2,0,4)
         children.setSpacing(2)
         self.items=[]
         for route in group.routes:
@@ -80,10 +110,12 @@ class GroupWidget(QFrame):
             button.setObjectName("route_"+route.route_id)
             button.setProperty("navLevel","route")
             button.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Fixed)
-            button.setFixedHeight(32)
+            button.setFixedHeight(29)
+            set_icon(button,"blank",size=1,only=False)
             button.clicked.connect(lambda checked=False,r=route: shell.open_route(r.route_id))
             children.addWidget(button)
             self.items.append((route,button))
+            self.sub.nodes.append(button)
         layout.addWidget(self.sub)
 
     def enterEvent(self,event):
@@ -98,11 +130,12 @@ class GroupWidget(QFrame):
         opened=state.expanded(self.group.group_id)
         self.button.setText("" if state.collapsed else name)
         colors=self.shell.colors
-        self.button.arrow=(icon("chevron_down" if opened else "chevron_right",colors["text_disabled"])
+        self.button.arrow=(icon("chevron_up" if opened else "chevron_down",colors["brand_text"])
             if self.group.routes and not state.collapsed else None)
         # Collapsed menus hide their pages, so the group itself shows where the user is.
         inside=state.active_route==self.group.group_id or any(r.route_id==state.active_route for r in self.group.routes)
-        set_icon(self.button,self.group.icon_key,tone="accent" if inside else "text_muted",only=state.collapsed)
+        set_icon(self.button,self.group.icon_key,tone="on_brand" if inside else "brand_text",size=26,
+            only=state.collapsed,disc="brand" if inside else "brand_soft")
         self.button.setProperty("insideGroup",inside)
         self.button.setProperty("activeRoute",state.active_route==self.group.group_id or (inside and state.collapsed))
         self.button.style().unpolish(self.button)
@@ -120,9 +153,8 @@ class GroupWidget(QFrame):
             button.setProperty('activeRoute',state.active_route==route.route_id)
             button.style().unpolish(button)
             button.style().polish(button)
-            set_icon(button,"dot",tone="accent" if state.active_route==route.route_id else "scroll_handle",size=12,only=False)
-            tint(button,colors)
             button.setToolTip(label if route.support is RouteSupport.READY else self.shell.reason(route.support))
+        self.sub.update()
 
 
 class AppShell(QMainWindow):
@@ -169,11 +201,13 @@ class AppShell(QMainWindow):
         self.toolbar.setObjectName("toolbar")
         self.toolbar.setFixedHeight(56)
         top=QHBoxLayout(self.toolbar)
-        top.setContentsMargins(12,8,12,8)
+        top.setContentsMargins(0,0,10,0)
         top.setSpacing(6)
         self.logo=self._button("DD Viewer",lambda:self.open_route("home"))
         self.logo.setObjectName("brandButton")
-        set_icon(self.logo,"flame",tone="accent",size=22,only=False)
+        self.logo.setFixedHeight(56)
+        set_icon(self.logo,"flame",tone="flame",size=24,only=False)
+        self.hamburger=self._button("☰",self.toggle_sidebar)
         self.shortcut_board=ShortcutBoard(storage=shortcut_storage)
         self.shortcut_dialog=None
         self.shortcut_button=self._button("+",self.show_shortcuts)
@@ -184,7 +218,7 @@ class AppShell(QMainWindow):
         self.quick_shortcut.activated.connect(self.show_quick_lookup)
         self.current=self._button('',self.show_location_menu)
         self.current.setObjectName("locationButton")
-        set_icon(self.current,"chevron_down",tone="text_disabled",size=14,only=False)
+        set_icon(self.current,"chevron_down",tone="on_brand",size=14,only=False)
         self.current.setFixedWidth(190)
         self.search=CommittedSearchInput()
         self.search.setEnabled(bridge is not None)
@@ -201,7 +235,12 @@ class AppShell(QMainWindow):
         self.favorite.setEnabled(favorites is not None)
         self.settings=self._button("⚙",lambda:self.open_route("settings"))
         self.exit=self._button("×",self.close)
-        for widget in (self.logo,self.shortcut_button,self.quick_button,self.current):
+        def separator():
+            line=QFrame()
+            line.setProperty("component","separator")
+            line.setFixedSize(1,22)
+            return line
+        for widget in (self.logo,self.hamburger,self.current,separator(),self.shortcut_button,self.quick_button):
             top.addWidget(widget)
         top.addWidget(self.search,1)
         top.addWidget(self.search_button)
@@ -209,15 +248,16 @@ class AppShell(QMainWindow):
         if self.settings_service is not None:
             self.history_button=self._button('▾',self.show_history)
             top.addWidget(self.history_button)
+        top.addWidget(separator())
         for widget in (self.lang,self.favorite,self.settings,self.exit):
             top.addWidget(widget)
-        for button,key,tone in ((self.shortcut_button,"plus","accent"),(self.quick_button,"bolt","accent"),
-                (self.search_button,"search","text_muted"),(self.search_options_button,"options","text_muted"),
-                (self.favorite,"star","text_muted"),(self.settings,"settings","text_muted"),(self.exit,"close","text_muted")):
-            set_icon(button,key,tone=tone)
+        for button,key in ((self.hamburger,"menu"),(self.shortcut_button,"plus"),(self.quick_button,"bolt"),
+                (self.search_button,"search"),(self.search_options_button,"options"),
+                (self.favorite,"star"),(self.settings,"settings"),(self.exit,"close")):
+            set_icon(button,key,tone="on_brand")
             button.setFixedSize(38,36)
         if self.settings_service is not None:
-            set_icon(self.history_button,"history")
+            set_icon(self.history_button,"history",tone="on_brand")
             self.history_button.setFixedSize(38,36)
         root.addWidget(self.toolbar)
         self.pinned_bar=PinnedBar(self,self.shortcut_board)
@@ -228,16 +268,12 @@ class AppShell(QMainWindow):
         self.sidebar=QFrame()
         self.sidebar.setObjectName("sidebar")
         side=QVBoxLayout(self.sidebar)
-        side.setContentsMargins(7,10,7,8)
-        self.hamburger=self._button("☰",self.toggle_sidebar)
-        set_icon(self.hamburger,"menu")
-        self.hamburger.setFixedSize(40,36)
-        side.addWidget(self.hamburger)
+        side.setContentsMargins(8,8,7,8)
         self.scroll=ScrollContainer(vertical_only=True)
         content=QWidget()
         rows=QVBoxLayout(content)
         rows.setContentsMargins(0,0,0,0)
-        rows.setSpacing(3)
+        rows.setSpacing(0)
         self.groups=[]
         for group in navigation.groups():
             widget=GroupWidget(self,group)
@@ -250,7 +286,7 @@ class AppShell(QMainWindow):
         main_scroll=ScrollContainer()
         page=QWidget()
         self.page_layout=QVBoxLayout(page)
-        self.page_layout.setContentsMargins(28,24,28,24)
+        self.page_layout.setContentsMargins(24,18,24,24)
         self.page_layout.setSpacing(12)
         self.page_title=plain_label()
         self.page_title.setObjectName("pageTitle")
@@ -343,6 +379,17 @@ class AppShell(QMainWindow):
                 self.hero_template_panel.embed_in(self.hero_comic_settings_panel.sections)
             else:
                 self.page_layout.addWidget(self.hero_template_panel)
+        # Every screen sits on one work panel; screens keep their own layouts.
+        panels=[self.page_layout.itemAt(index).widget() for index in range(self.page_layout.count())]
+        if self.read_panel is not None:  # on most screens only its status line is visible
+            panels[panels.index(self.read_panel)]=self.read_panel.source_box
+            panels.append(self.read_panel.search_box)
+        plain=(None,self.page_title,self.home_card,self.home_purpose,self.notice)
+        for panel in panels:
+            if panel not in plain and panel.layout() is not None:
+                panel.setProperty("component","pagePanel")
+                panel.setAttribute(Qt.WidgetAttribute.WA_StyledBackground,True)
+                panel.layout().setContentsMargins(18,16,18,18)
         self.page_layout.addStretch()
         main_scroll.setWidget(page)
         body.addWidget(main_scroll,1)
@@ -519,7 +566,7 @@ class AppShell(QMainWindow):
         self.favorite.setEnabled(target is not None)
         favored=self.is_favorite(target)
         self.favorite.setText("★" if favored else "☆")
-        set_icon(self.favorite,"star_filled" if favored else "star",tone="accent" if favored else "text_muted")
+        set_icon(self.favorite,"star_filled" if favored else "star",tone="flame" if favored else "on_brand")
         tint(self.favorite,self.colors)
         if self.preference_panel is not None:
             self.preference_panel.render_favorites()
@@ -684,7 +731,10 @@ class AppShell(QMainWindow):
         self.task_button.setToolTip(self.ui("hint.task_history_and_cancel"))
 
     def update_sidebar(self):
-        self.sidebar.setFixedWidth(56 if self.state.collapsed else 240)
+        width=56 if self.state.collapsed else 240
+        self.sidebar.setFixedWidth(width)
+        self.logo.setFixedWidth(width)
+        self.logo.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly if self.state.collapsed else Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         for group in self.groups:
             group.update_view()
 
