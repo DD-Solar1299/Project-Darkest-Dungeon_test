@@ -348,3 +348,12 @@ def test_effect_and_buff_codex_link_both_ways(tmp_path):
     from dd_viewer.shared.contracts.query import Query
     listed = catalog.list(Query("catalog.effect", "english"), allowed_sources=allowed).data
     assert {i.data_id for i in listed.items} == {"Stun 1", "Push 1A", "Sun Ward"}
+
+
+def test_app_routes_are_all_supported():
+    """The app's enabled route list must build (a bad route stops the app at start)."""
+    from dd_viewer.bootstrap import APP_ROUTES
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE
+    registry = RouteRegistry(enabled_routes=APP_ROUTES)
+    assert all(registry.resolve_menu(r).supported for r in CATEGORY_BY_ROUTE)

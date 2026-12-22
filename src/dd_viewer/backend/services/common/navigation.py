@@ -13,7 +13,9 @@ def _group(key, ko, en, icon, children, deferred=False):
 
 # Release scope (2026-12-21): the catalog screen serves these non-hero routes. The rest of
 # each deferred group stays deferred until its own screen exists.
-_CATALOG_ROUTES = frozenset(("monster.list","dungeon.list","hamlet.list","codex.trinket","codex.quirk","codex.disease","curio.list"))
+# The list comes from the catalog categories, so a new category needs no edit here.
+from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE as _CATALOG_BY_ROUTE
+_CATALOG_ROUTES = frozenset(_CATALOG_BY_ROUTE)
 
 
 _GROUPS = (
