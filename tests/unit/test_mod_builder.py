@@ -195,6 +195,24 @@ def test_records_switched_off_with_block_comments_stay_off(tmp_path):
     assert mb._definitions("effect", made.files["effects/x.effects.darkest"])["a"].endswith(".chance 1")
 
 
+def test_patch_for_one_mod_brings_back_missing_original_entries(tmp_path):
+    quirks, other = "shared/quirk/quirk_library.json", "scripts/a.json"
+    base = game(tmp_path, {quirks: '{"quirks":[{"id":"a"},{"id":"b"}]}', other: '{"x":1,"y":2}'})
+    old = put(tmp_path / "old", {quirks: '{"quirks":[{"id":"a","n":1}]}', other: '{"x":3}'}, "Old, Mod")
+    made = plan(base, [old])
+    assert [r["path"] for r in made.rows] == [quirks]  # only shared lists: other files may leave entries out on purpose
+    assert json.loads(made.files[quirks]) == {"quirks": [{"id": "a", "n": 1}, {"id": "b"}]}
+    colours = "colours/base.colours.darkest"
+    put(tmp_path / "game", {colours: "colour: .id a .rgba 1\ncolour: .id burn .rgba 2\n"})
+    put(old, {colours: "colour: .id a .rgba 9"})
+    assert plan(base, [old]).files[colours] == b"colour: .id a .rgba 9\ncolour: .id burn .rgba 2\n"
+    whole = put(tmp_path / "ok", {quirks: '{"quirks":[{"id":"a","n":1},{"id":"b"}]}'}, "Fine")
+    assert not plan(base, [whole]).files and not plan(base, [old], keep_base=False).files
+    out = put(tmp_path / "patch", made.files)
+    rows = mb.ModBuilderService().inspect_all([folder(old), folder(out), folder(tmp_path / "gone")])
+    assert [(r["refused"], r["info"] and r["info"]["patch"]) for r in rows] == [(None, False), (None, True), ("folder_missing", None)]
+
+
 def test_merged_texts_do_not_keep_the_old_loc2(tmp_path):
     table = '<root><language id="koreana"><entry id="{}"><![CDATA[x]]></entry></language></root>'
     mods = [put(tmp_path / n, {"localization/t.string_table.xml": table.format(n), "localization/t_koreana.loc2": n,

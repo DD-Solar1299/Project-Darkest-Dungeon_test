@@ -31,6 +31,7 @@ from dd_viewer.backend.settings.workspace_export import file_problem
 from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
 from dd_viewer.backend.workspace.serializer import LexicalSerializer, is_string_table
 from dd_viewer.shared.models.mod_builder import EXPORT_ROUTE, MAX_MODS, MODES, NUMERIC, ROUTE
+from dd_viewer.shared.models.mod_rules import SHARED_LISTS
 from dd_viewer.shared.models.workspace import WorkspaceFile, validated_files
 
 MAX_TEXT = 8 * 1024 * 1024
@@ -44,6 +45,7 @@ CONTENT_FOLDERS = frozenset(("activity_log", "audio", "campaign", "colours", "cu
                              "effects", "fe_flow", "fonts", "fx", "game_over", "heroes", "inventory", "loading_screen",
                              "localization", "loot", "maps", "modes", "monsters", "overlays", "panels", "props", "raid",
                              "raid_results", "scripts", "scrolls", "shaders", "shared", "trinkets", "upgrades", "video"))
+_PATCH = b"Place it ABOVE:"  # written by _project_xml; the mod check knows a merge patch by it too
 _TITLE = re.compile(r"<Title>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</Title>", re.S | re.I)
 
 # Additive files the game reads by suffix: the same id in two files keeps the last one read.
@@ -99,6 +101,7 @@ class ModFiles:
     name: str
     files: dict = field(default_factory=dict)  # lower path -> (path, size, reader)
     title: str = ""
+    patch: bool = False  # a merge patch made for other mods; it holds their content already
 
     def read(self, low):
         return self.files[low][2]()
@@ -148,12 +151,13 @@ def open_folder(path, name=None):
     if "project.xml" not in children and not children & CONTENT_FOLDERS:
         # A folder that holds several mods, or something else: never guessed.
         raise BuildRefused("not_a_mod", str(path))
-    title = ""
+    title, patch = "", False
     if "project.xml" in children:
         text = next(p for p in root.iterdir() if p.name.lower() == "project.xml").read_bytes()[:MAX_TEXT]
         found = _TITLE.search(text.decode("utf-8-sig", errors="replace"))
         title = found[1].strip() if found else ""
-    mod = ModFiles(name or title or root.name, title=title or root.name)
+        patch = _PATCH in text
+    mod = ModFiles(name or title or root.name, title=title or root.name, patch=patch)
     for rel, file, size in _walk(root):
         if not _skip(rel):
             mod.files.setdefault(rel.lower(), (rel, size, file.read_bytes))
@@ -297,17 +301,51 @@ def _try_merge(merge, path, base, versions):
     return text.encode("utf-8")
 
 
+def _with_missing_entries(merge, path, base, version):
+    """One mod's shared list plus the original entries it lacks (it was made from an old edition), or None.
+
+    Whole entries only: a field the mod left out of an entry may be left out on purpose."""
+    name, raw = version
+    lost = []
+    try:
+        if path.lower().endswith(".darkest"):
+            def records(text):
+                return {(k, i): line for k, line in mm.darkest_lines(text) if k and (i := mm.record_id(line))}
+            text, have = _text(raw), records(_text(raw))
+            more = {key: line for key, line in records(_text(base)).items() if key not in have}
+            lost = [i for _, i in more]
+            out = text.rstrip("\n") + "\n" + "\n".join(more.values()) + "\n"
+        else:
+            value, original = mm.load_json(_text(raw))[0], mm.load_json(_text(base))[0]
+            for table, rows in original.items():
+                mine = value.get(table)
+                if not all(isinstance(t, list) and t and all(isinstance(r, dict) and "id" in r for r in t) for t in (rows, mine)):
+                    continue
+                ids = {r["id"] for r in mine}
+                more = [r for r in rows if r["id"] not in ids]
+                mine += more
+                lost += [f"{table}[{r['id']}]" for r in more]
+            out = mm.dump_json(value)
+    except (ValueError, RecursionError, AttributeError, TypeError):
+        merge.note(path, "unreadable")
+        return None
+    merge.restored += [{"file": path, "place": place, "mods": [name]} for place in lost]
+    return out.encode() if lost else None
+
+
 def build(mods, *, original=None, mode="patch", title="", keep_base=True, numeric="priority", choices=None,
           excluded=None):
     """mods: [ModFiles] highest priority first; excluded: {mod name: [feature keys]}."""
     if mode not in MODES or numeric not in NUMERIC:
         raise BuildRefused("unknown_option")
-    if not mods or len(mods) > MAX_MODS or (mode == "patch" and len(mods) < 2):
+    original = original or Original(None)
+    # One mod alone: the patch only brings back what its copy of a shared list lacks.
+    alone = mode == "patch" and len(mods) == 1
+    if not mods or len(mods) > MAX_MODS or (alone and original.root is None):
         raise BuildRefused("mod_count", str(len(mods)))
     names = [m.name for m in mods]
     if len(set(names)) != len(names):
         raise BuildRefused("same_name")
-    original = original or Original(None)
     merge = mm.Merge(keep_base=keep_base, numeric=numeric, choices=choices)
     excluded = {k: frozenset(v) for k, v in (excluded or {}).items()}
     owners = {}
@@ -319,7 +357,7 @@ def build(mods, *, original=None, mode="patch", title="", keep_base=True, numeri
     files, rows, sizes = {}, [], 0
     for low in sorted(owners):
         have = owners[low]
-        if mode == "patch" and len(have) < 2:
+        if mode == "patch" and len(have) < 2 and not (alone and low in SHARED_LISTS):
             continue
         copies = original.copies(low)
         real, base = copies[-1] if copies else (None, None)
@@ -327,7 +365,11 @@ def build(mods, *, original=None, mode="patch", title="", keep_base=True, numeri
         versions = [(m.name, m.read(low)) for m in have]
         contents = {raw for _, raw in versions}
         how = "copied"
-        if len(contents) == 1:
+        if alone:
+            out, how = _with_missing_entries(merge, path, base, versions[0]) if keep_base and base is not None else None, "merged"
+            if out is None:
+                continue
+        elif len(contents) == 1:
             if mode == "patch":
                 continue
             out = versions[0][1]
@@ -576,8 +618,19 @@ class ModBuilderService:
         if not mod.files:
             raise BuildRefused("empty_mod", mod.name)
         count = Counter(feature_of(path) for path, _, _ in mod.files.values())
-        return {"name": mod.name, "files": len(mod.files), "size": sum(s for _, s, _ in mod.files.values()),
+        return {"name": mod.name, "patch": mod.patch, "files": len(mod.files), "size": sum(s for _, s, _ in mod.files.values()),
                 "features": [{"key": k, "files": n} for k, n in sorted(count.items())]}
+
+    def inspect_all(self, sources):
+        """The mods of a list, highest first: [{source, info, refused, detail}]. One bad mod does not stop the rest."""
+        rows = []
+        for source in sources:
+            try:
+                rows.append({"source": source, "info": self.inspect(source), "refused": None, "detail": ""})
+            except (BuildRefused, OSError) as error:
+                rows.append({"source": source, "info": None, "refused": getattr(error, "reason", "unreadable"),
+                             "detail": str(source.get("path") or source.get("id") or "")})
+        return rows
 
     def _build(self, mods, game=None, mode="patch", title="", keep_base=True, numeric="priority", choices=None,
                excluded=None):
@@ -624,6 +677,7 @@ def _command(name):
 COMMANDS = {
     "mod.builder.saved_copies": {"handler": _command("saved_copies"), "access": "read"},
     "mod.builder.inspect": {"handler": _command("inspect"), "access": "read"},
+    "mod.builder.inspect_all": {"handler": _command("inspect_all"), "access": "read"},
     "mod.builder.copy_state": {"handler": _command("copy_state"), "access": "read"},
     "mod.builder.plan": {"handler": _command("plan"), "access": "read"},
     "mod.builder.save": {"handler": _command("save"), "access": "approved_write"},
