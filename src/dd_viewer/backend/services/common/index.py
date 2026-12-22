@@ -4,7 +4,7 @@ No direct source discovery, no implicit refresh or write/export.
 from dd_viewer.backend.normalization.normalize import normalize
 import hashlib
 from dd_viewer.backend.localization.xml_entries import read_entry as read_localization_entry
-from dd_viewer.backend.resources.metadata import observe_entry
+from dd_viewer.backend.resources.metadata import observe_bytes, observe_entry
 from dd_viewer.backend.normalization.hero_projection import project_hero_files, project_skills
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.backend.index.store import SUPPORTED, PARSABLE, StaleCursor
@@ -32,9 +32,13 @@ class IndexService:
         try:
             previous = self._store.list_inventory(scope.ref.source_id)
             previous_by_path = {e.ref.path:e for e in previous}
+            observed = {}
+
+            def observe(entry, raw):
+                observed[entry.ref.path] = observe_bytes(entry.ref, raw)
             report = self._scanner.scan(scope, expected_revision=expected_revision, generation=generation,
                 previous=previous,
-                mode=ScanMode.VERIFY, cancelled=cancelled)
+                mode=ScanMode.VERIFY, cancelled=cancelled, observe=observe)
             if report.status is not ScanStatus.SUCCEEDED or cancelled():
                 return report, False
             normalized, parsed_files, localization_files, resource_files = {}, {}, {}, {}
@@ -51,7 +55,7 @@ class IndexService:
                 elif entry.kind is FileKind.LOCALIZATION:
                     localization_files[entry.ref.path] = read_localization_entry(scope, entry)
                 elif entry.kind is FileKind.RESOURCE:
-                    resource_files[entry.ref.path] = observe_entry(scope, entry)
+                    resource_files[entry.ref.path] = observed.get(entry.ref.path) or observe_entry(scope, entry)
             published = self._store.publish(scope, report, normalized, parsed_by_path=parsed_files,
                 localization_by_path=localization_files, resources_by_path=resource_files, cancelled=cancelled)
             # Say which files kept the source from publishing (the store keeps one complete snapshot).

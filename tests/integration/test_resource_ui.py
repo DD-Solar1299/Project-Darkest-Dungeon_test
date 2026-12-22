@@ -1,6 +1,7 @@
 """Resource Manager screen: real read session + panel through a synchronous bridge, offscreen."""
 import os
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
+from PySide6.QtCore import QRect
 from PySide6.QtWidgets import QLabel
 from dd_viewer.bootstrap import create_read_session,create_preferences,READ_ROUTES
 from dd_viewer.backend.services.common.navigation import RouteRegistry
@@ -152,12 +153,38 @@ def test_saved_copy_edit_between_builder_and_export(tmp_path,monkeypatch):
         assert view.view.copy_id==ids[0]
         view.undo_button.click();ready()
         assert {f.path:f.content for f in saves.get(ids[0]).files}==FILES
+        # Image edit: drag a crop, see the exact result, approve it.
+        row=next(i for i in range(view.table.rowCount()) if view.table.item(i,0).text()=="fx/hit/hit.png")
+        view.table.setCurrentCell(row,0);ready()
+        assert view.edit_button.isEnabled()
+        def drive(dialog):
+            dialog.show()
+            assert not dialog.ok.isEnabled()
+            dialog.take_crop(QRect(2,0,4,8))
+            assert (dialog.out_w.value(),dialog.out_h.value())==(4,8)
+            dialog.out_w.setValue(8)
+            assert dialog.out_h.value()==16                       # ratio kept
+            dialog.keep.setChecked(False);dialog.out_h.setValue(8)
+            dialog.values["hue"].setValue(90)
+            for _ in range(300):
+                settle()
+                if dialog.ok.isEnabled():break
+                time.sleep(.01)
+            assert dialog.ok.isEnabled() and dialog.change.after.dimensions==(8,8)
+            dialog.accept()
+            return dialog.DialogCode.Accepted
+        monkeypatch.setattr(module.ImageEditDialog,"exec",drive)
+        generation=saves.get(ids[0]).generation
+        view.edit_button.click();ready()
+        assert saves.get(ids[0]).generation==generation+1
+        assert {f.path:f.content for f in saves.get(ids[0]).files}["fx/hit/hit.png"]!=FILES["fx/hit/hit.png"]
+        view.undo_button.click();ready()
         # A copy open in the Workspace editor is view only.
         from dd_viewer.shared.contracts.workspace_store import StoreIntent,StoreOperation
         assert session.execute(ReadCommand(R.WORKSPACE,workspace=StoreIntent(StoreOperation.RESTORE,ids[0])),lambda:False).status is ResultStatus.OK
         view.present();ready()
         assert view.opened_elsewhere() and not any(b.isEnabled() for b in
-            (view.replace_button,view.add_button,view.remove_button,view.undo_button))
+            (view.replace_button,view.edit_button,view.add_button,view.remove_button,view.undo_button))
         # An unknown copy is reported; no other copy is opened instead.
         assert w.open_address(f"dd1://tools.resource_manager?copy={uuid4()}").supported
         ready()

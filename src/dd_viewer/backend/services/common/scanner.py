@@ -4,7 +4,9 @@ from dd_viewer.shared.models.inventory import ScanMode
 
 
 class ScannerService:
-    def scan(self, scope, *, expected_revision, generation, previous=(), mode=ScanMode.FULL, cancelled=lambda: False):
+    def scan(self, scope, *, expected_revision, generation, previous=(), mode=ScanMode.FULL, cancelled=lambda: False,
+            observe=None):
         if expected_revision != scope.ref.source_revision:
             raise ValueError("stale source revision")
-        return scan(scope, generation=generation, previous=previous, mode=mode, cancelled=cancelled)
+        return scan(scope, generation=generation, previous=previous, mode=mode, cancelled=cancelled,
+            observe=observe)

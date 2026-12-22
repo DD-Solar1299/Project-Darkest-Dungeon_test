@@ -1,4 +1,5 @@
 """I02: explicit source inventory, no DB or parser calls."""
+from concurrent.futures import ThreadPoolExecutor
 import os
 import stat
 from pathlib import Path
@@ -11,6 +12,10 @@ from dd_viewer.shared.models.identity import Fingerprint, require_revision
 from dd_viewer.shared.models.inventory import FileKind, ScanMode, HashStatus, ScanStatus, DeltaKind, FileEntry, FileDelta, ScanReport
 
 CLASSIFIER_VERSION = "6"
+# Opening and reading files is what takes the time (virus scanners check every open), and both
+# release the interpreter lock, so a few files are read at once.
+READERS = 4
+OBSERVE_BYTES = 32 * 1024 * 1024
 _SUFFIXES = (
     (".info.darkest", FileKind.HERO_INFO, FileType.INFO_DARKEST),
     (".art.darkest", FileKind.HERO_ART, FileType.ART_DARKEST),
@@ -81,7 +86,10 @@ def classify(path):
     return FileKind.OTHER, FileType.OTHER
 
 
-def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL, cancelled=lambda: False, classifier_version=CLASSIFIER_VERSION):
+def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL, cancelled=lambda: False, classifier_version=CLASSIFIER_VERSION,
+        observe=None):
+    """``observe(entry, raw)`` gets the verified bytes of each resource file up to OBSERVE_BYTES, so they
+    are not read again later. It runs in a reader thread, one file per call."""
     require_revision(generation, "generation")
     if not isinstance(mode, ScanMode):
         raise TypeError("typed scan mode required")
@@ -114,7 +122,27 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
         diagnostics.append("source unavailable")
         return report(ScanStatus.FAILED, False)
 
+    def entry_of(path, kind, file_type, st, fingerprint, hash_status):
+        ref = FileRef(path, file_type=file_type, source=scope.ref.source_type, exists=True,
+            source_id=scope.ref.source_id, read_status=ReadStatus.PRESENT, fingerprint=fingerprint)
+        return FileEntry(ref, kind, tuple(path.split("/")[:-1]), st.st_size, st.st_mtime_ns,
+            (st.st_dev, st.st_ino), hash_status, classifier_version)
+
+    def read_verified(path, kind, file_type, st):
+        # digest_checked already performs checked_path/under, handle identity and post-read path
+        # rechecks. Avoid a redundant walk of all ancestors for verified reads.
+        initial = signature(st)
+        keep = [] if observe is not None and kind is FileKind.RESOURCE and st.st_size <= OBSERVE_BYTES else None
+        digest, st = digest_checked(root, path, cancelled=cancelled, keep=keep)
+        if signature(st) != initial:
+            raise UnsafePath("entry changed before hashing")
+        entry = entry_of(path, kind, file_type, st, Fingerprint(digest), HashStatus.VERIFIED)
+        if keep is not None:
+            observe(entry, b"".join(keep))
+        return entry
+
     stack = [""]
+    readers = ThreadPoolExecutor(READERS, thread_name_prefix="scan")
     try:
         while stack:
             if cancelled():
@@ -129,6 +157,7 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
             except (OSError, ValueError):
                 diagnostics.append("directory unavailable:" + prefix)
                 continue
+            waiting = []                       # (path, kind, future or ready entry) in name order
             for name in names:
                 if cancelled():
                     raise InterruptedError
@@ -156,36 +185,33 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
                         checked = under(root, path).lstat()
                         if signature(checked) != signature(st):
                             raise UnsafePath("entry changed before metadata reuse")
-                        fingerprint = previous_entry.ref.fingerprint
-                        hash_status = HashStatus.METADATA_ONLY
+                        waiting.append((path, kind, entry_of(path, kind, file_type, st,
+                            previous_entry.ref.fingerprint, HashStatus.METADATA_ONLY)))
                     else:
-                        # digest_checked already performs checked_path/under,
-                        # handle identity and post-read path rechecks. Avoid a
-                        # redundant walk of all ancestors for verified reads.
-                        initial = signature(st)
-                        digest, st = digest_checked(root, path, cancelled=cancelled)
-                        if signature(st) != initial:
-                            raise UnsafePath("entry changed before hashing")
-                        fingerprint = Fingerprint(digest)
-                        hash_status = HashStatus.VERIFIED
-                    ref = FileRef(path, file_type=file_type, source=scope.ref.source_type, exists=True,
-                        source_id=scope.ref.source_id, read_status=ReadStatus.PRESENT, fingerprint=fingerprint)
-                    entry = FileEntry(ref, kind, tuple(path.split("/")[:-1]), st.st_size, st.st_mtime_ns,
-                        (st.st_dev, st.st_ino), hash_status, classifier_version)
-                    if previous_entry is None:
-                        change = DeltaKind.ADDED
-                    elif previous_entry.classifier_version != classifier_version or previous_entry.kind != kind:
-                        change = DeltaKind.RECLASSIFIED
-                    elif previous_entry.ref.fingerprint != fingerprint:
-                        change = DeltaKind.MODIFIED
-                    else:
-                        change = DeltaKind.UNCHANGED
-                    entries.append(entry)
-                    deltas.append(FileDelta(path, change))
+                        waiting.append((path, kind, readers.submit(read_verified, path, kind, file_type, st)))
                 except InterruptedError:
                     raise
                 except (OSError, ValueError):
                     diagnostics.append("entry unavailable:" + path)
+            for path, kind, item in waiting:
+                try:
+                    entry = item if isinstance(item, FileEntry) else item.result()
+                except InterruptedError:
+                    raise
+                except (OSError, ValueError):
+                    diagnostics.append("entry unavailable:" + path)
+                    continue
+                previous_entry = old.get(path)
+                if previous_entry is None:
+                    change = DeltaKind.ADDED
+                elif previous_entry.classifier_version != classifier_version or previous_entry.kind != kind:
+                    change = DeltaKind.RECLASSIFIED
+                elif previous_entry.ref.fingerprint != entry.ref.fingerprint:
+                    change = DeltaKind.MODIFIED
+                else:
+                    change = DeltaKind.UNCHANGED
+                entries.append(entry)
+                deltas.append(FileDelta(path, change))
         # Recheck enumerated directory and file metadata before declaring coverage.
         # This catches observed mutations, not an OS handle/race safety proof.
         for relative, (before, names) in visited_dirs.items():
@@ -240,3 +266,5 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
     except (OSError, UnsafePath):
         diagnostics.append("source changed or unavailable")
         return report(ScanStatus.FAILED, False)
+    finally:
+        readers.shutdown(cancel_futures=True)

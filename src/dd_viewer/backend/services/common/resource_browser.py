@@ -110,6 +110,8 @@ class _Inventory:
     def _row(self, item):
         o, path = item.observation, item.path.casefold()
         issue = _ISSUE_STATUS.get(o.status) if o is not None else None
+        if issue == "UNSUPPORTED_VERSION" and str(o.metadata.get("header_version")).startswith("2.1."):
+            issue = None                      # working Workshop mods ship 2.1.08 beside the game's own 2.1.27
         if path.endswith(".atlas"):
             for page in self.pages(item):
                 found = self.find_page(item, page)

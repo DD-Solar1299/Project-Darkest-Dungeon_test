@@ -14,6 +14,7 @@ import re
 from uuid import UUID, uuid4
 from xml.sax.saxutils import unescape
 from dd_viewer.backend.localization.loc2 import Loc2Error, compile_string_table
+from dd_viewer.backend.resources.image_edit import ImageToolMissing, edit_png
 from dd_viewer.backend.resources.metadata import atlas_pages, png_size, spine_header_version
 from dd_viewer.backend.settings.workspace_export import file_problem
 from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
@@ -27,6 +28,7 @@ from dd_viewer.shared.models.workspace import WorkspaceFile, validated_files
 COMMANDS = {
     "resource.copy.open": {"access": "read", "summary": "Files of one saved Workspace copy"},
     "resource.copy.check": {"access": "read", "summary": "Check a replace, add or remove before applying it"},
+    "resource.copy.edit_image": {"access": "read", "summary": "Result of cropping, resizing or recolouring one PNG"},
     "resource.copy.apply": {"access": "approved_write", "summary": "Store a checked change in the saved copy"},
     "resource.copy.undo": {"access": "approved_write", "summary": "Take back the last change of this session"},
 }
@@ -151,12 +153,35 @@ class SavedResourceService:
         project = self._load(copy_id)
         f = self._file(project, path)
         row = _row(f.path, f.content)
-        image = None
-        if row.dimensions:
-            w, h = row.dimensions
-            fits = len(f.content) <= MAX_IMAGE_BYTES and max(w, h) <= MAX_DIMENSION and w * h <= MAX_PIXELS
-            image = HeroImage("RESOURCE", "PNG_READY" if fits else "LIMIT", None, row.dimensions, f.content if fits else None)
-        return SavedFileContent(row, self._used_by(project, f.path), image)
+        return SavedFileContent(row, self._used_by(project, f.path), self._image(row, f.content))
+
+    @staticmethod
+    def _image(row, content):
+        if not row.dimensions:
+            return None
+        w, h = row.dimensions
+        fits = len(content) <= MAX_IMAGE_BYTES and max(w, h) <= MAX_DIMENSION and w * h <= MAX_PIXELS
+        return HeroImage("RESOURCE", "PNG_READY" if fits else "LIMIT", None, row.dimensions, content if fits else None)
+
+    def edit_image(self, copy_id, token, path, edit):
+        """(change to approve, preview) for an ImageEdit of one PNG in the copy. Nothing is stored."""
+        project = self._load(copy_id)
+        if _token(project) != token:
+            raise Refused("changed")
+        old = self._file(project, path)
+        if _suffix(old.path) != ".png":
+            raise Refused("other_type", old.path)
+        try:
+            content = edit_png(old.content, edit)
+        except ImageToolMissing as error:
+            raise Refused("no_image_tool") from error
+        except ValueError as error:
+            raise Refused("bad_edit", str(error)) from error
+        if len(content) > MAX_FILE_BYTES:
+            raise Refused("too_large", old.path)
+        self._check_format(project, old.path, content, old.path)
+        change = self._replacement(project, token, old, content)
+        return change, self._image(change.after, content)
 
     # -- change -------------------------------------------------------
     def _checked_content(self, project, path, source):
@@ -208,20 +233,24 @@ class SavedResourceService:
             return ChangeCheck("ADD", project.workspace_id, token, path, None, _row(path, content),
                 ("OLD_LOC2",) if old_loc2 else (), content=content, old_loc2=old_loc2)
         old = self._file(project, path)
-        before, used_by = _row(old.path, old.content), self._used_by(project, old.path)
-        warnings = ["ATLAS_USES"] if used_by else []
         if action == "REMOVE":
             if len(project.files) == 1:
                 raise Refused("last_file")
-            return ChangeCheck("REMOVE", project.workspace_id, token, old.path, before, None, tuple(warnings), used_by)
+            used_by = self._used_by(project, old.path)
+            return ChangeCheck("REMOVE", project.workspace_id, token, old.path, _row(old.path, old.content), None,
+                ("ATLAS_USES",) if used_by else (), used_by)
         if action != "REPLACE":
             raise ValueError("unknown change")
         content = self._checked_content(project, old.path, source)
         if content == old.content:
             raise Refused("same_content", old.path)
+        return self._replacement(project, token, old, content)
+
+    def _replacement(self, project, token, old, content):
+        before, used_by = _row(old.path, old.content), self._used_by(project, old.path)
         after = _row(old.path, content)
         # An atlas gives positions in pixels, so it only matters there when the size changes.
-        warnings = (["SIZE_DIFFERS"] + warnings) if after.dimensions != before.dimensions else []
+        warnings = (["SIZE_DIFFERS"] + (["ATLAS_USES"] if used_by else [])) if after.dimensions != before.dimensions else []
         old_loc2 = self._old_loc2(project, old.path, content)
         warnings += ["OLD_LOC2"] if old_loc2 else []
         self._files(project, "REPLACE", old.path, content)

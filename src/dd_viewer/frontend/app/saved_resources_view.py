@@ -10,6 +10,7 @@ from PySide6.QtCore import Qt,QThreadPool,QTimer,Signal
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTableWidgetItem,QHeaderView,
     QAbstractItemView,QFileDialog,QInputDialog,QLabel)
 from dd_viewer.frontend.app.hero_image_preview import preview
+from dd_viewer.frontend.app.image_edit_dialog import ImageEditDialog
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton,SelectField,TextField,label as plain_label
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
@@ -63,12 +64,13 @@ class SavedResourcesView(QWidget):
         root.addLayout(top)
         actions=QHBoxLayout()
         self.replace_button=self._button("savedReplace",lambda:self.replace_file(),"primary")
+        self.edit_button=self._button("savedEditImage",lambda:self.edit_image())
         self.add_button=self._button("savedAdd",lambda:self.add_file())
         self.remove_button=self._button("savedRemove",lambda:self.remove_file())
         self.undo_button=self._button("savedUndo",lambda:self.undo())
         self.builder_button=self._button("savedToBuilder",lambda:self.shell.open_address(MOD_BUILDER_ADDRESS))
         self.export_button=self._button("savedToExport",lambda:self.shell.open_address(EXPORT_ADDRESS))
-        for b in (self.replace_button,self.add_button,self.remove_button,self.undo_button):
+        for b in (self.replace_button,self.edit_button,self.add_button,self.remove_button,self.undo_button):
             actions.addWidget(b)
         actions.addStretch(1)
         actions.addWidget(self.builder_button);actions.addWidget(self.export_button)
@@ -121,7 +123,7 @@ class SavedResourcesView(QWidget):
         self.copy.setAccessibleName(self.copy_label.text())
         self.query.setPlaceholderText(self.shell.ui("alpha.resource.search_placeholder"))
         self.query.setAccessibleName(self.query.placeholderText())
-        for button,key in ((self.replace_button,"replace"),(self.add_button,"add"),(self.remove_button,"remove"),
+        for button,key in ((self.replace_button,"replace"),(self.edit_button,"edit_image"),(self.add_button,"add"),(self.remove_button,"remove"),
                 (self.undo_button,"undo"),(self.builder_button,"to_builder"),(self.export_button,"to_export")):
             button.setText(self.say(key));button.setAccessibleName(button.text())
         current=self.group.currentData()
@@ -300,6 +302,8 @@ class SavedResourcesView(QWidget):
         ready=self.view is not None and not self.busy and not self.opened_elsewhere()
         chosen=ready and self.selected_path() is not None
         self.replace_button.setEnabled(chosen)
+        self.edit_button.setEnabled(chosen and self.content is not None and self.content.image is not None
+            and self.content.image.status=="PNG_READY")
         self.remove_button.setEnabled(chosen and len(self.view.files)>1)
         self.add_button.setEnabled(ready)
         self.undo_button.setEnabled(ready and self.view.can_undo)
@@ -316,6 +320,18 @@ class SavedResourcesView(QWidget):
         path=self.selected_path()
         source=self.pick_file(self.say("replace"),path) if path else None
         return self.check("REPLACE",path,source) if source else False
+
+    def edit_image(self):
+        content,view=self.content,self.view
+        if content is None or view is None or preview(content.image,320,260) is None:
+            return False
+        change=ImageEditDialog(self,self.shell,content.image,
+            lambda edit:self.service.edit_image(view.copy_id,view.token,content.row.path,edit)).choose()
+        if change is None:
+            self.status.setText(self.say("cancelled"))
+            return False
+        self.approve(change)
+        return True
 
     def add_file(self):
         source=self.pick_file(self.say("add"))
