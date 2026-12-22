@@ -1,4 +1,8 @@
-"""Hero creation wizard (V2 mod builder, dd1://tools.mod_builder?kind=hero).
+"""New hero wizard in Hero Settings (REQ-HERO-SETTING-001 SET-02, dd1://hero.settings?new=hero).
+
+Hero Settings creates and checks the new hero; combining several mods is the Mod Builder's
+job and final output is Export's (SET-01). Until the Workspace hand-off exists, "Make" writes
+the starting package into a new empty folder (assumed basic export path).
 
 Screen only: every action calls the hero template commands
 (mod.hero_template.catalog / plan / check / write). The game folder and mod folders are
@@ -37,7 +41,7 @@ from dd_viewer.shared.models.hero_template import (
     REQUIRED_KEYS,
 )
 
-ROUTE = "tools.mod_builder"
+ROUTE = "hero.settings"
 
 
 class HeroTemplatePanel(QWidget):
@@ -47,6 +51,7 @@ class HeroTemplatePanel(QWidget):
         self.setObjectName("heroTemplatePanel")
         self.last_plan = None
         self.last_output = None
+        self.tabs = None
         root = QVBoxLayout(self)  # the shell page already scrolls
         root.setContentsMargins(0, 0, 0, 0)
 
@@ -216,12 +221,27 @@ class HeroTemplatePanel(QWidget):
         self.id_changed()
 
     # ------------------------------------------------------------ routing
+    def embed_in(self, tabs):
+        """Become the "new hero" tab of the Hero Settings sections (added last, so existing
+        tab indexes stay the same)."""
+        self.tabs = tabs
+        self.show()
+        tabs.addTab(self, self.ui("alpha.herotpl.tab"))
+
+    def select(self):
+        if self.tabs is not None:
+            self.tabs.setCurrentWidget(self)
+
     def show_route(self, route):
-        self.setVisible(route == ROUTE)
+        if self.tabs is None:
+            self.setVisible(route == ROUTE)
+        else:
+            self.tabs.setTabText(self.tabs.indexOf(self), self.ui("alpha.herotpl.tab"))
         self.update_buttons()
 
     def open_params(self, params):
-        """dd1://tools.mod_builder?kind=hero[&id=..&base=..] — fills the form, never writes."""
+        """dd1://hero.settings?new=hero[&id=..&base=..] — fills the form, never writes."""
+        self.select()
         values = dict(params)
         if values.get("id"):
             self.hero_id.setText(values["id"])

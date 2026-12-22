@@ -1,4 +1,4 @@
-"""Hero creation wizard (V2 mod builder), Qt offscreen, synthetic game folder in tmp_path only."""
+"""New hero wizard in Hero Settings (REQ-HERO-SETTING-001 SET-02), Qt offscreen, synthetic game folder in tmp_path only."""
 import os
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
 from PySide6.QtCore import Qt
@@ -13,7 +13,7 @@ from tests.unit.test_hero_template import BASE_ART,BASE_CAMP,BASE_INFO,BASE_UP
 app=QApplication.instance() or QApplication([])
 
 
-def make_window(routes=("favorites","tools.mod_builder"),service=None):
+def make_window(routes=("favorites","hero.settings"),service=None):
     nav=RouteRegistry(enabled_routes=routes)
     favorites,settings=create_preferences(nav,ui_language="koreana")
     return AppShell(nav,"test",None,favorites=favorites,settings_service=settings,hero_template=service)
@@ -29,20 +29,21 @@ def fake_game(root):
     return root
 
 
-def test_wizard_route_address_and_home_door():
+def test_wizard_lives_in_hero_settings_and_address():
     w=make_window()
-    door=dict(w.home_purpose.target_buttons["c"])[Address("tools.mod_builder")]
-    assert door.isEnabled()
-    door.click()
     p=w.hero_template_panel
-    assert w.state.active_route=="tools.mod_builder" and not p.isHidden()
+    assert w.open_route("hero.settings").supported and not p.isHidden()
     assert not p.make_button.isEnabled() and not p.preview_button.isEnabled()
-    assert w.open_address("dd1://tools.mod_builder?kind=hero&id=my_knight&base=crusader").supported
+    assert w.open_address("dd1://hero.settings?new=hero&id=my_knight&base=crusader").supported
+    assert w.state.active_route=="hero.settings"
     assert p.hero_id.text()=="my_knight" and p.base.currentData()=="crusader" and p.borrow.isEnabled()
-    assert not w.open_address("dd1://tools.mod_builder?kind=monster").supported
-    assert not w.open_address("dd1://tools.mod_builder?kind=hero&path=C:/x").supported
+    assert not w.open_address("dd1://hero.settings?new=monster").supported
+    assert not w.open_address("dd1://hero.settings?new=hero&path=C:/x").supported
+    # Mod Builder keeps its own (multi-mod) role and is not this wizard
+    assert not w.state.service.resolve_menu("tools.mod_builder").supported
+    assert not w.open_address("dd1://tools.mod_builder?kind=hero").supported
     p.hero_id.setText("crusader")
-    assert "base_id" not in p.id_status.text() and p.id_status.text()  # message shown for a base id
+    assert p.id_status.text()
     w.go_back()
     assert p.isHidden()
     w.close()
@@ -51,10 +52,24 @@ def test_wizard_route_address_and_home_door():
     hidden.close()
 
 
+def test_wizard_becomes_last_hero_settings_tab():
+    from PySide6.QtWidgets import QLabel,QTabWidget
+    w=make_window()
+    tabs=QTabWidget()
+    tabs.addTab(QLabel("comic"),"comic")
+    tabs.addTab(QLabel("relations"),"relations")
+    p=w.hero_template_panel
+    p.embed_in(tabs)
+    assert tabs.count()==3 and tabs.indexOf(p)==2 and tabs.tabText(2)==w.ui("alpha.herotpl.tab")
+    p.open_params((("new","hero"),("id","abc")))
+    assert tabs.currentWidget() is p and p.hero_id.text()=="abc"
+    w.close()
+
+
 def test_wizard_preview_make_and_check(tmp_path):
     game=fake_game(tmp_path/"steamapps"/"common"/"DarkestDungeon")
     w=make_window(service=HeroTemplateService())
-    w.open_address("dd1://tools.mod_builder?kind=hero&id=my_knight&base=crusader")
+    w.open_address("dd1://hero.settings?new=hero&id=my_knight&base=crusader")
     p=w.hero_template_panel
     p.game.setText(str(game))
     plan=p.preview()

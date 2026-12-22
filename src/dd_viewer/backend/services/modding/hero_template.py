@@ -732,4 +732,4 @@ def catalog():
 
 
 # Command names and handlers live in hero_template_io.COMMANDS (folder-based, JSON-able).
-ADDRESS = "dd1://tools.mod_builder?kind=hero"
+ADDRESS = "dd1://hero.settings?new=hero"  # REQ-HERO-SETTING-001 SET-02
