@@ -1,21 +1,19 @@
 """Data relation explorer screen (Analysis & Research > analysis.relations).
 
 Left: find a record, or list reference problems. Right: the relation tree of one record.
-The panel only builds a Query and shows the result; ``command(query, source_types)`` turns the
-Query into the read command of the running session, so the panel does not depend on how the
-command is registered. Read only.
+The panel only builds a Query (sent as MODULE_READ) and shows the result. Read only.
 """
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QListWidget,QListWidgetItem,QSplitter,QComboBox,QSpinBox,
     QTreeWidget,QTreeWidgetItem,QHeaderView)
-from dd_viewer.frontend.app.analysis_text import PREFIX,analysis_text
 from dd_viewer.frontend.components.primitives import ActionButton,TextField,label as plain_label,present_toggle
 from dd_viewer.shared.contracts.query import Query
-from dd_viewer.shared.contracts.read_session import SOURCE_TYPES
+from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.analysis_relations import (DEFAULT_DEPTH,KINDS_IN_USE,MAX_DEPTH,MAX_TEXT,ROUTE,SCOPE_EXPLORE,
     SCOPE_PROBLEMS,SCOPE_SEARCH,LinkStatus,RelationProblems,RelationSearch,RelationTree,RowMark)
 
+PREFIX="alpha.analysis."
 NODE=Qt.ItemDataRole.UserRole
 COLUMNS=("target","kind","status","source","evidence")
 
@@ -23,10 +21,10 @@ COLUMNS=("target","kind","status","source","evidence")
 class AnalysisRelationsPanel(QWidget):
     routes=(ROUTE,)
 
-    def __init__(self,shell,bridge,command):
+    def __init__(self,shell,bridge):
         super().__init__()
         self.setObjectName("analysisRelationsPanel")
-        self.shell,self.bridge,self.command=shell,bridge,command
+        self.shell,self.bridge=shell,bridge
         self.mode="explore"
         self.task_id=None
         self.queued=None
@@ -130,7 +128,7 @@ class AnalysisRelationsPanel(QWidget):
 
     # -- text -----------------------------------------------------------
     def text(self,key,**values):
-        value=analysis_text(self.shell.language,key)
+        value=self.shell.ui(PREFIX+key).removeprefix(PREFIX)        # an unknown key comes back as the key
         return value.format(**values) if values else value
 
     def type_name(self,entity_type):
@@ -208,7 +206,7 @@ class AnalysisRelationsPanel(QWidget):
         panel=self.shell.read_panel
         types=(tuple(panel.selected_types) if panel is not None else ()) or tuple(SOURCE_TYPES)
         try:
-            self.task_id=self.bridge.submit(self.command(query,types)).operation_id
+            self.task_id=self.bridge.submit(ReadCommand(ReadOperation.MODULE_READ,query=query,source_types=types)).operation_id
         except ValueError:
             self._say("rejected")
             return

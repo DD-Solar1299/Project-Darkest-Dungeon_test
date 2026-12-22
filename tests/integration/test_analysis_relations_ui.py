@@ -8,7 +8,8 @@ from PySide6.QtCore import QObject,Signal,QTimer
 from PySide6.QtWidgets import QApplication
 from dd_viewer.backend.services.analysis.relation_explorer import RelationExplorerService
 from dd_viewer.frontend.app.analysis_relations_panel import AnalysisRelationsPanel
-from dd_viewer.frontend.app.analysis_text import catalogs
+from dd_viewer.frontend.ui_language import ui_text
+from dd_viewer.modules import strings
 from dd_viewer.shared.models.analysis_relations import LinkStatus,RelationKind,RowMark
 from tests.unit.test_relation_explorer import build
 
@@ -22,7 +23,8 @@ class Bridge(QObject):
         super().__init__()
         self.service,self.allowed,self.accepting,self.queries=service,allowed,True,[]
 
-    def submit(self,query):
+    def submit(self,command):
+        query=command.query
         self.queries.append(query)
         task=SimpleNamespace(operation_id=uuid4())
         result=self.service.read(query,allowed_sources=self.allowed)
@@ -34,7 +36,8 @@ def make(tmp_path,language="ko",**options):
     store,allowed=build(tmp_path,**options)
     opened=[]
     shell=SimpleNamespace(language=language,applied_settings=None,read_panel=None,open_address=opened.append)
-    panel=AnalysisRelationsPanel(shell,Bridge(RelationExplorerService(store),allowed),lambda query,types:query)
+    shell.ui=lambda key:ui_text(shell.language,key)
+    panel=AnalysisRelationsPanel(shell,Bridge(RelationExplorerService(store),allowed))
     panel.show_route("analysis.relations")
     settle()
     return panel,opened
@@ -103,8 +106,8 @@ def test_busy_worker_sends_only_the_newest_request(tmp_path):
 
 
 def test_text_file_is_complete():
-    data=catalogs()
-    assert data["ko"].keys()==data["en"].keys() and all(k.startswith("alpha.analysis.") for k in data["en"])
+    data={lang:{k:v for k,v in strings(lang).items() if k.startswith("alpha.analysis.")} for lang in ("ko","en")}
+    assert data["en"] and data["ko"].keys()==data["en"].keys()
     from dd_viewer.shared.contracts.read_session import SOURCE_TYPES
     assert all("alpha.analysis.source."+t.value in data["en"] for t in SOURCE_TYPES)
     fields=lambda v:sorted(re.findall(r"\{(\w+)\}",v))
@@ -113,3 +116,50 @@ def test_text_file_is_complete():
         assert all(f"alpha.analysis.{prefix}.{v.value.casefold()}" in data["en"] for v in values)
     from dd_viewer.backend.index.store import ENTITY_TYPES
     assert all("alpha.analysis.type."+t in data["en"] for t in ENTITY_TYPES)
+
+
+def test_real_window_menu_address_and_worker(tmp_path):
+    """The shipped registration: sidebar group, address, worker session and link to another screen."""
+    import time
+    from dd_viewer.bootstrap import APP_ROUTES,create_diagnostics,create_preferences,create_read_session,module_routes
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.frontend.app.shell import AppShell
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    from dd_viewer.modules import modules
+    from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R
+    from dd_viewer.shared.models.identity import SourceType
+    from tests.unit.test_relation_explorer import game
+    game(tmp_path/"game")
+
+    def factory():
+        session=create_read_session(app_root=tmp_path/"app")
+        run=lambda c:session.execute(c,lambda:False)
+        token=run(ReadCommand(R.PREVIEW,path=str(tmp_path/"game"),source_type=SourceType.LOCAL_MOD)).data.token
+        ref=run(ReadCommand(R.REGISTER,token=token,confirmed=True)).data.refresh_ref
+        run(ReadCommand(R.REFRESH,source_id=ref.source_id,source_revision=ref.source_revision,confirmed=True))
+        return session
+
+    nav=RouteRegistry(enabled_routes=(*APP_ROUTES,*module_routes()),extensions=modules())
+    groups=[g.group_id for g in nav.groups()]
+    assert groups.index("analysis")==groups.index("codex")+1
+    favorites,settings=create_preferences(nav,ui_language="koreana")
+    bridge=TaskBridge(factory,diagnostics=create_diagnostics())
+    window=AppShell(nav,"test",bridge,favorites=favorites,settings_service=settings)
+
+    def wait(done):
+        end=time.monotonic()+20
+        while not done() and time.monotonic()<end:
+            app.processEvents();time.sleep(0.01)
+        assert done()
+    try:
+        assert window.route_label(nav.route("analysis"))=="분석 및 연구"
+        assert window.open_address("dd1://analysis.relations?type=effect&id=Stun%201").supported
+        panel=window.module_panels["analysis"]
+        wait(lambda:panel.tree_data is not None)
+        assert not panel.isHidden() and panel.heading.text().startswith("Stun 1") and "기본 게임이" in panel.summary.text()
+        panel.open_button.click()
+        assert window.state.active_route=="codex.effect" and panel.isHidden()
+    finally:
+        wait(lambda:not bridge.busy)
+        window.close()
+        assert bridge.shutdown()
