@@ -5,13 +5,16 @@ top folder, files with a problem, path text). The selected file shows its origin
 the files it names or is named by, and buttons to the screens that use it. Buttons carry
 internal dd1:// addresses opened through AppShell.open_address. Requests go through the
 TaskBridge (MODULE_READ, scopes resource.list / resource.detail); no direct storage or filesystem access.
+
+The second tab, saved copies, holds the last edits before Export Mod (saved_resources_view).
 """
 from uuid import UUID
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTableWidgetItem,QHeaderView,
     QAbstractItemView,QSplitter,QScrollArea,QFrame,QLabel,QGroupBox,QGridLayout)
 from dd_viewer.frontend.app.hero_image_preview import preview
-from dd_viewer.frontend.components.primitives import ActionButton,ChoiceField,SelectField,TextField,label as plain_label
+from dd_viewer.frontend.app.saved_resources_view import SavedResourcesView,size_text
+from dd_viewer.frontend.components.primitives import ActionButton,ChoiceField,SegmentChoice,SelectField,TextField,label as plain_label
 from dd_viewer.shared.contracts.query import Query,PageRequest
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -22,14 +25,7 @@ PAGE=200
 MAX_BUTTON_TEXT=44
 NARROW=860            # below this width the detail goes under the table
 SOURCE_MENU={"base_game":"menu.data.base","local_mod":"menu.data.local","steam_mod":"menu.data.steam","user_custom":"menu.data.custom"}
-PARAMS=frozenset(("path","source","q","group"))
-
-
-def size_text(size):
-    for unit in ("B","KB","MB"):
-        if size<1024 or unit=="MB":
-            return f"{size:,} B" if unit=="B" else f"{size:,.1f} {unit}"
-        size/=1024
+PARAMS=frozenset(("path","source","q","group","copy"))
 
 
 def short_text(text,limit=MAX_BUTTON_TEXT):
@@ -38,7 +34,7 @@ def short_text(text,limit=MAX_BUTTON_TEXT):
 
 
 class ResourcePanel(QWidget):
-    def __init__(self,shell,bridge):
+    def __init__(self,shell,bridge,saved_service):
         super().__init__()
         self.setObjectName("resourcePanel")
         self.shell,self.bridge=shell,bridge
@@ -48,8 +44,19 @@ class ResourcePanel(QWidget):
         self.queued=None
         self.offset=0
         self.loaded_scope=None
-        root=QVBoxLayout(self)
+        outer=QVBoxLayout(self)
+        outer.setContentsMargins(0,0,0,0)
+        self.tabs=SegmentChoice()
+        self.tabs.setObjectName("resourceTabs")
+        self.tabs.addItem("","browse");self.tabs.addItem("","saved")
+        outer.addWidget(self.tabs)
+        self.browser=QWidget()
+        root=QVBoxLayout(self.browser)
         root.setContentsMargins(0,0,0,0)
+        outer.addWidget(self.browser,1)
+        self.saved_view=SavedResourcesView(shell,bridge,saved_service)
+        self.saved_view.hide()
+        outer.addWidget(self.saved_view,1)
         top=QHBoxLayout()
         self.source=SelectField();self.source.setObjectName("resourceSource")
         self.group=SelectField();self.group.setObjectName("resourceGroup")
@@ -119,6 +126,7 @@ class ResourcePanel(QWidget):
         self.issues.toggled.connect(self.filter_changed)
         if bridge is not None:
             bridge.completed.connect(self.completed)
+        self.tabs.currentChanged.connect(lambda *_:self.tab_changed())
         self.hide()
         self.translate()
 
@@ -134,6 +142,9 @@ class ResourcePanel(QWidget):
         return self.shell.ui(key)
 
     def translate(self):
+        self.tabs.setItemText(0,self.ui("alpha.resource.tab.browse"))
+        self.tabs.setItemText(1,self.ui("alpha.resource.tab.saved"))
+        self.saved_view.translate()
         self.source_label.setText(self.ui("alpha.resource.source"))
         self.group_label.setText(self.ui("alpha.resource.group"))
         self.folder_label.setText(self.ui("alpha.resource.folder"))
@@ -204,17 +215,45 @@ class ResourcePanel(QWidget):
     # -- routing --------------------------------------------------------
     def show_route(self,route):
         visible=route==ROUTE
+        # retranslate() calls this again for the same screen; only a real entry reloads saved copies.
+        entered=visible and self.isHidden()
         self.setVisible(visible)
         if visible:
-            self.fill_sources()
-            if self.loaded_scope!=self.scope_key() and self.task_id is None and self.queued is None:
-                self.request(0)
+            self.show_tab(entered)
+
+    def tab_changed(self):
+        if not self.isHidden():
+            self.show_tab(True)
+
+    def show_tab(self,entered,copy_id=None):
+        saved=self.tabs.currentData()=="saved"
+        self.browser.setVisible(not saved)
+        self.saved_view.setVisible(saved)
+        if saved:
+            if entered:
+                self.saved_view.present(copy_id)
+            return
+        self.fill_sources()
+        if self.loaded_scope!=self.scope_key() and self.task_id is None and self.queued is None:
+            self.request(0)
+
+    def select_tab(self,name):
+        self.tabs.blockSignals(True)
+        self.tabs.setCurrentIndex(self.tabs.findData(name))
+        self.tabs.blockSignals(False)
 
     def open_params(self,route,params):
-        """Address entry: ?path=<file>[&source=<id>] opens one file; ?q= and ?group= filter the list."""
+        """Address entry: ?path=<file>[&source=<id>] opens one file; ?q= and ?group= filter the list;
+        ?copy=<saved copy id> opens a saved copy for the last edits before export."""
         params=dict(params)
         if route!=ROUTE or not params or not set(params)<=PARAMS:
             return False
+        if params.get("copy"):
+            self.select_tab("saved")
+            self.show_tab(True,params["copy"])
+            return True
+        self.select_tab("browse")
+        self.browser.show();self.saved_view.hide()
         if params.get("path"):
             return self.request_detail(params["path"],params.get("source"))
         self.query.setText((params.get("q") or "")[:MAX_TEXT])
@@ -436,3 +475,9 @@ class ResourcePanel(QWidget):
         self.detail_layout.addWidget(self._text(self.ui("alpha.resource.read_only")))
         self.detail_layout.addStretch(1)
         self.mark_detail()
+
+
+def create(shell,bridge):
+    from dd_viewer.backend.services.modding.saved_resources import SavedResourceService
+    from dd_viewer.modules import app_context
+    return ResourcePanel(shell,bridge,SavedResourceService(app_context().workspace_saves()))
