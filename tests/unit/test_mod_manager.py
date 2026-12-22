@@ -312,13 +312,25 @@ def test_save_order_import(tmp_path):
     before = (tmp_path / "persist.game.json").read_bytes()
     service = ModPlanService()
     order = service.read_save(tmp_path, mods).data
-    assert order == SaveModOrder((steam.source_id, local.source_id), ("999",))
+    assert order == SaveModOrder((steam.source_id, local.source_id), ("999 (Steam)",))
     service.apply_order(mods, order)
     assert [(e.label, e.enabled) for e in service.current.entries] == [("Steam One", True), ("Shown Name", True), ("extra", False)]
     assert (tmp_path / "persist.game.json").read_bytes() == before and len(list(tmp_path.iterdir())) == 1
     assert service.read_save(tmp_path / "none", mods).status is ResultStatus.ERROR
     put(tmp_path / "vanilla", "persist.game.json", j({"base_root": {}}))
     assert service.read_save(tmp_path / "vanilla", mods).errors[0].message_key == "alpha.mods.save_no_mods"
+
+
+def test_steam_and_non_steam_saves_find_the_same_mods(tmp_path):
+    # A Steam Save names a Workshop mod by id, a non-Steam Save by its title with the original spaces.
+    farm, twin, other = info("2271257412", title="Farm Plus"), info("copy_a", title="Same"), info("copy_b", title="Same")
+    trap = info("Farm Plus", title="Another mod")
+    mods = (trap, farm, twin, other)
+    row = lambda name, source="mod_local_source": {"name": name, "source": source}
+    for folder, first in (("remote", row("2271257412", "Steam")), ("Darkest", row(" Farm Plus "))):
+        put(tmp_path / folder, "persist.game.json", j({"base_root": {"applied_ugcs_1_0": {"0": first, "1": row("Same"), "2": row("Same")}}}))
+        order = ModPlanService().read_save(tmp_path / folder, mods).data
+        assert order == SaveModOrder((farm.source_id, twin.source_id, other.source_id), ())
 
 
 def test_game_log_lines_map_to_rules(tmp_path):

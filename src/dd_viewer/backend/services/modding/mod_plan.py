@@ -18,6 +18,7 @@ from dd_viewer.shared.models.mod_manager import (DEFAULT_PROFILE, LogLine, ModLo
                                                  SaveModOrder)
 
 SAVE_FILE = "persist.game.json"
+STEAM = "Steam"                                      # source value of a Workshop mod in a Save
 MAX_SAVE_BYTES = 32 * 1024 * 1024
 MAX_LOG_BYTES = 64 * 1024 * 1024
 MAX_SAMPLES = 50
@@ -127,7 +128,10 @@ class ModPlanService:
 
     # -- Save mod order (read only) --------------------------------------
     def read_save(self, folder, mods):
-        """Mods recorded in one Save profile, first entry as the top of the list."""
+        """Mods recorded in one Save profile, first entry as the top of the list.
+
+        Entry 0 is the top: the game read the quirk files of a ten-mod Save from entry 9 up to entry 0,
+        and the definition read last wins. Steam and non-Steam Saves have the same layout."""
         try:
             item = read_profile(folder, (SAVE_FILE,), max_bytes=MAX_SAVE_BYTES)[0]
         except ValueError:
@@ -148,19 +152,19 @@ class ModPlanService:
             name, source = row.get("name"), row.get("source")
             if not isinstance(name, str) or not name:
                 continue
-            found = self._match(name, source, mods)
+            found = self._match(name, source, [m for m in mods if m.source_id not in matched])
             if found is None:
-                missing.append(name)
-            elif found not in matched:
+                missing.append(f"{name} (Steam)" if source == STEAM else name.strip())
+            else:
                 matched.append(found)
         return Result(ResultStatus.OK, SaveModOrder(tuple(matched), tuple(missing)))
 
     @staticmethod
     def _match(name, source, mods):
-        key = name.casefold()
-        steam = isinstance(source, str) and source.casefold() == "steam"
+        """A Steam entry holds the Workshop id, every other entry the Title of project.xml as written."""
+        key, steam = name.strip().casefold(), source == STEAM
         ranked = sorted(mods, key=lambda m: (m.source_type is SourceType.STEAM_MOD) != steam)
-        for test in (lambda m: m.folder, lambda m: m.published_id if steam else None, lambda m: m.title):
+        for test in ((lambda m: m.folder, lambda m: m.published_id) if steam else (lambda m: m.title, lambda m: m.folder)):
             hits = [m.source_id for m in ranked if (test(m) or "").casefold() == key]
             if hits:
                 return hits[0]
