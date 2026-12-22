@@ -26,7 +26,7 @@ from dd_viewer.shared.models.preferences import SettingsSnapshot
 from dd_viewer.backend.runtime.diagnostic_storage import SessionDiagnosticStorage
 from dd_viewer.backend.services.common.diagnostics import DiagnosticService
 
-READ_ROUTES=("settings","data","data.base","data.local","data.steam","data.custom","data.workspace")
+READ_ROUTES=("settings","data","data.base","data.local","data.steam","data.custom","data.workspace","data.export")
 
 
 def create_read_session(*, protected_roots=(), registration_storage=None, app_root=None):
@@ -158,7 +158,7 @@ def main(argv=None,*,app_root=None):
         protected.append(Path(local)/"DDViewer")
     diagnostics=create_diagnostics()
     navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','resume','hero.list','hero.viewer','hero.build','hero.codex','hero.skin','hero.settings',
-        'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','curio.list','tools.translation','tools.document_export','tools.mod_builder'))
+        'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','curio.list','tools.translation','tools.mod_builder'))
     ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
     if app_root is not None:
         from dd_viewer.backend.settings.app_preferences import AppPreferencesStorage

@@ -1,4 +1,4 @@
-"""Tools > Export: saved Workspace copy -> checked output under <app data>/exports only."""
+"""Data Files > Export Mod: saved Workspace copy -> checked output under <app data>/exports only."""
 import json
 from uuid import uuid4
 import pytest
@@ -86,7 +86,7 @@ def test_export_screen(tmp_path, monkeypatch):
         run(ReadCommand(R.WORKSPACE, workspace=StoreIntent(S.SAVE, workspace_id=d.workspace_id, generation=d.generation, confirmed=True)))
         return session
     bridge = TaskBridge(factory)
-    shell = AppShell(RouteRegistry(enabled_routes=(*READ_ROUTES, "tools.document_export")), "test", bridge)
+    shell = AppShell(RouteRegistry(enabled_routes=READ_ROUTES), "test", bridge)
     panel = shell.export_panel
 
     def drain():
@@ -103,7 +103,7 @@ def test_export_screen(tmp_path, monkeypatch):
     monkeypatch.setattr(ep.QDesktopServices, "openUrl", lambda url: opened.append(url.toLocalFile()))
     try:
         shell.show()
-        shell.open_route("tools.document_export")
+        shell.open_route("data.export")
         drain()
         assert not panel.isHidden() and panel.saved.currentData() is not None
         assert not panel.open_button.isEnabled()

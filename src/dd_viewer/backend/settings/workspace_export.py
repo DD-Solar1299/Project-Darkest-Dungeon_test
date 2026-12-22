@@ -1,4 +1,4 @@
-"""Tools > Export: final check of a saved Workspace copy, then file output (requirement 1).
+"""Data Files > Export Mod (data.export): final check of a saved Workspace copy, then file output (requirement 1).
 
 Output goes only to ``<app data>/exports/<UTC time>_<id8>/``: never a game, mod, Save or
 registered source folder (the program does not install mods; type 5 = guide only). Every file

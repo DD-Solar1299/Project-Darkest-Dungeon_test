@@ -1,4 +1,4 @@
-"""Tools > Export screen (tools.document_export, requirement 1 Export).
+"""Data Files > Export Mod screen (data.export, requirement 1 Export).
 
 Lists saved Workspace copies, runs the final check and writes the copy to a new folder under
 the app data ``exports`` folder (never a game, mod or Save folder). All work goes through the
@@ -15,7 +15,7 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.contracts.workspace_copy import CopyProjectsView
 from dd_viewer.shared.contracts.workspace_store import StoreIntent,StoreOperation as Store
 
-ROUTE="tools.document_export"
+ROUTE="data.export"
 
 
 class ExportPanel(QWidget):

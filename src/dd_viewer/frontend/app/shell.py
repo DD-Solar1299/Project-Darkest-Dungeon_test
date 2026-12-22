@@ -292,7 +292,7 @@ class AppShell(QMainWindow):
                 from dd_viewer.frontend.app.translation_panel import TranslationPanel
                 self.translation_panel=TranslationPanel(self,bridge)
                 self.page_layout.addWidget(self.translation_panel)
-            if navigation.resolve_menu('tools.document_export').supported:
+            if navigation.resolve_menu('data.export').supported:
                 from dd_viewer.frontend.app.export_panel import ExportPanel
                 self.export_panel=ExportPanel(self,bridge)
                 self.page_layout.addWidget(self.export_panel)
