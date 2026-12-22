@@ -132,8 +132,7 @@ def test_structure_and_syntax(world):
     assert found["L01"][0][0] == "Deep" and found["L01"][0][2][0][0].casefold() == "inner/"
     assert [m for m, _, _ in found["L02"]] == ["Odd"]
     assert {r: found[r][0][0] for r in ("L03", "L04", "L06")} == {"L03": "Odd", "L04": "Odd", "L06": "Odd"}
-    assert {p for p, _ in found["L07"][0][2]} == {"effects/m.effects.darkest", "loot/bad.json", "effects/j.buffs.darkest",
-                                                  "localization/m.string_table.xml"}
+    assert {p for p, _ in found["L07"][0][2]} == {"loot/bad.json", "effects/j.buffs.darkest", "localization/m.string_table.xml"}
     assert [(m, o) for m, o, _ in found["L05"]] == [("V1", ("V2",))]
 
 
@@ -192,6 +191,20 @@ def test_merge_patch_names_the_second_mod_with_the_same_title(world):
     # "Same (2)" is below the patch, so its place is right; there is no third one.
     assert "P01" not in found and [d for _, d in found["P02"][0][2]] == ["Same (3)"]
     assert check("One", "Two", "P")["P01"][0][:2] == ("P", ("Two",))
+
+
+def test_a_merge_patch_does_not_conflict_with_the_mods_it_merges(world):
+    quirks = lambda n: j({"quirks": [{"id": "tough", "n": n}, {"id": "frail"}]})
+    check = world({"P": {"project.xml": project("My patch", "Place it ABOVE: Alpha, Beta."), QUIRKS: quirks(9),
+                         "shared/buffs/z.buffs.json": j({"buffs": [{"id": "b", "n": 9}]})},
+                   "A": {"project.xml": project("Alpha"), QUIRKS: quirks(1), "shared/buffs/a.buffs.json": j({"buffs": [{"id": "b", "n": 1}]})},
+                   "B": {"project.xml": project("Beta"), QUIRKS: quirks(2)},
+                   "C": {"project.xml": project("Gamma"), QUIRKS: quirks(3)}})
+    found = check("P", "A", "B")
+    assert not {"C01", "C05"} & set(found) and "P" not in [row[0] for row in found["T07"]]
+    # A mod the patch does not cover still loses its changes, and so do all of them when the patch is low.
+    assert check("P", "A", "B", "C")["C01"][0][:2] == ("P", ("C",))
+    assert check("A", "P", "B")["C01"][0][:2] == ("A", ("P", "B"))
 
 
 def test_merge_patch_position_and_missing_targets(world):

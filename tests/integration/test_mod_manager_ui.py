@@ -22,7 +22,7 @@ from tests.unit.test_mod_manager import BASE,QUIRKS,j,project
 
 app=QApplication.instance() or QApplication([])
 ALPHA={"project.xml":project("Alpha","",tags="<Tags>overhauls</Tags>"),QUIRKS:j({"quirks":[{"id":"tough"},{"id":"frail"}]}),
-    "effects/a.effects.darkest":b'effect: .name "Broken".target "target" .on_hit true\n'}
+    "effects/a.effects.darkest":b'{"effects":[]}'}
 BETA={"project.xml":project("Beta"),QUIRKS:j({"quirks":[{"id":"tough"},{"id":"frail","x":1}]})}
 
 

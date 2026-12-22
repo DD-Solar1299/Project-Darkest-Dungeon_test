@@ -27,7 +27,7 @@ GAME_FOLDERS = frozenset(("heroes", "monsters", "effects", "shared", "campaign",
     "maps", "modes", "props", "overlays", "fe_flow", "activity_log", "loading_screen", "cursors", "scrolls", "dlc",
     "video", "fonts", "raid_results", "game_over", "shaders"))
 DATA = (".darkest", ".json")
-_META = re.compile(r"(^|/)(project\.xml|preview_icon\.png|modfiles\.txt)$|\.(txt|pdf|url|lnk|md)$")
+_META = re.compile(r"(^|/)(project\.xml|preview_icon\.png|modfiles\.txt)$|\.(txt|pdf|url|lnk|md|bat)$|(^|/)missing_[^/]*$")
 _LIST_NAME = re.compile(r"(trait_library|quirk_library|camping_skills|rules|buffs|plot_quests|town_events.*|building)\.json$")
 _ACTOR = re.compile(r"\.(info|art)\.darkest$|override")
 _ENGINE_MERGED = re.compile(r"(^|/)scripts/[^/]*raid_settings\.json$")
@@ -247,6 +247,34 @@ class _Run:
         for mod in self.mods:
             for path in mod.files:
                 self.owner.setdefault(path, mod)
+        self.targets = self._patch_targets()
+
+    def _patch_targets(self):
+        """{patch id: ((name, target mod or None), ...)} for every merge patch in the list."""
+        known = {}
+        for mod in self.mods:
+            for name in (self.fields[mod.id].get("Title"), mod.folder, self.fields[mod.id].get("PublishedFileId")):
+                if name and mod not in known.setdefault(name.casefold(), []):
+                    known[name.casefold()].append(mod)
+        out = {}
+        for mod in self.mods:
+            names = patch_targets(self.fields[mod.id])
+            if names is None:
+                continue
+            rows = []
+            for name in names:
+                found, number = known.get(name.casefold()), 1
+                if found is None and (same := _SAME_NAME.fullmatch(name)):
+                    # The merge tool writes "Name (2)" for the second mod with the same title.
+                    found, number = known.get(same[1].casefold()), int(same[2])
+                rows.append((name, found[number - 1] if found and 1 <= number <= len(found) else None))
+            out[mod.id] = tuple(rows)
+        return out
+
+    def _unmerged(self, top, others):
+        """``others`` without the mods that ``top`` was made to merge: replacing those is its purpose."""
+        merged = {t.id for _, t in self.targets.get(top.id, ()) if t is not None}
+        return tuple(i for i in others if i not in merged)
 
     def add(self, rule, mod, path, detail="", others=()):
         key = (rule, mod.id, tuple(others))
@@ -294,11 +322,8 @@ class _Run:
                 if path.endswith(".darkest"):
                     text = _text(self.raw(mod, path))
                     if text.lstrip().startswith(("{", "[")):
+                        # `"name".field` without a space is not reported: the original's own files have it.
                         self.add("L07", mod, path, "JSON")
-                    else:
-                        n = len(re.findall(r'"\.[A-Za-z_]', "\n".join(l.split("//")[0] for l in text.splitlines())))
-                        if n:
-                            self.add("L07", mod, path, f'"…".field ×{n}')
                 elif path.endswith(".json"):
                     if not self.json(mod, path)[1]:
                         self.add("L07", mod, path, "JSON")
@@ -336,6 +361,9 @@ class _Run:
             if not changed:
                 self.add("C09", top, path, "", others)
                 continue
+            changed = self._unmerged(top, changed)
+            if not changed:
+                continue
             if path in self.base_files and digest == self.base.digest(path):
                 self.add("C06", top, path, "", changed)
                 continue
@@ -365,7 +393,8 @@ class _Run:
                     if mod.digest(path) == self.base.digest(path):
                         self.add("T02", mod, path)
                     elif path in SHARED_LISTS:
-                        self.add("T07C" if path.startswith("colours/") else "T07", mod, path)
+                        if mod.id not in self.targets:
+                            self.add("T07C" if path.startswith("colours/") else "T07", mod, path)
                         self._missing_original(mod, path)
                 if path.endswith("number.quest.generation.json"):
                     self._quest_table(mod, path)
@@ -420,6 +449,7 @@ class _Run:
         for (kind, data_id), rows in used.items():
             top, path, definition = rows[0]
             others = tuple(m.id for m, _, d in rows[1:] if d != definition)
+            others = self._unmerged(top, others)
             if others:
                 self.add("C05", top, path, f"{kind} {data_id}", others)
             if (kind, data_id) in original and original[(kind, data_id)][1] != definition:
@@ -504,18 +534,8 @@ class _Run:
 
     # -- P: merge patches
     def patches(self):
-        known = {}
         for mod in self.mods:
-            for name in (self.fields[mod.id].get("Title"), mod.folder, self.fields[mod.id].get("PublishedFileId")):
-                if name and mod not in known.setdefault(name.casefold(), []):
-                    known[name.casefold()].append(mod)
-        for mod in self.mods:
-            for name in patch_targets(self.fields[mod.id]) or ():
-                found, number = known.get(name.casefold()), 1
-                if found is None and (same := _SAME_NAME.fullmatch(name)):
-                    # The merge tool writes "Name (2)" for the second mod with the same title.
-                    found, number = known.get(same[1].casefold()), int(same[2])
-                target = found[number - 1] if found and 1 <= number <= len(found) else None
+            for name, target in self.targets.get(mod.id, ()):
                 if target is None:
                     self.add("P02", mod, "project.xml", name)
                 elif self.rank[target.id] < self.rank[mod.id]:
