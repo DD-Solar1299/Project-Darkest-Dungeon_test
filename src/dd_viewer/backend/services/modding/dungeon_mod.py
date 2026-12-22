@@ -17,6 +17,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from xml.sax.saxutils import escape
+from dd_viewer.backend.localization.loc2 import compile_string_table
 from dd_viewer.backend.parser.formats import parse_darkest, parse_json
 from dd_viewer.backend.services.modding.hero_template import Finding, PlannedFile, WriteRefused, write as write_files
 from dd_viewer.backend.settings.workspace_export import refuse_reason
@@ -329,6 +330,8 @@ class _Builder:
                 self.add("error", "file_exists", f"같은 이름의 파일이 이미 있습니다. 모드 ID를 바꾸세요: {path}", path)
             self.check_text(path, text)
             files.append(PlannedFile(path, "added", "new", text))
+            if path.endswith(".string_table.xml"):
+                files += self.compiled(path, text)
         if not files and not self.images and not any(f.level == "error" for f in self.findings):
             self.add("error", "no_changes", "바뀐 내용이 없습니다.")
         if files or self.images:
@@ -338,6 +341,16 @@ class _Builder:
             return plan
         guide = PlannedFile(CHECKLIST, "guide", "guide", _checklist(plan, title))
         return DungeonModPlan(plan.mod_id, plan.dungeon_id, plan.files + (guide,), plan.images, plan.findings)
+
+    def compiled(self, path, text):
+        """The .loc2 files the shared writer builds beside this table: listed here without content,
+        and built once now so a name that cannot be compiled stops the plan, not the write."""
+        try:
+            made = compile_string_table(path, text.encode("utf-8"))
+        except ValueError as error:
+            self.add("error", "loc2_failed", f"이름을 게임 번역 파일(.loc2)로 만들 수 없습니다. 이름을 바꿔 보세요. ({error})", path)
+            return []
+        return [PlannedFile(p, "added", "compiled", None) for p, _ in made]
 
     def check_text(self, path, text):
         body = text.lstrip("\ufeff")
@@ -372,7 +385,7 @@ def _checklist(plan, title):
     if plan.findings:
         out += ["", "## 알림", ""] + [f"- {f.message}" for f in plan.findings]
     out += ["", "## 게임에 넣기", "", "1. 이 폴더를 게임의 mods 폴더 바로 아래에 직접 복사합니다. 프로그램은 게임 폴더에 쓰지 않습니다.",
-        "2. 번역 파일이 있으면 게임의 localization 도구로 .loc2를 만들어야 이름이 보입니다.",
+        "2. 이름은 localization 폴더의 .loc2 파일로 들어 있어 따로 변환하지 않아도 됩니다. string_table.xml을 고치면 .loc2도 다시 만들어야 합니다.",
         "3. 새 저장으로 시험합니다."]
     if any(f.code == "new_dungeon_incomplete" for f in plan.findings):
         out += ["", "## 새 던전에 더 필요한 것", "", "- 던전 배경 그림(dungeons/<새 ID>/ 아래, 바탕 던전과 같은 이름 규칙)",

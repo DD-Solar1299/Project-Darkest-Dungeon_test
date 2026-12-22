@@ -282,3 +282,29 @@ def test_made_mod_is_readable_by_the_program(loaded, tmp_path):
             kind, _ = classify(path)
             result = parse_bytes(FileRef(path, source_id=uuid4(), source=SourceType.LOCAL_MOD), kind, (root / path).read_bytes())
             assert result.status is ParseStatus.OK, (path, result.diagnostics)
+
+
+def test_new_dungeon_name_is_compiled_for_the_game(loaded, tmp_path):
+    from dd_viewer.backend.localization.loc2 import compile_string_table, read_loc2
+    page = settings(loaded)
+    edit = {"op": "new_dungeon", "id": "abyss", "id_index": "9", "name_ko": "심연", "name_en": "Abyss"}
+    plan = DungeonModService().plan(**values(page, edit))
+    listed = [f.path for f in plan.files if f.origin == "compiled"]
+    assert listed == ["localization/abyss_dungeon_english.loc2", "localization/abyss_dungeon_koreana.loc2"]
+    made = DungeonModService().write(str(tmp_path / "out"), **values(page, edit))
+    assert made["refused"] is None and set(listed) <= set(made["result"]["written"])
+    folder = tmp_path / "out/my_mod"
+    raw = {path: (folder / path).read_bytes() for path in listed}
+    table = "localization/abyss_dungeon.string_table.xml"
+    assert raw == dict(compile_string_table(table, (folder / table).read_bytes()))
+    for path, name in zip(listed, ("Abyss", "심연")):
+        (strings,) = read_loc2(raw[path]).values()
+        assert strings[0].raw.decode("utf-8") == name
+    assert "localization.exe" not in (folder / "DUNGEON_MOD_CHECKLIST.md").read_text(encoding="utf-8")
+
+
+def test_name_that_cannot_be_compiled_stops_the_plan(loaded, tmp_path):
+    page, edit = settings(loaded), {"op": "new_dungeon", "id": "abyss", "id_index": "9", "name_ko": "a\x01b", "name_en": "Abyss"}
+    assert codes(DungeonModService().plan(**values(page, edit))) == {"loc2_failed"}
+    out = tmp_path / "out"
+    assert DungeonModService().write(str(out), **values(page, edit))["refused"] == "plan_has_errors" and not out.exists()
