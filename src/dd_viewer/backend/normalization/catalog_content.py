@@ -194,10 +194,26 @@ def _groups(result, allowed=None):
     return groups, diagnostics
 
 
+def _dungeon_folder(path, data_id):
+    """(dungeon id, file label). The folder below dungeons/ owns the file: DLC and mods add prefixed
+    files (dungeons/warrens/cc.warrens.conditional.5.mash.darkest), so the name alone is not the id."""
+    parts = path.split("/")
+    folded = [p.casefold() for p in parts[:-1]]
+    at = len(folded) - 1 - folded[::-1].index("dungeons") if "dungeons" in folded else -1
+    folder = parts[at + 1] if 0 <= at < len(parts) - 2 else None
+    if folder is None:
+        dungeon, _, variant = data_id.partition(".")
+        return dungeon, variant
+    labels = data_id.split(".")
+    if folder in labels:
+        labels.remove(folder)
+    return folder, ".".join(labels)
+
+
 def _mash(result, data_id):
     # crypts.mash.darkest → dungeon "crypts"; crypts.3.mash.darkest → variant "3";
     # crypts.conditional.1.mash.darkest → variant "conditional.1". Variants are file labels only.
-    dungeon, _, variant = data_id.partition(".")
+    dungeon, variant = _dungeon_folder(result.ref.path, data_id)
     groups, diagnostics = _groups(result)
     claims = []
     for group in groups:
@@ -209,7 +225,7 @@ def _mash(result, data_id):
 
 
 def _props(result, data_id):
-    dungeon = data_id.partition(".")[0]
+    dungeon = _dungeon_folder(result.ref.path, data_id)[0]
     groups, diagnostics = _groups(result)
     claims = []
     for group in groups:
