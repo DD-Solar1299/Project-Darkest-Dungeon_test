@@ -63,6 +63,7 @@ def _file_title(name, status, snapshot):
 
 COMPARE_SKIP = frozenset(("nodes",))     # monster raw nodes repeat the parsed facts
 MAX_COMPARE_ROWS = 80
+MAX_LINKS = 40
 
 
 def flatten(value, prefix=""):
@@ -227,6 +228,15 @@ class CatalogService:
         if category_id == "curio":
             parts = [parsed.get("alignment") or "", ", ".join(parsed.get("tags") or ())]
             return " · ".join(p for p in parts if p)
+        if category_id == "effect":
+            fields = dict(parsed.get("fields") or ())
+            parts = [" ".join(fields.get(k, ())) for k in ("target", "chance") if fields.get(k)]
+            kinds = [k for k, _ in parsed.get("fields") or () if k not in ("name", "target", "chance", "on_hit", "on_miss", "queue")]
+            return " · ".join(parts + [", ".join(kinds[:4])])
+        if category_id == "buff":
+            b = _pairs(parsed.get("buff"))
+            parts = [_text(b.get("stat_type")), _text(b.get("stat_sub_type")), _text(b.get("amount"))]
+            return " · ".join(p for p in parts if p)
         if category_id == "dungeon":
             groups = parsed.get("groups")
             return f"{len(groups)}" if isinstance(groups, tuple) else ""
@@ -300,6 +310,64 @@ class CatalogService:
         return CatalogLink(label if label == data_id else f"{label} ({data_id})",
             record_address(category_id, data_id, refs[0].source_id), category_id, data_id)
 
+    def _links(self, category_id, ids, allowed, language, source_id=None, limit=MAX_LINKS):
+        out = []
+        for data_id in dict.fromkeys(ids):
+            if len(out) >= limit:
+                break
+            link = self._link(category_id, data_id, allowed, language, source_id)
+            if link is not None and link not in out:
+                out.append(link)
+        return tuple(out)
+
+    def _buff_section(self, buffs, allowed, language, source_id):
+        return CatalogSection("alpha.catalog.section.buffs", tuple((str(i + 1), b) for i, b in enumerate(buffs)),
+            self._links("buff", buffs, allowed, language, source_id))
+
+    def _used_by(self, category_id, match, allowed, language, limit=MAX_LINKS):
+        """Records of ``category_id`` whose parsed data names the target, as links (capped)."""
+        found = []
+        for r in self._refs(CATEGORY_BY_ID[category_id], allowed):
+            snap = self._store.get(r)
+            if snap is not None and match(snap.parsed_data) and r.data_id not in [d for d, _ in found]:
+                found.append((r.data_id, r.source_id))
+        found.sort()
+        links = tuple(l for l in (self._link(category_id, d, allowed, language, sid) for d, sid in found[:limit]) if l)
+        return links, len(found) > limit
+
+    def _detail_effect(self, ref, snapshot, allowed, language):
+        fields = snapshot.parsed_data.get("fields") or ()
+        rows = tuple((k, " ".join(v)) for k, v in fields if k != "name")
+        sections = [CatalogSection("alpha.catalog.section.effect_fields", rows, note_key="alpha.catalog.note.values_as_written")]
+        values = dict(fields)
+        buffs = tuple(b for b in values.get("buff_ids", ()) if b.strip())
+        if buffs:
+            sections.append(self._buff_section(buffs, allowed, language, ref.source_id))
+        riposte = tuple(e for e in values.get("riposte_effect", ()) if e.strip())
+        if riposte:
+            sections.append(CatalogSection("alpha.catalog.section.related", (), self._links("effect", riposte, allowed, language, ref.source_id)))
+        monsters, more = self._used_by("monster", lambda p: any(ref.data_id in (s.get("effects") or ()) for s in p.get("skills") or ()),
+            allowed, language)
+        if monsters:
+            sections.append(CatalogSection("alpha.catalog.section.used_by_monsters", (), monsters,
+                note_key="alpha.catalog.note.more_links" if more else None))
+        return sections, ()
+
+    def _detail_buff(self, ref, snapshot, allowed, language):
+        rows = tuple(flatten(snapshot.parsed_data.get("buff")).items())
+        sections = [CatalogSection("alpha.catalog.section.buff_fields", tuple((k, v) for k, v in rows if k != "id"),
+            note_key="alpha.catalog.note.values_as_written")]
+        for category_id, title, match in (
+                ("trinket", "alpha.catalog.section.used_by_trinkets", lambda p: ref.data_id in (p.get("buff_ids") or ())),
+                ("quirk", "alpha.catalog.section.used_by_quirks", lambda p: ref.data_id in (p.get("buff_ids") or ())),
+                ("disease", "alpha.catalog.section.used_by_diseases", lambda p: ref.data_id in (p.get("buff_ids") or ())),
+                ("effect", "alpha.catalog.section.used_by_effects",
+                 lambda p: ref.data_id in dict(p.get("fields") or ()).get("buff_ids", ()))):
+            links, more = self._used_by(category_id, match, allowed, language)
+            if links:
+                sections.append(CatalogSection(title, (), links, note_key="alpha.catalog.note.more_links" if more else None))
+        return sections, ()
+
     def _detail_trinket(self, ref, snapshot, allowed, language):
         parsed = snapshot.parsed_data
         d = _pairs(parsed.get("definition"))
@@ -312,7 +380,7 @@ class CatalogService:
                 tuple(CatalogLink(c, Address("hero.list", (("q", c),)).format()) for c in classes)))
         buffs = parsed.get("buff_ids") or ()
         if buffs:
-            sections.append(CatalogSection("alpha.catalog.section.buffs", tuple((str(i + 1), b) for i, b in enumerate(buffs))))
+            sections.append(self._buff_section(buffs, allowed, language, ref.source_id))
         set_id = parsed.get("set_id")
         if set_id:
             sections.append(CatalogSection("alpha.catalog.section.set", (("set_id", set_id),)))
@@ -329,7 +397,7 @@ class CatalogService:
         sections = [CatalogSection("alpha.catalog.section.basic", rows)]
         buffs = parsed.get("buff_ids") or ()
         if buffs:
-            sections.append(CatalogSection("alpha.catalog.section.buffs", tuple((str(i + 1), b) for i, b in enumerate(buffs))))
+            sections.append(self._buff_section(buffs, allowed, language, ref.source_id))
         incompatible = parsed.get("incompatible_ids") or ()
         if incompatible:
             links = tuple(l for l in (self._link("quirk", q, allowed, language) or self._link("disease", q, allowed, language)
@@ -352,7 +420,9 @@ class CatalogService:
             effects = ", ".join(skill.get("effects") or ())
             skills.append((skill["id"], facts + (" | " + effects if effects else "")))
         if skills:
-            sections.append(CatalogSection("alpha.catalog.section.skills", tuple(skills), note_key="alpha.catalog.note.values_as_written"))
+            effect_ids = [e for skill in parsed.get("skills") or () for e in skill.get("effects") or ()]
+            sections.append(CatalogSection("alpha.catalog.section.skills", tuple(skills),
+                self._links("effect", effect_ids, allowed, language, ref.source_id), note_key="alpha.catalog.note.values_as_written"))
         links = []
         death = parsed.get("death_class")
         if death:

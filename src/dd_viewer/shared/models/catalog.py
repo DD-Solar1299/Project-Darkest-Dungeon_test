@@ -42,6 +42,8 @@ CATEGORIES = (
     CatalogCategory("building", "hamlet.list", ("town_building",), "town_name_{id}", None, "마을 건물", "Town Buildings"),
     CatalogCategory("quirk", "codex.quirk", ("quirk",), "str_quirk_name_{id}", "str_quirk_description_{id}", "기벽", "Quirks"),
     CatalogCategory("curio", "curio.list", ("curio",), "str_curio_title_{id}", "str_curio_content_{id}", "골동품", "Curios"),
+    CatalogCategory("effect", "codex.effect", ("effect",), None, None, "효과", "Effects"),
+    CatalogCategory("buff", "codex.buff", ("buff",), None, None, "버프 / 디버프", "Buffs / Debuffs"),
     CatalogCategory("disease", "codex.disease", ("disease",), "str_quirk_name_{id}", "str_quirk_description_{id}", "질병", "Diseases"),
 )
 CATEGORY_BY_ID = {c.category_id: c for c in CATEGORIES}

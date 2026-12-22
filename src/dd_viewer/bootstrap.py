@@ -158,7 +158,7 @@ def main(argv=None,*,app_root=None):
         protected.append(Path(local)/"DDViewer")
     diagnostics=create_diagnostics()
     navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','resume','hero.list','hero.viewer','hero.build','hero.codex','hero.skin','hero.settings',
-        'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','curio.list','tools.translation'))
+        'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','codex.effect','codex.buff','curio.list','tools.translation'))
     ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
     if app_root is not None:
         from dd_viewer.backend.settings.app_preferences import AppPreferencesStorage
