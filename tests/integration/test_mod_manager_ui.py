@@ -121,7 +121,9 @@ def test_panel_order_check_fix_and_log(session,tmp_path,monkeypatch):
         panel.findings.selectRow(row)
         assert panel.findings.item(row,2).text()==winner and QUIRKS in panel.places.toPlainText()
         button=panel.buttons["raise_other"]
-        assert not button.isHidden() and panel.buttons["to_top"].isHidden() and panel.buttons["open_builder"].isHidden()
+        assert not button.isHidden() and panel.buttons["to_top"].isHidden()
+        # The merge screen is offered only where it is available.
+        assert panel.buttons["open_builder"].isHidden()!=navigation.resolve_menu(module.BUILDER_ROUTE).supported
         # One press moves the losing mod up and checks again.
         button.click()
         for _ in range(3):
