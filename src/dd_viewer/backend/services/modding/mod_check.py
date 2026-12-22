@@ -7,11 +7,14 @@ the exception (first read stays). Findings are grouped per rule and mods so that
 does not produce thousands of rows. Commands ``mods.list`` and ``mods.check`` (read).
 """
 from collections import Counter, defaultdict
+import csv
+import io
 import json
 import re
 import xml.etree.ElementTree as ET
 
-from dd_viewer.backend.discovery.mod_files import ModFileReader
+from dd_viewer.backend.discovery.mod_files import MAX_PROGRAM_BYTES, ModFileReader
+from dd_viewer.backend.services.modding.dll_check import HELPER_DLL, GameProgram, outdated
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
 from dd_viewer.shared.models.identity import SourceType
@@ -38,6 +41,8 @@ _ID_LISTS = (("buffs", "buff"), ("quirks", "quirk"), ("entries", "trinket"), ("e
 _ID_FILE = re.compile(r"(\.buffs|quirk_library|entries\.trinkets|town_events.*\.events|\.upgrades|camping_skills)\.json$|\.effects\.darkest$")
 _ABOVE = re.compile(r"place it above:\s*(.+?)\.?\s*$", re.I | re.S)
 _SAME_NAME = re.compile(r"(.+) \((\d+)\)")
+_LOADER = "winmm.dll"
+_PROGRAMS = ("_windows/win64/", "_windowsnosteam/win64/")
 QUEST_TABLE = "number_of_quests_per_town_visit_table"
 QUEST_TABLE_SIZE = 8
 
@@ -149,6 +154,49 @@ def _effects(text):
         yield (name.group(1) if name else None), body
 
 
+def is_black_reliquary(files):
+    """Its two own core heroes are there and the Darkest Dungeon 1 quirk list is not."""
+    return (all(f"heroes/{h}/{h}.info.darkest" in files for h in ("dredge", "judicator"))
+            and "shared/quirk/quirk_library.json" not in files)
+
+
+def _curio_rows(raw):
+    """Cells of a curio table. Both separators occur in shipped mods; short rows are filled up."""
+    text = _text(raw)
+    rows = csv.reader(io.StringIO(text), delimiter=";" if ";" in text.split("\n")[0] else ",")
+    try:
+        return [[c.strip() for c in row] + [""] * 14 for row in rows]
+    except csv.Error:
+        return []
+
+
+def _curio_types(rows):
+    """IDs of a curio_type_library: the row under each "ID STRING" heading."""
+    return {row[2].casefold() for above, row in zip(rows, rows[1:]) if above[2] == "ID STRING" and row[2]}
+
+
+def _curio_quirks(rows):
+    """Quirks a curio can give, by itself (type in column 5) or for an item (column 6)."""
+    return {row[n] for row in rows if "Quirk" in (row[4], row[5]) for n in (7, 10, 13)
+            if row[n] and row[n].casefold() not in ("positive", "negative", "n/a")}
+
+
+def _game_references(value):
+    """(kind, id) of the monsters, curios and trinkets a quest type or loot file points to."""
+    if isinstance(value, list):
+        for child in value:
+            yield from _game_references(child)
+    elif isinstance(value, dict):
+        for name in _strings(value.get("monster_class_ids")):
+            yield "monster", name
+        if isinstance(value.get("curio_name"), str) and value["curio_name"]:
+            yield "curio", value["curio_name"]
+        if value.get("type") == "trinket" and isinstance(value.get("id"), str) and value["id"]:
+            yield "trinket", value["id"]
+        for child in value.values():
+            yield from _game_references(child)
+
+
 def create(store):
     """Screen-module factory. The index store is not used: a mod it refuses must still be explained."""
     return ModCheckService(ModFileReader())
@@ -163,6 +211,7 @@ class ModCheckService:
 
     def __init__(self, reader):
         self._reader = reader
+        self._dlls = {}                              # (DLL digest, game digest) -> reason or None
 
     def read(self, query, *, allowed_sources, scopes, cancelled=lambda: False):
         """``mods.list``: every mod. ``mods.check``: ``source_filter`` = enabled mods, top first."""
@@ -221,8 +270,8 @@ class ModCheckService:
             for scope in scopes:
                 mod = self._reader.open(scope, cancelled=cancelled)
                 mods.append(mod) if mod is not None else skipped.append(scope)
-            run = _Run(mods, original, cancelled)
-            for step in (run.structure, run.syntax, run.editions, run.paths, run.technique, run.same_ids,
+            run = _Run(mods, original, cancelled, self._dlls)
+            for step in (run.structure, run.dlls, run.wrong_game, run.syntax, run.editions, run.paths, run.technique, run.same_ids,
                          run.references, run.effects, run.patches):
                 step()
         except InterruptedError:
@@ -239,8 +288,8 @@ class ModCheckService:
 class _Run:
     """One check over one ordered list."""
 
-    def __init__(self, mods, base, cancelled):
-        self.mods, self.base, self.cancelled = mods, base, cancelled
+    def __init__(self, mods, base, cancelled, dlls):
+        self.mods, self.base, self.cancelled, self.dll_results = mods, base, cancelled, dlls
         self.rank = {m.id: n for n, m in enumerate(mods)}
         self.base_files = {p: v for p, v in base.files.items() if not p.startswith(("mods/", "_windows", "dlc/dlc/"))} if base is not None else {}
         self.fields = {m.id: _fields(m) for m in mods}
@@ -292,10 +341,10 @@ class _Run:
         order = {rule: n for n, rule in enumerate(RULE_BY_ID)}
         return tuple(sorted(out, key=lambda f: (-RULE_BY_ID[f.rule_id].severity, order[f.rule_id], self.rank[f.mod_id])))
 
-    def raw(self, mod, path):
+    def raw(self, mod, path, *limit):
         if self.cancelled():
             raise InterruptedError("cancelled")
-        return mod.raw(path)
+        return mod.raw(path, *limit)
 
     def json(self, mod, path):
         key = (mod.id, path)
@@ -315,10 +364,66 @@ class _Run:
             for path in mod.files:
                 if path.startswith("dlc/"):
                     self.add("L03", mod, path)
-                elif path.endswith(".dll"):
+                elif path.endswith(".dll") and not HELPER_DLL.search(path):
                     self.add("L04", mod, path)
                 if re.search(r"trait_library\.[^/]+\.json$", path) and not path.endswith("trait_library.json"):
                     self.add("L06", mod, path)
+
+    def dlls(self):
+        """DLL mods against the 64-bit game program next to the DLL loader, or the first one there is."""
+        found = [(m, p) for m in self.mods for p in m.files if p.endswith(".dll") and not HELPER_DLL.search(p)]
+        folders = [f for f in _PROGRAMS if self.base is not None and f + "darkest.exe" in self.base.files]
+        if not found or not folders:
+            return
+        folder = next((f for f in folders if f + _LOADER in self.base.files), folders[0])
+        sha256, game = self.base.digest(folder + "darkest.exe"), None
+        for mod, path in found:
+            key = (mod.digest(path), sha256)
+            if key not in self.dll_results:
+                game = game or GameProgram.read(self.raw(self.base, folder + "darkest.exe", MAX_PROGRAM_BYTES), sha256)
+                if game is None:
+                    return                           # not readable, or not a 64-bit program
+                self.dll_results[key] = outdated(self.raw(mod, path, MAX_PROGRAM_BYTES), game)
+            if self.dll_results[key]:
+                self.add("L08", mod, path, self.dll_results[key])
+
+    def wrong_game(self):
+        """Black Reliquary is a separate game with its own mods folder. A Darkest Dungeon 1 mod shows
+        there by naming monsters, curios, quirks or trinkets that neither the game nor an enabled mod has."""
+        if not is_black_reliquary(self.base_files):
+            return
+        known = {"monster": {_ACTOR_INFO.search(p).group(2) for _, p in self._used_files(r"(^|/)monsters/.*\.info\.darkest$")},
+                 "curio": set(), "curio_type": set(), "quirk": set(), "trinket": set()}
+        named = []                                   # (mod, path, kind, id) that a mod's curio tables point to
+        for mod, path in self._used_files(r"curio_props\.csv$"):
+            rows = _curio_rows(self.raw(mod, path))[1:]
+            known["curio"].update(row[0].casefold() for row in rows)
+            named.extend((mod, path, "curio_type", row[2]) for row in rows if row[2])
+        for mod, path in self._used_files(r"curio_type_library\.csv$"):
+            rows = _curio_rows(self.raw(mod, path))
+            known["curio_type"].update(_curio_types(rows))
+            named.extend((mod, path, "quirk", name) for name in sorted(_curio_quirks(rows)))
+        for mod, path in self._used_files(r"quirk_library\.json$"):
+            known["quirk"].update(q["id"].casefold() for q in _rows(self.json(mod, path)[0], "quirks") if isinstance(q.get("id"), str))
+        for mod, path, kind, name in named:
+            if mod is self.base:
+                known[kind].add(name.casefold())
+            elif name.casefold() not in known[kind]:
+                self.add("L09", mod, path, f"{kind} {name}")
+        for mod, path in self._used_files(r"entries\.trinkets\.json$"):
+            known["trinket"].update(e["id"].casefold() for e in _rows(self.json(mod, path)[0], "entries") if isinstance(e.get("id"), str))
+        points = re.compile(r"(quest\.types|(^|[./])loot)\.json$")
+        for path in filter(points.search, self.base_files):
+            for kind, name in _game_references(self.json(self.base, path)[0]):
+                known[kind].add(name.casefold())      # what the game itself points to is fine there
+        for mod, path in self._used_files(points.pattern):
+            if mod is self.base:
+                continue
+            for kind, name in sorted(set(_game_references(self.json(mod, path)[0]))):
+                # Quest curios need no curio_props row, so a mod's own quest file proves nothing;
+                # a replaced list of the game that names unknown curios does.
+                if name.casefold() not in known[kind] and (kind != "curio" or path in self.base_files):
+                    self.add("L09", mod, path, f"{kind} {name}")
 
     def syntax(self):
         for mod in self.mods:
