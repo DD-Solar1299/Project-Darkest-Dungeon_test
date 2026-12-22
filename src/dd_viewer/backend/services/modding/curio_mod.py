@@ -25,6 +25,7 @@ from pathlib import Path
 import re
 from xml.sax.saxutils import escape
 
+from dd_viewer.backend.localization.loc2 import compile_string_table
 from dd_viewer.backend.services.modding.hero_template import WriteRefused, write as write_files
 from dd_viewer.backend.services.modding.hero_template_io import protected_roots
 from dd_viewer.backend.settings.workspace_export import refuse_reason
@@ -312,9 +313,13 @@ def plan(source, edit):
             add("warning", "name_missing", f"str_curio_title_{curio_id}")
     extra = _result_texts(curio_id, rows) if new else ()
     if has_text or extra:
-        files.append(PlanFile(f"localization/{prefix}.string_table.xml",
-            _strings(curio_id, edit["names"], edit["descriptions"], extra)))
-        add("info", "build_loc2")
+        path, text = f"localization/{prefix}.string_table.xml", _strings(curio_id, edit["names"], edit["descriptions"], extra)
+        files.append(PlanFile(path, text))
+        try:                       # a text that cannot be compiled must stop the plan, not half of the write
+            compile_string_table(path, text.encode("utf-8"))
+            add("info", "build_loc2")
+        except ValueError as error:
+            add("error", "loc2_failed", str(error))
     if not files:
         add("error", "nothing_changed")
     else:
