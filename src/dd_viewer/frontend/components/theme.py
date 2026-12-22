@@ -30,11 +30,12 @@ def stylesheet(theme,*,system_dark=True):
     c=tokens(theme,system_dark=system_dark)
     return f"""
         QMainWindow,QWidget {{ background:{c['bg_app']}; color:{c['text_primary']}; }}
-        QFrame#toolbar,QFrame#statusbar,QFrame[component="summaryCard"] {{ background:{c['surface_panel']}; }}
+        QFrame#toolbar,QFrame#pinnedBar,QFrame#statusbar,QFrame[component="summaryCard"] {{ background:{c['surface_panel']}; }}
         QFrame#sidebar {{ background:{c['surface_sidebar']}; }}
         QToolButton,QPushButton {{ padding:5px 8px; border:1px solid {c['border_default']}; border-radius:3px; }}
         QFrame#sidebar QToolButton {{ text-align:left; border-color:transparent; }}
         QFrame#sidebar QToolButton[activeRoute="true"] {{ background:{c['surface_raised']}; border:1px solid {c['border_focus']}; font-weight:bold; }}
+        QFrame#pinnedBar QToolButton[activeRoute="true"] {{ background:{c['surface_raised']}; border:1px solid {c['border_focus']}; }}
         QFrame#sidebar QScrollBar:vertical {{ width:5px; background:transparent; }}
         QFrame#sidebar QScrollBar::handle:vertical {{ background:{c['border_divider']}; min-height:24px; }}
         QFrame#sidebar QScrollBar::add-line:vertical,QFrame#sidebar QScrollBar::sub-line:vertical {{ height:0; }}

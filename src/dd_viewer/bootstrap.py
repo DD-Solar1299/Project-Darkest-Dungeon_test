@@ -134,6 +134,12 @@ def create_ui_layout(app_root=None):
     return UiLayoutService(FileUiLayoutStorage(app_root) if app_root is not None else None)
 
 
+def create_shortcut_storage(app_root=None):
+    """DIR-02 (+) shortcuts and pins; None keeps them for this session only."""
+    from dd_viewer.backend.settings.shortcut_storage import FileShortcutStorage
+    return FileShortcutStorage(app_root) if app_root is not None else None
+
+
 def create_resume(app_root=None):
     """SCN-RESUME: read-only Save summary; notes file-backed only inside the app data directory."""
     from dd_viewer.backend.services.common.resume import ResumeService
@@ -188,7 +194,7 @@ def main(argv=None,*,app_root=None):
     from dd_viewer.backend.services.modding.hero_template_io import HeroTemplateService
     window=AppShell(navigation,app_version,bridge,favorites=favorites,settings_service=settings,app_data_root=app_root,
         ui_layout=create_ui_layout(app_root),resume=create_resume(app_root),api_settings=api_settings,
-        hero_template=HeroTemplateService(protected))
+        hero_template=HeroTemplateService(protected),shortcut_storage=create_shortcut_storage(app_root))
     switch=api_settings.load()
     api=start_api(bridge,app_version,tiers=switch.tiers,ui_open=window.open_address) if switch.enabled or "--api" in args else None
     window.api_running=api is not None
