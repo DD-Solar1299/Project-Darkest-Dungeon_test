@@ -100,6 +100,16 @@ def compare_rows(base, other):
 class CatalogService:
     def __init__(self, store):
         self._store = store
+        # Screen modules (dd_viewer.modules): extra categories served by their own provider,
+        # and extra sections for existing categories.
+        from dd_viewer.modules import modules, load
+        self._providers, self._section_hooks = {}, []
+        for m in modules():
+            if m.catalog_provider:
+                provider = load(m.catalog_provider)(store)
+                self._providers.update((d["category_id"], provider) for d in m.categories)
+            if m.catalog_sections:
+                self._section_hooks.append(load(m.catalog_sections))
 
     @property
     def store(self):
@@ -161,6 +171,8 @@ class CatalogService:
         category = category_for_scope(getattr(query, "scope", None))
         if category is None:
             return failure(ErrorCode.INVALID_INPUT, "alpha.catalog.unknown_category")
+        if category.category_id in self._providers:
+            return self._providers[category.category_id].list(query, allowed_sources=allowed_sources)
         text = (query.text or "").strip()
         if len(text) > MAX_TEXT:
             return failure(ErrorCode.INVALID_INPUT, "alpha.catalog.query_too_long")
@@ -196,6 +208,8 @@ class CatalogService:
         category = CATEGORY_BY_ID.get(category_id)
         if category is None or not isinstance(data_id, str) or not data_id:
             return ()
+        if category_id in self._providers:
+            return self._providers[category_id].find(category_id, data_id, allowed_sources=allowed_sources, source_id=source_id)
         refs = [r for r in self._refs(category, allowed_sources) if r.data_id == data_id
             and (source_id is None or str(r.source_id) == str(source_id))]
         refs.sort(key=lambda r: (category.entity_types.index(r.entity_type), r.source is not SourceType.BASE_GAME, str(r.source_id)))
@@ -249,6 +263,9 @@ class CatalogService:
         category = CATEGORY_BY_ENTITY.get(ref.entity_type)
         if category is None:
             return failure(ErrorCode.UNSUPPORTED, "alpha.catalog.unknown_category")
+        if category.category_id in self._providers:
+            return self._providers[category.category_id].detail(ref, allowed_sources=allowed_sources,
+                language=language, expected_index_revision=expected_index_revision)
         allowed = tuple(allowed_sources)
         if ref.source_id not in allowed:
             return failure(ErrorCode.ACCESS_DENIED, "alpha.catalog.scope_denied")
@@ -264,6 +281,8 @@ class CatalogService:
         files = [f.path for f in snapshot.related_files]
         builder = getattr(self, "_detail_" + category.category_id)
         sections, extra_files = builder(ref, snapshot, allowed, language)
+        for hook in self._section_hooks:
+            sections.extend(hook(category.category_id, ref, snapshot, allowed, language, self._store) or ())
         files.extend(p for p in extra_files if p not in files)
         comparison = self._compare_with_base(ref, snapshot, allowed)
         if comparison is not None:
