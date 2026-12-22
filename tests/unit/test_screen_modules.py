@@ -43,7 +43,7 @@ def test_navigation_extension_adds_group_and_routes(sample):
     assert nav.resolve_menu("analysis.relations").supported
     assert nav.route("analysis.systems").support is RouteSupport.PENDING
     assert nav.route("codex.narration").support is RouteSupport.READY
-    assert base.route("codex.narration").support is RouteSupport.DEFERRED          # default registry unchanged
+    assert base.route("analysis.relations") is None and len(base.groups()) == 9      # default registry unchanged
     with pytest.raises(ValueError):
         RouteRegistry(extensions=(ScreenModule("bad", routes=(ModuleRoute("nogroup.x", "x", "x"),)),))
 
@@ -95,6 +95,9 @@ def test_module_read_dispatch_and_shell_wiring(sample, tmp_path, monkeypatch):
         assert not window.open_address("dd1://analysis.relations?q=x").supported      # undeclared parameter
         window.open_route("curio.list")                                                # module wins over catalog
         assert not panel.isHidden() and window.catalog_panel.isHidden()
+        assert window.open_address("dd1://hero.list?q=crusader").supported           # hero list search address
+        assert window.hero_list_panel.search.text() == "crusader"
+        assert not window.open_address("dd1://hero.list?id=crusader").supported
         window.open_route("codex.trinket")
         assert panel.isHidden() and not window.catalog_panel.isHidden()
     finally:

@@ -143,6 +143,12 @@ class HeroListPanel(QWidget):
         self.setVisible(self.active)
         self.update_buttons()
 
+    def open_params(self,route,params):
+        """Address entry dd1://hero.list?q=<text>: fill the search box and search (read only)."""
+        text=dict(params).get("q") or ""
+        self.search.setText(text[:256])
+        self.request(None)
+
     def invalidate(self,*_):
         self.stale=True
         self.error_key=None
