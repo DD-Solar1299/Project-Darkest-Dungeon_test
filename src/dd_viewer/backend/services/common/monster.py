@@ -21,6 +21,7 @@ from dd_viewer.backend.resources.hero_images import exact_png
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
 from dd_viewer.shared.models.address import Address
+from dd_viewer.shared.models.catalog import CatalogLink, CatalogSection
 from dd_viewer.shared.models.hero_images import MAX_IMAGE_BYTES
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.monster import (
@@ -542,3 +543,13 @@ class MonsterService:
         return MonsterDraftSource(data.row(entry), data.name(ref)[0], file.path, info_text,
             art_file.path if art_file else "", art_text, frozenset(known), tuple(sorted(dungeons)),
             tuple(resources), note, tuple(str(s.root) for s in scopes.values()), data.revision)
+
+
+def catalog_sections(category_id, ref, snapshot, allowed, language, store):
+    """Shared monster list detail: buttons to this monster in the monster screens."""
+    if category_id != "monster":
+        return ()
+    names = {"viewer": ("뷰어", "Viewer"), "build": ("구성", "Build"), "skin": ("스킨", "Skins"), "settings": ("설정", "Settings")}
+    return (CatalogSection("alpha.monster.open_pages", links=tuple(
+        CatalogLink(ko if language == "koreana" else en, monster_address("monster." + page, ref.data_id, ref.source_id))
+        for page, (ko, en) in names.items())),)

@@ -12,11 +12,10 @@ from PySide6.QtWidgets import (QAbstractItemView, QButtonGroup, QFileDialog, QFr
     QTableWidgetItem, QVBoxLayout, QWidget)
 
 from dd_viewer.frontend.app.hero_image_preview import preview
-from dd_viewer.frontend.app.monster_text import text as monster_text
 from dd_viewer.frontend.components.primitives import ActionButton, ChoiceField, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
 from dd_viewer.shared.contracts.query import Query
-from dd_viewer.shared.contracts.read_session import SOURCE_TYPES
+from dd_viewer.shared.contracts.read_session import SOURCE_TYPES, ReadCommand, ReadOperation
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.monster import (CORE_STATS, MAX_TEXT, RESISTS, ROUTES, MashEntry,
     MonsterEdit, monster_address)
@@ -28,11 +27,11 @@ PAGE_READS = {"monster.viewer": "viewer", "monster.build": "build", "monster.cod
 
 
 class MonsterPanel(QWidget):
-    def __init__(self, shell, bridge, make_command, template=None):
-        """``make_command(query, source_types)`` wraps a query for the bridge."""
+    def __init__(self, shell, bridge, template=None):
+        """``template`` makes mod files for Settings; without it Settings only shows the monster."""
         super().__init__()
         self.setObjectName("monsterPanel")
-        self.shell, self.bridge, self.make_command, self.template = shell, bridge, make_command, template
+        self.shell, self.bridge, self.template = shell, bridge, template
         self.route = None
         self.rows = ()
         self.selected = None            # (data id, source id text or None)
@@ -104,8 +103,7 @@ class MonsterPanel(QWidget):
 
     # -- texts -----------------------------------------------------------
     def say(self, key, **values):
-        found = monster_text(key, self.shell.language)
-        found = self.shell.ui(key) if found is None else found
+        found = self.shell.ui(key)
         return found.format(**values) if values else found
 
     def translate(self):
@@ -212,7 +210,7 @@ class MonsterPanel(QWidget):
         kind = next(k for k in ("page", "list", "image") if k in self.queue)
         query, types = self.queue.pop(kind)
         try:
-            task = self.bridge.submit(self.make_command(query, types))
+            task = self.bridge.submit(ReadCommand(ReadOperation.MODULE_READ, query=query, source_types=types))
         except ValueError:
             self.status.setText(self.say("alpha.monster.failed"))
             return
@@ -405,8 +403,9 @@ class MonsterPanel(QWidget):
         layout.addLayout(grid)
 
     def _stat_name(self, key):
-        found = monster_text("alpha.monster.stat." + key, self.shell.language)
-        return found or key
+        name = "alpha.monster.stat." + key
+        found = self.shell.ui(name)
+        return key if found == name else found
 
     # -- viewer ----------------------------------------------------------
     def _ranks(self, ranks):
@@ -493,6 +492,10 @@ class MonsterPanel(QWidget):
         box.addLayout(line)
         rows = [(self._stat_name(k), *values) for k, values in data.stats] + [(k, *values) for k, values in data.skills]
         table = self._table(box, [self.say("alpha.monster.value"), *(c.data_id for c in data.columns)], rows, "monsterCompareTable", 460)
+        if len(data.columns) <= 4:              # equal columns read better than one squeezed at the edge
+            header = table.horizontalHeader()
+            header.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+            header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
         for r, (_, *values) in enumerate(rows):
             if len(set(values)) > 1:            # rows that differ stand out
                 font = table.item(r, 0).font()
@@ -763,7 +766,8 @@ class MonsterPanel(QWidget):
             return
         if done.get("refused"):
             key = "alpha.monster.refused." + done["refused"]
-            self.form["result"].setText(self.say(key if monster_text(key, "english") else "alpha.monster.refused.other"))
+            known = self.shell.ui(key) != key
+            self.form["result"].setText(self.say(key if known else "alpha.monster.refused.other"))
             return
         result = done["result"]
         self.form["result"].setText(self.say("alpha.monster.set.done", count=len(result["written"]) + len(result["borrowed_art"]),

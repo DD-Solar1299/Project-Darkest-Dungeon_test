@@ -1,6 +1,7 @@
 """Monster screens offscreen: a synchronous bridge over the real service, synthetic data only."""
 import os
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+import json
 import re
 from pathlib import Path
 from types import SimpleNamespace
@@ -11,7 +12,7 @@ from PySide6.QtWidgets import QPushButton, QTableWidget
 from dd_viewer.backend.services.modding.monster_template import MonsterTemplateService
 from dd_viewer.frontend.app import monster_panel
 from dd_viewer.frontend.app.monster_panel import MonsterPanel
-from dd_viewer.frontend.app.monster_text import TEXTS
+from dd_viewer.frontend.ui_language import ui_text
 from dd_viewer.shared.models.address import parse_address
 from dd_viewer.shared.models.monster import ROUTES
 from tests.integration.test_catalog_ui import SyncBridge, app
@@ -26,7 +27,7 @@ class Shell:
         self.visited = []
 
     def ui(self, key):
-        return key
+        return ui_text(self.language, key)
 
     def open_route(self, route):
         self.open_address("dd1://" + route)
@@ -52,8 +53,7 @@ class Session:
 @pytest.fixture
 def panel(world):  # noqa: F811
     shell = Shell()
-    shell.panel = made = MonsterPanel(shell, SyncBridge(Session(world)), lambda q, types: SimpleNamespace(query=q, types=types),
-        MonsterTemplateService())
+    shell.panel = made = MonsterPanel(shell, SyncBridge(Session(world)), MonsterTemplateService())
     made.ask = world
     yield made
     made.deleteLater()
@@ -169,13 +169,49 @@ def test_late_answer_does_not_replace_a_newer_page(panel):
 
 def test_errors_are_shown_as_text(panel):
     open_page(panel, "viewer", "nobody")
-    assert panel.data is None and panel.status.text() == TEXTS["alpha.monster.not_found"][1]
+    assert panel.data is None and panel.status.text() == ui_text("english", "alpha.monster.not_found")
     assert not panel.open_params("monster.viewer", (("x", "1"),))
 
 
 def test_every_text_exists_in_both_languages():
-    assert all(ko and en and sorted(re.findall(r"\{\w+\}", ko)) == sorted(re.findall(r"\{\w+\}", en)) for ko, en in TEXTS.values())
-    source = Path(monster_panel.__file__).read_text(encoding="utf-8")
-    used = set(re.findall(r'say\("(alpha\.monster\.[\w.+]*[\w])"', source))
-    assert used and used <= set(TEXTS), used - set(TEXTS)
-    assert {"alpha.monster.page." + r.partition(".")[2] for r in ROUTES} <= set(TEXTS)
+    source = Path(monster_panel.__file__)
+    texts = json.loads((source.parents[2] / "modules/monster.json").read_text(encoding="utf-8"))
+    holes = lambda text: sorted(re.findall(r"\{\w+\}", text))  # noqa: E731
+    assert texts["ko"].keys() == texts["en"].keys()
+    assert all(holes(text) == holes(texts["en"][key]) for key, text in texts["ko"].items())
+    used = set(re.findall(r'say\("(alpha\.monster\.[\w.+]*\w)"', source.read_text(encoding="utf-8")))
+    assert used and used <= set(texts["ko"]), used - set(texts["ko"])
+    assert {"alpha.monster.page." + r.partition(".")[2] for r in ROUTES} <= set(texts["ko"])
+
+
+def test_menu_routes_and_list_links_in_the_real_app(tmp_path):
+    """Real shell, registry, session and module discovery."""
+    from dd_viewer.bootstrap import APP_ROUTES, create_read_session, create_preferences, module_routes
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.frontend.app.shell import AppShell
+    from dd_viewer.modules import modules
+    from tests.integration.test_catalog_ui import register
+    from tests.unit.test_monster import monsters
+    session = create_read_session()
+    try:
+        register(session, monsters(tmp_path).root)
+        navigation = RouteRegistry(enabled_routes=(*APP_ROUTES, *module_routes()), extensions=modules())
+        favorites, settings = create_preferences(navigation, ui_language="koreana")
+        shell = AppShell(navigation, "t", SyncBridge(session), favorites=favorites, settings_service=settings)
+        screen = shell.module_panels["monster"]
+        assert shell.open_address("dd1://monster.viewer?id=ghoul_king_A").supported
+        settle()
+        assert not screen.isHidden() and shell.catalog_panel.isHidden() and screen.data.row.data_id == "ghoul_king_A"
+        assert not shell.open_address("dd1://monster.viewer?path=x").supported
+        for route in ROUTES:
+            assert shell.open_route(route).supported
+            settle()
+        assert screen.form and screen.template.extra_protected
+        assert shell.open_address("dd1://monster.list?id=ghoul_king_A").supported
+        settle()
+        assert screen.isHidden() and not shell.catalog_panel.isHidden()
+        addresses = [x.address for section in shell.catalog_panel.detail.sections for x in section.links]
+        assert any(a.startswith("dd1://monster.settings?id=ghoul_king_A") for a in addresses)
+        shell.close()
+    finally:
+        session.close()
