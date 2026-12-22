@@ -1,6 +1,7 @@
 """Performance measurement over real files: what is counted, what stays untouched, what is comparable."""
 from dataclasses import replace
 import json
+import shutil
 import pytest
 from dd_viewer.backend.index.store import IndexStore
 from dd_viewer.backend.services.analysis import process_usage
@@ -70,7 +71,8 @@ def test_changed_file_shows_as_not_the_loaded_index(loaded):
 def test_an_index_that_fails_has_no_time(loaded, tmp_path):
     store, _ = loaded
     bad = scope(tmp_path / "bad")
-    put(bad.root, "shared/buffs/a.buffs.json", b'{"buffs":[{"id":"a","amount":1},{"id":"a","amount":2}]}')
+    put(bad.root, "shared/buffs/a.buffs.json", b'{"buffs":[]}').unlink()
+    shutil.rmtree(bad.root)                     # the folder went away after it was registered
     report = measure(store, (bad,)).data
     found, source = by_name(report), str(bad.ref.source_id)
     assert found["index", "full", source].state is MeasureState.FAILED and not found["index", "full", source].values
