@@ -165,7 +165,13 @@ class LocalReadSession:
                 if observed_cancel or report.status.value=="CANCELLED":
                     # Return actual old-state snapshot, not a claimed rollback after commit.
                     return Result(ResultStatus.CANCELLED,SourceUpdate(self._rows(),message_key="source.refresh_cancelled"))
-                return self._update("source.refresh_not_published",partial=True)
+                result=self._update("source.refresh_not_published",partial=True)
+                reasons=getattr(self._index,"refusals",lambda _sid:())(sid)[:20]
+                if reasons:
+                    blocked=tuple(ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,"source.file_blocked",
+                        safe_context={"path":p[:260],"reason":r[:300]},source_ref=scope.ref) for p,r in reasons)
+                    result=Result(result.status,result.data,warnings=(*result.warnings,*blocked),verification=result.verification)
+                return result
             if op is ReadOperation.HERO_SKIN_IMAGE:
                 if self._viewer is None:return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")
                 scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in SOURCE_TYPES

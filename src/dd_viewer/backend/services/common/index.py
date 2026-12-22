@@ -23,6 +23,7 @@ class IndexService:
         self._store = store
         from uuid import uuid4
         self._hero_list_instance=uuid4()
+        self._refusals={}
 
     def refresh(self, scope, *, expected_revision, generation, cancelled=lambda: False):
         if expected_revision != scope.ref.source_revision:
@@ -53,9 +54,18 @@ class IndexService:
                     resource_files[entry.ref.path] = observe_entry(scope, entry)
             published = self._store.publish(scope, report, normalized, parsed_by_path=parsed_files,
                 localization_by_path=localization_files, resources_by_path=resource_files, cancelled=cancelled)
+            # Say which files kept the source from publishing (the store keeps one complete snapshot).
+            self._refusals[scope.ref.source_id] = () if published else tuple(
+                [(p, "; ".join(r.diagnostics[:3]) or "incomplete") for p, r in sorted(normalized.items()) if not r.complete]
+                + [(p, "localization " + r.status.value) for p, r in sorted(localization_files.items())
+                   if r.status.value not in ("OK", "UNSUPPORTED")])
             return report, published
         finally:
             self._store.abort(scope, generation)
+
+    def refusals(self, source_id):
+        """Files that stopped the last refresh of this source from publishing: ((path, reason), ...)."""
+        return self._refusals.get(source_id, ())
 
     def _reusable_parse(self, scope, entry, previous):
         """Reuse exact successful parse bytes after full verified scan.

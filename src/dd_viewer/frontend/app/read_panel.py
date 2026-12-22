@@ -678,6 +678,11 @@ class ReadPanel(QWidget):
             self.rows_observed=True
             self.render_sources()
             self.task_status.setText(self.shell.ui(data.message_key)+" · "+self.shell.ui("state.taskstate."+event.task.state.value.lower()))
+            blocked=[w.safe_context for w in result.warnings if w.message_key=="source.file_blocked"]
+            self.task_status.setToolTip("\n".join(f"{b.get('path')}: {b.get('reason')}" for b in blocked))
+            if blocked:
+                # Name the files that kept this source from appearing (hover shows all with reasons).
+                self.task_status.setText(self.task_status.text()+" · "+self.shell.ui("alpha.source.blocked_files").format(count=len(blocked))+blocked[0].get("path",""))
             if data.refresh_ref is not None and command.operation is ReadOperation.REGISTER:
                 self.submit_refresh(data.refresh_ref)
                 return
