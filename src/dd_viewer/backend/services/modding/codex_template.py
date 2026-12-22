@@ -14,7 +14,8 @@ import json
 from pathlib import Path
 import re
 from xml.sax.saxutils import escape
-from dd_viewer.backend.parser.formats import parse_darkest, parse_json, parse_xml
+from dd_viewer.backend.localization.loc2 import Loc2Error, compile_string_table
+from dd_viewer.backend.parser.formats import parse_darkest, parse_json
 from dd_viewer.backend.services.modding import hero_template as ht
 from dd_viewer.backend.services.modding.hero_template import Finding, PlannedFile
 from dd_viewer.backend.settings.workspace_export import refuse_reason
@@ -348,9 +349,14 @@ def plan(drafts, *, mod_id, title="", known=()):
     if entries and not any(f.code == "bad_text" for f in findings):
         path = f"localization/{mod_id}.string_table.xml"
         table = _names_xml(entries)
-        parse_xml(table)
         files.append(PlannedFile(path, "names", "new", table))
-        add("info", "loc_build", "이름과 설명은 string_table.xml로 만든다. 게임이 읽는 .loc2 파일로 빌드해야 보인다.", path)
+        try:                            # checked here so that write never stops halfway
+            built = [p.rsplit("/", 1)[-1] for p, _ in compile_string_table(path, table.encode("utf-8"))]
+        except Loc2Error as error:
+            add("error", "bad_text", f"이름과 설명을 게임용 번역 파일로 만들 수 없다: {error}", path)
+        else:
+            add("info", "loc_build", "만들 때 게임이 읽는 번역 파일도 함께 만든다: " + ", ".join(built)
+                + ". 문구를 고치면 다시 만든다.", path)
     for path in dict.fromkeys(resources):
         files.append(PlannedFile(path, "icon", "resource"))
         add("warning", "needs_icon", "그림은 만들지 않는다. 이 경로에 직접 넣어야 한다.", path)
