@@ -185,3 +185,68 @@ def test_destination_only_for_export():
     with pytest.raises(ValueError):
         StoreIntent(S.SAVE, workspace_id=uuid4(), generation=0, confirmed=True, destination="C:/x")
     StoreIntent(S.EXPORT, workspace_id=uuid4(), confirmed=True, destination="C:/x")
+
+
+def test_translation_tool_hands_entry_to_workspace_editor(tmp_path, monkeypatch):
+    """Translation row -> 'Fix in Workspace' -> copy preview (user approves) -> editor at that entry."""
+    from time import monotonic, sleep
+    from PySide6.QtWidgets import QApplication
+    from dd_viewer.bootstrap import READ_ROUTES
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.frontend.app.shell import AppShell
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    import dd_viewer.frontend.app.workspace_copy_panel as cp
+    import dd_viewer.frontend.app.workspace_page as wp
+    from dd_viewer.shared.contracts.workspace_copy import CopyOperation
+    root, appdata = tmp_path / "mod", tmp_path / "app"
+    (root / "localization").mkdir(parents=True)
+    (root / "heroes").mkdir()
+    (root / "localization" / "t.string_table.xml").write_bytes(TABLE)
+    before = snapshot(root)
+    app = QApplication.instance() or QApplication([])
+    bridge = TaskBridge(lambda: open_session(root, appdata)[0])
+    shell = AppShell(RouteRegistry(enabled_routes=(*READ_ROUTES, "tools.translation")), "test", bridge)
+    tr, copy, project = shell.translation_panel, shell.workspace_page.copy_panel, shell.workspace_page.project_panel
+
+    def drain():
+        deadline = monotonic() + 10
+        while monotonic() < deadline:
+            app.processEvents()
+            if not bridge.busy and tr.task_id is None and copy.task_id is None and project.task_id is None and project._auto is None:
+                app.processEvents()
+                if not bridge.busy and copy.task_id is None and project.task_id is None:
+                    break
+            sleep(.005)
+    monkeypatch.setattr(cp, "confirm", lambda *_: True)
+    monkeypatch.setattr(wp, "confirm", lambda *_: True)
+    try:
+        shell.show()
+        shell.open_route("tools.translation")
+        drain()
+        tr.target.setCurrentIndex(tr.target.findData("koreana"))
+        drain()
+        row = next(i for i, r in enumerate(tr.page.rows) if r.key == "hello")
+        tr.table.setCurrentCell(row, 0)
+        app.processEvents()
+        assert not tr.edit_button.isHidden()
+        tr.edit_button.click()
+        drain()
+        assert shell.state.active_route == "data.workspace"
+        assert copy.view.plan_id is not None                   # copy previewed, waiting for approval
+        copy.buttons[CopyOperation.APPLY].click()
+        drain()
+        assert project.view is not None and project.view.tokens[0].raw == "안녕 %"
+        # Second time: the open copy is reused, no new copy.
+        shell.open_route("tools.translation")
+        drain()
+        row = next(i for i, r in enumerate(tr.page.rows) if r.key == "bark" and r.occurrence == 1)
+        tr.table.setCurrentCell(row, 0)
+        app.processEvents()
+        tr.edit_button.click()
+        drain()
+        assert len(copy.view.drafts) == 1 and project.view.tokens[0].raw == "둘"
+        assert snapshot(root) == before
+    finally:
+        drain()
+        shell.close()
+        assert bridge.shutdown()

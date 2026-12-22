@@ -18,6 +18,7 @@ class WorkspaceProjectPanel(QWidget):
         self.task_id=None
         self.view=None
         self._auto=None
+        self.locate=None   # (copy path, language, key, occurrence) from the translation tool
         self.targets=QComboBox()
         self.tokens=QComboBox()
         self.input=QLineEdit()
@@ -102,6 +103,16 @@ class WorkspaceProjectPanel(QWidget):
             QTimer.singleShot(0,self._auto_open)
         self.render()
 
+    def open_located(self,workspace_id,path):
+        """Open the copy of ``path`` in ``workspace_id`` (an existing draft) at the pending entry."""
+        for i in range(1,self.targets.count()):
+            t=self.targets.itemData(i)
+            if t.workspace_id==workspace_id and t.path==path:
+                self.targets.setCurrentIndex(i)
+                self.request(Op.OPEN)
+                return True
+        return False
+
     def _auto_open(self):
         target,self._auto=self._auto,None
         if self.active and self.bridge.accepting and self.targets.currentData()==target and (self.view is None or self.view.target.workspace_id==target.workspace_id):
@@ -175,6 +186,9 @@ class WorkspaceProjectPanel(QWidget):
             if not self.bridge.accepting or self.view!=v or self.targets.currentData()!=target:
                 return
             kw.update(discard_from=(v.target.workspace_id,v.state.generation),confirmed=True)
+        if op is Op.OPEN and self.locate is not None and target.path==self.locate[0]:
+            kw["locate"]=self.locate[1:]
+            self.locate=None
         if op is Op.PREVIEW:
             kw.update(token=self.tokens.currentData(),fingerprint=v.fingerprint,replacement=self.input.text())
         if op in (Op.APPLY,Op.CANCEL):
