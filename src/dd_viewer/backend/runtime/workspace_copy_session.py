@@ -328,7 +328,8 @@ class WorkspaceCopySession:
                 raise PermissionError("no app data folder for export")
             out=export_project(self._export_root,project,inspect=self._serializer.inspect,forbidden=self._export_forbidden(),
                 destination=intent.destination)
-            receipt=ExportReceipt(project.workspace_id,out.folder,out.files,out.blocked,out.string_tables)
+            receipt=ExportReceipt(project.workspace_id,out.folder,out.files,out.blocked,out.string_tables,
+                out.loc2_skipped)
             return replace(self._view(),outcome="EXPORTED" if out.folder else "EXPORT_BLOCKED",export=receipt)
         if op is StoreOp.DELETE:
             if intent.workspace_id in self._drafts and self._saves.get(intent.workspace_id) is None:
