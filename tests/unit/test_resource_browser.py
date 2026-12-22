@@ -127,7 +127,7 @@ def test_detail_references(tmp_path):
     assert texture.support == "PREVIEW"
     used = section(texture, "used_by_atlas").links
     assert [parse_address(l.address).param("path") for l in used] == ["heroes/crusader/anim/crusader.sprite.idle.atlas"]
-    assert [l.address for l in texture.links] == ["dd1://hero.list"]
+    assert [l.address for l in texture.links] == ["dd1://hero.list?q=crusader"]
     base_atlas = get("fx/hit/hit.atlas")
     assert section(base_atlas, "pages").rows == (("hit.png", "1"), ("hit2.png", "∅"))
     assert section(base_atlas, "pages").note_key == "alpha.resource.note.pages_missing"

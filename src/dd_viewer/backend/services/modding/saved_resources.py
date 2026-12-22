@@ -5,8 +5,8 @@ one, and undo. Every change is checked first (``check``) and applied from that e
 (``apply``). The only write target is the app's own saved-copy storage, which Export Mod reads;
 original game, mod and Save files are never written, and the file the user picks is only read.
 
-A change is refused when the copy changed since it was read. Text formats must pass the same
-syntax check the editor uses; a PNG must have a valid header.
+A change is refused when the copy changed since it was read. A new file must pass the check that
+Export Mod runs, and an image, atlas or skeleton must also have a readable header.
 """
 from hashlib import sha256
 from pathlib import Path
@@ -14,9 +14,9 @@ import re
 from uuid import UUID, uuid4
 from xml.sax.saxutils import unescape
 from dd_viewer.backend.resources.metadata import atlas_pages, png_size, spine_header_version
+from dd_viewer.backend.settings.workspace_export import file_problem
 from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
 from dd_viewer.shared.models.hero_images import HeroImage, MAX_DIMENSION, MAX_IMAGE_BYTES, MAX_PIXELS
-from dd_viewer.shared.models.parsed import ParseStatus
 from dd_viewer.shared.models.resource_browser import group_of
 from dd_viewer.shared.models.saved_resources import (MAX_COPY_BYTES, MAX_FILE_BYTES, ChangeCheck, SavedCopyView,
     SavedFileContent, SavedFileRow)
@@ -170,13 +170,9 @@ class SavedResourceService:
                 atlas_pages(content)
             elif _suffix(path) == ".skel":
                 spine_header_version(content)
-            else:
-                syntax = self._inspect(project.workspace_id, WorkspaceFile(uuid4(), path, content)).syntax
-                # Sounds, fonts and similar types have no reader here and are stored as they are.
-                known = group_of(path) in ("DATA", "LAYOUT") or path.casefold().endswith(".string_table.xml")
-                plain = _suffix(path) in (".txt", ".csv")
-                if syntax is not ParseStatus.OK and not (syntax is ParseStatus.UNSUPPORTED and (plain or not known)):
-                    raise ValueError("syntax")
+            # Same verdict as Export Mod, so a change accepted here is not blocked there.
+            if file_problem(self._inspect, project.workspace_id, WorkspaceFile(uuid4(), path, content))[0] is not None:
+                raise ValueError("export check")
         except (ValueError, TypeError, RecursionError) as error:
             raise Refused("unreadable", shown) from error
 
@@ -187,9 +183,10 @@ class SavedResourceService:
             raise Refused("changed")
         if action == "ADD":
             path = path.strip().replace("\\", "/")
-            content = self._checked_content(project, path, source)
             if any(f.path.casefold() == path.casefold() for f in project.files):
                 raise Refused("file_exists", path)
+            self._files(project, "ADD", path, b"")          # refuses a path the copy cannot hold
+            content = self._checked_content(project, path, source)
             self._files(project, "ADD", path, content)
             return ChangeCheck("ADD", project.workspace_id, token, path, None, _row(path, content), content=content)
         old = self._file(project, path)

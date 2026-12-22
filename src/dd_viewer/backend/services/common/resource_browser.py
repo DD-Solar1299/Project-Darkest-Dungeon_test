@@ -304,8 +304,7 @@ class ResourceBrowserService:
         for i, name in enumerate(folders[:-1]):
             owner, folded = folders[i + 1], name.casefold()
             if folded == "heroes" and exists("hero_class", owner):
-                # The hero list does not accept ?q= yet, so the button opens the list itself.
-                add(owner, Address("hero.list").format())
+                add(owner, Address("hero.list", (("q", owner),)).format())
             elif folded == "monsters":
                 variant = folders[i + 2] if i + 2 < len(folders) else None
                 if variant and exists("monster", variant):

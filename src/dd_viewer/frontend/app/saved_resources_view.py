@@ -111,19 +111,19 @@ class SavedResourcesView(QWidget):
         button.clicked.connect(slot)
         return button
 
-    def ui(self,key,**values):
+    def say(self,key,**values):
         text=self.shell.ui("alpha.resource.saved."+key)
         return text.format(**values) if values else text
 
     def translate(self):
-        self.intro.setText(self.ui("intro"))
-        self.copy_label.setText(self.ui("copy"))
+        self.intro.setText(self.say("intro"))
+        self.copy_label.setText(self.say("copy"))
         self.copy.setAccessibleName(self.copy_label.text())
         self.query.setPlaceholderText(self.shell.ui("alpha.resource.search_placeholder"))
         self.query.setAccessibleName(self.query.placeholderText())
         for button,key in ((self.replace_button,"replace"),(self.add_button,"add"),(self.remove_button,"remove"),
                 (self.undo_button,"undo"),(self.builder_button,"to_builder"),(self.export_button,"to_export")):
-            button.setText(self.ui(key));button.setAccessibleName(button.text())
+            button.setText(self.say(key));button.setAccessibleName(button.text())
         current=self.group.currentData()
         self.group.blockSignals(True)
         self.group.clear()
@@ -174,7 +174,7 @@ class SavedResourcesView(QWidget):
         self.copy.clear()
         for row in self.saved:
             names=", ".join(p.rsplit("/",1)[-1] for p in row.paths[:2])
-            self.copy.addItem(self.ui("copy_row",saved_at=row.saved_at.replace("T"," ")[:16],count=len(row.paths),names=names),
+            self.copy.addItem(self.say("copy_row",saved_at=row.saved_at.replace("T"," ")[:16],count=len(row.paths),names=names),
                 str(row.workspace_id))
         index=self.copy.findData(keep) if keep else 0
         self.copy.setCurrentIndex(index)
@@ -182,12 +182,12 @@ class SavedResourcesView(QWidget):
         if not self.saved:
             self.view=self.content=None
             self.render_files();self.render_content()
-            self.status.setText(self.ui("none"))
+            self.status.setText(self.say("none"))
         elif index<0:
             # An address or an earlier choice names a copy that is gone; never open another one silently.
             self.view=self.content=None
             self.render_files();self.render_content()
-            self.status.setText(self.ui("refused.copy_missing"))
+            self.status.setText(self.say("refused.copy_missing"))
         else:
             self.open_copy(self.copy.currentData())
 
@@ -206,9 +206,9 @@ class SavedResourcesView(QWidget):
         self.render_files(select=path)
         self.select_row()
         if self.opened_elsewhere():
-            self.status.setText(self.ui("opened"))
+            self.status.setText(self.say("opened"))
         else:
-            self.status.setText(message or self.ui("summary",title=view.title or self.ui("untitled"),count=len(view.files),
+            self.status.setText(message or self.say("summary",title=view.title or self.say("untitled"),count=len(view.files),
                 size=size_text(sum(f.size_bytes for f in view.files))))
 
     # -- background work ------------------------------------------------
@@ -232,7 +232,7 @@ class SavedResourcesView(QWidget):
             finish(result)
         else:
             reason=getattr(error,"reason",None)
-            self.status.setText(self.ui("refused."+(reason if reason in REFUSALS else "not_saved"),
+            self.status.setText(self.say("refused."+(reason if reason in REFUSALS else "not_saved"),
                 detail=getattr(error,"detail","") or ""))
             if reason=="changed":
                 self.request_list()
@@ -292,7 +292,7 @@ class SavedResourcesView(QWidget):
             if content.image is not None and pixmap is None:
                 lines.append(self.shell.ui("alpha.resource.preview_limit"))
             if content.used_by:
-                lines.append(self.ui("used_by",names=", ".join(p.rsplit("/",1)[-1] for p in content.used_by)))
+                lines.append(self.say("used_by",names=", ".join(p.rsplit("/",1)[-1] for p in content.used_by)))
         self.info.setText("\n".join(lines))
         self.update_buttons()
 
@@ -314,17 +314,17 @@ class SavedResourcesView(QWidget):
 
     def replace_file(self):
         path=self.selected_path()
-        source=self.pick_file(self.ui("replace"),path) if path else None
+        source=self.pick_file(self.say("replace"),path) if path else None
         return self.check("REPLACE",path,source) if source else False
 
     def add_file(self):
-        source=self.pick_file(self.ui("add"))
+        source=self.pick_file(self.say("add"))
         if not source:
             return False
         current=self.selected_path() or ""
         folder=current.rpartition("/")[0]
         name=source.replace("\\","/").rsplit("/",1)[-1]
-        path,ok=QInputDialog.getText(self,self.ui("add"),self.ui("add_path"),text=(folder+"/" if folder else "")+name)
+        path,ok=QInputDialog.getText(self,self.say("add"),self.say("add_path"),text=(folder+"/" if folder else "")+name)
         return self.check("ADD",path,source) if ok and path.strip() else False
 
     def remove_file(self):
@@ -336,20 +336,20 @@ class SavedResourcesView(QWidget):
         return self.run(lambda:self.service.check(action,view.copy_id,view.token,path,source),self.approve)
 
     def approve(self,change):
-        lines=[self.ui("confirm."+change.action.lower(),path=change.path)]
+        lines=[self.say("confirm."+change.action.lower(),path=change.path)]
         if change.action=="REPLACE":
             lines.append(f"{row_size(change.before)} → {row_size(change.after)}")
         for warning in change.warnings:
-            lines.append(self.ui("warning."+warning.lower(),names=", ".join(change.used_by)))
-        lines.append(self.ui("confirm.scope"))
-        if confirm(self,self.ui(change.action.lower()),"\n\n".join(lines)):
+            lines.append(self.say("warning."+warning.lower(),names=", ".join(change.used_by)))
+        lines.append(self.say("confirm.scope"))
+        if confirm(self,self.say(change.action.lower()),"\n\n".join(lines)):
             self.run(lambda:self.service.apply(change),
-                lambda view:self.show_view(view,self.ui("done."+change.action.lower(),path=change.path)))
+                lambda view:self.show_view(view,self.say("done."+change.action.lower(),path=change.path)))
         else:
-            self.status.setText(self.ui("cancelled"))
+            self.status.setText(self.say("cancelled"))
 
     def undo(self):
         view=self.view
         if view is None:
             return False
-        return self.run(lambda:self.service.undo(view.copy_id,view.token),lambda v:self.show_view(v,self.ui("done.undo")))
+        return self.run(lambda:self.service.undo(view.copy_id,view.token),lambda v:self.show_view(v,self.say("done.undo")))
