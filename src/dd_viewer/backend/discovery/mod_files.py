@@ -12,6 +12,7 @@ from dd_viewer.shared.models.file_ref import FileRef
 
 MAX_FILES = 200_000
 MAX_TEXT_BYTES = 16 * 1024 * 1024
+MAX_PROGRAM_BYTES = 64 * 1024 * 1024               # Darkest.exe and DLLs, read as bytes only
 MAX_DIGESTS = 200_000
 
 
@@ -25,12 +26,12 @@ class ModFiles:
     def path(self, key):
         return self.files[key][0]
 
-    def raw(self, key):
-        """Bytes of one text file, or None when it cannot be read safely."""
+    def raw(self, key, max_bytes=MAX_TEXT_BYTES):
+        """Bytes of one file, or None when it cannot be read safely."""
         path = self.path(key)
         try:
             return read_scope(self.scope, FileRef(path, source=self.scope.ref.source_type, source_id=self.id),
-                              max_bytes=MAX_TEXT_BYTES)
+                              max_bytes=max_bytes)
         except (OSError, ValueError):
             self.problems[path] = None
             return None

@@ -10,6 +10,7 @@
 | 모델 | `shared/models/mod_manager.py` | 모드 목록, 검사 결과, 순서 계획, 로그 비교 |
 | 폴더 읽기 | `backend/discovery/mod_files.py` | 모드 폴더를 읽기만 함. 링크는 따라가지 않음 |
 | 검사 | `backend/services/modding/mod_check.py` | `list`, `check`. 켠 모드를 위에서부터 받음 |
+| DLL 비교 | `backend/services/modding/dll_check.py` | DLL이 찾는 게임 코드가 `Darkest.exe`에 있는지 비교 |
 | 계획 | `backend/services/modding/mod_plan.py` | 프로필, 켜기, 순서, Save 순서 읽기, 로그 비교 |
 | 저장 | `backend/settings/mod_plan_storage.py` | 앱 데이터 `mod_plans.json` |
 | 읽기 명령 | `MODULE_READ`(`mods.list`, `mods.check`), `MOD_FOLDER` | 작업 스레드에서 실행. `MOD_FOLDER`는 먼저 보여 주고 확인 뒤 등록 |
@@ -65,6 +66,22 @@
 - 폴더를 열 수 없는 모드, Title이 없는 직접 넣은 모드, 번호를 모르는 창작마당 모드도 빠졌다고 알린다.
 - `-mod_profile`은 2026-10-30에 만들어진 `_windowsnosteam` 실행 파일에서 문자열로 확인했다. 옛 버전에 있는지는 모른다.
 - 실제 게임과 모드 매니저에서 열어 보는 시험은 하지 않았다.
+
+## DLL 모드와 검은 성물 경고
+
+DLL은 바이트로만 읽는다. 불러오거나 실행하지 않는다(`dll_check.py`).
+
+| 규칙 | 판단 | 근거 |
+|---|---|---|
+| L04 DLL 모드 | 게임 도구에 딸린 DLL(SDL2, fmod, glew32, steam_api 등)을 뺀 `.dll`이 있음 | 확인 |
+| L08 게임 업데이트로 멈췄을 수 있음 | DLL 안의 32바이트 기록(주소, 길이, 기준점, 바이트와 마스크 위치)이 가리키는 게임 함수가 `Darkest.exe`에 없음. `28/72`는 72개 중 28개가 없다는 뜻. 기록이 없는 DLL은 알려진 게임 SHA-256(`4d78fbfa…`)을 요구하는지만 봄 | 추정 |
+| L09 다키스트 던전 1용 모드를 검은 성물에 넣음 | 기본 게임이 검은 성물이고, 모드의 의뢰·전리품·골동품 파일이 게임에도 켠 모드에도 없는 몬스터, 골동품(종류), 기벽, 장신구를 가리킴 | 추정 |
+
+- 비교하는 게임 파일은 `winmm.dll`이 있는 쪽의 `win64/Darkest.exe`이고, 없으면 `_windows`, `_windowsnosteam` 순이다. 32비트 게임이나 게임을 등록하지 않은 경우는 판단하지 않는다.
+- DDModLoader용 DLL에는 기록이 없어 L04만 나온다. L08이 없다고 지금 게임에서 동작한다는 뜻은 아니다.
+- 검은 성물은 영웅 `dredge`, `judicator`가 있고 `shared/quirk/quirk_library.json`이 없는 것으로 알아본다. 검은 성물 폴더를 기본 게임으로 등록해야 검사한다.
+- 골동품은 모드가 게임의 `quest.types.json`을 통째로 바꿨을 때만 본다. 의뢰용 골동품은 `curio_props.csv`에 없어도 정상이라(검은 성물의 `quest_cache`, 농장+의 `sigil_rock`) 모드 자체 의뢰 파일로는 판단할 수 없다. 이름은 `curio_props.csv`와 게임이 이미 쓰는 이름으로 확인한다.
+- 실제 파일 대조(2026-12-22): 누더기팩 V3-001의 DLL 13개에서 `check_code_contracts.py`와 빠진 수가 모두 같았다(TownRules 34/102, CurioReveal만 통과). TownRules 거부는 실행 로그로도 확인됐고 나머지는 정적 예측이다. 검은 성물에서 사용자가 본 시작 오류 7개(`necromancer_A`, `reliquary`, `iron_maiden`는 LLE, `cc_coven_signet`, `viscount_C`는 궁정+, `skull_altar`, `kleptomaniac`은 버민타이드)가 모두 나왔고, 검은 성물 자체 모드 4개(hexer, philo, thrall, veiled)는 나오지 않았다. 이 대조에서 검은 성물 몬스터는 폴더 목록으로 만든 빈 파일을 썼다.
 
 ## 병합 패치 알아보기
 
