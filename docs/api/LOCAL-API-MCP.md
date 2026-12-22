@@ -33,6 +33,10 @@ MCP 클라이언트 설정 예(stdio):
 | dd1.data.list | data.list |
 | dd1.data.get | data.get |
 | dd1.hero.get / build / codex / skins | hero.get / hero.build / hero.codex / hero.skins |
+| dd1.catalog.list / dd1.catalog.get | catalog.list / catalog.get — 장신구·몬스터·던전·마을 건물·기벽·골동품·질병 도감 (목록 항목의 `ref`를 `record_ref`로) |
+| dd1.translation.table | translation.table — 파일별 번역 키와 상태(누락, 원문과 같음, 기호 불일치 등) |
+| dd1.hero_template.catalog / check_id | mod.hero_template.catalog / check_id — 새 영웅 모드 구성 요소 목록, 새 영웅 ID 검사 |
+| dd1.hero_template.plan / check (2등급) | mod.hero_template.plan / check — 영웅 모드 파일 계획(쓰지 않음), 기존 모드 폴더 검사. 사용자가 지정한 폴더를 읽으므로 확장 허용 필요 |
 | dd1.ui.open (2등급) | ui.open — `dd1://` 주소의 화면을 앱에 띄움 |
 | dd1.file.read (2등급) | file.read — 영웅 관련 파일의 확정된 텍스트 미리보기(128KB까지) |
 | dd1.loc.files / dd1.loc.diagnose (2등급) | loc.files / loc.diagnose — 번역 파일 목록·누락 검사 |
@@ -47,3 +51,6 @@ MCP 클라이언트 설정 예(stdio):
 
 ## Workspace 사본 (가정, 2026-12-21)
 API는 Workspace 사본의 목록·계획 미리보기·확정을 하지 않는다. 사본 세션은 앱 화면과 상태(후보 목록, 대기 중인 계획, 스킨 계획)를 함께 쓰므로, API 호출이 사용자가 화면에서 하던 작업을 지울 수 있기 때문이다. 외부 프로그램은 `ui.open`으로 `dd1://data.workspace` 화면을 열고, 사용자가 앱에서 고르고 확정한다. 세션 분리가 생기면 "API는 계획 미리보기까지, 확정은 화면 승인"으로 넓힌다.
+
+## 영웅 제작 틀 쓰기 (가정, 2026-12-22)
+`mod.hero_template.write`(파일 묶음 생성)는 API·MCP에 열지 않는다. 쓰기는 앱 화면 승인 규칙을 따른다. 외부 프로그램은 `ui.open`으로 영웅 제작 화면을 열어 입력 칸을 채우고, 사용자가 앱에서 확인 후 만든다. 화면 주소는 `hero_template.ADDRESS`를 따른다(PR 11 이후 `dd1://hero.settings?new=hero&id=..&base=..`, 그 전에는 `dd1://tools.mod_builder?kind=hero&id=..&base=..`). API 코드는 주소를 직접 쓰지 않으므로 화면 이동만 바뀐다.
