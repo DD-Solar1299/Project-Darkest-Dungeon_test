@@ -201,10 +201,45 @@ def _code(line):
     return line
 
 
+def without_blocks(text):
+    """(text whose /* ... */ parts are // comments, [first line of each such part]).
+
+    Mod authors switch records off this way (Pitch Black Dungeon does in base.effects.darkest), so
+    such records must never come back to life. That the game honours /* */ is assumed from their
+    remarks, not confirmed. A /* that is never closed is left alone.
+    """
+    if "/*" not in text:
+        return text, []
+    lines, out, found, at = text.splitlines(), [], [], 0
+    while at < len(lines):
+        code = _code(lines[at])
+        start = code.find("/*")
+        if start < 0 or code[:start].count('"') % 2:
+            out.append(lines[at])
+            at += 1
+            continue
+        rest = lines[at][start + 2:]
+        last = at if "*/" in rest else next((i for i in range(at + 1, len(lines)) if "*/" in lines[i]), None)
+        if last is None:
+            out.append(lines[at])
+            at += 1
+            continue
+        found.append(lines[at].strip())
+        before, tail = lines[at][:start], (rest if last == at else lines[last]).split("*/", 1)
+        body = [tail[0]] if last == at else [rest, *lines[at + 1:last], tail[0]]
+        if before.strip():
+            out.append(before.rstrip())
+        out += ["// " + x.strip() for x in body if x.strip()]
+        lines[last], at = tail[1], last  # what follows */ may hold a record or another /*
+        if not lines[last].strip():
+            at += 1
+    return "\n".join(out) + "\n", found
+
+
 def darkest_lines(text):
     """[(kind or None, text)]. A record continued on following lines is joined into one."""
     out, at = [], None
-    for line in text.splitlines():
+    for line in without_blocks(text)[0].splitlines():
         code = _code(line)
         header = _HEADER.match(code)
         if header:
@@ -587,7 +622,8 @@ def repair(path, text):
         except (ValueError, RecursionError):
             return None
     if low.endswith(".darkest"):
-        out, changed = [], []
+        text, changed = without_blocks(text)
+        out = []
         for kind, line in darkest_lines(text):
             fixed = line
             if kind is None and _code(line).strip():
