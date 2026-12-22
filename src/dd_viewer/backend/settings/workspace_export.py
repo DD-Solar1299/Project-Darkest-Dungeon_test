@@ -9,9 +9,9 @@ must pass the same syntax check the editor uses; if any file fails, nothing is w
 The folder is filled under a temporary name and renamed when complete, so a half-written
 export never appears under its final name.
 
-``*.string_table.xml`` files are exported as XML. The game reads compiled ``.loc2``; building
-.loc2 is left to the game's own localization tool (format not verified here), and the guide
-file says so.
+``*.string_table.xml`` files are exported as XML together with the ``<name>_<language>.loc2``
+files the game reads (backend/localization/loc2.py). A table that cannot be compiled is still
+exported as XML and listed in ``loc2_skipped`` with the reason.
 """
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -22,6 +22,7 @@ from pathlib import Path, PurePosixPath
 import shutil
 from uuid import uuid4
 
+from dd_viewer.backend.localization.loc2 import Loc2Error, compile_string_table
 from dd_viewer.backend.settings.ui_layout_storage import _check_root
 from dd_viewer.backend.workspace.serializer import is_string_table
 from dd_viewer.shared.models.parsed import ParseStatus
@@ -38,15 +39,20 @@ GUIDE = """DD Viewer 내보내기 / Export
 적용 방법
 1. 이 폴더의 파일을 하위 경로 그대로 모드 폴더(예: 게임 폴더\\mods\\<모드 이름>\\)에 넣습니다.
    덮어쓰기 전에 기존 파일을 따로 보관하세요.
-2. *.string_table.xml(번역 파일)은 게임이 직접 읽지 않고 언어별 .loc2로 빌드해서 읽습니다.
-   게임 폴더의 공식 번역 빌드 도구(localization.exe)로 언어별 .loc2를 만드세요.
-   (.loc2 형식은 이 프로그램에서 아직 검증하지 않았습니다.)
+2. 게임은 *.string_table.xml(번역 원문)이 아니라 언어별 .loc2를 읽습니다. .loc2는 이 폴더에
+   함께 만들어 두었습니다. 모드에 같은 문장이 든 예전 .loc2가 있으면 따로 보관하고 빼 주세요.
+   둘 다 있으면 파일 이름 순서가 뒤인 쪽이 쓰입니다.
+   만들지 못한 번역 파일은 manifest.json의 loc2_skipped에 이유가 있습니다. 그 파일은 게임
+   폴더의 공식 번역 빌드 도구(localization.exe)로 만드세요.
 3. manifest.json에 파일별 SHA-256과 원본 출처가 있습니다.
 
 This folder was produced from a checked DD Viewer Workspace save. The program never writes
 the game, mod or Save folders. Copy the files into a mod folder keeping their sub-paths.
-*.string_table.xml must be built into per-language .loc2 with the game's own localization
-tool (localization.exe in the game folder); the .loc2 format is not verified by this program. manifest.json lists SHA-256 digests.
+The game reads per-language .loc2 files, built here next to each *.string_table.xml. Remove an
+older .loc2 with the same texts from the mod: when both exist, the later file name wins. Tables
+that could not be built are listed under loc2_skipped in manifest.json; build those with the
+game's own localization tool (localization.exe).
+manifest.json lists SHA-256 digests.
 """
 
 
@@ -56,6 +62,7 @@ class ExportOutcome:
     files: tuple[str, ...]
     blocked: tuple[tuple[str, str], ...]
     string_tables: int
+    loc2_skipped: tuple[tuple[str, str], ...] = ()
 
 
 def _target(base, path):
@@ -108,6 +115,35 @@ def refuse_reason(folder, forbidden=()):
     return None
 
 
+def _compile_tables(files):
+    """(generated (path, bytes, xml path) rows, skipped (xml path, reason) rows)."""
+    made, skipped = [], []
+    taken = {f.path.casefold() for f in files}
+    for f in files:
+        if not is_string_table(f.path):
+            continue
+        try:
+            rows = compile_string_table(f.path, f.content)
+        except Loc2Error as exc:
+            skipped.append((f.path, exc.code))
+            continue
+        if any(path.casefold() in taken for path, _ in rows):
+            skipped.append((f.path, "LOC2_NAME_CONFLICT"))
+            continue
+        taken.update(path.casefold() for path, _ in rows)
+        made.extend((path, raw, f.path) for path, raw in rows)
+    return made, tuple(skipped)
+
+
+def _write(base, path, content):
+    out = _target(base, path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "xb") as handle:
+        handle.write(content)
+        handle.flush()
+        os.fsync(handle.fileno())
+
+
 def export_project(root, project, *, inspect, forbidden=(), clock=None, destination=None):
     """Check every file, then write the whole copy or nothing. Returns ExportOutcome."""
     blocked = []
@@ -142,31 +178,33 @@ def export_project(root, project, *, inspect, forbidden=(), clock=None, destinat
     final = base / name
     if final.exists():
         raise FileExistsError("export folder already exists")
+    made, skipped = _compile_tables(project.files)
     base.mkdir(parents=True, exist_ok=True)
     temp = base / f".tmp-{uuid4().hex}"
     temp.mkdir()
     try:
         rows = []
         for f in project.files:
-            out = _target(temp, f.path)
-            out.parent.mkdir(parents=True, exist_ok=True)
-            with open(out, "xb") as handle:
-                handle.write(f.content)
-                handle.flush()
-                os.fsync(handle.fileno())
+            _write(temp, f.path, f.content)
             o = f.origin
             rows.append({"path": f.path, "size": len(f.content), "sha256": sha256(f.content).hexdigest(),
                          "source_type": o.source_ref.source_type.value if o else None,
                          "source_path": o.file_ref.path if o else None,
                          "source_sha256": o.file_ref.fingerprint.digest if o else None,
                          "changed": bool(o) and f.fingerprint != o.file_ref.fingerprint})
+        for path, content, source in made:
+            _write(temp, path, content)
+            rows.append({"path": path, "size": len(content), "sha256": sha256(content).hexdigest(),
+                         "built_from": source})
         manifest = {"schema": 1, "workspace_id": str(project.workspace_id), "generation": project.generation,
                     "saved_at": project.saved_at, "exported_at": stamp.isoformat(timespec="seconds"),
-                    "string_tables": tables, "loc2_built": False, "files": rows}
+                    "string_tables": tables, "loc2_built": bool(made),
+                    "loc2_skipped": [{"path": p, "reason": why} for p, why in skipped], "files": rows}
         (temp / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
         (temp / "README_내보내기.txt").write_text(GUIDE, encoding="utf-8")
         os.replace(temp, final)
     except BaseException:
         shutil.rmtree(temp, ignore_errors=True)
         raise
-    return ExportOutcome(str(final), tuple(f.path for f in project.files), (), tables)
+    return ExportOutcome(str(final), (*(f.path for f in project.files), *(path for path, _, _ in made)),
+                         (), tables, skipped)

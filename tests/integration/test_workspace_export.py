@@ -39,7 +39,12 @@ def test_translation_edit_save_and_export(tmp_path):
     xml = (made / "localization" / "t.string_table.xml").read_bytes()
     assert "안녕 %s".encode() in xml and xml != TABLE
     manifest = json.loads((made / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["files"][0]["changed"] and manifest["loc2_built"] is False
+    assert manifest["files"][0]["changed"] and manifest["loc2_built"] and not manifest["loc2_skipped"]
+    from dd_viewer.backend.localization.loc2 import key_hash, read_loc2
+    built = made / "localization" / "t_koreana.loc2"
+    assert out.export.files == ("localization/t.string_table.xml", "localization/t_english.loc2", "localization/t_koreana.loc2")
+    assert read_loc2(built.read_bytes())[key_hash("hello")][0].raw == "안녕 %s".encode()
+    assert {r["path"]: r.get("built_from") for r in manifest["files"]}["localization/t_koreana.loc2"] == "localization/t.string_table.xml"
     assert (made / "README_내보내기.txt").exists()
     assert snapshot(root) == before                       # the mod folder is untouched
 
@@ -62,6 +67,25 @@ def test_export_blocks_broken_files_and_writes_nothing(tmp_path):
     with pytest.raises(PermissionError):
         export_project(tmp_path, SavedProject(uuid4(), 1, now(), (good,)), inspect=inspect, forbidden=(tmp_path,))
     assert not (tmp_path / "exports").exists()
+
+
+def test_table_that_cannot_be_compiled_is_exported_as_xml_and_reported(tmp_path):
+    from dd_viewer.backend.discovery.scanner import classify
+    from dd_viewer.backend.parser.formats import parse_bytes
+    from dd_viewer.backend.workspace.serializer import LexicalSerializer
+    from dd_viewer.backend.settings.workspace_export import export_project
+    from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
+    from dd_viewer.shared.models.workspace import WorkspaceFile
+    inspect = LexicalSerializer(classify=classify, parse=parse_bytes).inspect
+    table = lambda rows: f'<root><language id="koreana">{rows}</language></root>'.encode()
+    files = tuple(WorkspaceFile(uuid4(), "localization/" + name, table(rows)) for name, rows in (
+        ("empty.string_table.xml", ""),
+        ("a-b.string_table.xml", '<entry id="x">1</entry>'),
+        ("a_b.string_table.xml", '<entry id="x">2</entry>')))
+    out = export_project(tmp_path, SavedProject(uuid4(), 1, now(), files), inspect=inspect)
+    assert out.loc2_skipped == (("localization/empty.string_table.xml", "NO_ENTRIES"),
+                                ("localization/a_b.string_table.xml", "LOC2_NAME_CONFLICT"))
+    assert out.files == (*(f.path for f in files), "localization/a_b_koreana.loc2")
 
 
 def test_export_screen(tmp_path, monkeypatch):
