@@ -50,9 +50,9 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def write_json_atomic(root, path, value):
+def write_json_atomic(root, path, value, *, max_bytes=MAX_BYTES):
     data = json.dumps(value, ensure_ascii=False, sort_keys=True).encode("utf-8")
-    if len(data) > MAX_BYTES:
+    if len(data) > max_bytes:
         raise ValueError("app json too large")
     root.mkdir(parents=True, exist_ok=True)
     fd, temp = tempfile.mkstemp(prefix="." + path.stem + ".", suffix=".tmp", dir=root)

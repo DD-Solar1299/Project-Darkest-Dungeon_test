@@ -12,11 +12,15 @@ from dd_viewer.shared.contracts.workspace_project import ProjectIntent
 from dd_viewer.shared.contracts.workspace_store import StoreIntent
 from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent
 from dd_viewer.shared.models.hero_skins import SkinScanResult
-from dd_viewer.shared.models.identity import SourceStatus,RevisionContext
+from dd_viewer.shared.models.identity import SourceStatus,SourceType,RevisionContext
+from dd_viewer.shared.models.mod_manager import MOD_SOURCE_TYPES,ModFolderView
 from dd_viewer.shared.models.refresh_plan import RefreshNeed
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.contracts.query import Page
 from dd_viewer.shared.errors import ErrorCode,ErrorCategory,ErrorInfo,Severity
+
+
+WORKSHOP_FOLDER="262060"  # Steam app id: steamapps/workshop/content/262060
 
 
 def problem(code,key):
@@ -24,7 +28,7 @@ def problem(code,key):
 
 
 class LocalReadSession:
-    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None,localization=None,catalog=None,translation=None):
+    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None,localization=None,catalog=None,translation=None,mod_check=None):
         self._source=source
         self._registry=registry
         self._index=index
@@ -33,6 +37,7 @@ class LocalReadSession:
         self._localization=localization
         self._catalog=catalog
         self._translation=translation
+        self._mod_check=mod_check
         self._workspace=workspace
         self._workspace_copy=workspace_copy
         self._close_index=close_index
@@ -62,6 +67,35 @@ class LocalReadSession:
         if len(matches)!=1:
             raise ValueError("unknown or stale scope")
         return matches[0]
+
+    def _mod_folder(self,path,confirmed,cancelled):
+        """Register every recognized mod directly under one folder. Folders are only read."""
+        if not path.is_absolute() or ".." in path.parts or path==path.parent or any(
+            path==p or path.is_relative_to(p) or p.is_relative_to(path) for p in self._protected_roots):
+            return problem(ErrorCode.INVALID_PATH,"source.protected_or_invalid_path")
+        kind=SourceType.STEAM_MOD if path.name==WORKSHOP_FOLDER else SourceType.LOCAL_MOD
+        found,_=self._source.discover(local_containers=(path,))
+        registered={s.root for s in self._source.list_scopes()}
+        new,rejected,known=[],[],0
+        for item in found:
+            if cancelled():
+                return Result(ResultStatus.CANCELLED)
+            if item.path in registered:
+                known+=1
+                continue
+            candidate=self._source.preview(item.path,kind)
+            name=candidate.project_title or item.path.name
+            if candidate.status not in (SourceStatus.CANDIDATE,SourceStatus.EMPTY):
+                rejected.append(name)
+                continue
+            if confirmed:
+                try:
+                    self._source.apply_selected(candidate,confirmed=True)
+                except ValueError:
+                    rejected.append(name)
+                    continue
+            new.append(name)
+        return Result(ResultStatus.OK,ModFolderView(str(path),tuple(new),known,tuple(rejected),confirmed),verification=Verification.UNVERIFIED)
 
     def execute(self,command,cancelled):
         if not isinstance(command,ReadCommand):
@@ -252,6 +286,22 @@ class LocalReadSession:
                 sources=tuple((s.ref.source_id,s.ref.source_type.value+" · "+str(s.ref.source_id)[:8]) for s in scopes
                     if s.ref.source_id not in self._blocked and (wanted is None or s.ref.source_id in wanted))
                 result=self._translation.table(command.query,sources=sources,cancelled=cancelled)
+                return Result(ResultStatus.CANCELLED) if cancelled() else result
+            if op is ReadOperation.MOD_FOLDER:
+                return self._mod_folder(Path(command.path),command.confirmed,cancelled)
+            if op in (ReadOperation.MOD_LIST,ReadOperation.MOD_CHECK):
+                if self._mod_check is None:
+                    return problem(ErrorCode.UNSUPPORTED,"session.unsupported")
+                # Folders are read directly: a mod the index refuses must still be explained.
+                scopes=self._source.list_scopes()
+                base=next((s for s in scopes if s.ref.source_type is SourceType.BASE_GAME),None)
+                mods={s.ref.source_id:s for s in scopes if s.ref.source_type in MOD_SOURCE_TYPES}
+                if op is ReadOperation.MOD_LIST:
+                    result=self._mod_check.list(tuple(mods.values()),base=base,cancelled=cancelled)
+                else:
+                    if any(i not in mods for i in command.query.source_filter):
+                        return problem(ErrorCode.NOT_FOUND,"alpha.mods.not_registered")
+                    result=self._mod_check.check(tuple(mods[i] for i in command.query.source_filter),base=base,cancelled=cancelled)
                 return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op in (ReadOperation.CATALOG_LIST,ReadOperation.CATALOG_DETAIL):
                 if self._catalog is None:

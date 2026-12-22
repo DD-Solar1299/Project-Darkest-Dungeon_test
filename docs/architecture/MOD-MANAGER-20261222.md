@@ -1,0 +1,38 @@
+# 모드 관리 (tools.mod_manager) — 2026-12-22
+
+요구사항: REQ-MOD-001 MOD-001~005, SDD-V2-MM-001. 원본 규칙표: Viewer 저장소 `docs/architecture/Mod-Manager-Rules-20261221/`.
+
+## 구성
+
+| 부분 | 파일 | 하는 일 |
+|---|---|---|
+| 규칙표 | `shared/models/mod_rules.py` | 규칙 이름·뜻·고치는 법(한국어·영어), 심각도, 근거, 검사 방법 |
+| 모델 | `shared/models/mod_manager.py` | 모드 목록, 검사 결과, 순서 계획, 로그 비교 |
+| 폴더 읽기 | `backend/discovery/mod_files.py` | 모드 폴더를 읽기만 함. 링크는 따라가지 않음 |
+| 검사 | `backend/services/modding/mod_check.py` | `list`, `check`. 켠 모드를 위에서부터 받음 |
+| 계획 | `backend/services/modding/mod_plan.py` | 프로필, 켜기, 순서, Save 순서 읽기, 로그 비교 |
+| 저장 | `backend/settings/mod_plan_storage.py` | 앱 데이터 `mod_plans.json` |
+| 읽기 명령 | `MOD_LIST`, `MOD_CHECK`, `MOD_FOLDER` | 작업 스레드에서 실행. `MOD_FOLDER`는 먼저 보여 주고 확인 뒤 등록 |
+| 화면 | `frontend/app/mod_manager_panel.py` | 모드와 순서 / 검사 결과 / 게임 로그 비교 |
+| 문구 | `frontend/Languages/Alpha/mods.json` | 한국어·영어, 접두사 `alpha.mods.` |
+
+검색 색인을 쓰지 않고 폴더를 직접 읽는다. 색인은 읽지 못하는 파일이 하나라도 있으면 그 모드 전체를 받지 않는데, 모드 관리는 바로 그런 모드를 설명해야 하기 때문이다.
+
+## 가정
+
+- Save의 `applied_ugcs_1_0`에서 번호 0이 목록 맨 위다. 필드 모양도 실제 Save로 다시 확인해야 한다.
+- 폴더 이름이 `262060`이면 Steam 창작마당, 아니면 로컬 모드로 등록한다.
+- E03은 정적 결과가 실제 로그에 나오지 않아 심각도 1, 추정으로 낮췄다.
+- C10(공용 캠핑 스킬 재정의)은 정상이라 규칙에 넣지 않고 `hero_classes` 차이를 무시한다.
+- 순서와 켜기는 프로그램 안의 계획이다. 게임, 모드 폴더, Save에는 쓰지 않는다.
+
+## 병합 패치 알아보기
+
+`project.xml`의 Title이 `Merge Patch`로 시작하고 설명에 `Place it ABOVE: 이름, 이름.`이 있으면 병합 패치로 본다(P01~P03).
+
+## 남은 것
+
+- 메뉴 연결: `ModCheckService(ModFileReader())`를 `LocalReadSession(mod_check=)`에, `ModPlanService(FileModPlanStorage(app_root))`를 화면에 넘기고 경로와 문구를 등록한다. 화면별 파일 분리가 main에 들어간 뒤 한다.
+- 검사하지 않는 규칙: R05, R06, T19X.
+- 실제 모드·Save·로그로 시험.
+- 계획을 공식 모드 매니저의 `launch_options.json`으로 내보내기, 모드 사이 내용 비교, API·MCP 공개.

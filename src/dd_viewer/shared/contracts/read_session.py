@@ -41,6 +41,9 @@ class ReadOperation(str,Enum):
     CATALOG_LIST="CATALOG_LIST"
     CATALOG_DETAIL="CATALOG_DETAIL"
     TRANSLATION_TABLE="TRANSLATION_TABLE"
+    MOD_LIST="MOD_LIST"
+    MOD_CHECK="MOD_CHECK"
+    MOD_FOLDER="MOD_FOLDER"
 
 
 @dataclass(frozen=True,slots=True)
@@ -197,6 +200,17 @@ class ReadCommand:
                 or not isinstance(self.source_types,tuple) or not self.source_types or self.record_ref is not None
                 or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.workspace))):
                 raise ValueError("translation read request required")
+        if self.operation in (ReadOperation.MOD_LIST,ReadOperation.MOD_CHECK):
+            # Mod manager: scope "mods"; for MOD_CHECK source_filter = enabled mods, top first.
+            if (not isinstance(self.query,Query) or self.query.scope!="mods" or self.confirmed or self.source_types or self.record_ref is not None
+                or (self.query.source_filter is None)!=(self.operation is ReadOperation.MOD_LIST)
+                or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.workspace))):
+                raise ValueError("mod manager read request required")
+        if self.operation is ReadOperation.MOD_FOLDER:
+            # A folder that holds many mods: confirmed=False looks, confirmed=True registers what was found.
+            if (not isinstance(self.path,str) or not self.path.strip() or self.source_types
+                or any(v is not None for v in (self.query,self.source_type,self.token,self.source_id,self.source_revision,self.workspace,self.record_ref))):
+                raise ValueError("mod container folder required")
         if self.operation is ReadOperation.WORKSPACE:
             if not isinstance(self.workspace, (WorkspaceIntent, CopyIntent, ProjectIntent, StoreIntent, SkinPlanIntent)) or self.confirmed or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.query,self.record_ref,self.expected_index_revision)) or self.source_types:
                 raise ValueError('workspace envelope must contain only typed intent')
