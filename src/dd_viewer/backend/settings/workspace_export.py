@@ -1,7 +1,10 @@
 """Data Files > Export Mod (data.export): final check of a saved Workspace copy, then file output (requirement 1).
 
-Output goes only to ``<app data>/exports/<UTC time>_<id8>/``: never a game, mod, Save or
-registered source folder (the program does not install mods; type 5 = guide only). Every file
+Output goes to a new sub-folder ``<UTC time>_<id8>`` of ``<app data>/exports`` or of a folder the
+user picked. Never a game, mod, Save or registered source folder (the program does not install
+mods; type 5 = guide only): a picked folder is refused when it overlaps a registered source or
+program folder, sits in a Steam library, contains/is inside a game install (Darkest.exe), or
+contains/is inside a Save folder (persist.*.json, Steam userdata). Every file
 must pass the same syntax check the editor uses; if any file fails, nothing is written.
 The folder is filled under a temporary name and renamed when complete, so a half-written
 export never appears under its final name.
@@ -36,13 +39,14 @@ GUIDE = """DD Viewer 내보내기 / Export
 1. 이 폴더의 파일을 하위 경로 그대로 모드 폴더(예: 게임 폴더\\mods\\<모드 이름>\\)에 넣습니다.
    덮어쓰기 전에 기존 파일을 따로 보관하세요.
 2. *.string_table.xml(번역 파일)은 게임이 직접 읽지 않고 언어별 .loc2로 빌드해서 읽습니다.
-   게임에 포함된 공식 번역 빌드 도구로 .loc2를 만드세요. (.loc2 형식은 이 프로그램에서 검증하지 않았습니다.)
+   게임 폴더의 공식 번역 빌드 도구(localization.exe)로 언어별 .loc2를 만드세요.
+   (.loc2 형식은 이 프로그램에서 아직 검증하지 않았습니다.)
 3. manifest.json에 파일별 SHA-256과 원본 출처가 있습니다.
 
 This folder was produced from a checked DD Viewer Workspace save. The program never writes
 the game, mod or Save folders. Copy the files into a mod folder keeping their sub-paths.
 *.string_table.xml must be built into per-language .loc2 with the game's own localization
-tool (the .loc2 format is not verified by this program). manifest.json lists SHA-256 digests.
+tool (localization.exe in the game folder); the .loc2 format is not verified by this program. manifest.json lists SHA-256 digests.
 """
 
 
@@ -64,7 +68,47 @@ def _target(base, path):
     return out
 
 
-def export_project(root, project, *, inspect, forbidden=(), clock=None):
+SAVE_MARKERS = ("persist.game.json", "persist.roster.json", "persist.estate.json")
+
+
+def refuse_reason(folder, forbidden=()):
+    """Why a user-picked export folder is not allowed, or None. Checks the folder and every parent."""
+    here = Path(folder)
+    if not here.is_absolute():
+        return "not_absolute"
+    here = here.resolve()
+    for other in forbidden:
+        other = Path(other).resolve()
+        if here == other or here.is_relative_to(other) or other.is_relative_to(here):
+            return "source_or_program_folder"
+    parts = [p.lower() for p in here.parts]
+    if "steamapps" in parts:
+        return "steam_library"
+    if "userdata" in parts:
+        return "save_folder"
+    for level in (here, *here.parents):
+        try:
+            names = {p.name.lower() for p in level.iterdir()} if level.is_dir() else set()
+        except OSError:
+            continue
+        if "darkest.exe" in names or ("_windows" in names and (level / "_windows" / "darkest.exe").exists()):
+            return "game_folder"
+        if any(m in names for m in SAVE_MARKERS):
+            return "save_folder"
+    # Below the picked folder: refuse if it holds a game install or a Save folder directly.
+    try:
+        for child in (c for c in here.iterdir() if c.is_dir()) if here.is_dir() else ():
+            names = {p.name.lower() for p in child.iterdir()}
+            if "darkest.exe" in names or ("_windows" in names and (child / "_windows" / "darkest.exe").exists()):
+                return "game_folder"
+            if any(m in names for m in SAVE_MARKERS):
+                return "save_folder"
+    except OSError:
+        pass
+    return None
+
+
+def export_project(root, project, *, inspect, forbidden=(), clock=None, destination=None):
     """Check every file, then write the whole copy or nothing. Returns ExportOutcome."""
     blocked = []
     for f in project.files:
@@ -79,12 +123,20 @@ def export_project(root, project, *, inspect, forbidden=(), clock=None):
     tables = sum(1 for f in project.files if is_string_table(f.path))
     if blocked or not project.files:
         return ExportOutcome(None, (), tuple(blocked) or (("-", "EMPTY"),), tables)
-    base = _check_root(Path(root)) / FOLDER
-    for other in forbidden:
-        other = Path(other).resolve()
-        here = base.resolve() if base.exists() else base.absolute()
-        if here == other or here.is_relative_to(other) or other.is_relative_to(here):
-            raise PermissionError("export folder overlaps a source or protected folder")
+    if destination is not None:
+        reason = refuse_reason(destination, forbidden)
+        if reason is not None:
+            raise PermissionError("export folder refused: " + reason)
+        base = Path(destination).resolve()
+        if not base.is_dir():
+            raise FileNotFoundError("export folder does not exist")
+    else:
+        base = _check_root(Path(root)) / FOLDER
+        for other in forbidden:
+            other = Path(other).resolve()
+            here = base.resolve() if base.exists() else base.absolute()
+            if here == other or here.is_relative_to(other) or other.is_relative_to(here):
+                raise PermissionError("export folder overlaps a source or protected folder")
     stamp = (clock or (lambda: datetime.now(timezone.utc)))()
     name = f"{stamp.strftime('%Y%m%d-%H%M%S')}_{str(project.workspace_id)[:8]}"
     final = base / name

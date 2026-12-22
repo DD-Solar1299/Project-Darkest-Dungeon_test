@@ -25,10 +25,14 @@ class StoreIntent:
     workspace_id: UUID | None = None
     generation: int | None = None
     confirmed: bool = False
+    destination: str | None = None  # EXPORT only: an existing folder the user picked
 
     def __post_init__(self):
         if not isinstance(self.operation, StoreOperation) or type(self.confirmed) is not bool:
             raise ValueError("typed workspace store intent required")
+        if self.destination is not None and (self.operation is not StoreOperation.EXPORT
+                or not isinstance(self.destination, str) or not 0 < len(self.destination) <= 1024):
+            raise ValueError("destination is for export only")
         if self.operation is StoreOperation.LIST:
             if self.workspace_id is not None or self.generation is not None or self.confirmed:
                 raise ValueError("list takes no target")

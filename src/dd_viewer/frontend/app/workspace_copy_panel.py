@@ -17,6 +17,7 @@ class WorkspaceCopyPanel(QWidget):
         super().__init__()
         self.shell,self.bridge=shell,bridge
         self.view=None
+        self.wanted=None   # (source_id, path) from the translation tool
         self.task_id=None
         self.active=False
         self.stale=True
@@ -229,6 +230,35 @@ class WorkspaceCopyPanel(QWidget):
             self.render()
         self.update_buttons()
 
+    def request_list(self):
+        self.update_buttons()
+        if self.buttons[Op.LIST].isEnabled():
+            self.request(Op.LIST)
+            return True
+        return False
+
+    def _follow_wanted(self):
+        """After a list: reuse an open copy of the wanted file, else select it and preview a copy."""
+        source_id,path=self.wanted
+        self.wanted=None
+        for d in self.view.drafts:
+            for f in d.files:
+                if f.source is not None and f.source.source_id==source_id and f.source_path==path:
+                    self.projects_changed.emit(self.view,False)
+                    if self.shell.workspace_page.project_panel.open_located(d.workspace_id,f.path):
+                        return
+        for i in range(self.sources.count()):
+            item=self.sources.item(i)
+            row=next((r for r in self.view.sources if r.selection_id==item.data(Qt.ItemDataRole.UserRole)),None)
+            if row is not None and row.source.source_id==source_id and row.path==path:
+                self.sources.clearSelection()
+                item.setSelected(True)
+                self.sources.scrollToItem(item)
+                self.projects.setCurrentIndex(0)
+                self.request(Op.PREVIEW)   # the user still approves the copy
+                return
+        self.details.appendPlainText(self.shell.ui("alpha.workspace.translation_file_not_found").format(path=path))
+
     def adopt_hero_copy(self,result):
         # Card and Workspace share the same worker. Never reset dirty state
         # from an uncertain failed apply; refresh generic inventory explicitly.
@@ -253,4 +283,7 @@ class WorkspaceCopyPanel(QWidget):
             self.projects_changed.emit(self.view,self.view.outcome in ('STAGED','PARTIAL','RESTORED'))
         else:
             self.stale=True
+            self.wanted=None
         self.render()
+        if self.wanted is not None and self.view is not None and not self.stale and self.view.outcome!="PREVIEW":
+            self._follow_wanted()

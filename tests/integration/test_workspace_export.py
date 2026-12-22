@@ -113,8 +113,139 @@ def test_export_screen(tmp_path, monkeypatch):
         assert panel.open_button.isEnabled()
         panel.open_button.click()
         assert [ep.Path(x) for x in opened] == [ep.Path(panel.folder)] and ep.Path(panel.folder).parent == appdata / "exports"
+        game = tmp_path / "DarkestDungeon"
+        (game / "_windows").mkdir(parents=True)
+        (game / "_windows" / "darkest.exe").write_bytes(b"")
+        monkeypatch.setattr(ep.QFileDialog, "getExistingDirectory", lambda *a: str(game))
+        panel.pick_button.click()
+        assert str(game) in panel.destination_label.text() and panel.default_button.isEnabled()
+        panel.export_button.click()
+        drain()
+        assert panel.status.text() == shell.ui("alpha.export.folder_refused")
+        assert [p.name for p in game.iterdir()] == ["_windows"]
+        picked = tmp_path / "picked"
+        picked.mkdir()
+        monkeypatch.setattr(ep.QFileDialog, "getExistingDirectory", lambda *a: str(picked))
+        panel.pick_button.click()
+        panel.export_button.click()
+        drain()
+        assert panel.view.outcome == "EXPORTED" and ep.Path(panel.folder).parent == picked
+        panel.default_button.click()
+        assert panel.destination is None
         shell.open_route("home")
         assert panel.isHidden()
+    finally:
+        drain()
+        shell.close()
+        assert bridge.shutdown()
+
+
+def test_export_to_picked_folder_and_refused_folders(tmp_path):
+    from dd_viewer.backend.discovery.scanner import classify
+    from dd_viewer.backend.parser.formats import parse_bytes
+    from dd_viewer.backend.workspace.serializer import LexicalSerializer
+    from dd_viewer.backend.settings.workspace_export import export_project, refuse_reason
+    from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
+    from dd_viewer.shared.models.workspace import WorkspaceFile
+    inspect = LexicalSerializer(classify=classify, parse=parse_bytes).inspect
+    project = SavedProject(uuid4(), 1, now(), (WorkspaceFile(uuid4(), "a.json", b'{"a":1}'),))
+    picked = tmp_path / "my exports"
+    picked.mkdir()
+    out = export_project(None, project, inspect=inspect, destination=str(picked))
+    assert ep_parent(out.folder) == picked and (picked / out.folder.split("\\")[-1].split("/")[-1] / "a.json").exists()
+    game = tmp_path / "Games" / "DarkestDungeon"
+    (game / "mods").mkdir(parents=True)
+    (game / "_windows").mkdir()
+    (game / "_windows" / "darkest.exe").write_bytes(b"")
+    saves = tmp_path / "Documents" / "Darkest" / "profile_0"
+    saves.mkdir(parents=True)
+    (saves / "persist.game.json").write_bytes(b"")
+    steam = tmp_path / "Steam" / "steamapps" / "workshop"
+    steam.mkdir(parents=True)
+    source = tmp_path / "some mod"
+    source.mkdir()
+    assert refuse_reason(game / "mods") == "game_folder"
+    assert refuse_reason(game.parent) == "game_folder"          # parent holding the install
+    assert refuse_reason(saves) == "save_folder" and refuse_reason(saves.parent) == "save_folder"
+    assert refuse_reason(steam) == "steam_library"
+    assert refuse_reason(source / "x", forbidden=(source,)) == "source_or_program_folder"
+    assert refuse_reason("relative/path") == "not_absolute"
+    assert refuse_reason(picked) is None
+    with pytest.raises(PermissionError):
+        export_project(None, project, inspect=inspect, destination=str(game / "mods"))
+    assert list((game / "mods").iterdir()) == []
+
+
+def ep_parent(folder):
+    from pathlib import Path
+    return Path(folder).parent
+
+
+def test_destination_only_for_export():
+    with pytest.raises(ValueError):
+        StoreIntent(S.SAVE, workspace_id=uuid4(), generation=0, confirmed=True, destination="C:/x")
+    StoreIntent(S.EXPORT, workspace_id=uuid4(), confirmed=True, destination="C:/x")
+
+
+def test_translation_tool_hands_entry_to_workspace_editor(tmp_path, monkeypatch):
+    """Translation row -> 'Fix in Workspace' -> copy preview (user approves) -> editor at that entry."""
+    from time import monotonic, sleep
+    from PySide6.QtWidgets import QApplication
+    from dd_viewer.bootstrap import READ_ROUTES
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.frontend.app.shell import AppShell
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    import dd_viewer.frontend.app.workspace_copy_panel as cp
+    import dd_viewer.frontend.app.workspace_page as wp
+    from dd_viewer.shared.contracts.workspace_copy import CopyOperation
+    root, appdata = tmp_path / "mod", tmp_path / "app"
+    (root / "localization").mkdir(parents=True)
+    (root / "heroes").mkdir()
+    (root / "localization" / "t.string_table.xml").write_bytes(TABLE)
+    before = snapshot(root)
+    app = QApplication.instance() or QApplication([])
+    bridge = TaskBridge(lambda: open_session(root, appdata)[0])
+    shell = AppShell(RouteRegistry(enabled_routes=(*READ_ROUTES, "tools.translation")), "test", bridge)
+    tr, copy, project = shell.translation_panel, shell.workspace_page.copy_panel, shell.workspace_page.project_panel
+
+    def drain():
+        deadline = monotonic() + 10
+        while monotonic() < deadline:
+            app.processEvents()
+            if not bridge.busy and tr.task_id is None and copy.task_id is None and project.task_id is None and project._auto is None:
+                app.processEvents()
+                if not bridge.busy and copy.task_id is None and project.task_id is None:
+                    break
+            sleep(.005)
+    monkeypatch.setattr(cp, "confirm", lambda *_: True)
+    monkeypatch.setattr(wp, "confirm", lambda *_: True)
+    try:
+        shell.show()
+        shell.open_route("tools.translation")
+        drain()
+        tr.target.setCurrentIndex(tr.target.findData("koreana"))
+        drain()
+        row = next(i for i, r in enumerate(tr.page.rows) if r.key == "hello")
+        tr.table.setCurrentCell(row, 0)
+        app.processEvents()
+        assert not tr.edit_button.isHidden()
+        tr.edit_button.click()
+        drain()
+        assert shell.state.active_route == "data.workspace"
+        assert copy.view.plan_id is not None                   # copy previewed, waiting for approval
+        copy.buttons[CopyOperation.APPLY].click()
+        drain()
+        assert project.view is not None and project.view.tokens[0].raw == "안녕 %"
+        # Second time: the open copy is reused, no new copy.
+        shell.open_route("tools.translation")
+        drain()
+        row = next(i for i, r in enumerate(tr.page.rows) if r.key == "bark" and r.occurrence == 1)
+        tr.table.setCurrentCell(row, 0)
+        app.processEvents()
+        tr.edit_button.click()
+        drain()
+        assert len(copy.view.drafts) == 1 and project.view.tokens[0].raw == "둘"
+        assert snapshot(root) == before
     finally:
         drain()
         shell.close()

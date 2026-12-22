@@ -324,9 +324,10 @@ class WorkspaceCopySession:
             project=self._saves.get(intent.workspace_id)
             if project is None:
                 raise ValueError("save the copy before exporting")
-            if self._export_root is None or self._serializer is None:
+            if (self._export_root is None and intent.destination is None) or self._serializer is None:
                 raise PermissionError("no app data folder for export")
-            out=export_project(self._export_root,project,inspect=self._serializer.inspect,forbidden=self._export_forbidden())
+            out=export_project(self._export_root,project,inspect=self._serializer.inspect,forbidden=self._export_forbidden(),
+                destination=intent.destination)
             receipt=ExportReceipt(project.workspace_id,out.folder,out.files,out.blocked,out.string_tables)
             return replace(self._view(),outcome="EXPORTED" if out.folder else "EXPORT_BLOCKED",export=receipt)
         if op is StoreOp.DELETE:

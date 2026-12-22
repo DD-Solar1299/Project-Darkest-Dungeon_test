@@ -4,10 +4,11 @@ Lists saved Workspace copies, runs the final check and writes the copy to a new 
 the app data ``exports`` folder (never a game, mod or Save folder). All work goes through the
 TaskBridge as StoreIntent LIST / EXPORT; this screen holds no file logic of its own.
 """
+from dataclasses import replace
 from pathlib import Path
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QPlainTextEdit
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QPlainTextEdit,QFileDialog
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton,SelectField,label as plain_label
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
@@ -26,6 +27,7 @@ class ExportPanel(QWidget):
         self.view=None
         self.task_id=None
         self.folder=None
+        self.destination=None   # None = app data exports folder
         root=QVBoxLayout(self)
         root.setContentsMargins(0,0,0,0)
         self.notice=plain_label("")
@@ -43,6 +45,17 @@ class ExportPanel(QWidget):
         for w in (self.saved,self.refresh_button,self.export_button,self.open_button):
             row.addWidget(w)
         root.addLayout(row)
+        target=QHBoxLayout()
+        self.destination_label=plain_label("")
+        self.destination_label.setWordWrap(True)
+        self.pick_button=ActionButton()
+        self.pick_button.setObjectName("exportPickFolder")
+        self.default_button=ActionButton(role="secondary")
+        self.default_button.setObjectName("exportDefaultFolder")
+        target.addWidget(self.destination_label,1)
+        target.addWidget(self.pick_button)
+        target.addWidget(self.default_button)
+        root.addLayout(target)
         self.status=plain_label("")
         self.status.setWordWrap(True)
         root.addWidget(self.status)
@@ -52,6 +65,8 @@ class ExportPanel(QWidget):
         self.refresh_button.clicked.connect(self.refresh)
         self.export_button.clicked.connect(self.run_export)
         self.open_button.clicked.connect(self.open_folder)
+        self.pick_button.clicked.connect(self.pick_folder)
+        self.default_button.clicked.connect(self.default_folder)
         self.saved.currentIndexChanged.connect(self.update_buttons)
         if bridge is not None:
             bridge.completed.connect(self.completed)
@@ -65,7 +80,8 @@ class ExportPanel(QWidget):
     def translate(self):
         self.notice.setText(self.ui("alpha.export.notice"))
         for b,key in ((self.refresh_button,"alpha.export.refresh"),(self.export_button,"alpha.export.run"),
-                (self.open_button,"alpha.export.open_folder")):
+                (self.open_button,"alpha.export.open_folder"),(self.pick_button,"alpha.export.pick_folder"),
+                (self.default_button,"alpha.export.default_folder")):
             b.setText(self.ui(key))
             b.setAccessibleName(b.text())
         self.saved.setAccessibleName(self.ui("alpha.workspace.saved_copies"))
@@ -96,7 +112,18 @@ class ExportPanel(QWidget):
         ws=self.saved.currentData()
         if ws is None or not confirm(self,self.ui("alpha.export.run"),self.ui("alpha.export.confirm")):
             return
-        self.submit(StoreIntent(Store.EXPORT,workspace_id=ws,confirmed=True))
+        self.submit(StoreIntent(Store.EXPORT,workspace_id=ws,confirmed=True,destination=self.destination))
+
+    def pick_folder(self):
+        folder=QFileDialog.getExistingDirectory(self,self.ui("alpha.export.pick_folder"),self.destination or "")
+        if folder:
+            # The worker re-checks the folder (game, original mod, Save folders are refused).
+            self.destination=folder
+            self.render()
+
+    def default_folder(self):
+        self.destination=None
+        self.render()
 
     def open_folder(self):
         if self.folder:
@@ -113,6 +140,8 @@ class ExportPanel(QWidget):
             self.saved.addItem(self.ui("alpha.workspace.no_saved"),None)
         self.saved.setCurrentIndex(max(0,self.saved.findData(current)))
         self.saved.blockSignals(False)
+        self.destination_label.setText(self.ui("alpha.export.destination").format(
+            folder=self.destination or self.ui("alpha.export.app_data_folder")))
         receipt=self.view.export if self.view else None
         lines=[]
         if receipt is not None:
@@ -132,6 +161,8 @@ class ExportPanel(QWidget):
         idle=self.bridge is not None and self.bridge.accepting and self.task_id is None
         self.refresh_button.setEnabled(idle)
         self.export_button.setEnabled(idle and self.saved.currentData() is not None)
+        self.pick_button.setEnabled(idle)
+        self.default_button.setEnabled(idle and self.destination is not None)
         self.open_button.setEnabled(bool(self.folder) and Path(self.folder).is_dir())
 
     def completed(self,event,result):
@@ -145,6 +176,12 @@ class ExportPanel(QWidget):
             if result.data.outcome=="SAVES_LISTED":
                 self.status.setText("" if result.data.saved else self.ui("alpha.export.save_first"))
         else:
-            key=result.errors[0].message_key if result.errors else "status.task_request_rejected"
-            self.status.setText(self.ui(key))
+            if self.view is not None:
+                self.view=replace(self.view,export=None)   # keep the error visible, not the old receipt
+            error=result.errors[0] if result.errors else None
+            # A refused picked folder comes back as access denied.
+            if error is not None and error.message_key=="session.access_denied" and self.destination:
+                self.status.setText(self.ui("alpha.export.folder_refused"))
+            else:
+                self.status.setText(self.ui(error.message_key if error else "status.task_request_rejected"))
         self.render()

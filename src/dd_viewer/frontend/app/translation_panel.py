@@ -90,8 +90,10 @@ class TranslationPanel(QWidget):
         self.detail_target=QPlainTextEdit();self.detail_target.setReadOnly(True);self.detail_target.setObjectName("translationTargetText")
         self.link_button=ActionButton();self.link_button.setObjectName("translationLink");self.link_button.hide()
         self.link_button.clicked.connect(self.open_link)
+        self.edit_button=ActionButton();self.edit_button.setObjectName("translationEdit");self.edit_button.hide()
+        self.edit_button.clicked.connect(self.edit_in_workspace)
         texts=QHBoxLayout();texts.addWidget(self.detail_source);texts.addWidget(self.detail_target)
-        dl.addWidget(self.detail_meta);dl.addLayout(texts);dl.addWidget(self.link_button)
+        dl.addWidget(self.detail_meta);dl.addLayout(texts);dl.addWidget(self.link_button);dl.addWidget(self.edit_button)
         split.addWidget(detail)
         split.setStretchFactor(0,3)
         split.setMinimumHeight(460)
@@ -222,8 +224,14 @@ class TranslationPanel(QWidget):
         rows=self.page.rows if self.page is not None else ()
         if not 0<=index<len(rows):
             self.detail_meta.setText("");self.detail_source.clear();self.detail_target.clear();self.link_button.hide()
+            self.edit_button.hide();self.edit_row=None
             return
         row=rows[index]
+        # Editing needs an existing target entry in an XML string table (not .loc2, not MISSING).
+        self.edit_row=row if row.status!="MISSING" and row.file_path.lower().endswith(".string_table.xml") else None
+        self.edit_button.setText(self.ui("alpha.translation.edit_in_workspace"))
+        self.edit_button.setAccessibleName(self.edit_button.text())
+        self.edit_button.setVisible(self.edit_row is not None and getattr(self.shell,"workspace_page",None) is not None)
         self.detail_meta.setText(" · ".join((row.key,row.source_label,row.file_path)))
         self.detail_source.setPlainText(row.source_text)
         self.detail_target.setPlainText(row.target_text)
@@ -233,6 +241,15 @@ class TranslationPanel(QWidget):
             self.link_button.show()
         else:
             self.link_button.hide()
+
+    def edit_in_workspace(self):
+        row=getattr(self,"edit_row",None)
+        page=getattr(self.shell,"workspace_page",None)
+        if row is None or page is None:
+            return False
+        self.shell.open_route("data.workspace")
+        page.edit_translation(row.source_id,row.file_path,self.target.currentData(),row.key,row.occurrence)
+        return True
 
     def open_link(self):
         address=self.link_button.property("translationAddress")

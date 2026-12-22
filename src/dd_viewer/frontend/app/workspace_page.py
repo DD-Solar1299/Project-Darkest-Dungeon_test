@@ -65,6 +65,13 @@ class WorkspacePage(QWidget):
     def t(self, ko, en):
         return self.shell.tr_pair(ko,en)
 
+    def edit_translation(self, source_id, path, language, key, occurrence):
+        """Translation tool handoff: copy that string table (preview, user approves) or reuse an
+        open copy, then open the editor at that entry. Never writes the source."""
+        self.project_panel.locate=(path,language,key,occurrence)
+        self.copy_panel.wanted=(source_id,path)
+        self.copy_panel.request_list()
+
     def translate(self):
         self.note.setText(self.shell.ui("label.volatile_sample_only_no_real_workspace_registration_or_save_lost_on_ex"))
         self.input.setPlaceholderText(self.shell.ui("hint.change_sample_string"))
