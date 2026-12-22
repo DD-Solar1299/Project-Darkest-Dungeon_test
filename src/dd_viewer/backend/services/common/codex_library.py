@@ -17,6 +17,7 @@ from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode
 from dd_viewer.shared.models.catalog import (CatalogDetail, CatalogItem, CatalogLink, CatalogList, CatalogSection,
     category_for_scope, record_address, MAX_ITEMS, MAX_TEXT)
+from dd_viewer.shared.models.codex_draft import DRAFT_BY_ID, settings_address
 from dd_viewer.shared.models.codex_library import CODEX_IDS, ENTITY_PREFIX, label
 from dd_viewer.shared.models.identity import RecordRef, SourceType
 from dd_viewer.shared.models.snapshot import Verification
@@ -412,6 +413,9 @@ class CodexLibraryService:
         comparison = self._compare(ref, found, allowed, language)
         if comparison is not None:
             sections.append(comparison)
+        make = _make_mod(category_id, ref, language)
+        if make is not None:
+            sections.append(make)
         name, status = self._names(category_id, ((sid, ref.data_id, found[0].payload),), language, allowed)[(sid, ref.data_id)]
         others = tuple(CatalogLink(self._source_label(r), record_address(category_id, r.data_id, r.source_id), category_id, r.data_id)
             for r in self.find(category_id, ref.data_id, allowed_sources=allowed) if r.source_id != sid)
@@ -752,6 +756,16 @@ def _size(count):
     return f"{count} B" if count < 1024 else f"{count / 1024:.1f} KB" if count < 1024 ** 2 else f"{count / 1024 ** 2:.1f} MB"
 
 
+def _make_mod(category_id, ref, language):
+    """Button to Codex Settings for the record types it can make."""
+    type_id, data_id = category_id, ref.data_id
+    if category_id == "skill" and data_id.startswith("camp:"):
+        type_id, data_id = "camping", data_id[5:]
+    if type_id not in DRAFT_BY_ID:
+        return None
+    return section("make_mod", (), (CatalogLink(label("make_mod", language), settings_address(type_id, data_id, ref.source_id)),))
+
+
 def create(store):
     return CodexLibraryService(store)
 
@@ -764,7 +778,7 @@ def extra_sections(category_id, ref, snapshot, allowed, language, store):
         return ()
     service = CodexLibraryService(store)
     context = _Context(ref.source_id, ref.data_id, service._allowed(allowed), language)
-    return tuple(s for s in build(service, snapshot.parsed_data, context) if s is not None)
+    return tuple(s for s in (*build(service, snapshot.parsed_data, context), _make_mod(category_id, ref, language)) if s is not None)
 
 
 def _capped(service, name, category_id, ids, c):

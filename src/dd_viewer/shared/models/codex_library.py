@@ -60,6 +60,7 @@ LABELS = {
     "generated": ("붕괴·기상 판정에 나옴", "Can be rolled"), "keep_loot": ("전리품을 챙김", "Keeps loot"),
     "generate_modifier": ("발생 확률 보정", "Roll chance modifier"), "curio_chance": ("골동품에 손댈 확률", "Curio chance"),
     "raid_limit": ("원정당 횟수", "Per raid"), "lines": ("대사 수", "Lines"), "play": ("재생", "Playback"),
+    "make_mod": ("이 항목으로 모드 만들기", "Make a mod from this"),
     "start": ("출정 시 기본 지급", "Starting supply"), "list": ("목록", "List"), "extra_stack": ("추가 보유", "Extra stack"),
 }
 

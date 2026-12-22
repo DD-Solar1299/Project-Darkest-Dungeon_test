@@ -58,3 +58,60 @@ def test_links_move_between_codex_and_other_screens(window):
     next(b for b in links(panel) if "smite" in b.text()).click()
     settle()
     assert window.state.active_route=="codex.skill" and panel.detail.data_id=="hero:crusader:smite"
+
+
+def test_settings_makes_a_mod_from_a_codex_record(window,tmp_path):
+    from PySide6.QtWidgets import QPushButton
+    panel,settings=window.catalog_panel,window.module_panels["codex"]
+    window.open_address("dd1://codex.trinket?id=sun_ring")
+    settle()
+    next(b for b in links(panel) if "codex.settings" in b.property("catalogAddress")).click()
+    settle();settle()
+    assert window.state.active_route=="codex.settings" and not settings.isHidden() and panel.isHidden()
+    assert settings.base.original_id=="sun_ring" and settings.table.rowCount()>0
+    def cell(name):
+        return settings.table.item(next(r for r in range(settings.table.rowCount()) if settings.table.item(r,0).text()==name),2)
+    cell("price").setText("cheap")
+    settle()
+    assert settings.edit_status.text() and cell("price").text()=="3000"        # refused, old value back
+    cell("price").setText("10")
+    settle()
+    assert '"price": 10' in settings.raw.toPlainText()
+    cell("id").setText("moon_ring")
+    settle()
+    settings.name_fields[("name","english")].setText("Moon Ring")
+    settings.findChild(QPushButton,"codexSetAdd").click()
+    assert settings.basket_list.count()==1
+    settings.start_blank()
+    settings.add_draft()
+    assert settings.basket_list.count()==1                                      # no ID, not added
+    settings.mod_id.setText("moon")
+    settings.preview()
+    assert settings.plan.ok and settings.make_button.isEnabled(),settings.report.toPlainText()
+    settings.folder.setText(str(tmp_path/"game"/"new"))
+    settings.make()
+    assert not (tmp_path/"game"/"new").exists()
+    settings.folder.setText(str(tmp_path/"made"))
+    settings.make()
+    assert "moon_ring" in (tmp_path/"made"/"trinkets"/"moon.entries.trinkets.json").read_text(encoding="utf-8")
+    assert "Moon Ring" in (tmp_path/"made"/"localization"/"moon.string_table.xml").read_text(encoding="utf-8")
+    settings.basket_list.setCurrentRow(0)
+    settings.edit_again()
+    assert settings.name_fields[("name","english")].text()=="Moon Ring" and settings.base.original_id=="sun_ring"
+    settings.remove_draft()
+    assert settings.basket_list.count()==0 and not settings.make_button.isEnabled()
+    for key,_ in ((k,s) for s,k in settings.texts):
+        assert window.ui("alpha.codex."+key)!="alpha.codex."+key,key
+
+
+def test_settings_opens_from_the_menu(window):
+    assert window.open_route("codex.settings").supported
+    settle()
+    settings=window.module_panels["codex"]
+    assert settings.choice_list.count()==1
+    settings.choice_list.setCurrentRow(0)
+    settings.load_selected()
+    settle()
+    assert settings.base.original_id=="sun_ring"
+    settings.raw.setPlainText("{")
+    assert settings.apply_raw() is False and settings.text!="{"
