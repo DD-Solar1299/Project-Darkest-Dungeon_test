@@ -127,3 +127,18 @@ def test_hero_declarations_publish_and_reverse_resolve_with_same_source(tmp_path
         assert store.identity_checkpoint().entries == checkpoint.entries
     finally:
         store.close()
+
+
+def test_base_sized_string_table_is_read_not_refused():
+    # Base game dialogue.string_table.xml is ~9.5 MB (12 languages); it must not hit the input limit.
+    from dd_viewer.backend.localization.xml_entries import read_localization
+    from dd_viewer.backend.workspace import serializer
+    from dd_viewer.shared.models.localization import LocalizationStatus
+    body = "".join(f'<entry id="k{i}"><![CDATA[{"x" * 180}]]></entry>' for i in range(4400))
+    raw = ("<root>" + "".join(f'<language id="l{n}">{body}</language>' for n in range(12)) + "</root>").encode()
+    assert len(raw) > 9_400_000
+    ref = FileRef("localization/dialogue.string_table.xml", source=SourceType.BASE_GAME, source_id=uuid4(),
+        exists=True, fingerprint=Fingerprint(hashlib.sha256(raw).hexdigest()))
+    report = read_localization(ref, raw)
+    assert report.status is LocalizationStatus.OK and len(report.entries) == 12 * 4400
+    assert serializer.MAX_BYTES >= formats.MAX_BYTES

@@ -175,6 +175,11 @@ class IndexStore:
     def revision(self):
         return self._db.execute("SELECT revision FROM index_meta").fetchone()[0]
 
+    @property
+    def change_stamp(self):
+        """Changes whenever this store is written (revision alone can repeat after a checkpoint restore)."""
+        return (self.revision, self._db.total_changes)
+
     def close(self):
         self._db.close()
 

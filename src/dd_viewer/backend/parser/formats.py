@@ -12,7 +12,7 @@ from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.identity import Fingerprint
 
 PARSER_VERSION = "9"
-MAX_BYTES = 8 * 1024 * 1024
+MAX_BYTES = 32 * 1024 * 1024  # base dialogue.string_table.xml is ~9.5 MB (12 languages)
 MAX_TOKENS = 250_000
 MAX_DEPTH = 64
 MAX_STRUCTURE_NODES = 250_000
