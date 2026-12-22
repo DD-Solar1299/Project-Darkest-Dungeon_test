@@ -79,6 +79,18 @@ def loot_tables(parsed):
     return tuple(r for r in _objects(parsed, "loot_tables") if isinstance(r.get("id"), str))
 
 
+def journal_ranges(parsed):
+    """(first, last) journal page of every loot entry that gives one."""
+    for table in loot_tables(parsed):
+        for entry in table.get("entries") or ():
+            data = entry.get("data") if isinstance(entry, dict) and entry.get("type") == "journal_page" else None
+            if isinstance(data, dict):
+                one = data.get("specific_page_index")
+                low, high = (one, one) if type(one) is int else (data.get("min_page_index"), data.get("max_page_index"))
+                if type(low) is int and type(high) is int and 0 <= low <= high:
+                    yield low, high
+
+
 def media_videos(parsed):
     return _objects(parsed, "videos")
 

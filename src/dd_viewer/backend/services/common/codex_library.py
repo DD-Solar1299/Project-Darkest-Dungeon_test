@@ -17,7 +17,7 @@ from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode
 from dd_viewer.shared.models.catalog import (CatalogDetail, CatalogItem, CatalogLink, CatalogList, CatalogSection,
     category_for_scope, record_address, MAX_ITEMS, MAX_TEXT)
-from dd_viewer.shared.models.codex_draft import DRAFT_BY_ID, settings_address
+from dd_viewer.shared.models.codex_draft import DRAFT_TYPES, settings_address
 from dd_viewer.shared.models.codex_library import CODEX_IDS, ENTITY_PREFIX, label
 from dd_viewer.shared.models.identity import RecordRef, SourceType
 from dd_viewer.shared.models.snapshot import Verification
@@ -777,12 +777,11 @@ def _size(count):
 
 def _make_mod(category_id, ref, language):
     """Button to Codex Settings for the record types it can make."""
-    type_id, data_id = category_id, ref.data_id
-    if category_id == "skill" and data_id.startswith("camp:"):
-        type_id, data_id = "camping", data_id[5:]
-    if type_id not in DRAFT_BY_ID:
+    kind = next((k for k in DRAFT_TYPES if k.category_id == category_id and k.has_list and k.draft_id(ref.data_id) is not None), None)
+    if kind is None:
         return None
-    return section("make_mod", (), (CatalogLink(label("make_mod", language), settings_address(type_id, data_id, ref.source_id)),))
+    return section("make_mod", (), (CatalogLink(label("make_mod", language),
+        settings_address(kind.type_id, kind.draft_id(ref.data_id), ref.source_id)),))
 
 
 def create(store):
