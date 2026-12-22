@@ -47,7 +47,7 @@ REFUSALS = ("folder_missing", "game_folder", "not_a_mod", "not_the_game", "mod_c
             "saved_missing", "too_many_files", "too_large", "blocked_files", "nothing_to_save", "changed_since_preview",
             "no_app_data", "not_saved", "unreadable")
 NOTES = ("trailing_comma", "repeated_key", "unreadable", "engine_merged", "same_as_original", "syntax_repaired",
-         "line_repaired", "mash_added")
+         "line_repaired", "mash_added", "loc2_rebuilt")
 
 
 def short(value, limit=80):
@@ -633,6 +633,7 @@ class ModBuilderPanel(QWidget):
         p = self.plan
         self.save_button.setEnabled(idle and p is not None and not p.get("stale") and bool(p["files"]) and not p["blocked"]
                                     and not p["too_large"] and self.saved_id is None)
+        self.resource_button.setVisible(self.shell.state.service.resolve_menu(RESOURCE_ROUTE).supported)
         self.resource_button.setEnabled(idle and self.saved_id is not None)
         self.export_button.setEnabled(idle and self.saved_id is not None)
 

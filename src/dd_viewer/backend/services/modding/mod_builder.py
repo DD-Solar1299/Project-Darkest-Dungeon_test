@@ -29,7 +29,7 @@ from dd_viewer.backend.parser.formats import parse_bytes
 from dd_viewer.backend.services.modding import mod_merge as mm
 from dd_viewer.backend.settings.workspace_export import file_problem
 from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
-from dd_viewer.backend.workspace.serializer import LexicalSerializer
+from dd_viewer.backend.workspace.serializer import LexicalSerializer, is_string_table
 from dd_viewer.shared.models.mod_builder import EXPORT_ROUTE, MAX_MODS, MODES, NUMERIC, ROUTE
 from dd_viewer.shared.models.workspace import WorkspaceFile, validated_files
 
@@ -47,6 +47,7 @@ CONTENT_FOLDERS = frozenset(("activity_log", "audio", "campaign", "colours", "cu
 _TITLE = re.compile(r"<Title>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</Title>", re.S | re.I)
 
 # Additive files the game reads by suffix: the same id in two files keeps the last one read.
+OFFICIAL_DLC = frozenset(("580100", "702540", "735730", "1117860", "4964110"))
 # Camping skills are left out: a repeated skill id there adds hero classes (official DLC does it).
 # Trinket rarities are left out: the game keeps the first one.
 ID_TABLES = ((".buffs.json", "buffs"), (".entries.trinkets.json", "entries"), ("quirk_library.json", "quirks"),
@@ -171,32 +172,54 @@ def open_saved(project, name=None):
 
 
 class Original:
-    """The unmodified game folder, read only, one file at a time and ignoring letter case."""
+    """The unmodified game folder, read only, one file at a time and ignoring letter case.
+
+    A mod changes a DLC file by shipping it at the path it has inside the DLC (campaign/quest/...,
+    not dlc/580100_crimson_court/features/crimson_court/campaign/quest/...), so the official DLC
+    folders are searched as well. The game reads them after the base game: their copy is the one in
+    effect. With several DLC copies the last folder name is assumed to win.
+    """
 
     def __init__(self, root):
         self.root = Path(root) if root else None
         if self.root is not None and not is_game_folder(self.root):
             raise BuildRefused("not_the_game", str(root))
         self._names = {}
+        self._roots = [self.root, *self._dlc_roots()] if self.root is not None else []
 
-    def _find(self, low):
-        here, real = self.root, []
+    def _dlc_roots(self):
+        folder = self.root / "dlc"
+        out = []
+        for dlc in sorted(folder.iterdir(), key=lambda p: p.name) if folder.is_dir() else ():
+            if dlc.name.split("_")[0] in OFFICIAL_DLC and dlc.is_dir():
+                out.append(dlc)
+                parts = dlc / "features"
+                out += sorted((p for p in parts.iterdir() if p.is_dir()), key=lambda p: p.name) if parts.is_dir() else []
+        return out
+
+    def _find(self, root, low):
+        here, real = root, []
         for part in low.split("/"):
             if here not in self._names:
                 self._names[here] = {p.name.lower(): p.name for p in here.iterdir()} if here.is_dir() else {}
             name = self._names[here].get(part)
             if name is None:
-                return None, None
+                return None
             here = here / name
             real.append(name)
-        return (here, "/".join(real)) if here.is_file() else (None, None)
+        return ("/".join(real), here) if here.is_file() else None
+
+    def copies(self, low):
+        """[(path as the game writes it, bytes)] of the base game and every DLC, the one in effect last."""
+        # raid_settings.json is joined key by key, so a DLC copy does not replace the base game's.
+        roots = self._roots[:1] if mm.is_engine_merged(low) else self._roots
+        found = [hit for root in roots if (hit := self._find(root, low))]
+        return [(real, file.read_bytes()) for real, file in found]
 
     def read(self, low):
         """(path as the game writes it, bytes) or (None, None)."""
-        if self.root is None:
-            return None, None
-        file, real = self._find(low)
-        return (real, file.read_bytes()) if file is not None else (None, None)
+        have = self.copies(low)
+        return have[-1] if have else (None, None)
 
 
 # ------------------------------------------------------------------ plan
@@ -298,7 +321,8 @@ def build(mods, *, original=None, mode="patch", title="", keep_base=True, numeri
         have = owners[low]
         if mode == "patch" and len(have) < 2:
             continue
-        real, base = original.read(low)
+        copies = original.copies(low)
+        real, base = copies[-1] if copies else (None, None)
         path = real or have[0].files[low][0]
         versions = [(m.name, m.read(low)) for m in have]
         contents = {raw for _, raw in versions}
@@ -317,7 +341,7 @@ def build(mods, *, original=None, mode="patch", title="", keep_base=True, numeri
                 how = "picked"
                 out = changed[0][1] if len({raw for _, raw in changed}) == 1 else \
                     merge.whole(path, changed, mm.MISSING if base is None else base)
-        if out == base:
+        if copies and all(raw == out for _, raw in copies):
             merge.note(path, "same_as_original")
             if mode == "whole":
                 continue
@@ -327,6 +351,7 @@ def build(mods, *, original=None, mode="patch", title="", keep_base=True, numeri
         rows.append({"path": path, "how": how, "mods": [n for n, _ in versions], "original": base is not None,
                      "feature": feature_of(path)})
         sizes += len(out)
+    _drop_old_loc2(files, rows, merge)
     aligned = _align(mods, owners, files, original)
     ident = uuid4()
     blocked = []
@@ -353,6 +378,17 @@ def build(mods, *, original=None, mode="patch", title="", keep_base=True, numeri
         files["project.xml"] = _project_xml(title, mode, names)
         files[README] = _readme(title, mode, names, merge, aligned, original.root is not None)
     return Plan(mode, title, tuple(names), files, rows, merge, aligned, blocked, original.root is not None)
+
+
+def _drop_old_loc2(files, rows, merge):
+    """Export builds <name>_<language>.loc2 from every string table but never replaces a file that is
+    there, so a merged table would ship with one mod's old .loc2 and the game would read that one."""
+    for table in [r["path"] for r in rows if r["how"] == "merged" and is_string_table(r["path"])]:
+        stem = re.escape(table[:-len(".string_table.xml")])
+        for path in [p for p in files if re.fullmatch(stem + r"_[a-z]+\.loc2", p, re.I)]:
+            del files[path]
+            rows[:] = [r for r in rows if r["path"] != path]
+            merge.note(path, "loc2_rebuilt")
 
 
 # ------------------------------------------------------------------ same id in differently named files

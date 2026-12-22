@@ -182,6 +182,47 @@ def test_broken_lines_of_the_original_game_do_not_block_the_result(tmp_path):
     assert mm.repair("x.darkest", "colour: .id a\nstray words\n") == ("colour: .id a\n// stray words\n", ["stray words"])
 
 
+def test_records_switched_off_with_block_comments_stay_off(tmp_path):
+    text = ('effect: .name "a" .chance 1\n/* off for now\neffect: .name "a" .chance 9\n*/\n'
+            'effect: .name "b" .chance 2 /* was 5 */\n//**** title ****\n')
+    fixed, changed = mm.repair("effects/x.effects.darkest", text)
+    assert [k for k, _ in mm.darkest_lines(fixed) if k] == ["effect", "effect"] and ".chance 9" in fixed
+    assert '// effect: .name "a" .chance 9' in fixed.splitlines() and changed == ["/* off for now", 'effect: .name "b" .chance 2 /* was 5 */']
+    assert mm.without_blocks("/* never closed\neffect: .name a\n")[1] == []
+    mod = put(tmp_path / "m", {"effects/x.effects.darkest": text}, "m")
+    made = plan(None, [mod], mode="whole")
+    assert not made.blocked
+    assert mb._definitions("effect", made.files["effects/x.effects.darkest"])["a"].endswith(".chance 1")
+
+
+def test_merged_texts_do_not_keep_the_old_loc2(tmp_path):
+    table = '<root><language id="koreana"><entry id="{}"><![CDATA[x]]></entry></language></root>'
+    mods = [put(tmp_path / n, {"localization/t.string_table.xml": table.format(n), "localization/t_koreana.loc2": n,
+                               "localization/other_koreana.loc2": "same"}, n) for n in ("a", "b")]
+    made = plan(None, mods, mode="whole")
+    assert "localization/t_koreana.loc2" not in made.files and "localization/other_koreana.loc2" in made.files
+    assert {"file": "localization/t_koreana.loc2", "code": "loc2_rebuilt"} in made.merge.notes
+    alone = plan(None, mods[:1], mode="whole")
+    assert "localization/t_koreana.loc2" in alone.files
+
+
+def test_dlc_files_are_the_original_of_a_mod_that_changes_them(tmp_path):
+    cc = "dlc/580100_crimson_court/features/crimson_court/"
+    base = game(tmp_path, {"q/n.json": '{"n": 1}', cc + "q/N.json": '{"n": 1, "m": 2}', cc + "q/cc.json": '{"a": 1, "b": 1, "c": 1}',
+                           "dlc/000000_fan_mod/q/fan.json": "{}", "scripts/raid_settings.json": '{"t": []}',
+                           cc + "scripts/raid_settings.json": '{"u": []}'})
+    original = mb.Original(base)
+    assert original.read("q/cc.json")[0] == "q/cc.json" and original.read("q/n.json") == ("q/N.json", b'{"n": 1, "m": 2}')
+    assert original.read("q/fan.json") == (None, None)
+    assert original.read("scripts/raid_settings.json")[1] == b'{"t": []}'
+    one = put(tmp_path / "one", {"q/cc.json": '{"a": 2, "b": 1, "c": 1}', "q/n.json": '{"n": 1}'}, "one")
+    two = put(tmp_path / "two", {"q/cc.json": '{"a": 1, "b": 3}'}, "two")
+    made = plan(base, [one, two], mode="whole")
+    assert json.loads(made.files["q/cc.json"]) == {"a": 2, "b": 3, "c": 1} and not made.merge.conflicts
+    # The base game's copy would lose to the DLC copy, so a mod that puts it back is not "unchanged".
+    assert json.loads(made.files["q/N.json"]) == {"n": 1}
+
+
 def test_unreadable_file_is_taken_whole_and_reported(tmp_path):
     one = put(tmp_path / "m1", {"scripts/a.json": "{broken"}, "One")
     two = put(tmp_path / "m2", {"scripts/a.json": '{"a":1}'}, "Two")
