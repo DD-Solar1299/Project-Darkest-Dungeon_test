@@ -16,6 +16,7 @@ class StoreOperation(str, Enum):
     SAVE = "SAVE"
     RESTORE = "RESTORE"
     DELETE = "DELETE"
+    EXPORT = "EXPORT"
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,9 +38,10 @@ class StoreIntent:
             require_revision(self.generation, "generation")
         elif self.generation is not None:
             raise ValueError("unexpected generation")
-        # Saving overwrites the previous save of the same copy; deleting removes it.
-        if self.confirmed != (self.operation in (StoreOperation.SAVE, StoreOperation.DELETE)):
-            raise ValueError("explicit save/delete approval required")
+        # Saving overwrites the previous save of the same copy; deleting removes it;
+        # exporting writes a new folder under <app data>/exports.
+        if self.confirmed != (self.operation in (StoreOperation.SAVE, StoreOperation.DELETE, StoreOperation.EXPORT)):
+            raise ValueError("explicit save/delete/export approval required")
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,3 +52,13 @@ class SavedProjectRow:
     paths: tuple[str, ...]
     size: int
     opened: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class ExportReceipt:
+    """Result of Tools > Export for one saved copy. folder is None when the check blocked it."""
+    workspace_id: UUID
+    folder: str | None
+    files: tuple[str, ...]
+    blocked: tuple[tuple[str, str], ...]
+    string_tables: int

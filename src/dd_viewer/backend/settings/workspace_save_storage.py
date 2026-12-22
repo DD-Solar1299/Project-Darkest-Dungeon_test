@@ -85,7 +85,7 @@ class SessionWorkspaceSaveStorage:
 
     def delete(self, workspace_id):
         if self._items.pop(workspace_id, None) is None:
-            raise LookupError("no saved workspace")
+            raise ValueError("no saved workspace")
 
 
 class FileWorkspaceSaveStorage(SessionWorkspaceSaveStorage):
@@ -150,5 +150,5 @@ class FileWorkspaceSaveStorage(SessionWorkspaceSaveStorage):
     def delete(self, workspace_id):
         path = self._path(workspace_id)
         if not path.is_file() or path.is_symlink():
-            raise LookupError("no saved workspace")
+            raise ValueError("no saved workspace")
         path.unlink()

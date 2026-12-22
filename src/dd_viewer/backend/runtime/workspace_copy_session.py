@@ -22,7 +22,8 @@ from dd_viewer.backend.workspace.serializer import TEXT, MAX_BYTES, copyable
 from dd_viewer.shared.contracts.workspace_project import ProjectIntent,ProjectOperation,ProjectTarget
 from dd_viewer.backend.runtime.workspace_project_session import ProjectEditor
 from dd_viewer.backend.runtime.skin_plan_session import SkinPlanDraftSession
-from dd_viewer.shared.contracts.workspace_store import StoreIntent, StoreOperation as StoreOp, SavedProjectRow
+from dd_viewer.shared.contracts.workspace_store import StoreIntent, StoreOperation as StoreOp, SavedProjectRow, ExportReceipt
+from dd_viewer.backend.settings.workspace_export import export_project
 from dd_viewer.backend.settings.workspace_save_storage import SessionWorkspaceSaveStorage, SavedProject, now as saved_now
 
 MAX_ROWS = 250
@@ -31,9 +32,10 @@ MAX_DRAFT_BYTES = 64*1024*1024
 PLAN_TTL = 120
 
 class WorkspaceCopySession:
-    def __init__(self, index, store, read, *, editor_factory=None, serializer=None, clock=monotonic, saves=None):
+    def __init__(self, index, store, read, *, editor_factory=None, serializer=None, clock=monotonic, saves=None, export_root=None, export_forbidden=lambda:()):
         self._index, self._store, self._read, self._clock = index, store, read, clock
         self._saves = saves if saves is not None else SessionWorkspaceSaveStorage()
+        self._export_root, self._export_forbidden = export_root, export_forbidden
         self._owner = get_ident()
         self._drafts = {}
         self._editors = {}
@@ -318,9 +320,18 @@ class WorkspaceCopySession:
                 raise ValueError("only copies with exact origins can be saved")
             self._saves.save(SavedProject(draft.workspace_id,draft.generation,saved_now(),draft.files))
             return replace(self._view(),outcome="SAVED")
+        if op is StoreOp.EXPORT:
+            project=self._saves.get(intent.workspace_id)
+            if project is None:
+                raise ValueError("save the copy before exporting")
+            if self._export_root is None or self._serializer is None:
+                raise PermissionError("no app data folder for export")
+            out=export_project(self._export_root,project,inspect=self._serializer.inspect,forbidden=self._export_forbidden())
+            receipt=ExportReceipt(project.workspace_id,out.folder,out.files,out.blocked,out.string_tables)
+            return replace(self._view(),outcome="EXPORTED" if out.folder else "EXPORT_BLOCKED",export=receipt)
         if op is StoreOp.DELETE:
             if intent.workspace_id in self._drafts and self._saves.get(intent.workspace_id) is None:
-                raise LookupError("no saved workspace")
+                raise ValueError("no saved workspace")
             self._saves.delete(intent.workspace_id)
             return replace(self._view(),outcome="DELETED")
         # RESTORE: publish the saved bytes as a new volatile draft with the same identity.
@@ -332,7 +343,7 @@ class WorkspaceCopySession:
             raise ValueError("volatile draft count limit")
         project=self._saves.get(intent.workspace_id)
         if project is None:
-            raise LookupError("no saved workspace")
+            raise ValueError("no saved workspace")
         used=sum(len(f.content) for d in self._drafts.values() for f in d.files)
         if used+sum(len(f.content) for f in project.files)>MAX_DRAFT_BYTES:
             raise ValueError("volatile copy storage budget")

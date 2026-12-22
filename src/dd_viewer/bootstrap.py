@@ -53,7 +53,16 @@ def create_read_session(*, protected_roots=(), registration_storage=None, app_ro
     return LocalReadSession(source,registry,index,SearchService(index),store.close,protected_roots=protected_roots,
         viewer=ViewerService(index,RelationService(store),localization,ResourceService()),workspace=workspace,localization=localization,catalog=CatalogService(store),translation=TranslationService(store),
         workspace_copy=WorkspaceCopySession(store,memory,read_scope,editor_factory=factory,
-            serializer=LexicalSerializer(classify=classify,parse=parse_bytes),saves=_workspace_saves(app_root)))
+            serializer=LexicalSerializer(classify=classify,parse=parse_bytes),saves=_workspace_saves(app_root),export_root=app_root,
+            export_forbidden=lambda:(*_export_guard(protected_roots,app_root),*(s.root for s in source.list_scopes()))))
+
+
+def _export_guard(protected_roots,app_root):
+    """Program folders stay off-limits for export, except the app data folder that holds exports."""
+    if app_root is None:
+        return tuple(protected_roots)
+    home=Path(app_root).resolve()
+    return tuple(p for p in protected_roots if not (home==Path(p).resolve() or home.is_relative_to(Path(p).resolve())))
 
 
 def _workspace_saves(app_root):
@@ -149,7 +158,7 @@ def main(argv=None,*,app_root=None):
         protected.append(Path(local)/"DDViewer")
     diagnostics=create_diagnostics()
     navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','resume','hero.list','hero.viewer','hero.build','hero.codex','hero.skin','hero.settings',
-        'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','curio.list','tools.translation','tools.mod_builder'))
+        'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','curio.list','tools.translation','tools.document_export','tools.mod_builder'))
     ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
     if app_root is not None:
         from dd_viewer.backend.settings.app_preferences import AppPreferencesStorage
