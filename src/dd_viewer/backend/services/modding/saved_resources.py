@@ -13,9 +13,11 @@ from pathlib import Path
 import re
 from uuid import UUID, uuid4
 from xml.sax.saxutils import unescape
+from dd_viewer.backend.localization.loc2 import Loc2Error, compile_string_table
 from dd_viewer.backend.resources.metadata import atlas_pages, png_size, spine_header_version
 from dd_viewer.backend.settings.workspace_export import file_problem
 from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
+from dd_viewer.backend.workspace.serializer import is_string_table
 from dd_viewer.shared.models.hero_images import HeroImage, MAX_DIMENSION, MAX_IMAGE_BYTES, MAX_PIXELS
 from dd_viewer.shared.models.resource_browser import group_of
 from dd_viewer.shared.models.saved_resources import (MAX_COPY_BYTES, MAX_FILE_BYTES, ChangeCheck, SavedCopyView,
@@ -131,6 +133,20 @@ class SavedResourceService:
                 continue
         return tuple(out)
 
+    @staticmethod
+    def _old_loc2(project, path, content):
+        """Compiled files already in the copy under the names Export Mod would build from this table.
+
+        Export keeps those files and does not build new ones, so the new texts would not reach the game.
+        """
+        if not is_string_table(path):
+            return ()
+        try:
+            built = {name.casefold() for name, _ in compile_string_table(path, content)}
+        except Loc2Error:
+            return ()                      # Export lists the reason in its manifest
+        return tuple(f.path for f in project.files if f.path.casefold() in built)
+
     def file(self, copy_id, path):
         project = self._load(copy_id)
         f = self._file(project, path)
@@ -188,7 +204,9 @@ class SavedResourceService:
             self._files(project, "ADD", path, b"")          # refuses a path the copy cannot hold
             content = self._checked_content(project, path, source)
             self._files(project, "ADD", path, content)
-            return ChangeCheck("ADD", project.workspace_id, token, path, None, _row(path, content), content=content)
+            old_loc2 = self._old_loc2(project, path, content)
+            return ChangeCheck("ADD", project.workspace_id, token, path, None, _row(path, content),
+                ("OLD_LOC2",) if old_loc2 else (), content=content, old_loc2=old_loc2)
         old = self._file(project, path)
         before, used_by = _row(old.path, old.content), self._used_by(project, old.path)
         warnings = ["ATLAS_USES"] if used_by else []
@@ -204,8 +222,11 @@ class SavedResourceService:
         after = _row(old.path, content)
         # An atlas gives positions in pixels, so it only matters there when the size changes.
         warnings = (["SIZE_DIFFERS"] + warnings) if after.dimensions != before.dimensions else []
+        old_loc2 = self._old_loc2(project, old.path, content)
+        warnings += ["OLD_LOC2"] if old_loc2 else []
         self._files(project, "REPLACE", old.path, content)
-        return ChangeCheck("REPLACE", project.workspace_id, token, old.path, before, after, tuple(warnings), used_by, content)
+        return ChangeCheck("REPLACE", project.workspace_id, token, old.path, before, after, tuple(warnings), used_by,
+            content, old_loc2)
 
     @staticmethod
     def _files(project, action, path, content):

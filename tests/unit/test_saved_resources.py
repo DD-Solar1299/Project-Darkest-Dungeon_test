@@ -105,3 +105,19 @@ def test_last_file_and_opaque_types(tmp_path):
     refused(lambda: service.check("REMOVE", only.workspace_id, token, "audio/x.bank"), "last_file")
     done = service.apply(service.check("REPLACE", only.workspace_id, token, "audio/x.bank", write(tmp_path, "y.bank", b"b")))
     assert done.files[0].size_bytes == 1
+
+
+def test_string_table_warns_about_an_older_loc2(tmp_path):
+    saves, service, _ = make(tmp_path)
+    table = lambda text: (f'<root><language id="english"><entry id="a"><![CDATA[{text}]]></entry></language></root>').encode()
+    name = "localization/my.string_table.xml"
+    copy = uuid4()
+    saves.save(SavedProject(copy, 0, now(), validated_files([WorkspaceFile(uuid4(), name, table("old")),
+        WorkspaceFile(uuid4(), "localization/MY_english.loc2", b"compiled"),
+        WorkspaceFile(uuid4(), "localization/other_english.loc2", b"compiled")])))
+    source = write(tmp_path, "my.string_table.xml", table("new"))
+    change = service.check("REPLACE", copy, service.open(copy).token, name, source)
+    assert change.warnings == ("OLD_LOC2",) and change.old_loc2 == ("localization/MY_english.loc2",)
+    assert service.check("ADD", copy, change.token, "localization/x.string_table.xml", source).warnings == ()
+    view = service.apply(service.check("REMOVE", copy, change.token, "localization/MY_english.loc2"))
+    assert service.check("REPLACE", copy, view.token, name, source).warnings == ()

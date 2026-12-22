@@ -8,7 +8,7 @@ MAX_FILE_BYTES = 32 * 1024 * 1024
 MAX_COPY_BYTES = 64 * 1024 * 1024
 ACTIONS = ("REPLACE", "ADD", "REMOVE")
 # Shown to the user before the change; none of them blocks it.
-WARNINGS = ("SIZE_DIFFERS", "ATLAS_USES")
+WARNINGS = ("SIZE_DIFFERS", "ATLAS_USES", "OLD_LOC2")
 REFUSALS = ("no_app_data", "copy_missing", "changed", "file_missing", "file_exists", "bad_path", "other_type",
     "unreadable", "too_large", "last_file", "same_content", "nothing_to_undo", "not_saved")
 
@@ -50,3 +50,4 @@ class ChangeCheck:
     warnings: tuple[str, ...] = ()
     used_by: tuple[str, ...] = ()
     content: bytes | None = field(default=None, repr=False)
+    old_loc2: tuple[str, ...] = ()  # .loc2 files of the copy that Export would keep instead of this table

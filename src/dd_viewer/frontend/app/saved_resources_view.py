@@ -340,7 +340,8 @@ class SavedResourcesView(QWidget):
         if change.action=="REPLACE":
             lines.append(f"{row_size(change.before)} → {row_size(change.after)}")
         for warning in change.warnings:
-            lines.append(self.say("warning."+warning.lower(),names=", ".join(change.used_by)))
+            lines.append(self.say("warning."+warning.lower(),names=", ".join(
+                change.old_loc2 if warning=="OLD_LOC2" else change.used_by)))
         lines.append(self.say("confirm.scope"))
         if confirm(self,self.say(change.action.lower()),"\n\n".join(lines)):
             self.run(lambda:self.service.apply(change),
