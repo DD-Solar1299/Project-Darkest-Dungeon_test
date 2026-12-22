@@ -33,6 +33,7 @@ from dd_viewer.shared.models.mod_builder import (
     FEATURE_GROUPS,
     MODES,
     NUMERIC,
+    RESOURCE_ROUTE,
     ROUTE,
     feature_group,
     feature_name,
@@ -65,6 +66,7 @@ class ModBuilderPanel(QWidget):
         self.choices = {}    # conflict id -> choice
         self.plan = None     # last preview, None when an input changed since
         self.saved_id = None
+        self.saved = None    # copy_state right after saving, to show later edits
         self.job = None      # what to do with the running command's result
         self.message = None  # (key, values) so that a language change can redraw it
         self.pool = QThreadPool(self)
@@ -190,6 +192,8 @@ class ModBuilderPanel(QWidget):
         self.save_button = self._button("modBuilderSave", self.save, role="primary")
         self.export_button = self._button("modBuilderExport", self.open_export)
         row.addWidget(self.save_button)
+        self.resource_button = self._button("modBuilderResources", self.open_resources)
+        row.addWidget(self.resource_button)
         row.addWidget(self.export_button)
         row.addStretch(1)
         root.addLayout(row)
@@ -197,6 +201,9 @@ class ModBuilderPanel(QWidget):
         self.status.setObjectName("modBuilderStatus")
         self.status.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         root.addWidget(self.status)
+        self.edits = plain_label()
+        self.edits.setObjectName("modBuilderEdits")
+        root.addWidget(self.edits)
         root.addStretch(1)
         self.translate()
         self.hide()
@@ -220,12 +227,12 @@ class ModBuilderPanel(QWidget):
         return table
 
     # ------------------------------------------------------------ text
-    def ui(self, key, **values):
+    def words(self, key, **values):
         text = self.shell.ui("alpha.modbuild." + key)
         return text.format(**values) if values else text
 
     def translate(self):
-        u = self.ui
+        u = self.words
         for widget, key in ((self.intro, "intro"), (self.step1, "step1"), (self.step2, "step2"), (self.step3, "step3"),
                             (self.step4, "step4"), (self.step5, "step5"), (self.title_label, "title"), (self.mode_label, "mode"),
                             (self.game_label, "game"), (self.numeric_label, "numeric"), (self.files_label, "files")):
@@ -233,7 +240,8 @@ class ModBuilderPanel(QWidget):
         for button, key in ((self.add_button, "add"), (self.folder_button, "add_folder"), (self.reload_button, "reload"),
                             (self.up_button, "up"), (self.down_button, "down"), (self.remove_button, "remove"),
                             (self.game_button, "browse"), (self.preview_button, "preview"), (self.save_button, "save"),
-                            (self.export_button, "open_export"), (self.keep_base, "keep_base")):
+                            (self.export_button, "open_export"), (self.resource_button, "open_resources"),
+                            (self.keep_base, "keep_base")):
             button.setText(u(key))
             button.setAccessibleName(button.text())
         self.title.setPlaceholderText(u("title_hint"))
@@ -248,6 +256,7 @@ class ModBuilderPanel(QWidget):
         self.render_mods()
         self.render_plan()
         self.render_message()
+        self.render_edits()
 
     def say(self, key=None, **values):
         self.message = (key, values) if key else None
@@ -258,15 +267,15 @@ class ModBuilderPanel(QWidget):
             self.status.clear()
             return
         key, values = self.message
-        self.status.setText(self.ui(key, reason=self.refusal(*values["refused"])) if "refused" in values else self.ui(key, **values))
+        self.status.setText(self.words(key, reason=self.refusal(*values["refused"])) if "refused" in values else self.words(key, **values))
 
     def refusal(self, code, detail=""):
-        text = self.ui("refused_" + code) if code in REFUSALS else code
+        text = self.words("refused_" + code) if code in REFUSALS else code
         return f"{text} ({detail})" if detail else text
 
     def feature_text(self, key):
         group, name = feature_group(key), feature_name(key)
-        text = self.ui("feature_" + group) if group in FEATURE_GROUPS else group
+        text = self.words("feature_" + group) if group in FEATURE_GROUPS else group
         return f"{text}: {name}" if name else text
 
     # ------------------------------------------------------------ routing
@@ -274,6 +283,7 @@ class ModBuilderPanel(QWidget):
         self.setVisible(route == ROUTE)
         if route == ROUTE:
             self.load_sources()
+            self.render_edits()  # back from the Resource Manager
         self.update_buttons()
 
     # ------------------------------------------------------------ inputs
@@ -287,16 +297,16 @@ class ModBuilderPanel(QWidget):
         self.source.blockSignals(True)
         self.source.clear()
         for row in self.service.saved_copies():
-            self.source.addItem(self.ui("source_saved", title=row["title"], saved_at=row["saved_at"][:16].replace("T", " ")),
+            self.source.addItem(self.words("source_saved", title=row["title"], saved_at=row["saved_at"][:16].replace("T", " ")),
                                 {"kind": "saved", "id": row["id"]})
         for row in self.registered():
             if row.ref.source_type is SourceType.BASE_GAME:
                 if not self.game.text().strip():
                     self.game.setText(row.path)
             else:
-                self.source.addItem(self.ui("source_registered", title=Path(row.path).name), {"kind": "folder", "path": row.path})
+                self.source.addItem(self.words("source_registered", title=Path(row.path).name), {"kind": "folder", "path": row.path})
         if self.source.count() == 0:
-            self.source.addItem(self.ui("source_none"), None)
+            self.source.addItem(self.words("source_none"), None)
         self.source.setCurrentIndex(max(0, next((i for i in range(self.source.count())
                                                  if self.source.itemData(i) == current), 0)))
         self.source.blockSignals(False)
@@ -308,7 +318,7 @@ class ModBuilderPanel(QWidget):
             self.add(source)
 
     def add_folder(self):
-        path = QFileDialog.getExistingDirectory(self, self.ui("add_folder"))
+        path = QFileDialog.getExistingDirectory(self, self.words("add_folder"))
         if path:
             self.add({"kind": "folder", "path": path})
 
@@ -353,7 +363,7 @@ class ModBuilderPanel(QWidget):
         off = self.excluded()
         self.list.clear()
         for i, mod in enumerate(self.mods, 1):
-            item = QListWidgetItem(self.ui("mod_row", index=i, name=mod["source"]["name"], count=mod["info"]["files"]))
+            item = QListWidgetItem(self.words("mod_row", index=i, name=mod["source"]["name"], count=mod["info"]["files"]))
             item.setToolTip(mod["source"].get("path", ""))
             self.list.addItem(item)
         self.list.setCurrentRow(select)
@@ -368,7 +378,7 @@ class ModBuilderPanel(QWidget):
             self.features.addTopLevelItem(parent)
             rows = sorted(mod["info"]["features"], key=lambda f: (order.get(feature_group(f["key"]), 99), f["key"]))
             for f in rows:
-                child = QTreeWidgetItem([self.ui("feature_row", name=self.feature_text(f["key"]), count=f["files"])])
+                child = QTreeWidgetItem([self.words("feature_row", name=self.feature_text(f["key"]), count=f["files"])])
                 child.setData(0, KEY, f["key"])
                 child.setFlags(child.flags() | Qt.ItemFlag.ItemIsUserCheckable)
                 child.setCheckState(0, Qt.CheckState.Unchecked if f["key"] in off.get(name, ()) else Qt.CheckState.Checked)
@@ -401,6 +411,7 @@ class ModBuilderPanel(QWidget):
             self.plan = {**self.plan, "stale": True}
         self.saved_id = None
         self.render_summary()
+        self.render_edits()
         self.update_buttons()
 
     # ------------------------------------------------------------ commands
@@ -455,8 +466,32 @@ class ModBuilderPanel(QWidget):
             self.say("not_done", refused=(answer["refused"], answer["detail"]))
             return
         self.saved_id = answer["workspace_id"]
+        self.saved = self.service.copy_state(self.saved_id)
         self.say("saved", title=answer["title"], count=answer["files"])
         self.load_sources()
+        self.render_edits()
+
+    def open_resources(self):
+        """Last edit of the combined mod's resources; that screen saves into the same copy."""
+        result = self.shell.open_address(f"dd1://{RESOURCE_ROUTE}?copy={self.saved_id}")
+        if not result.supported:
+            self.say("resources_pending")
+
+    def render_edits(self):
+        """What was changed in the saved copy since it was made here."""
+        state = self.service.copy_state(self.saved_id, self.saved["digests"]) if self.saved_id and self.saved else None
+        if self.saved_id is None:
+            self.edits.clear()
+        elif state is None:
+            self.saved_id = None
+            self.edits.setText(self.words("copy_gone"))
+        elif state["changed"] or state["added"] or state["removed"]:
+            names = [*state["changed"], *state["added"], *state["removed"]]
+            self.edits.setText(self.words("copy_edited", changed=len(state["changed"]), added=len(state["added"]),
+                                       removed=len(state["removed"])) + "\n" + "\n".join(names[:10]) +
+                               ("\n" + self.words("more_lines", count=len(names) - 10) if len(names) > 10 else ""))
+        else:
+            self.edits.setText(self.words("copy_as_made"))
 
     def open_export(self):
         panel = getattr(self.shell, "export_panel", None)
@@ -472,7 +507,7 @@ class ModBuilderPanel(QWidget):
         rows = plan.get("files", ())
         self.files.setRowCount(min(len(rows), MAX_ROWS))
         for i, f in enumerate(rows[:MAX_ROWS]):
-            for col, text in enumerate((f["path"], self.feature_text(f["feature"]), self.ui("how_" + f["how"]), ", ".join(f["mods"]))):
+            for col, text in enumerate((f["path"], self.feature_text(f["feature"]), self.words("how_" + f["how"]), ", ".join(f["mods"]))):
                 item = QTableWidgetItem(text)
                 item.setToolTip(text)
                 self.files.setItem(i, col, item)
@@ -483,36 +518,36 @@ class ModBuilderPanel(QWidget):
     def render_summary(self):
         p = self.plan
         if p is None:
-            self.summary.setText(self.ui("no_preview"))
+            self.summary.setText(self.words("no_preview"))
             return
-        lines = [self.ui("summary", files=len(p["files"]), conflicts=len(p["conflicts"]), restored=len(p["restored"]),
+        lines = [self.words("summary", files=len(p["files"]), conflicts=len(p["conflicts"]), restored=len(p["restored"]),
                          aligned=len(p["aligned"]), size=f"{p['size'] / 1048576:.1f}")]
         if p.get("stale"):
-            lines.append(self.ui("stale"))
+            lines.append(self.words("stale"))
         elif not p["files"]:
-            lines.append(self.ui("nothing_patch" if p["mode"] == "patch" else "nothing_whole"))
+            lines.append(self.words("nothing_patch" if p["mode"] == "patch" else "nothing_whole"))
         if not p["original_used"]:
-            lines.append(self.ui("no_original"))
+            lines.append(self.words("no_original"))
         if p["blocked"]:
-            lines.append(self.ui("blocked", count=len(p["blocked"])))
+            lines.append(self.words("blocked", count=len(p["blocked"])))
         if p["too_large"]:
             lines.append(self.refusal("too_large"))
         if len(p["conflicts"]) > MAX_ROWS:
-            lines.append(self.ui("more_conflicts", shown=MAX_ROWS))
+            lines.append(self.words("more_conflicts", shown=MAX_ROWS))
         self.summary.setText("\n".join(lines))
 
     def note_lines(self, plan):
-        lines = [self.ui("line_blocked", file=b["file"], reason=b["reason"]) for b in plan.get("blocked", ())]
+        lines = [self.words("line_blocked", file=b["file"], reason=b["reason"]) for b in plan.get("blocked", ())]
         for n in plan.get("notes", ()):
-            text = self.ui("note_" + n["code"]) if n["code"] in NOTES else n["code"]
+            text = self.words("note_" + n["code"]) if n["code"] in NOTES else n["code"]
             who = n.get("mod") or ", ".join(n.get("mods", ()))
             lines.append(f"{n['file']}: {text}" + (f" ({who})" if who else "") +
                          (f": {short(' '.join(n['line'].split()), 160)}" if "line" in n else ""))
-        lines += [self.ui("line_restored", file=r["file"], place=r["place"], mods=", ".join(r["mods"])) for r in plan.get("restored", ())]
-        lines += [self.ui("line_aligned", file=a["file"], id=a["id"], mod=a["mod"]) for a in plan.get("aligned", ())]
-        lines += [self.ui("line_joined", file=j["file"], place=j["place"], result=j["result"]) for j in plan.get("joined", ())]
+        lines += [self.words("line_restored", file=r["file"], place=r["place"], mods=", ".join(r["mods"])) for r in plan.get("restored", ())]
+        lines += [self.words("line_aligned", file=a["file"], id=a["id"], mod=a["mod"]) for a in plan.get("aligned", ())]
+        lines += [self.words("line_joined", file=j["file"], place=j["place"], result=j["result"]) for j in plan.get("joined", ())]
         if len(lines) > MAX_LINES:
-            lines = [*lines[:MAX_LINES], self.ui("more_lines", count=len(lines) - MAX_LINES)]
+            lines = [*lines[:MAX_LINES], self.words("more_lines", count=len(lines) - MAX_LINES)]
         return lines
 
     def render_conflicts(self, conflicts):
@@ -520,8 +555,8 @@ class ModBuilderPanel(QWidget):
         self.conflicts.clearContents()
         self.conflicts.setRowCount(len(conflicts))
         for row, c in enumerate(conflicts):
-            place = c["place"] or self.ui("place_" + c["kind"])
-            original = short(c["original"]) if c["kind"] == "value" and c["has_original"] else self.ui("yes" if c["has_original"] else "none")
+            place = c["place"] or self.words("place_" + c["kind"])
+            original = short(c["original"]) if c["kind"] == "value" and c["has_original"] else self.words("yes" if c["has_original"] else "none")
             for col, text in enumerate((c["file"], place, original)):
                 item = QTableWidgetItem(text)
                 item.setToolTip(text)
@@ -537,18 +572,18 @@ class ModBuilderPanel(QWidget):
         combo.setAccessibleName(f"{c['file']} {c['place']}")
         value = c["kind"] == "value"
         for o in c["options"]:
-            text = f"{o['mod']}: " + (self.ui("deleted") if o["removed"] else short(o["value"])) if value else o["mod"]
+            text = f"{o['mod']}: " + (self.words("deleted") if o["removed"] else short(o["value"])) if value else o["mod"]
             combo.addItem(text, {"mod": o["mod"]})
         for key, number in c["numbers"].items():
-            combo.addItem(f"{self.ui('numeric_' + key)}: {number}", {"number": key})
+            combo.addItem(f"{self.words('numeric_' + key)}: {number}", {"number": key})
         if c["has_original"]:
-            combo.addItem(self.ui("use_original"), {"original": True})
+            combo.addItem(self.words("use_original"), {"original": True})
         current = {"mod": {"mod": c["picked"]}, "number": {"number": c["picked"]}, "original": {"original": True},
                    "value": {"value": c["result"]}}[c["picked_by"]]
         if value:
             if c["picked_by"] == "value":
-                combo.addItem(self.ui("own_value", value=short(c["result"])), current)
-            combo.addItem(self.ui("type_value"), CUSTOM)
+                combo.addItem(self.words("own_value", value=short(c["result"])), current)
+            combo.addItem(self.words("type_value"), CUSTOM)
         index = next((i for i in range(combo.count()) if combo.itemData(i) == current), 0)
         combo.setCurrentIndex(index)
         combo.activated.connect(lambda i, c=c, combo=combo, before=index: self.choose(c, combo, i, before))
@@ -558,7 +593,7 @@ class ModBuilderPanel(QWidget):
         choice = combo.itemData(index)
         if choice == CUSTOM:
             current = c["result"] if isinstance(c["result"], str) else json.dumps(c["result"], ensure_ascii=False)
-            text, ok = QInputDialog.getText(self, self.ui("type_value"), f"{c['file']}\n{c['place']}", text=current or "")
+            text, ok = QInputDialog.getText(self, self.words("type_value"), f"{c['file']}\n{c['place']}", text=current or "")
             value = self.typed(c, text) if ok else None
             if value is None:
                 combo.setCurrentIndex(before)
@@ -566,7 +601,7 @@ class ModBuilderPanel(QWidget):
                     self.say("bad_value")
                 return
             choice = {"value": value}
-            combo.setItemText(index, self.ui("own_value", value=short(value)))
+            combo.setItemText(index, self.words("own_value", value=short(value)))
         self.choices[c["id"]] = choice
         self.invalidate()
 
@@ -598,6 +633,7 @@ class ModBuilderPanel(QWidget):
         p = self.plan
         self.save_button.setEnabled(idle and p is not None and not p.get("stale") and bool(p["files"]) and not p["blocked"]
                                     and not p["too_large"] and self.saved_id is None)
+        self.resource_button.setEnabled(idle and self.saved_id is not None)
         self.export_button.setEnabled(idle and self.saved_id is not None)
 
 

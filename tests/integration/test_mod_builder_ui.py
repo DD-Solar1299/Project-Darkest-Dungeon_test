@@ -202,3 +202,29 @@ def test_menu_opens_the_screen_and_export_lists_the_result(made, tmp_path, monke
     finally:
         w.close()
         bridge.close() if hasattr(bridge, "close") else None
+
+
+def test_resource_step_goes_out_and_shows_what_was_edited(made):
+    from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
+    from dd_viewer.shared.models.workspace import WorkspaceFile
+    p = made.p
+    add_all(p)
+    p.mode.setCurrentIndex(p.mode.findData("whole"))
+    click(p, p.preview_button)
+    assert not p.resource_button.isEnabled()
+    click(p, p.save_button)
+    assert "합친 그대로" in p.edits.text()
+    click(p, p.resource_button)
+    assert made.shell.opened == [f"dd1://tools.resource_manager?copy={p.saved_id}"]
+    p.show_route("tools.resource_manager")
+    [project] = made.saves.list()  # the other screen replaces a picture in the same copy
+    files = [WorkspaceFile(f.file_id, f.path, PNG + b"new" if f.path.endswith("i.png") else f.content) for f in project.files]
+    made.saves.save(SavedProject(project.workspace_id, project.generation + 1, now(), files))
+    p.show_route("tools.mod_builder")
+    assert "바꿈 1개" in p.edits.text() and "heroes/kn/i.png" in p.edits.text() and p.export_button.isEnabled()
+    made.shell.open_address = lambda address: SimpleNamespace(supported=False)
+    click(p, p.resource_button)
+    assert "아직" in p.status.text()
+    made.saves.delete(project.workspace_id)
+    p.show_route("tools.mod_builder")
+    assert "없습니다" in p.edits.text() and not p.export_button.isEnabled()

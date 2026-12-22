@@ -505,6 +505,22 @@ class ModBuilderService:
                          "files": len(p.files)})
         return rows
 
+    def copy_state(self, copy_id, digests=None):
+        """The saved result as it is now, and what changed since ``digests`` ({path: sha256}).
+
+        Another screen (Resource Manager) may have edited the copy in between."""
+        try:
+            project = self.saves.get(UUID(copy_id)) if self.saves is not None else None
+        except ValueError:
+            project = None
+        if project is None:
+            return None
+        now_there = {f.path: f.fingerprint.digest for f in project.files}
+        before = digests if digests is not None else now_there
+        return {"id": copy_id, "files": len(now_there), "digests": now_there,
+                "changed": sorted(p for p, d in now_there.items() if p in before and before[p] != d),
+                "added": sorted(now_there.keys() - before.keys()), "removed": sorted(before.keys() - now_there.keys())}
+
     def _open(self, source):
         name = source.get("name") or None
         if source.get("kind") == "folder":
@@ -572,6 +588,7 @@ def _command(name):
 COMMANDS = {
     "mod.builder.saved_copies": {"handler": _command("saved_copies"), "access": "read"},
     "mod.builder.inspect": {"handler": _command("inspect"), "access": "read"},
+    "mod.builder.copy_state": {"handler": _command("copy_state"), "access": "read"},
     "mod.builder.plan": {"handler": _command("plan"), "access": "read"},
     "mod.builder.save": {"handler": _command("save"), "access": "approved_write"},
 }

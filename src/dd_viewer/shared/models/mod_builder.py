@@ -6,6 +6,7 @@ lets the user pick which features go in, and hands the result to Data Files > Ex
 
 ROUTE = "tools.mod_builder"
 EXPORT_ROUTE = "data.export"
+RESOURCE_ROUTE = "tools.resource_manager"  # last look at pictures, sounds and so on before Export
 
 # patch: only the files that overlap, placed above the original mods.
 # whole: one self-contained mod that replaces the original mods.

@@ -12,7 +12,9 @@
 | `frontend/app/mod_builder_panel.py` | 화면. 명령만 부른다 |
 | `modules/mod_builder.py`, `modules/mod_builder.json` | 메뉴 등록과 화면 문구(한국어·영어) |
 
-명령: `mod.builder.saved_copies` / `inspect` / `plan`(읽기), `save`(승인 쓰기, 앱 데이터의 작업공간 저장본). 원래 모드·게임 폴더에는 쓰지 않는다.
+명령: `mod.builder.saved_copies` / `inspect` / `copy_state` / `plan`(읽기), `save`(승인 쓰기, 앱 데이터의 작업공간 저장본). 원래 모드·게임 폴더에는 쓰지 않는다.
+
+흐름: 합치기 → 저장 → 자원 관리자(`dd1://tools.resource_manager?copy=<저장본 id>`)에서 마지막 자원 편집 → 돌아와서 바뀐 파일 확인 → 모드 내보내기. 자원 보기·교체는 자원 관리자가 맡고 같은 저장본 id에 저장한다. 이 화면은 저장 당시와 지금의 SHA-256을 비교해 보여 준다.
 
 ## 결과 두 가지
 
