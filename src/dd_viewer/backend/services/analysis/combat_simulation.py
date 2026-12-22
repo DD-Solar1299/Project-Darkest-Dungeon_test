@@ -13,7 +13,7 @@ readings (recorded rules CF-01.. in system_table), and every step names the rule
 import random
 import re
 from dataclasses import dataclass, field
-from math import ceil, floor
+from math import ceil as _ceil, floor as _floor
 from dd_viewer.backend.services.analysis.relation_explorer import RelationExplorerService, _Cancelled, _failure, _place, graph_for
 from dd_viewer.backend.services.analysis.system_explorer import _buff_condition, _effect_conditions, _state, _Systems
 from dd_viewer.backend.services.analysis.system_table import EFFECT_SYSTEMS
@@ -66,6 +66,15 @@ def _ranks(text):
     return tuple(sorted(map(int, match[2]))), match[1]
 
 
+def floor(value):
+    """floor/ceil that ignore binary noise: 10 × 1.1 is 11, not 11.000000000000002."""
+    return _floor(value + 1e-9)
+
+
+def ceil(value):
+    return _ceil(value - 1e-9)
+
+
 def _clamp(value, low=0.0, high=1.0):
     return max(low, min(high, value))
 
@@ -91,6 +100,11 @@ class _Unit:
     skill_level: int = 0
     notes: list = field(default_factory=list)
     hp: float | None = None
+    prefer: object = None           # source whose definitions are used first (source comparison)
+
+    @property
+    def source(self):
+        return self.prefer or (self.key[0] if self.key else None)
 
     @property
     def down(self):
@@ -105,6 +119,11 @@ def _stack(base, adds, multiplies):
     for m in multiplies:
         chained *= 1 + m
     return min(summed, chained), max(summed, chained), summed
+
+
+def _mean(ends):
+    """Average roll between two ends, as (rounded down, rounded up); ends = ((low, high) of the least, of the most)."""
+    return (floor(ends[0][0]) + floor(ends[1][0])) / 2, (ceil(ends[0][1]) + ceil(ends[1][1])) / 2
 
 
 class _Index:
@@ -163,11 +182,18 @@ class _Index:
         return out
 
 
+def index_for(store, graph, cancelled):
+    """One index per graph, shared by the combat and balance screens and freed with the graph."""
+    held = getattr(graph, "combat_index", None)
+    if held is None:
+        held = graph.combat_index = _Index(store, graph, cancelled)
+    return held
+
+
 class CombatSimulationService:
     def __init__(self, store):
         self._store = store
         self._relations = RelationExplorerService(store)
-        self._cache = None
 
     def read(self, query, *, allowed_sources, scopes=(), cancelled=lambda: False):
         handler = {SCOPE_ROSTER: self._roster, SCOPE_ACTION: self._action}.get(getattr(query, "scope", None))
@@ -178,10 +204,7 @@ class CombatSimulationService:
             allowed = tuple(s for s in allowed if s in set(query.source_filter))
         try:
             graph = graph_for(self._store, allowed, cancelled)
-            index = self._cache
-            if index is None or index.graph is not graph:
-                index = self._cache = _Index(self._store, graph, cancelled)
-            result = handler(index, query, allowed)
+            result = handler(index_for(self._store, graph, cancelled), query, allowed)
         except _Cancelled:
             return Result(ResultStatus.CANCELLED)
         except LookupError as exc:
@@ -304,7 +327,7 @@ class CombatSimulationService:
         full = unit.base.get("max_hp")
         if full:
             state["hp"] = 100 if unit.hp is None else _clamp(unit.hp / full * 100, 0, 100)
-        graph, source = index.graph, unit.key[0] if unit.key else None
+        graph, source = index.graph, unit.source
         for kind, data_id in items:
             if kind == "buff":
                 buffs = ((data_id, source),)
@@ -314,7 +337,7 @@ class CombatSimulationService:
                 if snapshot is None:
                     unit.notes.append(UnitNote(NoteKind.MISSING, data_id))
                     continue
-                buffs = tuple((b, key[0]) for b in snapshot.parsed_data.get("buff_ids") or ())
+                buffs = tuple((b, unit.prefer or key[0]) for b in snapshot.parsed_data.get("buff_ids") or ())
             for buff_id, origin in buffs:
                 key = self._find(graph, "buff", buff_id, origin)
                 label = buff_id if kind == "buff" else f"{data_id}: {buff_id}"
@@ -460,7 +483,7 @@ class _Maths:
         self.service, self.index, self.user, self.fields, self.ally, self.steps = service, index, user, fields, ally, steps
         self.attack = _amount(" ".join(fields.get("atk", ()))) if "atk" in fields and not ally else None
         self.effects = []
-        source = user.key[0]
+        source = user.source
         for effect_id in fields.get("effect", ()):
             if effect_id.strip():
                 key = service._find(index.graph, "effect", effect_id, source)
@@ -480,7 +503,7 @@ class _Maths:
             crit = self._crit(target)
             ranges = self._damage(target)
             if ranges is not None:
-                (low, high, dice["damage"]) = ranges
+                (low, high, dice["damage"], dice["damage_mean"], dice["crit_mean"]) = ranges
                 damage = Estimate(floor(low), ceil(high), sum(dice["damage"]) / 2)
                 dice["crit_damage"] = tuple(round(v * CRIT_DAMAGE) for v in dice["damage"])
                 crit_damage = Estimate(floor(low * CRIT_DAMAGE), ceil(high * CRIT_DAMAGE), sum(dice["crit_damage"]) / 2)
@@ -490,6 +513,7 @@ class _Maths:
             bonus = (user.values["hp_heal_percent"], target.values["hp_heal_received_percent"])
             spans = [_stack(v, (), tuple(b for b in bonus if b)) for v in amounts]
             heal = Estimate(max(0, floor(spans[0][0])), max(0, ceil(spans[1][1])), max(0, (spans[0][2] + spans[1][2]) / 2))
+            dice["heal_mean"] = tuple(max(0, x) for x in _mean(((spans[0][0], spans[0][1]), (spans[1][0], spans[1][1]))))
             dice["heal"] = tuple(max(0, round(s[2])) for s in spans)
             self.step("heal", f"{amounts[0]:g}~{amounts[1]:g} × (1 {bonus[0]:+g}, {bonus[1]:+g})", "CF-05")
         if target.hp is not None and (damage or heal):
@@ -550,7 +574,9 @@ class _Maths:
             user.values["_damage_multiplies"]["damage_low"]) + len(extra) > 1 else None)
         self.step("damage_prot", f"× (1 - {_clamp(prot[2]):.0%}) × {taken:g} = {low:.2f}~{high:.2f}")
         self.step("rounding", f"{low:.2f}~{high:.2f}", "CF-05")
-        return low, high, tuple(max(0, round(s[2] * keep[2] * taken)) for s in spans)
+        ends = tuple(tuple(max(0.0, s[i] * keep[i] * taken) for i in (0, 1)) for s in spans)
+        return (low, high, tuple(max(0, round(s[2] * keep[2] * taken)) for s in spans), _mean(ends),
+            _mean(tuple(tuple(v * CRIT_DAMAGE for v in e) for e in ends)))
 
     @staticmethod
     def _recipient(definition):

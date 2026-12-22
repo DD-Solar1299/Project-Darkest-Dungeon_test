@@ -206,7 +206,10 @@ def _effect_conditions(definition, state):
         out.append(ConditionCheck("on_hit/on_miss", written, verdict, reason, "outcome"))
     for name, values in definition.fields:
         if ROLE_OF.get(name) is PartRole.CONDITION and name not in ("on_hit", "on_miss"):
-            out.append(ConditionCheck(name, f"{name} {' '.join(values)}", Verdict.UNKNOWN, Reason.UNSUPPORTED, None))
+            # "true" here only lets the effect reach a dead target or corpse as well; it never stops one.
+            widens = name in ("can_apply_on_death", "can_apply_on_corpse") and " ".join(values).casefold() == "true"
+            out.append(ConditionCheck(name, f"{name} {' '.join(values)}", *((Verdict.TRUE, Reason.COMPARED) if widens else
+                (Verdict.UNKNOWN, Reason.UNSUPPORTED)), None))
     return out
 
 
