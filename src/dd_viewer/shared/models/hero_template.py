@@ -147,9 +147,9 @@ CATALOG = (
         "접미사 추가형", "공용 캠핑 스킬(encourage·first_aid·pep_talk 등)을 새 영웅도 쓰게 하려면 같은 id를 hero_classes: [새 id]로 이 파일에 다시 적는다. 공식 DLC Fire's Edge(duelist)와 영웅 모드 51명이 쓰는 방식이다(엔진이 직업 목록을 합치는 것으로 추정). default.camping_skills.json 덮어쓰기는 하지 않는다."),
     HeroComponent(
         "loc", "현지화 (이름·스킬 설명)", Group.TEXT, C, True, 0.95,
-        "영웅 이름, 스킬·캠핑 스킬 이름과 설명, 무기·방어구 이름. string_table.xml을 쓰고 번역 기능으로 언어별 <id>_<언어>.loc2를 만든다.",
+        "영웅 이름, 스킬·캠핑 스킬 이름과 설명, 무기·방어구 이름. string_table.xml을 쓰고, 만들기 때 언어별 <id>_<언어>.loc2도 함께 만든다. 기준 영웅을 고르면 그 영웅의 문자열(모든 언어)을 id만 바꿔 복사한다.",
         ("localization/{h}.string_table.xml",), r"localization/.*\.(string_table\.xml|loc2)$",
-        "접미사 추가형", "게임이 읽는 것은 .loc2다. 번역 도구(요구사항 1)에서 언어별 .loc2로 빌드한다."),
+        "접미사 추가형", "게임이 읽는 것은 .loc2다. XML을 고친 뒤에는 .loc2를 다시 만들어야 한다(번역 도구·모드 내보내기)."),
     HeroComponent(
         "buffs", "버프 정의 (*.buffs.json)", Group.EXTRA, C, False, 0.99,
         "스킬·캠핑 스킬·장신구가 거는 버프. 새 id는 영웅 이름으로 시작하게 해 다른 모드와 겹치지 않게 한다.",
