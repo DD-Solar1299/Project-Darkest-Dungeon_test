@@ -26,6 +26,10 @@ MODULE = ScreenModule(
 - 새 대분류는 `groups`에, 위치는 `after=<기존 대분류 id>`(없으면 맨 끝). 아이콘 키: folder, star, shield, skull, box, map, home, book.
 - 메뉴 이름: `menu.<경로>` 공통 문구가 있으면 그것, 없으면 `ModuleRoute`/`ModuleGroup`의 ko/en.
 
+## 앱 정보
+
+`from dd_viewer.modules import app_context` → `app_context().app_root`(앱 데이터 폴더), `.protected_roots`(쓰면 안 되는 폴더), `.workspace_saves()`(모드 내보내기와 같은 작업공간 저장소). 패널·서비스 factory 안에서 부른다.
+
 ## 패널
 
 `translate()`, `show_route(route)`(자기 경로면 보이고 아니면 숨김), 주소 매개변수를 받으면 `open_params(route, params)`.

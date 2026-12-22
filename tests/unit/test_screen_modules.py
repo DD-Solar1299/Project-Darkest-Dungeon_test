@@ -117,3 +117,13 @@ def test_shipped_modules_are_valid():
         keys = set(registry.strings(language))
         assert keys.isdisjoint(_catalog(language)) and keys.isdisjoint(_delta(language))
     RouteRegistry(enabled_routes=tuple(r for m in registry.modules() for r in m.route_ids), extensions=registry.modules())
+
+
+def test_app_context_gives_saves(tmp_path):
+    from dd_viewer.modules import app_context, set_app_context, AppContext
+    before = app_context()
+    try:
+        set_app_context(AppContext(app_root=tmp_path, protected_roots=(tmp_path / "game",)))
+        assert app_context().app_root == tmp_path and app_context().workspace_saves() is not None
+    finally:
+        set_app_context(before)
