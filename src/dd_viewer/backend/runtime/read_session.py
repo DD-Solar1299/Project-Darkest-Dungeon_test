@@ -9,6 +9,7 @@ from dd_viewer.shared.contracts.read_session import ReadOperation,ReadCommand,So
 from dd_viewer.shared.contracts.result import Result,ResultStatus
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent
 from dd_viewer.shared.contracts.workspace_project import ProjectIntent
+from dd_viewer.shared.contracts.workspace_store import StoreIntent
 from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent
 from dd_viewer.shared.models.hero_skins import SkinScanResult
 from dd_viewer.shared.models.identity import SourceStatus,RevisionContext
@@ -83,7 +84,7 @@ class LocalReadSession:
                         return result.data if result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,SkinScanResult) else None
                     view=self._workspace_copy.execute_skin_plan(command.workspace,scan=scan,cancelled=cancelled)
                     return Result(ResultStatus.OK,view,verification=Verification.UNVERIFIED)
-                if isinstance(command.workspace,(CopyIntent,ProjectIntent)):
+                if isinstance(command.workspace,(CopyIntent,ProjectIntent,StoreIntent)):
                     if self._workspace_copy is None:
                         return problem(ErrorCode.UNSUPPORTED,'session.unsupported')
                     scopes=tuple(s for s in self._source.list_scopes()

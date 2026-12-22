@@ -6,6 +6,7 @@ from dd_viewer.shared.models.identity import SourceRef, SourceType, RecordRef, F
 from dd_viewer.shared.models.workspace import WorkspaceRef
 from dd_viewer.shared.models.file_ref import FileRef
 from dd_viewer.shared.contracts.workspace_project import ProjectTarget
+from dd_viewer.shared.contracts.workspace_store import SavedProjectRow,ExportReceipt
 
 class CopyOperation(str, Enum):
     LIST = "LIST"
@@ -119,3 +120,7 @@ class CopyProjectsView:
     scope_blocked: bool=False
     preview_target_id: UUID|None=None
     preview_target_generation: int|None=None
+    saved: tuple[SavedProjectRow,...]=()
+    saves_persistent: bool=False
+    save_load_errors: int=0
+    export: ExportReceipt|None=None

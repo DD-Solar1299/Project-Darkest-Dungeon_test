@@ -1,7 +1,8 @@
 """I08 bounded lexical serialization via trusted composition parser adapter.
 
 No re-emission of parsed trees, no inferred fields or type conversion. Only
-Darkest value tokens and JSON string values are edited. XML and unsupported
+Darkest value tokens, JSON string values and the CDATA text of localization
+entries (*.string_table.xml) are edited. XML and unsupported
 formats have exact-byte preservation only. No physical writes.
 """
 from dataclasses import replace
@@ -18,10 +19,32 @@ from dd_viewer.shared.models.validation import RuleVerification
 DARKEST=frozenset((FileKind.HERO_INFO,FileKind.HERO_ART,FileKind.EFFECT,FileKind.DARKEST,FileKind.MONSTER_INFO,FileKind.MONSTER_ART,FileKind.DUNGEON_MASH,FileKind.DUNGEON_PROPS))
 JSON_KINDS=frozenset((FileKind.BUFF,FileKind.UPGRADE,FileKind.TRINKET,FileKind.TRINKET_SET,FileKind.QUIRK_LIBRARY,FileKind.JSON,FileKind.DUNGEON,FileKind.TOWN_BUILDING))
 XML_KINDS=frozenset((FileKind.XML,FileKind.MOD_METADATA))
-TEXT=DARKEST|JSON_KINDS|XML_KINDS
+LOC_KINDS=frozenset((FileKind.LOCALIZATION,))
+TEXT=DARKEST|JSON_KINDS|XML_KINDS|LOC_KINDS
 MAX_BYTES=8*1024*1024
 MAX_EDITS=256
 _JSON_STRING=re.compile(rb'"(?:\\.|[^"\\])*"')
+# Localization string tables (observed: <root><language id=".."><entry id=".."><![CDATA[..]]></entry>).
+_LOC_LANGUAGE=re.compile(rb'<language\s+id="([^"]*)"\s*>(.*?)</language>',re.S)
+_LOC_ENTRY=re.compile(rb'<entry\s+id="([^"]*)"\s*>(.*?)</entry>',re.S)
+_CDATA_OPEN=b"<![CDATA["
+
+
+def is_string_table(path):
+    return path.casefold().endswith(".string_table.xml")
+
+
+def copyable(kind,path):
+    """Text files the Workspace can hold and inspect (binary .loc2/.loc stay out)."""
+    return kind in TEXT and (kind not in LOC_KINDS or is_string_table(path))
+
+
+def _loc_ref(workspace_id,file):
+    return FileRef(file.path,source=SourceType.WORKSPACE,exists=True,source_id=workspace_id,fingerprint=file.fingerprint)
+
+
+def _normalize_newlines(text):
+    return text.replace("\r\n","\n").replace("\r","\n")
 
 
 class LexicalSerializer:
@@ -72,8 +95,64 @@ class LexicalSerializer:
             structure.append((node.name,tuple(fields)))
         return values,tuple(structure)
 
+    def localization_entries(self,workspace_id,file):
+        """Lexical entry spans of a string table, checked against the strict reader.
+
+        Returns ((start, end, text, language, key, occurrence), ...) for CDATA entries with
+        text (start/end = byte span of the text inside CDATA), or None when the file is not a
+        string table the strict reader accepts in the same order with the same texts.
+        """
+        from dd_viewer.backend.localization.xml_entries import read_localization
+        from dd_viewer.shared.models.localization import LocalizationStatus
+        if not is_string_table(file.path):
+            return None
+        report=read_localization(_loc_ref(workspace_id,file),file.content)
+        if report.status is not LocalizationStatus.OK:
+            return None
+        lexical,counts,out=[],{},[]
+        for lang in _LOC_LANGUAGE.finditer(file.content):
+            language=lang.group(1).decode("utf-8").casefold()
+            base=lang.start(2)
+            for entry in _LOC_ENTRY.finditer(lang.group(2)):
+                key=entry.group(1).decode("utf-8")
+                occurrence=counts.get((language,key),0)
+                counts[(language,key)]=occurrence+1
+                body=entry.group(2)
+                start=base+entry.start(2)
+                if body.startswith(_CDATA_OPEN) and body.endswith(b"]]>") and body.count(b"]]>")==1:
+                    a,b=start+len(_CDATA_OPEN),start+len(body)-3
+                    text=file.content[a:b].decode("utf-8")
+                    lexical.append((language,key,occurrence,_normalize_newlines(text)))
+                    if b>a:
+                        out.append((a,b,text,language,key,occurrence))
+                else:
+                    lexical.append((language,key,occurrence,None))
+        strict=[(e.language,e.key,e.occurrence,_normalize_newlines(e.text)) for e in report.entries]
+        if len(strict)!=len(lexical) or any(l[:3]!=r[:3] or (l[3] is not None and l[3]!=r[3]) for l,r in zip(lexical,strict)):
+            return None
+        return tuple(out)
+
+    def localization_token(self,workspace_id,file,language,key,occurrence=0):
+        """Exact editable span of one entry, uncapped: (start, end, raw) or None."""
+        entries=self.localization_entries(workspace_id,file) or ()
+        for a,b,text,lang,k,occ in entries:
+            if (lang,k,occ)==(language.casefold(),key,occurrence):
+                return a,b,text
+        return None
+
+    def is_editable_token(self,workspace_id,file,start,end,raw):
+        """Uncapped exact check (the UI token list is bounded)."""
+        if self.kind(file.path) in LOC_KINDS:
+            return any((a,b,t)==(start,end,raw) for a,b,t,*_ in (self.localization_entries(workspace_id,file) or ()))
+        rows,_=self.editable_tokens(workspace_id,file)
+        return (start,end,raw) in rows
+
     def editable_tokens(self,workspace_id,file):
         """Exact lexical spans; bounded UI projection, not an edit authorization."""
+        if self.kind(file.path) in LOC_KINDS:
+            entries=self.localization_entries(workspace_id,file) or ()
+            rows=tuple((a,b,t) for a,b,t,*_ in entries if len(t)<=256)
+            return rows[:250],len(rows)>250 or len(rows)<len(entries)
         parsed=self.parse(workspace_id,file)
         if parsed.status is not ParseStatus.OK:
             return (),False
@@ -103,6 +182,8 @@ class LexicalSerializer:
             raise ValueError("stale file or invalid span")
         if len(file.content)-edit.end+edit.start+len(edit.replacement)>MAX_BYTES:
             raise ValueError("serialized size limit")
+        if self.kind(file.path) in LOC_KINDS:
+            return self._apply_localization(workspace_id,file,edit)
         parsed=self.parse(workspace_id,file)
         if parsed.status is not ParseStatus.OK:
             raise ValueError("input syntax not fully parsed")
@@ -156,12 +237,43 @@ class LexicalSerializer:
             raise ValueError("no-op token edit")
         return candidate
 
+    def _apply_localization(self,workspace_id,file,edit):
+        """Replace the CDATA text of exactly one entry; every other entry must stay the same."""
+        before=self.localization_entries(workspace_id,file)
+        if before is None:
+            raise ValueError("string table not verified by the strict reader")
+        matches=[e for e in before if e[:2]==(edit.start,edit.end)]
+        if len(matches)!=1:
+            raise ValueError("edit is not an exact localization entry text")
+        replacement=edit.replacement.decode("utf-8",errors="strict")
+        if "]]>" in replacement or "\x00" in replacement:
+            raise ValueError("text cannot end the CDATA section")
+        candidate=replace(file,content=file.content[:edit.start]+edit.replacement+file.content[edit.end:])
+        if candidate==file:
+            raise ValueError("no-op token edit")
+        after=self.localization_entries(workspace_id,candidate)
+        if after is None:
+            raise ValueError("result rejected by the strict reader")
+        target=matches[0][3:]
+        if [e[3:] for e in before]!=[e[3:] for e in after]:
+            raise ValueError("edit altered entry identity or order")
+        for x,y in zip(before,after):
+            if x[3:]==target:
+                if y[2]!=replacement:
+                    raise ValueError("replacement boundary changed")
+            elif x[2]!=y[2]:
+                raise ValueError("edit altered other entries")
+        return candidate
+
     def inspect(self,workspace_id,file,*,base=None,edits=(),original_bytes=None,baseline_available=True):
         """Recompute exact candidate from trusted baseline, never accept a success flag."""
         kind=self.kind(file.path)
         syntax=ParseStatus.ERROR
         try:
-            if kind in TEXT:
+            if kind in LOC_KINDS:
+                syntax=ParseStatus.OK if self.localization_entries(workspace_id,file) is not None else (
+                    ParseStatus.ERROR if is_string_table(file.path) else ParseStatus.UNSUPPORTED)
+            elif kind in TEXT:
                 syntax=self.parse(workspace_id,file).status
             else:
                 syntax=ParseStatus.UNSUPPORTED

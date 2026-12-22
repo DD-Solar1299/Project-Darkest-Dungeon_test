@@ -66,3 +66,42 @@ def test_project_edit_validation_and_copy_list(tmp_path):
         assert any(x.spec.rule_id.startswith("candidate.serialize.") and x.verification.value!="PASS" for x in report.results)
     finally:
         session.close()
+
+
+def test_translation_edit_in_workspace_copy_by_key(tmp_path):
+    """REQ-LOC-001: copy a string table, open one entry by key past the token-list bound, edit it."""
+    from tests.unit.test_workspace_localization import TABLE
+    root=tmp_path/"mod"
+    (root/"localization").mkdir(parents=True)
+    filler="".join(f'<entry id="k{i}"><![CDATA[text {i}]]></entry>' for i in range(300)).encode()
+    raw=TABLE.replace(b'<language id="koreana">',b'<language id="koreana">'+filler)
+    (root/"localization"/"t.string_table.xml").write_bytes(raw)
+    (root/"localization"/"koreana.loc2").write_bytes(b"\x00\x01binary")
+    session=create_read_session()
+    try:
+        run=lambda cmd:session.execute(cmd,lambda:False)
+        copy=lambda op,**kw:run(ReadCommand(R.WORKSPACE,workspace=CopyIntent(op,**kw)))
+        preview=run(ReadCommand(R.PREVIEW,path=str(root),source_type=SourceType.LOCAL_MOD))
+        ref=run(ReadCommand(R.REGISTER,token=preview.data.token,confirmed=True)).data.refresh_ref
+        assert run(ReadCommand(R.REFRESH,source_id=ref.source_id,source_revision=ref.source_revision,confirmed=True)).status is ResultStatus.OK
+        listing=copy(C.LIST).data
+        assert [r.path for r in listing.sources]==["localization/t.string_table.xml"]   # .loc2 is not copied
+        plan=copy(C.PREVIEW,selections=(listing.sources[0].selection_id,)).data
+        t=copy(C.APPLY,plan_id=plan.plan_id,confirmed=True).data.targets[0]
+        assert t.supported
+        edit=lambda op,g,**kw:run(ReadCommand(R.WORKSPACE,workspace=ProjectIntent(op,t.workspace_id,g,t.file_id,**kw)))
+        plain=edit(P.OPEN,t.generation).data
+        assert plain.truncated and all(x.raw!="안녕 %" for x in plain.tokens)
+        v=edit(P.OPEN,t.generation,locate=("koreana","hello",0)).data
+        token=v.tokens[0]
+        assert token.raw=="안녕 %"
+        p=edit(P.PREVIEW,t.generation,token=token,fingerprint=v.fingerprint,replacement="안녕 %s").data
+        assert p.proposed==("안녕 %","안녕 %s")
+        a=edit(P.APPLY,t.generation,preview_id=p.state.preview.preview_id,confirmed=True).data
+        again=edit(P.OPEN,a.state.generation,locate=("koreana","hello",0)).data
+        assert again.tokens[0].raw=="안녕 %s"
+        validation=edit(P.VALIDATE,a.state.generation).data.state.validation
+        assert any(x.spec.rule_id.startswith("candidate.serialize.") and x.verification.value=="PASS" for x in validation.results)
+        assert (root/"localization"/"t.string_table.xml").read_bytes()==raw      # source untouched
+    finally:
+        session.close()

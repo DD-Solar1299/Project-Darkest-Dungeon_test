@@ -26,10 +26,10 @@ from dd_viewer.shared.models.preferences import SettingsSnapshot
 from dd_viewer.backend.runtime.diagnostic_storage import SessionDiagnosticStorage
 from dd_viewer.backend.services.common.diagnostics import DiagnosticService
 
-READ_ROUTES=("settings","data","data.base","data.local","data.steam","data.custom","data.workspace")
+READ_ROUTES=("settings","data","data.base","data.local","data.steam","data.custom","data.workspace","data.export")
 
 
-def create_read_session(*, protected_roots=(), registration_storage=None):
+def create_read_session(*, protected_roots=(), registration_storage=None, app_root=None):
     """Called on the owning worker thread; all settings/index state is volatile."""
     registry=RegistrationRepository(registration_storage if registration_storage is not None else SessionRegistrationStorage())
     source=SourceService(registry,protected_roots=protected_roots)
@@ -53,7 +53,27 @@ def create_read_session(*, protected_roots=(), registration_storage=None):
     return LocalReadSession(source,registry,index,SearchService(index),store.close,protected_roots=protected_roots,
         viewer=ViewerService(index,RelationService(store),localization,ResourceService()),workspace=workspace,localization=localization,catalog=CatalogService(store),translation=TranslationService(store),
         workspace_copy=WorkspaceCopySession(store,memory,read_scope,editor_factory=factory,
-            serializer=LexicalSerializer(classify=classify,parse=parse_bytes)))
+            serializer=LexicalSerializer(classify=classify,parse=parse_bytes),saves=_workspace_saves(app_root),export_root=app_root,
+            export_forbidden=lambda:(*_export_guard(protected_roots,app_root),*(s.root for s in source.list_scopes()))))
+
+
+def _export_guard(protected_roots,app_root):
+    """Program folders stay off-limits for export, except the app data folder that holds exports."""
+    if app_root is None:
+        return tuple(protected_roots)
+    home=Path(app_root).resolve()
+    return tuple(p for p in protected_roots if not (home==Path(p).resolve() or home.is_relative_to(Path(p).resolve())))
+
+
+def _workspace_saves(app_root):
+    """Saved Workspace copies live in the app data folder; memory only without one."""
+    from dd_viewer.backend.settings.workspace_save_storage import FileWorkspaceSaveStorage,SessionWorkspaceSaveStorage
+    if app_root is None:
+        return SessionWorkspaceSaveStorage()
+    try:
+        return FileWorkspaceSaveStorage(app_root)
+    except OSError:
+        return SessionWorkspaceSaveStorage()
 
 
 def create_frozen_validator(workspace_store,index_store):
@@ -146,7 +166,7 @@ def main(argv=None,*,app_root=None):
         # The worker owns its registration connection; the store opens one connection per operation.
     else:
         storage=None
-    bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected),registration_storage=storage),diagnostics=diagnostics)
+    bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected),registration_storage=storage,app_root=app_root),diagnostics=diagnostics)
     favorites,settings=create_preferences(navigation,ui_language=ui_language,storage=storage)
     api_settings=create_api_settings(app_root)
     from dd_viewer.backend.services.modding.hero_template_io import HeroTemplateService

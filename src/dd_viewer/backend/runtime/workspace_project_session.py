@@ -36,11 +36,16 @@ class ProjectEditor:
             return None
         return self._read(scope,origin.file_ref,max_bytes=8*1024*1024)
 
-    def _view(self,file_id):
+    def _view(self,file_id,locate=None):
         d=self.service.draft_snapshot()
         f=self.service.draft_file(file_id)
         rows,truncated=self.service.editable_tokens(file_id)
         tokens=tuple(EditToken(*row) for row in rows)
+        if locate is not None:
+            # String-table entry asked by key: put its exact span first even past the list bound.
+            found=self.service.localization_token(file_id,*locate)
+            if found is not None:
+                tokens=(EditToken(*found),)+tuple(t for t in tokens if (t.start,t.end)!=found[:2])
         state=self.service.status()
         proposed=self._pending[3] if self._pending and self._pending[2]==file_id and state.preview==self._pending[0] else None
         target=ProjectTarget(d.workspace_id,d.generation,file_id,f.path,bool(tokens),
@@ -63,14 +68,13 @@ class ProjectEditor:
         if op is Op.OPEN:
             if self._pending is not None and self._pending[2]!=f.file_id:
                 raise ValueError('cancel pending change in its original file first')
-            return self._view(f.file_id)
+            return self._view(f.file_id,intent.locate)
         if op is Op.VALIDATE:
             self.service.validate()
         elif op is Op.PREVIEW:
             if self._pending is not None:
                 raise ValueError("cancel existing preview")
-            tokens,_=self.service.editable_tokens(f.file_id)
-            if intent.fingerprint!=f.fingerprint or (intent.token.start,intent.token.end,intent.token.raw) not in tokens:
+            if intent.fingerprint!=f.fingerprint or not self.service.is_editable_token(f.file_id,intent.token.start,intent.token.end,intent.token.raw):
                 raise ValueError("stale or unsupported token")
             raw=intent.replacement.encode("utf-8")
             growth=len(raw)-(intent.token.end-intent.token.start)

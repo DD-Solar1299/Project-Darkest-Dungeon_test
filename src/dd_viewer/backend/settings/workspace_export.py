@@ -1,0 +1,120 @@
+"""Data Files > Export Mod (data.export): final check of a saved Workspace copy, then file output (requirement 1).
+
+Output goes only to ``<app data>/exports/<UTC time>_<id8>/``: never a game, mod, Save or
+registered source folder (the program does not install mods; type 5 = guide only). Every file
+must pass the same syntax check the editor uses; if any file fails, nothing is written.
+The folder is filled under a temporary name and renamed when complete, so a half-written
+export never appears under its final name.
+
+``*.string_table.xml`` files are exported as XML. The game reads compiled ``.loc2``; building
+.loc2 is left to the game's own localization tool (format not verified here), and the guide
+file says so.
+"""
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+from uuid import uuid4
+
+from dd_viewer.backend.settings.ui_layout_storage import _check_root
+from dd_viewer.backend.workspace.serializer import is_string_table
+from dd_viewer.shared.models.parsed import ParseStatus
+
+FOLDER = "exports"
+RESERVED = ("manifest.json", "README_내보내기.txt")
+
+GUIDE = """DD Viewer 내보내기 / Export
+==========================
+
+이 폴더는 DD Viewer 작업공간 저장본을 검사한 뒤 만든 출력입니다.
+프로그램은 게임 설치 폴더·모드 폴더·Save 폴더에 직접 쓰지 않습니다.
+
+적용 방법
+1. 이 폴더의 파일을 하위 경로 그대로 모드 폴더(예: 게임 폴더\\mods\\<모드 이름>\\)에 넣습니다.
+   덮어쓰기 전에 기존 파일을 따로 보관하세요.
+2. *.string_table.xml(번역 파일)은 게임이 직접 읽지 않고 언어별 .loc2로 빌드해서 읽습니다.
+   게임에 포함된 공식 번역 빌드 도구로 .loc2를 만드세요. (.loc2 형식은 이 프로그램에서 검증하지 않았습니다.)
+3. manifest.json에 파일별 SHA-256과 원본 출처가 있습니다.
+
+This folder was produced from a checked DD Viewer Workspace save. The program never writes
+the game, mod or Save folders. Copy the files into a mod folder keeping their sub-paths.
+*.string_table.xml must be built into per-language .loc2 with the game's own localization
+tool (the .loc2 format is not verified by this program). manifest.json lists SHA-256 digests.
+"""
+
+
+@dataclass(frozen=True, slots=True)
+class ExportOutcome:
+    folder: str | None
+    files: tuple[str, ...]
+    blocked: tuple[tuple[str, str], ...]
+    string_tables: int
+
+
+def _target(base, path):
+    rel = PurePosixPath(path)
+    if rel.is_absolute() or ".." in rel.parts or not rel.parts:
+        raise ValueError("canonical relative path required")
+    out = base.joinpath(*rel.parts)
+    if not out.resolve().is_relative_to(base.resolve()):
+        raise ValueError("export path escapes folder")
+    return out
+
+
+def export_project(root, project, *, inspect, forbidden=(), clock=None):
+    """Check every file, then write the whole copy or nothing. Returns ExportOutcome."""
+    blocked = []
+    for f in project.files:
+        try:
+            syntax = inspect(project.workspace_id, f).syntax
+        except (ValueError, TypeError, UnicodeError, RecursionError):
+            syntax = ParseStatus.ERROR
+        if syntax is not ParseStatus.OK:
+            blocked.append((f.path, syntax.value))
+        elif f.path in RESERVED:
+            blocked.append((f.path, "RESERVED_NAME"))
+    tables = sum(1 for f in project.files if is_string_table(f.path))
+    if blocked or not project.files:
+        return ExportOutcome(None, (), tuple(blocked) or (("-", "EMPTY"),), tables)
+    base = _check_root(Path(root)) / FOLDER
+    for other in forbidden:
+        other = Path(other).resolve()
+        here = base.resolve() if base.exists() else base.absolute()
+        if here == other or here.is_relative_to(other) or other.is_relative_to(here):
+            raise PermissionError("export folder overlaps a source or protected folder")
+    stamp = (clock or (lambda: datetime.now(timezone.utc)))()
+    name = f"{stamp.strftime('%Y%m%d-%H%M%S')}_{str(project.workspace_id)[:8]}"
+    final = base / name
+    if final.exists():
+        raise FileExistsError("export folder already exists")
+    base.mkdir(parents=True, exist_ok=True)
+    temp = base / f".tmp-{uuid4().hex}"
+    temp.mkdir()
+    try:
+        rows = []
+        for f in project.files:
+            out = _target(temp, f.path)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            with open(out, "xb") as handle:
+                handle.write(f.content)
+                handle.flush()
+                os.fsync(handle.fileno())
+            o = f.origin
+            rows.append({"path": f.path, "size": len(f.content), "sha256": sha256(f.content).hexdigest(),
+                         "source_type": o.source_ref.source_type.value if o else None,
+                         "source_path": o.file_ref.path if o else None,
+                         "source_sha256": o.file_ref.fingerprint.digest if o else None,
+                         "changed": bool(o) and f.fingerprint != o.file_ref.fingerprint})
+        manifest = {"schema": 1, "workspace_id": str(project.workspace_id), "generation": project.generation,
+                    "saved_at": project.saved_at, "exported_at": stamp.isoformat(timespec="seconds"),
+                    "string_tables": tables, "loc2_built": False, "files": rows}
+        (temp / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        (temp / "README_내보내기.txt").write_text(GUIDE, encoding="utf-8")
+        os.replace(temp, final)
+    except BaseException:
+        shutil.rmtree(temp, ignore_errors=True)
+        raise
+    return ExportOutcome(str(final), tuple(f.path for f in project.files), (), tables)
