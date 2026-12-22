@@ -30,6 +30,7 @@ class ModInfo:
     files: int = 0
     data_files: int = 0
     contents: tuple[tuple[str, int], ...] = ()       # (kind, files): hero, monster, dungeon, text, image
+    game_name: str | None = None                     # Title with its original spaces, as the game writes it
 
     @property
     def name(self):
@@ -40,6 +41,7 @@ class ModInfo:
 class ModList:
     mods: tuple[ModInfo, ...]
     base_ready: bool                                 # an original game folder is registered and readable
+    roots: tuple[str, ...] = field(default=(), repr=False)   # registered folders, never written to
 
 
 @dataclass(frozen=True, slots=True)
@@ -167,6 +169,23 @@ class SaveModOrder:
     """Mod list read from a Save profile, matched to registered mods."""
     matched: tuple[UUID, ...]                        # top first
     missing: tuple[str, ...]                         # in the Save, not registered here
+
+
+@dataclass(frozen=True, slots=True)
+class OrderRow:
+    """One mod the way a Save and launch_options.json name it."""
+    name: str                                        # Workshop id or Title
+    source: str                                      # "Steam" or "mod_local_source"
+    label: str
+
+
+@dataclass(frozen=True, slots=True)
+class ModOrderExport:
+    folder: str = field(repr=False)
+    launch_file: str = field(repr=False)
+    profile_file: str = field(repr=False)
+    rows: tuple[OrderRow, ...]                       # top first
+    skipped: tuple[tuple[str, str], ...]             # (label, reason)
 
 
 @dataclass(frozen=True, slots=True)

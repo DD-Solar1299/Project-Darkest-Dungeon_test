@@ -140,6 +140,23 @@ def test_panel_order_check_fix_and_log(session,tmp_path,monkeypatch):
         assert panel.log_table.rowCount()==1 and "crit_doet" in panel.log_table.item(0,3).text()
         after=snapshot(tmp_path);after.pop(tmp_path/"logs"/"app.log")
         assert after==before
+        # The order leaves the program only as new files in the picked folder.
+        out=tmp_path/"out";out.mkdir()
+        monkeypatch.setattr(module.QFileDialog,"getExistingDirectory",lambda *_:str(out))
+        for language in ("english","koreana"):
+            shell.language=language;panel.translate()
+            panel.buttons["export_order"].click()
+            assert "alpha." not in panel.status.text() and str(out) in panel.status.text()
+            made=next(out.iterdir())
+            guide=(made/"README.txt").read_text(encoding="utf-8-sig")
+            assert str(made/"launch_options.json") in guide and "alpha." not in guide and "{" not in guide
+            for path in made.iterdir():
+                path.unlink()
+            made.rmdir()
+        panel.export_to(str(tmp_path/"262060"))
+        assert "alpha." not in panel.status.text()
+        after=snapshot(tmp_path);after.pop(tmp_path/"logs"/"app.log")
+        assert after==before
         for language in ("english","koreana"):
             shell.language=language;panel.translate()
             assert all("alpha." not in b.text() for b in panel.buttons.values())
