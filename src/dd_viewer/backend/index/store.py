@@ -294,7 +294,7 @@ class IndexStore:
                     or entry.hash_status is not HashStatus.VERIFIED):
                 raise ValueError("inventory not verified for this source")
             p = entry.ref.path.casefold()
-            if any(p == x.casefold() or p.startswith(x.casefold() + "/") for x in scope.exclusions):
+            if any(p == x or p.startswith(x + "/") for x in scope.read_exclusions):
                 raise ValueError("excluded inventory path")
         expected = {entry.ref.path: entry for entry in scan_report.entries if entry.kind in SUPPORTED}
         if set(expected) != set(normalized_by_path):
@@ -1030,8 +1030,9 @@ class IndexStore:
         out = {}
         for i in range(0, len(keys), 500):
             chunk = keys[i:i + 500]
+            # "+path": without it SQLite picks the primary key for ORDER BY and scans the whole source.
             rows = self._db.execute("SELECT entry_key,text FROM localization_entries WHERE source_id=? AND language=? AND entry_key IN ("
-                + ",".join("?" * len(chunk)) + ") ORDER BY path,rowid", (str(source_id), language.casefold(), *chunk)).fetchall()
+                + ",".join("?" * len(chunk)) + ") ORDER BY +path,rowid", (str(source_id), language.casefold(), *chunk)).fetchall()
             for row in rows:
                 texts = out.setdefault(row["entry_key"], ())
                 if row["text"] not in texts:

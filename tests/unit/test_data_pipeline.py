@@ -242,7 +242,7 @@ def test_release_monster_and_template_raw_not_hero_normalization(tmp_path):
 
 def test_scanner_delta_same_metadata_verify(tmp_path):
     s = scope(tmp_path / "root")
-    p = put(s.root, "dlc/dlc/x/heroes/a.info.darkest", b"abc")
+    p = put(s.root, "dlc/580_x/heroes/a.info.darkest", b"abc")  # dlc/dlc is a nested copy, never read for the base game
     first = scan(s, generation=0)
     assert first.complete and first.delta[0].kind is DeltaKind.ADDED
     st = p.stat()
@@ -253,7 +253,7 @@ def test_scanner_delta_same_metadata_verify(tmp_path):
     assert second.delta[0].kind is DeltaKind.UNCHANGED
     verified = scan(s, generation=2, previous=first.entries, mode=ScanMode.VERIFY)
     assert verified.delta[0].kind is DeltaKind.MODIFIED
-    assert verified.entries[0].context[:2] == ("dlc", "dlc")
+    assert verified.entries[0].context[:2] == ("dlc", "580_x")
     p.unlink()
     deleted = scan(s, generation=3, previous=verified.entries)
     assert deleted.complete and deleted.delta[0].kind is DeltaKind.REMOVED

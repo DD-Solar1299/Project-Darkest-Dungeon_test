@@ -116,19 +116,33 @@ class CatalogService:
         return self._store
 
     # -- helpers ------------------------------------------------------
+    def _kept(self, key, build):
+        """Values derived from the index, kept until the store is written again.
+        A detail with many links used to rebuild whole lists once per linked id."""
+        stamp = getattr(self._store, "change_stamp", None)
+        if stamp is None:  # stores without a stamp (test doubles): no caching
+            return build()
+        cache = getattr(self, "_cache", None)
+        if cache is None or cache[0] != stamp:
+            cache = self._cache = (stamp, {})
+        if key not in cache[1]:
+            cache[1][key] = build()
+        return cache[1][key]
+
     def _typed(self, entity):
-        """All refs of one data type, kept until the store is written again.
-        A detail with many links used to rebuild the whole list once per linked id."""
-        revision = getattr(self._store, "change_stamp", None)
-        if revision is None:  # stores without a stamp (test doubles): no caching
-            return tuple(self._store.list_refs(data_type=entity))
-        cache = getattr(self, "_typed_cache", None)
-        if cache is None or cache[0] != revision:
-            cache = self._typed_cache = (revision, {})
-        refs = cache[1].get(entity)
-        if refs is None:
-            refs = cache[1][entity] = tuple(self._store.list_refs(data_type=entity))
-        return refs
+        """All refs of one data type."""
+        return self._kept(("refs", entity), lambda: tuple(self._store.list_refs(data_type=entity)))
+
+    def _parsed(self, entity):
+        """(ref, parsed_data) of one data type, for "used by" scans."""
+        def build():
+            rows = []
+            for r in self._typed(entity):
+                snap = self._store.get(r)
+                if snap is not None:
+                    rows.append((r, snap.parsed_data))
+            return tuple(rows)
+        return self._kept(("parsed", entity), build)
 
     def _refs(self, category, allowed):
         allowed = set(allowed)
@@ -359,11 +373,11 @@ class CatalogService:
 
     def _used_by(self, category_id, match, allowed, language, limit=MAX_LINKS):
         """Records of ``category_id`` whose parsed data names the target, as links (capped)."""
-        found = []
-        for r in self._refs(CATEGORY_BY_ID[category_id], allowed):
-            snap = self._store.get(r)
-            if snap is not None and match(snap.parsed_data) and r.data_id not in [d for d, _ in found]:
-                found.append((r.data_id, r.source_id))
+        found, allowed_set = [], set(allowed)
+        for entity in CATEGORY_BY_ID[category_id].entity_types:
+            for r, parsed in self._parsed(entity):
+                if r.source_id in allowed_set and match(parsed) and r.data_id not in [d for d, _ in found]:
+                    found.append((r.data_id, r.source_id))
         found.sort()
         links = tuple(l for l in (self._link(category_id, d, allowed, language, sid) for d, sid in found[:limit]) if l)
         return links, len(found) > limit
