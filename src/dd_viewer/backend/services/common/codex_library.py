@@ -378,7 +378,8 @@ class CodexLibraryService:
         if category_id == "narration":
             if data_id.startswith("line:"):
                 return t("kind.line")
-            return f"{t('kind.entry')} · {t('lines')} {len(read.narration_events(payload))}"
+            shown = self._known("on." + data_id[6:], "", language)
+            return f"{t('kind.entry')} · {shown + ' · ' if shown else ''}{t('lines')} {len(read.narration_events(payload))}"
         if category_id == "journal":
             return f"{t('page')} {data_id}"
         return f"{t('kind.' + payload['kind'])} · {payload['format']} · {_size(payload['size'])}"
@@ -535,8 +536,8 @@ class CodexLibraryService:
                     for x in need.get("currency_cost") or () if isinstance(x, dict))))
         if costs:
             sections.append(section("upgrade_cost", costs))
-        icon = f"raid/camping/skill_icons/camp_skill_{payload['id']}.png".casefold()
-        image = next((e.ref.path for e in self._library.entries(c.source_id) if e.ref.path.casefold() == icon), None)
+        icon = f"raid/camping/skill_icons/camp_skill_{payload['id']}.png"
+        image = min((e.ref.path for e in self._library.entries(c.source_id) if read.in_folder(e.ref.path, icon)), key=len, default=None)
         return sections, None, image, ()
 
     def _skill_monster(self, payload, c):
@@ -644,7 +645,7 @@ class CodexLibraryService:
     def _item_icon(self, payload, sid):
         """Icon file that exists in this source: exact name, else the first numbered stack picture."""
         kind, stem = payload["type"], f"inv_{payload['type']}+{payload.get('id', '')}"
-        pattern = re.compile(re.escape(f"panels/icons_equip/{kind}/{stem}") + r"(?:_(\d+))?\.png", re.IGNORECASE)
+        pattern = re.compile(r"(?:dlc/(?:.+/)?)?" + re.escape(f"panels/icons_equip/{kind}/{stem}") + r"(?:_(\d+))?\.png", re.IGNORECASE)
         found = [(int(m.group(1) or -1), e.ref.path) for e in self._library.entries(sid) for m in (pattern.fullmatch(e.ref.path),) if m]
         return min(found)[1] if found else None
 
@@ -698,18 +699,22 @@ class CodexLibraryService:
             entries = ["entry:" + data_id for sid in c.allowed for _, parsed in self._library.files(sid, "narration")
                 for data_id, row in read.narration_entries(parsed) if line in map(read.voice_line, read.narration_events(row))]
             sections = [section("basic", ((t("event"), line),))]
+            when = [(self._known("on." + data_id, data_id, c.language), " · ".join(f"{t(k) if k == 'chance' else k} "
+                    + (", ".join(map(_text, v)) if isinstance(v, tuple) else _text(v)) for k, v in facts))
+                for sid in c.allowed for _, parsed in self._library.files(sid, "narration")
+                for data_id, row in read.narration_entries(parsed) for facts in read.line_conditions(row, line)]
             links = self._links("narration", entries, c.allowed, c.language, c.source_id)
             if links:
-                sections.append(section("said_when", (), links, "more_links" if len(set(entries)) > MAX_LINKS else None))
+                sections.append(section("said_when", tuple(dict.fromkeys(when))[:MAX_ROWS], links, "more_links" if len(set(entries)) > MAX_LINKS else None))
             return sections, self._subtitle(line, c) or None, None, ()
         events = read.narration_events(payload)
-        rows = tuple((event.rsplit("/", 1)[-1], self._subtitle(read.voice_line(event), c)) for event in events)
+        rows = tuple((read.voice_line(event), self._subtitle(read.voice_line(event), c)) for event in events)
         sections = []
         if rows:
             sections.append(section("lines", rows[:MAX_ROWS], self._links("narration", ("line:" + read.voice_line(e) for e in events),
                 c.allowed, c.language, c.source_id), "more_links" if len(rows) > MAX_LINKS else None))
-        spoken = set(events)
-        values = tuple((k, v) for k, v in flatten(payload).items() if k != "id" and v and v not in spoken)
+        # The settings of each line are shown on the line itself.
+        values = tuple((k, _text(v)) for k, v in payload.items() if k not in ("id", "audio_events") and _text(v))
         if values:
             sections.append(section("values", values[:MAX_ROWS], note="as_written"))
         return sections, None, None, ()
@@ -752,7 +757,9 @@ class CodexLibraryService:
                 if listed and listed in (name, name.rsplit(".", 1)[0]):
                     sections.append(section("ancestor_statue", ((k, v) for k, v in flatten(video).items() if v), note="as_written"))
                     subtitles += (info_path,)
-        return sections, None, None, subtitles
+        # A video's subtitles are the str_vo_<name>_<n> texts; the .sub file holds only their times.
+        spoken = self._subtitle("vo_" + name.rsplit(".", 1)[0], c) if payload["kind"] == "video" else ""
+        return sections, spoken or None, None, subtitles
 
 
 _Context = namedtuple("_Context", "source_id data_id allowed language")
