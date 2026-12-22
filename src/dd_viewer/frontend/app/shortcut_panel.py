@@ -1,48 +1,121 @@
 """DIR-02 (+) shortcut window: buttons that open internal addresses.
 
-The board is UI-only session state (no persistence yet). Each button carries one Address;
-pressing it calls AppShell.open_address, the same entry point external callers will use.
-Only routes the NavigationService reports as supported are shown as buttons.
+Each button carries one Address; pressing it calls AppShell.open_address, the same entry point
+external callers will use. Only routes the NavigationService reports as supported are shown.
+The pin beside a button keeps that shortcut in the bar on the main window (pinned_bar.py).
+The list and the pins are saved in the app data folder when the shell is given a storage.
 """
-from PySide6.QtCore import Qt
+from dataclasses import replace
+from PySide6.QtCore import Qt,QPointF
+from PySide6.QtGui import QColor,QIcon,QPainter,QPen,QPixmap,QPolygonF
 from PySide6.QtWidgets import QDialog,QVBoxLayout,QGridLayout,QHBoxLayout,QWidget,QMenu,QSizePolicy
-from dd_viewer.frontend.components.primitives import ActionButton,IntentToolButton,TextField,label as plain_label
+from dd_viewer.frontend.components.primitives import ActionButton,IntentToolButton,TextField,label as plain_label,present_toggle
 from dd_viewer.shared.models.address import Address
+from dd_viewer.shared.models.shortcuts import DEFAULT_SHORTCUTS,ShortcutSet,MAX_SHORTCUTS,MAX_PINNED
 
-DEFAULT_SHORTCUTS=("home","resume","hero.list","hero.viewer","hero.build","hero.codex","hero.skin","hero.settings",
-    "data.workspace","favorites","settings")
-MAX_SHORTCUTS=48
 COLUMNS=3
 
 
-class ShortcutBoard:
-    """Ordered, de-duplicated addresses. Session only."""
+def shortcut_label(shell,address):
+    route=shell.state.service.route(address.route_id)
+    if route is None:
+        return address.route_id
+    group=shell.state.service.route(route.group_id) if route.group_id else None
+    text=shell.route_label(route)
+    return shell.route_label(group)+" > "+text if group else text
 
-    def __init__(self,routes=DEFAULT_SHORTCUTS):
-        self._items=[]
-        for route_id in routes:
-            self.add(Address(route_id))
+
+def _pin_icon(filled):
+    pix=QPixmap(24,24)
+    pix.fill(Qt.GlobalColor.transparent)
+    p=QPainter(pix)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    color=QColor("#87a9df" if filled else "#8b94a3")
+    p.setPen(QPen(color,1.8,Qt.PenStyle.SolidLine,Qt.PenCapStyle.RoundCap,Qt.PenJoinStyle.RoundJoin))
+    if filled:
+        p.setBrush(color)
+    p.drawPolygon(QPolygonF([QPointF(x,y) for x,y in ((8,3),(16,3),(15,5),(15,10),(18,14),(6,14),(9,10),(9,5))]))
+    p.drawLine(QPointF(12,14),QPointF(12,21))
+    p.end()
+    return QIcon(pix)
+
+
+class ShortcutBoard:
+    """Ordered, de-duplicated addresses and pins. A change that cannot be saved is not applied."""
+
+    def __init__(self,routes=DEFAULT_SHORTCUTS,*,storage=None):
+        self.storage=storage
+        self._value=storage.load() if storage is not None else ShortcutSet(tuple(dict.fromkeys(Address(r) for r in routes)))
+        self.problem=None      # why the last change was refused: "full", "not_saved" or None
+        self.on_change=None
 
     @property
     def items(self):
-        return tuple(self._items)
+        return self._value.items
+
+    @property
+    def pinned(self):
+        return self._value.pinned
 
     def contains(self,address):
-        return address in self._items
+        return address in self.items
+
+    def is_pinned(self,address):
+        return address in self.pinned
+
+    def _set(self,**changes):
+        self.problem=None
+        updated=replace(self._value,**changes)
+        if self.storage is not None:
+            try:
+                self.storage.save(updated)
+            except (OSError,ValueError):
+                self.problem="not_saved"
+                return False
+        self._value=updated
+        if self.on_change is not None:
+            self.on_change()
+        return True
+
+    def _refuse(self,problem=None):
+        self.problem=problem
+        return False
 
     def add(self,address):
         if not isinstance(address,Address):
             raise TypeError("address required")
-        if address in self._items or len(self._items)>=MAX_SHORTCUTS:
-            return False
-        self._items.append(address)
-        return True
+        if address in self.items:
+            return self._refuse()
+        if len(self.items)>=MAX_SHORTCUTS:
+            return self._refuse("full")
+        return self._set(items=(*self.items,address))
 
     def remove(self,address):
-        if address not in self._items:
-            return False
-        self._items.remove(address)
-        return True
+        if address not in self.items:
+            return self._refuse()
+        return self._set(items=tuple(a for a in self.items if a!=address),pinned=tuple(a for a in self.pinned if a!=address))
+
+    def pin(self,address):
+        """Pin a shortcut; an address that is not in the list yet is added too."""
+        if not isinstance(address,Address):
+            raise TypeError("address required")
+        if address in self.pinned:
+            return self._refuse()
+        items=self.items if address in self.items else (*self.items,address)
+        if len(self.pinned)>=MAX_PINNED or len(items)>MAX_SHORTCUTS:
+            return self._refuse("full")
+        return self._set(items=items,pinned=(*self.pinned,address))
+
+    def unpin(self,address):
+        if address not in self.pinned:
+            return self._refuse()
+        return self._set(pinned=tuple(a for a in self.pinned if a!=address))
+
+    def swap_pins(self,first,second):
+        if first==second or first not in self.pinned or second not in self.pinned:
+            return self._refuse()
+        other={first:second,second:first}
+        return self._set(pinned=tuple(other.get(a,a) for a in self.pinned))
 
 
 class ShortcutDialog(QDialog):
@@ -51,7 +124,7 @@ class ShortcutDialog(QDialog):
         self.shell,self.board=shell,board
         self.setObjectName("shortcutDialog")
         self.setModal(False)
-        self.setMinimumWidth(480)
+        self.setMinimumWidth(620)
         layout=QVBoxLayout(self)
         self.filter=TextField()
         self.filter.setObjectName("shortcutFilter")
@@ -71,19 +144,21 @@ class ShortcutDialog(QDialog):
         self.add_current.setObjectName("shortcutAddCurrent")
         self.add_current.clicked.connect(self.add_current_page)
         row.addWidget(self.add_current)
+        self.pin_current=ActionButton("")
+        self.pin_current.setObjectName("shortcutPinCurrent")
+        self.pin_current.clicked.connect(lambda:self.toggle_pin(self.shell.current_address()))
+        row.addWidget(self.pin_current)
         row.addStretch(1)
         layout.addLayout(row)
+        self.status=plain_label()
+        layout.addWidget(self.status)
+        self.pin_icons=(_pin_icon(False),_pin_icon(True))
         self.buttons={}
+        self.pins={}
         self.render()
 
     def label_for(self,address):
-        service=self.shell.state.service
-        route=service.route(address.route_id)
-        if route is None:
-            return address.route_id
-        group=service.route(route.group_id) if route.group_id else None
-        text=route.label(self.shell.language)
-        return group.label(self.shell.language)+" > "+text if group else text
+        return shortcut_label(self.shell,address)
 
     def visible_items(self):
         needle=self.filter.text().strip().casefold()
@@ -100,6 +175,7 @@ class ShortcutDialog(QDialog):
             if item.widget() is not None:
                 item.widget().deleteLater()
         self.buttons={}
+        self.pins={}
         items=self.visible_items()
         for index,address in enumerate(items):
             text=self.label_for(address)
@@ -111,14 +187,31 @@ class ShortcutDialog(QDialog):
             button.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Fixed)
             button.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
             button.customContextMenuRequested.connect(lambda pos,a=address,b=button:self.show_menu(a,b,pos))
-            self.grid.addWidget(button,index//COLUMNS,index%COLUMNS)
+            pinned=self.board.is_pinned(address)
+            pin=IntentToolButton("",lambda checked=False,a=address:self.toggle_pin(a))
+            pin.setObjectName("shortcutPin_"+address.route_id)
+            pin.setIcon(self.pin_icons[pinned])
+            pin.setMinimumHeight(40)
+            present_toggle(pin,pinned,text+": "+self.shell.ui("alpha.shortcuts.unpin" if pinned else "alpha.shortcuts.pin"))
+            cell=QWidget()
+            pair=QHBoxLayout(cell)
+            pair.setContentsMargins(0,0,0,0)
+            pair.setSpacing(2)
+            pair.addWidget(button,1)
+            pair.addWidget(pin)
+            self.grid.addWidget(cell,index//COLUMNS,index%COLUMNS)
             self.buttons[address]=button
+            self.pins[address]=pin
         self.empty.setVisible(not items)
         self.empty.setText(self.shell.ui("alpha.shortcut.empty"))
         current=self.shell.current_address()
         self.add_current.setText(self.shell.ui("alpha.shortcut.add_current"))
         self.add_current.setAccessibleName(self.add_current.text())
         self.add_current.setEnabled(not self.board.contains(current))
+        self.pin_current.setText(self.shell.ui("alpha.shortcuts.pin_current"))
+        self.pin_current.setAccessibleName(self.pin_current.text())
+        self.pin_current.setEnabled(not self.board.is_pinned(current))
+        self.status.setText(self.shell.ui("alpha.shortcuts."+(self.board.problem or "hint")))
 
     def activate(self,address):
         result=self.shell.open_address(address.format())
@@ -127,15 +220,21 @@ class ShortcutDialog(QDialog):
         return result
 
     def add_current_page(self):
-        if self.board.add(self.shell.current_address()):
-            self.render()
+        self.board.add(self.shell.current_address())
+        self.render()
+
+    def toggle_pin(self,address):
+        (self.board.unpin if self.board.is_pinned(address) else self.board.pin)(address)
+        self.render()
 
     def remove(self,address):
-        if self.board.remove(address):
-            self.render()
+        self.board.remove(address)
+        self.render()
 
     def show_menu(self,address,button,pos):
         menu=QMenu(self)
+        action=menu.addAction(self.shell.ui("alpha.shortcuts.unpin" if self.board.is_pinned(address) else "alpha.shortcuts.pin"))
+        action.triggered.connect(lambda checked=False:self.toggle_pin(address))
         action=menu.addAction(self.shell.ui("alpha.shortcut.remove"))
         action.triggered.connect(lambda checked=False:self.remove(address))
         menu.exec(button.mapToGlobal(pos))

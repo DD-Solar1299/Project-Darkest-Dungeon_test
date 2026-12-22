@@ -19,6 +19,7 @@ from dd_viewer.shared.models.preferences import FavoriteKind,FavoriteTarget,Sett
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.address import Address,AddressError,parse_address
 from dd_viewer.frontend.app.shortcut_panel import ShortcutBoard,ShortcutDialog
+from dd_viewer.frontend.app.pinned_bar import PinnedBar
 from dd_viewer.frontend.app.home_purpose_panel import HomePurposePanel
 from dd_viewer.frontend.app.quick_lookup import QuickLookupWindow
 from dd_viewer.shared.models.home_purpose import QUICK_ROUTE
@@ -114,7 +115,7 @@ class GroupWidget(QFrame):
 
 
 class AppShell(QMainWindow):
-    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None,ui_layout=None,resume=None,api_settings=None,hero_template=None):
+    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None,ui_layout=None,resume=None,api_settings=None,hero_template=None,shortcut_storage=None):
         super().__init__()
         # Local API switch (read at next start); None hides the settings controls.
         self.api_settings=api_settings
@@ -159,7 +160,7 @@ class AppShell(QMainWindow):
         top=QHBoxLayout(self.toolbar)
         top.setContentsMargins(8,4,8,4)
         self.logo=self._button("DD Viewer",lambda:self.open_route("home"))
-        self.shortcut_board=ShortcutBoard()
+        self.shortcut_board=ShortcutBoard(storage=shortcut_storage)
         self.shortcut_dialog=None
         self.shortcut_button=self._button("+",self.show_shortcuts)
         self.shortcut_button.setObjectName("shortcutButton")
@@ -195,6 +196,9 @@ class AppShell(QMainWindow):
         for widget in (self.lang,self.favorite,self.settings,self.exit):
             top.addWidget(widget)
         root.addWidget(self.toolbar)
+        self.pinned_bar=PinnedBar(self,self.shortcut_board)
+        self.shortcut_board.on_change=self.pinned_bar.render
+        root.addWidget(self.pinned_bar)
         body=QHBoxLayout()
         body.setSpacing(0)
         self.sidebar=QFrame()
@@ -538,6 +542,7 @@ class AppShell(QMainWindow):
         for label,value in zip(self.labels,values):
             label.setText(value)
         self.update_history_buttons()
+        self.pinned_bar.render()
         if self.shortcut_dialog is not None:
             self.shortcut_dialog.render()
         if self.preference_panel is not None:
