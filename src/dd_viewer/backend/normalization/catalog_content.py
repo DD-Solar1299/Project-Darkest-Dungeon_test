@@ -300,8 +300,11 @@ def _curio_blocks(rows):
                 current["id"] = title
             elif label == "full_curio" and current["full_curio"] is None:
                 current["full_curio"] = title
-            elif label in ("region", "tags"):
+            elif label == "region":
                 current[label].append(title)
+            elif label == "tags":
+                # The curio table writes tags in two cells (e.g. "Treasure", "All").
+                current[label].extend(t for t in (title, _cell(row, 3)) if t)
         elif not title and label in ("region", "tags"):
             label = None
         kind = _cell(row, 4)

@@ -47,7 +47,7 @@ REFUSALS = ("folder_missing", "game_folder", "not_a_mod", "not_the_game", "mod_c
             "saved_missing", "too_many_files", "too_large", "blocked_files", "nothing_to_save", "changed_since_preview",
             "no_app_data", "not_saved", "unreadable")
 NOTES = ("trailing_comma", "repeated_key", "unreadable", "engine_merged", "same_as_original", "syntax_repaired",
-         "line_repaired", "mash_added")
+         "line_repaired", "mash_added", "loc2_rebuilt")
 
 
 def short(value, limit=80):

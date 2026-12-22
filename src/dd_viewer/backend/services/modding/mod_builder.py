@@ -29,7 +29,7 @@ from dd_viewer.backend.parser.formats import parse_bytes
 from dd_viewer.backend.services.modding import mod_merge as mm
 from dd_viewer.backend.settings.workspace_export import file_problem
 from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
-from dd_viewer.backend.workspace.serializer import LexicalSerializer
+from dd_viewer.backend.workspace.serializer import LexicalSerializer, is_string_table
 from dd_viewer.shared.models.mod_builder import EXPORT_ROUTE, MAX_MODS, MODES, NUMERIC, ROUTE
 from dd_viewer.shared.models.workspace import WorkspaceFile, validated_files
 
@@ -351,6 +351,7 @@ def build(mods, *, original=None, mode="patch", title="", keep_base=True, numeri
         rows.append({"path": path, "how": how, "mods": [n for n, _ in versions], "original": base is not None,
                      "feature": feature_of(path)})
         sizes += len(out)
+    _drop_old_loc2(files, rows, merge)
     aligned = _align(mods, owners, files, original)
     ident = uuid4()
     blocked = []
@@ -377,6 +378,17 @@ def build(mods, *, original=None, mode="patch", title="", keep_base=True, numeri
         files["project.xml"] = _project_xml(title, mode, names)
         files[README] = _readme(title, mode, names, merge, aligned, original.root is not None)
     return Plan(mode, title, tuple(names), files, rows, merge, aligned, blocked, original.root is not None)
+
+
+def _drop_old_loc2(files, rows, merge):
+    """Export builds <name>_<language>.loc2 from every string table but never replaces a file that is
+    there, so a merged table would ship with one mod's old .loc2 and the game would read that one."""
+    for table in [r["path"] for r in rows if r["how"] == "merged" and is_string_table(r["path"])]:
+        stem = re.escape(table[:-len(".string_table.xml")])
+        for path in [p for p in files if re.fullmatch(stem + r"_[a-z]+\.loc2", p, re.I)]:
+            del files[path]
+            rows[:] = [r for r in rows if r["path"] != path]
+            merge.note(path, "loc2_rebuilt")
 
 
 # ------------------------------------------------------------------ same id in differently named files

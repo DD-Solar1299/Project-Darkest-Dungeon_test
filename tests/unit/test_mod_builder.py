@@ -195,6 +195,17 @@ def test_records_switched_off_with_block_comments_stay_off(tmp_path):
     assert mb._definitions("effect", made.files["effects/x.effects.darkest"])["a"].endswith(".chance 1")
 
 
+def test_merged_texts_do_not_keep_the_old_loc2(tmp_path):
+    table = '<root><language id="koreana"><entry id="{}"><![CDATA[x]]></entry></language></root>'
+    mods = [put(tmp_path / n, {"localization/t.string_table.xml": table.format(n), "localization/t_koreana.loc2": n,
+                               "localization/other_koreana.loc2": "same"}, n) for n in ("a", "b")]
+    made = plan(None, mods, mode="whole")
+    assert "localization/t_koreana.loc2" not in made.files and "localization/other_koreana.loc2" in made.files
+    assert {"file": "localization/t_koreana.loc2", "code": "loc2_rebuilt"} in made.merge.notes
+    alone = plan(None, mods[:1], mode="whole")
+    assert "localization/t_koreana.loc2" in alone.files
+
+
 def test_dlc_files_are_the_original_of_a_mod_that_changes_them(tmp_path):
     cc = "dlc/580100_crimson_court/features/crimson_court/"
     base = game(tmp_path, {"q/n.json": '{"n": 1}', cc + "q/N.json": '{"n": 1, "m": 2}', cc + "q/cc.json": '{"a": 1, "b": 1, "c": 1}',

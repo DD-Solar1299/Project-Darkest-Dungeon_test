@@ -149,8 +149,9 @@ class ExportPanel(QWidget):
                 self.status.setText(self.ui("alpha.export.done").format(count=len(receipt.files)))
                 lines.append(receipt.folder)
                 lines.extend("  "+p for p in receipt.files)
-                if receipt.string_tables:
-                    lines.append(self.ui("alpha.export.loc2_note").format(count=receipt.string_tables))
+                if receipt.loc2_skipped:
+                    lines.append(self.ui("alpha.export.loc2_note").format(count=len(receipt.loc2_skipped)))
+                    lines.extend(f"  {path} | {reason}" for path,reason in receipt.loc2_skipped)
             else:
                 self.status.setText(self.ui("alpha.export.blocked"))
                 lines.extend(f"{path} | {reason}" for path,reason in receipt.blocked)
