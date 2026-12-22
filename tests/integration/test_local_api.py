@@ -57,8 +57,9 @@ def test_method_table_tiers_and_hides_internal_names():
              "mod.hero_template.catalog", "mod.hero_template.check_id"}
     tier2 = {"ui.open", "file.read", "loc.files", "loc.diagnose", "mod.hero_template.plan", "mod.hero_template.check"}
     assert not any("write" in name for name in METHODS)
-    assert {n for n, m in METHODS.items() if m.tier == 1} == tier1
-    assert {n for n, m in METHODS.items() if m.tier == 2} == tier2 and set(METHODS) == tier1 | tier2
+    core = {n: m for n, m in METHODS.items() if m.summary is None}  # screen-module reads are tested separately
+    assert {n for n, m in core.items() if m.tier == 1} == tier1
+    assert {n for n, m in core.items() if m.tier == 2} == tier2 and set(core) == tier1 | tier2
     assert not any(op.value in METHODS or op.value.lower() in METHODS for op in ReadOperation)
 
 
@@ -315,3 +316,30 @@ def test_hero_template_reads_and_write_is_never_exposed(tmp_path):
     assert checked["status"] == "OK" and sorted(p.name for p in folder.iterdir()) == before
     assert call(api, extended, "mod.hero_template.write", {"hero_id": "my_hero", "output": str(tmp_path)})["error"]["code"] == -32601
     assert not (tmp_path / "my_hero").exists()
+
+
+def test_screen_module_reads_are_exposed_except_raw_bytes(tmp_path):
+    from dd_viewer.api.methods import MODULE_EXCLUDED
+    expected = {"monster.list", "monster.viewer", "monster.build", "monster.codex", "monster.skin",
+                "dungeon.viewer", "dungeon.build", "dungeon.codex", "dungeon.skin",
+                "curio.list", "curio.viewer", "curio.codex", "curio.skin", "hamlet.list", "hamlet.get",
+                "mods.list", "mods.check", "resource.list", "resource.get"}
+    assert expected <= set(METHODS) and not (MODULE_EXCLUDED & set(METHODS))
+    assert all(METHODS[n].tier == 1 and METHODS[n].summary for n in expected)
+    fixture(tmp_path / "a")
+    session = create_read_session()
+    try:
+        register(session, tmp_path / "a", SourceType.USER_CUSTOM)
+        api = ApiDispatcher(SessionExecutor(session))
+        conn = Connection()
+        call(api, conn, "session.hello", {"client": "t"})
+        for name in ("monster.list", "hamlet.list", "curio.list", "resource.list", "mods.list"):
+            reply = call(api, conn, name, {"language": "english"})["result"]
+            assert reply["status"] in ("OK", "PARTIAL", "ERROR"), (name, reply)
+            assert not any(e["code"] == "INTERNAL_ERROR" for e in reply["errors"]), (name, reply)
+            assert str(tmp_path) not in json.dumps(reply), name
+        assert call(api, conn, "monster.list", {"language": "english"})["result"]["status"] in ("OK", "PARTIAL")
+        assert call(api, conn, "monster.image", {"language": "english"})["error"]["code"] == -32601
+        assert call(api, conn, "mods.check", {"source_ids": "x"})["error"]["code"] == -32602
+    finally:
+        session.close()

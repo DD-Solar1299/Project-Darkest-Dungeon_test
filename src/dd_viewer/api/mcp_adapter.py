@@ -104,6 +104,14 @@ TOOLS: dict[str, tuple[str, dict]] = {
                                                             "inputSchema": _schema({"hero_id": {"type": "string"}, "folder": {"type": "string"}, "game": {"type": "string"}},
                                                                                    ("hero_id", "folder"))}),
 }
+_MODULE_SCHEMA = _schema({"language": _LANG, "text": {"type": "string"},
+                          "filters": {"type": "object", "description": "Screen filters, e.g. {\"id\": \"<data id>\"} for one record."},
+                          "sort": {"type": "array", "items": {"type": "string"}}, "source_types": _TYPES, "page": _PAGE,
+                          "source_ids": {"type": "array", "items": {"type": "string"}, "description": "Ordered source ids (e.g. mod order for mods.check)."}})
+for _name, _method in METHODS.items():
+    if _method.summary is not None and "dd1." + _name not in TOOLS:
+        TOOLS["dd1." + _name] = (_name, {"description": _method.summary + " (read-only)", "inputSchema": _MODULE_SCHEMA})
+
 # Tools always listed; the rest appear only while the app allows them (extended access).
 TIER1 = tuple(n for n, (api, _) in TOOLS.items() if METHODS[api].tier == 1)
 

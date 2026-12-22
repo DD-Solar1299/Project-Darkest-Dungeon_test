@@ -48,7 +48,8 @@ def test_handshake_tool_list_and_error_mapping_without_app():
     assert [t["name"] for t in tools] == list(TIER1) and "dd1.ui.open" not in TIER1
     allowed[:] = ["ui.open", "loc.files"]
     names = [t["name"] for t in rpc(mcp, "tools/list")["result"]["tools"]]
-    assert names == [*TIER1, "dd1.ui.open", "dd1.loc.files"]
+    assert names == [n for n, (api, _) in TOOLS.items() if n in TIER1 or api in ("ui.open", "loc.files")]
+    assert "dd1.ui.open" in names and "dd1.loc.files" in names and "dd1.monster.list" in TIER1
     tools = rpc(mcp, "tools/list")["result"]["tools"]
     assert all(t["annotations"]["readOnlyHint"] and t["inputSchema"]["type"] == "object" for t in tools)
     assert {api for api, _ in TOOLS.values()} == set(METHODS) - {"session.hello", "system.capabilities"}
