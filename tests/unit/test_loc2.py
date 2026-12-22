@@ -3,7 +3,7 @@ import struct
 import pytest
 from dd_viewer.backend.localization.loc2 import (
     BUCKETS, RECORDS, Loc2Error, build_loc2, compile_string_table, encode_text, key_hash, read_loc2,
-    table_entries, text_flags)
+    restore_formats, table_entries, text_flags)
 
 
 def test_exact_bytes_of_a_small_file():
@@ -38,7 +38,19 @@ def test_colour_tags_and_flags():
     assert encode_text("{colour_start|buff}가{colour_end}!") == b"<c>Lf|yAA" + "가".encode() + b"</c>!"
     assert encode_text("{colour_start|stun}x") == b"<c>S\x80eCBAx"
     assert encode_text("{other} \\n") == b"{other} \\n"
-    assert [text_flags(t) for t in ("%d%% %+d %s %.1f", "a\nb", "a\r\nb", "+5%", "")] == [256, 256, 0, 0, 256]
+    assert encode_text("{colour_start|stressNOT1}x") == encode_text("{colour_start|stress}x")
+    assert [text_flags(t) for t in ("%d%%", "+5% HP", "", "a\nb", "a\r\nb", "+5%")] == [256, 256, 256, 0, 0, 0]
+
+
+def test_labels_are_removed_and_lost_formats_restored():
+    assert encode_text("{?hero_name}%s ({?level}%d)") == b"%s (%d)"
+    english = "{?names}%s won. ({?level}%+d)"
+    assert restore_formats("{?names}% 영웅 ({?level}%+d) {?other}x", english) == "{?names}%s영웅 ({?level}%+d) {?other}x"
+    assert restore_formats("{?names} 영웅", english) == "{?names}%s 영웅"
+    xml = ('<root><language id="english"><entry id="k">{?n}%s won</entry></language>'
+           '<language id="koreana"><entry id="k">{?n}% 승리</entry></language></root>').encode()
+    korean = dict(compile_string_table("t.string_table.xml", xml))["t_koreana.loc2"]
+    assert read_loc2(korean)[key_hash("k")][0].raw == "%s승리".encode()
 
 
 def test_compile_one_file_per_language_and_keep_crlf():

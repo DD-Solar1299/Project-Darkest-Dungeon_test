@@ -1,7 +1,7 @@
 """Compiled localization (.loc2) reader and writer.
 
 The game reads ``<name>_<language>.loc2``; people edit ``<name>.string_table.xml``. Format, as
-observed in published mods that ship both files (docs/architecture/LOC2-FORMAT-20261222.md).
+checked against the game's own files and published mods (docs/architecture/LOC2-FORMAT-20261222.md).
 All integers are little-endian uint32:
 
     0x0000  3 offsets: value lists, string infos, string data
@@ -13,7 +13,7 @@ All integers are little-endian uint32:
 
 ``{colour_start|name}`` becomes ``<c>`` + six bytes holding the name's hash (6 bits each, low
 bits first, + 65, so a byte can be 0x80 and the string is not always valid UTF-8);
-``{colour_end}`` becomes ``</c>``.
+``{colour_end}`` becomes ``</c>``. ``{?name}`` only labels the ``%s``/``%d`` after it and is removed.
 """
 from dataclasses import dataclass
 import re
@@ -29,7 +29,13 @@ SUFFIX = ".string_table.xml"
 
 _COLOUR = re.compile(r"\{colour_start\|([^{}]*)\}|\{colour_end\}")
 _CDATA = re.compile(r"<!\[CDATA\[.*?\]\]>", re.S)
-_FORMAT = re.compile(r"%(?:%|[-+0#]*\d*(?:\.\d*)?[A-Za-z])")
+_LABEL = re.compile(r"\{\?([^{}]*)\}")
+_FORMAT = re.compile(r"%[-+0#]*\d*(?:\.\d*)?[A-Za-z]")
+# Colours that share another colour (.shared_id) are stored under the shared name. Only the pairs
+# seen in the game's own files; any other name is stored as written.
+_SHARED = {"town_activity_log_positive_result": "notable", "town_activity_log_building_name": "notable",
+           "town_activity_log_negative_result": "harmful", "help_panel_controls": "notable",
+           **{name + "NOT1": name for name in ("stress", "buff", "bleed", "blight", "disease", "afflicted")}}
 _LANGUAGE = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
 _CR = "\ue00d"      # stands in for CR while the XML parser runs (it would drop CR)
 
@@ -55,21 +61,38 @@ def key_hash(key):
 
 
 def encode_text(text):
+    text = _LABEL.sub("", text)
     out, cursor = bytearray(), 0
     for match in _COLOUR.finditer(text):
         out += text[cursor:match.start()].encode("utf-8")
         if match.group(1) is None:
             out += b"</c>"
         else:
-            value = key_hash(match.group(1))
+            value = key_hash(_SHARED.get(match.group(1), match.group(1)))
             out += b"<c>" + bytes((value >> 6 * i & 63) + 65 for i in range(6))
         cursor = match.end()
     return bytes(out + text[cursor:].encode("utf-8"))
 
 
 def text_flags(text):
-    """Observed: 0 for text with CR line ends or a lone '%', 0x100 otherwise. Its use is unknown."""
-    return UNCLEAN if "\r" in text or "%" in _FORMAT.sub("", text) else CLEAN
+    """0 for text with a line break or an unpaired '%' at its end, 0x100 otherwise (its use is unknown)."""
+    return UNCLEAN if "\n" in text or text.replace("%%", "").endswith("%") else CLEAN
+
+
+def restore_formats(text, reference):
+    """Put back a format lost after a ``{?name}`` label, taken from the same label in the reference text.
+
+    The game's own tool does this too: Korean ``{?hero_names}% 영웅`` is stored as ``%s영웅``.
+    """
+    formats = {}
+    for match in _LABEL.finditer(reference):
+        if found := _FORMAT.match(reference, match.end()):
+            formats[match.group(1)] = found.group()
+
+    def fix(match):
+        found = formats.get(match.group(1))
+        return match.group() if found is None else f"{{?{match.group(1)}}}{found}"
+    return re.sub(r"\{\?([^{}]*)\}(?!%[-+0#]*\d*(?:\.\d*)?[A-Za-z])(?:% )?", fix, text)
 
 
 def build_loc2(entries):
@@ -163,8 +186,13 @@ def compile_string_table(path, raw):
         raise ValueError("string_table.xml path required")
     # The game looks for localization/[A-Za-z0-9_]*.loc2, so other characters cannot stay.
     stem = re.sub(r"[^A-Za-z0-9_]", "_", name[:-len(SUFFIX)])
-    out = tuple((f"{folder}{slash}{stem}_{language}.loc2", build_loc2(rows))
-                for language, rows in table_entries(raw).items() if rows)
+    tables = table_entries(raw)
+    reference = {}
+    for key, text in tables.get("english", ()):
+        reference.setdefault(key, text)
+    out = tuple((f"{folder}{slash}{stem}_{language}.loc2",
+                 build_loc2((key, restore_formats(text, reference.get(key, ""))) for key, text in rows))
+                for language, rows in tables.items() if rows)
     if not out:
         raise Loc2Error("NO_ENTRIES")
     return out
