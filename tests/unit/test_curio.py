@@ -4,6 +4,7 @@ import io
 
 import pytest
 
+from dd_viewer.backend.localization.loc2 import encode_text, key_hash, read_loc2
 from dd_viewer.backend.services.common.curio import COMMANDS, create
 from dd_viewer.backend.services.modding import curio_mod as cm
 from dd_viewer.shared.contracts.query import Query
@@ -276,3 +277,15 @@ def test_shapes_seen_in_the_installed_game_and_mods(tmp_path):
     assert cm.plan(plan_source, edit).ok
     edit["results"][-1]["outcomes"] = [["Blight 1", "x"]]
     assert not cm.plan(plan_source, edit).ok
+
+
+def test_written_names_come_with_the_compiled_files_the_game_reads(data, tmp_path):
+    source = data("curio.source", id="old_chest").data
+    edit = {**cm.edit_from(source), "names": {"english": "Oak Chest", "koreana": "참나무 상자"}}
+    made = cm.create().write(source, edit, tmp_path / "named")
+    assert made["refused"] is None
+    for language, text in edit["names"].items():
+        path = f"localization/my_old_chest_{language}.loc2"
+        assert path in made["result"]["written"]
+        found = read_loc2((tmp_path / "named" / path).read_bytes())[key_hash("str_curio_title_old_chest")]
+        assert [s.raw for s in found] == [encode_text(text)]
