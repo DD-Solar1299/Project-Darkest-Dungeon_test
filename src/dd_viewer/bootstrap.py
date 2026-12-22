@@ -163,6 +163,7 @@ def start_api(bridge,app_version,*,name=None,tiers=frozenset({1}),ui_open=None):
 def main(argv=None,*,app_root=None):
     args=list(sys.argv[1:] if argv is None else argv)
     app=QApplication([sys.argv[0]])
+    app.setStyle("Fusion")  # same drawing base on every Windows version; theme.py styles on top
     try:
         app_version=version("dd-viewer")
     except PackageNotFoundError:

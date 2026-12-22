@@ -3,6 +3,7 @@ import os
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
 import time
 from PySide6.QtWidgets import QApplication
+from dd_viewer.frontend.components.theme import DARK,LIGHT
 from PySide6.QtTest import QTest
 from dd_viewer.bootstrap import create_preferences,create_read_session,READ_ROUTES
 from dd_viewer.backend.services.common.navigation import RouteRegistry
@@ -101,9 +102,9 @@ def test_settings_draft_preview_apply_history_and_language():
         assert not window.read_panel.source_box.isVisible()
         theme=prefs.controls["theme"]
         theme.setCurrentIndex(theme.findData("light"))
-        assert "#f7f8fa" in window.styleSheet() and window.applied_settings.theme=="dark"
+        assert LIGHT["bg_app"] in window.styleSheet() and window.applied_settings.theme=="dark"
         prefs.cancel_button.click()
-        assert "#20242b" in window.styleSheet() and not prefs.patch().changes
+        assert DARK["bg_app"] in window.styleSheet() and not prefs.patch().changes
         prefs.sections.setCurrentIndex(3)
         mode=prefs.controls["search_mode"]
         mode.setCurrentIndex(mode.findData("enter"))

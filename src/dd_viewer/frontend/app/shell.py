@@ -1,9 +1,8 @@
 """P01 AppShell functional first slice, using shared navigation contract only."""
-from PySide6.QtCore import Qt,QTimer
-from PySide6.QtGui import QColor,QIcon,QPainter,QPen,QPixmap,QPolygonF,QShortcut,QKeySequence
-from PySide6.QtCore import QPointF,QRectF
+from PySide6.QtCore import QRect,Qt,QTimer
+from PySide6.QtGui import QPainter,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabel,QToolButton,
-    QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy,QStyle)
+    QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy)
 from dd_viewer.frontend.components.primitives import IntentToolButton,SelectField,ScrollContainer,SummaryCard,label as plain_label,CommittedSearchInput
 from dd_viewer.frontend.components.state import count_text
 from dd_viewer.frontend.ui_language import ui_text
@@ -12,7 +11,9 @@ from dd_viewer.frontend.app.navigation_state import NavigationState
 from dd_viewer.shared.models.navigation import RouteSupport,RouteResolution
 from dd_viewer.frontend.app.read_panel import ReadPanel
 from dd_viewer.frontend.app.workspace_page import WorkspacePage
-from dd_viewer.frontend.components.theme import stylesheet
+from dd_viewer.frontend.components.theme import palette,stylesheet,tokens
+from dd_viewer.frontend.components.icons import icon,set_icon,tint
+from dd_viewer.frontend.components.camp_banner import CampBanner
 from dd_viewer.frontend.app.preferences_panel import PreferencesPanel
 from dd_viewer.frontend.app.diagnostics_panel import DiagnosticsPanel,STATE_LABELS
 from dd_viewer.shared.models.preferences import FavoriteKind,FavoriteTarget,SettingsPatch
@@ -24,36 +25,33 @@ from dd_viewer.frontend.app.quick_lookup import QuickLookupWindow
 from dd_viewer.shared.models.home_purpose import QUICK_ROUTE
 
 
-def _icon(key):
-    # Original simple vector symbols, not extracted Figma/game assets.
-    pix=QPixmap(24,24)
-    pix.fill(Qt.GlobalColor.transparent)
-    p=QPainter(pix)
-    p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    p.setPen(QPen(QColor("#b0b7c5"),1.8,Qt.PenStyle.SolidLine,Qt.PenCapStyle.RoundCap,Qt.PenJoinStyle.RoundJoin))
-    def line(x,y,a,b): p.drawLine(QPointF(x,y),QPointF(a,b))
-    def poly(points): p.drawPolyline(QPolygonF([QPointF(x,y) for x,y in points]))
-    if key=="folder":
-        poly([(3,19),(3,5),(10,5),(12,8),(21,8),(21,19),(3,19)])
-    elif key=="star":
-        poly([(12,3),(15,9),(21,10),(17,15),(18,21),(12,18),(6,21),(7,15),(3,10),(9,9),(12,3)])
-    elif key=="shield":
-        poly([(4,5),(12,2),(20,5),(20,13),(16,19),(12,22),(8,19),(4,13),(4,5)])
-    elif key=="skull":
-        p.drawEllipse(QRectF(4,3,16,15));p.drawEllipse(QRectF(7,8,3,3));p.drawEllipse(QRectF(14,8,3,3))
-        poly([(8,16),(8,21),(16,21),(16,16)]);line(12,17,12,21)
-    elif key=="box":
-        poly([(3,7),(12,3),(21,7),(21,17),(12,21),(3,17),(3,7),(12,11),(21,7)]);line(12,11,12,21)
-    elif key=="map":
-        poly([(3,5),(9,3),(15,6),(21,4),(21,19),(15,21),(9,18),(3,20),(3,5)]);line(9,3,9,18);line(15,6,15,21)
-    elif key=="home":
-        poly([(2,11),(12,3),(22,11),(19,11),(19,21),(5,21),(5,11),(2,11)]);poly([(10,21),(10,15),(14,15),(14,21)])
-    elif key=="book":
-        poly([(3,4),(9,4),(12,7),(15,4),(21,4),(21,19),(15,19),(12,22),(9,19),(3,19),(3,4)]);line(12,7,12,22)
-    else:
-        poly([(4,21),(2,19),(12,9),(12,5),(17,2),(16,7),(21,6),(18,11),(14,12),(4,21)])
-    p.end()
-    return QIcon(pix)
+class NoticeLabel(QLabel):
+    """Takes space only while there is something to say."""
+    def __init__(self):
+        super().__init__()
+        self.setTextFormat(Qt.TextFormat.PlainText)
+        self.setWordWrap(True)
+        self.setObjectName("notice")
+        self.hide()
+
+    def setText(self,text):
+        super().setText(text)
+        self.setVisible(bool(text))
+
+    def clear(self):
+        self.setText("")
+
+
+class GroupButton(QToolButton):
+    """Menu group: icon and name on the left, open/closed arrow on the right."""
+    arrow=None
+
+    def paintEvent(self,event):
+        super().paintEvent(event)
+        if self.arrow is not None:
+            painter=QPainter(self)
+            self.arrow.paint(painter,QRect(self.width()-26,(self.height()-14)//2,14,14))
+            painter.end()
 
 
 class GroupWidget(QFrame):
@@ -62,23 +60,24 @@ class GroupWidget(QFrame):
         self.shell,self.group=shell,group
         layout=QVBoxLayout(self)
         layout.setContentsMargins(0,0,0,0)
-        layout.setSpacing(0)
-        self.button=QToolButton()
+        layout.setSpacing(2)
+        self.button=GroupButton()
         self.button.setObjectName("group_"+group.group_id)
-        self.button.setIcon(_icon(group.icon_key))
-        self.button.setFixedHeight(36)
+        self.button.setProperty("navLevel","group")
+        set_icon(self.button,group.icon_key,only=False)
+        self.button.setFixedHeight(40)
         self.button.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Fixed)
         self.button.clicked.connect(lambda: shell.group_clicked(group))
         layout.addWidget(self.button)
         self.sub=QWidget()
         children=QVBoxLayout(self.sub)
-        children.setContentsMargins(18,0,0,0)
-        children.setSpacing(0)
+        children.setContentsMargins(24,0,0,6)
+        children.setSpacing(2)
         self.items=[]
         for route in group.routes:
             button=QToolButton()
             button.setObjectName("route_"+route.route_id)
-            button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+            button.setProperty("navLevel","route")
             button.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Fixed)
             button.setFixedHeight(32)
             button.clicked.connect(lambda checked=False,r=route: shell.open_route(r.route_id))
@@ -95,11 +94,21 @@ class GroupWidget(QFrame):
     def update_view(self):
         state=self.shell.state
         name=self.shell.route_label(self.group)
-        marker = ("▾ " if state.expanded(self.group.group_id) else "▸ ") if self.group.routes else ""
-        self.button.setText("" if state.collapsed else marker+name)
+        opened=state.expanded(self.group.group_id)
+        self.button.setText("" if state.collapsed else name)
+        colors=self.shell.colors
+        self.button.arrow=(icon("chevron_down" if opened else "chevron_right",colors["text_disabled"])
+            if self.group.routes and not state.collapsed else None)
+        # Collapsed menus hide their pages, so the group itself shows where the user is.
+        inside=state.active_route==self.group.group_id or any(r.route_id==state.active_route for r in self.group.routes)
+        set_icon(self.button,self.group.icon_key,tone="accent" if inside else "text_muted",only=state.collapsed)
+        self.button.setProperty("insideGroup",inside)
+        self.button.setProperty("activeRoute",state.active_route==self.group.group_id or (inside and state.collapsed))
+        self.button.style().unpolish(self.button)
+        self.button.style().polish(self.button)
+        tint(self.button,colors)
         self.button.setAccessibleName(name)
         self.button.setToolTip(name)
-        self.button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly if state.collapsed else Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.sub.setVisible(bool(self.group.routes) and state.expanded(self.group.group_id))
         for route,button in self.items:
             label=self.shell.route_label(route)
@@ -110,6 +119,8 @@ class GroupWidget(QFrame):
             button.setProperty('activeRoute',state.active_route==route.route_id)
             button.style().unpolish(button)
             button.style().polish(button)
+            set_icon(button,"dot",tone="accent" if state.active_route==route.route_id else "scroll_handle",size=12,only=False)
+            tint(button,colors)
             button.setToolTip(label if route.support is RouteSupport.READY else self.shell.reason(route.support))
 
 
@@ -157,8 +168,11 @@ class AppShell(QMainWindow):
         self.toolbar.setObjectName("toolbar")
         self.toolbar.setFixedHeight(56)
         top=QHBoxLayout(self.toolbar)
-        top.setContentsMargins(8,4,8,4)
+        top.setContentsMargins(12,8,12,8)
+        top.setSpacing(6)
         self.logo=self._button("DD Viewer",lambda:self.open_route("home"))
+        self.logo.setObjectName("brandButton")
+        set_icon(self.logo,"flame",tone="accent",size=22,only=False)
         self.shortcut_board=ShortcutBoard()
         self.shortcut_dialog=None
         self.shortcut_button=self._button("+",self.show_shortcuts)
@@ -168,6 +182,8 @@ class AppShell(QMainWindow):
         self.quick_shortcut=QShortcut(QKeySequence("Ctrl+Shift+F"),self)
         self.quick_shortcut.activated.connect(self.show_quick_lookup)
         self.current=self._button('',self.show_location_menu)
+        self.current.setObjectName("locationButton")
+        set_icon(self.current,"chevron_down",tone="text_disabled",size=14,only=False)
         self.current.setFixedWidth(190)
         self.search=CommittedSearchInput()
         self.search.setEnabled(bridge is not None)
@@ -194,20 +210,30 @@ class AppShell(QMainWindow):
             top.addWidget(self.history_button)
         for widget in (self.lang,self.favorite,self.settings,self.exit):
             top.addWidget(widget)
+        for button,key,tone in ((self.shortcut_button,"plus","accent"),(self.quick_button,"bolt","accent"),
+                (self.search_button,"search","text_muted"),(self.search_options_button,"options","text_muted"),
+                (self.favorite,"star","text_muted"),(self.settings,"settings","text_muted"),(self.exit,"close","text_muted")):
+            set_icon(button,key,tone=tone)
+            button.setFixedSize(38,36)
+        if self.settings_service is not None:
+            set_icon(self.history_button,"history")
+            self.history_button.setFixedSize(38,36)
         root.addWidget(self.toolbar)
         body=QHBoxLayout()
         body.setSpacing(0)
         self.sidebar=QFrame()
         self.sidebar.setObjectName("sidebar")
         side=QVBoxLayout(self.sidebar)
-        side.setContentsMargins(4,4,4,4)
+        side.setContentsMargins(7,10,7,8)
         self.hamburger=self._button("☰",self.toggle_sidebar)
+        set_icon(self.hamburger,"menu")
+        self.hamburger.setFixedSize(40,36)
         side.addWidget(self.hamburger)
         self.scroll=ScrollContainer(vertical_only=True)
         content=QWidget()
         rows=QVBoxLayout(content)
         rows.setContentsMargins(0,0,0,0)
-        rows.setSpacing(0)
+        rows.setSpacing(3)
         self.groups=[]
         for group in navigation.groups():
             widget=GroupWidget(self,group)
@@ -220,21 +246,20 @@ class AppShell(QMainWindow):
         main_scroll=ScrollContainer()
         page=QWidget()
         self.page_layout=QVBoxLayout(page)
-        self.page_layout.setContentsMargins(24,24,24,24)
+        self.page_layout.setContentsMargins(28,24,28,24)
+        self.page_layout.setSpacing(12)
         self.page_title=plain_label()
         self.page_title.setObjectName("pageTitle")
         self.page_title.setWordWrap(True)
-        self.camp=plain_label()
-        self.camp.setObjectName("camp")
-        self.camp.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.camp.setWordWrap(True)
-        self.camp.setMinimumHeight(160)
+        banner_title=plain_label("DD Viewer")
+        banner_title.setObjectName("bannerTitle")
         self.summary=plain_label()
         self.summary.setWordWrap(True)
-        self.notice=plain_label()
-        self.notice.setWordWrap(True)
-        self.notice.setObjectName("notice")
-        self.home_card=SummaryCard(self.camp,self.summary)
+        self.summary.setObjectName("bannerText")
+        self.camp=CampBanner(banner_title,self.summary)
+        self.notice=NoticeLabel()
+        self.home_card=SummaryCard(self.camp)
+        self.home_card.layout().setContentsMargins(0,0,0,0)
         self.home_purpose=HomePurposePanel(self,self.ui_layout)
         for w in (self.page_title,self.home_card,self.home_purpose,self.notice):
             self.page_layout.addWidget(w)
@@ -322,7 +347,7 @@ class AppShell(QMainWindow):
         self.bottom.setObjectName("statusbar")
         self.bottom.setFixedHeight(36)
         status=QHBoxLayout(self.bottom)
-        status.setContentsMargins(8,0,8,0)
+        status.setContentsMargins(12,2,12,2)
         self.labels=[plain_label(wrap=False) for _ in range(5)]
         if self.diagnostic_panel is not None:
             self.labels[0]=self._button("Alpha",lambda:self.open_diagnostics(0))
@@ -343,12 +368,17 @@ class AppShell(QMainWindow):
         status.addWidget(self.back_button)
         self.forward_button=self._button("→",self.go_forward)
         status.addWidget(self.forward_button)
+        for button,key in ((self.back_button,"back"),(self.forward_button,"forward")):
+            set_icon(button,key,size=18)
+            button.setFixedSize(38,28)
         root.addWidget(self.bottom)
         self._system_dark=self.palette().window().color().lightness()<128
         self.preview_theme(self.applied_settings.theme if self.applied_settings else "dark")
         self.resize(1280,800)
+        # Start with no control highlighted; the first Tab goes to the toolbar.
+        central.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
+        central.setFocus()
         self.retranslate()
-        self.update_sidebar()
 
     def _button(self,text,slot):
         return IntentToolButton(text,slot)
@@ -424,7 +454,6 @@ class AppShell(QMainWindow):
         else:
             self.language=language
             self.retranslate()
-            self.update_sidebar()
             if self.read_panel is not None:
                 self.read_panel.search_changed()
 
@@ -435,10 +464,15 @@ class AppShell(QMainWindow):
 
     def preview_theme(self,theme):
         if hasattr(self,"_system_dark"):
+            self.colors=tokens(theme,system_dark=self._system_dark)
+            self.setPalette(palette(theme,system_dark=self._system_dark))
             self.setStyleSheet(stylesheet(theme,system_dark=self._system_dark))
+            for button in self.findChildren(QToolButton):
+                tint(button,self.colors)
             if getattr(self,"quick_window",None) is not None:
                 # The quick window is a separate top-level window (stays visible while the main
                 # window is minimized), so it does not inherit the stylesheet by parenting.
+                self.quick_window.setPalette(self.palette())
                 self.quick_window.setStyleSheet(self.styleSheet())
 
     def install_settings(self,snapshot):
@@ -450,7 +484,6 @@ class AppShell(QMainWindow):
         if self.preference_panel is not None:
             self.preference_panel.load_settings(snapshot)
         self.retranslate()
-        self.update_sidebar()
         if self.read_panel is not None and (previous is None or
             (previous.ui_language,previous.game_language,previous.search_mode)!=(snapshot.ui_language,snapshot.game_language,snapshot.search_mode)):
             self.read_panel.search_changed()
@@ -480,7 +513,10 @@ class AppShell(QMainWindow):
     def update_favorites(self):
         target=self.page_target()
         self.favorite.setEnabled(target is not None)
-        self.favorite.setText("★" if self.is_favorite(target) else "☆")
+        favored=self.is_favorite(target)
+        self.favorite.setText("★" if favored else "☆")
+        set_icon(self.favorite,"star_filled" if favored else "star",tone="accent" if favored else "text_muted")
+        tint(self.favorite,self.colors)
         if self.preference_panel is not None:
             self.preference_panel.render_favorites()
         if self.read_panel is not None:
@@ -523,6 +559,7 @@ class AppShell(QMainWindow):
         for b,key in ((self.forward_button,"alpha.shell.forward"),(self.shortcut_button,"alpha.shortcut.title"),(self.quick_button,"alpha.quick.open")):
             b.setToolTip(self.ui(key));b.setAccessibleName(self.ui(key))
         self.page_title.setText(label)
+        self.page_title.setVisible(self.state.active_route!="home")
         self.home_card.setVisible(self.state.active_route=="home")
         self.camp.setVisible(self.state.active_route=="home")
         self.summary.setVisible(self.state.active_route=="home")
@@ -530,7 +567,6 @@ class AppShell(QMainWindow):
         self.home_purpose.render()
         if self.quick_window is not None:
             self.quick_window.translate()
-        self.camp.setText(self.ui("label.camp_image_not_supplied"))
         self.update_home_sources()
         self.notice.clear()
         values=("Alpha",self.ui("label.sources_unknown"),self.ui("label.records.ece84ae1"),
@@ -595,6 +631,7 @@ class AppShell(QMainWindow):
             self.diagnostic_panel.translate()
             self.show_diagnostics_section()
             self.update_diagnostics()
+        self.update_sidebar()
 
     def update_home_sources(self):
         t=self.tr_pair
@@ -829,6 +866,7 @@ class AppShell(QMainWindow):
         """SCN-QUICK: open the read-only quick lookup window (optionally with a query)."""
         if self.quick_window is None:
             self.quick_window=QuickLookupWindow(self,self.bridge,self.ui_layout)
+            self.quick_window.setPalette(self.palette())
             self.quick_window.setStyleSheet(self.styleSheet())
         self.quick_window.present()
         if isinstance(query,str) and query.strip():

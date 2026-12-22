@@ -167,6 +167,6 @@ class SummaryCard(QFrame):
         super().__init__(parent)
         self.setProperty("component","summaryCard")
         layout=QVBoxLayout(self)
-        layout.setContentsMargins(8,8,8,8)
+        layout.setContentsMargins(16,14,16,14)
         for widget in widgets:
             layout.addWidget(widget)
