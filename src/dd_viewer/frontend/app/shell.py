@@ -791,6 +791,15 @@ class AppShell(QMainWindow):
             if result.supported:
                 self.hero_template_panel.open_params(address.params)
             return result
+        if address.route_id=='hero.list' and address.params and self.hero_list_panel is not None:
+            # dd1://hero.list?q=<text> opens the hero list filtered by name or ID.
+            if {k for k,_ in address.params}!={"q"}:
+                self.notice.setText(self.ui("alpha.address.unsupported"))
+                return RouteResolution(address.route_id,False,"address_params_not_supported")
+            result=self.open_route(address.route_id)
+            if result.supported:
+                self.hero_list_panel.open_params(address.route_id,address.params)
+            return result
         owner=self.module_for_route(address.route_id)
         if owner is not None:
             # Screen-module route: the module declares which address parameters it accepts.

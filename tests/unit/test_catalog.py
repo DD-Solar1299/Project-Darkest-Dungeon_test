@@ -352,8 +352,9 @@ def test_effect_and_buff_codex_link_both_ways(tmp_path):
 
 def test_app_routes_are_all_supported():
     """The app's enabled route list must build (a bad route stops the app at start)."""
-    from dd_viewer.bootstrap import APP_ROUTES
+    from dd_viewer.bootstrap import APP_ROUTES, module_routes
     from dd_viewer.backend.services.common.navigation import RouteRegistry
     from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE
-    registry = RouteRegistry(enabled_routes=APP_ROUTES)
+    from dd_viewer.modules import modules
+    registry = RouteRegistry(enabled_routes=(*APP_ROUTES, *module_routes()), extensions=modules())
     assert all(registry.resolve_menu(r).supported for r in CATEGORY_BY_ROUTE)
