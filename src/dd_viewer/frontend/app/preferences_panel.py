@@ -9,6 +9,7 @@ from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
 from dd_viewer.shared.models.preferences import FavoriteKind,SettingsPatch,SETTINGS_SECTIONS,SETTINGS_FIELDS
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.navigation import RouteSupport
+from dd_viewer.frontend.app.extension_panel import ExtensionSettings
 
 
 class PreferencesPanel(QWidget):
@@ -104,6 +105,9 @@ class PreferencesPanel(QWidget):
                 control.toggled.connect(self.save_api_settings)
                 layout.addWidget(control)
             self.forms["CFG-09"]=form
+        # CFG-08: links, add-ons and guides; its draft follows this panel's Apply/Cancel.
+        self.extensions=ExtensionSettings(shell,lambda:self.update_draft_buttons())
+        self.forms["CFG-08"]=self.extensions
         self.history_list=ProjectionList()
         self.history_list.setMaximumHeight(120)
         self.history_list.itemActivated.connect(lambda item:self.shell.use_history(item.text()))
@@ -155,7 +159,7 @@ class PreferencesPanel(QWidget):
         self.sections.setAccessibleName(self.shell.ui("hint.settings_section"))
         self.volatile_note.setText(self.shell.ui("alpha.fa08.preferences_panel.3")
             if self.shell.app_data_root is not None else self.shell.ui("label.session_preferences_cleared_on_exit_supported_fields_only"))
-        section_keys=("alpha.ui.general","alpha.ui.paths","language.language","common.search","alpha.ui.shortcuts","common.workspace","alpha.ui.logs","alpha.ui.external_links","alpha.ui.ai_integration")
+        section_keys=("alpha.ui.general","alpha.ui.paths","language.language","common.search","alpha.ui.shortcuts","common.workspace","alpha.ui.logs","alpha.extensions.section","alpha.ui.ai_integration")
         for i,((key,_,_),label_key) in enumerate(zip(SETTINGS_SECTIONS,section_keys)):
             self.sections.setItemText(i,key+" "+ui(label_key))
         labels={"theme":"label.theme_live_preview","ui_language":"language.program_language",
@@ -179,6 +183,7 @@ class PreferencesPanel(QWidget):
             (self.reset_button,"label.reset_section"),(self.reset_all_button,"label.reset_supported_settings"),
             (self.history_remove,"label.remove_selected_history"),(self.history_clear,"label.clear_history")):
             w.setText(ui(key));w.setAccessibleName(ui(key))
+        self.extensions.translate()
         self.render_favorites()
         self.render_history()
         self.show_section()
@@ -218,6 +223,8 @@ class PreferencesPanel(QWidget):
             message=self.shell.ui("alpha.api.running" if self.shell.api_running else "alpha.api.stopped")
         elif self.section_id=="CFG-09":
             message=self.shell.ui("status.mcp_off_connection_verification_pending")
+        elif self.section_id=="CFG-08":
+            message=self.shell.ui("alpha.extensions.hint")
         elif self.section_id in self.forms:
             message=self.shell.ui("label.other_fields_in_this_section_are_pending")
         else:
@@ -248,8 +255,11 @@ class PreferencesPanel(QWidget):
                 values.append((key,value))
         return SettingsPatch(self.active.revision,tuple(values))
 
+    def dirty(self):
+        return bool(self.patch().changes) or self.extensions.dirty()
+
     def update_draft_buttons(self):
-        dirty=bool(self.patch().changes)
+        dirty=self.dirty()
         self.apply_button.setEnabled(dirty)
         self.cancel_button.setEnabled(dirty)
 
@@ -258,6 +268,13 @@ class PreferencesPanel(QWidget):
         self.update_draft_buttons()
 
     def apply_draft(self):
+        if self.extensions.dirty():
+            if not self.extensions.apply():
+                return False
+            if not self.patch().changes:
+                self.status.setText(self.shell.ui("alpha.fa08.preferences_panel.4")
+                    if self.shell.app_data_root is not None else self.shell.ui("status.applied_for_this_session"))
+                return True
         result=self.settings.apply(self.patch())
         if result.status is not ResultStatus.OK:
             self.status.setText(self.shell.ui("alpha.fa08.preferences_panel.6")
@@ -269,12 +286,13 @@ class PreferencesPanel(QWidget):
         return True
 
     def discard_draft(self):
+        self.extensions.discard()
         self.load_settings(self.settings.get().data)
         self.shell.preview_theme(self.active.theme)
         self.status.setText(self.shell.ui("status.changes_discarded"))
 
     def can_leave(self):
-        if not self.patch().changes:
+        if not self.dirty():
             return True
         choice=question(self,self.shell.ui("label.unapplied_settings"),
             self.shell.ui("label.apply_pending_changes"),allow_discard=True)
