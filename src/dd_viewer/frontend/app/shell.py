@@ -300,14 +300,18 @@ class AppShell(QMainWindow):
             from dd_viewer.frontend.app.resume_panel import ResumePanel
             self.resume_panel=ResumePanel(self,self.resume_service)
             self.page_layout.addWidget(self.resume_panel)
-        if navigation.resolve_menu('tools.mod_builder').supported:
+        if navigation.resolve_menu('hero.settings').supported:
+            # REQ-HERO-SETTING-001 SET-01/02: new hero creation belongs to Hero Settings.
             if self.hero_template_service is None:
                 # Composition root normally injects this (with the app's protected folders).
                 from dd_viewer.backend.services.modding.hero_template_io import HeroTemplateService
                 self.hero_template_service=HeroTemplateService()
             from dd_viewer.frontend.app.hero_template_panel import HeroTemplatePanel
             self.hero_template_panel=HeroTemplatePanel(self,self.hero_template_service)
-            self.page_layout.addWidget(self.hero_template_panel)
+            if self.hero_comic_settings_panel is not None:
+                self.hero_template_panel.embed_in(self.hero_comic_settings_panel.sections)
+            else:
+                self.page_layout.addWidget(self.hero_template_panel)
         self.page_layout.addStretch()
         main_scroll.setWidget(page)
         body.addWidget(main_scroll,1)
@@ -752,10 +756,10 @@ class AppShell(QMainWindow):
                 return RouteResolution(QUICK_ROUTE,False,"address_params_not_supported")
             self.show_quick_lookup(address.param("query"))
             return RouteResolution(QUICK_ROUTE,True)
-        if address.route_id=='tools.mod_builder' and address.params and self.hero_template_panel is not None:
-            # dd1://tools.mod_builder?kind=hero[&id=..&base=..] only fills the wizard form.
+        if address.route_id=='hero.settings' and address.params and self.hero_template_panel is not None:
+            # dd1://hero.settings?new=hero[&id=..&base=..] opens "new hero" and only fills the form.
             names={k for k,_ in address.params}
-            if dict(address.params).get("kind")!="hero" or not names<={"kind","id","base"}:
+            if dict(address.params).get("new")!="hero" or not names<={"new","id","base"}:
                 return RouteResolution(address.route_id,False,"address_params_not_supported")
             result=self.open_route(address.route_id)
             if result.supported:
