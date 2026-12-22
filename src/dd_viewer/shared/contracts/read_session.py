@@ -14,6 +14,7 @@ from dd_viewer.shared.contracts.result import Result
 from dd_viewer.shared.contracts.workspace_session import WorkspaceIntent
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent
 from dd_viewer.shared.contracts.workspace_project import ProjectIntent
+from dd_viewer.shared.contracts.workspace_store import StoreIntent
 from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent
 
 SOURCE_TYPES=(SourceType.BASE_GAME,SourceType.LOCAL_MOD,SourceType.STEAM_MOD,SourceType.USER_CUSTOM)
@@ -80,7 +81,7 @@ class ReadCommand:
     confirmed: bool = False
     record_ref: RecordRef | None = None
     expected_index_revision: int | None = None
-    workspace: WorkspaceIntent | CopyIntent | ProjectIntent | SkinPlanIntent | None = None
+    workspace: WorkspaceIntent | CopyIntent | ProjectIntent | StoreIntent | SkinPlanIntent | None = None
     hero_language: str|None=None
     hero_reference_language: str|None=None
     roster_preview: bool=False
@@ -197,7 +198,7 @@ class ReadCommand:
                 or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.workspace))):
                 raise ValueError("translation read request required")
         if self.operation is ReadOperation.WORKSPACE:
-            if not isinstance(self.workspace, (WorkspaceIntent, CopyIntent, ProjectIntent, SkinPlanIntent)) or self.confirmed or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.query,self.record_ref,self.expected_index_revision)) or self.source_types:
+            if not isinstance(self.workspace, (WorkspaceIntent, CopyIntent, ProjectIntent, StoreIntent, SkinPlanIntent)) or self.confirmed or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.query,self.record_ref,self.expected_index_revision)) or self.source_types:
                 raise ValueError('workspace envelope must contain only typed intent')
         elif self.workspace is not None:
             raise ValueError('unexpected workspace intent')

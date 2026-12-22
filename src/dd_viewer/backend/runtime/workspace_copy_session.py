@@ -22,6 +22,8 @@ from dd_viewer.backend.workspace.serializer import TEXT, MAX_BYTES, copyable
 from dd_viewer.shared.contracts.workspace_project import ProjectIntent,ProjectOperation,ProjectTarget
 from dd_viewer.backend.runtime.workspace_project_session import ProjectEditor
 from dd_viewer.backend.runtime.skin_plan_session import SkinPlanDraftSession
+from dd_viewer.shared.contracts.workspace_store import StoreIntent, StoreOperation as StoreOp, SavedProjectRow
+from dd_viewer.backend.settings.workspace_save_storage import SessionWorkspaceSaveStorage, SavedProject, now as saved_now
 
 MAX_ROWS = 250
 MAX_DRAFTS = 16
@@ -29,8 +31,9 @@ MAX_DRAFT_BYTES = 64*1024*1024
 PLAN_TTL = 120
 
 class WorkspaceCopySession:
-    def __init__(self, index, store, read, *, editor_factory=None, serializer=None, clock=monotonic):
+    def __init__(self, index, store, read, *, editor_factory=None, serializer=None, clock=monotonic, saves=None):
         self._index, self._store, self._read, self._clock = index, store, read, clock
+        self._saves = saves if saves is not None else SessionWorkspaceSaveStorage()
         self._owner = get_ident()
         self._drafts = {}
         self._editors = {}
@@ -67,7 +70,14 @@ class WorkspaceCopySession:
             self._result,self._outcome,targets=self._targets,hero_ref=self._hero_ref,hero_scope=self._hero_scope,
             scope_notes=self._scope_notes,scope_blocked=self._scope_blocked,
             preview_target_id=self._pending[0].request.workspace_id if self._pending else None,
-            preview_target_generation=self._pending[0].request.generation if self._pending else None)
+            preview_target_generation=self._pending[0].request.generation if self._pending else None,
+            **self._saved_rows())
+
+    def _saved_rows(self):
+        saved=self._saves.list()
+        rows=tuple(SavedProjectRow(p.workspace_id,p.generation,p.saved_at,tuple(f.path for f in p.files),
+            sum(len(f.content) for f in p.files),p.workspace_id in self._drafts) for p in saved)
+        return dict(saved=rows,saves_persistent=self._saves.persistent,save_load_errors=getattr(self._saves,"load_errors",0))
 
     def _list(self, scopes):
         self._hero_ref=self._hero_scope=self._hero_info=None
@@ -280,17 +290,56 @@ class WorkspaceCopySession:
         if editor is not None:
             candidate=editor.service.append_staged(stage)
         self._drafts[candidate.workspace_id]=candidate
+        self._targets=self._project_targets(candidate,stage.files)
+        self._outcome="STAGED" if all(d.status is CopyStatus.STAGED for d in stage.report.items) else "PARTIAL"
+
+    def _project_targets(self,draft,files):
         targets=[]
-        for f in stage.files:
+        for f in files:
             try:
-                rows,_=self._serializer.editable_tokens(candidate.workspace_id,f) if self._serializer is not None else ((),False)
+                rows,_=self._serializer.editable_tokens(draft.workspace_id,f) if self._serializer is not None else ((),False)
                 supported=bool(rows)
             except (ValueError,TypeError,UnicodeError,RecursionError):
                 supported=False
-            targets.append(ProjectTarget(candidate.workspace_id,candidate.generation,f.file_id,f.path,supported,
+            targets.append(ProjectTarget(draft.workspace_id,draft.generation,f.file_id,f.path,supported,
                 "workspace_lexical_editor" if supported else "no_supported_lexical_token"))
-        self._targets=tuple(targets)
-        self._outcome="STAGED" if all(d.status is CopyStatus.STAGED for d in stage.report.items) else "PARTIAL"
+        return tuple(targets)
+
+    def _saved_projects(self,intent):
+        """App-data save/reopen of copies. Never touches a registered source."""
+        op=intent.operation
+        if op is StoreOp.LIST:
+            return replace(self._view(),outcome="SAVES_LISTED")
+        if op is StoreOp.SAVE:
+            draft=self._drafts.get(intent.workspace_id)
+            if draft is None or draft.generation!=intent.generation:
+                raise ValueError("unknown or stale project")
+            if not draft.files or any(f.origin is None for f in draft.files):
+                raise ValueError("only copies with exact origins can be saved")
+            self._saves.save(SavedProject(draft.workspace_id,draft.generation,saved_now(),draft.files))
+            return replace(self._view(),outcome="SAVED")
+        if op is StoreOp.DELETE:
+            if intent.workspace_id in self._drafts and self._saves.get(intent.workspace_id) is None:
+                raise LookupError("no saved workspace")
+            self._saves.delete(intent.workspace_id)
+            return replace(self._view(),outcome="DELETED")
+        # RESTORE: publish the saved bytes as a new volatile draft with the same identity.
+        if self._pending is not None:
+            raise ValueError("cancel copy preview first")
+        if intent.workspace_id in self._drafts:
+            raise ValueError("saved project is already open")
+        if len(self._drafts)>=MAX_DRAFTS:
+            raise ValueError("volatile draft count limit")
+        project=self._saves.get(intent.workspace_id)
+        if project is None:
+            raise LookupError("no saved workspace")
+        used=sum(len(f.content) for d in self._drafts.values() for f in d.files)
+        if used+sum(len(f.content) for f in project.files)>MAX_DRAFT_BYTES:
+            raise ValueError("volatile copy storage budget")
+        draft=new_draft(project.workspace_id,project.files)
+        self._drafts[draft.workspace_id]=draft
+        self._targets=self._project_targets(draft,draft.files)
+        return replace(self._view(),outcome="RESTORED")
 
     def execute_skin_plan(self,intent,*,scan,cancelled):
         self._guard()
@@ -307,6 +356,8 @@ class WorkspaceCopySession:
         # Preserve existing copy and skin previews, selections and results.
         if isinstance(intent,CopyIntent) and intent.operation is Op.IMPORT_STATUS:
             return replace(self._view(),outcome="IMPORT_BLOCKED")
+        if isinstance(intent,StoreIntent):
+            return self._saved_projects(intent)
         self._skin_plans.cancel()
         if isinstance(intent,ProjectIntent):
             if self._pending is not None:

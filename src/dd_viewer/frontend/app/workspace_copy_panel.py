@@ -8,6 +8,7 @@ from dd_viewer.frontend.components.primitives import ActionButton,ReadOnlyText
 from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent,CopyOperation as Op,CopyProjectsView
+from dd_viewer.shared.contracts.workspace_store import StoreIntent,StoreOperation as Store
 from dd_viewer.shared.contracts.result import ResultStatus
 
 class WorkspaceCopyPanel(QWidget):
@@ -41,6 +42,27 @@ class WorkspaceCopyPanel(QWidget):
             self.buttons[op]=button
             row.addWidget(button)
         layout.addLayout(row)
+        # Saved copies: app data folder only; reopening makes a new volatile draft.
+        saved_row=QHBoxLayout()
+        self.save_button=ActionButton(role="primary")
+        self.save_button.setObjectName("workspace_store_save")
+        self.saved=QComboBox()
+        self.saved.setObjectName("workspace_store_list")
+        self.restore_button=ActionButton()
+        self.restore_button.setObjectName("workspace_store_restore")
+        self.delete_button=ActionButton(role="secondary")
+        self.delete_button.setObjectName("workspace_store_delete")
+        self.save_button.clicked.connect(lambda:self.store_request(Store.SAVE))
+        self.restore_button.clicked.connect(lambda:self.store_request(Store.RESTORE))
+        self.delete_button.clicked.connect(lambda:self.store_request(Store.DELETE))
+        self.saved.currentIndexChanged.connect(self.update_buttons)
+        self.projects.currentIndexChanged.connect(self.update_buttons)
+        for w in (self.save_button,self.saved,self.restore_button,self.delete_button):
+            saved_row.addWidget(w)
+        layout.addLayout(saved_row)
+        self.saved_note=QLabel()
+        self.saved_note.setWordWrap(True)
+        layout.addWidget(self.saved_note)
         self.details=ReadOnlyText()
         layout.addWidget(self.details)
         self.sources.itemSelectionChanged.connect(self.update_buttons)
@@ -57,6 +79,10 @@ class WorkspaceCopyPanel(QWidget):
         for op,b in self.buttons.items():
             b.setText(self.shell.ui(labels[op]))
             b.setAccessibleName(b.text())
+        for b,key in ((self.save_button,"alpha.workspace.save_copy"),(self.restore_button,"alpha.workspace.open_saved"),(self.delete_button,"alpha.workspace.delete_saved")):
+            b.setText(self.shell.ui(key))
+            b.setAccessibleName(b.text())
+        self.saved.setAccessibleName(self.shell.ui("alpha.workspace.saved_copies"))
         self.projects.setAccessibleName(self.shell.ui("hint.target_workspace_draft"))
         self.sources.setAccessibleName(self.shell.ui("hint.indexed_text_files_from_registered_sources"))
         self.render()
@@ -104,6 +130,53 @@ class WorkspaceCopyPanel(QWidget):
         self.projects.blockSignals(False)
         self.sources.blockSignals(False)
         self.details.setPlainText("\n".join(lines))
+        self.render_saved()
+        self.update_buttons()
+
+    def render_saved(self):
+        v=self.view
+        current=self.saved.currentData()
+        self.saved.blockSignals(True)
+        self.saved.clear()
+        notes=[self.shell.ui("alpha.workspace.saved_copies")]
+        if v is not None:
+            for row in v.saved:
+                if not row.opened:
+                    self.saved.addItem(self.shell.ui("alpha.workspace.saved_row").format(paths=", ".join(row.paths),
+                        generation=row.generation,saved_at=row.saved_at),row.workspace_id)
+            if not v.saves_persistent:
+                notes.append(self.shell.ui("alpha.workspace.saved_memory_only"))
+            if v.save_load_errors:
+                notes.append(self.shell.ui("alpha.workspace.saved_load_errors").format(count=v.save_load_errors))
+        if self.saved.count()==0:
+            self.saved.addItem(self.shell.ui("alpha.workspace.no_saved"),None)
+        self.saved.setCurrentIndex(max(0,self.saved.findData(current)))
+        self.saved.blockSignals(False)
+        self.saved_note.setText(" · ".join(notes))
+
+    def store_request(self,op):
+        self.update_buttons()
+        button={Store.SAVE:self.save_button,Store.RESTORE:self.restore_button,Store.DELETE:self.delete_button}[op]
+        if not button.isEnabled():
+            return
+        if op is Store.SAVE:
+            target=self.projects.currentData()
+            if not confirm(self,self.shell.ui("alpha.workspace.save_copy"),self.shell.ui("alpha.workspace.save_confirm")):
+                return
+            kwargs=dict(workspace_id=target[0],generation=target[1],confirmed=True)
+        else:
+            ws=self.saved.currentData()
+            if op is Store.DELETE and not confirm(self,self.shell.ui("alpha.workspace.delete_saved"),self.shell.ui("alpha.workspace.delete_confirm")):
+                return
+            kwargs=dict(workspace_id=ws,confirmed=op is Store.DELETE)
+        if not self.bridge.accepting or self.task_id is not None:
+            return
+        try:
+            task=self.bridge.submit(ReadCommand(ReadOperation.WORKSPACE,workspace=StoreIntent(op,**kwargs)))
+            self.task_id=task.operation_id
+        except (ValueError,TypeError):
+            self.stale=True
+            self.render()
         self.update_buttons()
 
     def update_buttons(self,*_):
@@ -118,6 +191,11 @@ class WorkspaceCopyPanel(QWidget):
         self.buttons[Op.APPLY].setEnabled(fresh and pending is not None and any(r.status=="READY" for r in self.view.results))
         self.buttons[Op.CANCEL].setEnabled(fresh and pending is not None)
         self.projects.setEnabled(fresh and pending is None)
+        self.save_button.setEnabled(fresh and pending is None and self.projects.currentData() is not None)
+        has_saved=self.saved.currentData() is not None
+        self.saved.setEnabled(fresh and has_saved)
+        self.restore_button.setEnabled(fresh and has_saved and pending is None)
+        self.delete_button.setEnabled(fresh and has_saved)
         self.sources.setEnabled(fresh and pending is None)
 
     def request(self,op):
@@ -172,7 +250,7 @@ class WorkspaceCopyPanel(QWidget):
             self.view=result.data
             self.stale=False
             self.possibly_dirty=any(d.dirty for d in self.view.drafts)
-            self.projects_changed.emit(self.view,self.view.outcome in ('STAGED','PARTIAL'))
+            self.projects_changed.emit(self.view,self.view.outcome in ('STAGED','PARTIAL','RESTORED'))
         else:
             self.stale=True
         self.render()
