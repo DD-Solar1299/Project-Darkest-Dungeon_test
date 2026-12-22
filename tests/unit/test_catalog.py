@@ -271,7 +271,7 @@ def test_curio_library_blocks_props_and_dungeon_links(tmp_path):
     assert detail.description == "A traveller's pack."
     sections = {s.title_key: s for s in detail.sections}
     basic = dict(sections["alpha.catalog.section.basic"].rows)
-    assert basic["alignment"] == "Good" and basic["region"] == "ALL" and basic["tags"] == "Treasure"
+    assert basic["alignment"] == "Good" and basic["region"] == "ALL" and basic["tags"] == "Treasure, All"
     results = dict(sections["alpha.catalog.section.curio_results"].rows)
     assert results["Loot 75.00%"] == "A ×2" and "Nothing 25.00%" in results
     assert dict(sections["alpha.catalog.section.curio_items"].rows)["skeleton_key"].startswith("Loot")
@@ -352,8 +352,9 @@ def test_effect_and_buff_codex_link_both_ways(tmp_path):
 
 def test_app_routes_are_all_supported():
     """The app's enabled route list must build (a bad route stops the app at start)."""
-    from dd_viewer.bootstrap import APP_ROUTES
+    from dd_viewer.bootstrap import APP_ROUTES, module_routes
     from dd_viewer.backend.services.common.navigation import RouteRegistry
     from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE
-    registry = RouteRegistry(enabled_routes=APP_ROUTES)
+    from dd_viewer.modules import modules
+    registry = RouteRegistry(enabled_routes=(*APP_ROUTES, *module_routes()), extensions=modules())
     assert all(registry.resolve_menu(r).supported for r in CATEGORY_BY_ROUTE)
