@@ -10,7 +10,7 @@
 | `backend/services/modding/mod_merge.py` | 파일 하나를 원본 기준 3자 병합(입출력 없음) |
 | `backend/services/modding/mod_builder.py` | 모드 읽기, 기능 고르기, 계획(plan), 저장(save), `COMMANDS` |
 | `frontend/app/mod_builder_panel.py` | 화면. 명령만 부른다 |
-| `frontend/Languages/Alpha/mod_builder.json` | 화면 문구(한국어·영어) |
+| `modules/mod_builder.py`, `modules/mod_builder.json` | 메뉴 등록과 화면 문구(한국어·영어) |
 
 명령: `mod.builder.saved_copies` / `inspect` / `plan`(읽기), `save`(승인 쓰기, 앱 데이터의 작업공간 저장본). 원래 모드·게임 폴더에는 쓰지 않는다.
 

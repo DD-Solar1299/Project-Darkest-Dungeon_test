@@ -599,3 +599,10 @@ class ModBuilderPanel(QWidget):
         self.save_button.setEnabled(idle and p is not None and not p.get("stale") and bool(p["files"]) and not p["blocked"]
                                     and not p["too_large"] and self.saved_id is None)
         self.export_button.setEnabled(idle and self.saved_id is not None)
+
+
+def create(shell, bridge):
+    """Screen-module entry: the service stores results where the Export screen reads them."""
+    from dd_viewer.backend.services.modding.mod_builder import ModBuilderService
+    from dd_viewer.modules import app_context
+    return ModBuilderPanel(shell, ModBuilderService(app_context().workspace_saves()))

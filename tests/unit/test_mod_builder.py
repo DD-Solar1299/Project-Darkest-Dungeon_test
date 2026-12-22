@@ -128,7 +128,7 @@ def test_patch_holds_only_what_the_game_would_lose(tmp_path):
     assert sorted(made.files) == [mb.README, "project.xml", "scripts/a.json"]  # the game's own spelling of the path
     assert json.loads(made.files["scripts/a.json"]) == {"x": 2, "y": 5}
     assert {n["code"] for n in made.merge.notes} >= {"trailing_comma", "engine_merged"}
-    assert ET.fromstring(made.files["project.xml"]).find("ItemDescription").text.endswith("above: One & co, Two.")
+    assert ET.fromstring(made.files["project.xml"]).find("ItemDescription").text.endswith("Place it ABOVE: One & co, Two.")
     # The picture is a decision too: the top mod's is already used, the other one goes into the patch.
     [conflict] = [c for c in made.merge.conflicts if c["kind"] == "file"]
     chosen = plan(g, [one, two], choices={conflict["id"]: {"mod": "Two"}})

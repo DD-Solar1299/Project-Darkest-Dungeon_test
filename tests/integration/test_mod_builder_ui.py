@@ -16,7 +16,7 @@ from dd_viewer.frontend.app.mod_builder_panel import ModBuilderPanel
 from dd_viewer.shared.models.identity import SourceType
 from tests.unit.test_mod_builder import PNG, game, put, snapshot
 
-TEXTS = json.loads(Path(panel_module.__file__).parents[1].joinpath("Languages/Alpha/mod_builder.json").read_text(encoding="utf-8"))["languages"]
+TEXTS = json.loads(Path(panel_module.__file__).parents[2].joinpath("modules/mod_builder.json").read_text(encoding="utf-8"))
 
 APP = QApplication.instance() or QApplication([])  # kept for the whole run
 
@@ -168,3 +168,37 @@ def test_saved_result_goes_through_the_real_export_session(made):
         session.close()
     assert not out.blocked and (Path(out.folder) / "heroes/kn/i.png").read_bytes() == PNG
     assert (Path(out.folder) / "project.xml").is_file()
+
+
+def test_menu_opens_the_screen_and_export_lists_the_result(made, tmp_path, monkeypatch):
+    """The real window: menu route, saved result, then Export Mod shows it."""
+    from dd_viewer import modules
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.bootstrap import READ_ROUTES, create_read_session
+    from dd_viewer.frontend.app.shell import AppShell
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    app = tmp_path / "app"
+    monkeypatch.setattr(modules, "_CONTEXT", [modules.AppContext(app_root=app)])
+    nav = RouteRegistry(enabled_routes=(*READ_ROUTES, "tools.mod_builder"), extensions=modules.modules())
+    bridge = TaskBridge(lambda: create_read_session(app_root=app))
+    w = AppShell(nav, "test", bridge)
+    try:
+        assert w.open_address("dd1://tools.mod_builder").supported
+        p = w.module_panels["modbuild"]
+        assert not p.isHidden() and "합" in TEXTS["ko"]["alpha.modbuild.intro"] and not p.intro.text().startswith("alpha.")
+        for folder in (made.one, made.two):
+            p.add({"kind": "folder", "path": str(folder)})
+            wait(p)
+        p.mode.setCurrentIndex(p.mode.findData("whole"))
+        click(p, p.preview_button)
+        click(p, p.save_button)
+        p.export_button.click()
+        assert w.state.active_route == "data.export" and p.isHidden()
+        end = monotonic() + 10
+        while (w.export_panel.task_id is not None or not (w.export_panel.view and w.export_panel.view.saved)) and monotonic() < end:
+            QApplication.processEvents()
+            sleep(.002)
+        assert "project.xml" in w.export_panel.saved.itemText(0)
+    finally:
+        w.close()
+        bridge.close() if hasattr(bridge, "close") else None

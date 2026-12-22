@@ -445,7 +445,7 @@ def _align(mods, owners, files, original):
 
 def _project_xml(title, mode, names):
     listed = ", ".join(names)
-    about = (f"Merge patch made with DD Viewer. Place it above: {listed}." if mode == "patch" else
+    about = (f"Merge patch made with DD Viewer. Place it ABOVE: {listed}." if mode == "patch" else
              f"Combined mod made with DD Viewer from: {listed}. Turn the original mods off.")
     return (f'<?xml version="1.0" encoding="utf-8"?>\n<project>\n    <Title>{escape(title)}</Title>\n'
             f"    <Language>english</Language>\n    <ItemDescription>{escape(about)}</ItemDescription>\n"
