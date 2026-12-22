@@ -371,3 +371,18 @@ def test_building_id_comes_from_its_folder(tmp_path):
         parsed = parse_bytes(make_ref(s, path, raw), FileKind.TOWN_BUILDING, raw)
         [c] = normalize_catalog(parsed).candidates
         assert c.key.data_id == "nomad_wagon"
+
+
+def test_ref_lists_are_reused_until_the_store_changes(tmp_path, monkeypatch):
+    # Details with many links used to re-list every record of a type once per linked id.
+    store, scopes = index(tmp_path)
+    catalog = CatalogService(store)
+    allowed = tuple(s.ref.source_id for s in scopes)
+    calls = []
+    real = store.list_refs
+    monkeypatch.setattr(store, "list_refs", lambda **kw: calls.append(kw) or real(**kw))
+    for _ in range(5):
+        catalog.find("monster", "skeleton_defender_A", allowed_sources=allowed)
+    assert len([c for c in calls if c == {"data_type": "monster"}]) == 1
+    store.clear_derived()   # any write invalidates the kept lists
+    assert catalog.find("monster", "skeleton_defender_A", allowed_sources=allowed) == ()
