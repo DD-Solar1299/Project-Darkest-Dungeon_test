@@ -41,6 +41,7 @@ class ReadOperation(str,Enum):
     CATALOG_LIST="CATALOG_LIST"
     CATALOG_DETAIL="CATALOG_DETAIL"
     TRANSLATION_TABLE="TRANSLATION_TABLE"
+    MODULE_READ="MODULE_READ"   # screen-module service, chosen by Query.scope (dd_viewer.modules)
 
 
 @dataclass(frozen=True,slots=True)
@@ -191,6 +192,12 @@ class ReadCommand:
                     raise ValueError("exact versioned record required")
             elif self.record_ref is not None:
                 raise ValueError("unexpected record for catalog list")
+        if self.operation is ReadOperation.MODULE_READ:
+            # Module read: typed Query whose scope names a module ("monster" or "monster.<x>") + source types.
+            if (not isinstance(self.query,Query) or self.confirmed or self.record_ref is not None
+                or not isinstance(self.source_types,tuple) or not self.source_types
+                or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.workspace))):
+                raise ValueError("module read request required")
         if self.operation is ReadOperation.TRANSLATION_TABLE:
             # Translation table: Query scope "translation", language = target; source_filter optional.
             if (not isinstance(self.query,Query) or self.query.scope!="translation" or self.confirmed

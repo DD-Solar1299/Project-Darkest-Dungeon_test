@@ -31,12 +31,20 @@ def _delta(language):
     except (OSError,ValueError,KeyError,TypeError,AttributeError):
         return {}
 
+def _module(language):
+    """Screen-module strings (dd_viewer.modules): Korean for ko*, English otherwise."""
+    from dd_viewer.modules import strings
+    try:
+        return strings("ko" if language in ("ko","ko-x-project") else "en")
+    except (OSError,ValueError,KeyError,TypeError):
+        return {}
+
 def ui_text(language,key):
     language=ALIASES.get(language,language)
-    value=_catalog(language).get(key) or _delta(language).get(key)
+    value=_catalog(language).get(key) or _delta(language).get(key) or _module(language).get(key)
     if isinstance(value,str) and value:
         return value
-    value=_catalog("en").get(key) or _delta("en").get(key)
+    value=_catalog("en").get(key) or _delta("en").get(key) or _module("en").get(key)
     return value if isinstance(value,str) and value else key
 
 

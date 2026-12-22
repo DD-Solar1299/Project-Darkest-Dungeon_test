@@ -13,7 +13,7 @@ def test_registry_order_count_and_v1_boundary():
     assert [len(g.routes) for g in groups]==[6,0,6,6,5,6,6,12,4]
     assert len({r.route_id for g in groups for r in g.routes})==51
     assert registry.route("hero.codex").support is RouteSupport.PENDING
-    assert registry.route("codex.effect").support is RouteSupport.DEFERRED
+    assert registry.route("codex.narration").support is RouteSupport.DEFERRED
     assert registry.resolve_menu("home").supported
     assert not registry.resolve_menu("unknown").supported
     assert registry.resolve_menu("hero.viewer").reason=="not_implemented"

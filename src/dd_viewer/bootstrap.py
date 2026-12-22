@@ -27,6 +27,8 @@ from dd_viewer.backend.runtime.diagnostic_storage import SessionDiagnosticStorag
 from dd_viewer.backend.services.common.diagnostics import DiagnosticService
 
 READ_ROUTES=("settings","data","data.base","data.local","data.steam","data.custom","data.workspace","data.export")
+APP_ROUTES=(*READ_ROUTES,'favorites','resume','hero.list','hero.viewer','hero.build','hero.codex','hero.skin','hero.settings',
+    'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','codex.effect','codex.buff','curio.list','tools.translation')
 
 
 def create_read_session(*, protected_roots=(), registration_storage=None, app_root=None):
@@ -52,9 +54,22 @@ def create_read_session(*, protected_roots=(), registration_storage=None, app_ro
     from dd_viewer.backend.services.common.translation import TranslationService
     return LocalReadSession(source,registry,index,SearchService(index),store.close,protected_roots=protected_roots,
         viewer=ViewerService(index,RelationService(store),localization,ResourceService()),workspace=workspace,localization=localization,catalog=CatalogService(store),translation=TranslationService(store),
+        module_services=_module_services(store),
         workspace_copy=WorkspaceCopySession(store,memory,read_scope,editor_factory=factory,
             serializer=LexicalSerializer(classify=classify,parse=parse_bytes),saves=_workspace_saves(app_root),export_root=app_root,
             export_forbidden=lambda:(*_export_guard(protected_roots,app_root),*(s.root for s in source.list_scopes()))))
+
+
+def _module_services(store):
+    """read_scope -> service for every screen module that declares one (dd_viewer.modules)."""
+    from dd_viewer.modules import modules,load
+    return {m.read_scope:load(m.service)(store) for m in modules() if m.service}
+
+
+def module_routes():
+    from dd_viewer.modules import modules
+    return tuple(dict.fromkeys((*(r for m in modules() for r in m.route_ids),
+        *(d["route_id"] for m in modules() for d in m.categories))))
 
 
 def _export_guard(protected_roots,app_root):
@@ -157,8 +172,8 @@ def main(argv=None,*,app_root=None):
     if local and Path(local).is_absolute():
         protected.append(Path(local)/"DDViewer")
     diagnostics=create_diagnostics()
-    navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','resume','hero.list','hero.viewer','hero.build','hero.codex','hero.skin','hero.settings',
-        'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','curio.list','tools.translation'))
+    from dd_viewer.modules import modules
+    navigation=RouteRegistry(enabled_routes=(*APP_ROUTES,*module_routes()),extensions=modules())
     ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
     if app_root is not None:
         from dd_viewer.backend.settings.app_preferences import AppPreferencesStorage
