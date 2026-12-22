@@ -141,7 +141,7 @@ jobs:
             exit /b 1
           )
           py -3.14 -m venv .venv || exit /b 1
-          .venv\Scripts\python.exe -m pip install "PySide6==6.11.3" || exit /b 1
+          .venv\Scripts\python.exe -m pip install "PySide6==6.11.3" "pillow==13.0.0" || exit /b 1
           .venv\Scripts\python.exe -m pip install --no-deps "$name" || exit /b 1
           .venv\Scripts\python.exe -m pip check || exit /b 1
           echo Setup complete. Run start-alpha.cmd.
