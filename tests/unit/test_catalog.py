@@ -271,7 +271,7 @@ def test_curio_library_blocks_props_and_dungeon_links(tmp_path):
     assert detail.description == "A traveller's pack."
     sections = {s.title_key: s for s in detail.sections}
     basic = dict(sections["alpha.catalog.section.basic"].rows)
-    assert basic["alignment"] == "Good" and basic["region"] == "ALL" and basic["tags"] == "Treasure"
+    assert basic["alignment"] == "Good" and basic["region"] == "ALL" and basic["tags"] == "Treasure, All"
     results = dict(sections["alpha.catalog.section.curio_results"].rows)
     assert results["Loot 75.00%"] == "A ×2" and "Nothing 25.00%" in results
     assert dict(sections["alpha.catalog.section.curio_items"].rows)["skeleton_key"].startswith("Loot")
