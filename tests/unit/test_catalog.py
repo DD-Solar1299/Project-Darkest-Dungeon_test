@@ -358,3 +358,16 @@ def test_app_routes_are_all_supported():
     from dd_viewer.modules import modules
     registry = RouteRegistry(enabled_routes=(*APP_ROUTES, *module_routes()), extensions=modules())
     assert all(registry.resolve_menu(r).supported for r in CATEGORY_BY_ROUTE)
+
+
+def test_building_id_comes_from_its_folder(tmp_path):
+    from dd_viewer.backend.normalization.catalog_content import normalize_catalog
+    from dd_viewer.backend.parser.formats import parse_bytes
+    from tests.unit.test_data_pipeline import scope as make_scope, ref as make_ref
+    s = make_scope(tmp_path / "root")
+    raw = b'{"id": "nomad_wagon", "requirements": {}}'
+    for path in ("campaign/town/buildings/nomad_wagon/com.nomad_wagon.building.json",
+                 "campaign/town/buildings/nomad_wagon/nomad_wagon.building.json"):
+        parsed = parse_bytes(make_ref(s, path, raw), FileKind.TOWN_BUILDING, raw)
+        [c] = normalize_catalog(parsed).candidates
+        assert c.key.data_id == "nomad_wagon"

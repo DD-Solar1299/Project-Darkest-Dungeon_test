@@ -35,7 +35,7 @@ def normalize(result):
         return _buffs(result)
     if result.kind is FileKind.UPGRADE:
         return _upgrades(result)
-    candidates, errors = [], []
+    candidates, errors, notes = [], [], []
     seen = set()
     if result.kind not in (FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT):
         return NormalizationReport((), ("record schema not yet supported; parsed source retained",), False)
@@ -70,8 +70,10 @@ def normalize(result):
             continue
         key = RecordKey(result.ref.source_id, entity, token.value, context)
         if key in seen:
-            errors.append(f"line {node.line}: duplicate definition context")
-            continue
+            # Assumption (not measured in game): inside one file the later definition wins,
+            # like later files win over earlier ones. Keep the later one and say so.
+            notes.append(f"line {node.line}: duplicate definition context (later definition kept)")
+            candidates = [c for c in candidates if c.key != key]
         seen.add(key)
         claims = []
         for f in node.fields:
@@ -99,7 +101,8 @@ def normalize(result):
             return NormalizationReport((), (str(exc),), False)
         if hero is not None:
             candidates.append(hero)
-    return NormalizationReport(tuple(candidates), (), True)
+    # A resolved duplicate is a note, not a failure: the game itself loads such files.
+    return NormalizationReport(tuple(candidates), tuple(notes), True)
 
 def _object_value(obj, name):
     if not isinstance(obj, JsonObject):
@@ -120,22 +123,25 @@ def _buffs(result):
     buffs = _object_value(result.structured, "buffs")
     if not isinstance(buffs, tuple):
         return NormalizationReport((), ("missing or ambiguous buffs array",), False)
-    out, seen, errors = [], {}, []
+    out, seen, errors, notes = [], {}, [], []
     for i, buff in enumerate(buffs):
         data_id = _object_value(buff, "id")
         if not isinstance(data_id, str) or not data_id.strip():
             errors.append(f"missing or ambiguous buff identity at buffs[{i}].id")
             continue
         if data_id in seen:
-            errors.append(f"duplicate buff identity {data_id!r}: buffs[{seen[data_id]}].id and buffs[{i}].id")
-            continue
+            # Same assumption as .darkest files: the later definition in the file wins.
+            notes.append(f"duplicate buff identity {data_id!r}: buffs[{seen[data_id]}].id and buffs[{i}].id (later kept)")
+            out = [c for c in out if c.key.data_id != data_id]
         seen[data_id] = i
         key = RecordKey(result.ref.source_id, "buff", data_id, result.ref.path)
         evidence = Evidence(result.ref.source_id, result.ref, f"buffs[{i}].id", data_id,
             EvidenceType.DIRECT_ID, Verification.UNVERIFIED, result.parser_version, fingerprint=result.fingerprint)
         raw = _json_projection(buff)
         out.append(RecordCandidate(key, result.ref, raw, {"buff": raw}, (evidence,)))
-    return NormalizationReport((), tuple(errors), False) if errors else NormalizationReport(tuple(out), (), True)
+    if errors:
+        return NormalizationReport((), tuple(errors), False)
+    return NormalizationReport(tuple(out), tuple(notes), True)
 
 
 def _upgrades(result):

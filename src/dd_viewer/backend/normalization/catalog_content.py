@@ -249,6 +249,11 @@ def _walk_upgrade_trees(value, out):
 
 
 def _building(result, data_id):
+    # The building is named by its folder (campaign/town/buildings/<b>/...): a mod may add
+    # com.nomad_wagon.building.json beside nomad_wagon.building.json for the same building.
+    parts = result.ref.path.split("/")
+    if len(parts) >= 3 and parts[-3].casefold() == "buildings" and parts[-2]:
+        data_id = parts[-2]
     value = result.structured
     if not isinstance(value, JsonObject):
         raise ValueError("building definition must be an object")
