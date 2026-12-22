@@ -10,7 +10,7 @@ import re
 
 from dd_viewer.backend.save.dson import DsonError, load
 from dd_viewer.backend.save.reader import read_profile
-from dd_viewer.backend.settings.mod_plan_storage import SessionModPlanStorage
+from dd_viewer.backend.settings.mod_plan_storage import FileModPlanStorage, SessionModPlanStorage
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
 from dd_viewer.shared.models.identity import SourceType
@@ -44,6 +44,13 @@ LOG_PATTERNS = tuple((rule, re.compile(pattern)) for rule, pattern in (
 
 def _error(code, key):
     return Result(ResultStatus.ERROR, errors=(ErrorInfo(code, ErrorCategory.VALIDATION, Severity.ERROR, key),))
+
+
+def create():
+    """Plan service for the running app: app data when there is a folder, memory only otherwise."""
+    from dd_viewer.modules import app_context
+    root = app_context().app_root
+    return ModPlanService(FileModPlanStorage(root) if root is not None else None)
 
 
 class ModPlanService:

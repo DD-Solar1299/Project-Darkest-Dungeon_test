@@ -1,22 +1,16 @@
 """Mod manager: session commands and Qt panel, offscreen, over real synthetic folders."""
-import json
 import os
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
-from importlib.resources import files
-from string import Formatter
 from types import SimpleNamespace
 from uuid import uuid4
 import pytest
 from PySide6.QtCore import QTimer,Qt
 from PySide6.QtWidgets import QApplication
-from dd_viewer.bootstrap import create_read_session,create_preferences,READ_ROUTES
-from dd_viewer.backend.discovery.mod_files import ModFileReader
+from dd_viewer.bootstrap import create_read_session,create_preferences,module_routes,READ_ROUTES
 from dd_viewer.backend.services.common.navigation import RouteRegistry
-from dd_viewer.backend.services.modding.mod_check import ModCheckService
-from dd_viewer.backend.services.modding.mod_plan import ModPlanService
-from dd_viewer.frontend import ui_language
 from dd_viewer.frontend.app import mod_manager_panel as module
 from dd_viewer.frontend.app.shell import AppShell
+from dd_viewer.modules import modules
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -27,7 +21,6 @@ from tests.unit.test_catalog import put
 from tests.unit.test_mod_manager import BASE,QUIRKS,j,project
 
 app=QApplication.instance() or QApplication([])
-TEXTS=json.loads(files("dd_viewer.frontend").joinpath("Languages","Alpha","mods.json").read_text(encoding="utf-8"))["languages"]
 ALPHA={"project.xml":project("Alpha","",tags="<Tags>overhauls</Tags>"),QUIRKS:j({"quirks":[{"id":"tough"},{"id":"frail"}]}),
     "effects/a.effects.darkest":b'effect: .name "Broken".target "target" .on_hit true\n'}
 BETA={"project.xml":project("Beta"),QUIRKS:j({"quirks":[{"id":"tough"},{"id":"frail","x":1}]})}
@@ -56,7 +49,6 @@ def session(tmp_path):
     (tmp_path/"262060"/"notes").mkdir()
     put(tmp_path/"262060"/"notes","readme.txt",b"x")
     session=create_read_session()
-    session._mod_check=ModCheckService(ModFileReader())     # the menu connection passes it later
     run=lambda **k:session.execute(ReadCommand(**k),lambda:False)
     token=run(operation=R.PREVIEW,path=str(tmp_path/"game"),source_type=SourceType.BASE_GAME).data.token
     run(operation=R.REGISTER,token=token,confirmed=True)
@@ -65,21 +57,14 @@ def session(tmp_path):
     session.close()
 
 
-def test_texts_match_between_languages():
-    fields=lambda text:sorted(f for _,f,_,_ in Formatter().parse(text) if f)
-    assert set(TEXTS["en"])==set(TEXTS["ko"])
-    for key,text in TEXTS["en"].items():
-        assert key.startswith("alpha.mods.") and text and fields(text)==fields(TEXTS["ko"][key]),key
-
-
-def test_commands_need_an_exact_envelope():
-    query=Query("mods","none")
-    ReadCommand(R.MOD_LIST,query=query)
-    ReadCommand(R.MOD_CHECK,query=Query("mods","none",source_filter=()))
-    for bad in (dict(operation=R.MOD_CHECK,query=query),dict(operation=R.MOD_LIST,query=Query("x","none")),
-            dict(operation=R.MOD_LIST,query=query,confirmed=True),dict(operation=R.MOD_FOLDER),dict(operation=R.MOD_FOLDER,path="x",query=query)):
+def test_commands_need_an_exact_envelope(session):
+    for bad in (dict(),dict(path=" "),dict(path="x",query=Query("mods.list","none")),dict(path="x",source_types=(SourceType.LOCAL_MOD,))):
         with pytest.raises(ValueError):
-            ReadCommand(**bad)
+            ReadCommand(R.MOD_FOLDER,**bad)
+    for scope,order in (("mods","x"),("mods.list",()),("mods.check",None)):
+        query=Query(scope,"none",source_filter=None if order=="x" else order)
+        result=session.run(operation=R.MODULE_READ,query=query,source_types=(SourceType.LOCAL_MOD,))
+        assert result.status is ResultStatus.ERROR
 
 
 def test_session_registers_a_folder_of_mods_and_checks_without_an_index(session,tmp_path):
@@ -87,18 +72,18 @@ def test_session_registers_a_folder_of_mods_and_checks_without_an_index(session,
     folder=str(tmp_path/"262060")
     look=session.run(operation=R.MOD_FOLDER,path=folder).data
     assert (look.new,look.known,len(look.rejected),look.registered)==(("Alpha","Beta"),0,1,False)
-    assert session.run(operation=R.MOD_LIST,query=Query("mods","none")).data.mods==()
+    assert session.execute(module.read_mods(),lambda:False).data.mods==()
     assert session.run(operation=R.MOD_FOLDER,path=folder,confirmed=True).data.registered
     again=session.run(operation=R.MOD_FOLDER,path=folder).data
     assert (again.new,again.known)==((),2)
-    listing=session.run(operation=R.MOD_LIST,query=Query("mods","none")).data
+    listing=session.execute(module.read_mods(),lambda:False).data
     assert listing.base_ready and {(m.name,m.source_type) for m in listing.mods}=={("Alpha",SourceType.STEAM_MOD),("Beta",SourceType.STEAM_MOD)}
     ids={m.name:m.source_id for m in listing.mods}
     # Alpha has a syntax problem that keeps the search index from publishing it; the check still explains it.
-    report=session.run(operation=R.MOD_CHECK,query=Query("mods","none",source_filter=(ids["Beta"],ids["Alpha"]))).data
+    report=session.execute(module.read_mods((ids["Beta"],ids["Alpha"])),lambda:False).data
     rules={f.rule_id:f for f in report.findings}
     assert rules["C01"].mod_id==ids["Beta"] and rules["C01"].others==(ids["Alpha"],) and rules["L07"].mod_id==ids["Alpha"]
-    assert session.run(operation=R.MOD_CHECK,query=Query("mods","none",source_filter=(uuid4(),))).status is ResultStatus.ERROR
+    assert session.execute(module.read_mods((uuid4(),)),lambda:False).status is ResultStatus.ERROR
     assert snapshot(tmp_path)==before
 
 
@@ -113,19 +98,14 @@ def test_protected_folder_is_refused(tmp_path):
 
 def test_panel_order_check_fix_and_log(session,tmp_path,monkeypatch):
     bridge=Bridge(session)
-    navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.mod_manager"))
+    navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,*module_routes()),extensions=modules())
     favorites,settings=create_preferences(navigation,ui_language="koreana")
     shell=AppShell(navigation,"test",bridge,favorites=favorites,settings_service=settings)
-    for language in ("en","ko"):
-        for key,text in TEXTS[language].items():
-            monkeypatch.setitem(ui_language._delta(language),key,text)
     asked=[]
     monkeypatch.setattr(module,"confirm",lambda parent,title,text:asked.append(text) or True)
     try:
-        panel=module.ModManagerPanel(shell,bridge,ModPlanService())
-        shell.page_layout.addWidget(panel)
-        shell.open_route("tools.mod_manager")
-        panel.show_route("tools.mod_manager")
+        assert shell.open_address("dd1://tools.mod_manager").supported
+        panel=shell.module_panels["mods"]
         settle()
         assert not panel.isHidden() and panel.table.rowCount()==0
         before=snapshot(tmp_path)

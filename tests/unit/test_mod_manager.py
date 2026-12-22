@@ -84,6 +84,7 @@ def test_project_fields_and_patch_targets():
     assert patch_targets(fields) is None
     made = project_fields(project("Merge Patch - A", "Generated. Place it ABOVE: LLE, Farm+."))
     assert patch_targets(made) == ("LLE", "Farm+")
+    assert patch_targets(project_fields(project("내 패치", "Merge patch made with DD Viewer. Place it ABOVE: LLE, 같은 이름 (2)."))) == ("LLE", "같은 이름 (2)")
 
 
 def test_same_path_conflicts_follow_order(world):
@@ -181,6 +182,16 @@ def test_without_original_only_mod_to_mod_rules_run(world):
     check = world({"A": {"project.xml": project("A"), GUARANTEES: j({"quest_type_event_guarantees": [{"event_id": "nope"}]}),
                          QUIRKS: j({"quirks": [{"id": "a", "incompatible_quirks": ["b"]}]})}}, base=None)
     assert check("A") == {} and check.report.base_ready is False
+
+
+def test_merge_patch_names_the_second_mod_with_the_same_title(world):
+    check = world({"One": {"project.xml": project("Same"), "loot/a.json": j(1)},
+                    "P": {"project.xml": project("My patch", "Place it ABOVE: Same (2), Same (3)."), "loot/p.json": j(1)},
+                    "Two": {"project.xml": project("Same"), "loot/b.json": j(1)}})
+    found = check("One", "P", "Two")
+    # "Same (2)" is below the patch, so its place is right; there is no third one.
+    assert "P01" not in found and [d for _, d in found["P02"][0][2]] == ["Same (3)"]
+    assert check("One", "Two", "P")["P01"][0][:2] == ("P", ("Two",))
 
 
 def test_merge_patch_position_and_missing_targets(world):

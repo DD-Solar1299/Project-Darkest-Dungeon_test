@@ -2,7 +2,7 @@
 
 Three tabs: mods and their order (this program's own plan, profiles), check results with one
 plain explanation and the next step per problem, and a comparison with a game log. Reading runs
-on the worker through MOD_LIST / MOD_CHECK / MOD_FOLDER; the plan service writes app data only.
+on the worker through MODULE_READ (mods.list, mods.check) and MOD_FOLDER; the plan service writes app data only.
 Nothing here changes the game, a mod folder or a Save.
 """
 from pathlib import Path
@@ -11,11 +11,12 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTab
     QTabWidget,QFileDialog,QInputDialog,QPlainTextEdit,QSplitter)
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton,SelectField,TextField,label as plain_label
+from dd_viewer.modules import load
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.identity import SourceType
-from dd_viewer.shared.models.mod_manager import DEFAULT_PROFILE,MAX_NAME,ModCheckReport,ModFolderView,ModList
+from dd_viewer.shared.models.mod_manager import DEFAULT_PROFILE,MAX_NAME,MOD_SOURCE_TYPES,ModCheckReport,ModFolderView,ModList
 from dd_viewer.shared.models.mod_rules import RULE_BY_ID
 
 ROUTE="tools.mod_manager"
@@ -30,11 +31,23 @@ RAISE_OTHER=frozenset(("C01","C02","C03","C04","C05","C08"))
 MERGE=frozenset(("C01","C02","C03","P02","P03","T07","T07C"))
 
 
+def read_mods(order=None):
+    """List every mod, or check ``order`` (enabled mods, top first)."""
+    scope="mods.list" if order is None else "mods.check"
+    return ReadCommand(ReadOperation.MODULE_READ,query=Query(scope,"none",source_filter=order),
+        source_types=(SourceType.BASE_GAME,*MOD_SOURCE_TYPES))
+
+
+def is_check(command):
+    return command.query is not None and command.query.scope=="mods.check"
+
+
 class ModManagerPanel(QWidget):
-    def __init__(self,shell,bridge,service):
+    def __init__(self,shell,bridge,service=None):
         super().__init__()
         self.setObjectName("modManagerPanel")
-        self.shell,self.bridge,self.service=shell,bridge,service
+        self.shell,self.bridge=shell,bridge
+        self.service=service if service is not None else load("dd_viewer.backend.services.modding.mod_plan:create")()
         self.mods=()
         self.base_ready=False
         self.report=None
@@ -229,7 +242,7 @@ class ModManagerPanel(QWidget):
             self.reload()
 
     def reload(self):
-        return self.send(ReadCommand(ReadOperation.MOD_LIST,query=Query("mods","none")))
+        return self.send(read_mods())
 
     def send(self,command):
         if self.bridge is None:
@@ -237,7 +250,7 @@ class ModManagerPanel(QWidget):
             return False
         if self.task is not None or not self.bridge.accepting:
             # Only the newest request of each kind matters.
-            self.queued=[c for c in self.queued if c.operation is not command.operation]+[command]
+            self.queued=[c for c in self.queued if (c.operation,is_check(c))!=(command.operation,is_check(command))]+[command]
             return False
         try:
             task=self.bridge.submit(command)
@@ -245,7 +258,7 @@ class ModManagerPanel(QWidget):
             self.say("status.task_request_rejected")
             return False
         self.task=(task.operation_id,command)
-        if command.operation is ReadOperation.MOD_CHECK:
+        if is_check(command):
             self.say("alpha.mods.checking")
         return True
 
@@ -297,7 +310,7 @@ class ModManagerPanel(QWidget):
         if not order:
             self.say("alpha.mods.nothing_on")
             return False
-        return self.send(ReadCommand(ReadOperation.MOD_CHECK,query=Query("mods","none",source_filter=order)))
+        return self.send(read_mods(order))
 
     # -- plan edits --------------------------------------------------------
     def edited(self,result,*,recheck=False):
@@ -388,7 +401,7 @@ class ModManagerPanel(QWidget):
             if panel is not None:
                 # Let the data source screens show the new registrations as well.
                 QTimer.singleShot(0,lambda:panel.submit(ReadCommand(ReadOperation.LIST)))
-            self.queued.append(ReadCommand(ReadOperation.MOD_LIST,query=Query("mods","none")))
+            self.queued.append(read_mods())
             return
         if not view.new:
             self.say("alpha.mods.folder_nothing",known=view.known,rejected=len(view.rejected))

@@ -12,9 +12,9 @@
 | 검사 | `backend/services/modding/mod_check.py` | `list`, `check`. 켠 모드를 위에서부터 받음 |
 | 계획 | `backend/services/modding/mod_plan.py` | 프로필, 켜기, 순서, Save 순서 읽기, 로그 비교 |
 | 저장 | `backend/settings/mod_plan_storage.py` | 앱 데이터 `mod_plans.json` |
-| 읽기 명령 | `MOD_LIST`, `MOD_CHECK`, `MOD_FOLDER` | 작업 스레드에서 실행. `MOD_FOLDER`는 먼저 보여 주고 확인 뒤 등록 |
+| 읽기 명령 | `MODULE_READ`(`mods.list`, `mods.check`), `MOD_FOLDER` | 작업 스레드에서 실행. `MOD_FOLDER`는 먼저 보여 주고 확인 뒤 등록 |
 | 화면 | `frontend/app/mod_manager_panel.py` | 모드와 순서 / 검사 결과 / 게임 로그 비교 |
-| 문구 | `frontend/Languages/Alpha/mods.json` | 한국어·영어, 접두사 `alpha.mods.` |
+| 문구 | `modules/mods.json` | 한국어·영어, 접두사 `alpha.mods.` |
 
 검색 색인을 쓰지 않고 폴더를 직접 읽는다. 색인은 읽지 못하는 파일이 하나라도 있으면 그 모드 전체를 받지 않는데, 모드 관리는 바로 그런 모드를 설명해야 하기 때문이다.
 
@@ -28,11 +28,14 @@
 
 ## 병합 패치 알아보기
 
-`project.xml`의 Title이 `Merge Patch`로 시작하고 설명에 `Place it ABOVE: 이름, 이름.`이 있으면 병합 패치로 본다(P01~P03).
+`project.xml`의 설명이 `Place it ABOVE: 이름, 이름.`으로 끝나면 병합 패치로 본다(P01~P03). 제목은 보지 않는다. 이름은 대상 모드의 Title이고, 같은 Title이 여럿이면 두 번째부터 ` (2)`가 붙는다.
+
+## 등록
+
+`dd_viewer/modules/mods.py`(화면 모듈, SCREEN-MODULES-20261222.md). 목록과 검사는 `MODULE_READ`의 `mods.list`, `mods.check`이고, 폴더 등록은 출처 등록부를 바꾸므로 별도 명령 `MOD_FOLDER`다.
 
 ## 남은 것
 
-- 메뉴 연결: `ModCheckService(ModFileReader())`를 `LocalReadSession(mod_check=)`에, `ModPlanService(FileModPlanStorage(app_root))`를 화면에 넘기고 경로와 문구를 등록한다. 화면별 파일 분리가 main에 들어간 뒤 한다.
 - 검사하지 않는 규칙: R05, R06, T19X.
 - 실제 모드·Save·로그로 시험.
 - 계획을 공식 모드 매니저의 `launch_options.json`으로 내보내기, 모드 사이 내용 비교, API·MCP 공개.

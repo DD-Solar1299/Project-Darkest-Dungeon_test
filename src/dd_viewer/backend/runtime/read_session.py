@@ -13,7 +13,7 @@ from dd_viewer.shared.contracts.workspace_store import StoreIntent
 from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent
 from dd_viewer.shared.models.hero_skins import SkinScanResult
 from dd_viewer.shared.models.identity import SourceStatus,SourceType,RevisionContext
-from dd_viewer.shared.models.mod_manager import MOD_SOURCE_TYPES,ModFolderView
+from dd_viewer.shared.models.mod_manager import ModFolderView
 from dd_viewer.shared.models.refresh_plan import RefreshNeed
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.contracts.query import Page
@@ -28,7 +28,7 @@ def problem(code,key):
 
 
 class LocalReadSession:
-    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None,localization=None,catalog=None,translation=None,mod_check=None):
+    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None,localization=None,catalog=None,translation=None,module_services=None):
         self._source=source
         self._registry=registry
         self._index=index
@@ -37,7 +37,7 @@ class LocalReadSession:
         self._localization=localization
         self._catalog=catalog
         self._translation=translation
-        self._mod_check=mod_check
+        self._module_services=dict(module_services or {})   # read_scope -> service
         self._workspace=workspace
         self._workspace_copy=workspace_copy
         self._close_index=close_index
@@ -278,6 +278,15 @@ class LocalReadSession:
                         result=Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
                             errors=result.errors,verification=result.verification,revision=result.revision)
                 return Result(ResultStatus.CANCELLED) if cancelled() else result
+            if op is ReadOperation.MODULE_READ:
+                head=command.query.scope.split(".",1)[0]
+                service=self._module_services.get(head)
+                if service is None:
+                    return problem(ErrorCode.UNSUPPORTED,"session.unsupported")
+                scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types
+                    and s.ref.source_id not in self._blocked)
+                result=service.read(command.query,allowed_sources=tuple(s.ref.source_id for s in scopes),scopes=scopes,cancelled=cancelled)
+                return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op is ReadOperation.TRANSLATION_TABLE:
                 if self._translation is None:
                     return problem(ErrorCode.UNSUPPORTED,"session.unsupported")
@@ -289,20 +298,6 @@ class LocalReadSession:
                 return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op is ReadOperation.MOD_FOLDER:
                 return self._mod_folder(Path(command.path),command.confirmed,cancelled)
-            if op in (ReadOperation.MOD_LIST,ReadOperation.MOD_CHECK):
-                if self._mod_check is None:
-                    return problem(ErrorCode.UNSUPPORTED,"session.unsupported")
-                # Folders are read directly: a mod the index refuses must still be explained.
-                scopes=self._source.list_scopes()
-                base=next((s for s in scopes if s.ref.source_type is SourceType.BASE_GAME),None)
-                mods={s.ref.source_id:s for s in scopes if s.ref.source_type in MOD_SOURCE_TYPES}
-                if op is ReadOperation.MOD_LIST:
-                    result=self._mod_check.list(tuple(mods.values()),base=base,cancelled=cancelled)
-                else:
-                    if any(i not in mods for i in command.query.source_filter):
-                        return problem(ErrorCode.NOT_FOUND,"alpha.mods.not_registered")
-                    result=self._mod_check.check(tuple(mods[i] for i in command.query.source_filter),base=base,cancelled=cancelled)
-                return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op in (ReadOperation.CATALOG_LIST,ReadOperation.CATALOG_DETAIL):
                 if self._catalog is None:
                     return problem(ErrorCode.UNSUPPORTED,"session.unsupported")

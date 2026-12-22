@@ -41,9 +41,8 @@ class ReadOperation(str,Enum):
     CATALOG_LIST="CATALOG_LIST"
     CATALOG_DETAIL="CATALOG_DETAIL"
     TRANSLATION_TABLE="TRANSLATION_TABLE"
-    MOD_LIST="MOD_LIST"
-    MOD_CHECK="MOD_CHECK"
-    MOD_FOLDER="MOD_FOLDER"
+    MODULE_READ="MODULE_READ"   # screen-module service, chosen by Query.scope (dd_viewer.modules)
+    MOD_FOLDER="MOD_FOLDER"     # look at / register every mod directly under one folder
 
 
 @dataclass(frozen=True,slots=True)
@@ -194,18 +193,18 @@ class ReadCommand:
                     raise ValueError("exact versioned record required")
             elif self.record_ref is not None:
                 raise ValueError("unexpected record for catalog list")
+        if self.operation is ReadOperation.MODULE_READ:
+            # Module read: typed Query whose scope names a module ("monster" or "monster.<x>") + source types.
+            if (not isinstance(self.query,Query) or self.confirmed or self.record_ref is not None
+                or not isinstance(self.source_types,tuple) or not self.source_types
+                or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.workspace))):
+                raise ValueError("module read request required")
         if self.operation is ReadOperation.TRANSLATION_TABLE:
             # Translation table: Query scope "translation", language = target; source_filter optional.
             if (not isinstance(self.query,Query) or self.query.scope!="translation" or self.confirmed
                 or not isinstance(self.source_types,tuple) or not self.source_types or self.record_ref is not None
                 or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.workspace))):
                 raise ValueError("translation read request required")
-        if self.operation in (ReadOperation.MOD_LIST,ReadOperation.MOD_CHECK):
-            # Mod manager: scope "mods"; for MOD_CHECK source_filter = enabled mods, top first.
-            if (not isinstance(self.query,Query) or self.query.scope!="mods" or self.confirmed or self.source_types or self.record_ref is not None
-                or (self.query.source_filter is None)!=(self.operation is ReadOperation.MOD_LIST)
-                or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.workspace))):
-                raise ValueError("mod manager read request required")
         if self.operation is ReadOperation.MOD_FOLDER:
             # A folder that holds many mods: confirmed=False looks, confirmed=True registers what was found.
             if (not isinstance(self.path,str) or not self.path.strip() or self.source_types

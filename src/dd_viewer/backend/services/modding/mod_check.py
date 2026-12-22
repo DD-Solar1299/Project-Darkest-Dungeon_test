@@ -11,8 +11,11 @@ import json
 import re
 import xml.etree.ElementTree as ET
 
+from dd_viewer.backend.discovery.mod_files import ModFileReader
 from dd_viewer.shared.contracts.result import Result, ResultStatus
-from dd_viewer.shared.models.mod_manager import MAX_PLACES, ModCheckReport, ModFinding, ModInfo, ModList
+from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
+from dd_viewer.shared.models.identity import SourceType
+from dd_viewer.shared.models.mod_manager import MAX_PLACES, MOD_SOURCE_TYPES, ModCheckReport, ModFinding, ModInfo, ModList
 from dd_viewer.shared.models.mod_rules import RULE_BY_ID, SHARED_LISTS
 from dd_viewer.shared.models.snapshot import Verification
 
@@ -34,6 +37,7 @@ _ID_LISTS = (("buffs", "buff"), ("quirks", "quirk"), ("entries", "trinket"), ("e
              ("trees", "upgrade_tree"), ("skills", "camping_skill"))
 _ID_FILE = re.compile(r"(\.buffs|quirk_library|entries\.trinkets|town_events.*\.events|\.upgrades|camping_skills)\.json$|\.effects\.darkest$")
 _ABOVE = re.compile(r"place it above:\s*(.+?)\.?\s*$", re.I | re.S)
+_SAME_NAME = re.compile(r"(.+) \((\d+)\)")
 QUEST_TABLE = "number_of_quests_per_town_visit_table"
 QUEST_TABLE_SIZE = 8
 
@@ -118,11 +122,9 @@ def _fields(mod):
 
 def patch_targets(fields):
     """Names a merge patch says it must stay above, or None when the mod is not a merge patch.
-    The merge tool writes the title "Merge Patch ..." and "Place it ABOVE: a, b." in its description."""
-    if not fields.get("Title", "").casefold().startswith("merge patch"):
-        return None
+    The merge tool ends its description with "Place it ABOVE: a, b."; the title is the user's choice."""
     match = _ABOVE.search(fields.get("ItemDescription", ""))
-    return tuple(n.strip() for n in match.group(1).split(",") if n.strip()) if match else ()
+    return tuple(n.strip() for n in match.group(1).split(",") if n.strip()) if match else None
 
 
 def _definitions(path, value):
@@ -145,11 +147,32 @@ def _effects(text):
         yield (name.group(1) if name else None), body
 
 
+def create(store):
+    """Screen-module factory. The index store is not used: a mod it refuses must still be explained."""
+    return ModCheckService(ModFileReader())
+
+
+def _problem(code, key):
+    return Result(ResultStatus.ERROR, errors=(ErrorInfo(code, ErrorCategory.VALIDATION, Severity.ERROR, key),))
+
+
 class ModCheckService:
     """``reader`` opens a registered scope as a read-only file view (backend.discovery.mod_files)."""
 
     def __init__(self, reader):
         self._reader = reader
+
+    def read(self, query, *, allowed_sources, scopes, cancelled=lambda: False):
+        """``mods.list``: every mod. ``mods.check``: ``source_filter`` = enabled mods, top first."""
+        base = next((s for s in scopes if s.ref.source_type is SourceType.BASE_GAME), None)
+        mods = {s.ref.source_id: s for s in scopes if s.ref.source_type in MOD_SOURCE_TYPES}
+        if query.scope == "mods.list" and query.source_filter is None:
+            return self.list(tuple(mods.values()), base=base, cancelled=cancelled)
+        if query.scope != "mods.check" or query.source_filter is None:
+            return _problem(ErrorCode.INVALID_INPUT, "session.invalid_command")
+        if any(i not in mods for i in query.source_filter):
+            return _problem(ErrorCode.NOT_FOUND, "alpha.mods.not_registered")
+        return self.check(tuple(mods[i] for i in query.source_filter), base=base, cancelled=cancelled)
 
     # -- list ----------------------------------------------------------
     def list(self, scopes, *, base=None, cancelled=lambda: False):
@@ -484,11 +507,15 @@ class _Run:
         known = {}
         for mod in self.mods:
             for name in (self.fields[mod.id].get("Title"), mod.folder, self.fields[mod.id].get("PublishedFileId")):
-                if name:
-                    known.setdefault(name.casefold(), mod)
+                if name and mod not in known.setdefault(name.casefold(), []):
+                    known[name.casefold()].append(mod)
         for mod in self.mods:
             for name in patch_targets(self.fields[mod.id]) or ():
-                target = known.get(name.casefold())
+                found, number = known.get(name.casefold()), 1
+                if found is None and (same := _SAME_NAME.fullmatch(name)):
+                    # The merge tool writes "Name (2)" for the second mod with the same title.
+                    found, number = known.get(same[1].casefold()), int(same[2])
+                target = found[number - 1] if found and 1 <= number <= len(found) else None
                 if target is None:
                     self.add("P02", mod, "project.xml", name)
                 elif self.rank[target.id] < self.rank[mod.id]:

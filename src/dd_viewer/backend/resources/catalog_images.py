@@ -11,9 +11,11 @@ from dd_viewer.shared.models.hero_images import HeroImage, MAX_IMAGE_BYTES
 
 def attach_icon(detail, *, store, scopes):
     category = CATEGORY_BY_ID.get(detail.category_id)
-    if category is None or not category.image_path:
-        return detail
-    path = category.image_path.format(id=detail.data_id)
+    path = getattr(detail, "image_path", None)   # a provider may already know the exact icon path
+    if not path:
+        if category is None or not category.image_path:
+            return detail
+        path = category.image_path.format(id=detail.data_id)
     scope = next((s for s in scopes if s.ref.source_id == detail.ref.source_id), None)
     found = store.resource_entry(detail.ref.source_id, path)
     if scope is None or found is None:
