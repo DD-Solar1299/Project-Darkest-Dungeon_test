@@ -272,7 +272,7 @@ def _squash(line):
     return " ".join(_code(line).split())
 
 
-def _record_id(line):
+def record_id(line):
     fields = fields_of(line)
     if fields:
         for name in (".id", ".name", ".type", ".key"):
@@ -288,7 +288,7 @@ def _records(lines, crowded):
     for kind, line in lines:
         if kind is None:
             continue
-        ident = _record_id(line)
+        ident = record_id(line)
         key = f"{kind}: {ident}" if ident else (_squash(line) if kind in crowded else f"{kind}:")
         seen[key] += 1
         out[key if seen[key] == 1 else f"{key}#{seen[key]}"] = line
@@ -298,7 +298,7 @@ def _records(lines, crowded):
 def _crowded(versions):
     kinds = set()
     for lines in versions:
-        kinds |= {k for k, n in Counter(kind for kind, line in lines if kind and not _record_id(line)).items() if n > 1}
+        kinds |= {k for k, n in Counter(kind for kind, line in lines if kind and not record_id(line)).items() if n > 1}
     return kinds
 
 
@@ -560,7 +560,7 @@ class Merge:
     def _pairing(crowded):
         def score(a, b):
             # Only id-less repeated records are paired by likeness; an id is never guessed.
-            return _similar_line(a, b) if _record_id(a) is None and _record_id(b) is None else 0.0
+            return _similar_line(a, b) if record_id(a) is None and record_id(b) is None else 0.0
         return score
 
     def _record(self, path, key, base, versions):

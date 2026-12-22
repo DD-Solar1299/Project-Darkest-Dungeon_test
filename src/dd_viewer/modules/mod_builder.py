@@ -5,5 +5,6 @@ MODULE = ScreenModule(
     module_id="modbuild",
     routes=("tools.mod_builder",),
     panel="dd_viewer.frontend.app.mod_builder_panel:create",
+    address_params=frozenset({"mods"}),
     strings="mod_builder.json",
 )

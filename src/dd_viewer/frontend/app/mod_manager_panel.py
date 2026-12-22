@@ -15,7 +15,9 @@ from dd_viewer.modules import load
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
 from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.models.address import Address
 from dd_viewer.shared.models.identity import SourceType
+from dd_viewer.shared.models.mod_builder import MAX_MODS
 from dd_viewer.shared.models.mod_manager import DEFAULT_PROFILE,MAX_NAME,MOD_SOURCE_TYPES,ModCheckReport,ModFolderView,ModList
 from dd_viewer.shared.models.mod_rules import RULE_BY_ID
 
@@ -133,7 +135,7 @@ class ModManagerPanel(QWidget):
         row=QHBoxLayout()
         for name,slot in (("top",lambda:self.shift("top")),("up",lambda:self.shift("up")),("down",lambda:self.shift("down")),
                 ("bottom",lambda:self.shift("bottom")),("all_on",lambda:self.switch_all(True)),("all_off",lambda:self.switch_all(False)),
-                ("drop_missing",self.drop_missing)):
+                ("merge_enabled",lambda:self.merge(self.enabled())),("drop_missing",self.drop_missing)):
             row.addWidget(self._button(name,slot))
         row.addStretch(1)
         layout.addLayout(row)
@@ -166,7 +168,7 @@ class ModManagerPanel(QWidget):
         inner.addWidget(self.explain)
         actions=QHBoxLayout()
         for name,slot in (("raise_other",self.raise_other),("to_top",lambda:self.act_move("top")),("to_bottom",lambda:self.act_move("bottom")),
-                ("turn_off_other",self.turn_off_other),("open_builder",lambda:self.shell.open_route(BUILDER_ROUTE)),
+                ("turn_off_other",self.turn_off_other),("open_builder",self.merge_finding),
                 ("open_translation",lambda:self.shell.open_route(TRANSLATION_ROUTE))):
             actions.addWidget(self._button(name,slot))
         actions.addStretch(1)
@@ -469,6 +471,25 @@ class ModManagerPanel(QWidget):
         f=self.finding()
         return self.edited(self.service.set_enabled(self.mods,(f.others[0],),False),recheck=True) if f is not None and f.others else None
 
+    def merge(self,ids):
+        """Open the merge screen with these mods, highest first."""
+        if not ids:
+            self.say("alpha.mods.nothing_on")
+            return None
+        if len(ids)>MAX_MODS:
+            self.say("alpha.mods.too_many_to_merge",count=len(ids),most=MAX_MODS)
+            return None
+        # Eight characters keep 32 mods inside the address length limit; the merge screen refuses a tie.
+        return self.shell.open_address(Address(BUILDER_ROUTE,(("mods",".".join(str(i)[:8] for i in ids)),)).format())
+
+    def merge_finding(self):
+        """The mods of the problem. A patch that lost its mods is built again from all enabled ones."""
+        f=self.finding()
+        if f is None:
+            return None
+        order=self.enabled()
+        return self.merge(order if f.rule_id=="P02" else tuple(i for i in order if i==f.mod_id or i in f.others))
+
     # -- presentation -------------------------------------------------------
     def render(self):
         plans=self.service.plans()
@@ -527,6 +548,7 @@ class ModManagerPanel(QWidget):
             if current is not None:
                 self.select(current.source_id)
         self.buttons["drop_missing"].setVisible(self.loaded and any(e.source_id not in by_id for e in profile.entries))
+        self.buttons["merge_enabled"].setVisible(self.supported(BUILDER_ROUTE))
         self.show_mod()
 
     def show_mod(self):
