@@ -152,15 +152,19 @@ def main():
                 missing = " | " + "; ".join(f"{p} elsewhere: {[f.path for f in inventory.by_name.get(p.casefold(), ())][:3]}"
                     for p in pages[:3])
             print(f"   {names[row.source_id]}: {row.path}{missing}")
-    slow, previews, failed = 0.0, Counter(), 0
+    times, previews, failed = [], Counter(), 0
     for row in pick.sample(everything, min(200, len(everything))):
         query = Query("resource.detail", "english", filters={"path": row.path, "source": str(row.source_id)})
         result, seconds = timed(lambda: service.read(query, allowed_sources=tuple(names), scopes=tuple(scopes.values()),
             cancelled=lambda: False))
-        slow, failed = max(slow, seconds), failed + (result.status is not ResultStatus.OK)
+        times.append(seconds)
+        failed += result.status is not ResultStatus.OK
         if result.status is ResultStatus.OK and result.data.image is not None:
             previews[result.data.image.status] += 1
-    print(f"DETAIL sample=200 failed={failed} slowest={slow:.2f}s previews={dict(previews)}")
+    # read() names the sources its own way, so its first call builds the file list again.
+    rest = sorted(times[1:]) or times or [0.0]
+    print(f"DETAIL sample={len(times)} failed={failed} first={(times or rest)[0]:.2f}s "
+        f"median={rest[len(rest) // 2]:.3f}s slowest={rest[-1]:.2f}s previews={dict(previews)}")
     store.close()
 
 
