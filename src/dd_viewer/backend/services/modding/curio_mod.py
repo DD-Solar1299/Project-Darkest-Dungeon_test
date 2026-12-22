@@ -163,6 +163,9 @@ def _apply(source, edit, add):
 
 
 def _check(source, edit, add):
+    # Official files hold outcomes without a weight (Crimson Court egg_cluster_1); untouched ones stay as they are.
+    original = {(r.item, r.kind, result, weight) for r in (*source.block.results, *source.block.items)
+        for result, weight, _ in r.outcomes}
     for r in (*edit["results"], *edit["items"]):
         place = f"{r['item']} · {r['kind']}" if "item" in r else r["kind"]
         if r["kind"] not in m.RESULT_KINDS:
@@ -187,7 +190,7 @@ def _check(source, edit, add):
             if not result:
                 add("error", "outcome_missing", place)
                 continue
-            if m.number(weight) is None:
+            if m.number(weight) is None and (r.get("item"), r["kind"], result, weight) not in original:
                 add("error", "bad_weight", f"{place} · {result}: {weight or '-'}")
             if known and result not in words and result not in getattr(source, known):
                 # The game program has its own "Invalid quirk result" error, so quirks must be exact.

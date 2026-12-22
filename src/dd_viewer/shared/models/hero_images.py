@@ -5,8 +5,9 @@ from dd_viewer.shared.models.file_ref import FileRef
 # Provisional local preview bounds; not product performance acceptance.
 MAX_IMAGE_BYTES=4*1024*1024
 MAX_PAGE_BYTES=16*1024*1024
-MAX_DIMENSION=2048
-MAX_PIXELS=4*1024*1024
+# Real prop sheets reach 3777x1710 (com_standingstone).
+MAX_DIMENSION=4096
+MAX_PIXELS=8*1024*1024
 
 
 def observed_roster_default(hero_id,palettes,complete):

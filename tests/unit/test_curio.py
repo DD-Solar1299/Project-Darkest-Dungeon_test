@@ -244,3 +244,35 @@ def test_written_mod_reads_back_as_the_same_curio(data, tmp_path):
     d = create(store).read(Query("curio.viewer", "english", filters={"id": "old_chest", "source": str(scopes[2].ref.source_id)}),
         allowed_sources=tuple(s.ref.source_id for s in scopes)).data
     assert d.results[0].weight == "4" and d.results[0].chance_status == "MATCH" and d.comparison
+
+
+def test_shapes_seen_in_the_installed_game_and_mods(tmp_path):
+    """No block number, an effect under Disease, joined loot tables, an outcome without weight, a doubled folder."""
+    key_chest = _block("", "Key Chest", "Good", "key_chest", (), {"Loot": dict(c5="5", c6="125.00%", c7="A&C", c8="1"),
+        "Disease": dict(c5="1", c7="Blight 1", c8="1"), "Effect": dict(c5="1", c7="Blight 1")}, [])
+    raw = library(CHEST, key_chest)
+
+    def install(tmp):
+        root = tmp / "install"
+        put(root, "dlc/1_a/curios/a_curio_type_library.csv", raw)
+        put(root, "dlc/dlc/1_a/curios/a_curio_type_library.csv", raw)
+        put(root, "loot/loot.json", LOOT)
+        put(root, "effects/base.effects.darkest", EFFECT)
+        return scope(root)
+    store, scopes = index(tmp_path, install)
+    source = scopes[-1]
+    service, allowed = create(store), (source.ref.source_id,)
+    read = lambda name, **filters: service.read(Query(name, "english", filters=filters), allowed_sources=allowed, scopes=(source,)).data
+    cards = read("curio.list")
+    assert sorted(c.data_id for c in cards.items) == ["key_chest", "old_chest"] and cards.total == 2
+    assert [r.kind for r in read("curio.viewer", id="old_chest").results] == ["Nothing", "Loot", "Quirk", "Effect"]
+    detail = read("curio.codex", id="key_chest")
+    by_kind = {r.kind: r for r in detail.results}
+    assert by_kind["Loot"].outcomes[0].status == "FOUND" and {t.table_id for t in detail.loot} == {"A", "C"}
+    assert by_kind["Disease"].outcomes[0].status == "FOUND" and by_kind["Disease"].outcomes[0].link
+    plan_source = read("curio.source", id="key_chest")
+    edit = cm.edit_from(plan_source)
+    edit["results"][0]["weight"] = "7"
+    assert cm.plan(plan_source, edit).ok
+    edit["results"][-1]["outcomes"] = [["Blight 1", "x"]]
+    assert not cm.plan(plan_source, edit).ok

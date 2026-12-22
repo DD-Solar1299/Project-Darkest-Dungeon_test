@@ -113,10 +113,17 @@ def read_block(rows):
 
 def split_library(rows):
     """Library rows → (prologue rows, [block rows, ...])."""
-    starts = [i for i, r in enumerate(rows) if cell(r, NUMBER).isdigit() and cell(r, LABEL)]
+    # The number can be missing (Crimson Court key chests); the "ID STRING" row below also marks a start.
+    starts = [i for i, r in enumerate(rows) if cell(r, LABEL) and (cell(r, NUMBER).isdigit()
+        or i + 1 < len(rows) and cell(rows[i + 1], LABEL) == "ID STRING")]
     if not starts:
         return tuple(rows), []
     return tuple(rows[:starts[0]]), [tuple(rows[a:b]) for a, b in zip(starts, (*starts[1:], len(rows)))]
+
+
+def loot_table_ids(result):
+    """Table ids in a Loot result. Mods join two tables with "&" (observed: "G&DOOMWHEEL_WP")."""
+    return tuple(part for part in result.split("&") if part)
 
 
 def share(weight, weights):

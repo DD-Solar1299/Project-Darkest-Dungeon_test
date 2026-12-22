@@ -267,8 +267,13 @@ class CurioService:
         placements = self._placements(allowed)
         text = (query.text or "").strip().casefold()
         wanted = {k: query.filters[k] for k in FILTERS if query.filters.get(k)}
-        cards, facets = [], {k: set() for k in FILTERS}
+        cards, facets, seen = [], {k: set() for k in FILTERS}, set()
         for ref, _, block in blocks:
+            # The same block twice in one source (a folder copied into itself) is one curio.
+            same = (ref.source_id, ref.data_id, block.rows[1:])
+            if same in seen:
+                continue
+            seen.add(same)
             name, status = names[(ref.source_id, ref.data_id)]
             dungeons = {d for n in self._prop_names(ref.data_id, allowed) for _, d in placements.get(n, ())}
             facts = {
@@ -285,7 +290,7 @@ class CurioService:
             cards.append(m.CurioCard(ref, ref.data_id, name, status, block.alignment, block.regions, block.tags,
                 facts["kind"], facts["item"], facts["dungeon"], CatalogService._source_label(ref)))
         cards.sort(key=lambda c: (c.name.casefold(), c.data_id.casefold(), *_base_first(c.ref)))
-        return m.CurioList(tuple(cards), self._store.revision, len(blocks),
+        return m.CurioList(tuple(cards), self._store.revision, len(seen),
             tuple((k, tuple(sorted(v))) for k, v in facets.items()))
 
     # -- viewer and codex ----------------------------------------------
@@ -299,6 +304,9 @@ class CurioService:
             "Disease": self._links("disease", named["Disease"], language, allowed, sid),
             "Effect": self._links("effect", named["Effect"], language, allowed, sid)}
         known_effects, loot = self._records("effect", allowed), self._loot(allowed)
+        # A "Disease" can name an effect instead (Crimson Court's curio_curse).
+        by_effect = tuple(d for d in named["Disease"] if d not in links["Disease"] and d in known_effects)
+        links["Disease"] = {**self._links("effect", by_effect, language, allowed, sid), **links["Disease"]}
 
         # Texts: exact keys built from the observed patterns only.
         def result_keys(row):
@@ -319,8 +327,9 @@ class CurioService:
             words = {"Quirk": m.QUIRK_WORDS, "Disease": m.DISEASE_WORDS, "Loot": m.LOOT_WORDS,
                 "Purge": m.QUIRK_WORDS}.get(kind, ())
             link = links.get(kind, {}).get(result)
-            exists = {"Effect": known_effects, "Loot": loot}.get(kind, {})
-            state = ("SPECIAL" if result in words else "FOUND" if link or result in exists else
+            found = (all(t in loot for t in m.loot_table_ids(result)) if kind == "Loot" else
+                kind == "Effect" and result in known_effects)
+            state = ("SPECIAL" if result in words else "FOUND" if link or found else
                 "NOT_FOUND" if kind in ("Quirk", "Disease", "Effect", "Loot") else "AS_WRITTEN")
             # Loot numbers are draw counts, so they have no share.
             return m.CurioOutcome(result, weight, chance, None if kind == "Loot" else m.share(weight, weights), link, state)
@@ -347,7 +356,7 @@ class CurioService:
             tuple((k, texts[k]) for k in general if k in texts),
             tuple(dict.fromkeys((r.data_id, p.get("sprite") or "") for r, p in self._props(allowed) if p.get("curio_type") == cid)),
             tuple(dungeon_links), self._loot_tables(named["Loot"], ref, language, allowed),
-            tuple(self._effects(named["Effect"], allowed)), self._quirks(block.tags, language, allowed),
+            tuple(self._effects((*named["Effect"], *by_effect), allowed)), self._quirks(block.tags, language, allowed),
             None if compared is None else compared.rows,
             tuple(m.CurioLink(CatalogService._source_label(r), self._curio_link(r, cid).address) for r in others),
             tuple(f.path for f in snapshot.related_files), self._store.revision)
@@ -360,9 +369,9 @@ class CurioService:
             if other.data_id != ref.data_id:
                 for row in (*block.results, *block.items):
                     if row.kind == "Loot":
-                        for entry in row.outcomes:
-                            users.setdefault(entry[0], {}).setdefault(other.data_id, (other, block))
-        out, queue, seen = [], list(table_ids), set()
+                        for table_id in (t for entry in row.outcomes for t in m.loot_table_ids(entry[0])):
+                            users.setdefault(table_id, {}).setdefault(other.data_id, (other, block))
+        out, queue, seen = [], [t for name in table_ids for t in m.loot_table_ids(name)], set()
         while queue and len(out) < MAX_LOOT_TABLES:
             table_id = queue.pop(0)
             if table_id in seen:
