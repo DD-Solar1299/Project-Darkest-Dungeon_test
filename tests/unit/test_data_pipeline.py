@@ -836,3 +836,18 @@ def test_refresh_lists_files_read_in_part(tmp_path):
         assert path == "shared/broken.buffs.json" and "buff identity" in reasons[0]
     finally:
         store.close()
+
+
+def test_resolve_is_unknown_not_missing_while_files_are_read_in_part(tmp_path):
+    s = scope(tmp_path / "root")
+    fixture(s)
+    store, service = setup_index(s)
+    try:
+        assert store.resolve("effect", "nope", s.ref.source_id).kind is ResolutionKind.MISSING
+        put(s.root, "effects/b.effects.darkest", b"invalid")
+        assert service.refresh(s, expected_revision=0, generation=1)[1]
+        assert store.has_partial_files(s.ref.source_id)
+        assert store.resolve("effect", "nope", s.ref.source_id).kind is ResolutionKind.UNKNOWN
+        assert store.resolve("effect", "hit", s.ref.source_id).exact_ref is not None
+    finally:
+        store.close()

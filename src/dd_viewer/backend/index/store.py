@@ -257,6 +257,10 @@ class IndexStore:
             self._db.execute("UPDATE source_state SET pending=0 WHERE source_id=? AND source_revision=? AND generation=? AND scope_key=? AND pending=1",
                 (str(scope.ref.source_id), scope.ref.source_revision, generation, _scope_key(scope)))
 
+    def has_partial_files(self, source_id):
+        """True when a published source still has files read only in part."""
+        return self._db.execute("SELECT 1 FROM partial_files WHERE source_id=? LIMIT 1", (str(source_id),)).fetchone() is not None
+
     def partial_files(self, source_id):
         """Files of a published source that were read only in part: ((path, diagnostics), ...)."""
         return tuple((r[0], tuple(json.loads(r[1]))) for r in self._db.execute(
@@ -515,6 +519,9 @@ class IndexStore:
         states = self._db.execute("SELECT stale FROM source_state" + (" WHERE source_id=?" if source_id is not None else ""), (str(source_id),) if source_id is not None else ()).fetchall()
         if source_id is None or not states or any(r["stale"] for r in states):
             return Resolution(ResolutionKind.UNKNOWN, refs)
+        if not refs and self.has_partial_files(source_id):
+            # The name may live in a file that was read only in part: "can't tell", not "missing".
+            return Resolution(ResolutionKind.UNKNOWN, refs)
         return Resolution(ResolutionKind.EXACT if refs else ResolutionKind.MISSING, refs)
 
     def resolve_hero_mode(self, skill, mode_id, *, expected_index_revision):
@@ -543,6 +550,8 @@ class IndexStore:
             "AND i.definition_context=? ORDER BY r.record_id",
             (str(skill.source_id), mode_id, context)).fetchall()
         refs = tuple(self._ref(r) for r in rows)
+        if not refs and self.has_partial_files(skill.source_id):
+            return Resolution(ResolutionKind.UNKNOWN, refs)
         return Resolution(ResolutionKind.AMBIGUOUS if len(refs) > 1 else
                           ResolutionKind.EXACT if refs else ResolutionKind.MISSING, refs)
 
