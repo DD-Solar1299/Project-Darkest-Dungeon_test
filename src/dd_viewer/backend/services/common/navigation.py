@@ -13,7 +13,9 @@ def _group(key, ko, en, icon, children, deferred=False):
 
 # Release scope (2026-12-21): the catalog screen serves these non-hero routes. The rest of
 # each deferred group stays deferred until its own screen exists.
-_CATALOG_ROUTES = frozenset(("monster.list","dungeon.list","hamlet.list","codex.trinket","codex.quirk","codex.disease","curio.list"))
+# The list comes from the catalog categories, so a new category needs no edit here.
+from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE as _CATALOG_BY_ROUTE
+_CATALOG_ROUTES = frozenset(_CATALOG_BY_ROUTE)
 
 
 _GROUPS = (
@@ -50,22 +52,52 @@ _DEFERRED = frozenset()
 
 
 class RouteRegistry:
-    def __init__(self, *, enabled_routes=()):
+    def __init__(self, *, enabled_routes=(), extensions=()):
         self._routes = {"home":Route("home",None,"홈","Home",RouteSupport.READY),
             "settings":Route("settings",None,"설정","Settings",RouteSupport.PENDING),
             # SCN-RESUME (CR-UX-SCN-001): top-level page, reached from Home doors and shortcuts.
             "resume":Route("resume",None,"이어서 플레이","Continue Playing",RouteSupport.PENDING)}
-        for group in _GROUPS:
+        groups=list(_GROUPS)
+        # Screen modules (dd_viewer.modules): new groups and routes without editing this file.
+        for m in extensions:
+            for g in m.groups:
+                if any(x.group_id==g.group_id for x in groups):
+                    continue
+                new=RouteGroup(g.group_id,g.ko,g.en,g.icon,())
+                at=next((i+1 for i,x in enumerate(groups) if x.group_id==g.after),len(groups))
+                groups.insert(at,new)
+        for m in extensions:
+            for r in m.routes:
+                if isinstance(r,str):
+                    continue
+                gid=r.route_id.split(".",1)[0]
+                i=next((i for i,x in enumerate(groups) if x.group_id==gid),None)
+                if i is None:
+                    raise ValueError("module route without group: "+r.route_id)
+                if any(x.route_id==r.route_id for x in groups[i].routes):
+                    continue
+                groups[i]=RouteGroup(groups[i].group_id,groups[i].ko,groups[i].en,groups[i].icon_key,
+                    (*groups[i].routes,Route(r.route_id,gid,r.ko,r.en,RouteSupport.PENDING)))
+        self._groups=tuple(groups)
+        for group in self._groups:
             self._routes[group.group_id]=Route(group.group_id,None,group.ko,group.en,
                 RouteSupport.DEFERRED if group.group_id in _DEFERRED else RouteSupport.PENDING)
             self._routes.update((r.route_id,r) for r in group.routes)
+        # A module that claims an existing route makes it implementable (deferred → pending).
+        for m in extensions:
+            for key in m.route_ids:
+                route=self._routes.get(key)
+                if route is None:
+                    raise ValueError("module claims unknown route: "+key)
+                if route.support is RouteSupport.DEFERRED:
+                    self._routes[key]=replace(route,support=RouteSupport.PENDING)
 
         for key in enabled_routes:
             route=self._routes.get(key)
             if route is None or route.support is RouteSupport.DEFERRED:
                 raise ValueError("unsupported enabled route")
             self._routes[key]=replace(route,support=RouteSupport.READY)
-        self._groups=tuple(replace(g,routes=tuple(self._routes[r.route_id] for r in g.routes)) for g in _GROUPS)
+        self._groups=tuple(replace(g,routes=tuple(self._routes[r.route_id] for r in g.routes)) for g in self._groups)
 
     def groups(self):
         return self._groups

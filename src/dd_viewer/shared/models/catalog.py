@@ -42,8 +42,17 @@ CATEGORIES = (
     CatalogCategory("building", "hamlet.list", ("town_building",), "town_name_{id}", None, "마을 건물", "Town Buildings"),
     CatalogCategory("quirk", "codex.quirk", ("quirk",), "str_quirk_name_{id}", "str_quirk_description_{id}", "기벽", "Quirks"),
     CatalogCategory("curio", "curio.list", ("curio",), "str_curio_title_{id}", "str_curio_content_{id}", "골동품", "Curios"),
+    CatalogCategory("effect", "codex.effect", ("effect",), None, None, "효과", "Effects"),
+    CatalogCategory("buff", "codex.buff", ("buff",), None, None, "버프 / 디버프", "Buffs / Debuffs"),
     CatalogCategory("disease", "codex.disease", ("disease",), "str_quirk_name_{id}", "str_quirk_description_{id}", "질병", "Diseases"),
 )
+def _module_categories():
+    """Catalog categories declared by screen modules (dd_viewer.modules), as plain dicts."""
+    from dd_viewer.modules import modules
+    return tuple(CatalogCategory(**d) for m in modules() for d in m.categories)
+
+
+CATEGORIES = CATEGORIES + _module_categories()
 CATEGORY_BY_ID = {c.category_id: c for c in CATEGORIES}
 CATEGORY_BY_ROUTE = {c.route_id: c for c in CATEGORIES}
 CATEGORY_BY_ENTITY = {e: c for c in CATEGORIES for e in c.entity_types}

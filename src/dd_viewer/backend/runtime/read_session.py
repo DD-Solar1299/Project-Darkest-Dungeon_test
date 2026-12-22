@@ -24,7 +24,7 @@ def problem(code,key):
 
 
 class LocalReadSession:
-    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None,localization=None,catalog=None,translation=None):
+    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None,localization=None,catalog=None,translation=None,module_services=None):
         self._source=source
         self._registry=registry
         self._index=index
@@ -33,6 +33,7 @@ class LocalReadSession:
         self._localization=localization
         self._catalog=catalog
         self._translation=translation
+        self._module_services=dict(module_services or {})   # read_scope -> service
         self._workspace=workspace
         self._workspace_copy=workspace_copy
         self._close_index=close_index
@@ -243,6 +244,15 @@ class LocalReadSession:
                         page=Page(result.data.items,result.data.index_revision,None,result.data.next_cursor)
                         result=Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
                             errors=result.errors,verification=result.verification,revision=result.revision)
+                return Result(ResultStatus.CANCELLED) if cancelled() else result
+            if op is ReadOperation.MODULE_READ:
+                head=command.query.scope.split(".",1)[0]
+                service=self._module_services.get(head)
+                if service is None:
+                    return problem(ErrorCode.UNSUPPORTED,"session.unsupported")
+                scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types
+                    and s.ref.source_id not in self._blocked)
+                result=service.read(command.query,allowed_sources=tuple(s.ref.source_id for s in scopes),scopes=scopes,cancelled=cancelled)
                 return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op is ReadOperation.TRANSLATION_TABLE:
                 if self._translation is None:

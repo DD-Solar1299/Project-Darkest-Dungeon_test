@@ -137,6 +137,7 @@ class AppShell(QMainWindow):
         self.hero_template_panel=None
         self.catalog_panel=None
         self.translation_panel=None
+        self.module_panels={}   # module_id -> panel (dd_viewer.modules)
         self.export_panel=None
         self.quick_window=None
         self.preference_panel=None
@@ -296,6 +297,7 @@ class AppShell(QMainWindow):
                 from dd_viewer.frontend.app.export_panel import ExportPanel
                 self.export_panel=ExportPanel(self,bridge)
                 self.page_layout.addWidget(self.export_panel)
+            self._build_module_panels(bridge,navigation)
         if navigation.resolve_menu('resume').supported:
             from dd_viewer.frontend.app.resume_panel import ResumePanel
             self.resume_panel=ResumePanel(self,self.resume_service)
@@ -371,11 +373,32 @@ class AppShell(QMainWindow):
         self.read_panel.search_options.hide()
         menu.deleteLater()
 
+    def _build_module_panels(self,bridge,navigation):
+        """Screen modules (dd_viewer.modules): one panel per module that has an enabled route."""
+        from dd_viewer.modules import modules,load
+        for m in modules():
+            if not m.panel or not any(navigation.resolve_menu(r).supported for r in m.route_ids):
+                continue
+            panel=load(m.panel)(self,bridge)
+            self.module_panels[m.module_id]=panel
+            self.page_layout.addWidget(panel)
+
+    def module_for_route(self,route_id):
+        from dd_viewer.modules import modules
+        return next((m for m in modules() if m.module_id in self.module_panels and route_id in m.route_ids),None)
+
     def route_label(self,route):
         key='menu.'+(getattr(route,'route_id',None) or route.group_id)
         text=ui_text(self.language,key)
+        if text!=key:
+            return text
         # Routes added after the standard catalog (e.g. resume) keep their label in the Alpha delta.
-        return ui_text(self.language,'alpha.'+key) if text==key else text
+        text=ui_text(self.language,'alpha.'+key)
+        if text!='alpha.'+key:
+            return text
+        # Screen-module routes and groups carry their own Korean/English names.
+        ko,en=getattr(route,'ko',None),getattr(route,'en',None)
+        return self.tr_pair(ko,en) if ko and en else text
 
     def ui(self,key):
         return ui_text(self.language,key)
@@ -555,6 +578,9 @@ class AppShell(QMainWindow):
         if self.translation_panel is not None:
             self.translation_panel.translate()
             self.translation_panel.show_route(self.state.active_route)
+        for panel in self.module_panels.values():
+            panel.translate()
+            panel.show_route(self.state.active_route)
         if self.export_panel is not None:
             self.export_panel.translate()
             self.export_panel.show_route(self.state.active_route)
@@ -764,6 +790,26 @@ class AppShell(QMainWindow):
             result=self.open_route(address.route_id)
             if result.supported:
                 self.hero_template_panel.open_params(address.params)
+            return result
+        if address.route_id=='hero.list' and address.params and self.hero_list_panel is not None:
+            # dd1://hero.list?q=<text> opens the hero list filtered by name or ID.
+            if {k for k,_ in address.params}!={"q"}:
+                self.notice.setText(self.ui("alpha.address.unsupported"))
+                return RouteResolution(address.route_id,False,"address_params_not_supported")
+            result=self.open_route(address.route_id)
+            if result.supported:
+                self.hero_list_panel.open_params(address.route_id,address.params)
+            return result
+        owner=self.module_for_route(address.route_id)
+        if owner is not None:
+            # Screen-module route: the module declares which address parameters it accepts.
+            if address.params:
+                if not set(k for k,_ in address.params)<=set(owner.address_params) or not hasattr(self.module_panels[owner.module_id],"open_params"):
+                    self.notice.setText(self.ui("alpha.address.unsupported"))
+                    return RouteResolution(address.route_id,False,"address_params_not_supported")
+            result=self.open_route(address.route_id)
+            if result.supported and address.params:
+                self.module_panels[owner.module_id].open_params(address.route_id,address.params)
             return result
         if address.params and self.catalog_panel is not None:
             from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE
