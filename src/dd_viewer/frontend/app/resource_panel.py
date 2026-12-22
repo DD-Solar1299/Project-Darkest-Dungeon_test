@@ -1,0 +1,438 @@
+"""Resource Manager screen (tools.resource_manager, CR-V2-RES-001), read only.
+
+Resource browser: every file of the selected sources in one table with filters (source, type,
+top folder, files with a problem, path text). The selected file shows its origin, a PNG preview,
+the files it names or is named by, and buttons to the screens that use it. Buttons carry
+internal dd1:// addresses opened through AppShell.open_address. Requests go through the
+TaskBridge (MODULE_READ, scopes resource.list / resource.detail); no direct storage or filesystem access.
+"""
+from uuid import UUID
+from PySide6.QtCore import Qt,QTimer
+from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTableWidgetItem,QHeaderView,
+    QAbstractItemView,QSplitter,QScrollArea,QFrame,QLabel,QGroupBox,QGridLayout)
+from dd_viewer.frontend.app.hero_image_preview import preview
+from dd_viewer.frontend.components.primitives import ActionButton,ChoiceField,SelectField,TextField,label as plain_label
+from dd_viewer.shared.contracts.query import Query,PageRequest
+from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
+from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.models.resource_browser import (ROUTE,GROUPS,LIST_SCOPE,DETAIL_SCOPE,MAX_TEXT,
+    ResourceDetail,ResourcePage)
+
+PAGE=200
+MAX_BUTTON_TEXT=44
+NARROW=860            # below this width the detail goes under the table
+SOURCE_MENU={"base_game":"menu.data.base","local_mod":"menu.data.local","steam_mod":"menu.data.steam","user_custom":"menu.data.custom"}
+PARAMS=frozenset(("path","source","q","group"))
+
+
+def size_text(size):
+    for unit in ("B","KB","MB"):
+        if size<1024 or unit=="MB":
+            return f"{size:,} B" if unit=="B" else f"{size:,.1f} {unit}"
+        size/=1024
+
+
+def short_text(text,limit=MAX_BUTTON_TEXT):
+    """Keep the end of a long path: the file name says more than the first folder."""
+    return text if len(text)<=limit else "…"+text[-(limit-1):]
+
+
+class ResourcePanel(QWidget):
+    def __init__(self,shell,bridge):
+        super().__init__()
+        self.setObjectName("resourcePanel")
+        self.shell,self.bridge=shell,bridge
+        self.page=None
+        self.detail=None
+        self.task_id=None
+        self.queued=None
+        self.offset=0
+        self.loaded_scope=None
+        root=QVBoxLayout(self)
+        root.setContentsMargins(0,0,0,0)
+        top=QHBoxLayout()
+        self.source=SelectField();self.source.setObjectName("resourceSource")
+        self.group=SelectField();self.group.setObjectName("resourceGroup")
+        self.folder=SelectField();self.folder.setObjectName("resourceFolder")
+        self.issues=ChoiceField();self.issues.setObjectName("resourceIssues")
+        self.source_label=plain_label();self.group_label=plain_label();self.folder_label=plain_label()
+        for label,box in ((self.source_label,self.source),(self.group_label,self.group),(self.folder_label,self.folder)):
+            top.addWidget(label);top.addWidget(box)
+        top.addWidget(self.issues)
+        top.addStretch(1)
+        root.addLayout(top)
+        row=QHBoxLayout()
+        self.query=TextField()
+        self.query.setObjectName("resourceQuery")
+        self.query.setMaxLength(MAX_TEXT)
+        self.query.returnPressed.connect(self.run_search)
+        self.search_button=ActionButton(role="primary");self.search_button.setObjectName("resourceSearch")
+        self.search_button.clicked.connect(self.run_search)
+        self.prev_button=ActionButton();self.prev_button.setObjectName("resourcePrev")
+        self.next_button=ActionButton();self.next_button.setObjectName("resourceNext")
+        self.prev_button.clicked.connect(lambda:self.request(max(0,self.offset-PAGE)))
+        self.next_button.clicked.connect(lambda:self.request(self.offset+PAGE))
+        self.prev_button.setEnabled(False);self.next_button.setEnabled(False)
+        row.addWidget(self.query,1)
+        for button in (self.search_button,self.prev_button,self.next_button):
+            row.addWidget(button)
+        root.addLayout(row)
+        self.status=plain_label()
+        self.status.setObjectName("resourceStatus")
+        self.status.setWordWrap(True)
+        root.addWidget(self.status)
+        split=self.split=QSplitter(Qt.Orientation.Horizontal)
+        split.setChildrenCollapsible(False)
+        self.table=QTableWidget(0,5)
+        self.table.setObjectName("resourceTable")
+        self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.table.verticalHeader().hide()
+        header=self.table.horizontalHeader()
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        header.setStretchLastSection(True)
+        for col,width in enumerate((330,120,130,170)):
+            self.table.setColumnWidth(col,width)
+        self.table.setWordWrap(False)
+        self.table.setTextElideMode(Qt.TextElideMode.ElideMiddle)
+        self.table.setMinimumWidth(320)
+        self.table.currentCellChanged.connect(lambda r,_c,previous,_p:self.select_row(r) if r!=previous else None)
+        split.addWidget(self.table)
+        self.detail_scroll=QScrollArea()
+        self.detail_scroll.setWidgetResizable(True)
+        self.detail_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        self.detail_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.detail_scroll.setMinimumWidth(300)
+        self.detail_scroll.setMinimumHeight(220)
+        self.detail_host=QWidget()
+        self.detail_layout=QVBoxLayout(self.detail_host)
+        self.detail_scroll.setWidget(self.detail_host)
+        split.addWidget(self.detail_scroll)
+        split.setStretchFactor(0,3)
+        split.setStretchFactor(1,2)
+        split.setSizes((600,400))
+        split.setMinimumHeight(520)
+        root.addWidget(split,1)
+        for box in (self.source,self.group,self.folder):
+            box.currentIndexChanged.connect(self.filter_changed)
+        self.issues.toggled.connect(self.filter_changed)
+        if bridge is not None:
+            bridge.completed.connect(self.completed)
+        self.hide()
+        self.translate()
+
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        wanted=Qt.Orientation.Vertical if self.width()<NARROW else Qt.Orientation.Horizontal
+        if self.split.orientation()!=wanted:
+            self.split.setOrientation(wanted)
+            self.split.setSizes((300,300) if wanted==Qt.Orientation.Vertical else (600,400))
+
+    # -- text -----------------------------------------------------------
+    def ui(self,key):
+        return self.shell.ui(key)
+
+    def translate(self):
+        self.source_label.setText(self.ui("alpha.resource.source"))
+        self.group_label.setText(self.ui("alpha.resource.group"))
+        self.folder_label.setText(self.ui("alpha.resource.folder"))
+        self.issues.setText(self.ui("alpha.resource.only_issues"))
+        self.query.setPlaceholderText(self.ui("alpha.resource.search_placeholder"))
+        self.query.setAccessibleName(self.ui("alpha.resource.search_placeholder"))
+        for box,label in ((self.source,self.source_label),(self.group,self.group_label),(self.folder,self.folder_label)):
+            box.setAccessibleName(label.text())
+        for button,key in ((self.search_button,"alpha.resource.search"),(self.prev_button,"alpha.resource.prev"),
+                (self.next_button,"alpha.resource.next")):
+            button.setText(self.ui(key));button.setAccessibleName(self.ui(key))
+        self.table.setHorizontalHeaderLabels([self.ui(k) for k in ("alpha.resource.col.path","alpha.resource.col.group",
+            "alpha.resource.col.size","alpha.resource.col.source","alpha.resource.col.issue")])
+        self.fill_groups()
+        self.fill_folders()
+        if self.page is not None:
+            self.show_page(self.page)
+        elif not self.status.text():
+            self.status.setText(self.ui("alpha.resource.hint"))
+        if self.detail is not None:
+            self.render_detail(self.detail)
+
+    @staticmethod
+    def _fill(box,items,current):
+        """Replace the choices without sending a request; keep the selection when it still exists."""
+        box.blockSignals(True)
+        box.clear()
+        for text,value in items:
+            box.addItem(text,value)
+        index=box.findData(current) if current is not None else 0
+        box.setCurrentIndex(max(0,index))
+        box.blockSignals(False)
+
+    def fill_groups(self):
+        counts=dict(self.page.counts) if self.page is not None else {}
+        items=[(self.ui("alpha.resource.group.all"),"ALL")]
+        for group in GROUPS:
+            text=self.ui("alpha.resource.group."+group.lower())
+            items.append((f"{text} ({counts[group]:,})" if group in counts else text,group))
+        self._fill(self.group,items,self.group.currentData())
+
+    def fill_folders(self):
+        folders=self.page.folders if self.page is not None else ()
+        items=[(self.ui("alpha.resource.all_folders"),None)]
+        items+=[(f if f else self.ui("alpha.resource.root_folder"),f) for f in folders]
+        self._fill(self.folder,items,self.folder.currentData())
+
+    def source_name(self,row):
+        """Source type and registered folder name, e.g. "로컬 모드 · My Mod"."""
+        kind=self.ui(SOURCE_MENU[row.ref.source_type.value]) if row.ref.source_type.value in SOURCE_MENU else row.ref.source_type.value
+        folder=row.path.replace("\\","/").rstrip("/").rsplit("/",1)[-1]
+        return f"{kind} · {folder}" if folder else kind
+
+    def named(self,text):
+        """Replace the service's short source labels with the names the user registered."""
+        panel=self.shell.read_panel
+        for row in (panel.rows if panel is not None else ()):
+            text=text.replace(f"{row.ref.source_type.value} · {str(row.ref.source_id)[:8]}",self.source_name(row))
+        return text
+
+    def fill_sources(self):
+        items=[(self.ui("alpha.resource.all_sources"),None)]
+        panel=self.shell.read_panel
+        for row in (panel.rows if panel is not None else ()):
+            items.append((self.source_name(row),str(row.ref.source_id)))
+        self._fill(self.source,items,self.source.currentData())
+
+    # -- routing --------------------------------------------------------
+    def show_route(self,route):
+        visible=route==ROUTE
+        self.setVisible(visible)
+        if visible:
+            self.fill_sources()
+            if self.loaded_scope!=self.scope_key() and self.task_id is None and self.queued is None:
+                self.request(0)
+
+    def open_params(self,route,params):
+        """Address entry: ?path=<file>[&source=<id>] opens one file; ?q= and ?group= filter the list."""
+        params=dict(params)
+        if route!=ROUTE or not params or not set(params)<=PARAMS:
+            return False
+        if params.get("path"):
+            return self.request_detail(params["path"],params.get("source"))
+        self.query.setText((params.get("q") or "")[:MAX_TEXT])
+        index=self.group.findData((params.get("group") or "ALL").upper())
+        self.group.blockSignals(True)
+        self.group.setCurrentIndex(max(0,index))
+        self.group.blockSignals(False)
+        return self.request(0)
+
+    # -- requests -------------------------------------------------------
+    def source_types(self):
+        panel=self.shell.read_panel
+        selected=tuple(panel.selected_types) if panel is not None else ()
+        return selected or tuple(SOURCE_TYPES)
+
+    def scope_key(self):
+        """Selected types and registered sources with their scan state: a change reloads the list."""
+        panel=self.shell.read_panel
+        rows=panel.rows if panel is not None else ()
+        return self.source_types(),tuple((r.ref.source_id,r.scan_state,r.committed_files) for r in rows)
+
+    def filter_changed(self,*_):
+        if not self.isHidden():
+            self.request(0)
+
+    def run_search(self):
+        return self.request(0)
+
+    def request(self,offset):
+        source=self.source.currentData()
+        filters={"group":self.group.currentData() or "ALL","issue":self.issues.isChecked(),"offset":offset}
+        if self.folder.currentData() is not None:
+            filters["folder"]=self.folder.currentData()
+        return self._submit(ReadCommand(ReadOperation.MODULE_READ,query=Query(LIST_SCOPE,self.shell.language,
+            source_filter=(UUID(source),) if source else None,text=self.query.text().strip() or None,filters=filters,
+            page_request=PageRequest(PAGE)),source_types=self.source_types()))
+
+    def request_detail(self,path,source=None):
+        filters={"path":path}
+        if source:
+            filters["source"]=str(source)
+        return self._submit(ReadCommand(ReadOperation.MODULE_READ,query=Query(DETAIL_SCOPE,self.shell.language,
+            filters=filters),source_types=self.source_types()))
+
+    def _submit(self,command):
+        if self.bridge is None:
+            self.status.setText(self.ui("alpha.resource.no_data"))
+            return False
+        if self.task_id is not None or not self.bridge.accepting:
+            self.queued=command                     # only the latest choice matters
+            self.status.setText(self.ui("alpha.resource.waiting"))
+            return False
+        try:
+            task=self.bridge.submit(command)
+        except ValueError:
+            self.status.setText(self.ui("status.task_request_rejected"))
+            return False
+        self.task_id=task.operation_id
+        self.status.setText(self.ui("alpha.resource.loading"))
+        return True
+
+    def completed(self,event,result):
+        if event.task.operation_id==self.task_id:
+            self.task_id=None
+            if result.status is ResultStatus.OK and isinstance(result.data,ResourcePage):
+                self.loaded_scope=self.scope_key()
+                self.show_page(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,ResourceDetail):
+                self.render_detail(result.data)
+                self.show_summary()
+            elif result.status is ResultStatus.CANCELLED:
+                self.status.setText(self.ui("state.taskstate.cancelled"))
+            else:
+                key=result.errors[0].message_key if result.errors else "alpha.resource.failed"
+                self.status.setText(self.ui(key))
+        elif self.task_id is not None:
+            return
+        if self.queued is not None:
+            QTimer.singleShot(0,self._send_queued)
+
+    def _send_queued(self):
+        if self.queued is not None and self.task_id is None:
+            command,self.queued=self.queued,None
+            self._submit(command)
+
+    # -- list -----------------------------------------------------------
+    def show_page(self,page):
+        self.page=page
+        self.offset=page.offset
+        self.fill_groups()
+        self.fill_folders()
+        self.table.blockSignals(True)
+        self.table.clearSelection()
+        self.table.setCurrentCell(-1,-1)
+        self.table.setRowCount(len(page.rows))
+        for i,row in enumerate(page.rows):
+            size=size_text(row.size_bytes)
+            if row.dimensions:
+                size=f"{row.dimensions[0]}×{row.dimensions[1]} · {size}"
+            notes=[self.ui("alpha.resource.issue."+row.issue.lower())] if row.issue else []
+            if row.same_path:
+                notes.append(self.ui("alpha.resource.same_path_count").format(count=row.same_path))
+            for col,text in enumerate((row.path,self.ui("alpha.resource.group."+row.group.lower()),size,
+                    self.named(row.source_label)," · ".join(notes))):
+                item=QTableWidgetItem(text)
+                item.setToolTip(row.path if col==0 else text)
+                self.table.setItem(i,col,item)
+        self.table.blockSignals(False)
+        self.mark_detail()
+        self.show_summary()
+        self.prev_button.setEnabled(page.offset>0)
+        self.next_button.setEnabled(page.truncated)
+
+    def show_summary(self):
+        page=self.page
+        if page is None:
+            self.status.setText("")
+        elif not page.files_total:
+            self.status.setText(self.ui("alpha.resource.empty"))
+        else:
+            self.status.setText(self.ui("alpha.resource.summary").format(first=page.offset+1 if page.rows else 0,
+                last=page.offset+len(page.rows),matched=page.total,total=page.files_total,issues=page.issues_total))
+
+    def mark_detail(self):
+        """Highlight the open file when it is on this page."""
+        if self.detail is None or self.page is None:
+            return
+        key=(self.detail.row.source_id,self.detail.row.path)
+        for i,row in enumerate(self.page.rows):
+            if (row.source_id,row.path)==key:
+                self.table.blockSignals(True)
+                self.table.setCurrentCell(i,0)
+                self.table.blockSignals(False)
+                return
+
+    def select_row(self,index):
+        rows=self.page.rows if self.page is not None else ()
+        if 0<=index<len(rows):
+            self.request_detail(rows[index].path,rows[index].source_id)
+
+    # -- detail ---------------------------------------------------------
+    def _text(self,text):
+        label=QLabel(text)
+        label.setTextFormat(Qt.TextFormat.PlainText)
+        label.setWordWrap(True)
+        label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        label.setMinimumWidth(1)              # long paths wrap instead of widening the panel
+        return label
+
+    def _links(self,links):
+        host=QWidget()
+        column=QVBoxLayout(host)
+        column.setContentsMargins(0,0,0,0)
+        for link in links:
+            # Empty label: the link opens a menu screen, so its translated menu name is shown.
+            text=self.named(link.label) or self.ui("alpha.resource.open_translation")
+            button=ActionButton(short_text(text))
+            button.setObjectName("resourceLink")
+            button.setToolTip(text)
+            button.setAccessibleName(text)
+            button.setMinimumWidth(1)
+            button.setProperty("resourceAddress",link.address)
+            button.clicked.connect(lambda checked=False,a=link.address:self.shell.open_address(a))
+            column.addWidget(button)
+        return host
+
+    def render_detail(self,detail):
+        self.detail=detail
+        while self.detail_layout.count():
+            widget=self.detail_layout.takeAt(0).widget()
+            if widget is not None:
+                widget.hide()
+                widget.deleteLater()
+        title=self._text(detail.row.path.rsplit("/",1)[-1])
+        title.setObjectName("resourceTitle")
+        self.detail_layout.addWidget(title)
+        self.detail_layout.addWidget(self._text(self.ui("alpha.resource.support."+detail.support.lower())))
+        if detail.row.issue:
+            self.detail_layout.addWidget(self._text(self.ui("alpha.resource.issue."+detail.row.issue.lower())))
+        if detail.support=="PREVIEW":
+            pixmap=preview(detail.image,360,280)
+            if pixmap is not None:
+                image=QLabel()
+                image.setObjectName("resourceImage")
+                image.setPixmap(pixmap)
+                self.detail_layout.addWidget(image)
+            else:
+                limit=detail.image is not None and detail.image.status=="LIMIT"
+                self.detail_layout.addWidget(self._text(self.ui("alpha.resource.preview_limit" if limit else "alpha.resource.preview_unavailable")))
+        if detail.links:
+            box=QGroupBox(self.ui("alpha.resource.section.screens"))
+            QVBoxLayout(box).addWidget(self._links(detail.links))
+            self.detail_layout.addWidget(box)
+        for section in detail.sections:
+            box=QGroupBox(self.ui(section.title_key))
+            grid=QGridLayout(box)
+            grid.setColumnStretch(1,1)
+            for r,(name,value) in enumerate(section.rows):
+                if section.title_key=="alpha.resource.section.file":
+                    name=self.ui("alpha.resource.field."+name)
+                elif value in ("=","≠","∅"):
+                    value=self.ui({"=":"alpha.resource.value.same","≠":"alpha.resource.value.different","∅":"alpha.resource.value.not_found"}[value])
+                elif section.title_key=="alpha.resource.section.pages":
+                    value=self.ui("alpha.resource.value.found").format(count=value)
+                shown=self.named(value)
+                if len(shown)>40:
+                    # One selectable line that scrolls: a path or hash is copied exactly.
+                    cell=TextField();cell.setReadOnly(True);cell.setClearButtonEnabled(False);cell.setText(shown);cell.setCursorPosition(0)
+                else:
+                    cell=self._text(shown)
+                cell.setToolTip(shown)
+                grid.addWidget(self._text(self.named(name)),r,0,Qt.AlignmentFlag.AlignTop)
+                grid.addWidget(cell,r,1)
+            if section.links:
+                grid.addWidget(self._links(section.links),len(section.rows),0,1,2)
+            if section.note_key:
+                grid.addWidget(self._text(self.ui(section.note_key)),len(section.rows)+1,0,1,2)
+            self.detail_layout.addWidget(box)
+        self.detail_layout.addWidget(self._text(self.ui("alpha.resource.read_only")))
+        self.detail_layout.addStretch(1)
+        self.mark_detail()
