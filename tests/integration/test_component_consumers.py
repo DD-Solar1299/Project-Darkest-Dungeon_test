@@ -2,6 +2,7 @@
 import os
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
 from PySide6.QtWidgets import QApplication,QCheckBox,QPushButton
+from dd_viewer.frontend.components.theme import DARK,LIGHT
 from PySide6.QtCore import QTimer
 from dd_viewer.bootstrap import create_read_session,create_preferences,create_diagnostics,READ_ROUTES
 from dd_viewer.backend.services.common.navigation import RouteRegistry
@@ -52,9 +53,9 @@ def test_consumer_types_scope_cancel_and_apply():
         assert window.search.accessibleName()
         assert panel.results.accessibleName()
         window.preview_theme("light")
-        assert "#f7f8fa" in window.styleSheet()
+        assert LIGHT["bg_app"] in window.styleSheet()
         window.preview_theme("dark")
-        assert "#20242b" in window.styleSheet()
+        assert DARK["bg_app"] in window.styleSheet()
         window.open_route("favorites")
         assert window.home_card.isHidden()
     finally:

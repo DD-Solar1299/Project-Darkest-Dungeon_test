@@ -6,6 +6,7 @@ import time
 from threading import Event
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication,QMessageBox
+from dd_viewer.frontend.components.theme import DARK,LIGHT
 from PySide6.QtTest import QTest
 from dd_viewer.bootstrap import create_read_session,create_preferences,create_diagnostics,READ_ROUTES
 from dd_viewer.backend.services.common.navigation import RouteRegistry
@@ -202,7 +203,7 @@ def test_composed_dirty_settings_resize_and_deferred_route(monkeypatch):
         assert not window.close() and window.isVisible() and bridge.accepting
         monkeypatch.setattr(preferences_panel,"question",lambda *a,**k:QMessageBox.StandardButton.No)
         assert window.open_route("home").supported and window.applied_settings.theme=="dark"
-        assert "#20242b" in window.styleSheet()
+        assert DARK["bg_app"] in window.styleSheet()
     finally:
         finish(window,bridge)
 

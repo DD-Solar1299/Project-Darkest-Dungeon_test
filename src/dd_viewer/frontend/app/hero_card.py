@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (QDialog,QVBoxLayout,QHBoxLayout,QGridLayout,QWidg
 from dd_viewer.frontend.app.hero_image_preview import standing_label,header_label
 from dd_viewer.frontend.app.viewer_preview import ViewerPreview
 from dd_viewer.frontend.app.hero_copy import HeroCopyPanel
+from dd_viewer.frontend.components.window_frame import dress
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.viewer import ViewerDetail
 from dd_viewer.shared.models.identity import RecordRef
@@ -64,6 +65,7 @@ class HeroCardDialog(QDialog):
         size=self.shell.size()
         self.resize(min(1100,max(640,int(size.width()*.85))),min(900,max(480,int(size.height()*.85))))
         root=QVBoxLayout(self)
+        dress(self)
         self.stack=QStackedWidget()
         root.addWidget(self.stack)
         self.card_page=QWidget()

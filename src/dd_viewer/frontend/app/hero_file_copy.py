@@ -2,6 +2,7 @@
 from types import SimpleNamespace
 from PySide6.QtWidgets import QDialog,QVBoxLayout
 from dd_viewer.frontend.app.hero_copy import HeroCopyPanel
+from dd_viewer.frontend.components.window_frame import dress
 
 class HeroFileCopyDialog(QDialog):
     def __init__(self,panel,file):
@@ -16,6 +17,7 @@ class HeroFileCopyDialog(QDialog):
         layout=QVBoxLayout(self)
         self.copy_panel=HeroCopyPanel(self,selected_file=file)
         layout.addWidget(self.copy_panel)
+        dress(self)
 
     @property
     def invalid(self):return self.panel.stale
