@@ -273,3 +273,54 @@ def test_camping_icon_paths_follow_derived_ids():
     paths = {f.path for f in ht.plan("tk", base_id="crusader", base_texts=texts).files}
     assert "raid/camping/skill_icons/camp_skill_tk_zealous_speech.png" in paths
     assert not any("<" in p for p in paths)
+
+
+BASE_LOC = """<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <language id="english">
+    <entry id="hero_class_name_crusader"><![CDATA[Crusader]]></entry>
+    <entry id="combat_skill_name_crusader_smite"><![CDATA[Smite]]></entry>
+    <entry id="crusader_weapon_0"><![CDATA[Longsword]]></entry>
+    <entry id="camping_skill_name_zealous_speech"><![CDATA[Zealous Speech]]></entry>
+    <entry id="camping_skill_name_encourage"><![CDATA[Encourage]]></entry>
+    <entry id="crusader+str_bark_hobby"><![CDATA[bark]]></entry>
+    <entry id="hero_class_name_vestal"><![CDATA[Vestal]]></entry>
+  </language>
+  <language id="koreana">
+    <entry id="hero_class_name_crusader"><![CDATA[성전사]]></entry>
+    <entry id="combat_skill_name_crusader_smite"><![CDATA[강타]]></entry>
+  </language>
+</root>
+"""
+
+
+def test_loc_keys_follow_game_names_and_loc2_is_written(tmp_path):
+    p = ht.plan("tk", components=["info", "upgrades", "loc"])
+    xml = next(f.content for f in p.files if f.component == "loc")
+    for key in ("hero_class_name_tk", "combat_skill_name_tk_move", "tk_weapon_0", "tk_armour_4",
+                "upgrade_tree_name_tk.weapon"):
+        assert f'id="{key}"' in xml, key
+    assert "str_inventory_title_" not in xml
+    res = ht.write(p, tmp_path / "o")
+    assert {"localization/tk_english.loc2", "localization/tk_koreana.loc2"} <= set(res["written"])
+    from dd_viewer.backend.localization.loc2 import key_hash, read_loc2
+    stored = read_loc2((tmp_path / "o/localization/tk_koreana.loc2").read_bytes())
+    assert key_hash("hero_class_name_tk") in stored
+
+
+def test_loc_from_base_copies_own_strings_only():
+    texts = {"heroes/crusader/crusader.info.darkest": BASE_INFO, "heroes/crusader/crusader.art.darkest": BASE_ART,
+             "raid/camping/default.camping_skills.json": BASE_CAMP, ht.BASE_LOC: BASE_LOC}
+    assert ht.BASE_LOC in ht.base_hero_paths("crusader")
+    p = ht.plan("tk", display_name="Test Knight", base_id="crusader", base_texts=texts,
+                components=["info", "art", "camping", "loc"])
+    loc = next(f for f in p.files if f.component == "loc")
+    assert loc.origin == "base:crusader"
+    import xml.etree.ElementTree as ET
+    rows = ET.fromstring(loc.content.encode("utf-8"))
+    text = loc.content
+    assert 'id="combat_skill_name_tk_smite"><![CDATA[Smite]' in text and "강타" in text
+    assert 'id="tk_weapon_0"' in text and 'id="camping_skill_name_tk_zealous_speech"' in text
+    assert "hero_class_name_tk\"><![CDATA[Test Knight]" in text and "성전사" not in text
+    assert "encourage" not in text and "+str_" not in text and "vestal" not in text
+    assert rows is not None
