@@ -12,6 +12,7 @@ from PySide6.QtCore import Qt, QThreadPool, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QFileDialog, QGridLayout, QHBoxLayout, QListWidget, QListWidgetItem, QVBoxLayout, QWidget
 
+from dd_viewer.frontend.app.source_text import SOURCE_KEYS, source_text
 from dd_viewer.frontend.components.primitives import ActionButton, ChoiceField, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
 from dd_viewer.frontend.ui_language import ui_text
@@ -19,6 +20,7 @@ from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import SOURCE_TYPES, ReadCommand, ReadOperation, SourceUpdate
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.catalog import CATEGORIES, MAX_TEXT
+from dd_viewer.shared.models.monster import read_ranks
 from dd_viewer.shared.models.document_export import (CHOICES, HERO, MAX_ENTRIES, ROUTE, SCOPE_BUILD, SCOPE_LIST, DocEntry, DocSection, Document,
     DocumentData, DocumentFormat, DocumentList, DocumentType)
 
@@ -27,8 +29,13 @@ PARTS = ("image", "description", "values", "ids", "files")
 DEFAULT_PARTS = {DocumentType.GUIDE: ("image", "description", "values"), DocumentType.DETAIL: PARTS,
     DocumentType.COMPARE: ("image", "values", "ids"), DocumentType.CHECK: ("ids",)}
 WORDS = ("overview", "details", "about", "number", "name", "info", "description", "section", "item", "value", "continued")
+NUMBER_PAIRS = ("dmg", "DMG", "heal")        # written "6 12": lowest and highest
+FIRST_COLUMN = {"weapon": "step", "armour": "step", "combat_skills": "skill", "camping_skills": "skill", "skills": "skill",
+    "own_trinkets": "trinket", "plot_quests": "quest"}
+SKILL_ORDER = ("type", "atk", "dmg", "crit", "heal", "launch", "target", "move", "per_battle_limit", "cost", "use_limit", "effect")
 AS_WRITTEN = "alpha.catalog.note.values_as_written"     # said once for the whole document
 KEYS = re.compile(r"alpha\.[a-z_]+(?:\.\w+)+")
+TOKENS = re.compile(r"\b[a-z]+(?:_[a-z]+)+\b")
 KEY = Qt.ItemDataRole.UserRole
 
 
@@ -210,7 +217,7 @@ class DocumentPanel(QWidget):
         self.render()
 
     def render(self):
-        self.target.setText(self.text("target", folder=self.folder or self.text("target_default")))
+        self.target.setText(self.text("target", folder=self.folder or self.default_target()))
         key, values = self.message or (None, {})
         if key is None:
             self.status.clear()
@@ -224,6 +231,19 @@ class DocumentPanel(QWidget):
             self.status.setText(self.text(key, **values))
         self.report_line.setText(self.text("from_report", title=self.report.title) if self.report else "")
         self.update_buttons()
+
+    def default_target(self):
+        folder = self.service.default_folder()
+        if folder is None:
+            return self.text("target_default")
+        return f"{folder} ({self.text('target_downloads' if folder == self.service.downloads else 'target_default')})"
+
+    def source_name(self, label, source_id, language):
+        """The source in the document's language, with the mod's folder name."""
+        named = source_text(self.shell, label, source_id)
+        code, _, rest = label.partition(" · ")
+        rest = named.partition(" · ")[2] or rest
+        return " · ".join(x for x in (ui_text(language, SOURCE_KEYS[code]), rest) if x) if code in SOURCE_KEYS else label
 
     def update_buttons(self):
         idle = self.task_id is None and self.queued is None and not self.saving
@@ -377,7 +397,9 @@ class DocumentPanel(QWidget):
         self.list.clear()
         for item in data.items:
             key = (item.source_id, item.data_id)
-            row = QListWidgetItem((item.name if item.name == item.data_id else f"{item.name}  ({item.data_id})") + "  · " + item.source_label)
+            source = source_text(self.shell, item.source_label, item.source_id)
+            name = source if item.name == item.source_label else item.name if item.name == item.data_id else f"{item.name}  ({item.data_id})"
+            row = QListWidgetItem(name if name == source else f"{name}  · {source}")
             row.setData(KEY, key)
             ticked = key in self.kept or (self.wanted is not None and item.data_id == self.wanted[0] and self.wanted[1] in (None, key[0]))
             row.setCheckState(Qt.CheckState.Checked if ticked else Qt.CheckState.Unchecked)
@@ -407,31 +429,92 @@ class DocumentPanel(QWidget):
             found = ui_text(language, key) if re.fullmatch(r"[A-Za-z0-9_. ]+", text) else key
             return text if found == key else found
 
-        def value(text):
-            """"atk 85% · dmg 5 10" -> "명중 85% · 피해 5 10": only the known first word of each part changes."""
-            parts = []
+        def ranks(text, aimed):
+            """"~12" -> "적 1·2열 전체". A spelling that is not understood stays as written."""
+            found = read_ranks(text)
+            if not found.ranks or not found.readable and "?" not in text:
+                return text
+            place = say("rank", ranks="·".join(map(str, found.ranks)))
+            if not aimed:
+                return place
+            how = "all" if found.all_ranks else "random" if not found.readable else "one" if len(found.ranks) > 1 else ""
+            place = say("aim.ally" if found.own_side else "aim.enemy", place=place)
+            return say("aim." + how, place=place) if how else place
+
+        def plain(name, text):
+            """The value of one known field in words; numbers stay as they are written."""
+            numbers = text.split()
+            if name in ("launch", "target"):
+                return ranks(text, name == "target")
+            if name in NUMBER_PAIRS and len(numbers) == 2:
+                return numbers[0] if numbers[0] == numbers[1] else "~".join(numbers)
+            if name == "move" and len(numbers) == 2 and all(n.isdigit() for n in numbers):
+                return ", ".join(say("move." + way, count=n) for way, n in zip(("back", "forward"), numbers) if n != "0") or "0"
+            return keys(TOKENS.sub(lambda m: word("value", m[0]), word("value", text)))
+
+        def facts(text):
+            """"atk 85% · dmg 5 10" -> [("명중", "85%"), ("피해", "5~10")]; a part without a known first word gets no name."""
+            out = []
             for part in text.split(" · "):
                 first, _, rest = part.partition(" ")
                 shown = word("field", first) if rest else first
-                parts.append(f"{shown} {word('value', rest)}" if rest and shown != first else word("value", part))
-            return keys(" · ".join(parts))
+                out.append((shown, plain(first, rest)) if rest and shown != first else ("", plain("", part)))
+            return out
+
+        def value(text):
+            return " · ".join(" ".join(x for x in pair if x) for pair in facts(text))
+
+        def changed(text):
+            """Both sides of "original → this source" as pairs of words, only the parts that differ."""
+            left, arrow, right = text.partition(" → ")
+            a, b = facts(left), facts(right)
+            if not arrow or not all(n for n, _ in (*a, *b)) or len(dict(a)) != len(a) or len(dict(b)) != len(b):
+                return value(left), value(right)
+            a, b = dict(a), dict(b)
+            names = [n for n in dict.fromkeys((*a, *b)) if a.get(n) != b.get(n)]
+            return tuple(" · ".join(f"{n} {side.get(n, '∅')}" for n in names) for side in (a, b))
+
+        def step(text):
+            """"weapon 2" -> "무기 단계 2"."""
+            part, _, number = text.partition(" ")
+            return f"{named(PREFIX + 'section.' + part)} {number}" if part in ("weapon", "armour") and number.isdigit() else keys(word("field", text))
+
+        def section(s):
+            """Rows in words; rows that are all named facts, and comparisons, also become a table."""
+            title, grid = named(s.title), ()
+            if s.title.endswith("section.compare_base"):
+                rows = [(step(a), *changed(b)) for a, b in s.rows]
+                grid = (tuple(say("column." + c) for c in ("item", "original", "this")), tuple(rows))
+                rows = [(a, f"{b} → {c}") for a, b, c in rows]
+            else:
+                rows = [(keys(word("field", a)), " ".join(x for x in ("", plain(a, b)) if x) if a in NUMBER_PAIRS else value(b)) for a, b in s.rows]
+                split = [facts(b) for _, b in s.rows]
+                columns = tuple(dict.fromkeys(n for parts in split for n, _ in parts))
+                order = [word("field", n) for n in SKILL_ORDER]
+                if set(columns) <= set(order):          # the first skill may lack a field that a later one has
+                    columns = tuple(sorted(columns, key=order.index))
+                if len(split) > 1 and len(columns) > 1 and "" not in columns and all(a for a, _ in rows) and all(len(dict(p)) == len(p) for p in split):
+                    first = say("column." + FIRST_COLUMN.get(s.title.rpartition(".")[2], "item"))
+                    grid = ((first, *columns), tuple((a, *(dict(p).get(c, "") for c in columns)) for (a, _), p in zip(rows, split)))
+            return DocSection(title, tuple(rows), page=s.page, note="" if s.note == AS_WRITTEN else named(s.note), grid=grid,
+                icons=s.icons if "image" in on else ())
 
         entries = []
         for e in data.entries:
             meta = [f"ID: {e.data_id}"] if "ids" in on else []
             if "ids" in on or len(data.sources) > 1:
-                meta.append(say("source", source=e.source_label))
+                meta.append(say("source", source=self.source_name(e.source_label, e.source_id, language)))
             if data.document_type is DocumentType.CHECK or ("ids" in on and e.name_status != "OK"):
                 meta += [say("problem.name." + e.name_status)] if e.name_status != "OK" else []
                 meta += [say("problem.image")] if e.image_status not in ("", "PNG_READY") else []
-            sections = [DocSection(named(s.title), tuple((keys(word("field", a)), value(b)) for a, b in s.rows), page=s.page, note="" if s.note == AS_WRITTEN else named(s.note))
-                for s in e.sections] if "values" in on else []
+            sections = [section(s) for s in e.sections] if "values" in on else []
             if "files" in on and e.files:
                 sections.append(DocSection(named("alpha.catalog.files"), tuple(("", f) for f in e.files), page=max((s.page for s in sections), default=0)))
-            entries.append(DocEntry(e.name, " · ".join(meta), e.description if "description" in on else "", tuple(sections),
+            name = self.source_name(e.name, e.source_id, language) if e.name == e.source_label else e.name      # the town is named after its source
+            entries.append(DocEntry(name, " · ".join(meta), e.description if "description" in on else "", tuple(sections),
                 e.image if "image" in on else None))
         notes = [say("note.made", time=datetime.now().strftime("%Y-%m-%d %H:%M"), count=len(entries)),
-            say("note.sources", sources=", ".join(data.sources)), say("note." + data.document_type.value)]
+            say("note.sources", sources=", ".join(dict.fromkeys(self.source_name(*s, language) for s in data.sources))), say("note." + data.document_type.value)]
         if data.skipped:
             notes.append(say("note.skipped", count=data.skipped))
         if data.images_left_out:

@@ -105,15 +105,16 @@ def _target(base, path):
 SAVE_MARKERS = ("persist.game.json", "persist.roster.json", "persist.estate.json")
 
 
-def refuse_reason(folder, forbidden=()):
-    """Why a user-picked export folder is not allowed, or None. Checks the folder and every parent."""
+def refuse_reason(folder, forbidden=(), below=True):
+    """Why a user-picked export folder is not allowed, or None. Checks the folder and every parent;
+    ``below`` also refuses a folder that holds a protected one."""
     here = Path(folder)
     if not here.is_absolute():
         return "not_absolute"
     here = here.resolve()
     for other in forbidden:
         other = Path(other).resolve()
-        if here == other or here.is_relative_to(other) or other.is_relative_to(here):
+        if here == other or here.is_relative_to(other) or below and other.is_relative_to(here):
             return "source_or_program_folder"
     parts = [p.lower() for p in here.parts]
     if "steamapps" in parts:
@@ -129,6 +130,8 @@ def refuse_reason(folder, forbidden=()):
             return "game_folder"
         if any(m in names for m in SAVE_MARKERS):
             return "save_folder"
+    if not below:
+        return None
     # Below the picked folder: refuse if it holds a game install or a Save folder directly.
     try:
         for child in (c for c in here.iterdir() if c.is_dir()) if here.is_dir() else ():
