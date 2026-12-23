@@ -414,6 +414,29 @@ def build(pack, game, *, kind=OVERWRITE, title="", mods=()):
 
 # ------------------------------------------------------------------ service
 
+def result_folder(destination, app_root, forbidden=(), source=None):
+    """The folder a result goes into: the picked one, or the program's exports folder. Never inside a
+    ``forbidden`` folder or the ``source`` folder; a picked folder may not hold a forbidden one either."""
+    if destination:
+        here = Path(destination)
+        reason = refuse_reason(here, forbidden)
+        if reason is None and any(mb.is_game_folder(p) for p in (here, *here.parents)):
+            reason = "game_folder"
+        if reason:
+            raise OverwriteRefused(reason, str(here))
+        if not here.is_dir():
+            raise OverwriteRefused("folder_missing", str(here))
+        here = here.resolve()
+    elif app_root is None:
+        raise OverwriteRefused("no_app_data")
+    else:
+        here = (_check_root(Path(app_root)) / FOLDER).resolve()
+    for other in (*([source] if source else []), *forbidden):
+        if here.is_relative_to(Path(other).resolve()):
+            raise OverwriteRefused("source_or_program_folder", str(here))
+    return here
+
+
 class OverwritePackageService:
     """Commands with JSON-able arguments."""
 
@@ -456,26 +479,6 @@ class OverwritePackageService:
         except OSError as error:
             return {"refused": "unreadable", "detail": error.strerror or str(error), "plan": None}
 
-    def _base(self, destination, source, forbidden):
-        if destination:
-            here = Path(destination)
-            reason = refuse_reason(here, (*self.forbidden, *forbidden))
-            if reason is None and any(mb.is_game_folder(p) for p in (here, *here.parents)):
-                reason = "game_folder"
-            if reason:
-                raise OverwriteRefused(reason, str(here))
-            if not here.is_dir():
-                raise OverwriteRefused("folder_missing", str(here))
-            here = here.resolve()
-        elif self.app_root is None:
-            raise OverwriteRefused("no_app_data")
-        else:
-            here = (_check_root(Path(self.app_root)) / FOLDER).resolve()
-        for other in (*([source["path"]] if source.get("kind") == "folder" else []), *forbidden, *self.forbidden):
-            if here.is_relative_to(Path(other).resolve()):
-                raise OverwriteRefused("source_or_program_folder", str(here))
-        return here
-
     def write(self, source, digest, *, game=None, accepted=False, destination=None, forbidden=(), clock=None, **options):
         """approved_write: only the previewed plan, into a new folder, complete or not at all."""
         try:
@@ -486,7 +489,8 @@ class OverwritePackageService:
                 raise OverwriteRefused("has_errors")
             if plan.digest != digest:
                 raise OverwriteRefused("changed_since_preview")
-            base = self._base(destination, source, (*forbidden, game))
+            base = result_folder(destination, self.app_root, (*self.forbidden, *forbidden, game),
+                                 source["path"] if source.get("kind") == "folder" else None)
             stamp = (clock or (lambda: datetime.now(timezone.utc)))()
             name = suggest_name(plan.title) if suggest_name(plan.title) != "my_dlc" else "package"
             final = base / f"{stamp:%Y%m%d-%H%M%S}_{plan.kind}_{name}"
