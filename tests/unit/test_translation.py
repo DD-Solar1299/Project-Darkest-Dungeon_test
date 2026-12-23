@@ -35,7 +35,7 @@ def test_row_status_rules():
     assert row_status("%s %d", "%s %d", False) == "OK"          # tokens only: nothing to translate
     assert row_status("%s if {colour_start|a}X{colour_end}", "{colour_start|a}엑스{colour_end}이면 %s", False) == "OK"
     assert row_status("a", "가", True) == "MULTI"
-    assert set(COMMANDS) == {"translation.table"}
+    assert set(COMMANDS) == {"translation.table", "loc.resolve"}
 
 
 def _service(tmp_path):

@@ -18,6 +18,11 @@ from dd_viewer.shared.models.identity import RevisionContext
 from dd_viewer.shared.models.refresh_plan import RefreshNeed
 from dd_viewer.shared.models.snapshot import Verification
 
+COMMANDS = {
+    SCOPE_SOURCES: {"access": "read", "summary": "Sources a report can be made from"},
+    SCOPE_BUILD: {"access": "read", "summary": 'Make one report. filters: {"kind": "status" | "compare" | "relations" | "checks"}; '
+                  'compare also needs "base" and "other" (source ids from analysis_reports.sources)'},
+}
 PREFIX = "alpha.analysis_reports."
 IN_HERO_FILE = HERO_PARTS | {"skill_art", "move_skill_art", "riposte_skill_art", "weapon_art", "armour_art"}
 SEPARATE = {"upgrade_requirement"}      # numbered inside its tree, so the bare number names nothing across sources

@@ -158,10 +158,10 @@ def create_api_settings(app_root=None):
 
 def start_api(bridge,app_version,*,name=None,tiers=frozenset({1}),ui_open=None):
     """Local API is off by default; the settings switch or --api opens it for the same user only."""
-    from dd_viewer.api.bridge import BridgeExecutor
+    from dd_viewer.api.bridge import BackgroundCalls,BridgeExecutor
     from dd_viewer.api.dispatcher import ApiDispatcher
     from dd_viewer.api.server import ApiServer
-    dispatcher=ApiDispatcher(BridgeExecutor(bridge),app_version=app_version,ui_open=ui_open)
+    dispatcher=ApiDispatcher(BridgeExecutor(bridge),app_version=app_version,ui_open=ui_open,background=BackgroundCalls(bridge))
     server=ApiServer(dispatcher,name=name,parent=bridge,tiers=tiers)
     return server if server.start() else None
 

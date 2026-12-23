@@ -120,3 +120,36 @@ def test_adapter_reports_missing_app_as_tool_error(tmp_path):
                           env={**os.environ, "QT_QPA_PLATFORM": "offscreen"})
     reply = json.loads(proc.stdout)
     assert proc.returncode == 0 and reply["result"]["isError"] is True and "--api" in reply["result"]["content"][0]["text"]
+
+
+def test_stateless_revision_checks_every_request():
+    def fake(method, params):
+        if method == "system.capabilities":
+            return {"jsonrpc": "2.0", "id": 1, "result": {"status": "OK", "data": {"methods": ["ui.open"]}}}
+        return {"jsonrpc": "2.0", "id": 1, "result": {"status": "OK", "data": 1}}
+
+    mcp = McpServer(fake)
+    prefix = "io.modelcontextprotocol/"
+    meta = {prefix + "protocolVersion": "2026-07-28", prefix + "clientCapabilities": {}}
+    found = rpc(mcp, "server/discover", {"_meta": meta})["result"]
+    assert found["supportedVersions"] == ["2026-07-28"] and found["resultType"] == "complete" and found["capabilities"] == {"tools": {}}
+    assert found["_meta"][prefix + "serverInfo"]["name"] == "dd1-viewer" and found["ttlMs"] > 0 and found["cacheScope"] == "public"
+    listed = rpc(mcp, "tools/list", {"_meta": meta})["result"]
+    assert listed["cacheScope"] == "private" and "ttlMs" in listed and "dd1.ui.open" in [t["name"] for t in listed["tools"]]
+    done = rpc(mcp, "tools/call", {"_meta": meta, "name": "dd1.system.status", "arguments": {}})["result"]
+    assert done["resultType"] == "complete" and done["isError"] is False
+    assert rpc(mcp, "tools/call", {"_meta": meta, "name": "nope"})["error"]["code"] == -32602
+    wrong = rpc(mcp, "tools/list", {"_meta": {**meta, prefix + "protocolVersion": "1900-01-01"}})["error"]
+    assert wrong["code"] == -32022 and wrong["data"] == {"supported": ["2026-07-28"], "requested": "1900-01-01"}
+    assert rpc(mcp, "server/discover")["error"]["code"] == -32602
+    assert rpc(mcp, "tools/list", {"_meta": {prefix + "protocolVersion": "2026-07-28"}})["error"]["code"] == -32602
+    assert rpc(mcp, "ping", {"_meta": meta})["error"]["code"] == -32601
+    # Older clients on the same process are answered as before.
+    old = rpc(mcp, "tools/list", {"_meta": {"progressToken": 1}})["result"]
+    assert set(old) == {"tools"} and rpc(mcp, "ping")["result"] == {}
+
+
+def test_catalog_tool_offers_every_category():
+    from dd_viewer.shared.models.catalog import CATEGORY_BY_ID
+    schema = TOOLS["dd1.catalog.list"][1]["inputSchema"]
+    assert set(schema["properties"]["category"]["enum"]) == set(CATEGORY_BY_ID)

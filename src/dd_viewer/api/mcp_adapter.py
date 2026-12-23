@@ -3,8 +3,9 @@ running DD1 app over the local API (Qt IPC). It holds no game data and no author
 of its own; the app decides what each call may do.
 
 Run: ``dd1-mcp`` or ``python -m dd_viewer.api.mcp_adapter [--server-name NAME]``.
-Speaks MCP 2025-11-25 (initialize handshake, newline-delimited JSON on stdio);
-also answers clients that request 2025-06-18, 2025-03-26 or 2024-11-05.
+Serves both MCP eras on the same stdio stream (newline-delimited JSON):
+- 2026-07-28: no handshake, every request names its version in ``_meta``; ``server/discover``.
+- 2025-11-25 and older (2025-06-18, 2025-03-26, 2024-11-05): ``initialize`` handshake.
 """
 from __future__ import annotations
 
@@ -16,13 +17,21 @@ from typing import Any, TextIO
 
 from dd_viewer.api import API_VERSION
 from dd_viewer.api.methods import METHODS
+from dd_viewer.shared.models.catalog import CATEGORY_BY_ID
+from dd_viewer.shared.models.creation import RECIPES
+from dd_viewer.shared.models.mod_builder import MODES, NUMERIC
+from dd_viewer.shared.models.overwrite_package import KINDS
 
 LATEST = "2025-11-25"
 SUPPORTED = (LATEST, "2025-06-18", "2025-03-26", "2024-11-05")
+MODERN = ("2026-07-28",)
+META = "io.modelcontextprotocol/"
+UNSUPPORTED_VERSION = -32022
+SLOW_TIMEOUT_MS = 600_000  # folder plans and performance runs
 SERVER_INFO = {"name": "dd1-viewer", "title": "Darkest Dungeon 1 Viewer (read-only)", "version": API_VERSION}
 INSTRUCTIONS = ("Read-only access to the Darkest Dungeon 1 data loaded in the user's running DD Viewer app. "
                 "Start with dd1.data.search, then pass an item's record_ref and the page's index_revision to "
-                "dd1.data.get or dd1.hero.*. The app must be started with --api.")
+                "dd1.data.get or dd1.hero.*. The local API must be on in the app (Settings > CFG-09, or --api).")
 
 _TYPES = {"type": "array", "items": {"enum": ["base_game", "local_mod", "steam_mod", "user_custom"]},
           "description": "Source kinds to include (default: all)."}
@@ -42,6 +51,28 @@ def _schema(props: dict, required: tuple[str, ...] = ()) -> dict:
 def _hero(desc: str) -> dict:
     return {"description": desc, "inputSchema": _schema({"record_ref": _REF, "index_revision": _REV, "language": _LANG,
             "reference_language": _LANG, "source_types": _TYPES}, ("record_ref", "index_revision", "language"))}
+
+
+_CATEGORIES = [c.category_id for c in CATEGORY_BY_ID.values()]
+_FOLDER = {"type": "string", "description": "Folder path on this computer."}
+_GAME = {"type": "string", "description": "Original game folder (read only)."}
+_SOURCE = {"type": "object", "description": "A mod folder {\"kind\": \"folder\", \"path\": ...} or a saved Workspace copy "
+           "{\"kind\": \"saved\", \"id\": ...} from dd1.mod.builder.saved_copies.",
+           "properties": {"kind": {"enum": ["folder", "saved"]}, "path": {"type": "string"}, "id": {"type": "string"},
+                          "name": {"type": "string"}}, "required": ["kind"]}
+_ROWS = {"type": "integer", "minimum": 1, "maximum": 5000,
+         "description": "Longest list to return (default 200); \"cut\" gives the real length of shortened lists."}
+_STR = {"type": "string"}
+_PLAN = {"plan": {"type": "object", "description": "A whole creation plan, instead of plan_id."},
+         "plan_id": {"type": "string", "description": "A saved plan's id from dd1.creation.plans."},
+         "known": {"type": "object", "description": "{kind: [ids]} from dd1.creation.ids, to check references."}}
+
+
+def _form(fields) -> str:
+    return ", ".join(f.key + (f" ({'|'.join(map(str, f.choices))})" if f.choices else f" ({f.kind})") for f in fields)
+
+
+_RECIPE_FORMS = "; ".join(f"{r.recipe_id}: values {{{_form(r.fields)}}}, rows [{{{_form(r.columns)}}}]" for r in RECIPES)
 
 
 # MCP tool name -> (API method, definition). Order is deterministic for client caching.
@@ -64,8 +95,8 @@ TOOLS: dict[str, tuple[str, dict]] = {
     "dd1.hero.skins": ("hero.skins", {"description": "Skins available for a hero class (metadata only, no images).",
                                       "inputSchema": _schema({"record_ref": _REF, "index_revision": _REV, "source_types": _TYPES},
                                                              ("record_ref", "index_revision"))}),
-    "dd1.catalog.list": ("catalog.list", {"description": "List one codex category: trinket, monster, dungeon, building, quirk, curio or disease.",
-                                          "inputSchema": _schema({"category": {"enum": ["trinket", "monster", "dungeon", "building", "quirk", "curio", "disease"]},
+    "dd1.catalog.list": ("catalog.list", {"description": "List one codex category: " + ", ".join(_CATEGORIES) + ".",
+                                          "inputSchema": _schema({"category": {"enum": _CATEGORIES},
                                                                   "language": _LANG, "text": {"type": "string"}, "source_types": _TYPES, "page": _PAGE},
                                                                  ("category", "language"))}),
     "dd1.catalog.get": ("catalog.get", {"description": "Detail of one codex record (sections, original vs mod comparison). Pass a catalog.list item's ref as record_ref.",
@@ -77,6 +108,11 @@ TOOLS: dict[str, tuple[str, dict]] = {
                                                                             "limit": {"type": "integer", "minimum": 1, "maximum": 200},
                                                                             "source_ids": {"type": "array", "items": {"type": "string"}},
                                                                             "source_types": _TYPES}, ("language",))}),
+    "dd1.loc.resolve": ("loc.resolve", {"description": "Texts of exact localization keys, per source. SEVERAL means different texts exist; which one the game shows is not decided.",
+                                        "inputSchema": _schema({"keys": {"type": "array", "items": _STR, "minItems": 1, "maxItems": 200},
+                                                                "language": _LANG, "fallback_language": _LANG,
+                                                                "source_ids": {"type": "array", "items": _STR}, "source_types": _TYPES},
+                                                               ("keys", "language"))}),
     "dd1.hero_template.catalog": ("mod.hero_template.catalog", {"description": "Hero mod template: components, required files and rules for making a new hero.",
                                                                 "inputSchema": _schema({})}),
     "dd1.hero_template.check_id": ("mod.hero_template.check_id", {"description": "Check whether a new hero id is valid and unused.",
@@ -103,6 +139,39 @@ TOOLS: dict[str, tuple[str, dict]] = {
     "dd1.hero_template.check": ("mod.hero_template.check", {"description": "Check an existing hero mod folder for missing or broken files (read-only).",
                                                             "inputSchema": _schema({"hero_id": {"type": "string"}, "folder": {"type": "string"}, "game": {"type": "string"}},
                                                                                    ("hero_id", "folder"))}),
+    "dd1.mod.builder.saved_copies": ("mod.builder.saved_copies", {"description": "Saved Workspace copies in the app, usable as mod sources.",
+                                                                  "inputSchema": _schema({"max_rows": _ROWS})}),
+    "dd1.mod.builder.inspect_all": ("mod.builder.inspect_all", {"description": "Title, size and features of each given mod.",
+                                                                "inputSchema": _schema({"sources": {"type": "array", "items": _SOURCE}, "max_rows": _ROWS}, ("sources",))}),
+    "dd1.mod.builder.plan": ("mod.builder.plan", {"description": "Preview merging mods (highest priority first): files, conflicts, restored entries. Nothing is written; saving is done in the app.",
+                                                  "inputSchema": _schema({"mods": {"type": "array", "items": _SOURCE, "minItems": 1}, "game": _GAME,
+                                                                          "mode": {"enum": list(MODES), "description": "patch = only files that needed merging, whole = one complete mod."},
+                                                                          "title": _STR, "keep_base": {"type": "boolean"}, "numeric": {"enum": list(NUMERIC)},
+                                                                          "choices": {"type": "object", "description": "{conflict id: {\"mod\": name} or {\"value\": text}}"},
+                                                                          "excluded": {"type": "object", "description": "{mod name: [feature keys]}"},
+                                                                          "max_rows": _ROWS}, ("mods",))}),
+    "dd1.mod.dlc.inspect": ("mod.dlc.inspect", {"description": "Title and suggested DLC folder name of one mod.",
+                                                "inputSchema": _schema({"source": _SOURCE, "max_rows": _ROWS}, ("source",))}),
+    "dd1.mod.dlc.plan": ("mod.dlc.plan", {"description": "Preview turning a mod into a DLC folder, with findings. Nothing is written.",
+                                          "inputSchema": _schema({"source": {**_SOURCE, "type": ["object", "null"]},
+                                                                  "features": {"type": "array", "items": {"type": "object"},
+                                                                               "description": "Separately switchable parts: {\"source\", \"name\", \"title\", \"title_en\", \"details\", \"details_en\"}."},
+                                                                  "name": _STR, "number": _STR, "title": _STR, "title_en": _STR, "details": _STR,
+                                                                  "details_en": _STR, "game": _GAME, "max_rows": _ROWS}, ("source", "name"))}),
+    "dd1.mod.overwrite.plan": ("mod.overwrite.plan", {"description": "Compare a pack that overwrites game files with the game: changed and new files, findings. Nothing is written.",
+                                                      "inputSchema": _schema({"source": _SOURCE, "game": _GAME, "kind": {"enum": list(KINDS)}, "title": _STR,
+                                                                              "mods": {"type": "array", "items": _FOLDER}, "max_rows": _ROWS}, ("source", "game"))}),
+    "dd1.mod.overwrite.status": ("mod.overwrite.status", {"description": "Whether an earlier overwrite package is applied to the game folder now.",
+                                                          "inputSchema": _schema({"folder": _FOLDER, "game": _GAME, "max_rows": _ROWS}, ("folder", "game"))}),
+    "dd1.mod.creation.check": ("mod.creation.check", {"description": "Check a system/overhaul creation plan: missing pieces, broken links, lost outputs. Give plan_id or plan.",
+                                                      "inputSchema": _schema({**_PLAN, "max_rows": _ROWS})}),
+    "dd1.mod.creation.combine": ("mod.creation.combine", {"description": "Preview the one mod made from a creation plan's finished pieces. Nothing is written. Give plan_id or plan.",
+                                                          "inputSchema": _schema({**_PLAN, "title": _STR, "game": _GAME, "max_rows": _ROWS})}),
+    "dd1.mod.creation.build": ("mod.creation.build", {"description": "Preview the mod files of one connected system from a filled-in form. Nothing is written. Forms: " + _RECIPE_FORMS,
+                                                      "inputSchema": _schema({"recipe": {"enum": [r.recipe_id for r in RECIPES]}, "mod_id": _STR, "title": _STR,
+                                                                              "values": {"type": "object"}, "rows": {"type": "array", "items": {"type": "object"}},
+                                                                              "known": _PLAN["known"], "max_rows": _ROWS},
+                                                                             ("recipe", "mod_id", "title", "values", "rows"))}),
 }
 _MODULE_SCHEMA = _schema({"language": _LANG, "text": {"type": "string"},
                           "filters": {"type": "object", "description": "Screen filters, e.g. {\"id\": \"<data id>\"} for one record."},
@@ -114,6 +183,9 @@ for _name, _method in METHODS.items():
 
 # Tools always listed; the rest appear only while the app allows them (extended access).
 TIER1 = tuple(n for n, (api, _) in TOOLS.items() if METHODS[api].tier == 1)
+
+
+SLOW = frozenset({n for n, m in METHODS.items() if m.slow} | {"analysis_performance.run"})
 
 
 class ApiUnavailable(RuntimeError):
@@ -152,6 +224,7 @@ class ApiClient:
         return self._send(method, params)
 
     def _send(self, method: str, params: Mapping[str, Any]) -> dict:
+        timeout = max(self.timeout, SLOW_TIMEOUT_MS) if method in SLOW else self.timeout
         self.next_id += 1
         rid = self.next_id
         self.sock.write(json.dumps({"jsonrpc": "2.0", "id": rid, "method": method, "params": params}).encode() + b"\n")
@@ -166,7 +239,7 @@ class ApiClient:
                     if message.get("id") == rid:
                         return message
                 end = self.buf.find(b"\n")
-            if not self.sock.waitForReadyRead(self.timeout):
+            if not self.sock.waitForReadyRead(timeout):
                 self.close()
                 raise ApiUnavailable("No answer from DD Viewer (closed or timed out).")
             self.buf.extend(bytes(self.sock.readAll()))
@@ -187,6 +260,9 @@ class McpServer:
         if "id" not in message:
             return None  # notifications/initialized, cancellations: nothing to answer
         rid, method, params = message["id"], message["method"], message.get("params") or {}
+        meta = params.get("_meta") if isinstance(params, Mapping) else None
+        if method == "server/discover" or isinstance(meta, Mapping) and META + "protocolVersion" in meta:
+            return self._modern(rid, method, params, meta if isinstance(meta, Mapping) else {})
         if method == "initialize":
             requested = params.get("protocolVersion") if isinstance(params, Mapping) else None
             return _ok(rid, {"protocolVersion": requested if requested in SUPPORTED else LATEST,
@@ -195,12 +271,38 @@ class McpServer:
         if method == "ping":
             return _ok(rid, {})
         if method == "tools/list":
-            allowed = self._allowed()
-            return _ok(rid, {"tools": [{"name": n, "title": n, **d, "annotations": _RO}
-                                       for n, (api, d) in TOOLS.items() if n in TIER1 or api in allowed]})
+            return _ok(rid, {"tools": self._tools()})
         if method == "tools/call":
             return self._tool(rid, params)
         return _error(rid, -32601, "Method not found")
+
+    def _modern(self, rid: Any, method: str, params: Mapping[str, Any], meta: Mapping[str, Any]) -> dict:
+        """Stateless revision: each request is checked on its own, results name the server."""
+        version = meta.get(META + "protocolVersion")
+        if not isinstance(version, str) or not isinstance(meta.get(META + "clientCapabilities"), Mapping):
+            return _error(rid, -32602, f"Invalid params: _meta needs {META}protocolVersion and {META}clientCapabilities")
+        if version not in MODERN:
+            reply = _error(rid, UNSUPPORTED_VERSION, "Unsupported protocol version")
+            reply["error"]["data"] = {"supported": list(MODERN), "requested": version}
+            return reply
+        if method == "server/discover":
+            reply = _ok(rid, {"supportedVersions": list(MODERN), "capabilities": {"tools": {}},
+                              "instructions": INSTRUCTIONS, "ttlMs": 3_600_000, "cacheScope": "public"})
+        elif method == "tools/list":
+            # Short and private: the extended tools appear only while this user's app allows them.
+            reply = _ok(rid, {"tools": self._tools(), "ttlMs": 60_000, "cacheScope": "private"})
+        elif method == "tools/call":
+            reply = self._tool(rid, params)
+        else:
+            return _error(rid, -32601, "Method not found")
+        if "result" in reply:
+            reply["result"] = {"resultType": "complete", **reply["result"], "_meta": {META + "serverInfo": SERVER_INFO}}
+        return reply
+
+    def _tools(self) -> list[dict]:
+        allowed = self._allowed()
+        return [{"name": n, "title": n, **d, "annotations": _RO}
+                for n, (api, d) in TOOLS.items() if n in TIER1 or api in allowed]
 
     def _allowed(self) -> set[str]:
         """Methods the app currently allows; tier-1 tools are listed even while the app is closed."""

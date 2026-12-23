@@ -10,6 +10,11 @@ from dd_viewer.shared.errors import ErrorCode
 from dd_viewer.shared.models.codex_draft import DRAFT_BY_ID, DraftBase, DraftChoice, DraftChoices
 
 LANGUAGES = ("koreana", "english")
+COMMANDS = {
+    "codex.choices": {"access": "read", "summary": "Records a codex mod can start from. filters: {\"type\": one of "
+                      + ", ".join(sorted(DRAFT_BY_ID)) + "}"},
+    "codex.record": {"access": "read", "summary": "Definition text of one record to start a codex mod from"},
+}
 MAX_PAGES = 1000                     # journal pages read from one loot range
 
 

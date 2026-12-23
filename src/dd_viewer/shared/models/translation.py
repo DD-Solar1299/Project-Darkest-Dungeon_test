@@ -14,6 +14,7 @@ STATUSES = ("MISSING", "EXTRA", "TOKENS", "EMPTY", "SAME", "MULTI", "OK")
 UNTRANSLATED = frozenset(("MISSING", "EMPTY", "SAME"))
 MAX_ROWS = 1000
 MAX_TEXT = 128
+MAX_KEYS = 200
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,3 +56,29 @@ class TranslationPage:
         counts = dict(self.counts)
         rows = sum(n for s, n in counts.items() if s != "EXTRA")
         return rows - sum(counts.get(s, 0) for s in UNTRANSLATED), rows
+
+
+@dataclass(frozen=True, slots=True)
+class ResolvedText:
+    """Every distinct text one source has for a key in one language."""
+    source_id: UUID
+    source_label: str
+    language: str
+    texts: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class ResolvedKey:
+    """``status``: FOUND (one text), SEVERAL (different texts; which one the game shows is not
+    decided here), FALLBACK (only the fallback language has it) or MISSING."""
+    key: str
+    status: str
+    found: tuple[ResolvedText, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class ResolvedKeys:
+    language: str
+    fallback_language: str | None
+    keys: tuple[ResolvedKey, ...]
+    index_revision: int
