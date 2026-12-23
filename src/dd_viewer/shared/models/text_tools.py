@@ -32,6 +32,7 @@ class TextScan:
     sources: int                            # mods that were checked
     unreadable: tuple[str, ...]             # .loc2 files with an unknown form
     index_revision: int
+    base_game: bool = True                  # False: texts the game itself has may be reported as missing
 
 
 @dataclass(frozen=True, slots=True)

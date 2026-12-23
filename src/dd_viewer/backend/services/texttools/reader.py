@@ -155,7 +155,8 @@ class TextToolsReader:
                 add("NO_TEXT", source, "", len(nameless), nameless, (target,), (TextLine(k, (readable(i),)) for k, i in nameless.items()))
         problems.sort(key=lambda p: (str(p.source_id), PROBLEMS.index(p.kind), p.path.casefold()))
         checked = sum(not s.base and (wanted is None or s.id in wanted) for s in sources)
-        return (TextScan(tuple(problems), reference, target, checked, tuple(p for s in sources for p in s.unreadable), revision), lines, sources)
+        return (TextScan(tuple(problems), reference, target, checked, tuple(p for s in sources for p in s.unreadable), revision,
+            any(s.base for s in sources)), lines, sources)
 
     @staticmethod
     def _loc2_only(source):

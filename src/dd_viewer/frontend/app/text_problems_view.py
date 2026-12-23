@@ -189,6 +189,8 @@ class TextProblemsView(QWidget):
             self.say("problems.none",mods=self.scan.sources) if self.scan.sources else self.say("problems.no_mods")
         if self.scan.unreadable:
             text+="\n"+self.say("problems.unreadable",names=", ".join(self.scan.unreadable[:5]))
+        if self.scan.sources and not self.scan.base_game:
+            text+="\n"+self.say("problems.no_base")
         self.status.setText(text)
 
     def render_made(self):

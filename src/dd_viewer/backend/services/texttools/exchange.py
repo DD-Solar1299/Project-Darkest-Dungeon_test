@@ -57,13 +57,7 @@ def batches(asks):
     return tuple(tuple(b) for b in out if b)
 
 
-def used_terms(asks, terms):
-    """The glossary entries whose word occurs in the texts. ``terms``: ((word, wanted, note), ...)."""
-    text = "\n".join(a.source for a in asks).casefold()
-    return tuple(t for t in terms if t[0] and re.search(rf"(?<!\w){re.escape(t[0].casefold())}", text))
-
-
-def request_text(asks, guide, terms, words, *, reference, target, names=None):
+def request_text(asks, guide, finder, words, *, reference, target, names=None):
     say = lambda key: words["alpha.texttools.ai." + key]
     heroes = heroes_in(a.key for a in asks)
     infos = [explain(a.key, heroes) for a in asks]
@@ -74,10 +68,10 @@ def request_text(asks, guide, terms, words, *, reference, target, names=None):
     if rules:
         out += ["", f"## {say('tone')}"]
         out += [f"- {rule_name(words, part, name, names)}: {' '.join(rule.split())}" for part, name, rule in rules]
-    found = used_terms(asks, terms)
+    found = dict.fromkeys(term for a in asks for term in finder.find(a.source))
     if found:
         out += ["", f"## {say('terms')}"]
-        out += [f"- {word} = {wanted}" + (f" ({note})" if note else "") for word, wanted, note in found]
+        out += [f"- {t.source} = {t.target}" + (f" [{say('fixed')}]" if t.fixed else "") + (f" ({t.note})" if t.note else "") for t in found]
     out += ["", f"## {say('texts')}"]
     for number, (ask, info) in enumerate(zip(asks, infos), 1):
         row = {"n": number, "id": ask.key, "about": describe(info, words, names), "text": ask.source}
@@ -113,7 +107,7 @@ def _objects(raw):
         at = raw.find("{", end)
 
 
-def read_reply(asks, raw, terms=()):
+def read_reply(asks, raw, finder):
     """Reply, or None when the answer holds nothing usable. The last answer to a line counts."""
     if len(raw) > MAX_REPLY:
         return None
@@ -128,7 +122,7 @@ def read_reply(asks, raw, terms=()):
         found[number] = _line_breaks(asks[number - 1].source, text)
     if not found:
         return None
-    candidates = tuple(Candidate(n, text, _warnings(asks[n - 1], text, terms)) for n, text in sorted(found.items()))
+    candidates = tuple(Candidate(n, text, _warnings(asks[n - 1], text, finder)) for n, text in sorted(found.items()))
     return Reply(candidates, tuple(n for n in range(1, len(asks) + 1) if n not in found), dropped)
 
 
@@ -139,12 +133,11 @@ def _line_breaks(source, text):
     return text
 
 
-def _warnings(ask, text, terms):
+def _warnings(ask, text, finder):
     status = row_status(ask.source, text, False) if ask.source else "OK"
     out = [status] if status in ("TOKENS", "SAME", "EMPTY") else []
     if status != "EMPTY":
-        out += [("TERM", word, wanted) for word, wanted, _ in used_terms((ask,), terms)
-            if wanted and not any(w.strip().casefold() in text.casefold() for w in wanted.split("/"))]
+        out += [("TERM", t.source, t.target) for t in finder.missing(ask.source, text)]
     return tuple(out)
 
 

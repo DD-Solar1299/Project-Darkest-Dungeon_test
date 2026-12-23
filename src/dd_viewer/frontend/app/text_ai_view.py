@@ -129,7 +129,7 @@ class TextAiView(QWidget):
 
     # -- answer ---------------------------------------------------------
     def read(self):
-        reply=self.desk.reply(self.asks(),self.languages[1],self.answer.toPlainText())
+        reply=self.desk.reply(self.asks(),*self.languages,self.answer.toPlainText())
         if reply is None:
             self.status.setText(self.say("bad_answer"))
             return False

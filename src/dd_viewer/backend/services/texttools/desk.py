@@ -7,6 +7,7 @@ from dd_viewer.backend.services.common.translation import row_status
 from dd_viewer.backend.services.texttools import exchange, guide
 from dd_viewer.backend.services.texttools.saved_lines import SavedLineService
 from dd_viewer.modules import strings
+from dd_viewer.shared.models.glossary import TermFinder
 from dd_viewer.shared.models.translation import STATUSES, UNTRANSLATED, TranslationPage, TranslationRow
 
 BOOK_ID = UUID(int=0)                        # source of rows that stand only in the book
@@ -15,8 +16,8 @@ BOOK_ID = UUID(int=0)                        # source of rows that stand only in
 class TextDesk:
     STYLES, AFFLICTIONS, VIRTUES = STYLES, AFFLICTIONS, VIRTUES
 
-    def __init__(self, resources, books, app_root=None, terms=lambda language: ()):
-        """``terms(language)``: glossary entries (word, wanted, note) for a target language."""
+    def __init__(self, resources, books, app_root=None, terms=lambda reference, language: ()):
+        """``terms(reference, language)``: the user's glossary as Term."""
         self.lines, self.books, self.guides, self.terms = SavedLineService(resources), books, guide.GuideStorage(app_root), terms
 
     @staticmethod
@@ -70,13 +71,16 @@ class TextDesk:
         """Ask list from ``rows``: (TranslationRow, text shown now)."""
         return tuple(exchange.Ask(row.key, row.occurrence, row.source_text, now, tuple(row.siblings)) for row, now in rows if row.source_text.strip())
 
+    def _finder(self, reference, target):
+        return TermFinder(self.terms(reference, target), reference)
+
     batches = staticmethod(exchange.batches)
 
     def request(self, asks, reference, target, ui_language):
-        return exchange.request_text(asks, self.guides.get(target), tuple(self.terms(target)), self.words(ui_language), reference=reference, target=target)
+        return exchange.request_text(asks, self.guides.get(target), self._finder(reference, target), self.words(ui_language), reference=reference, target=target)
 
-    def reply(self, asks, target, raw):
-        return exchange.read_reply(asks, raw, tuple(self.terms(target)))
+    def reply(self, asks, reference, target, raw):
+        return exchange.read_reply(asks, raw, self._finder(reference, target))
 
     # -- the texts of the open book as a translation table ----------------
     @staticmethod

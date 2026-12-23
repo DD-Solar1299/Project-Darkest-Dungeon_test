@@ -15,6 +15,7 @@ from dd_viewer.shared.models.text_colours import resolve
 
 MAX_MENU=40
 BOOK="book"
+MAX_WORDS=12
 _TAG=re.compile(r"\{colour_start\|([^{}|]+)\}|\{colour_end\}")
 
 
@@ -34,8 +35,8 @@ def coloured(text,colours):
 
 
 class TextTranslationView(TranslationPanel):
-    def __init__(self,shell,bridge,book,service,colours,desk):
-        self.book,self.service,self.colours,self.desk=book,service,colours,desk
+    def __init__(self,shell,bridge,book,service,colours,glossary,desk):
+        self.book,self.service,self.colours,self.glossary,self.desk=book,service,colours,glossary,desk
         self.drafts={}                      # (language, source, file, key, occurrence) -> unsaved text
         self.current=None
         self.filling=True
@@ -45,6 +46,9 @@ class TextTranslationView(TranslationPanel):
         self.preview=QLabel();self.preview.setObjectName("textPreview");self.preview.setWordWrap(True)
         self.preview.setTextFormat(Qt.TextFormat.RichText);self.preview.setMinimumHeight(40)
         self.preview.setStyleSheet("background:#17130f;color:#d8d0c4;font-size:16px;padding:8px;")
+        self.words=QLabel();self.words.setObjectName("textWords");self.words.setWordWrap(True)
+        self.words.setTextFormat(Qt.TextFormat.RichText)
+        self.words.linkActivated.connect(self.put_word)
         self.save_button=ActionButton(role="primary");self.save_button.setObjectName("textSave")
         self.save_button.clicked.connect(lambda *_:self.save())
         self.colour_button=ActionButton();self.colour_button.setObjectName("textColour")
@@ -57,9 +61,11 @@ class TextTranslationView(TranslationPanel):
             actions.addWidget(button)
         actions.addStretch(1)
         layout.insertWidget(2,self.preview)
-        layout.insertLayout(3,actions)
+        layout.insertWidget(3,self.words)
+        layout.insertLayout(4,actions)
         self.detail_target.textChanged.connect(self.edited)
         book.changed.connect(self.book_changed)
+        glossary.changed=self.update_words
         book.busy_changed.connect(self.update_buttons)
         self.filling=False
         self.translate()
@@ -181,7 +187,29 @@ class TextTranslationView(TranslationPanel):
         text=self.detail_target.toPlainText() if self.current is not None else ""
         self.preview.setText(coloured(text,self.colours.effective))
         self.preview.setVisible(bool(text))
+        self.update_words()
         self.update_buttons()
+
+    def terms(self):
+        """(words of the original in the word list, those the translation does not use)."""
+        if self.current is None or self.page is None or self.page.source_language==self.page.target_language:
+            return (),()
+        finder=self.glossary.finder(self.page.source_language,self.page.target_language)
+        text=self.page.rows[self.current].source_text
+        return finder.find(text),finder.missing(text,self.detail_target.toPlainText())
+
+    def update_words(self):
+        found,missing=self.terms()
+        self.found_words=found
+        self.words.setVisible(bool(found))
+        self.words.setText(self.say("words")+" "+" · ".join(
+            f'{escape(t.source)} → <a href="{i}" style="color:#e8a95b">{escape(t.target)}</a>'
+            +(" "+(self.say("word_fixed") if t.fixed else self.say("word_missing")) if t in missing else " ✓")
+            for i,t in enumerate(found[:MAX_WORDS])))
+
+    def put_word(self,index):
+        self.detail_target.textCursor().insertText(self.found_words[int(index)].target)
+        self.detail_target.setFocus()
 
     def update_buttons(self):
         row=self.page.rows[self.current] if self.current is not None else None
@@ -227,9 +255,11 @@ class TextTranslationView(TranslationPanel):
             self.status.setText(self.book.edits.say("cancelled"))
             return False
         copy_id,token,title=target
+        unused=[t for t in self.terms()[1] if t.fixed]
         def approve(change):
-            if change.warnings and not confirm(self,self.say("save"),"\n\n".join(
-                    [self.say("warning."+w.lower()) for w in change.warnings]+[self.say("save_anyway")])):
+            if (change.warnings or unused) and not confirm(self,self.say("save"),"\n\n".join(
+                    [self.say("warning."+w.lower()) for w in change.warnings]+
+                    [self.say("warning.words",words=", ".join(f"{t.source} → {t.target}" for t in unused[:MAX_WORDS]))]*bool(unused)+[self.say("save_anyway")])):
                 self.status.setText(self.book.edits.say("cancelled"))
                 return
             self.drafts.pop(key,None)

@@ -80,6 +80,7 @@ def test_problems_become_xml_in_the_book(screen,monkeypatch):
     found={(p.kind,p.path):i for i,p in enumerate(view.scan.problems)}
     assert set(found)>={("LOC2_ONLY","localization/only.string_table.xml"),("BROKEN_XML","localization/bad.string_table.xml"),
         ("NOT_BUILT","localization/new.string_table.xml"),("MISSING","localization/new.string_table.xml")} and any(k=="NO_TEXT" for k,_ in found)
+    assert "기본 게임" in view.status.text()                                                      # only the mod is registered
     asked,answer=[],[False]
     monkeypatch.setattr(text_problems_view,"confirm",lambda _p,_t,text:asked.append(text) or answer[0])
     def pick(kind):

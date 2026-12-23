@@ -28,6 +28,7 @@ from dd_viewer.shared.models.resource_browser import (ROUTE,GROUPS,LIST_SCOPE,DE
     ResourceDetail,ResourceFiles,ResourceMedia,ResourcePage)
 from dd_viewer.shared.models.saved_resources import EXPORT_ADDRESS
 from dd_viewer.shared.models.game_fonts import FontPage,FontSample
+from dd_viewer.shared.models.glossary import OfficialNames,TermCheck
 from dd_viewer.shared.models.text_colours import ColourPage,ColourUses
 
 PAGE=200
@@ -44,7 +45,7 @@ def short_text(text,limit=MAX_BUTTON_TEXT):
 
 
 class ResourcePanel(QWidget):
-    def __init__(self,shell,bridge,saved_service,skin_service,book_service,colour_service,text_service,font_service,desk):
+    def __init__(self,shell,bridge,saved_service,skin_service,book_service,colour_service,text_service,font_service,glossary,desk):
         super().__init__()
         self.setObjectName("resourcePanel")
         self.shell,self.bridge=shell,bridge
@@ -79,7 +80,7 @@ class ResourcePanel(QWidget):
         self.work.say_status=self.say_status
         outer.insertWidget(1,self.work)
         outer.addWidget(self.saved_view,1)
-        self.text_view=TextView(shell,bridge,self.work,text_service,colour_service,font_service,self.ask_text,desk)
+        self.text_view=TextView(shell,bridge,self.work,text_service,colour_service,font_service,glossary,self.ask_text,desk)
         self.text_scope=None
         self.text_view.hide()
         outer.addWidget(self.text_view,1)
@@ -427,6 +428,10 @@ class ResourcePanel(QWidget):
                 self.text_view.fonts.show_page(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,FontSample):
                 self.text_view.fonts.show_drawn(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,OfficialNames):
+                self.text_view.glossary.show_names(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,TermCheck):
+                self.text_view.glossary.show_check(result.data)
             elif result.status is ResultStatus.CANCELLED:
                 self.note(self.ui("state.taskstate.cancelled"))
             else:
@@ -673,6 +678,7 @@ class ResourcePanel(QWidget):
 
 def create(shell,bridge):
     from dd_viewer.backend.services.modding.saved_resources import SavedResourceService
+    from dd_viewer.backend.services.common.glossary import GlossaryService
     from dd_viewer.modules import app_context
     from dd_viewer.backend.services.modding.saved_books import SavedBookService
     from dd_viewer.backend.services.modding.saved_colours import SavedColourService
@@ -681,6 +687,6 @@ def create(shell,bridge):
     from dd_viewer.backend.services.modding.saved_texts import SavedTextService
     from dd_viewer.backend.services.texttools.desk import TextDesk
     saved=SavedResourceService(app_context().workspace_saves())
-    books=SavedBookService(saved)
+    books,glossary=SavedBookService(saved),GlossaryService(app_context().app_root)
     return ResourcePanel(shell,bridge,saved,SavedSkinService(saved),books,SavedColourService(saved),SavedTextService(saved),
-        SavedFontService(saved),TextDesk(saved,books,app_context().app_root))
+        SavedFontService(saved),glossary,TextDesk(saved,books,app_context().app_root,glossary.terms))

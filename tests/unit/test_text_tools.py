@@ -11,6 +11,7 @@ from dd_viewer.backend.services.modding.saved_books import SavedBookService
 from dd_viewer.backend.services.modding.saved_resources import SavedResourceService
 from dd_viewer.backend.services.texttools.desk import TextDesk
 from dd_viewer.backend.services.texttools.guide import GuideError, GuideStorage
+from dd_viewer.shared.models.glossary import Term
 from dd_viewer.backend.settings.workspace_save_storage import FileWorkspaceSaveStorage
 
 
@@ -74,7 +75,7 @@ def test_guide_is_kept_and_chosen_by_text(tmp_path, desk):
 
 
 def test_request_and_answer(desk):
-    desk.terms = lambda language: (("stress", "스트레스", ""), ("hero", "영웅", ""))
+    desk.terms = lambda *pair: (Term(*pair, "stress", "스트레스", True), Term(*pair, "hero", "영웅"))
     texts = {("english", "str_monster_skill_a"): ("Deal %d stress",), ("english", "bark"): ("one", "two\\nlines"),
         ("koreana", "bark"): ("하나",), ("english", "done"): ("Done",), ("koreana", "done"): ("끝",)}
     page = desk.book_page(texts, "english", "koreana", label="book")
@@ -82,14 +83,14 @@ def test_request_and_answer(desk):
     assert desk.book_page(texts, "english", "koreana", "UNTRANSLATED").total == 2 and desk.book_page(texts, "english", "koreana", text="끝").total == 1
     asks = desk.asks((r, r.target_text) for r in page.rows)
     request = desk.request(asks, "english", "koreana", "koreana")
-    assert "stress = 스트레스" in request and "영웅" not in request.split("##")[-3] and '"id": "str_monster_skill_a"' in request
+    assert "stress = 스트레스" in request and "hero = 영웅" not in request and '"id": "str_monster_skill_a"' in request
     answer = "Here:\n```json\n" + "\n".join(json.dumps(x, ensure_ascii=False) for x in (
         {"n": 4, "text": "압박을 준다"}, {"n": 2, "text": "둘\n줄"}, {"n": 99, "text": "?"})) + "\n```"
-    reply = desk.reply(asks, "koreana", answer)
+    reply = desk.reply(asks, "english", "koreana", answer)
     assert reply.missing == (1, 3) and reply.dropped == 1
     second, first = reply.candidates
     assert first.warnings == ("TOKENS", ("TERM", "stress", "스트레스")) and second.text == "둘\\n줄" and not second.warnings
-    assert desk.reply(asks, "koreana", "sorry") is None
+    assert desk.reply(asks, "english", "koreana", "sorry") is None
     # A repeating id takes its other texts along.
     change = desk.check_lines(None, None, "koreana", asks, {2: second.text}, "Mod")
     view = desk.apply(change)
