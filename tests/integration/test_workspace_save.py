@@ -185,3 +185,25 @@ def test_workspace_page_save_button(tmp_path, monkeypatch):
         drain()
         shell.close()
         assert bridge.shutdown()
+
+
+@pytest.mark.parametrize("busy", [PermissionError, FileNotFoundError])
+def test_list_and_get_wait_for_a_save_in_progress(tmp_path, monkeypatch, busy):
+    """While Windows swaps in the new file, reading it is refused for a moment. The copy must not vanish from the list."""
+    saves, copy_id = storage.FileWorkspaceSaveStorage(tmp_path), uuid4()
+    saves.save(storage.SavedProject(copy_id, 0, storage.now(), ()))
+    monkeypatch.setattr(storage, "REPLACE_WAIT", 0)
+    real, left = storage.Path.read_bytes, []
+
+    def read(path):
+        if left:
+            left.pop()
+            raise busy("in use")
+        return real(path)
+    monkeypatch.setattr(storage.Path, "read_bytes", read)
+    left[:] = range(3)
+    assert [p.workspace_id for p in saves.list()] == [copy_id] and saves.load_errors == 0
+    left[:] = range(3)
+    assert saves.get(copy_id).workspace_id == copy_id
+    left[:] = range(1000)                                       # never free: reported as before, not hung
+    assert saves.list() == () and saves.load_errors == 1

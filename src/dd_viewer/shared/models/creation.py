@@ -1,0 +1,162 @@
+"""System & overhaul creation (requirement 4): words shared by the service and the screen.
+
+A *creation plan* lists the pieces of one large mod (theme overhaul, story, system, town economy,
+campaign), how they lead to or need each other, and which finished mod holds each piece. A plan is
+app data only. A *recipe* is a form that writes the files of one connected system.
+"""
+from dataclasses import dataclass
+
+from dd_viewer.shared.models.address import Address
+
+ROUTE = "tools.creation"
+VIEWS = ("plan", "system")
+PLAN_KINDS = ("overhaul", "story", "system", "economy", "campaign")
+
+
+@dataclass(frozen=True, slots=True)
+class PieceType:
+    type_id: str
+    domain: str              # hero | codex | monster | curio | dungeon | hamlet | "" (planning only)
+    route: str | None        # the screen that makes this piece; None = planning only
+    known: str | None = None  # group of IDs in the registered sources
+    params: tuple = ()       # address parameters that screen accepts for the type
+
+
+PIECE_TYPES = (
+    PieceType("hero", "hero", "hero.settings", "hero"),
+    PieceType("equipment", "hero", "hero.settings"),
+    PieceType("trinket", "codex", "codex.settings", "trinket"),
+    PieceType("quirk", "codex", "codex.settings", "quirk"),
+    PieceType("disease", "codex", "codex.settings", "quirk"),
+    PieceType("effect", "codex", "codex.settings", "effect"),
+    PieceType("narration", "codex", "codex.settings", "narration"),
+    PieceType("video", "codex", "codex.settings", "video"),
+    PieceType("monster", "monster", "monster.settings", "monster"),
+    PieceType("curio", "curio", "curio.settings", "curio"),
+    PieceType("dungeon", "dungeon", "dungeon.settings", "dungeon"),
+    PieceType("quest", "dungeon", "dungeon.settings"),
+    PieceType("event", "hamlet", "hamlet.settings", "town_event", (("kind", "event"),)),
+    PieceType("district", "hamlet", "hamlet.settings", "district", (("kind", "district"),)),
+    PieceType("building", "hamlet", "hamlet.settings", "building", (("kind", "building"),)),
+    PieceType("system", "", ROUTE, None, (("view", "system"),)),
+    PieceType("scene", "", None),
+    PieceType("state", "", None),
+)
+TYPE_BY_ID = {t.type_id: t for t in PIECE_TYPES}
+DOMAINS = ("hero", "codex", "monster", "curio", "dungeon", "hamlet")
+
+INTENTS = ("new", "modify", "replace", "extend", "keep")   # what the author means to do with the piece
+PROGRESS = ("idea", "making", "made", "excluded")
+# What is known about the game side: existing format / parts work but the combination is untested /
+# needs an engine change (requirement 5) / needs an outside program (requirement 6) / unknown.
+SUPPORT = ("format", "verify", "engine", "external", "unknown")
+OUT_OF_DATA = ("engine", "external")
+FLOW = ("next", "choice", "success", "fail")
+LINK_KINDS = (*FLOW, "needs")
+
+MAX_PIECES, MAX_LINKS, MAX_TEXT, MAX_LINE = 300, 900, 20_000, 200
+
+
+def creation_address(view=None, plan_id=None):
+    params = (("plan", str(plan_id)),) if plan_id else ()
+    return Address(ROUTE, params + ((("view", view),) if view else ())).format()
+
+
+def piece_address(piece):
+    """The screen that makes a piece, or None. Only the screen is opened; nothing is filled in or written."""
+    found = TYPE_BY_ID[piece["type"]]
+    if found.route is None:
+        return None
+    # The town settings need a record to open on, so its parameters go along only with an existing ID.
+    params = found.params if found.domain != "hamlet" else \
+        (*found.params, ("id", piece["data_id"])) if piece["data_id"] and piece["intent"] != "new" else ()
+    return Address(found.route, params).format()
+
+
+@dataclass(frozen=True, slots=True)
+class FormField:
+    key: str
+    kind: str                # text | number | count | choice | check
+    default: object = ""
+    choices: tuple = ()
+
+
+@dataclass(frozen=True, slots=True)
+class Recipe:
+    recipe_id: str
+    fields: tuple            # one value each
+    columns: tuple           # one value per row
+    start_rows: tuple        # dicts laid over the column defaults
+    min_rows: int = 1
+    max_rows: int = 12
+
+
+# stat choice -> ((stat_type, stat_sub_type), ...). Amounts are typed as percent except "speed".
+STATS = {
+    "none": (),
+    "accuracy": (("combat_stat_add", "attack_rating"),),
+    "dodge": (("combat_stat_add", "defense_rating"),),
+    "crit": (("combat_stat_add", "crit_chance"),),
+    "prot": (("combat_stat_add", "protection_rating"),),
+    "speed": (("combat_stat_add", "speed_rating"),),
+    "damage": (("combat_stat_multiply", "damage_low"), ("combat_stat_multiply", "damage_high")),
+    "max_hp": (("combat_stat_multiply", "max_hp"),),
+    "stress_received": (("stress_dmg_received_percent", ""),),
+    "stress_heal": (("stress_heal_received_percent", ""),),
+    "heal_received": (("hp_heal_received_percent", ""),),
+    "scouting": (("scouting_chance", ""),),
+    "food": (("food_consumption_percent", ""),),
+    **{f"resist_{r}": (("resistance", r),) for r in ("stun", "bleed", "poison", "move", "debuff", "disease")},
+}
+PLAIN_STATS = ("speed",)
+# buff rule_type -> what has to be typed: "" nothing, "number", "percent" (stored as a share), "id"
+CONDITIONS = {
+    "always": "", "lightabove": "number", "lightbelow": "number", "hpabove": "percent", "hpbelow": "percent",
+    "stress_above": "number", "stress_below": "number", "afflicted": "", "virtued": "", "at_deaths_door": "",
+    "firstroundonly": "", "meleeonly": "", "rangedonly": "", "in_camp": "", "in_corridor": "", "no_trinkets": "",
+    "negative_quirk_above": "number", "has_quirk": "id", "in_mode": "id", "in_dungeon": "id", "in_activity": "id",
+    "monsterType": "id",
+}
+CARRIERS = ("quirk_good", "quirk_bad", "disease", "trinket", "effect")
+# town event action -> what string_data names: "" nothing, else the kind of ID
+ACTIONS = {
+    "bonus_currency": "currency", "event_cost": "currency", "roster_stress_heal": "", "free_activity": "activity",
+    "activity_lock": "activity", "stage_coach_bonus_recruits": "", "provision_item_type_cost_change": "item_type",
+    "provision_item_type_amount_change": "item_type", "bonus_recruit": "hero", "embark_party_buff": "buff", "idle_buff": "buff",
+}
+MONEY_ACTIONS = ("bonus_currency", "event_cost", "provision_item_type_cost_change", "provision_item_type_amount_change",
+                 "free_activity", "activity_lock")
+TONES = ("neutral", "good", "bad")
+
+_NAMES = (FormField("name", "text"), FormField("name_en", "text"), FormField("text", "text"))
+
+
+def _event_columns(actions):
+    return (*_NAMES, FormField("week", "count", 0), FormField("chance", "number", 10), FormField("cooldown", "count", 5),
+            FormField("once", "check", False), FormField("tone", "choice", "neutral", TONES),
+            FormField("action", "choice", actions[0], actions), FormField("target", "text"), FormField("amount", "number", 0))
+
+
+RECIPES = (
+    Recipe("progression",
+           (FormField("sort", "choice", "disease", ("disease", "quirk")), FormField("natural", "check", True),
+            FormField("ending", "choice", "stay", ("stay", "loop", "death")),
+            FormField("infect", "check", True), FormField("infect_chance", "number", 30),
+            FormField("relief_type", "text"), FormField("relief_item", "text")),
+           (*_NAMES, FormField("stat", "choice", "none", tuple(STATS)), FormField("amount", "number", 0),
+            FormField("stat2", "choice", "none", tuple(STATS)), FormField("amount2", "number", 0),
+            FormField("days_min", "count", 3), FormField("days_max", "count", 5)),
+           ({"stat": "resist_disease", "amount": -5}, {"stat": "accuracy", "amount": -5}, {"stat": "max_hp", "amount": -15}), 2, 8),
+    Recipe("conditional",
+           (FormField("carrier", "choice", "quirk_good", CARRIERS), *_NAMES, FormField("duration", "count", 3)),
+           (FormField("condition", "choice", "lightbelow", tuple(CONDITIONS)), FormField("value", "text"),
+            FormField("unless", "check", False), FormField("stat", "choice", "accuracy", tuple(STATS)), FormField("amount", "number", 5)),
+           ({"value": "26", "stat": "crit", "amount": 5}, {"condition": "lightabove", "value": "75", "stat": "dodge", "amount": -5})),
+    Recipe("events", (), _event_columns(tuple(ACTIONS)),
+           ({"week": 1, "once": True, "action": "roster_stress_heal", "amount": 10}, {"week": 5, "once": True, "action": "bonus_currency",
+             "target": "gold", "amount": 1000}), 1, 24),
+    Recipe("economy", (), _event_columns(MONEY_ACTIONS),
+           ({"tone": "good", "action": "bonus_currency", "target": "gold", "amount": 1500},
+            {"tone": "bad", "action": "event_cost", "target": "gold", "amount": 1000}), 1, 24),
+)
+RECIPE_BY_ID = {r.recipe_id: r for r in RECIPES}
