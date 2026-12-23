@@ -61,6 +61,46 @@ def test_registered_mod_to_dlc(made):
     assert (snapshot(made.g), snapshot(made.mod)) == before
 
 
+def test_two_mods_as_features_with_shared_content(made, tmp_path):
+    p = made.p
+    put(tmp_path / "m2", {"heroes/kn/kn.info.darkest": "x"}, "One")
+    put(tmp_path / "m3", {"effects/a.effects.darkest": "x"}, "Common")
+    made.shell.read_panel.rows += (row(tmp_path / "m2"), row(tmp_path / "m3"))
+    p.load_sources()
+    assert p.parts_box.isHidden()
+    p.mode.setCurrentIndex(1)
+    p.mode.activated.emit(1)
+    assert not p.parts_box.isHidden() and p.fields["details"].isHidden() and not p.check_button.isEnabled()
+    for i in (1, 2, 3):
+        p.source.setCurrentIndex(i)
+        p.source.activated.emit(i)
+        click(p, p.add_button)
+    assert [x["name"] for x in p.parts] == ["one", "one_2", "common"] and p.fields["name"].text() == "one_pack"
+    p.shared.setChecked(True)
+    assert p.parts[2]["shared"] and p.part_fields["title"].isHidden() and "공용" in p.part_list.item(2).text()
+    p.part_list.setCurrentRow(1)
+    assert not p.shared.isChecked() and not p.part_fields["title"].isHidden()
+    p.part_fields["title"].setText("기사")
+    assert "기사" in p.part_list.item(1).text()
+    click(p, p.check_button)
+    assert p.make_button.isEnabled() and "기사 (features/one_2)" in p.report.toPlainText()
+    p.part_fields["title"].setText("새 기사")
+    assert not p.make_button.isEnabled()
+    click(p, p.check_button)
+    made.asked.append("yes from here")
+    click(p, p.make_button)
+    [folder] = made.out.iterdir()
+    dlc = folder / "dlc/000000_one_pack"
+    assert (dlc / "effects/a.effects.darkest").is_file() and (dlc / "features/one_2/heroes/kn/kn.info.darkest").is_file()
+    p.part_list.setCurrentRow(0)
+    p.shared.setChecked(True)
+    click(p, p.check_button)
+    assert p.status.text() == TEXTS["ko"]["alpha.dlc.one_shared"] and not p.make_button.isEnabled()
+    for _ in range(3):
+        click(p, p.remove_button)
+    assert p.part_list.count() == 0 and not p.check_button.isEnabled() and not p.remove_button.isEnabled()
+
+
 def test_errors_and_language(made, monkeypatch, tmp_path):
     p = made.p
     monkeypatch.setattr(panel_module.QFileDialog, "getExistingDirectory", lambda *_: str(made.g))
@@ -79,7 +119,7 @@ def test_errors_and_language(made, monkeypatch, tmp_path):
 def test_every_message_has_text():
     source = Path(dp.__file__).read_text(encoding="utf-8")
     import re
-    codes = set(re.findall(r'plan\.add\("(?:error|warning|info)", "(\w+)"', source)) | {"only_nested_dlc", "empty_mod"}
+    codes = set(re.findall(r'plan\.add\("(?:error|warning|info)", "(\w+)"', source)) | {c for _, c in dp.LEVELS} | {"bad_name", "reserved_name"}
     refused = set(re.findall(r'DlcRefused\("(\w+)"', source)) - {"not_confirmed"}
     assert TEXTS["ko"].keys() == TEXTS["en"].keys()
     assert {"alpha.dlc.found_" + c for c in codes} | {"alpha.dlc.refused_" + c for c in refused} <= TEXTS["ko"].keys()

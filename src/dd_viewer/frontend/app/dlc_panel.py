@@ -7,16 +7,18 @@ from pathlib import Path
 
 from PySide6.QtCore import QBuffer, QIODevice, Qt, QThreadPool, QUrl, Signal
 from PySide6.QtGui import QDesktopServices, QImage
-from PySide6.QtWidgets import QFileDialog, QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFileDialog, QGridLayout, QHBoxLayout, QListWidget, QVBoxLayout, QWidget
 
 from dd_viewer.frontend.components.dialogs import confirm
-from dd_viewer.frontend.components.primitives import ActionButton, ReadOnlyText, SelectField, TextField
+from dd_viewer.frontend.components.primitives import ActionButton, ChoiceField, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
 from dd_viewer.shared.models.dlc_package import DEFAULT_NUMBER, ROUTE
 from dd_viewer.shared.models.identity import SourceType
 
 MAX_LINES = 12
 FIELDS = ("title", "title_en", "details", "details_en", "name", "number")
+PART_FIELDS = FIELDS[:-1]
+MODES = ("one", "features")  # one entry in the game's DLC list, or one per feature like Crimson Court
 
 
 def scaled_png(raw, size):
@@ -49,6 +51,12 @@ class DlcPanel(QWidget):
         root.addWidget(self._label("intro"))
         root.addWidget(self._label("permanent_note"))
         root.addWidget(self._label("step1"))
+        self.mode = SelectField()
+        self.mode.setObjectName("dlcMode")
+        for key in MODES:
+            self.mode.addItem("", key)
+        self.mode.activated.connect(self.mode_picked)
+        root.addWidget(self.mode)
         self.source = SelectField()
         self.source.setObjectName("dlcSource")
         self.source.setSizeAdjustPolicy(SelectField.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
@@ -56,17 +64,9 @@ class DlcPanel(QWidget):
         self.pick_source = self._button("dlcPickSource", self.pick_mod)
         self.reload_button = self._button("dlcReload", self.load_sources)
         self._row(root, self.source, self.pick_source, self.reload_button)
+        self._build_parts(root)
         root.addWidget(self._label("step2"))
-        grid = QGridLayout()
-        self.fields = {}
-        for i, key in enumerate(FIELDS):
-            grid.addWidget(self._label(key, False), i, 0)
-            self.fields[key] = field = TextField()
-            field.setObjectName("dlc_" + key)
-            field.setMaxLength(400 if key.startswith("details") else 80)
-            field.textChanged.connect(self.invalidate)
-            grid.addWidget(field, i, 1)
-        root.addLayout(grid)
+        self.fields = self._form(root, FIELDS, "", self.invalidate)
         root.addWidget(self._label("name_hint"))
         root.addWidget(self._label("step3"))
         self.check_button = self._button("dlcCheck", self.check)
@@ -88,6 +88,41 @@ class DlcPanel(QWidget):
         self.fields["number"].setText(DEFAULT_NUMBER)
         self.translate()
         self.hide()
+
+    def _form(self, root, keys, prefix, changed):
+        grid, fields = QGridLayout(), {}
+        for i, key in enumerate(keys):
+            grid.addWidget(self._label(prefix + key, False), i, 0)
+            fields[key] = field = TextField()
+            field.setObjectName("dlc_" + prefix + key)
+            field.setMaxLength(400 if key.startswith("details") else 80)
+            field.textChanged.connect(changed)
+            grid.addWidget(field, i, 1)
+        root.addLayout(grid)
+        return fields
+
+    def _build_parts(self, root):
+        """Only for "features": the mods in this DLC and the texts of the selected one."""
+        self.parts = []  # {"source", "label", "shared", texts and name}
+        self.filling = False
+        self.parts_box = QWidget()
+        box = QVBoxLayout(self.parts_box)
+        box.setContentsMargins(0, 0, 0, 0)
+        self.add_button = self._button("dlcAddPart", self.add_part)
+        self.remove_button = self._button("dlcRemovePart", self.remove_part)
+        self._row(box, None, self.add_button, self.remove_button)
+        self.part_list = QListWidget()
+        self.part_list.setObjectName("dlcParts")
+        self.part_list.setMinimumHeight(100)
+        self.part_list.setMaximumHeight(150)
+        self.part_list.currentRowChanged.connect(self.part_picked)
+        box.addWidget(self.part_list)
+        self.shared = ChoiceField()
+        self.shared.setObjectName("dlcShared")
+        self.shared.toggled.connect(self.part_edited)
+        box.addWidget(self.shared)
+        self.part_fields = self._form(box, PART_FIELDS, "part_", self.part_edited)
+        root.addWidget(self.parts_box)
 
     def _label(self, key, wrap=True):
         self.labels[key] = plain_label(wrap=wrap)
@@ -121,13 +156,21 @@ class DlcPanel(QWidget):
             widget.setText(self.words(key))
         for button, key in ((self.pick_source, "pick_source"), (self.reload_button, "reload"), (self.check_button, "check"),
                             (self.make_button, "make"), (self.open_button, "open_folder"), (self.pick_target, "pick_target"),
-                            (self.default_target, "default_target")):
+                            (self.default_target, "default_target"), (self.add_button, "add_part"), (self.remove_button, "remove_part"),
+                            (self.shared, "shared")):
             button.setText(self.words(key))
             button.setAccessibleName(button.text())
-        self.source.setAccessibleName(self.words("step1"))
+        for i, key in enumerate(MODES):
+            self.mode.setItemText(i, self.words("mode_" + key))
+        self.mode.setAccessibleName(self.words("step1"))
+        self.part_list.setAccessibleName(self.words("part_list"))
+        for key, field in self.part_fields.items():
+            field.setAccessibleName(self.words("part_" + key))
+        self.source.setAccessibleName(self.words("source"))
         for key, field in self.fields.items():
             field.setAccessibleName(self.words(key))
         self.load_sources()
+        self.render_parts()
         self.render()
 
     def say(self, key=None, **values):
@@ -164,6 +207,9 @@ class DlcPanel(QWidget):
                         yield "    " + self.words("more", count=f["count"] - MAX_LINES)
         if plan["files"]:
             yield ""
+            if plan["features"]:
+                yield self.words("feature_count", count=len(plan["features"]))
+                yield from ("    " + self.words("feature_line", **f) for f in plan["features"])
             yield self.words("summary", folder=plan["folder"], count=len(plan["files"]), size=f"{plan['size'] / 1048576:.1f}")
             yield from ("    " + self.words("built", path=f["path"]) for f in plan["files"]
                         if f["origin"] == "built" and not f["path"].endswith(".loc2"))
@@ -192,7 +238,7 @@ class DlcPanel(QWidget):
         for text, data in rows:
             self.source.addItem(text, data)
         self.source.setCurrentIndex(next((i for i, (_, data) in enumerate(rows) if data == current), 0))
-        if self.source.currentData() != current:
+        if self.source.currentData() != current and not self.features_mode():
             self.invalidate()
         self.update_buttons()
 
@@ -208,8 +254,11 @@ class DlcPanel(QWidget):
             self.source_picked()
 
     def source_picked(self, *_):
-        self.invalidate()
         source = self.source.currentData()
+        if self.features_mode():  # picked only; "add" puts it in the list
+            self.update_buttons()
+            return
+        self.invalidate()
         if source is not None:
             self.start(lambda: self.service.inspect(source), self.inspected, "reading")
 
@@ -222,6 +271,75 @@ class DlcPanel(QWidget):
         self.fields["name"].setText(info["suggested"])
         self.say("picked", count=info["files"])
 
+    # ------------------------------------------------------------ features
+    def features_mode(self):
+        return self.mode.currentData() == "features"
+
+    def mode_picked(self, *_):
+        self.invalidate()
+        self.update_buttons()
+
+    def add_part(self):
+        source, label = self.source.currentData(), self.source.currentText()
+        if any(p["source"] == source for p in self.parts):
+            self.say("already_added")
+            return
+        self.start(lambda: self.service.inspect(source), lambda info: self.part_added(source, label, info), "reading")
+
+    def part_added(self, source, label, info):
+        if info["refused"]:
+            self.say("not_done", refused=(info["refused"], info["detail"]))
+            return
+        used, name, n = {p["name"] for p in self.parts}, info["suggested"], 2
+        while name in used:
+            name, n = f"{info['suggested'][:36]}_{n}", n + 1
+        self.parts.append({**dict.fromkeys(PART_FIELDS, ""), "source": source, "label": label, "shared": False,
+                           "name": name, "title": info["title"][:80]})
+        if not self.fields["name"].text().strip():
+            self.fields["name"].setText(info["suggested"][:35] + "_pack")
+        self.plan = self.folder = None
+        self.render_parts(len(self.parts) - 1)
+        self.say("part_added", count=info["files"])
+
+    def remove_part(self):
+        at = self.part_list.currentRow()
+        if 0 <= at < len(self.parts):
+            del self.parts[at]
+            self.render_parts(min(at, len(self.parts) - 1))
+            self.invalidate()
+
+    def part_text(self, part):
+        title = part["title"] or part["title_en"] or part["name"]
+        return f"{self.words('part_shared' if part['shared'] else 'part_own')} · {title} · {part['label']}"
+
+    def render_parts(self, select=None):
+        at = self.part_list.currentRow() if select is None else select
+        self.part_list.blockSignals(True)
+        self.part_list.clear()
+        self.part_list.addItems([self.part_text(p) for p in self.parts])
+        self.part_list.setCurrentRow(at)
+        self.part_list.blockSignals(False)
+        self.part_picked()
+
+    def part_picked(self, *_):
+        at = self.part_list.currentRow()
+        part = self.parts[at] if 0 <= at < len(self.parts) else None
+        self.filling = True
+        for key, field in self.part_fields.items():
+            field.setText(part[key] if part else "")
+        self.shared.setChecked(bool(part and part["shared"]))
+        self.filling = False
+        self.update_buttons()
+
+    def part_edited(self, *_):
+        at = self.part_list.currentRow()
+        if self.filling or not 0 <= at < len(self.parts):
+            return
+        part = self.parts[at]
+        part.update({key: field.text() for key, field in self.part_fields.items()}, shared=self.shared.isChecked())
+        self.part_list.item(at).setText(self.part_text(part))
+        self.invalidate()
+
     def invalidate(self, *_):
         """An input changed: the old check no longer counts."""
         if self.job is None:
@@ -230,7 +348,9 @@ class DlcPanel(QWidget):
 
     def options(self):
         game = next((r.path for r in self.registered() if r.ref.source_type is SourceType.BASE_GAME), None)
-        return {**{key: field.text() for key, field in self.fields.items()}, "game": game}
+        features = [{"source": p["source"], **{key: p[key] for key in PART_FIELDS}} for p in self.parts if not p["shared"]]
+        return {**{key: field.text() for key, field in self.fields.items()}, "game": game,
+                **({"features": features} if self.features_mode() else {})}
 
     # ------------------------------------------------------------ commands
     def start(self, call, finish, busy):
@@ -258,6 +378,13 @@ class DlcPanel(QWidget):
 
     def check(self):
         source, options = self.source.currentData(), self.options()
+        if self.features_mode():
+            shared = [p["source"] for p in self.parts if p["shared"]]
+            if len(shared) > 1 or not options["features"]:
+                self.plan = self.folder = None
+                self.say("one_shared" if len(shared) > 1 else "need_feature")
+                return
+            source = shared[0] if shared else None
         self.plan = self.folder = None
         self.asked = (source, options)
         self.start(lambda: self.service.plan(source, **options), self.checked, "checking")
@@ -306,9 +433,23 @@ class DlcPanel(QWidget):
 
     def update_buttons(self):
         idle = self.job is None
-        for w in (self.source, self.pick_source, self.reload_button, self.pick_target, *self.fields.values()):
+        many = self.features_mode()
+        part = many and 0 <= self.part_list.currentRow() < len(self.parts)
+        self.parts_box.setVisible(many)
+        for key in ("details", "details_en"):  # the game shows the texts of the features instead
+            self.fields[key].setVisible(not many)
+            self.labels[key].setVisible(not many)
+        self.labels["step2"].setText(self.words("step2_features" if many else "step2"))
+        self.add_button.setEnabled(idle and self.source.currentData() is not None)
+        for w in (self.remove_button, self.shared, *self.part_fields.values()):
+            w.setEnabled(idle and part)
+        shared = part and self.parts[self.part_list.currentRow()]["shared"]
+        for key in PART_FIELDS:  # shared content is not listed in the game, so it needs no texts
+            self.part_fields[key].setVisible(not shared)
+            self.labels["part_" + key].setVisible(not shared)
+        for w in (self.mode, self.part_list, self.source, self.pick_source, self.reload_button, self.pick_target, *self.fields.values()):
             w.setEnabled(idle)
-        self.check_button.setEnabled(idle and self.source.currentData() is not None)
+        self.check_button.setEnabled(idle and (bool(self.parts) if many else self.source.currentData() is not None))
         self.make_button.setEnabled(idle and self.plan is not None and self.plan["ok"] and self.folder is None)
         self.open_button.setEnabled(idle and self.folder is not None)
         self.default_target.setEnabled(idle and self.destination is not None)

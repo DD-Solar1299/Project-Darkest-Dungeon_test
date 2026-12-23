@@ -4,7 +4,10 @@ Temp folders only. The source mod folder must be byte-identical afterwards and t
 written files are under <app data>/workspaces.
 """
 import json
+from threading import Timer
+from uuid import uuid4
 import pytest
+from dd_viewer.backend.settings import workspace_save_storage as storage
 from dd_viewer.bootstrap import create_read_session
 from dd_viewer.shared.contracts.read_session import ReadCommand, ReadOperation as R
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent, CopyOperation as C
@@ -89,6 +92,27 @@ def test_tampered_save_is_skipped_not_loaded(tmp_path):
     assert storage.list() == () and storage.load_errors == 1
     with pytest.raises(ValueError):
         storage.get(ws)
+
+
+def test_save_waits_for_a_reader_of_the_old_file(tmp_path, monkeypatch):
+    """Windows refuses to replace a file that is being read, for example by a list of the saves."""
+    saves, copy_id = storage.FileWorkspaceSaveStorage(tmp_path), uuid4()
+    save = lambda generation: saves.save(storage.SavedProject(copy_id, generation, storage.now(), ()))
+    save(0)
+    reader = open(saves._path(copy_id), "rb")
+    timer = Timer(.2, reader.close)
+    timer.start()
+    save(1)
+    timer.join()
+    assert saves.get(copy_id).generation == 1
+
+    def refuse(*_):
+        raise PermissionError("in use")
+    monkeypatch.setattr(storage.os, "replace", refuse)
+    monkeypatch.setattr(storage, "REPLACE_WAIT", 0)
+    with pytest.raises(PermissionError):
+        save(2)
+    assert saves.get(copy_id).generation == 1 and [p.name for p in saves.folder.iterdir()] == [f"{copy_id}.json"]
 
 
 def test_store_intent_requires_explicit_approval():
