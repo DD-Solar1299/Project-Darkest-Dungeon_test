@@ -56,9 +56,10 @@ def test_folder_name_gives_hero_and_slot(tmp_path):
 
 def test_add_second_skin_with_notes(ready):
     tmp, saves, _, service, view = ready
-    mod = tmp / "other" / "crusader"
+    mod = tmp / "other" / "heroes" / "crusader"
     folder = skin_folder(mod, "crusader_A", 10, ("crusader_portrait_roster.png",))
     (folder / "readme.txt").write_text("x")
+    (tmp / "other" / "project.xml").write_bytes(b"<project/>")
     (mod / "anim").mkdir()
     (mod / "anim" / "crusader.sprite.idle.skel").write_bytes(skel())
     before = {p: p.read_bytes() for p in mod.rglob("*") if p.is_file()}
@@ -165,3 +166,18 @@ def test_links_are_not_followed(ready):
         pytest.skip("links need a permission here")
     change = service.check_add(view.copy_id, view.token, folder, "crusader", "H")
     assert dict(change.warnings)["LEFT_OUT"] == ("link.png",) and change.count == 2
+
+
+def test_shared_animation_is_reported_for_mods_only(ready):
+    tmp, _, _, service, view = ready
+    for root, is_mod in ((tmp / "game", False), (tmp / "a_mod", True), (tmp / "dlc_mod" / "dlc" / "1", True)):
+        hero = root / "heroes" / "crusader"
+        folder = skin_folder(hero, "crusader_A")
+        for name in ("anim/crusader.sprite.idle.skel", "fx/crusader.fx.skel"):
+            (hero / name).parent.mkdir(exist_ok=True)
+            (hero / name).write_bytes(skel())
+        (hero / "crusader.info.darkest").write_bytes(b"id_index: .index 1\n")     # overhaul mods hold it too
+        if is_mod:
+            (tmp / root.relative_to(tmp).parts[0] / "project.xml").write_bytes(b"<project/>")
+        change = service.check_add(view.copy_id, view.token, folder, "crusader", "H")
+        assert dict(change.warnings).get("OWN_ANIMATION") == (("anim/crusader.sprite.idle.skel",) if is_mod else None)

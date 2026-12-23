@@ -28,6 +28,7 @@ COMMANDS = {
 SKIN_TYPES = (".png", ".atlas", ".skel")
 MAX_SKIN_FILES = 2000
 WORKERS = 4
+MOD_DEPTH = 6                              # <mod>/dlc/<dlc>/heroes/<hero>/<skin>
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_\-]{0,63}")
 _SKIN_NAME = re.compile(r"(?P<hero>.+)_(?P<slot>[A-Za-z])")
 _SKIN_PATH = re.compile(r"(?P<folder>(?:.+/)?heroes/(?P<hero>[^/]+)/(?P=hero)_(?P<slot>[A-Za-z]))/.+", re.I)
@@ -348,12 +349,14 @@ def _is_link(path):
 
 
 def _own_animation(root):
-    """Shared skeletons beside the skin in a mod folder that does not hold the hero itself."""
+    """Skeletons the skin's mod gives the hero as a whole, <hero>/anim/*.skel; effects do not count.
+
+    Only a folder below a project.xml is a mod. The game's own folders hold these files for every hero.
+    """
     try:
-        if any(root.parent.glob("*.info.darkest")):
+        if not any((folder / "project.xml").is_file() for folder in root.parents[1:MOD_DEPTH]):
             return ()
-        return tuple(sorted(f"{p.parent.name}/{p.name}" for p in root.parent.glob("*/*.skel") if p.parent != root))
+        return tuple(sorted(f"{p.parent.name}/{p.name}" for p in root.parent.glob("*/*.skel")
+            if p.parent != root and p.parent.name.casefold() != "fx"))
     except OSError:
         return ()
-
-
