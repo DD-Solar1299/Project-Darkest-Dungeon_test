@@ -48,7 +48,9 @@ def main():
     output.mkdir(parents=True,exist_ok=True)
     subprocess.run([sys.executable,'-m','PyInstaller','--noconfirm','--windowed','--onedir','--noupx',
         '--name','DD Viewer','--distpath',str(output/'dist'),'--workpath',str(output/'work'),
-        '--specpath',str(output),'--collect-data','dd_viewer.frontend','--copy-metadata','dd-viewer',
+        '--specpath',str(output),'--collect-data','dd_viewer.frontend',
+        '--collect-data','dd_viewer.modules','--collect-submodules','dd_viewer',  # screens are imported by name
+        '--copy-metadata','dd-viewer',
         str(root/'windows_gui_entry.py')],check=True)
     package=output/'dist'/'DD Viewer'
     for name in remove_gpl_only_qt(package):
