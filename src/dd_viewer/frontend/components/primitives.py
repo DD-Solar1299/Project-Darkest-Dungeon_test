@@ -122,7 +122,7 @@ class SegmentChoice(SegmentBar):
         return self.currentChanged
 
     def addItem(self,text,value):
-        index=self.addTab(text)
+        index=self.addTab(text.replace("&","&&"))     # a single & marks a shortcut letter
         self.setTabData(index,value)
         return index
 
@@ -133,10 +133,10 @@ class SegmentChoice(SegmentBar):
         return self.tabData(self.currentIndex()) if self.currentIndex()>=0 else None
 
     def itemText(self,index):
-        return self.tabText(index)
+        return self.tabText(index).replace("&&","&")
 
     def setItemText(self,index,text):
-        self.setTabText(index,text)
+        self.setTabText(index,text.replace("&","&&"))
         self.setTabToolTip(index,text)
 
 
