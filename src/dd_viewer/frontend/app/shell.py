@@ -266,7 +266,7 @@ class AppShell(QMainWindow):
             self.history_button.setFixedSize(38,36)
         root.addWidget(self.toolbar)
         self.pinned_bar=PinnedBar(self,self.shortcut_board)
-        self.shortcut_board.on_change=self.pinned_bar.render
+        self.shortcut_board.on_change=self.shortcuts_changed
         root.addWidget(self.pinned_bar)
         body=QHBoxLayout()
         body.setSpacing(0)
@@ -305,8 +305,9 @@ class AppShell(QMainWindow):
         self.notice=NoticeLabel()
         self.home_card=SummaryCard(self.camp)
         self.home_card.layout().setContentsMargins(0,0,0,0)
-        self.home_purpose=HomePurposePanel(self,self.ui_layout)
-        for w in (self.page_title,self.home_card,self.home_purpose,self.notice):
+        self.main_scroll=main_scroll
+        self.home_purpose=HomePurposePanel(self,self.ui_layout,self.home_card)
+        for w in (self.page_title,self.home_purpose,self.notice):
             self.page_layout.addWidget(w)
         self.read_panel=None
         self.workspace_page=None
@@ -389,7 +390,7 @@ class AppShell(QMainWindow):
         if self.read_panel is not None:  # on most screens only its status line is visible
             panels[panels.index(self.read_panel)]=self.read_panel.source_box
             panels.append(self.read_panel.search_box)
-        plain=(None,self.page_title,self.home_card,self.home_purpose,self.notice)
+        plain=(None,self.page_title,self.home_purpose,self.notice)
         for panel in panels:
             if panel not in plain and panel.layout() is not None:
                 panel.setProperty("component","pagePanel")
@@ -633,8 +634,6 @@ class AppShell(QMainWindow):
         self.page_title.setText(label)
         self.page_title.setVisible(self.state.active_route!="home")
         self.home_card.setVisible(self.state.active_route=="home")
-        self.camp.setVisible(self.state.active_route=="home")
-        self.summary.setVisible(self.state.active_route=="home")
         self.home_purpose.setVisible(self.state.active_route=="home")
         self.home_purpose.render()
         if self.quick_window is not None:
@@ -707,15 +706,15 @@ class AppShell(QMainWindow):
         self.update_sidebar()
 
     def update_home_sources(self):
-        t=self.tr_pair
-        panel=self.read_panel
-        if panel is None or not panel.rows_observed:
-            source=self.ui("label.sources_not_queried")
-        else:
-            ready=sum(row.scan_state=="READY" for row in panel.rows)
-            selected=sum(row.ref.source_type in panel.selected_types for row in panel.rows)
-            source=self.ui("label.session_sources_value_verified_refresh_ready_value_selected_value").format(panel_rows_count=len(panel.rows),ready=ready,selected=selected)
-        self.summary.setText(self.ui("status.application_value_game_version_unknown_value_mod_workspace_completion_").format(self_version=self.version,source=source))
+        """Registered mods changed: the counts on the main page follow."""
+        self.summary.setText(self.ui("alpha.homepage.banner").format(version=self.version))
+        if getattr(self,"home_purpose",None) is not None:
+            self.home_purpose.sources_changed()
+
+    def shortcuts_changed(self):
+        self.pinned_bar.render()
+        if getattr(self,"home_purpose",None) is not None and self.state.active_route=="home":
+            self.home_purpose.shortcuts.render()
 
     def show_diagnostics_section(self):
         if self.diagnostic_panel is not None:

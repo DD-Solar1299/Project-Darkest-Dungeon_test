@@ -221,6 +221,26 @@ def stylesheet(theme,*,system_dark=True):
         QLabel#homePurposeHeading,QLabel#catalogTitle {{ color:{c['brand_text']}; font-size:18px; font-weight:700; }}
         QLabel#homePurposeTitle {{ background:{c['brand_soft']}; color:{c['brand_text']}; font-size:{TYPE_SIZE['panel']}px; font-weight:600; padding:9px 16px;
             border-bottom:1px solid {c['border_default']}; border-top-left-radius:{max(card-1,0)}px; border-top-right-radius:{max(card-1,0)}px; }}
+        QToolButton[homeTile="true"] {{ background:{c['surface_panel']}; border:1px solid {c['border_divider']}; border-radius:{r}px; text-align:left; padding:8px 12px; }}
+        QToolButton[homeTile="true"]:hover {{ background:{c['surface_hover']}; }}
+        QToolButton[homeTile="true"]:focus {{ border-color:{c['border_focus']}; }}
+        QToolButton[homeTile="true"][dropTarget="true"] {{ background:{c['accent_soft']}; border:1px solid {c['accent']}; }}
+        QToolButton#homeRowButton {{ background:transparent; border-color:transparent; text-align:left; padding:2px 4px; }}
+        QToolButton#homeRowButton:hover {{ background:{c['surface_hover']}; }}
+        QToolButton#homeRowButton:focus {{ border-color:{c['border_focus']}; }}
+        QToolButton#homeRowButton:disabled {{ border-color:transparent; }}
+        QToolButton#homeArrange {{ background:transparent; border-color:transparent; color:{c['text_muted']}; padding:4px 8px; }}
+        QToolButton#homeArrange:hover {{ background:{c['surface_hover']}; }}
+        QToolButton#homeArrange:focus {{ border-color:{c['border_focus']}; }}
+        QLabel#homeTotal {{ color:{c['text_primary']}; font-size:30px; font-weight:700; }}
+        QFrame#homeDropArea {{ background:{c['surface_panel']}; border:2px dashed {c['border_default']}; border-radius:{card}px; }}
+        QFrame#homeDropNote {{ background:{c['surface_panel']}; border:1px solid {c['success']}; border-radius:{r}px; }}
+        QFrame#homeDropNote[refused="true"] {{ border-color:{c['error']}; }}
+        QWidget#homeDropOverlay {{ background:{c['bg_app']}; }}
+        QFrame#homeDropFrame {{ background:{c['surface_panel']}; border:3px dashed {c['accent']}; border-radius:{card}px; }}
+        QFrame#homeDropFrame[refused="true"] {{ border-color:{c['error']}; }}
+        QLabel#homeDropTitle {{ color:{c['text_primary']}; font-size:30px; font-weight:700; }}
+        QLabel#homeDropTitle[refused="true"] {{ color:{c['error']}; }}
         QLabel[tone="muted"] {{ color:{c['text_muted']}; }}
         QLabel#notice {{ background:{c['accent_soft']}; color:{c['warning']}; border-radius:{r}px; padding:8px 12px; }}
 
@@ -245,6 +265,9 @@ def stylesheet(theme,*,system_dark=True):
         QCheckBox::indicator:hover,QRadioButton::indicator:hover {{ border-color:{c['accent']}; }}
         QCheckBox::indicator:checked,QRadioButton::indicator:checked {{ background:{c['accent']}; border-color:{c['accent']}; }}
         QCheckBox::indicator:checked {{ image:url({image}check.png); }}
+        QListWidget::indicator {{ width:16px; height:16px; background:{c['surface_input']}; border:1px solid {c['scroll_handle']}; border-radius:5px; }}
+        QListWidget::indicator:hover {{ border-color:{c['accent']}; }}
+        QListWidget::indicator:checked {{ background:{c['accent']}; border-color:{c['accent']}; image:url({image}check.png); }}
         QCheckBox::indicator:disabled,QRadioButton::indicator:disabled {{ background:{c['surface_raised']}; border-color:{c['border_default']}; }}
 
         QListWidget,QTreeWidget,QTableWidget,QListView,QTreeView,QTableView {{ background:{c['surface_panel']}; alternate-background-color:{c['surface_input']};

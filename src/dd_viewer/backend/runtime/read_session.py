@@ -17,10 +17,8 @@ from dd_viewer.shared.models.mod_manager import ModFolderView
 from dd_viewer.shared.models.refresh_plan import RefreshNeed
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.contracts.query import Page
+from dd_viewer.backend.services.common.mod_drop import WORKSHOP_FOLDER,add_mods
 from dd_viewer.shared.errors import ErrorCode,ErrorCategory,ErrorInfo,Severity
-
-
-WORKSHOP_FOLDER="262060"  # Steam app id: steamapps/workshop/content/262060
 
 
 def problem(code,key):
@@ -311,6 +309,12 @@ class LocalReadSession:
                 return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op is ReadOperation.MOD_FOLDER:
                 return self._mod_folder(Path(command.path),command.confirmed,cancelled)
+            if op is ReadOperation.ADD_MODS:
+                try:
+                    view=add_mods(self._source,Path(command.path),cancelled=cancelled)
+                except InterruptedError:
+                    return Result(ResultStatus.CANCELLED)
+                return Result(ResultStatus.OK,view,verification=Verification.UNVERIFIED)
             if op in (ReadOperation.CATALOG_LIST,ReadOperation.CATALOG_DETAIL):
                 if self._catalog is None:
                     return problem(ErrorCode.UNSUPPORTED,"session.unsupported")

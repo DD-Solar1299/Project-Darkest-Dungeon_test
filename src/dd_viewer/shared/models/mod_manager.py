@@ -5,7 +5,7 @@ Save or the official mod manager; the screen says so.
 """
 from dataclasses import dataclass, field, replace
 from uuid import UUID
-from dd_viewer.shared.models.identity import SourceType
+from dd_viewer.shared.models.identity import SourceRef, SourceType
 
 MOD_SOURCE_TYPES = (SourceType.LOCAL_MOD, SourceType.STEAM_MOD, SourceType.USER_CUSTOM)
 MAX_PLACES = 200          # items kept per finding; ``count`` is always the full number
@@ -76,6 +76,14 @@ class ModFolderView:
     known: int                                       # already registered
     rejected: tuple[str, ...]                        # not recognized as a mod or refused
     registered: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class ModDropView:
+    """What became of one folder or file dropped on the main page."""
+    added: tuple[tuple[SourceRef, str], ...] = ()    # registered just now, not read yet
+    known: tuple[str, ...] = ()                      # registered before
+    rejected: tuple[tuple[str, str], ...] = ()       # (name, reason key)
 
 
 @dataclass(frozen=True, slots=True)

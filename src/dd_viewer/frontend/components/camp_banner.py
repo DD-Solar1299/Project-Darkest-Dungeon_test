@@ -11,10 +11,10 @@ class CampBanner(QFrame):
     def __init__(self,*widgets):
         super().__init__()
         self.setObjectName("camp")
-        self.setMinimumHeight(208)
+        self.setMinimumHeight(150)
         self._cache=None
         layout=QVBoxLayout(self)
-        layout.setContentsMargins(28,24,28,24)
+        layout.setContentsMargins(28,16,28,18)
         layout.setSpacing(6)
         layout.addStretch(1)
         for widget in widgets:

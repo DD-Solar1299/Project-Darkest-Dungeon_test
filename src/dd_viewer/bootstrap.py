@@ -34,7 +34,9 @@ APP_ROUTES=(*READ_ROUTES,'favorites','resume','hero.list','hero.viewer','hero.bu
 def create_read_session(*, protected_roots=(), registration_storage=None, app_root=None):
     """Called on the owning worker thread; all settings/index state is volatile."""
     registry=RegistrationRepository(registration_storage if registration_storage is not None else SessionRegistrationStorage())
-    source=SourceService(registry,protected_roots=protected_roots)
+    from dd_viewer.backend.services.common.mod_drop import FOLDER as USER_MODS
+    source=SourceService(registry,protected_roots=protected_roots,
+        managed_root=Path(app_root)/USER_MODS if app_root is not None else None)
     store=IndexStore()
     index=IndexService(ScannerService(),ParserService(),store)
     from dd_viewer.backend.runtime.workspace_session import LocalWorkspaceSession
@@ -203,6 +205,7 @@ def main(argv=None,*,app_root=None):
     api=start_api(bridge,app_version,tiers=switch.tiers,ui_open=window.open_address) if switch.enabled or "--api" in args else None
     window.api_running=api is not None
     window.show()
+    QTimer.singleShot(0,window.home_purpose.load_sources)
     if "--smoke" in args:
         QTimer.singleShot(0,window.close)
     return app.exec()

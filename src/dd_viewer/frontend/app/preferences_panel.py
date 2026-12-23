@@ -11,7 +11,7 @@ from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
 from dd_viewer.shared.models.preferences import FavoriteKind,SettingsPatch,SETTINGS_SECTIONS,SETTINGS_FIELDS
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.navigation import RouteSupport
-from dd_viewer.frontend.app.extension_panel import ExtensionSettings
+from dd_viewer.frontend.app.home_settings import HomeSettings
 from dd_viewer.frontend.app.words_panel import WordsSettings
 
 
@@ -121,9 +121,10 @@ class PreferencesPanel(QWidget):
         # CFG-03: the user's own wording, saved at once.
         self.words=WordsSettings(shell)
         self.forms["CFG-03"].layout().addWidget(self.words)
-        # CFG-08: links, add-ons and guides; its draft follows this panel's Apply/Cancel.
-        self.extensions=ExtensionSettings(shell,lambda:self.update_draft_buttons())
-        self.forms["CFG-08"]=self.extensions
+        # CFG-08: the main page. Its order is saved at once; links and add-ons follow this panel's Apply/Cancel.
+        self.home=HomeSettings(shell,lambda:self.update_draft_buttons())
+        self.extensions=self.home.extensions
+        self.forms["CFG-08"]=self.home
         self.history_list=ProjectionList()
         self.history_list.setMaximumHeight(120)
         self.history_list.itemActivated.connect(lambda item:self.shell.use_history(item.text()))
@@ -175,7 +176,7 @@ class PreferencesPanel(QWidget):
         self.sections.setAccessibleName(self.shell.ui("hint.settings_section"))
         self.volatile_note.setText(self.shell.ui("alpha.fa08.preferences_panel.3")
             if self.shell.app_data_root is not None else self.shell.ui("label.session_preferences_cleared_on_exit_supported_fields_only"))
-        section_keys=("alpha.ui.general","alpha.ui.paths","language.language","common.search","alpha.ui.shortcuts","common.workspace","alpha.ui.logs","alpha.extensions.section","alpha.ui.ai_integration")
+        section_keys=("alpha.ui.general","alpha.ui.paths","language.language","common.search","alpha.ui.shortcuts","common.workspace","alpha.ui.logs","alpha.homepage.set.section","alpha.ui.ai_integration")
         for i,((key,_,_),label_key) in enumerate(zip(SETTINGS_SECTIONS,section_keys)):
             self.sections.setItemText(i,key+" "+ui(label_key))
         labels={"theme":"label.theme_live_preview","ui_language":"language.program_language",
@@ -202,7 +203,7 @@ class PreferencesPanel(QWidget):
             (self.reset_button,"label.reset_section"),(self.reset_all_button,"label.reset_supported_settings"),
             (self.history_remove,"label.remove_selected_history"),(self.history_clear,"label.clear_history")):
             w.setText(ui(key));w.setAccessibleName(ui(key))
-        self.extensions.translate()
+        self.home.translate()
         self.words.translate()
         self.render_favorites()
         self.render_history()
