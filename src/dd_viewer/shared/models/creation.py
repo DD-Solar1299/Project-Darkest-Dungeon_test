@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from dd_viewer.shared.models.address import Address
 
 ROUTE = "tools.creation"
-VIEWS = ("plan", "system")
+VIEWS = ("plan", "system", "ai", "tools")
 PLAN_KINDS = ("overhaul", "story", "system", "economy", "campaign")
 
 
@@ -54,6 +54,10 @@ OUT_OF_DATA = ("engine", "external")
 FLOW = ("next", "choice", "success", "fail")
 LINK_KINDS = (*FLOW, "needs")
 
+# Requests to an outside AI: ideas for pieces, fill in pieces, lines of dialogue, a second look, a filled-in system form.
+AI_KINDS = ("ideas", "fill", "lines", "review", "system")
+DECISIONS = ("open", "accepted", "rejected", "held")
+
 MAX_PIECES, MAX_LINKS, MAX_TEXT, MAX_LINE = 300, 900, 20_000, 200
 
 
@@ -76,7 +80,9 @@ def piece_address(piece):
 @dataclass(frozen=True, slots=True)
 class FormField:
     key: str
-    kind: str                # text | number | count | choice | check
+    # text | number | count | choice | check | sample (a record of the registered data; choices = its group)
+    # A "keep" number may stay blank: the value of the sample is kept.
+    kind: str
     default: object = ""
     choices: tuple = ()
 
@@ -152,6 +158,14 @@ RECIPES = (
            (FormField("condition", "choice", "lightbelow", tuple(CONDITIONS)), FormField("value", "text"),
             FormField("unless", "check", False), FormField("stat", "choice", "accuracy", tuple(STATS)), FormField("amount", "number", 5)),
            ({"value": "26", "stat": "crit", "amount": 5}, {"condition": "lightabove", "value": "75", "stat": "dodge", "amount": -5})),
+    # Both start from a record of the registered data, so only values seen in a real file are written.
+    Recipe("combat", (),
+           (FormField("sample", "sample", "", ("effect",)), FormField("percent", "keep"), FormField("duration", "keep"),
+            FormField("swap", "text"), FormField("skill_buff", "choice", "none", tuple(STATS)), FormField("amount", "number", 0)),
+           ({},), 1, 12),
+    Recipe("quests", (FormField("after", "text"),),
+           (*_NAMES, FormField("sample", "sample", "", ("quest",)), FormField("difficulty", "keep"), FormField("resolve_xp", "keep"),
+            FormField("gold", "keep")), ({}, {}), 1, 12),
     Recipe("events", (), _event_columns(tuple(ACTIONS)),
            ({"week": 1, "once": True, "action": "roster_stress_heal", "amount": 10}, {"week": 5, "once": True, "action": "bonus_currency",
              "target": "gold", "amount": 1000}), 1, 24),
@@ -159,4 +173,11 @@ RECIPES = (
            ({"tone": "good", "action": "bonus_currency", "target": "gold", "amount": 1500},
             {"tone": "bad", "action": "event_cost", "target": "gold", "amount": 1000}), 1, 24),
 )
+# What makes an effect a special combat action, and the field that names another record.
+SPECIAL_EFFECTS = {
+    "riposte": None, "guard": None, "tag": None, "stealth": None, "set_mode": "mode", "set_monster_class_id": "monster",
+    "summon_monsters": "monster", "capture": None, "control": None, "lifedrain": None, "kill_enemy_types": None,
+    "steal_buff_stat_type": None, "bonus_action_next_turn": None, "initiative_change": None, "health_damage_blocks": None,
+    "refreshes_skill_uses": None, "immobilize": None, "swap_source_and_target": None,
+}
 RECIPE_BY_ID = {r.recipe_id: r for r in RECIPES}

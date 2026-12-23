@@ -1,14 +1,59 @@
 """System tab of System & Overhaul Creation: pick a recipe, fill the form, save the files as a mod."""
 from PySide6.QtWidgets import QCheckBox, QGridLayout, QGroupBox, QHeaderView, QTableWidget, QVBoxLayout, QWidget
 
-from dd_viewer.frontend.components.primitives import ChoiceField, ReadOnlyText, SelectField, TextField
+from dd_viewer.frontend.components.primitives import ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
 from dd_viewer.shared.models.creation import RECIPE_BY_ID, RECIPES
 
 # Wording of the choices of a form field, when it is not the plain list for that field name.
 CHOICE_WORDS = {"stat": "stat.", "stat2": "stat.", "condition": "rule.", "action": "act.", "carrier": "carrier.", "tone": "tone.",
-                "ending": "ending.", "sort": "sort."}
+                "ending": "ending.", "sort": "sort.", "skill_buff": "stat."}
 ROW_HEIGHT = 48                             # an input with its padding, without cutting Korean letters
+
+
+def input_widget(words, form, value, changed, name, samples=None):
+    """One input for a form field. ``changed(value)`` gets the raw value; the service checks it."""
+    if form.kind in ("choice", "sample"):
+        widget = SelectField()
+        if form.kind == "choice":
+            for choice in form.choices:
+                widget.addItem(words(CHOICE_WORDS[form.key] + choice), choice)
+        else:
+            ids = sorted((samples or {}).get(form.choices[0], ()))
+            widget.addItem(words("sample_pick" if ids else "sample_none"), "")
+            for ident in ids if value in ids or not value else [value, *ids]:       # a missing one stays visible
+                widget.addItem(ident, ident)
+        widget.setCurrentIndex(max(0, widget.findData(value)))
+        widget.activated.connect(lambda *_: changed(widget.currentData()))
+    elif form.kind == "check":
+        widget = QCheckBox()
+        widget.setChecked(bool(value))
+        widget.toggled.connect(changed)
+    else:
+        widget = TextField()
+        widget.setMaxLength(2000 if form.key == "text" else 200)
+        widget.setText(str(value))
+        if form.kind == "keep":
+            widget.setPlaceholderText(words("keep"))
+        widget.textEdited.connect(changed)
+    widget.setObjectName(name)
+    widget.setAccessibleName(words("c." + form.key))
+    widget.setToolTip(words("c." + form.key))
+    return widget
+
+
+def findings_text(words, built):
+    """The report of a build: findings by level, pictures to add, then every file."""
+    lines = []
+    for level in ("error", "warning", "info"):
+        for f in built["findings"]:
+            if f["level"] == level:
+                text = f["detail"] if not f["code"] else words("b." + f["code"]) + (f" ({f['detail']})" if f["detail"] else "")
+                lines.append(f"[{words('level_' + level)}] {text}")
+    lines += [words("add_picture", path=p) for p in built["resources"]] if built["ok"] else []
+    for file in built["files"]:
+        lines += ["", f"── {file['path']}", file["content"].rstrip()]
+    return "\n".join(lines)
 
 
 class SystemView(QWidget):
@@ -75,27 +120,22 @@ class SystemView(QWidget):
         self.recipe.setCurrentIndex(list(RECIPE_BY_ID).index(recipe_id))
         self.show_recipe()
 
-    def _widget(self, form, value, changed, name):
-        """One input for a form field. ``changed(value)`` gets the raw value; the service checks it."""
+    def open_form(self, recipe_id, values, rows):
+        """Fill the form, for example from an accepted AI answer. Nothing is made until Preview and Save."""
+        spec = RECIPE_BY_ID[recipe_id]
+        self.states[recipe_id] = {"values": {f.key: self._fitting(f, values.get(f.key, f.default)) for f in spec.fields},
+                                  "rows": [{c.key: self._fitting(c, r.get(c.key, c.default)) for c in spec.columns} for r in rows]}
+        self.open_recipe(recipe_id)
+
+    @staticmethod
+    def _fitting(form, value):
+        """A value the input can show; others stay as typed text and the check names them."""
         if form.kind == "choice":
-            widget = SelectField()
-            for choice in form.choices:
-                widget.addItem(self.words(CHOICE_WORDS[form.key] + choice), choice)
-            widget.setCurrentIndex(form.choices.index(value))
-            widget.activated.connect(lambda *_: changed(widget.currentData()))
-        elif form.kind == "check":
-            widget = ChoiceField() if name.startswith("creationField") else QCheckBox()
-            widget.setChecked(value)
-            widget.toggled.connect(changed)
-        else:
-            widget = TextField()
-            widget.setMaxLength(2000 if form.key == "text" else 200)
-            widget.setText(str(value))
-            widget.textEdited.connect(changed)
-        widget.setObjectName(name)
-        widget.setAccessibleName(self.words("c." + form.key))
-        widget.setToolTip(self.words("c." + form.key))
-        return widget
+            return value if value in form.choices else form.default
+        return value if isinstance(value, bool) == (form.kind == "check") else form.default
+
+    def data_changed(self):
+        self.show_recipe()
 
     def show_recipe(self, keep=False):
         spec, state = self.spec(), self.state()
@@ -108,7 +148,7 @@ class SystemView(QWidget):
         self.fields = {}
         for i, form in enumerate(spec.fields):
             put = lambda value, key=form.key: self._put(state["values"], key, value)
-            self.fields[form.key] = widget = self._widget(form, state["values"][form.key], put, "creationField_" + form.key)
+            self.fields[form.key] = widget = input_widget(self.words, form, state["values"][form.key], put, "creationField_" + form.key, self.panel.samples)
             self.fields_grid.addWidget(plain_label(self.words("c." + form.key), wrap=False), i // 2, i % 2 * 2)
             self.fields_grid.addWidget(widget, i // 2, i % 2 * 2 + 1)
         self.fields_box.setVisible(bool(spec.fields))
@@ -127,11 +167,11 @@ class SystemView(QWidget):
         header = self.rows.horizontalHeader()
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         for c, form in enumerate(spec.columns):
-            self.rows.setColumnWidth(c, {"choice": 170, "text": 150}.get(form.kind, 90))
+            self.rows.setColumnWidth(c, {"choice": 170, "sample": 230, "text": 150}.get(form.kind, 90))
         for r, row in enumerate(state["rows"]):
             for c, form in enumerate(spec.columns):
                 put = lambda value, target=row, key=form.key: self._put(target, key, value)
-                self.rows.setCellWidget(r, c, self._widget(form, row[form.key], put, f"creationRow{r}_{form.key}"))
+                self.rows.setCellWidget(r, c, input_widget(self.words, form, row[form.key], put, f"creationRow{r}_{form.key}", self.panel.samples))
         self.rows.verticalHeader().setDefaultSectionSize(ROW_HEIGHT)
         if state["rows"]:
             self.rows.setCurrentCell(len(state["rows"]) - 1 if select is None else select, 0)
@@ -163,7 +203,7 @@ class SystemView(QWidget):
 
     def _arguments(self):
         state = self.state()
-        return self.spec().recipe_id, self.mod_id.text().strip(), self.mod_title.text().strip(), state["values"], state["rows"], self.panel.known
+        return self.spec().recipe_id, self.mod_id.text().strip(), self.mod_title.text().strip(), state["values"], state["rows"], self.panel.known, self.panel.samples
 
     def preview(self):
         self.built, self.saved = self.service.build(*self._arguments()), None
@@ -183,7 +223,6 @@ class SystemView(QWidget):
 
     def attach(self):
         view = self.panel.plan_view
-        view.outputs = self.panel.mods()
         view.add_pieces(self.service.pieces_for(self.built, self.saved))
         self.message = ("attached", {"count": len(self.built["made"])})
         self.saved_attached = self.saved
@@ -200,13 +239,4 @@ class SystemView(QWidget):
         if self.built is None:
             self.report.setPlainText(self.words("preview_first"))
             return
-        lines = []
-        for level in ("error", "warning", "info"):
-            for f in self.built["findings"]:
-                if f["level"] == level:
-                    text = f["detail"] if not f["code"] else self.words("b." + f["code"]) + (f" ({f['detail']})" if f["detail"] else "")
-                    lines.append(f"[{self.words('level_' + level)}] {text}")
-        lines += [self.words("add_picture", path=p) for p in self.built["resources"]] if self.built["ok"] else []
-        for file in self.built["files"]:
-            lines += ["", f"── {file['path']}", file["content"].rstrip()]
-        self.report.setPlainText("\n".join(lines))
+        self.report.setPlainText(findings_text(self.words, self.built))

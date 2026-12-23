@@ -12,7 +12,8 @@ from dd_viewer.backend.localization.loc2 import Loc2Error, compile_string_table
 from dd_viewer.backend.services.hamlet.mod_maker import references as event_references
 from dd_viewer.backend.services.modding import codex_template as ct
 from dd_viewer.shared.models.codex_draft import DRAFT_BY_ID, Draft
-from dd_viewer.shared.models.creation import ACTIONS, CONDITIONS, PLAIN_STATS, RECIPE_BY_ID, STATS
+from dd_viewer.backend.parser.formats import parse_darkest
+from dd_viewer.shared.models.creation import ACTIONS, CONDITIONS, PLAIN_STATS, RECIPE_BY_ID, SPECIAL_EFFECTS, STATS
 
 MAX_NUMBER = 1_000_000
 _DATA_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,63}")
@@ -41,6 +42,11 @@ def _read(form, value, where, found):
     elif form.kind == "choice":
         if value in form.choices:
             return value
+    elif form.kind == "keep" and str(value).strip() == "":
+        return ""
+    elif form.kind == "sample":
+        if isinstance(value, str):
+            return value.strip()
     elif form.kind == "text":
         if isinstance(value, str) and len(value) <= 2000 and "]]>" not in value and "\0" not in value:
             return " ".join(value.split())
@@ -57,8 +63,10 @@ def _read(form, value, where, found):
     return form.default
 
 
-def build(recipe_id, mod_id, title, values, rows, known=()):
-    """{"ok", "files": [{path, content}], "resources": [paths], "findings", "made": [{type, id, name}]}. Writes nothing."""
+def build(recipe_id, mod_id, title, values, rows, known=(), samples=None):
+    """``samples`` = {group: {ID: record}} from ``creation.samples``.
+
+    {"ok", "files": [{path, content}], "resources": [paths], "findings", "made": [{type, id, name}]}. Writes nothing."""
     recipe = RECIPE_BY_ID.get(recipe_id)
     found = _Findings()
     if recipe is None:
@@ -76,7 +84,12 @@ def build(recipe_id, mod_id, title, values, rows, known=()):
     title = " ".join(title.split()) or mod_id
     if recipe_id in ("events", "economy"):
         return _events(mod_id, title, rows, known, found)
-    drafts, made = (_progression if recipe_id == "progression" else _conditional)(mod_id, values, rows, known, found)
+    if recipe_id == "quests":
+        return _quests(mod_id, title, values, rows, (samples or {}).get("quest") or {}, found)
+    if recipe_id == "combat":
+        drafts, made = _combat(mod_id, rows, known, (samples or {}).get("effect") or {}, found)
+    else:
+        drafts, made = (_progression if recipe_id == "progression" else _conditional)(mod_id, values, rows, known, found)
     if not drafts:
         return _result(found)
     # Every ID group is present, empty when nothing was read: the maker then reports it as unchecked.
@@ -211,6 +224,123 @@ def _conditional(mod_id, values, rows, known, found):
     ident = f"{mod_id}_{kind}"
     drafts.append(_draft(kind, {"id": ident, "buffs": buffs, **({"is_positive": carrier == "quirk_good"} if kind == "quirk" else {})}, _names(values)))
     return drafts, [{"type": kind, "id": ident, "name": name}]
+
+
+# ---------------------------------------------------------------- special combat actions, from effects that exist
+
+def _combat(mod_id, rows, known, samples, found):
+    drafts, made = [], []
+    for i, row in enumerate(rows, 1):
+        text = samples.get(row["sample"])
+        if text is None:
+            found.add("error", "no_sample", f"{i}")
+            continue
+        name, node = f"{mod_id} combat {i}", parse_darkest(text)[0][0]
+        fields = {f.name: [v.raw for v in f.values] for f in node.fields}
+        fields["name"] = [f'"{name}"']
+        if row["percent"] != "":
+            if not 0 < row["percent"] <= 1000:
+                found.add("error", "chance", f"{i}")
+            fields["chance"] = [f"{row['percent']}%"]
+        if row["duration"] != "":
+            if "duration" not in fields:
+                found.add("error", "no_field", f"{i}: duration")
+            fields["duration"] = [str(row["duration"])]
+        kinds = [(k, SPECIAL_EFFECTS[k]) for k in fields if SPECIAL_EFFECTS.get(k)]
+        if row["swap"]:
+            if not _DATA_ID.fullmatch(row["swap"]):
+                found.add("error", "swap_id", f"{i}")
+            elif not kinds:
+                found.add("warning", "swap_unused", f"{i}")
+            else:
+                key, kind = kinds[0]
+                if len(fields[key]) > 1:
+                    found.add("error", "swap_many", f"{i}")
+                quote = '"' if fields[key] and fields[key][0].startswith('"') else ""
+                fields[key] = [f"{quote}{row['swap']}{quote}"]
+                if kind == "monster" and known.get("monster") and row["swap"] not in known["monster"]:
+                    found.add("warning", "condition_unknown", row["swap"])
+        if any(kind == "mode" for _, kind in kinds):
+            found.add("warning", "mode_needed", f"{i}")
+        if any(k == "summon_monsters" for k, _ in kinds):
+            found.add("info", "summon_unchecked")
+        if row["skill_buff"] != "none":
+            if not row["amount"]:
+                found.add("error", "no_effect", f"{i}")
+            ids, buffs = _buffs(f"{mod_id}_combat{i}", row["skill_buff"], row["amount"])
+            drafts += buffs
+            fields["buff_ids"] = [*fields.get("buff_ids", ()), *(f'"{b}"' for b in ids)]
+            if "duration" not in fields:
+                found.add("warning", "buff_duration", f"{i}")
+        drafts.append(Draft("effect", "effect: " + " ".join(" ".join(("." + k, *v)) for k, v in fields.items())))
+        made.append({"type": "effect", "id": name, "name": name})
+    if made:
+        found.add("info", "effect_order", ".effect " + " ".join(f'"{m["id"]}"' for m in made))
+    return drafts, made
+
+
+# ---------------------------------------------------------------- quests that open one after another
+
+def _quests(mod_id, title, values, rows, samples, found):
+    out, entries, made, before = [], [], [], values["after"]
+    if before and not _DATA_ID.fullmatch(before):
+        found.add("error", "condition_id", "after")
+    elif before and samples and before not in samples:
+        found.add("warning", "condition_unknown", before)
+    for i, row in enumerate(rows, 1):
+        sample = samples.get(row["sample"])
+        if sample is None:
+            found.add("error", "no_sample", f"{i}")
+            continue
+        quest, ident = json.loads(sample["text"]), f"{mod_id}_quest{i}"
+        if ident in samples:
+            found.add("error", "id_taken", ident)
+        if not row["name"]:
+            found.add("error", "quest_name", f"{i}")
+        quest.update(id=ident, plot_quest_dependency=before)
+        if quest.get("has_achievement"):
+            quest["has_achievement"] = False
+        if quest.get("is_progression"):
+            found.add("warning", "quest_progression", f"{i}: {row['sample']}")
+        inner = quest.get("quest") if isinstance(quest.get("quest"), dict) else {}
+        reward = inner.get("completion_reward") if isinstance(inner.get("completion_reward"), dict) else {}
+        items = (reward.get("items_definition") or {}).get("items") or {}
+        gold = next((x for x in (items.values() if isinstance(items, dict) else items) if isinstance(x, dict) and x.get("type") == "gold"), {})
+        for key, holder, name in (("difficulty", inner, "difficulty"), ("resolve_xp", reward, "resolve_xp"), ("gold", gold, "amount")):
+            if row[key] == "":
+                continue
+            if name not in holder:
+                found.add("error", "no_field", f"{i}: {key}")
+            elif row[key] < 0 or row[key] != int(row[key]):
+                found.add("error", "bad_value", f"{i}. {key}: {row[key]}")
+            else:
+                holder[name] = int(row[key])
+        texts = 0
+        for language, key, old in sample["texts"]:
+            word = row["name"] if re.search("name|title", key) else row["text"] if "desc" in key else ""
+            if language == "english" and word == row["name"]:
+                word = row["name_en"] or word
+            texts += word == row["name"] and bool(word)
+            entries.append((language, key.replace(row["sample"], ident), word or old))
+        if not texts:
+            found.add("warning", "quest_text", f"{i}")
+        out.append(quest)
+        made.append({"type": "quest", "id": ident, "name": row["name"]})
+        before = ident
+    if not out:
+        return _result(found)
+    found.add("info", "quest_map")
+    found.add("info", "quest_chain")
+    files = [{"path": "project.xml", "content": ct._project(title)},
+             {"path": f"campaign/quest/{mod_id}.quest.plot_quests.json", "content": json.dumps({"plot_quests": out}, ensure_ascii=False, indent=2) + "\n"}]
+    if entries:
+        path, table = f"localization/{mod_id}.string_table.xml", ct._names_xml(entries)
+        try:
+            compile_string_table(path, table.encode())
+        except Loc2Error as error:
+            found.add("error", "bad_text", error)
+        files.append({"path": path, "content": table})
+    return _result(found, files, (), made)
 
 
 # ---------------------------------------------------------------- town events by week, with money in and out

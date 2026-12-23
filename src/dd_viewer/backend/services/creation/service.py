@@ -3,23 +3,31 @@
 ``CreationService`` keeps plans in app data and stores finished mods as saved Workspace copies, which
 Data Files > Export Mod checks and writes out. ``CreationReader`` is the index side (MODULE_READ).
 """
+import json
 from pathlib import Path
 from uuid import UUID, uuid4
 
 from dd_viewer.backend.services.common.codex_drafts import CodexDraftService
-from dd_viewer.backend.services.creation import plans, recipes
-from dd_viewer.backend.services.hamlet.tables import read_tables
+from dd_viewer.backend.services.creation import ai, plans, recipes, tools
+from dd_viewer.backend.services.common.dungeon import parse_entry
+from dd_viewer.backend.services.hamlet.tables import plain, read_tables
+from dd_viewer.backend.services.modding.codex_template import darkest_line
 from dd_viewer.backend.services.modding.mod_builder import ModBuilderService
 from dd_viewer.backend.settings.creation_plan_storage import CreationPlanStorage, PlanChanged
 from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
+from dd_viewer.shared.models.creation import SPECIAL_EFFECTS
+from dd_viewer.shared.models.parsed import FileKind, ParseStatus
 from dd_viewer.shared.models.workspace import WorkspaceFile, validated_files
 
 
 class CreationService:
-    def __init__(self, storage=None, saves=None):
-        self.storage = storage or CreationPlanStorage()
+    def __init__(self, storage=None, saves=None, app_root=None, protected=()):
+        self.protected = tuple(protected)   # folders no file is ever written into
+        self.storage = storage or CreationPlanStorage(app_root)
+        self.requests = CreationPlanStorage(app_root, "ai", ai.normal)
+        self.tools = CreationPlanStorage(app_root, "tools", tools.normal)
         self.saves = saves
         self.builder = ModBuilderService(saves)
 
@@ -41,8 +49,12 @@ class CreationService:
         return list(self.storage.revisions(plan_id))
 
     def save_plan(self, plan):
+        return self._save(self.storage, plan)
+
+    @staticmethod
+    def _save(storage, record):
         try:
-            return {"plan": self.storage.save(plan), "refused": None}
+            return {"plan": storage.save(record), "refused": None}
         except PlanChanged:
             return {"plan": None, "refused": "plan_changed"}
         except plans.PlanError:
@@ -65,12 +77,14 @@ class CreationService:
     start = staticmethod(recipes.start)
     pieces_for = staticmethod(recipes.pieces_for)
 
-    def build(self, recipe, mod_id, title, values, rows, known=None):
-        return recipes.build(recipe, mod_id, title, values, rows, known)
+    def build(self, recipe, mod_id, title, values, rows, known=None, samples=None):
+        return recipes.build(recipe, mod_id, title, values, rows, known, samples)
 
-    def save_mod(self, recipe, mod_id, title, values, rows, known=None):
+    def save_mod(self, recipe, mod_id, title, values, rows, known=None, samples=None):
         """approved_write into the app's own saved copies."""
-        made = self.build(recipe, mod_id, title, values, rows, known)
+        return self._store_mod(self.build(recipe, mod_id, title, values, rows, known, samples))
+
+    def _store_mod(self, made):
         if not made["ok"]:
             return {"built": made, "workspace_id": None, "refused": "plan_has_errors"}
         if self.saves is None or not self.saves.persistent:
@@ -82,6 +96,58 @@ class CreationService:
         except (OSError, ValueError):
             return {"built": made, "workspace_id": None, "refused": "not_saved"}
         return {"built": made, "workspace_id": str(project.workspace_id), "refused": None}
+
+    # -- requests to an outside AI: the person copies the text out and pastes the answer in
+    new_request = staticmethod(ai.new_request)
+    request_text = staticmethod(ai.text)
+    read_reply = staticmethod(ai.read_reply)
+    decide = staticmethod(ai.decide)
+    apply_accepted = staticmethod(ai.apply)
+
+    @staticmethod
+    def review_reply(request, plan, known=None, samples=None):
+        """Findings of every candidate of the last answer; a system form goes through the same checks as a typed one."""
+        return ai.review(request, plan, lambda d: recipes.build(d["recipe"], "ai_check", "", d["values"], d["rows"], known, samples), known)
+
+    def ai_requests(self, plan_id):
+        return [r for r in self.requests.list()[0] if r["plan_id"] == plan_id]
+
+    def save_request(self, request):
+        return self._save(self.requests, request)
+
+    # -- own tools: saved forms with a few open inputs
+    new_tool = staticmethod(tools.new_tool)
+    tool_step = staticmethod(tools.step)
+    check_tool = staticmethod(tools.check)
+    tool_digest = staticmethod(tools.digest)
+    export_tool = staticmethod(tools.export_text)
+    import_tool = staticmethod(tools.import_text)
+    run_tool = staticmethod(tools.run)
+
+    def write_tool(self, tool, path, folders=()):
+        """The definition as a file outside the program, game and registered (``folders``) folders."""
+        target = Path(path).resolve()
+        if any(target.is_relative_to(Path(folder).resolve()) for folder in (*self.protected, *folders)):
+            return {"path": None, "refused": "protected_folder"}
+        try:
+            target.write_text(tools.export_text(tool), encoding="utf-8")
+        except OSError:
+            return {"path": None, "refused": "not_written"}
+        return {"path": str(target), "refused": None}
+
+    def tool_list(self):
+        found, broken = self.tools.list()
+        return {"tools": list(found), "unreadable": list(broken)}
+
+    def save_tool(self, tool):
+        return self._save(self.tools, tool)
+
+    def save_tool_mod(self, tool, mod_id, title, answers, known=None, samples=None):
+        """approved_write into the app's own saved copies; only for a tool the person has reviewed as it is."""
+        made = tools.run(tool, mod_id, title, answers, known, samples)
+        if tool["reviewed"] != tools.digest(tool):
+            return {"built": made, "workspace_id": None, "refused": "tool_not_reviewed"}
+        return self._store_mod(made)
 
     # -- one mod from the finished pieces
     def combine(self, plan, title=None, game=None, known=None):
@@ -120,10 +186,12 @@ class CreationService:
 
 
 class CreationReader:
-    """``creation.ids``: IDs in the registered sources by group. ``creation.plans``: saved plans with their checks."""
+    """``creation.ids``: IDs in the registered sources by group. ``creation.plans``: saved plans with their checks.
+    ``creation.samples``: records the forms can start from. ``creation.requests``: requests opened to outside programs."""
 
-    def __init__(self, store, storage=None):
-        self._store, self._storage = store, storage
+    def __init__(self, store, storage=None, requests=None):
+        self._store, self._storage, self._requests = store, storage, requests
+        self._samples_kept = (None, None)
         self._drafts = CodexDraftService(store)
         self._kept = (None, None)
 
@@ -136,6 +204,17 @@ class CreationReader:
                     return Result(ResultStatus.CANCELLED)
                 self._kept = key, ids
             return Result(ResultStatus.OK, self._kept[1])
+        if query.scope == "creation.samples":
+            key = (self._store.revision, tuple(allowed_sources))
+            if self._samples_kept[0] != key:
+                samples = self._samples(allowed_sources, scopes, cancelled)
+                if cancelled():
+                    return Result(ResultStatus.CANCELLED)
+                self._samples_kept = key, samples
+            return Result(ResultStatus.OK, self._samples_kept[1])
+        if query.scope == "creation.requests":
+            found = [] if self._requests is None else self._requests.list()[0]
+            return Result(ResultStatus.OK, {"requests": [{"id": r["id"], "kind": r["kind"], "text": r["text"]} for r in found if r["open"]]})
         if query.scope == "creation.plans":
             found, broken = (self._storage or CreationPlanStorage()).list()
             return Result(ResultStatus.OK, {"plans": [{**{k: p[k] for k in ("id", "revision", "saved_at", "kind", "title")},
@@ -155,10 +234,44 @@ class CreationReader:
                 out.setdefault(group, set()).update(e.data_id for e in entries)
         return {k: tuple(sorted(v)) for k, v in out.items()}
 
+    def _samples(self, allowed, scopes, cancelled):
+        """{"effect": {name: line}, "quest": {id: {"text": JSON, "texts": [(language, key, text)]}}}; the first source wins."""
+        effects, quests = {}, {}
+        roots = {s.ref.source_id: s for s in scopes}
+        for source_id in allowed:
+            own = {}
+            for entry in self._store.list_inventory(source_id):
+                if cancelled():
+                    return {}
+                if entry.kind is FileKind.EFFECT or entry.ref.path.casefold().endswith(".effects.darkest"):
+                    snapshot = self._store.file_snapshot(entry.ref)
+                    for node in snapshot.parsed.nodes if snapshot and snapshot.parsed else ():
+                        names = [f.name for f in node.fields]
+                        if node.name != "effect" or not SPECIAL_EFFECTS.keys() & set(names) or len(set(names)) < len(names):
+                            continue
+                        name = next((v.value for f in node.fields if f.name == "name" for v in f.values), "")
+                        if name:
+                            effects.setdefault(name, darkest_line(node))
+                elif entry.ref.path.casefold().endswith("quest.plot_quests.json") and source_id in roots:
+                    parsed = parse_entry(roots[source_id], entry)
+                    data = plain(parsed.structured) if parsed.status is ParseStatus.OK else None
+                    for quest in (data.get("plot_quests") if isinstance(data, dict) else None) or ():
+                        if isinstance(quest, dict) and isinstance(quest.get("id"), str) and quest["id"] and quest["id"] not in quests:
+                            own[quest["id"]] = quests[quest["id"]] = {"text": json.dumps(quest, ensure_ascii=False), "texts": []}
+            if own:
+                # The game's text keys for a quest hold its ID; the longest ID in a key is its owner.
+                ids = sorted(own, key=len, reverse=True)
+                for _, language, key, text in self._store.localization_rows(source_id, ("koreana", "english")):
+                    owner = next((i for i in ids if i in key), None)
+                    if owner:
+                        own[owner]["texts"].append((language, key, text))
+        return {"effect": effects, "quest": quests}
+
 
 def create(store):
     from dd_viewer.modules import app_context
-    return CreationReader(store, CreationPlanStorage(app_context().app_root))
+    root = app_context().app_root
+    return CreationReader(store, CreationPlanStorage(root), CreationPlanStorage(root, "ai", ai.normal))
 
 
 def _command(name):
@@ -168,7 +281,10 @@ def _command(name):
 COMMANDS = {
     "creation.ids": {"access": "read", "summary": "Record IDs in the registered sources, by kind"},
     "creation.plans": {"access": "read", "summary": "Saved creation plans with progress counts"},
+    "creation.samples": {"access": "read", "summary": "Special combat effects and plot quests the forms can start from"},
+    "creation.requests": {"access": "read", "summary": "Creation requests the user opened to outside AI programs"},
     **{f"mod.creation.{name}": {"handler": _command(name), "access": access} for name, access in (
         ("check", "read"), ("build", "read"), ("combine", "read"),
-        ("save_plan", "approved_write"), ("save_mod", "approved_write"), ("save_combined", "approved_write"))},
+        ("save_plan", "approved_write"), ("save_mod", "approved_write"), ("save_combined", "approved_write"),
+        ("run_tool", "read"), ("save_request", "approved_write"), ("save_tool", "approved_write"), ("save_tool_mod", "approved_write"), ("write_tool", "approved_write"))},
 }
