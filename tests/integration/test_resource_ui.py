@@ -751,3 +751,59 @@ def test_media(tmp_path,monkeypatch):
         w.close()
         session.close()
         set_app_context(before)
+
+
+def test_layouts(tmp_path,monkeypatch):
+    import time
+    from dd_viewer.frontend.app import layout_view as module,work_book as book_module
+    from tests.unit.test_saved_resources import FILES
+    from dd_viewer.modules import AppContext,app_context,set_app_context
+    game=tmp_path/"game"
+    base_fixture(game);fill_base(game)
+    put(game,"game_over/game_over.layout.darkest",b"game_over_layout:\n\t.background_pos 0 0\n\t.estate_info_pos 400 70\n\t.name_colour 10 20 30\n")
+    put(game,"game_over/game_over.background.png",FILES["fx/hit/hit.png"])
+    root=tmp_path/"app";root.mkdir()
+    before=app_context()
+    set_app_context(AppContext(app_root=root))
+    session=create_read_session(app_root=root)
+    register(session,game)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.translation","tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",SyncBridge(session),favorites=fav,settings_service=settings)
+    try:
+        panel=w.module_panels["resource"]
+        owner,view=panel.saved_view,panel.layout_view
+        def ready():
+            for _ in range(300):
+                settle()
+                if not owner.busy and owner.task_id is None and not owner.list_pending and panel.task_id is None and panel.queued is None:
+                    settle()
+                    if not owner.busy and owner.task_id is None:return
+                time.sleep(.01)
+            raise AssertionError("layout view stayed busy")
+        monkeypatch.setattr(module,"confirm",lambda *_:True)
+        monkeypatch.setattr(book_module.QInputDialog,"getText",lambda *a,**k:("배치 북",True))
+        w.open_address("dd1://tools.resource_manager?area=ui");ready()
+        assert view.isVisibleTo(panel) and not panel.browser.isVisibleTo(panel)
+        view.file.setCurrentIndex(next(i for i,f in enumerate(view.files) if "game_over" in f[2]));ready()
+        assert view.table.rowCount()==3 and len(view.canvas.places)==2 and not view.buttons["save"].isEnabled()
+        view.picture.setCurrentIndex(1);ready()
+        assert view.canvas.background is not None and panel.detail is None
+        view.canvas.picked.emit(1);view.canvas.moved.emit(1,25,-10)
+        assert view.table.item(1,3).text()=="● 425 60"
+        view.boxes[0].setText("x");view.boxes[0].editingFinished.emit()
+        assert view.boxes[0].text()=="425" and "정수" in view.status.text()
+        monkeypatch.setattr(module.QColorDialog,"getColor",lambda *_:module.QColor(1,2,3))
+        view.select_field(2);view.colour.click()
+        view.buttons["save"].click();ready()
+        raw=panel.work.layouts["game_over/game_over.layout.darkest"][1]
+        assert b"estate_info_pos 425 60" in raw and b"name_colour 1 2 3" in raw and not view.draft()
+        assert view.table.item(1,3).text()=="425 60"
+        panel.ui_mode.setCurrentIndex(1);ready()
+        assert panel.browser.isVisibleTo(panel) and not view.isVisibleTo(panel) and panel.table.rowCount()>0
+        w.open_address("dd1://tools.resource_manager?area=ui&q=game_over");ready()
+        assert panel.browser.isVisibleTo(panel) and panel.query.text()=="game_over"
+        w.open_address("dd1://tools.resource_manager?area=image");ready()
+        assert not panel.ui_mode.isVisibleTo(panel)
+    finally:
+        w.close();session.close();set_app_context(before)
