@@ -20,7 +20,7 @@ def test_alpha_qt_all_language_switches():
             window.lang.setCurrentIndex(window.lang.findData(value))
             app.processEvents()
             assert window.language==value
-            assert window.labels[0].text()=="Alpha"
+            assert window.labels[0].text()==window.version
             assert window.version=="test"
             assert window.applied_settings.game_language=="koreana"
             assert window.preference_panel.controls["ui_language"].currentData()==value
@@ -70,7 +70,7 @@ def test_alpha_specialist_delta_controls_and_stable_choices_all_languages():
             window.lang.setCurrentIndex(window.lang.findData(value))
             app.processEvents()
             assert window.language==value
-            assert window.labels[0].text()=="Alpha"
+            assert window.labels[0].text()==window.version
             assert window.version=="test"
             for widget,key in ((skin.heading,"alpha.skin.inventory_notice"),(skin.select,"alpha.skin.select_and_scan"),
                                (skin.scan,"alpha.skin.reload_candidates"),(skin.merge,"alpha.skin.merge_gated"),
