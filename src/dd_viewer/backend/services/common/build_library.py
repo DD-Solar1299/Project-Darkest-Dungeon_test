@@ -1,8 +1,10 @@
-"""A11 logical library methods; no game/index access, no physical I/O."""
+"""A11 logical library methods; no game/index access. Only the share file touches the disk."""
 from dataclasses import replace
 from datetime import datetime,timezone
+from pathlib import Path
 from uuid import uuid4,UUID
 from dd_viewer.shared.models.build_library import BuildDraft,BuildRecord,UserHeroMetadata,hero_key
+from dd_viewer.shared.models.build_share import MAX_BYTES,SUFFIX,ShareError,from_text,to_text
 from dd_viewer.shared.contracts.result import Result,ResultStatus
 from dd_viewer.shared.errors import ErrorInfo,ErrorCode,ErrorCategory,Severity
 
@@ -72,3 +74,24 @@ class BuildLibraryService:
         if not isinstance(build_id,UUID) or old is None or type(expected_build_revision) is not int or old.revision!=expected_build_revision:
             return error(ErrorCode.STALE_REVISION,"build.record_stale")
         return self._commit_library(prior,replace(prior,records=tuple(x for x in prior.records if x.build_id!=build_id)))
+
+    # -- share file (HB-U03) ------------------------------------------
+    def save_build_file(self,build,folder,*,sources=()):
+        """{"path","refused"}: one new file. ``sources``: registered folders, which are never written."""
+        from dd_viewer.backend.settings.new_file import refused_folder,write_new
+        from dd_viewer.bootstrap import _export_guard
+        from dd_viewer.modules import app_context
+        context=app_context()
+        refused=refused_folder(folder,guard=_export_guard(context.protected_roots,context.app_root),sources=sources)
+        if refused or not Path(folder).is_dir():
+            return {"path":None,"refused":refused or "no_folder"}
+        return {"path":str(write_new(folder,build.name,SUFFIX,to_text(build).encode("utf-8"))),"refused":None}
+
+    def open_build_file(self,path):
+        """SharedBuild, or ShareError with the reason."""
+        try:
+            with open(path,"rb") as handle:data=handle.read(MAX_BYTES+1)
+        except OSError as error:raise ShareError("unreadable") from error
+        if len(data)>MAX_BYTES:raise ShareError("not_a_build")
+        try:return from_text(data.decode("utf-8-sig"))
+        except UnicodeDecodeError as error:raise ShareError("not_a_build") from error
