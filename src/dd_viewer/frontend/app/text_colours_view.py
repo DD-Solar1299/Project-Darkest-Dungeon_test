@@ -1,22 +1,21 @@
-"""Resource Manager > translation and fonts: the translation table and the text colours.
+"""Resource Manager > texts > colours.
 
-Colours of the registered game and mods are read through the panel's task; a change goes to the saved
-copy chosen here, after the same check, question and undo as every other edit of a saved copy.
+Colours of the registered game and mods are read through the panel's task; a change goes to the
+book chosen above, after the same check, question and undo as every other edit of a saved copy.
 """
-from PySide6.QtCore import QSize,Qt,QTimer
+from PySide6.QtCore import QSize,Qt
 from PySide6.QtGui import QColor,QIcon,QPixmap
 from PySide6.QtWidgets import (QAbstractItemView,QColorDialog,QHBoxLayout,QHeaderView,QInputDialog,QLabel,QTableWidget,
     QTableWidgetItem,QVBoxLayout,QWidget)
-from dd_viewer.frontend.app.translation_panel import ROUTE as TRANSLATION_ROUTE,TranslationPanel
 from dd_viewer.frontend.components.dialogs import confirm
-from dd_viewer.frontend.components.primitives import ActionButton,ChoiceField,SegmentChoice,SelectField,TextField,label as plain_label
+from dd_viewer.frontend.components.primitives import ActionButton,ChoiceField,TextField,label as plain_label
 from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
 from dd_viewer.shared.models.text_colours import COLOURS_SCOPE,NAME,USES_SCOPE,resolve
 
 SWATCH=QSize(36,18)
 START=(200,180,110,255)
 COLUMNS=("name","value","uses","mine","where")
-BUTTONS=("change","new","reset","uses","undo","open")
+BUTTONS=("change","new","reset","uses")
 
 
 def swatch(rgba):
@@ -33,29 +32,25 @@ def value_text(rgba):
 
 
 class TextColoursView(QWidget):
-    """``ask(scope, filters)`` sends a read; ``edits`` is the saved-copy view whose worker stores changes."""
-    def __init__(self,shell,edits,service,ask,open_copy):
+    """``ask(scope, filters)`` sends a read; ``show_text(key)`` opens one text in the translation table."""
+    def __init__(self,shell,book,service,ask,show_text):
         super().__init__()
         self.setObjectName("textColours")
-        self.shell,self.edits,self.service,self.ask,self.open_copy=shell,edits,service,ask,open_copy
-        self.page=self.uses=self.copy_view=None
-        self.mine={}                            # name -> ColourDef of the saved copy
+        self.shell,self.book,self.edits,self.service,self.ask=shell,book,book.edits,service,ask
+        self.page=self.uses=None
         self.rows=()                            # names in the table
-        self.wanted=None                        # copy to choose when the list arrives
+        self.effective,self.places={},{}
         root=QVBoxLayout(self)
         root.setContentsMargins(0,0,0,0)
         self.intro=plain_label();self.intro.setWordWrap(True)
         root.addWidget(self.intro)
         top=QHBoxLayout()
-        self.copy_label=plain_label()
-        self.copy=SelectField();self.copy.setObjectName("colourCopy")
         self.query=TextField();self.query.setObjectName("colourQuery")
         self.used_only=ChoiceField();self.used_only.setObjectName("colourUsedOnly");self.used_only.setChecked(True)
-        top.addWidget(self.copy_label);top.addWidget(self.copy,2);top.addWidget(self.query,1);top.addWidget(self.used_only)
+        top.addWidget(self.query,1);top.addWidget(self.used_only)
         root.addLayout(top)
         actions=QHBoxLayout()
-        slots={"change":self.change,"new":self.new,"reset":self.reset,"uses":self.find_uses,"undo":self.undo,
-            "open":lambda:self.open_copy(self.copy.currentData())}
+        slots={"change":self.change,"new":self.new,"reset":self.reset,"uses":self.find_uses}
         self.buttons={}
         for key in BUTTONS:
             button=ActionButton(role="primary" if key=="change" else None)
@@ -81,7 +76,9 @@ class TextColoursView(QWidget):
         side.addWidget(self.sample);side.addWidget(self.info);side.addWidget(self.use_table,1);side.addStretch(0)
         body.addLayout(side,2)
         root.addLayout(body,1)
-        self.copy.currentIndexChanged.connect(lambda *_:self.load_copy())
+        self.use_table.cellDoubleClicked.connect(lambda r,_c:show_text(self.uses.rows[r].key))
+        book.changed.connect(self.render)
+        book.busy_changed.connect(self.update_buttons)
         self.query.textChanged.connect(lambda *_:self.render())
         self.used_only.toggled.connect(lambda *_:self.render())
         self.table.currentCellChanged.connect(lambda r,_c,p,_p:self.render_selected() if r!=p else None)
@@ -110,50 +107,19 @@ class TextColoursView(QWidget):
 
     def translate(self):
         self.intro.setText(self.say("intro"))
-        self.copy_label.setText(self.say("copy"));self.copy.setAccessibleName(self.copy_label.text())
         self.query.setPlaceholderText(self.say("search"));self.query.setAccessibleName(self.query.placeholderText())
         self.used_only.setText(self.say("used_only"))
         for key,button in self.buttons.items():
             button.setText(self.say("button."+key));button.setAccessibleName(button.text())
         self.table.setHorizontalHeaderLabels([self.say("col."+c) for c in COLUMNS])
         self.use_table.setHorizontalHeaderLabels([self.say("col.key"),self.say("col.text")])
-        if self.copy.count():
-            self.copy.setItemText(0,self.say("new_copy"))
         self.render()
 
     # -- data -----------------------------------------------------------
     def present(self,reload):
-        """Entering the screen: the copies may have changed elsewhere, the colours only with the sources."""
-        self.edits.list_for(self.show_copies)
+        """Entering the screen: the colours change only with the sources."""
         if reload or self.page is None:
             self.ask(COLOURS_SCOPE,{})
-
-    def show_copies(self,saved):
-        keep=self.wanted or self.copy.currentData()
-        self.wanted=None
-        self.copy.blockSignals(True)
-        self.copy.clear()
-        self.copy.addItem(self.say("new_copy"),None)
-        for row in saved:
-            if not row.opened:
-                self.copy.addItem(self.edits.copy_name(row),str(row.workspace_id))
-        self.copy.setCurrentIndex(max(0,self.copy.findData(keep)) if keep else 0)
-        self.copy.blockSignals(False)
-        QTimer.singleShot(0,self.load_copy)
-
-    def load_copy(self,message=None):
-        copy_id=self.copy.currentData()
-        if copy_id is None:
-            self.copy_view,self.mine=None,{}
-            self.render()
-            return
-        def show(found):
-            self.copy_view,own=found
-            self.mine={d.name:d for d in own}
-            self.render()
-            if message:
-                self.status.setText(message)
-        self.edits.run(lambda:self.service.colours(copy_id),show,self.status.setText)
 
     def show_page(self,page):
         self.page,self.uses=page,None
@@ -181,14 +147,14 @@ class TextColoursView(QWidget):
     def render(self,*_):
         keep=self.selected()
         original=self.original()
-        effective={**original,**self.mine}
+        effective={**original,**self.book.colours}
         uses=dict(self.page.uses) if self.page is not None else {}
         places={}
         for d in self.page.defs if self.page is not None else ():
             places.setdefault(d.name,[]).append(d)
         text=self.query.text().strip().casefold()
         self.rows=tuple(sorted((n for n in effective if text in n.casefold()
-            and (not self.used_only.isChecked() or n in uses or n in self.mine)),key=lambda n:(-uses.get(n,0),n.casefold())))
+            and (not self.used_only.isChecked() or n in uses or n in self.book.colours)),key=lambda n:(-uses.get(n,0),n.casefold())))
         self.effective,self.places=effective,places
         self.table.blockSignals(True)
         self.table.setRowCount(len(self.rows))
@@ -200,7 +166,7 @@ class TextColoursView(QWidget):
                 value+=" ← "+d.shared
             where=places.get(name,())
             cells=(name,value,str(uses.get(name,0)),
-                self.say("changed") if name in self.mine else "",
+                self.say("changed") if name in self.book.colours else "",
                 self.say("places",count=len(where)) if len(where)>1 else self.edits.named(where[0].source_label) if where else "")
             for column,cell in enumerate(cells):
                 item=QTableWidgetItem(cell)
@@ -251,10 +217,8 @@ class TextColoursView(QWidget):
         name,idle=self.selected(),not self.edits.busy
         self.buttons["change"].setEnabled(idle and name is not None)
         self.buttons["new"].setEnabled(idle and self.page is not None)
-        self.buttons["reset"].setEnabled(idle and name in self.mine)
+        self.buttons["reset"].setEnabled(idle and name in self.book.colours)
         self.buttons["uses"].setEnabled(name is not None and self.page is not None)
-        self.buttons["undo"].setEnabled(idle and self.copy_view is not None and self.copy_view.can_undo)
-        self.buttons["open"].setEnabled(self.copy_view is not None)
 
     # -- changes --------------------------------------------------------
     def find_uses(self):
@@ -281,21 +245,15 @@ class TextColoursView(QWidget):
     def store(self,name,rgba):
         if rgba is None:
             return self.cancelled()
-        view,title=self.copy_view,""
-        if view is None:
-            title,ok=QInputDialog.getText(self,self.say("new_copy"),self.shell.ui("alpha.resource.book.title"))
-            if not ok or not title.strip():
-                return self.cancelled()
-        copy_id,token=(view.copy_id,view.token) if view is not None else (None,None)
-        return self.run(lambda:self.service.check_set(copy_id,token,name,rgba,title),self.approve)
+        target=self.book.target()
+        if target is None:
+            return self.cancelled()
+        copy_id,token,title=target
+        return self.book.run(lambda:self.service.check_set(copy_id,token,name,rgba,title),self.approve)
 
     def reset(self):
-        view,name=self.copy_view,self.selected()
-        return self.run(lambda:self.service.check_reset(view.copy_id,view.token,name),self.approve)
-
-    def undo(self):
-        view=self.copy_view
-        return self.run(lambda:self.edits.service.undo(view.copy_id,view.token),lambda _:self.reload(self.edits.say("done.undo")))
+        view,name=self.book.view,self.selected()
+        return self.book.run(lambda:self.service.check_reset(view.copy_id,view.token,name),self.approve)
 
     def approve(self,change):
         action=change.action.lower()
@@ -303,60 +261,8 @@ class TextColoursView(QWidget):
             self.edits.say("confirm.scope")]
         if not confirm(self,self.say("button.change" if action=="set" else "button.reset"),"\n\n".join(lines)):
             return self.cancelled()
-        def stored(view):
-            done=self.say("done."+action,name=change.name)
-            if change.token is None:
-                self.wanted=str(view.copy_id)
-                self.edits.list_for(self.show_copies)
-                self.status.setText(done)
-            else:
-                self.reload(done)
-        return self.run(lambda:self.service.apply(change),stored)
-
-    def reload(self,message):
-        # The worker is free again only after this result was handled.
-        QTimer.singleShot(0,lambda:self.load_copy(message))
-
-    def run(self,call,finish):
-        started=self.edits.run(call,finish,self.status.setText)
-        self.update_buttons()
-        return started
+        return self.book.store(self.service.apply,change,self.say("done."+action,name=change.name))
 
     def cancelled(self):
         self.status.setText(self.edits.say("cancelled"))
         return False
-
-
-class TextView(QWidget):
-    """Translation | colours. The translation table is the same screen as Tools > Translation."""
-    def __init__(self,shell,bridge,edits,service,ask,open_copy):
-        super().__init__()
-        self.setObjectName("resourceText")
-        self.shell=shell
-        root=QVBoxLayout(self)
-        root.setContentsMargins(0,0,0,0)
-        self.mode=SegmentChoice();self.mode.setObjectName("textMode")
-        self.mode.addItem("","translation");self.mode.addItem("","colours")
-        root.addWidget(self.mode)
-        self.translation=TranslationPanel(shell,bridge)
-        self.colours=TextColoursView(shell,edits,service,ask,open_copy)
-        root.addWidget(self.translation,1);root.addWidget(self.colours,1)
-        self.reload=False
-        self.mode.currentIndexChanged.connect(lambda *_:self.show_mode())
-        self.colours.hide()
-
-    def translate(self):
-        for i,key in enumerate(("translation","colours")):
-            self.mode.setItemText(i,self.shell.ui("alpha.resource.text."+key))
-        self.translation.translate();self.colours.translate()
-
-    def show_mode(self,reload=False):
-        self.reload=self.reload or reload
-        colours=self.mode.currentData()=="colours"
-        self.colours.setVisible(colours)
-        if self.reload:
-            self.translation.loaded=False
-        self.translation.show_route("" if colours else TRANSLATION_ROUTE)
-        if colours:
-            again,self.reload=self.reload,False
-            self.colours.present(again)

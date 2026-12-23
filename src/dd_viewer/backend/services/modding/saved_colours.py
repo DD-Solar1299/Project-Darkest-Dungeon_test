@@ -5,11 +5,10 @@ file of the copy's own (``colours/<name>.colours.darkest``), so the game's whole
 Assumed, not yet seen in the game: a mod's colour file is read after the original one and the later
 definition of a name counts, as measured for other files with a free name and a fixed suffix.
 """
-import re
 from uuid import uuid4
 from dd_viewer.backend.parser.colours import is_colours, read, with_colour, without_colour
 from dd_viewer.backend.services.modding.saved_books import SavedBookService
-from dd_viewer.backend.services.modding.saved_resources import Refused, SavedResourceService
+from dd_viewer.backend.services.modding.saved_resources import Refused, SavedResourceService, own_file_name
 from dd_viewer.backend.settings.workspace_save_storage import title_of
 from dd_viewer.shared.models.text_colours import NAME, ColourChange
 from dd_viewer.shared.models.workspace import WorkspaceFile, validated_files
@@ -55,8 +54,7 @@ class SavedColourService:
         own = [f.path for f in SavedColourService._files(files) if not _is_base(f.path) and f.path.casefold().startswith("colours/")]
         if own:
             return own[-1]
-        slug = re.sub(r"[^a-z0-9]+", "_", title.casefold()).strip("_")[:40]
-        return f"colours/{slug or 'mod_' + uuid4().hex[:8]}_text.colours.darkest"
+        return f"colours/{own_file_name(title)}_text.colours.darkest"
 
     def check_set(self, copy_id, token, name, rgba, title=""):
         """``copy_id`` None starts a new saved copy called ``title``."""

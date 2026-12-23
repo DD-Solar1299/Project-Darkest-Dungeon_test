@@ -9,6 +9,7 @@ A change is refused when the copy changed since it was read. A new file must pas
 Export Mod runs, and an image, atlas or skeleton must also have a readable header.
 """
 from hashlib import sha256
+import re
 from pathlib import Path
 from uuid import UUID, uuid4
 from dd_viewer.backend.localization.loc2 import Loc2Error, compile_string_table
@@ -39,6 +40,12 @@ class Refused(ValueError):
     def __init__(self, reason, detail=""):
         super().__init__(reason)
         self.reason, self.detail = reason, detail
+
+
+def own_file_name(title):
+    """Free name for a file the copy keeps its own lines in, from the mod's title."""
+    slug = re.sub(r"[^a-z0-9]+", "_", title.casefold()).strip("_")[:40]
+    return slug or "mod_" + uuid4().hex[:8]
 
 
 def _serializer():

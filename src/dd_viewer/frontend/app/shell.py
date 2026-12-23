@@ -354,7 +354,7 @@ class AppShell(QMainWindow):
                 from dd_viewer.frontend.app.catalog_panel import CatalogPanel
                 self.catalog_panel=CatalogPanel(self,bridge)
                 self.page_layout.addWidget(self.catalog_panel)
-            if navigation.resolve_menu('tools.translation').supported:
+            if navigation.resolve_menu('tools.translation').supported and navigation.moved('tools.translation') is None:
                 from dd_viewer.frontend.app.translation_panel import TranslationPanel
                 self.translation_panel=TranslationPanel(self,bridge)
                 self.page_layout.addWidget(self.translation_panel)
@@ -838,6 +838,9 @@ class AppShell(QMainWindow):
         return result
 
     def open_route(self,key):
+        moved=self.state.service.moved(key)
+        if moved is not None:
+            return self.open_address(moved)
         if self.hero_viewer_panel is not None and self.hero_viewer_panel.copy_dialog is not None:
             return RouteResolution(key,False,'hero_copy_dialog_open')
         if self.state.active_route=='settings' and key!='settings' and self.preference_panel is not None and self.state.service.resolve_menu(key).supported:
