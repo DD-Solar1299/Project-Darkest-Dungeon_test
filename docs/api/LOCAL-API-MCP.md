@@ -45,22 +45,10 @@ MCP 연결 프로그램은 별도 프로그램(`dd1-mcp`)이다. 게임 데이�
 | dd1_hero_template_catalog / check_id | mod.hero_template.catalog / check_id — 새 영웅 모드 구성 요소 목록, 새 영웅 ID 검사 |
 | dd1_hero_template_plan / check (2등급) | mod.hero_template.plan / check — 영웅 모드 파일 계획(쓰지 않음), 기존 모드 폴더 검사. 사용자가 지정한 폴더를 읽으므로 확장 허용 필요 |
 | dd1.<화면 모듈 명령> | 화면 모듈이 자기 서비스의 `COMMANDS`에 "read"로 선언한 읽기 명령이 자동으로 붙는다: monster.list/viewer/build/codex/skin, dungeon.viewer/build/codex/skin, curio.list/viewer/codex/skin, hamlet.list/get, mods.list/check, resource.list/get, analysis.relations.*, analysis_systems.*, analysis_combat.*, analysis_balance.*, analysis_performance.sources, analysis_reports.sources/build, codex.choices. `"tier": 2`를 적은 명령은 확장 허용이 필요하다(analysis_performance.run — 오래 걸리고 그동안 화면 조회가 기다린다). 인자는 공통(language, text, filters, sort, page, source_types, source_ids). 원본 바이트·원문 텍스트를 돌려주는 monster.image/settings, dungeon.image/settings, curio.source, codex.record는 제외 |
-<<<<<<< HEAD
-| dd1.mod.builder.saved_copies / inspect_all / plan (2등급) | 모드 합치기 미리보기: 저장본 목록, 모드 내용, 합친 결과 계획과 충돌 |
-| dd1.mod.dlc.inspect / plan (2등급) | DLC 폴더 만들기 미리보기 |
-| dd1.mod.overwrite.plan / status (2등급) | 덮어쓰기 묶음 미리보기, 이미 만든 묶음의 적용 상태 |
-| dd1.mod.br.plan (2등급) | 다키스트 던전 1용 모드의 검은 성물용 사본 미리보기(바꾸거나 빼는 것, 합치는 파일) |
-| dd1.creation.ids / plans / requests | 등록된 자료의 ID 목록, 저장한 제작 계획 목록, 사용자가 외부 AI에 열어 둔 요청 |
-| dd1.creation.samples (2등급) | 전투·퀘스트 양식의 출발점이 되는 게임 기록. 원문이 들어 있어 2등급이다. `filters`의 `names_only`로 ID만 보고, `ids`로 고른 기록을 받아 `samples` 인자로 넘긴다 |
-| dd1.mod.creation.check / build / combine (2등급) | 시스템·오버홀 제작 미리보기: 계획 검사(`plan_id`로 저장한 계획 지정), 시스템 한 개의 파일(combat·quests는 `samples` 필요), 완성한 조각을 합친 모드 |
-| dd1.mod.creation.tool_list / run_tool (2등급) | 사용자가 저장한 제작 도구 목록, 도구 결과 미리보기(`tool_id`로 지정, `answers`는 입력 칸 순서대로) |
-| dd1.ui.open (2등급) | ui.open — `dd1://` 주소의 화면을 앱에 띄움 |
-| dd1.file.read (2등급) | file.read — 영웅 관련 파일의 확정된 텍스트 미리보기(128KB까지) |
-| dd1.loc.files / dd1.loc.diagnose (2등급) | loc.files / loc.diagnose — 번역 파일 목록·누락 검사 |
-=======
 | dd1_mod_builder_saved_copies / inspect_all / plan (2등급) | 모드 합치기 미리보기: 저장본 목록, 모드 내용, 합친 결과 계획과 충돌 |
 | dd1_mod_dlc_inspect / plan (2등급) | DLC 폴더 만들기 미리보기 |
 | dd1_mod_overwrite_plan / status (2등급) | 덮어쓰기 묶음 미리보기, 이미 만든 묶음의 적용 상태 |
+| dd1_mod_br_plan (2등급) | 다키스트 던전 1용 모드의 검은 성물용 사본 미리보기(바꾸거나 빼는 것, 합치는 파일) |
 | dd1_creation_ids / plans / requests | 등록된 자료의 ID 목록, 저장한 제작 계획 목록, 사용자가 외부 AI에 열어 둔 요청 |
 | dd1_creation_samples (2등급) | 전투·퀘스트 양식의 출발점이 되는 게임 기록. 원문이 들어 있어 2등급이다. `filters`의 `names_only`로 ID만 보고, `ids`로 고른 기록을 받아 `samples` 인자로 넘긴다 |
 | dd1_mod_creation_check / build / combine (2등급) | 시스템·오버홀 제작 미리보기: 계획 검사(`plan_id`로 저장한 계획 지정), 시스템 한 개의 파일(combat·quests는 `samples` 필요), 완성한 조각을 합친 모드 |
@@ -68,7 +56,6 @@ MCP 연결 프로그램은 별도 프로그램(`dd1-mcp`)이다. 게임 데이�
 | dd1_ui_open (2등급) | ui.open — `dd1://` 주소의 화면을 앱에 띄움 |
 | dd1_file_read (2등급) | file.read — 영웅 관련 파일의 확정된 텍스트 미리보기(128KB까지) |
 | dd1_loc_files / dd1_loc_diagnose (2등급) | loc.files / loc.diagnose — 번역 파일 목록·누락 검사 |
->>>>>>> origin/main
 
 2등급 도구는 앱이 확장 기능을 허용할 때만 MCP 도구 목록에 나타난다.
 
