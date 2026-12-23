@@ -25,6 +25,7 @@ from dd_viewer.backend.runtime.skin_plan_session import SkinPlanDraftSession
 from dd_viewer.shared.contracts.workspace_store import StoreIntent, StoreOperation as StoreOp, SavedProjectRow, ExportReceipt
 from dd_viewer.backend.settings.workspace_export import export_project
 from dd_viewer.backend.settings.workspace_save_storage import SessionWorkspaceSaveStorage, SavedProject, now as saved_now, title_of
+from dd_viewer.backend.settings.work_history import note_export
 
 MAX_ROWS = 250
 MAX_DRAFTS = 16
@@ -330,6 +331,8 @@ class WorkspaceCopySession:
                 destination=intent.destination)
             receipt=ExportReceipt(project.workspace_id,out.folder,out.files,out.blocked,out.string_tables,
                 out.loc2_skipped)
+            if out.folder:
+                note_export(self._saves,project.workspace_id)
             return replace(self._view(),outcome="EXPORTED" if out.folder else "EXPORT_BLOCKED",export=receipt)
         if op is StoreOp.DELETE:
             if intent.workspace_id in self._drafts and self._saves.get(intent.workspace_id) is None:

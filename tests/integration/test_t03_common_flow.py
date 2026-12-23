@@ -94,11 +94,11 @@ def test_composed_source_search_favorite_back_recovery_and_read_only(tmp_path):
     try:
         window.show()
         app.processEvents()
-        assert not panel.rows_observed and "미조회" in window.summary.text()
+        assert not panel.rows_observed and window.home_purpose.status.mods.sub.text()==window.ui("alpha.homepage.mods.not_loaded")
         first=register(window,a,SourceType.USER_CUSTOM)
         second=register(window,b,SourceType.LOCAL_MOD)
         window.open_route("home")
-        assert window.ui("label.session_sources_value_verified_refresh_ready_value_selected_value").format(panel_rows_count=2,ready=2,selected=2) in window.summary.text()
+        assert window.home_purpose.status.mods.total.text()=="2개" and [r.parts for r in window.home_purpose.status.mods.chart.rows]==[(1,0),(0,0),(1,0)]
         search(window,"hit")
         assert panel.current_page.total==2
         assert {h.record_ref.source_id for h in panel.hit_items}=={first.source_id,second.source_id}
@@ -170,7 +170,7 @@ def test_composed_source_search_favorite_back_recovery_and_read_only(tmp_path):
         window2.show()
         window2.read_panel.submit(ReadCommand(ReadOperation.LIST))
         wait_for(lambda:not bridge2.busy and window2.read_panel.rows_observed)
-        assert window2.read_panel.rows==() and window2.ui("label.session_sources_value_verified_refresh_ready_value_selected_value").format(panel_rows_count=0,ready=0,selected=0) in window2.summary.text()
+        assert window2.read_panel.rows==() and window2.home_purpose.status.mods.total.text()=="0개"
         assert not window2.favorites.snapshot().data.entries
     finally:
         finish(window2,bridge2)

@@ -33,11 +33,20 @@ class RelocationPreview:
 
 
 class SourceService:
-    def __init__(self, store: RegistrationStore, *, protected_roots=()):
+    def __init__(self, store: RegistrationStore, *, protected_roots=(), managed_root=None):
         self._store = store
+        # The one folder inside the app data folder that may hold sources: mods unpacked from a dropped file.
+        self.managed_root = Path(managed_root) if managed_root is not None else None
         self._protected_roots = tuple(Path(p) for p in protected_roots)
         if any(not p.is_absolute() or '..' in p.parts for p in self._protected_roots):
             raise ValueError("explicit protected roots required")
+
+    def is_protected(self, path):
+        """True for a program or app data folder (or a folder around one); unpacked mods are allowed."""
+        path = Path(path)
+        if self.managed_root is not None and path != self.managed_root and path.is_relative_to(self.managed_root):
+            return False
+        return any(path == p or path.is_relative_to(p) or p.is_relative_to(path) for p in self._protected_roots)
 
     def preview(self, path: Path, source_type: SourceType):
         return inspect_root(path, source_type)
@@ -75,7 +84,7 @@ class SourceService:
             raise ValueError("candidate stale or invalid")
         previous = self._store.list_scopes()
         new = candidate.path
-        if any(new == p or new.is_relative_to(p) or p.is_relative_to(new) for p in self._protected_roots):
+        if self.is_protected(new):
             raise ValueError("source overlaps protected app/workspace/export root")
         for scope in previous:
             old = scope.root

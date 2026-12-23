@@ -103,7 +103,7 @@ class TaskBridge(QObject):
 
     @property
     def cancellable(self):
-        return (self.busy and self._command.operation in (ReadOperation.REFRESH,ReadOperation.SEARCH,ReadOperation.DETAIL,ReadOperation.VIEW_LIST,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX,ReadOperation.HERO_SKINS,ReadOperation.HERO_SKIN_IMAGE,ReadOperation.LOC_FILES,ReadOperation.LOC_DIAGNOSE,ReadOperation.MODULE_READ)
+        return (self.busy and self._command.operation in (ReadOperation.REFRESH,ReadOperation.SEARCH,ReadOperation.DETAIL,ReadOperation.VIEW_LIST,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX,ReadOperation.HERO_SKINS,ReadOperation.HERO_SKIN_IMAGE,ReadOperation.LOC_FILES,ReadOperation.LOC_DIAGNOSE,ReadOperation.MODULE_READ,ReadOperation.ADD_MODS)
             and self._active.state is not TaskState.CANCEL_REQUESTED)
 
     @property

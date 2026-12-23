@@ -29,7 +29,9 @@ from dd_viewer.backend.parser.formats import parse_bytes
 from dd_viewer.backend.services.modding import mod_merge as mm
 from dd_viewer.backend.settings.workspace_export import file_problem
 from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
+from dd_viewer.backend.settings.work_history import note_kind
 from dd_viewer.backend.workspace.serializer import LexicalSerializer, is_string_table
+from dd_viewer.shared.models.home_overview import CREATED, MERGED
 from dd_viewer.shared.models.mod_builder import EXPORT_ROUTE, MAX_MODS, MODES, NUMERIC, ROUTE
 from dd_viewer.shared.models.mod_rules import SHARED_LISTS
 from dd_viewer.shared.models.workspace import WorkspaceFile, validated_files
@@ -661,6 +663,7 @@ class ModBuilderService:
                 files = validated_files([WorkspaceFile(uuid4(), p, raw) for p, raw in made.files.items()])
                 project = SavedProject(uuid4(), 0, now(), files)
                 self.saves.save(project)
+                note_kind(self.saves, project.workspace_id, MERGED if len(mods) > 1 else CREATED)
             except ValueError as error:
                 raise BuildRefused("not_saved", str(error)) from error
             return {"workspace_id": str(project.workspace_id), "files": len(files), "title": made.title,

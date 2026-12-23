@@ -43,6 +43,7 @@ class ReadOperation(str,Enum):
     TRANSLATION_TABLE="TRANSLATION_TABLE"
     MODULE_READ="MODULE_READ"   # screen-module service, chosen by Query.scope (dd_viewer.modules)
     MOD_FOLDER="MOD_FOLDER"     # look at / register every mod directly under one folder
+    ADD_MODS="ADD_MODS"         # register what was dropped on the main page: a mod folder, a folder of mods or a .zip
 
 
 @dataclass(frozen=True,slots=True)
@@ -205,7 +206,9 @@ class ReadCommand:
                 or not isinstance(self.source_types,tuple) or not self.source_types or self.record_ref is not None
                 or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.workspace))):
                 raise ValueError("translation read request required")
-        if self.operation is ReadOperation.MOD_FOLDER:
+        if self.operation is ReadOperation.ADD_MODS and self.confirmed is not True:
+            raise ValueError("explicit registration confirmation required")
+        if self.operation in (ReadOperation.MOD_FOLDER,ReadOperation.ADD_MODS):
             # A folder that holds many mods: confirmed=False looks, confirmed=True registers what was found.
             if (not isinstance(self.path,str) or not self.path.strip() or self.source_types
                 or any(v is not None for v in (self.query,self.source_type,self.token,self.source_id,self.source_revision,self.workspace,self.record_ref))):
