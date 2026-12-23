@@ -1,15 +1,16 @@
-"""Resource Manager > texts: translation and colours of the same book."""
+"""Resource Manager > texts: translation, colours and fonts of the same book."""
 from PySide6.QtWidgets import QVBoxLayout,QWidget
 from dd_viewer.frontend.app.text_colours_view import TextColoursView
+from dd_viewer.frontend.app.text_fonts_view import TextFontsView
 from dd_viewer.frontend.app.text_translation_view import TextTranslationView
 from dd_viewer.frontend.app.translation_panel import ROUTE as TRANSLATION_ROUTE
 from dd_viewer.frontend.components.primitives import SegmentChoice
 
-PARTS=("translation","colours")
+PARTS=("translation","colours","fonts")
 
 
 class TextView(QWidget):
-    def __init__(self,shell,bridge,book,texts,colours,ask):
+    def __init__(self,shell,bridge,book,texts,colours,fonts,ask):
         super().__init__()
         self.setObjectName("resourceText")
         self.shell,self.book=shell,book
@@ -21,27 +22,33 @@ class TextView(QWidget):
         root.addWidget(self.mode)
         self.colours=TextColoursView(shell,book,colours,ask,self.show_text)
         self.translation=TextTranslationView(shell,bridge,book,texts,self.colours)
-        root.addWidget(self.translation,1);root.addWidget(self.colours,1)
+        self.fonts=TextFontsView(shell,book,fonts,ask,self.show_text)
+        self.parts={"translation":self.translation,"colours":self.colours,"fonts":self.fonts}
+        for part in self.parts.values():
+            root.addWidget(part,1)
         self.reload=False
         self.mode.currentIndexChanged.connect(lambda *_:self.show_mode())
-        self.colours.hide()
+        self.colours.hide();self.fonts.hide()
 
     def translate(self):
         for i,part in enumerate(PARTS):
             self.mode.setItemText(i,self.shell.ui("alpha.resource.text."+part))
-        self.translation.translate();self.colours.translate()
+        self.translation.translate();self.colours.translate();self.fonts.translate()
 
     def say(self,text):
-        (self.colours if self.mode.currentData()=="colours" else self.translation).status.setText(text)
+        self.parts[self.mode.currentData()].status.setText(text)
 
     def show_mode(self,reload=False):
         """``reload``: the registered sources changed since the tables were read."""
-        colours=self.mode.currentData()=="colours"
-        self.colours.setVisible(colours)
+        part=self.mode.currentData()
+        self.colours.setVisible(part=="colours");self.fonts.setVisible(part=="fonts")
         if reload:
             self.translation.loaded=False
-        self.translation.show_route("" if colours else TRANSLATION_ROUTE)
-        self.colours.present(reload)        # the translation preview needs the colours too
+        if reload:
+            self.colours.page=self.fonts.page=None
+        self.translation.show_route(TRANSLATION_ROUTE if part=="translation" else "")
+        # One read at a time: the translation preview needs the colours too.
+        (self.fonts if part=="fonts" else self.colours).present(False)
 
     def show_text(self,key):
         self.translation.query.setText(key)

@@ -549,3 +549,64 @@ def test_text_colours(tmp_path,monkeypatch):
         w.close()
         session.close()
         set_app_context(before)
+
+
+def test_fonts(tmp_path,monkeypatch):
+    import time
+    from dd_viewer.frontend.app import text_fonts_view as module,work_book as book_module
+    from dd_viewer.modules import AppContext,app_context,set_app_context
+    from tests.unit.test_game_fonts import DEFINITIONS,fnt,tga
+    game,pc=tmp_path/"game",tmp_path/"pc"
+    pc.mkdir()
+    base_fixture(game);fill_base(game)
+    put(game,"fonts/fonts.darkest",DEFINITIONS)
+    for name,letters in (("title","ab"),("small","ab"),("ko","가나")):
+        put(game,f"fonts/{name}.fnt",fnt(letters,(name+"_0.tga",)));put(game,f"fonts/{name}_0.tga",tga())
+    put(game,"localization/zz.string_table.xml",'<root><language id="koreana"><entry id="k1"><![CDATA[{colour_start|x}가{colour_end} a다 %d]]></entry>'
+        '<entry id="k2">다</entry></language></root>'.encode())
+    (pc/"new.fnt").write_bytes(fnt("다라",("q.tga",),"New"));(pc/"q.tga").write_bytes(tga("L"))
+    root=tmp_path/"app";root.mkdir()
+    before=app_context()
+    set_app_context(AppContext(app_root=root))
+    session=create_read_session(app_root=root)
+    register(session,game)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.translation","tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",SyncBridge(session),favorites=fav,settings_service=settings)
+    try:
+        panel=w.module_panels["resource"]
+        owner,view,work=panel.saved_view,panel.text_view.fonts,panel.work
+        def ready():
+            for _ in range(300):
+                settle()
+                if not owner.busy and owner.task_id is None and not owner.list_pending and panel.task_id is None and panel.queued is None \
+                        and panel.text_view.translation.task_id is None and panel.text_view.translation.queued is None:
+                    settle()
+                    if not owner.busy and owner.task_id is None:return
+                time.sleep(.01)
+            raise AssertionError("font view stayed busy")
+        w.open_address("dd1://tools.resource_manager?area=text");ready()
+        panel.text_view.mode.setCurrentIndex(2);ready()
+        lost={font:{l.letter for l in letters} for font,letters,_ in view.page.missing}
+        assert [(r.font,r.role,r.problem) for r in view.rows()]==[("title","BASE",None),("title","ADDED",None),("small","BASE",None)]
+        assert "다" in lost["title"] and "a" not in lost["title"] and "가" in lost["small"] and "{" not in lost["small"]
+        view.table.setCurrentCell(1,0)
+        assert view.missing.item(0,0).text()=="다" and view.missing.item(0,1).text()=="2"
+        view.sample_text.setText("가a다");view.buttons["sample"].click();ready()
+        assert not view.sample.pixmap().isNull() and "다" in view.status.text() and "가" not in view.status.text()
+        monkeypatch.setattr(module.QFileDialog,"getOpenFileName",lambda *a,**k:(str(pc/"new.fnt"),""))
+        monkeypatch.setattr(book_module.QInputDialog,"getText",lambda *a,**k:("폰트 북",True))
+        asked=[]
+        monkeypatch.setattr(module,"confirm",lambda _p,_t,text:asked.append(text) or True)
+        view.buttons["replace"].click();ready()
+        assert "가" in asked[0] and "확인되지 않았습니다" in asked[0] and work.fonts["fonts/ko.fnt"].face=="New"
+        assert view.table.item(1,5).text()=="바꿈"
+        view.table.setCurrentCell(1,0)
+        view.sample.clear();view.buttons["sample"].click();ready()
+        assert not view.sample.pixmap().isNull()
+        view.buttons["reset"].click();ready()
+        assert not work.fonts and (game/"fonts/ko.fnt").read_bytes()==fnt("가나",("ko_0.tga",))
+    finally:
+        w.close()
+        session.close()
+        set_app_context(before)
