@@ -33,11 +33,15 @@ MCP 클라이언트 설정 예(stdio):
 | dd1.data.list | data.list |
 | dd1.data.get | data.get |
 | dd1.hero.get / build / codex / skins | hero.get / hero.build / hero.codex / hero.skins |
-| dd1.catalog.list / dd1.catalog.get | catalog.list / catalog.get — 장신구·몬스터·던전·마을 건물·기벽·골동품·질병 도감 (목록 항목의 `ref`를 `record_ref`로) |
+| dd1.catalog.list / dd1.catalog.get | catalog.list / catalog.get — 장신구·몬스터·던전·마을 건물·기벽·골동품·질병·효과·버프·스킬·미덕/고뇌·아이템·내레이션·일지·미디어 도감 15종 (목록 항목의 `ref`를 `record_ref`로) |
 | dd1.translation.table | translation.table — 파일별 번역 키와 상태(누락, 원문과 같음, 기호 불일치 등) |
+| dd1.loc.resolve | loc.resolve — 번역 키(최대 200개)로 글 찾기. 상태는 FOUND, SEVERAL(글이 여러 개, 게임이 무엇을 쓰는지는 정하지 않음), FALLBACK(대체 언어에만 있음), MISSING |
 | dd1.hero_template.catalog / check_id | mod.hero_template.catalog / check_id — 새 영웅 모드 구성 요소 목록, 새 영웅 ID 검사 |
 | dd1.hero_template.plan / check (2등급) | mod.hero_template.plan / check — 영웅 모드 파일 계획(쓰지 않음), 기존 모드 폴더 검사. 사용자가 지정한 폴더를 읽으므로 확장 허용 필요 |
-| dd1.<화면 모듈 명령> | 화면 모듈이 자기 서비스의 `COMMANDS`에 "read"로 선언한 읽기 명령이 자동으로 붙는다(현재 31개): monster.list/viewer/build/codex/skin, dungeon.viewer/build/codex/skin, curio.list/viewer/codex/skin, hamlet.list/get, mods.list/check, resource.list/get, analysis.relations.*, analysis_systems.*, analysis_combat.*, analysis_balance.*. 인자는 공통(language, text, filters, sort, page, source_types, source_ids). 원본 바이트·원문 텍스트를 돌려주는 monster.image/settings, dungeon.image/settings, curio.source는 제외 |
+| dd1.<화면 모듈 명령> | 화면 모듈이 자기 서비스의 `COMMANDS`에 "read"로 선언한 읽기 명령이 자동으로 붙는다: monster.list/viewer/build/codex/skin, dungeon.viewer/build/codex/skin, curio.list/viewer/codex/skin, hamlet.list/get, mods.list/check, resource.list/get, analysis.relations.*, analysis_systems.*, analysis_combat.*, analysis_balance.*, analysis_performance.sources, analysis_reports.sources/build, codex.choices. `"tier": 2`를 적은 명령은 확장 허용이 필요하다(analysis_performance.run — 오래 걸리고 그동안 화면 조회가 기다린다). 인자는 공통(language, text, filters, sort, page, source_types, source_ids). 원본 바이트·원문 텍스트를 돌려주는 monster.image/settings, dungeon.image/settings, curio.source, codex.record는 제외 |
+| dd1.mod.builder.saved_copies / inspect_all / plan (2등급) | 모드 합치기 미리보기: 저장본 목록, 모드 내용, 합친 결과 계획과 충돌 |
+| dd1.mod.dlc.inspect / plan (2등급) | DLC 폴더 만들기 미리보기 |
+| dd1.mod.overwrite.plan / status (2등급) | 덮어쓰기 묶음 미리보기, 이미 만든 묶음의 적용 상태 |
 | dd1.ui.open (2등급) | ui.open — `dd1://` 주소의 화면을 앱에 띄움 |
 | dd1.file.read (2등급) | file.read — 영웅 관련 파일의 확정된 텍스트 미리보기(128KB까지) |
 | dd1.loc.files / dd1.loc.diagnose (2등급) | loc.files / loc.diagnose — 번역 파일 목록·누락 검사 |
@@ -48,10 +52,16 @@ MCP 클라이언트 설정 예(stdio):
 
 ## 프로토콜
 - 앱 API: JSON-RPC 2.0, UTF-8 JSON 한 줄 = 메시지 하나, Qt QLocalServer(Windows 명명 파이프, macOS·Linux Unix 소켓).
-- MCP: 2025-11-25(initialize 방식). 2026-07-28 무상태 방식(server/discover)은 아직 지원하지 않으며, 그 판의 클라이언트는 stdio에서 이전 판으로 되돌아가 연결한다.
+- MCP: 두 방식을 한 프로그램에서 함께 지원한다.
+  - 2026-07-28 무상태 방식: 요청마다 `_meta`에 `io.modelcontextprotocol/protocolVersion`과 `clientCapabilities`가 있어야 한다. `server/discover`, `tools/list`, `tools/call`을 지원하고, 모르는 버전은 오류 -32022와 지원 버전 목록으로 답한다.
+  - 2025-11-25와 그 이전: `initialize` 방식.
+- 폴더를 읽는 2등급 명령은 화면을 멈추지 않도록 별도 스레드에서 한 번에 하나씩 실행한다(대기 최대 8개, 넘으면 다시 시도하라는 CONFLICT).
 
 ## Workspace 사본 (가정, 2026-12-21)
 API는 Workspace 사본의 목록·계획 미리보기·확정을 하지 않는다. 사본 세션은 앱 화면과 상태(후보 목록, 대기 중인 계획, 스킨 계획)를 함께 쓰므로, API 호출이 사용자가 화면에서 하던 작업을 지울 수 있기 때문이다. 외부 프로그램은 `ui.open`으로 `dd1://data.workspace` 화면을 열고, 사용자가 앱에서 고르고 확정한다. 세션 분리가 생기면 "API는 계획 미리보기까지, 확정은 화면 승인"으로 넓힌다.
 
 ## 영웅 제작 틀 쓰기 (가정, 2026-12-22)
 `mod.hero_template.write`(파일 묶음 생성)는 API·MCP에 열지 않는다. 쓰기는 앱 화면 승인 규칙을 따른다. 외부 프로그램은 `ui.open`으로 영웅 제작 화면을 열어 입력 칸을 채우고, 사용자가 앱에서 확인 후 만든다. 화면 주소는 `hero_template.ADDRESS`를 따른다(PR 11 이후 `dd1://hero.settings?new=hero&id=..&base=..`, 그 전에는 `dd1://tools.mod_builder?kind=hero&id=..&base=..`). API 코드는 주소를 직접 쓰지 않으므로 화면 이동만 바뀐다.
+
+## 모드 도구 쓰기 (가정, 2026-12-23)
+모드 합치기·DLC·덮어쓰기 묶음은 미리보기(plan)까지만 API에 연다. 저장·쓰기(`mod.builder.save`, `mod.dlc.write`, `mod.overwrite.write`)는 앱 화면에서 사용자가 실행한다. 긴 목록은 기본 200줄로 줄이고(`max_rows`로 1~5000), 줄인 목록의 원래 길이는 `cut`에 적는다. 몬스터·던전·골동품·마을·도감의 모드 만들기 계획은 원문 텍스트가 있어야 해서 열지 않으며, `ui.open`으로 해당 설정 화면을 연다.

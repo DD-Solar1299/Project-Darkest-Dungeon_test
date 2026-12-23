@@ -29,6 +29,8 @@ class Method:
     # Synchronous, read-only service call that needs no read session (JSON-able return value).
     local: Callable[[Mapping[str, Any]], Any] | None = None
     summary: str | None = None
+    # A local call that reads whole folders: runs outside the UI thread.
+    slow: bool = False
 
 
 def _text(p: Mapping[str, Any], key: str, default: str | None = None, *, limit: int = 256) -> str:
@@ -182,6 +184,19 @@ def _translation(p, cursor):
     return ReadCommand(ReadOperation.TRANSLATION_TABLE, query=query, source_types=_types(p))
 
 
+def _loc_resolve(p, cursor):
+    from uuid import UUID
+    keys, ids = p.get("keys"), p.get("source_ids")
+    if not isinstance(keys, list) or not keys or any(not isinstance(k, str) for k in keys):
+        raise InvalidParams("keys must be a list of localization keys")
+    if ids is not None and not isinstance(ids, list):
+        raise InvalidParams("source_ids must be a list")
+    query = Query("translation", _text(p, "language", limit=64),
+                  filters={"keys": tuple(keys), "fallback_language": p.get("fallback_language")},
+                  source_filter=None if ids is None else tuple(UUID(i) for i in ids))
+    return ReadCommand(ReadOperation.TRANSLATION_TABLE, query=query, source_types=_types(p))
+
+
 def _limit(p) -> int:
     limit = p.get("limit", 200)
     if type(limit) is not int or not 1 <= limit <= MAX_PAGE:
@@ -203,8 +218,66 @@ def _hero_template(name: str, allowed: tuple[str, ...]):
     return call
 
 
+def _mod_builder():
+    from dd_viewer.backend.services.modding.mod_builder import ModBuilderService
+    from dd_viewer.modules import app_context
+    return ModBuilderService(app_context().workspace_saves())
+
+
+def _dlc():
+    from dd_viewer.modules._dlc_setup import create_service
+    return create_service()
+
+
+def _overwrite():
+    from dd_viewer.modules._overwrite_setup import create_service
+    return create_service()
+
+
+def _cut(value: Any, rows: int) -> Any:
+    """Shorten long lists of a plan; ``cut`` says how many rows each one really has."""
+    if not isinstance(value, Mapping):
+        return value
+    out, cut = {}, {}
+    for key, item in value.items():
+        if isinstance(item, (list, tuple)) and len(item) > rows:
+            cut[key], item = len(item), item[:rows]
+        out[key] = item
+    if cut:
+        out["cut"] = cut
+    return out
+
+
+def _folder_command(name: str, module: str, factory: Callable[[], Any], allowed: tuple[str, ...]):
+    """A read command of a folder-based mod tool (its COMMANDS table). Writing stays in the app."""
+    def call(p):
+        unknown = set(p) - set(allowed) - {"max_rows"}
+        if unknown:
+            raise InvalidParams(f"unexpected arguments: {sorted(unknown)}")
+        rows = p.get("max_rows", 200)
+        if type(rows) is not int or not 1 <= rows <= 5000:
+            raise InvalidParams("max_rows must be 1..5000")
+        from importlib import import_module
+        spec = import_module("dd_viewer.backend.services.modding." + module).COMMANDS[name]
+        if spec["access"] != "read":
+            raise InvalidParams("not a read command")
+        try:
+            data = spec["handler"](factory(), **{k: v for k, v in p.items() if k != "max_rows"})
+        except ValueError as exc:
+            reason = getattr(exc, "reason", None)  # the tool's own refusal, e.g. "empty_mod"
+            if not isinstance(reason, str):
+                raise
+            return {"refused": reason, "detail": getattr(exc, "detail", "")}
+        data = _cut(data, rows)
+        if isinstance(data, dict) and isinstance(data.get("plan"), Mapping):
+            data["plan"] = _cut(data["plan"], rows)
+        return data
+    return call
+
+
 # Screen-module reads that return raw file bytes or raw source text for mod editing stay in the app.
-MODULE_EXCLUDED = frozenset({"monster.image", "monster.settings", "dungeon.image", "dungeon.settings", "curio.source"})
+MODULE_EXCLUDED = frozenset({"monster.image", "monster.settings", "dungeon.image", "dungeon.settings", "curio.source",
+                             "codex.record"})
 
 
 def _module_read(scope: str):
@@ -236,7 +309,7 @@ def module_methods() -> tuple[Method, ...]:
         for scope, spec in commands.items():
             if (spec.get("access") == "read" and scope not in MODULE_EXCLUDED
                     and (scope == module.read_scope or scope.startswith(module.read_scope + "."))):
-                found.append(Method(scope, 1, _module_read(scope), summary=spec.get("summary")))
+                found.append(Method(scope, spec.get("tier", 1), _module_read(scope), summary=spec.get("summary")))
     return tuple(sorted(found, key=lambda m: m.name))
 
 
@@ -255,6 +328,7 @@ METHODS: dict[str, Method] = {m.name: m for m in (
     Method("catalog.list", 1, _catalog_list),
     Method("catalog.get", 1, _catalog_get),
     Method("translation.table", 1, _translation),
+    Method("loc.resolve", 1, _loc_resolve),
     Method("mod.hero_template.catalog", 1, local=_hero_template("catalog", ())),
     Method("mod.hero_template.check_id", 1, local=_hero_template("check_id", ("hero_id",))),
     # Tier 2: only when the user allows extended access in the app settings.
@@ -264,8 +338,20 @@ METHODS: dict[str, Method] = {m.name: m for m in (
     Method("loc.diagnose", 2, _loc_diagnose),
     # Read files from folders the caller names (game folder, mod folder): extended access only.
     Method("mod.hero_template.plan", 2, local=_hero_template(
-        "plan", ("hero_id", "game", "base", "components", "mod_title", "display_name"))),
-    Method("mod.hero_template.check", 2, local=_hero_template("check", ("hero_id", "folder", "game"))),
+        "plan", ("hero_id", "game", "base", "components", "mod_title", "display_name")), slow=True),
+    Method("mod.hero_template.check", 2, local=_hero_template("check", ("hero_id", "folder", "game")), slow=True),
+    *(Method(name, 2, local=_folder_command(name, module, factory, allowed), slow=True)
+      for name, module, factory, allowed in (
+        ("mod.builder.saved_copies", "mod_builder", _mod_builder, ()),
+        ("mod.builder.inspect_all", "mod_builder", _mod_builder, ("sources",)),
+        ("mod.builder.plan", "mod_builder", _mod_builder,
+         ("mods", "game", "mode", "title", "keep_base", "numeric", "choices", "excluded")),
+        ("mod.dlc.inspect", "dlc_package", _dlc, ("source",)),
+        ("mod.dlc.plan", "dlc_package", _dlc,
+         ("source", "features", "name", "number", "title", "title_en", "details", "details_en", "game")),
+        ("mod.overwrite.plan", "overwrite_package", _overwrite, ("source", "game", "kind", "title", "mods")),
+        ("mod.overwrite.status", "overwrite_package", _overwrite, ("folder", "game")),
+    )),
 )}
 for _method in module_methods():
     METHODS.setdefault(_method.name, _method)

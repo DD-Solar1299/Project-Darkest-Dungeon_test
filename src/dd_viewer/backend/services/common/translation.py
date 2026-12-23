@@ -5,7 +5,7 @@ Reads committed localization entries only (no filesystem, no UI, no edits). For 
 source the reference-language and target-language texts of every key in one file are paired by
 order of appearance; several occurrences of one key are normal for dialogue and are only marked MULTI.
 Checks reuse the existing protected-token signature (%s, %d, %+d, %%, line breaks, colour tags).
-Command ``translation.table`` (read).
+Commands ``translation.table`` and ``loc.resolve`` (read).
 """
 import re
 from collections import defaultdict
@@ -15,10 +15,11 @@ from dd_viewer.shared.errors import ErrorCode, ErrorCategory, Severity, ErrorInf
 from dd_viewer.shared.models.address import Address
 from dd_viewer.shared.models.catalog import CATEGORIES, record_address
 from dd_viewer.shared.models.snapshot import Verification
-from dd_viewer.shared.models.translation import (STATUSES, MAX_ROWS, MAX_TEXT, TranslationLink, TranslationRow,
-    TranslationPage)
+from dd_viewer.shared.models.translation import (STATUSES, MAX_KEYS, MAX_ROWS, MAX_TEXT, ResolvedKey, ResolvedKeys,
+    ResolvedText, TranslationLink, TranslationRow, TranslationPage)
 
-COMMANDS = {"translation.table": {"access": "read", "summary": "Side-by-side localization table with checks"}}
+COMMANDS = {"translation.table": {"access": "read", "summary": "Side-by-side localization table with checks"},
+            "loc.resolve": {"access": "read", "summary": "Texts of exact localization keys"}}
 _LETTER = re.compile(r"[^\W\d_]", re.UNICODE)
 
 
@@ -81,8 +82,48 @@ class TranslationService:
         known["hero"].update(r.data_id for r in self._store.list_refs(data_type="hero_class"))
         return known
 
+    def resolve(self, query, *, sources, cancelled=lambda: False):
+        """Exact keys -> texts per source. filters: ``keys`` and optional ``fallback_language``."""
+        language = (query.language or "").casefold()
+        fallback = query.filters.get("fallback_language")
+        keys = query.filters["keys"]
+        if not language or len(language) > 64 or not (fallback is None or isinstance(fallback, str) and 0 < len(fallback) <= 64):
+            return failure(ErrorCode.INVALID_INPUT, "alpha.translation.language_required")
+        if (not isinstance(keys, (list, tuple)) or not 0 < len(keys) <= MAX_KEYS
+                or any(not isinstance(k, str) or not k or len(k) > 256 for k in keys)):
+            return failure(ErrorCode.INVALID_INPUT, "api.bad_keys")
+        fallback = fallback.casefold() if fallback else None
+        keys, revision = tuple(dict.fromkeys(keys)), self._store.revision
+
+        def look(lang, wanted):
+            found = defaultdict(list)
+            for source_id, label in sources:
+                if cancelled():
+                    return None
+                for key, texts in self._store.localization_texts(source_id, lang, wanted).items():
+                    found[key].append(ResolvedText(source_id, label, lang, texts))
+            return found
+
+        exact = look(language, keys)
+        left = tuple(k for k in keys if exact is not None and k not in exact)
+        spare = look(fallback, left) if left and fallback and fallback != language else {}
+        if exact is None or spare is None:
+            return Result(ResultStatus.CANCELLED)
+        rows = []
+        for key in keys:
+            if key in exact:
+                several = len({t for r in exact[key] for t in r.texts}) > 1
+                rows.append(ResolvedKey(key, "SEVERAL" if several else "FOUND", tuple(exact[key])))
+            else:
+                rows.append(ResolvedKey(key, "FALLBACK" if key in spare else "MISSING", tuple(spare.get(key, ()))))
+        if self._store.revision != revision:
+            return failure(ErrorCode.STALE_REVISION, "alpha.translation.revision_changed")
+        return Result(ResultStatus.OK, ResolvedKeys(language, fallback, tuple(rows), revision), verification=Verification.UNVERIFIED)
+
     def table(self, query, *, sources, cancelled=lambda: False):
         """``sources``: ((source_id, label), ...) already scoped by the caller."""
+        if "keys" in query.filters:
+            return self.resolve(query, sources=sources, cancelled=cancelled)
         target = (query.language or "").casefold()
         reference = str(query.filters.get("source_language") or "english").casefold()
         if not target or len(target) > 64 or len(reference) > 64:

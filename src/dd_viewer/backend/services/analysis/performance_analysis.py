@@ -29,6 +29,12 @@ from dd_viewer.shared.models.parsed import ParseStatus
 from dd_viewer.shared.models.refresh_plan import RefreshNeed
 from dd_viewer.shared.models.snapshot import Verification
 
+COMMANDS = {
+    SCOPE_SOURCES: {"access": "read", "summary": "Sources a performance run can measure"},
+    # Tier 2: a run repeats the real scan and index work and keeps the app's read worker busy meanwhile.
+    SCOPE_RUN: {"access": "read", "tier": 2, "summary": 'Measure this program on chosen sources (slow; screens wait meanwhile). '
+                'filters: {"sources": [source ids], "parts": ["index", "search", "cache"], "repeats": 1}'},
+}
 PREFIX = "alpha.analysis_performance."
 SEARCHES = 10                   # ids looked up per repeat, spread evenly over the loaded records
 

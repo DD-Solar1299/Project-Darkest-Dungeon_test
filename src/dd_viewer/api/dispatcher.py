@@ -49,10 +49,14 @@ def problem(code: ErrorCode, category: ErrorCategory, key: str, *, retryable: bo
 
 class ApiDispatcher:
     def __init__(self, executor: Executor, *, app_version: str = "unknown",
-                 ui_open: Callable[[str], Any] | None = None):
+                 ui_open: Callable[[str], Any] | None = None,
+                 background: Callable[[Callable[[], Any], Callable[[Any], None]], bool] | None = None):
+        """``background(work, done)`` runs ``work`` off the UI thread and later calls ``done`` with its
+        value on the UI thread; False = too many waiting. Without it slow calls run in place."""
         self.executor = executor
         self.app_version = app_version
         self.ui_open = ui_open
+        self.background = background
 
     def methods(self, conn: Connection) -> list[str]:
         return sorted(name for name, m in METHODS.items() if m.tier in conn.tiers)
@@ -90,7 +94,10 @@ class ApiDispatcher:
             reply(self._result(rid, problem(ErrorCode.ACCESS_DENIED, ErrorCategory.AUTH, "api.tier_denied"), conn))
             return
         if method.local is not None:
-            reply(self._service(rid, method.local, params, conn))
+            if not method.slow or self.background is None:
+                reply(self._service(rid, method.local, params, conn))
+            elif not self.background(lambda: self._service(rid, method.local, params, conn), reply):
+                reply(self._result(rid, problem(ErrorCode.CONFLICT, ErrorCategory.TASK, "api.app_busy", retryable=True), conn))
             return
         if method.build is None:
             reply(self._result(rid, self._local(method.name, params, conn), conn))
@@ -127,12 +134,14 @@ class ApiDispatcher:
     def _service(self, rid: Any, call: Callable[[Mapping[str, Any]], Any], params: Mapping[str, Any], conn: Connection) -> dict:
         try:
             data = call(params)
-        except (InvalidParams, TypeError, KeyError) as exc:
+        except (InvalidParams, TypeError, KeyError, AttributeError) as exc:
             return self._error(rid, INVALID_PARAMS, f"Invalid params: {exc}")
         except ValueError:
             return self._result(rid, problem(ErrorCode.INVALID_INPUT, ErrorCategory.VALIDATION, "api.invalid_input"), conn)
         except OSError:
             return self._result(rid, problem(ErrorCode.IO_ERROR, ErrorCategory.IO, "api.io_error"), conn)
+        except Exception:
+            return self._result(rid, problem(ErrorCode.INTERNAL_ERROR, ErrorCategory.INTERNAL, "api.call_failed"), conn)
         return self._result(rid, Result(ResultStatus.OK, data), conn)
 
     def _open(self, params: Mapping[str, Any]) -> Result:

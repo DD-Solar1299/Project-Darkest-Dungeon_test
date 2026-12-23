@@ -54,9 +54,11 @@ def test_method_table_tiers_and_hides_internal_names():
     tier1 = {"session.hello", "system.capabilities", "system.status", "source.list", "data.search",
              "data.list", "data.get", "hero.get", "hero.build", "hero.codex", "hero.skins",
              "catalog.list", "catalog.get", "translation.table",
-             "mod.hero_template.catalog", "mod.hero_template.check_id"}
-    tier2 = {"ui.open", "file.read", "loc.files", "loc.diagnose", "mod.hero_template.plan", "mod.hero_template.check"}
-    assert not any("write" in name for name in METHODS)
+             "mod.hero_template.catalog", "mod.hero_template.check_id", "loc.resolve"}
+    tier2 = {"ui.open", "file.read", "loc.files", "loc.diagnose", "mod.hero_template.plan", "mod.hero_template.check",
+             "mod.builder.saved_copies", "mod.builder.inspect_all", "mod.builder.plan", "mod.dlc.inspect", "mod.dlc.plan",
+             "mod.overwrite.plan", "mod.overwrite.status"}
+    assert not any(name.rsplit(".", 1)[-1] in ("write", "save", "apply") for name in METHODS)
     core = {n: m for n, m in METHODS.items() if m.summary is None}  # screen-module reads are tested separately
     assert {n for n, m in core.items() if m.tier == 1} == tier1
     assert {n for n, m in core.items() if m.tier == 2} == tier2 and set(core) == tier1 | tier2
@@ -343,3 +345,130 @@ def test_screen_module_reads_are_exposed_except_raw_bytes(tmp_path):
         assert call(api, conn, "mods.check", {"source_ids": "x"})["error"]["code"] == -32602
     finally:
         session.close()
+
+
+def test_loc_resolve_finds_exact_keys_and_marks_fallback(tmp_path):
+    for name, text in (("a", "Sun"), ("b", "Moon")):
+        folder = tmp_path / name / "localization"
+        folder.mkdir(parents=True)
+        (folder / "a.string_table.xml").write_text(
+            f'<?xml version="1.0" encoding="UTF-8"?><root><language id="english"><entry id="k1">{text}</entry>'
+            '<entry id="k2">Only English</entry></language><language id="koreana"><entry id="k3">달</entry></language></root>', encoding="utf-8")
+    session = create_read_session()
+    try:
+        register(session, tmp_path / "a", SourceType.USER_CUSTOM)
+        register(session, tmp_path / "b", SourceType.LOCAL_MOD)
+        api, conn = ApiDispatcher(SessionExecutor(session)), Connection()
+        call(api, conn, "session.hello", {"client": "t"})
+        reply = call(api, conn, "loc.resolve", {"keys": ["k1", "k3"], "language": "english", "fallback_language": "koreana"})["result"]
+        assert reply["status"] == "OK", reply
+        assert [(k["key"], k["status"]) for k in reply["data"]["keys"]] == [("k1", "SEVERAL"), ("k3", "FALLBACK")]
+        assert {t for r in reply["data"]["keys"][0]["found"] for t in r["texts"]} == {"Sun", "Moon"}
+        reply = call(api, conn, "loc.resolve", {"keys": ["k1", "k2", "nope"], "language": "english", "source_types": ["local_mod"]})["result"]
+        assert [k["status"] for k in reply["data"]["keys"]] == ["FOUND", "FOUND", "MISSING"]
+        assert str(tmp_path) not in json.dumps(reply)
+        for bad in ({"keys": []}, {"keys": "k1"}, {"keys": [1]}):
+            assert call(api, conn, "loc.resolve", {**bad, "language": "english"})["error"]["code"] == -32602
+        assert call(api, conn, "loc.resolve", {"keys": [str(i) for i in range(201)], "language": "english"})["result"]["status"] == "ERROR"
+    finally:
+        session.close()
+
+
+def test_report_performance_and_codex_reads(tmp_path):
+    fixture(tmp_path / "a")
+    session = create_read_session()
+    try:
+        register(session, tmp_path / "a", SourceType.USER_CUSTOM)
+        api = ApiDispatcher(SessionExecutor(session))
+        basic, extended = Connection(), Connection(tiers=frozenset({1, 2}))
+        for conn in (basic, extended):
+            call(api, conn, "session.hello", {"client": "t"})
+        sources = call(api, basic, "analysis_reports.sources")["result"]
+        assert sources["status"] == "OK" and len(sources["data"]["sources"]) == 1
+        report = call(api, basic, "analysis_reports.build", {"filters": {"kind": "status"}})["result"]
+        assert report["status"] in ("OK", "PARTIAL") and report["data"]["sections"], report
+        timing = call(api, basic, "analysis_performance.sources")["result"]
+        assert timing["status"] == "OK"
+        run = {"filters": {"sources": [str(r["ref"]["source_id"]) for r in call(api, basic, "source.list")["result"]["data"]["rows"]], "parts": ["search"]}}
+        assert call(api, basic, "analysis_performance.run", run)["result"]["errors"][0]["code"] == "ACCESS_DENIED"
+        measured = call(api, extended, "analysis_performance.run", run)["result"]
+        assert measured["status"] in ("OK", "PARTIAL"), measured
+        choices = call(api, basic, "codex.choices", {"filters": {"type": "narration"}})["result"]
+        assert not any(e["code"] == "INTERNAL_ERROR" for e in choices["errors"]), choices
+        assert str(tmp_path) not in json.dumps([sources, report, timing, measured, choices])
+        assert call(api, extended, "codex.record")["error"]["code"] == -32601
+        skills = call(api, basic, "catalog.list", {"category": "effect", "language": "english"})["result"]
+        assert skills["status"] in ("OK", "PARTIAL") and len(skills["data"]["items"]) == 1
+    finally:
+        session.close()
+
+
+def test_mod_tool_previews_read_folders_and_write_nothing(tmp_path):
+    mod, other, game = tmp_path / "mod", tmp_path / "other", tmp_path / "game"
+    fixture(mod)
+    fixture(other)
+    (mod / "effects/b.effects.darkest").write_bytes(b'effect: .name "more"')
+    (mod / "project.xml").write_text("<project><Title>My Mod</Title></project>", encoding="utf-8")
+    for folder in ("heroes", "effects", "shared"):
+        (game / folder).mkdir(parents=True)
+    (game / "effects/a.effects.darkest").write_bytes(b"old")
+    for exe in ("_windows/win64", "_windows"):
+        (game / exe).mkdir(parents=True, exist_ok=True)
+        (game / exe / "Darkest.exe").write_bytes(b"MZ")
+    before = {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+    api = ApiDispatcher(SessionExecutor(None))
+    basic, extended = Connection(), Connection(tiers=frozenset({1, 2}))
+    for conn in (basic, extended):
+        call(api, conn, "session.hello", {"client": "t"})
+    source = {"kind": "folder", "path": str(mod)}
+
+    def data(name, params):
+        reply = call(api, extended, name, params)["result"]
+        assert reply["status"] == "OK", reply
+        return reply["data"]
+
+    assert call(api, basic, "mod.dlc.plan", {"source": source, "name": "x"})["result"]["errors"][0]["code"] == "ACCESS_DENIED"
+    assert data("mod.builder.saved_copies", {}) == []
+    rows = data("mod.builder.inspect_all", {"sources": [source, {"kind": "folder", "path": str(tmp_path / "none")}]})
+    assert rows[0]["info"]["files"] == 2 and rows[1]["refused"]
+    merged = data("mod.builder.plan", {"mods": [source, {"kind": "folder", "path": str(other)}], "mode": "whole", "max_rows": 1})
+    assert merged["refused"] is None and len(merged["plan"]["files"]) == 1
+    assert data("mod.builder.plan", {"mods": [{"kind": "saved", "id": "no"}]})["refused"] == "saved_missing"
+    assert data("mod.dlc.inspect", {"source": source})["refused"] is None
+    dlc = data("mod.dlc.plan", {"source": source, "name": "my_mod", "max_rows": 1})
+    assert dlc["plan"]["folder"].startswith("dlc/") and dlc["plan"]["cut"]["files"] > 1
+    over = data("mod.overwrite.plan", {"source": source, "game": str(game)})
+    assert over["refused"] is None and over["plan"]["changed"] == 1, over
+    assert data("mod.overwrite.status", {"folder": str(mod), "game": str(game)})["refused"] == "not_a_result"
+    for params in ({"source": "x", "name": "a"}, {"source": source}, {"source": source, "name": "a", "destination": "/"},
+                   {"source": source, "name": "a", "max_rows": 0}):
+        assert call(api, extended, "mod.dlc.plan", params)["error"]["code"] == -32602, params
+    for name in ("mod.builder.save", "mod.dlc.write", "mod.overwrite.write"):
+        assert call(api, extended, name)["error"]["code"] == -32601
+    assert {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+
+
+def test_slow_calls_leave_the_ui_thread_and_are_bounded(monkeypatch):
+    import threading
+    from dd_viewer.api import dispatcher as module
+    from dd_viewer.api.bridge import BackgroundCalls
+    from dd_viewer.api.methods import Method
+    app = QApplication.instance() or QApplication([])
+    release, threads = threading.Event(), []
+
+    def work(params):
+        threads.append(threading.current_thread())
+        release.wait(5)
+        return params["n"]
+
+    monkeypatch.setitem(module.METHODS, "test.slow", Method("test.slow", 1, local=work, slow=True))
+    background = BackgroundCalls()
+    api, conn, out = ApiDispatcher(SessionExecutor(None), background=background), Connection(), []
+    call(api, conn, "session.hello", {"client": "t"})
+    for n in range(background.MAX_WAITING + 1):
+        api.handle({"jsonrpc": "2.0", "id": n, "method": "test.slow", "params": {"n": n}}, conn, out.append)
+    assert len(out) == 1 and out[0]["result"]["errors"][0]["code"] == "CONFLICT"
+    release.set()
+    wait_for(lambda: len(out) == background.MAX_WAITING + 1)
+    assert [o["result"]["data"] for o in out[1:]] == list(range(background.MAX_WAITING))
+    assert threading.current_thread() not in threads

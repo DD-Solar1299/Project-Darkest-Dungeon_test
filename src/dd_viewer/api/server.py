@@ -71,7 +71,8 @@ class ApiServer(QObject):
             buf = bytearray()
 
             def reply(message: dict, sock=sock) -> None:
-                if sock.state() == QLocalSocket.LocalSocketState.ConnectedState:
+                # A slow answer may arrive after the client left and Qt deleted the socket.
+                if sock in self.sockets and sock.state() == QLocalSocket.LocalSocketState.ConnectedState:
                     sock.write(json.dumps(message, ensure_ascii=False).encode("utf-8") + b"\n")
 
             def ready(sock=sock, conn=conn, buf=buf, reply=reply) -> None:
