@@ -18,6 +18,7 @@ FIELDS = {"piece": ("type", "name", "data_id", "note"), "update": ("target", "na
           "line": ("target", "speaker", "language", "situation", "text"), "remark": ("target", "text"),
           "link": ("from", "to", "relation", "condition"), "system": ("recipe", "values", "rows")}
 # What an answer to each kind of request may hold.
+MAX_CHOICES = 200                            # records of the registered data named in one request
 ALLOWED = {"ideas": ("piece", "link"), "fill": ("update",), "lines": ("line",), "review": ("remark",), "system": ("system",)}
 _TOKENS = re.compile(r"\{colour_start\|[^{}|]+\}|\{colour_end\}")
 
@@ -87,7 +88,7 @@ def text(request, plan, words, samples=None):
         recipe = RECIPE_BY_ID[request["recipe"]]
         for title, forms in (("values", recipe.fields), ("rows", recipe.columns)):
             for f in forms:
-                choices = f.choices if f.kind == "choice" else tuple((samples or {}).get(f.choices[0], ()))[:60] if f.kind == "sample" else ()
+                choices = f.choices if f.kind == "choice" else tuple((samples or {}).get(f.choices[0], ()))[:MAX_CHOICES] if f.kind == "sample" else ()
                 out.append(f"{title}.{f.key}: {words('c.' + f.key)} · {words('ai.type.' + f.kind)}" + (f" ({', '.join(choices)})" if choices else ""))
         out.append(words("ai.row_count").format(low=recipe.min_rows, high=recipe.max_rows))
     return "\n".join(out) + "\n"
