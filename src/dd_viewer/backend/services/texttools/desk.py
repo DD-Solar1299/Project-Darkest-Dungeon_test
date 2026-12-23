@@ -1,4 +1,5 @@
 """What the text screens use: explanations, made XML, tone guide, AI exchange and rows of the open book."""
+from pathlib import Path
 from uuid import UUID
 
 from dd_viewer.backend.localization.key_info import AFFLICTIONS, STYLES, VIRTUES, describe, explain, heroes_in
@@ -37,6 +38,32 @@ class TextDesk:
             return self.books.check_add(copy_id, token, made.files, title)
         return self.lines.check_lines(copy_id, token, made.language, {r.key: r.texts for r in made.lines}, title=title)
 
+    def check_lines(self, copy_id, token, language, asks, chosen, title=""):
+        return self.lines.check_lines(copy_id, token, language, exchange.lines_of(asks, chosen), title=title)
+
+    def apply(self, change):
+        return self.lines.apply(change)
+
+    # -- tone guide -----------------------------------------------------
+    def default_guide(self, language):
+        return guide.default(language)
+
+    def rule_name(self, part, name, ui_language):
+        return exchange.rule_name(self.words(ui_language), part, name)
+
+    def language(self, language, ui_language):
+        return exchange.say_language(self.words(ui_language), language)
+
+    @staticmethod
+    def read_guide_file(path):
+        """Text of a .md or .txt file, or None."""
+        try:
+            path = Path(path)
+            text = path.read_text(encoding="utf-8-sig") if path.stat().st_size <= guide.MAX_COMMON * 4 else ""
+        except (OSError, UnicodeError):
+            return None
+        return text.strip() if 0 < len(text.strip()) <= guide.MAX_COMMON else None
+
     # -- AI -------------------------------------------------------------
     @staticmethod
     def asks(rows):
@@ -44,7 +71,6 @@ class TextDesk:
         return tuple(exchange.Ask(row.key, row.occurrence, row.source_text, now, tuple(row.siblings)) for row, now in rows if row.source_text.strip())
 
     batches = staticmethod(exchange.batches)
-    lines_of = staticmethod(exchange.lines_of)
 
     def request(self, asks, reference, target, ui_language):
         return exchange.request_text(asks, self.guides.get(target), tuple(self.terms(target)), self.words(ui_language), reference=reference, target=target)
@@ -57,7 +83,7 @@ class TextDesk:
     def book_page(texts, reference, target, status="ALL", text="", offset=0, limit=200, label=""):
         """``texts``: {(language, id): texts} of the book."""
         needle, counts, rows = text.strip().casefold(), dict.fromkeys(STATUSES, 0), []
-        keys = [k for k in dict.fromkeys(key for language, key in texts if language in (reference, target))]
+        keys = sorted({key for language, key in texts if language in (reference, target)}, key=lambda k: (k.casefold(), k))   # storing must not move rows
         for key in keys:
             a, b = texts.get((reference, key), ()), texts.get((target, key), ())
             for i in range(max(len(a), len(b))):
