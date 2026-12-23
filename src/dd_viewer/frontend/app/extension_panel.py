@@ -14,8 +14,10 @@ from PySide6.QtWidgets import (QComboBox, QFileDialog, QFrame, QGridLayout, QHBo
 
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.dialogs import confirm
+from dd_viewer.frontend.app.look_maker import LookMaker
 from dd_viewer.frontend.components.primitives import (ActionButton, ChoiceField, IntentToolButton, SelectField, titled_card,
                                                       TextField, label as plain_label)
+from dd_viewer.frontend.components.theme import look_problem
 from dd_viewer.modules import load
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.extensions import (EXTERNAL, GUIDE, INTERNAL, KINDS, KNOWN_GROUPS, LINK, MAX_ITEMS,
@@ -215,7 +217,10 @@ class ExtensionSettings(QWidget):
         self.test.clicked.connect(self.try_open)
         self.restore_button = ActionButton()
         self.restore_button.clicked.connect(self.restore)
-        for widget in (self.up, self.down, self.remove_button, self.test, self.restore_button):
+        self.make_look = ActionButton()
+        self.make_look.setObjectName("makeLook")
+        self.make_look.clicked.connect(self.open_look_maker)
+        for widget in (self.up, self.down, self.remove_button, self.test, self.restore_button, self.make_look):
             order.addWidget(widget)
         root.addLayout(order)
         form = QGridLayout()
@@ -263,6 +268,8 @@ class ExtensionSettings(QWidget):
         result = self.service.save(self.draft)
         ok = result.status is ResultStatus.OK
         self.status.setText("" if ok else self.shell.ui(result.errors[0].message_key))
+        if ok:
+            self.shell.refresh_look()
         self.changed()
         return ok
 
@@ -281,7 +288,7 @@ class ExtensionSettings(QWidget):
         self.list.setAccessibleName(ui(P + "list"))
         for widget, key in ((self.enable, "enable"), (self.shown, "shown"), (self.browse, "browse"), (self.up, "up"),
                             (self.down, "down"), (self.remove_button, "remove"), (self.test, "test"),
-                            (self.restore_button, "restore"), (self.add_button, "add"), (self.update_button, "update")):
+                            (self.restore_button, "restore"), (self.make_look, "make_look"), (self.add_button, "add"), (self.update_button, "update")):
             widget.setText(ui(P + key))
             widget.setAccessibleName(ui(P + key))
         self.name_label.setText(ui(P + "name"))
@@ -312,6 +319,9 @@ class ExtensionSettings(QWidget):
         self.browse.setVisible(kind != LINK)
         self.test.setVisible(kind in (LINK, GUIDE))
         self.restore_button.setVisible(kind == LINK)
+        self.make_look.setVisible(kind == INTERNAL)
+        looks = dict(self.service.looks(self.draft)) if kind == INTERNAL else {}
+        used = next((key for key, look in looks.items() if look_problem(look) is None), None)
         self.enable.blockSignals(True)
         self.enable.setChecked(kind in self.draft.enabled)
         self.enable.blockSignals(False)
@@ -325,6 +335,9 @@ class ExtensionSettings(QWidget):
             reason = self.service.check(kind, target)
             if reason:
                 text += "  — " + reason_text(self.shell, reason)
+            elif item.item_id in looks:
+                state = "look_used" if item.item_id == used else "look_waiting"
+                text += "  — " + ui(P + ("reason.look_contrast" if look_problem(looks[item.item_id]) else state))
             row = QListWidgetItem(text)
             row.setData(256, item.item_id)
             row.setToolTip(target)
@@ -420,6 +433,27 @@ class ExtensionSettings(QWidget):
     def enable_changed(self, on):
         kind = self.kind.currentData()
         self._set(enabled=self.draft.enabled | {kind} if on else self.draft.enabled - {kind}, select=self.selected_id())
+
+    def open_look_maker(self):
+        dialog = LookMaker(self.shell, self.service)
+        if not dialog.exec():
+            self.shell.refresh_look()
+            return
+        self.use_look(dialog.name.text().strip(), dialog.saved_path)
+
+    def use_look(self, name, path):
+        """Register a look made here at the top, so it is the one in use."""
+        if len(self.draft.items) >= MAX_ITEMS:
+            self.shell.refresh_look()
+            return self._fail("too_many")
+        clean = not self.dirty()
+        item = ExtensionItem(uuid4().hex, INTERNAL, name, path)
+        self._set((item, *self.draft.items), self.draft.enabled | {INTERNAL}, item.item_id)
+        if clean:
+            self.apply()
+            self.render(item.item_id)
+        self.status.setText(self.shell.ui(P + ("look_saved" if clean else "listed")) + "\n" + path)
+        return True
 
     def restore(self):
         """EL-14: defaults first; deleting the user's own links is a separate question."""

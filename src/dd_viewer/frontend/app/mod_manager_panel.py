@@ -81,8 +81,11 @@ class ModManagerPanel(QWidget):
                 ("profile_delete",self.delete_profile)):
             top.addWidget(self._button(name,slot))
         top.addStretch(1)
+        root.addLayout(top)
+        top=QHBoxLayout()               # a second row: longer languages do not fit in one
         for name,slot in (("add_folder",self.add_folder),("from_save",self.from_save),("export_order",self.export_order)):
             top.addWidget(self._button(name,slot))
+        top.addStretch(1)
         top.addWidget(self._button("check",self.check,role="primary"))
         root.addLayout(top)
         self.status=plain_label()
@@ -587,7 +590,7 @@ class ModManagerPanel(QWidget):
                     self.table.setItem(row,column,item)
             for column,width in ((0,50),(2,130),(3,60),(4,200),(5,130),(6,110)):
                 if self.table.property("sized") is None:
-                    self.table.setColumnWidth(column,width)
+                    self.table.setColumnWidth(column,max(width,self.table.horizontalHeader().sectionSizeHint(column)))
             self.table.setProperty("sized",True)
             if current is not None:
                 self.select(current.source_id)
