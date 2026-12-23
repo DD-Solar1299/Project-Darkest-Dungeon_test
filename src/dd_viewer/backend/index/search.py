@@ -8,6 +8,7 @@ from dd_viewer.shared.contracts.query import Query, Page, PageCursor
 from dd_viewer.shared.models.identity import SourceType, require_uuid
 from dd_viewer.shared.models.localization import LocalizationEntry
 from dd_viewer.shared.models.search import SearchHit, SearchMatch
+from dd_viewer.shared.models.catalog import CATEGORIES
 
 MAX_TEXT = 256
 MAX_TERMS = 16
@@ -46,6 +47,62 @@ def _highlights(text, terms, mode):
         if pos >= 0:
             result.append((positions[pos],positions[pos+len(term)-1]+1))
     return tuple(sorted(set(result)))
+
+
+# Key prefix of the in-game name -> record types it names (key patterns: shared catalog).
+NAME_KEYS = (("hero_class_name_", ("hero_class",)),) + tuple(
+    (c.name_key.partition("{id}")[0], c.entity_types) for c in CATEGORIES if c.name_key and c.name_key.endswith("{id}"))
+SKILL_KEY = "combat_skill_name_"   # + <hero folder>_<skill id>
+
+
+def _name_key(row):
+    """Localization key of one record's in-game name, else None."""
+    if row["data_type"] == "combat_skill":
+        folders = json.loads(row["payload"])["path"].split("/")
+        hero = folders[folders.index("heroes")+1] if "heroes" in folders[:-2] else None
+        return SKILL_KEY+hero+"_"+row["data_id"] if hero else None
+    return next((prefix+row["data_id"] for prefix,types in NAME_KEYS if row["data_type"] in types), None)
+
+
+def _languages(language):
+    return tuple(dict.fromkeys((language.casefold(), "english")))
+
+
+def _named_records(db, ids, language, term, mode):
+    """Record ids whose in-game name (chosen language or English) matches one term."""
+    marks, languages = ",".join("?" for _ in ids), _languages(language)
+    keys = {r[0] for r in db.execute("SELECT DISTINCT entry_key FROM localization_entries WHERE source_id IN ("+marks+
+        ") AND language IN ("+",".join("?" for _ in languages)+") AND "+_predicate("text",mode),(*ids,*languages,term))}
+    keys = {k for k in keys if k.startswith((SKILL_KEY,*(prefix for prefix,_ in NAME_KEYS)))}
+    if not keys:
+        return []
+    types = {t for prefix,named in NAME_KEYS for t in named if any(k.startswith(prefix) for k in keys)}
+    if any(k.startswith(SKILL_KEY) for k in keys):
+        types.add("combat_skill")
+    rows = db.execute("SELECT record_id,data_type,data_id,CASE data_type WHEN 'combat_skill' THEN payload END AS payload "
+        "FROM records WHERE source_id IN ("+marks+") AND data_type IN ("+",".join("?" for _ in types)+")",(*ids,*sorted(types)))
+    return [r["record_id"] for r in rows if _name_key(r) in keys]
+
+
+def _page_names(db, ids, language, rows):
+    """{record_id: (name, span)}: own source first, chosen language before English."""
+    keys = {r["record_id"]:(_name_key(r),r["source_id"]) for r in rows}
+    wanted, languages = sorted({k for k,_ in keys.values() if k}), _languages(language)
+    if not wanted:
+        return {}
+    found = {}
+    for e in db.execute("SELECT source_id,language,entry_key,text,span FROM localization_entries WHERE source_id IN ("+
+            ",".join("?" for _ in ids)+") AND language IN ("+",".join("?" for _ in languages)+") AND entry_key IN (SELECT value FROM json_each(?))",
+            (*ids,*languages,json.dumps(wanted))):
+        if e["text"].strip():
+            found.setdefault(e["entry_key"],[]).append(e)
+    names = {}
+    for record_id,(key,source_id) in keys.items():
+        choices = found.get(key,())
+        if choices:
+            best = min(choices,key=lambda e:(e["source_id"]!=source_id,languages.index(e["language"]),e["source_id"]))
+            names[record_id] = (best["text"].strip(),best["span"])
+    return names
 
 
 def search_page(store, query, *, allowed_sources):
@@ -136,6 +193,11 @@ def search_page(store, query, *, allowed_sources):
         field_clause = "" if field=="all" else " AND v.field_name='data_id'" if field=="data_id" else " AND v.field_name!='data_id'"
         def condition(term,method):
             return "EXISTS(SELECT 1 FROM search_values v WHERE v.record_id=r.record_id"+field_clause+" AND "+_predicate("v.value",method)+")",[term]
+        if field == "all":  # what a person types is usually the name shown in the game
+            by_value = condition
+            def condition(term,method):
+                expr,args = by_value(term,method)
+                return "("+expr+" OR r.record_id IN (SELECT value FROM json_each(?)))",[*args,json.dumps(_named_records(db,ids,query.language,term,method))]
     if not translation and field == "raw":
         conditions.append("EXISTS(SELECT 1 FROM search_values v WHERE v.record_id=r.record_id"+field_clause+")")
     if not translation and field in ("raw","all"):
@@ -185,6 +247,7 @@ def search_page(store, query, *, allowed_sources):
                                 ",".join("?" for _ in current) + ") ORDER BY record_id,ordinal",
                                 tuple(row["record_id"] for row in current)):
             id_values.setdefault(value["record_id"], []).append(value)
+    names = _page_names(db,ids,query.language,current) if not translation and field == "all" else {}
     for row in current:
         stale = bool(states[row["source_id"]][2])
         matches=[]
@@ -203,13 +266,16 @@ def search_page(store, query, *, allowed_sources):
             values = (id_values.get(row["record_id"], ()) if field == "data_id" else
                       db.execute("SELECT * FROM search_values v WHERE record_id=?"+field_clause+
                                  " ORDER BY ordinal", (row["record_id"],)))
+            name,name_span = names.get(row["record_id"],(None,""))
+            if name and terms and (spans := _highlights(name,terms,mode)):
+                matches.append(SearchMatch("name",name,name,name_span,spans))
             for value in values:
                 spans = _highlights(value["value"],terms,mode)
                 if spans or (not terms and not matches):
                     matches.append(SearchMatch(value["field_name"],value["value"],value["raw"],value["span"],spans))
                 if len(matches)>32:
                     break
-            hits.append(SearchHit(ref,None,file,ref.data_id,tuple(matches[:32]),None,stale,True,
+            hits.append(SearchHit(ref,None,file,name or ref.data_id,tuple(matches[:32]),None,stale,name is None,
                 matches_truncated=len(matches)>32))
     next_cursor = None
     if len(rows)>limit:

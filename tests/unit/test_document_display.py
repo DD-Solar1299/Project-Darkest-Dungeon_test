@@ -41,7 +41,7 @@ def fixture(source=SourceType.STEAM_MOD, name="합성 골동품"):
 
 def test_common_display_values():
     r, = display_records(fixture())
-    assert (r.name, r.source, r.title) == ("합성 골동품", "Steam 모드", "합성 모드")
+    assert (r.name, r.source, r.title) == ("합성 골동품", "스팀 모드", "합성 모드")
     assert r.warning == "검증 미완료"
     assert [c.text for c in r.cells] == ["기본 조사", "0 %", "=1+1", "false",
         "[빈 문자열]", "[미확인]", "[미기록]", "[미지원]"]
@@ -51,7 +51,7 @@ def test_common_display_values():
 
 @pytest.mark.parametrize("source, label", [
     (SourceType.BASE_GAME, "원본 게임"), (SourceType.LOCAL_MOD, "로컬 모드"),
-    (SourceType.STEAM_MOD, "Steam 모드"), (SourceType.USER_CUSTOM, "커스텀 모드"),
+    (SourceType.STEAM_MOD, "스팀 모드"), (SourceType.USER_CUSTOM, "사용자 모드"),
 ])
 def test_source_labels(source, label):
     r, = display_records(fixture(source))
