@@ -1,0 +1,81 @@
+name: DD Viewer Windows package
+# Builds the downloadable program folder. Start by hand for any branch; also runs when the build itself changes.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows-package.yml'
+      - 'scripts/build_windows_gui.py'
+      - 'scripts/windows_gui_entry.py'
+      - 'packaging-windows.lock'
+permissions:
+  contents: read
+concurrency:
+  group: dd-viewer-package-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: x64
+      - name: Install pinned dependencies and the program
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m pip install -r requirements-windows.lock -r packaging-windows.lock
+          python -m pip wheel --no-deps . --wheel-dir dist
+          python -m pip install --no-deps --force-reinstall (Get-ChildItem dist -Filter 'dd_viewer-*.whl').FullName
+          python -m pip check
+      - name: Build the program folder
+        env:
+          PYTHONUTF8: '1'
+        run: python -I scripts/build_windows_gui.py --output "$env:RUNNER_TEMP/build" --commit (git rev-parse HEAD)
+      - name: Start the program and check it
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = Join-Path $env:RUNNER_TEMP 'build/dist/DD Viewer'
+          $exe = Join-Path $package 'DD Viewer.exe'
+          if (Get-ChildItem $package -Recurse -Filter *VirtualKeyboard*) { throw 'GPL-only Qt part packaged' }
+          if (!(Test-Path (Join-Path $package 'THIRD_PARTY_NOTICES.md'))) { throw 'License notices missing' }
+          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'appdata'
+          New-Item -ItemType Directory $env:LOCALAPPDATA | Out-Null
+          $log = Join-Path $env:LOCALAPPDATA 'DDViewer/logs/dd-viewer.log'
+          # 1) automatic start and exit
+          $p = Start-Process $exe -ArgumentList '--smoke' -PassThru
+          if (!$p.WaitForExit(120000)) { $p.Kill(); throw 'Smoke timed out' }
+          if ($p.ExitCode -ne 0) { Get-Content $log; throw "Smoke exit $($p.ExitCode)" }
+          # 2) the way a person starts it: a real window that stays open
+          $p = Start-Process $exe -PassThru
+          Start-Sleep 25
+          $p.Refresh()
+          if ($p.HasExited) { Get-Content $log; throw 'Program closed by itself' }
+          Write-Host "Window title: $($p.MainWindowTitle)"
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $image = New-Object System.Drawing.Bitmap $area.Width, $area.Height
+          [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
+          $image.Save((Join-Path $env:RUNNER_TEMP 'window.png'))
+          $p.Kill()
+          Get-Content $log
+          if (Select-String -Path $log -Pattern ' ERROR ' -Quiet) { throw 'Errors in the program log' }
+          if (!$p.MainWindowTitle) { throw 'No program window' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DD-Viewer-Windows
+          path: ${{ runner.temp }}/build/dist/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: window-screenshot
+          path: ${{ runner.temp }}/window.png
+          retention-days: 14
