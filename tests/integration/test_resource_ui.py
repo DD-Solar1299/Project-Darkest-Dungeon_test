@@ -799,11 +799,11 @@ def test_layouts(tmp_path,monkeypatch):
         raw=panel.work.layouts["game_over/game_over.layout.darkest"][1]
         assert b"estate_info_pos 425 60" in raw and b"name_colour 1 2 3" in raw and not view.draft()
         assert view.table.item(1,3).text()=="425 60"
-        panel.ui_mode.setCurrentIndex(1);ready()
+        panel.part.setCurrentIndex(1);ready()
         assert panel.browser.isVisibleTo(panel) and not view.isVisibleTo(panel) and panel.table.rowCount()>0
         w.open_address("dd1://tools.resource_manager?area=ui&q=game_over");ready()
         assert panel.browser.isVisibleTo(panel) and panel.query.text()=="game_over"
         w.open_address("dd1://tools.resource_manager?area=image");ready()
-        assert not panel.ui_mode.isVisibleTo(panel)
+        assert not panel.part.isVisibleTo(panel)
     finally:
         w.close();session.close();set_app_context(before)
