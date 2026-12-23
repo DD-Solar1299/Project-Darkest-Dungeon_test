@@ -68,6 +68,9 @@ _PLAN = {"plan": {"type": "object", "description": "A whole creation plan, inste
          "known": {"type": "object", "description": "{kind: [ids]} from dd1.creation.ids, to check references."}}
 
 
+_SAMPLES = {"type": "object", "description": "Records the combat and quests forms start from, as dd1.creation.samples returns them for filters {\"ids\": [...]}."}
+
+
 def _form(fields) -> str:
     return ", ".join(f.key + (f" ({'|'.join(map(str, f.choices))})" if f.choices else f" ({f.kind})") for f in fields)
 
@@ -170,8 +173,17 @@ TOOLS: dict[str, tuple[str, dict]] = {
     "dd1.mod.creation.build": ("mod.creation.build", {"description": "Preview the mod files of one connected system from a filled-in form. Nothing is written. Forms: " + _RECIPE_FORMS,
                                                       "inputSchema": _schema({"recipe": {"enum": [r.recipe_id for r in RECIPES]}, "mod_id": _STR, "title": _STR,
                                                                               "values": {"type": "object"}, "rows": {"type": "array", "items": {"type": "object"}},
-                                                                              "known": _PLAN["known"], "max_rows": _ROWS},
+                                                                              "known": _PLAN["known"], "samples": _SAMPLES, "max_rows": _ROWS},
                                                                              ("recipe", "mod_id", "title", "values", "rows"))}),
+    "dd1.mod.creation.tool_list": ("mod.creation.tool_list", {"description": "The user's own creation tools: saved forms with a few open inputs.",
+                                                              "inputSchema": _schema({"max_rows": _ROWS})}),
+    "dd1.mod.creation.run_tool": ("mod.creation.run_tool", {"description": "Preview the mod files one of the user's own creation tools makes. Nothing is written.",
+                                                            "inputSchema": _schema({"tool_id": {**_STR, "description": "A tool's id from dd1.mod.creation.tool_list."},
+                                                                                    "mod_id": _STR, "title": _STR,
+                                                                                    "answers": {"type": "array", "items": {"type": ["string", "number", "boolean"]},
+                                                                                                "description": "One value for each of the tool's inputs, in order. Leave out to use the saved values."},
+                                                                                    "known": _PLAN["known"], "samples": _SAMPLES, "max_rows": _ROWS},
+                                                                                   ("tool_id", "mod_id", "title"))}),
 }
 _MODULE_SCHEMA = _schema({"language": _LANG, "text": {"type": "string"},
                           "filters": {"type": "object", "description": "Screen filters, e.g. {\"id\": \"<data id>\"} for one record."},

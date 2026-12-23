@@ -211,7 +211,7 @@ class CreationReader:
                 if cancelled():
                     return Result(ResultStatus.CANCELLED)
                 self._samples_kept = key, samples
-            return Result(ResultStatus.OK, self._samples_kept[1])
+            return Result(ResultStatus.OK, self._chosen(self._samples_kept[1], query.filters))
         if query.scope == "creation.requests":
             found = [] if self._requests is None else self._requests.list()[0]
             return Result(ResultStatus.OK, {"requests": [{"id": r["id"], "kind": r["kind"], "text": r["text"]} for r in found if r["open"]]})
@@ -220,6 +220,14 @@ class CreationReader:
             return Result(ResultStatus.OK, {"plans": [{**{k: p[k] for k in ("id", "revision", "saved_at", "kind", "title")},
                 "counts": plans.counts(p)} for p in found], "unreadable": list(broken)})
         return Result(ResultStatus.ERROR, errors=(ErrorInfo(ErrorCode.UNSUPPORTED, ErrorCategory.INTERNAL, Severity.ERROR, "alpha.creation.failed"),))
+
+    @staticmethod
+    def _chosen(samples, filters):
+        """``ids`` = only these records; ``names_only`` = the IDs of each group. The records are long, so API callers pick."""
+        ids = filters.get("ids")
+        if ids is not None:
+            samples = {group: {i: r for i, r in records.items() if i in ids} for group, records in samples.items()}
+        return {group: tuple(sorted(records)) for group, records in samples.items()} if filters.get("names_only") else samples
 
     def _ids(self, allowed, cancelled):
         out = {k: set(v) for k, v in self._drafts._known_ids(allowed)}
@@ -281,10 +289,12 @@ def _command(name):
 COMMANDS = {
     "creation.ids": {"access": "read", "summary": "Record IDs in the registered sources, by kind"},
     "creation.plans": {"access": "read", "summary": "Saved creation plans with progress counts"},
-    "creation.samples": {"access": "read", "summary": "Special combat effects and plot quests the forms can start from"},
+    "creation.samples": {"access": "read", "tier": 2,    # the records are original game text
+                         "summary": "Special combat effects and plot quests the combat and quests forms can start from. "
+                                    "filters: {\"names_only\": true} for IDs, {\"ids\": [...]} for the records to pass on as samples"},
     "creation.requests": {"access": "read", "summary": "Creation requests the user opened to outside AI programs"},
     **{f"mod.creation.{name}": {"handler": _command(name), "access": access} for name, access in (
         ("check", "read"), ("build", "read"), ("combine", "read"),
         ("save_plan", "approved_write"), ("save_mod", "approved_write"), ("save_combined", "approved_write"),
-        ("run_tool", "read"), ("save_request", "approved_write"), ("save_tool", "approved_write"), ("save_tool_mod", "approved_write"), ("write_tool", "approved_write"))},
+        ("tool_list", "read"), ("run_tool", "read"), ("save_request", "approved_write"), ("save_tool", "approved_write"), ("save_tool_mod", "approved_write"), ("write_tool", "approved_write"))},
 }

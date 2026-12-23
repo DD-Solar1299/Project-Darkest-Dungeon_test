@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+import json
 from typing import Any
 
 from dd_viewer.api.codec import _int, file_ref, record_ref
@@ -236,10 +237,9 @@ def _overwrite():
 
 def _creation():
     from dd_viewer.backend.services.creation.service import CreationService
-    from dd_viewer.backend.settings.creation_plan_storage import CreationPlanStorage
     from dd_viewer.modules import app_context
     context = app_context()
-    return CreationService(CreationPlanStorage(context.app_root), context.workspace_saves())
+    return CreationService(saves=context.workspace_saves(), app_root=context.app_root)
 
 
 def _saved_plan(service, p):
@@ -252,6 +252,36 @@ def _saved_plan(service, p):
     if plan is None:
         raise InvalidParams("no saved plan with this plan_id")
     return {**{k: v for k, v in p.items() if k != "plan_id"}, "plan": plan}
+
+
+def _samples(service, p):
+    """``samples`` as creation.samples returns them: {"effect": {name: line}, "quest": {id: {"text", "texts"}}}."""
+    samples = p.get("samples")
+    if samples is None:
+        return p
+    try:
+        effects, quests = samples.get("effect") or {}, samples.get("quest") or {}
+        good = (all(isinstance(line, str) and line.startswith("effect:") for line in effects.values())
+                and all(isinstance(json.loads(q["text"]), dict) and all(len(t) == 3 and all(isinstance(x, str) for x in t) for t in q["texts"])
+                        for q in quests.values()))
+    except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
+        good = False
+    if not good:
+        raise InvalidParams("samples must be records from creation.samples")
+    return p
+
+
+def _saved_tool(service, p):
+    """``tool_id`` (from mod.creation.tool_list) stands for the whole saved tool. No answers = the values saved in it."""
+    p = dict(_samples(service, p))
+    tool = service.tools.get(str(_uuid(p, "tool_id")))
+    if tool is None:
+        raise InvalidParams("no saved tool with this tool_id")
+    del p["tool_id"]
+    answers = p.setdefault("answers", [])
+    if not isinstance(answers, list) or any(not isinstance(a, (str, int, float)) for a in answers) or len(answers) not in (0, len(tool["inputs"])):
+        raise InvalidParams(f"answers must hold one value for each of the tool's {len(tool['inputs'])} inputs, in order")
+    return {**p, "tool": tool}
 
 
 def _cut(value: Any, rows: int) -> Any:
@@ -376,11 +406,13 @@ METHODS: dict[str, Method] = {m.name: m for m in (
         ("mod.overwrite.plan", "modding.overwrite_package", _overwrite, ("source", "game", "kind", "title", "mods")),
         ("mod.overwrite.status", "modding.overwrite_package", _overwrite, ("folder", "game")),
     )),
-    Method("mod.creation.build", 2, local=_folder_command(
-        "mod.creation.build", "creation.service", _creation, ("recipe", "mod_id", "title", "values", "rows", "known")), slow=True),
-    *(Method(name, 2, local=_folder_command(name, "creation.service", _creation, allowed, _saved_plan), slow=True)
-      for name, allowed in (("mod.creation.check", ("plan", "plan_id", "known")),
-                            ("mod.creation.combine", ("plan", "plan_id", "title", "game", "known")))),
+    *(Method(name, 2, local=_folder_command(name, "creation.service", _creation, allowed, prepare), slow=True)
+      for name, allowed, prepare in (
+        ("mod.creation.build", ("recipe", "mod_id", "title", "values", "rows", "known", "samples"), _samples),
+        ("mod.creation.tool_list", (), _samples),
+        ("mod.creation.run_tool", ("tool_id", "mod_id", "title", "answers", "known", "samples"), _saved_tool),
+        ("mod.creation.check", ("plan", "plan_id", "known"), _saved_plan),
+        ("mod.creation.combine", ("plan", "plan_id", "title", "game", "known"), _saved_plan))),
 )}
 for _method in module_methods():
     METHODS.setdefault(_method.name, _method)
