@@ -71,7 +71,7 @@ def order(manager, *names):
 def test_problem_to_merged_mod_and_back(window, tmp_path, monkeypatch):
     before = [snapshot(f) for f in window.folders]
     assert window.open_address("dd1://tools.mod_manager").supported
-    manager, builder = window.module_panels["mods"], window.module_panels["modbuild"]
+    manager, builder = window.module_panels["mods"], window.module_panels["modbuild"].pages["merge"]
     settle()
     order(manager, "Two", "Three", "One")
     manager.check()
@@ -111,7 +111,7 @@ def test_problem_to_merged_mod_and_back(window, tmp_path, monkeypatch):
     monkeypatch.setattr(view, "pick_file", lambda *a: str(new))
     assert view.replace_file()
     until(lambda: app_context().workspace_saves().list()[0].generation > 0)
-    window.open_address("dd1://tools.mod_builder")
+    window.open_address(saved_resources_view.MOD_BUILDER_ADDRESS)
     settle()
     assert "바꿈 1개" in builder.edits.text()
     builder.export_button.click()
@@ -125,7 +125,7 @@ def test_problem_to_merged_mod_and_back(window, tmp_path, monkeypatch):
 
 
 def test_addresses_that_name_no_registered_mod(window):
-    builder = window.module_panels["modbuild"]
+    builder = window.module_panels["modbuild"].pages["merge"]
     assert window.open_address("dd1://tools.mod_builder?mods=ffffffff.12").supported
     assert not builder.mods and "찾지 못했습니다" in builder.status.text()
     assert not window.open_address("dd1://tools.mod_builder?other=1").supported

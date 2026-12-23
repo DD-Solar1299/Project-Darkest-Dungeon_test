@@ -184,8 +184,8 @@ def test_menu_opens_the_screen_and_export_lists_the_result(made, tmp_path, monke
     bridge = TaskBridge(lambda: create_read_session(app_root=app))
     w = AppShell(nav, "test", bridge)
     try:
-        assert w.open_address("dd1://tools.mod_builder").supported
-        p = w.module_panels["modbuild"]
+        assert w.open_address("dd1://tools.mod_builder?make=merge").supported
+        p = w.module_panels["modbuild"].pages["merge"]
         ready = nav.resolve_menu("tools.resource_manager").supported
         assert p.resource_button.isHidden() is not ready  # no button to a screen that is not there
         assert not p.isHidden() and "합" in TEXTS["ko"]["alpha.modbuild.intro"] and not p.intro.text().startswith("alpha.")

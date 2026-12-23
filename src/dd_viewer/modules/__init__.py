@@ -5,10 +5,13 @@ The app discovers every file in this package at start and merges what each decla
 
 - ``groups``     new sidebar groups (e.g. a new "data analysis" group).
 - ``routes``     new routes (``ModuleRoute``) or existing route ids (``"monster.viewer"``) to enable.
-- ``moved``      ``(old route id, dd1:// address)`` of menus that became a part of this screen.
+- ``moved``      ``(old route id, dd1:// address)`` of menus that became a part of a screen (this module's
+                 or another one's, which then builds the panel). The old id stays a valid name for that part:
+                 its own address parameters are passed on to the new address.
 - ``panel``      ``"package.module:Class"`` built as ``Class(shell, bridge)``. The panel has
                  ``translate()``, ``show_route(route)`` and, when it accepts address parameters,
-                 ``open_params(route, params)``. One panel may serve several routes. A module route
+                 ``open_params(route, params)``. Optional: ``route_opened()`` (the route was opened by name,
+                 not by back or forward) and ``page_route()`` (id of the part on screen). One panel may serve several routes. A module route
                  wins over the shared catalog screen for the same route (e.g. ``curio.list``).
 - ``address_params`` parameter names accepted in ``dd1://<route>?…`` for this module's routes.
 - ``read_scope`` + ``service``: ``ReadOperation.MODULE_READ`` with ``Query.scope`` equal to

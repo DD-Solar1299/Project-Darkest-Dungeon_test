@@ -467,7 +467,8 @@ class AppShell(QMainWindow):
         """Screen modules (dd_viewer.modules): one panel per module that has an enabled route."""
         from dd_viewer.modules import modules,load
         for m in modules():
-            if not m.panel or not any(navigation.resolve_menu(r).supported for r in m.route_ids):
+            # A panel whose menus all moved is built by the screen it moved into.
+            if not m.panel or not any(navigation.resolve_menu(r).supported and navigation.moved(r) is None for r in m.route_ids):
                 continue
             panel=load(m.panel)(self,bridge)
             self.module_panels[m.module_id]=panel
@@ -564,8 +565,19 @@ class AppShell(QMainWindow):
             (previous.ui_language,previous.game_language,previous.search_mode)!=(snapshot.ui_language,snapshot.game_language,snapshot.search_mode)):
             self.read_panel.search_changed()
 
+    def page_route(self):
+        """Id of the page on screen; a screen made of several pages names the one it shows."""
+        owner=self.module_for_route(self.state.active_route)
+        part=getattr(self.module_panels[owner.module_id],"page_route",None) if owner is not None else None
+        return (part() if part is not None else None) or self.state.active_route
+
+    def page_changed(self):
+        """A screen switched its own page: the star and the pinned shortcuts follow."""
+        self.update_favorites()
+        self.pinned_bar.render()
+
     def page_target(self):
-        key=self.state.active_route
+        key=self.page_route()
         if self.favorites is None or key=="favorites":
             return None
         return FavoriteTarget(FavoriteKind.MENU_ROUTE,route_id=key)
@@ -883,6 +895,9 @@ class AppShell(QMainWindow):
         if result.supported:
             if self.read_panel is not None and previous!=self.state.active_route:
                 self.read_panel.route_changed()
+            owner=self.module_for_route(key)
+            if owner is not None and hasattr(self.module_panels[owner.module_id],"route_opened"):
+                self.module_panels[owner.module_id].route_opened()
             self.retranslate()
             self.notice.clear()
         else:
@@ -893,7 +908,7 @@ class AppShell(QMainWindow):
         return result
 
     def current_address(self):
-        return Address(self.state.active_route)
+        return Address(self.page_route())
 
     def open_address(self,text):
         """Single entry point for shortcuts and, later, API/MCP callers. Menu routes only for now."""
@@ -902,6 +917,10 @@ class AppShell(QMainWindow):
         except AddressError as error:
             self.notice.setText(self.ui("alpha.address.invalid"))
             return RouteResolution(None,False,"invalid_address:"+error.reason)
+        moved=self.state.service.moved(address.route_id)
+        if moved is not None:
+            place=parse_address(moved)
+            address=Address(place.route_id,tuple({**dict(address.params),**dict(place.params)}.items()))
         if address.route_id==QUICK_ROUTE:
             if set(k for k,_ in address.params)-{"query"}:
                 self.notice.setText(self.ui("alpha.address.unsupported"))

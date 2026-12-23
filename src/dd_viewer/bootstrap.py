@@ -124,6 +124,7 @@ def create_preferences(navigation,*,ui_language="english",storage=None):
     for group in navigation.groups():
         routes.append(group.group_id)
         routes.extend(r.route_id for r in group.routes)
+    routes.extend(navigation.moved_routes())
     return FavoriteService(storage,menu_routes=tuple(routes)),SettingsService(storage)
 
 

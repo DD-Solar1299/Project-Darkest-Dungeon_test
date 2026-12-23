@@ -222,6 +222,7 @@ def stylesheet(theme,*,system_dark=True):
         QLabel#homePurposeTitle {{ background:{c['brand_soft']}; color:{c['brand_text']}; font-size:{TYPE_SIZE['panel']}px; font-weight:600; padding:9px 16px;
             border-bottom:1px solid {c['border_default']}; border-top-left-radius:{max(card-1,0)}px; border-top-right-radius:{max(card-1,0)}px; }}
         QLabel[tone="muted"] {{ color:{c['text_muted']}; }}
+        QLabel[tone="heading"] {{ color:{c['brand_text']}; font-size:{TYPE_SIZE['panel']}px; font-weight:600; }}
         QLabel#notice {{ background:{c['accent_soft']}; color:{c['warning']}; border-radius:{r}px; padding:8px 12px; }}
 
         QLineEdit,QComboBox,QSpinBox,QDoubleSpinBox {{ background:{c['surface_input']}; border:1px solid {c['border_default']}; border-radius:{r}px; padding:6px 10px; }}
