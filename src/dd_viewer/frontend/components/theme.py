@@ -307,6 +307,14 @@ def stylesheet(theme,*,system_dark=True):
 
         QPushButton#hero_card_open {{ background:{c['surface_panel']}; border:1px solid {c['border_divider']}; border-radius:{card}px; padding:8px; }}
         QPushButton#hero_card_open:hover {{ background:{c['surface_raised']}; border-color:{c['scroll_handle']}; }}
+        QLabel#hero_tile_name {{ font-weight:600; }}
+        QPushButton#hero_card_name {{ background:transparent; border-color:transparent; font-size:16px; font-weight:400; padding:4px 18px; }}
+        QPushButton#hero_card_name:hover {{ background:{c['surface_hover']}; }}
+        QPushButton#hero_card_name[emphasized="true"] {{ color:{c['accent']}; font-size:26px; font-weight:700; }}
+        QPushButton#hero_card_name:focus {{ border-color:{c['border_focus']}; }}
+        QFrame#heroStatTable {{ background:{c['scroll_handle']}; border:0; }}
+        QLabel[statCell="name"] {{ background:{c['brand_soft']}; color:{c['brand_text']}; padding:6px 4px; font-weight:600; }}
+        QLabel[statCell="value"] {{ background:{c['surface_panel']}; padding:8px 4px; font-size:15px; }}
         QPushButton#hero_card_open:focus,QPushButton#hero_card_open[selected_record="true"] {{ border:1px solid {c['accent']}; }}
 
         QScrollBar:vertical {{ width:12px; background:transparent; margin:0; }}

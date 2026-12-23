@@ -88,6 +88,7 @@ class ReadCommand:
     hero_language: str|None=None
     hero_reference_language: str|None=None
     roster_preview: bool=False
+    standing_preview: bool=False       # hero list only: make the standing pictures too
     hero_file: FileRef|None=None
     build_selection: BuildSelection|None=None
     build_check: bool=False
@@ -109,7 +110,7 @@ class ReadCommand:
                 or any(v is not None for v in (self.path,self.source_type,self.token,self.source_revision,self.query,self.record_ref,
                     self.workspace,self.hero_language,self.hero_reference_language,self.hero_file,self.build_selection,
                     self.build_compare,self.build_handoff,self.skin_source_id,self.skin_candidate_id,self.skin_image_file))
-                or self.roster_preview or self.build_check):
+                or self.roster_preview or self.standing_preview or self.build_check):
                 raise ValueError("exclusive localization read request required")
             if self.operation is ReadOperation.LOC_FILES:
                 if any(v is not None for v in (self.loc_file,self.loc_source_language,self.loc_target_language,self.expected_index_revision)):
@@ -127,6 +128,8 @@ class ReadCommand:
                     raise ValueError("distinct languages required")
         elif any(v is not None for v in (self.loc_file,self.loc_source_language,self.loc_target_language)):
             raise ValueError("unexpected localization selection")
+        if type(self.standing_preview) is not bool or (self.standing_preview and (self.operation is not ReadOperation.VIEW_LIST or not isinstance(self.query,Query) or self.query.scope!='hero_list')):
+            raise ValueError("standing preview is a hero list option")
         if type(self.roster_preview) is not bool or (self.roster_preview and (self.operation is not ReadOperation.VIEW_LIST or not isinstance(self.query,Query) or self.query.scope!='hero_list')):
             raise ValueError('roster preview requires hero list query')
         if self.operation is ReadOperation.HERO_SKINS:

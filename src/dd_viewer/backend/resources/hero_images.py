@@ -1,5 +1,6 @@
 """I07 strict role selection and bounded exact PNG read. No renderer or writes."""
 import hashlib,re,struct
+from dataclasses import replace
 from dd_viewer.backend.io_readonly import read_scope
 from dd_viewer.backend.resources.metadata import png_size,atlas_pages,spine_header_version,inspect_set,ResourceStatus
 from dd_viewer.shared.models.hero_images import HeroImage,HeroImages,MAX_IMAGE_BYTES,MAX_DIMENSION,MAX_PIXELS,observed_roster_default
@@ -50,6 +51,65 @@ def resolve(scope,record,inventory,*,complete,budget,roster_mode='metadata'):
         for path,palette in candidates)
     return HeroImages(standing,header,roster,complete,default_skin_id=default,
         default_reason="SORTED_OBSERVED_ROSTER" if default else "UNKNOWN")
+
+
+MAX_SHEET_BYTES=16*1024*1024
+ROSTER_AS_STANDING="ROSTER_PORTRAIT"
+STILL_POSE="IDLE_FIRST_FRAME"
+
+
+def compose_standing(layers,*,cache=None):
+    """Standing picture from the idle animation, else the first skin's roster portrait, else None.
+
+    ``layers`` = (scope, hero folder, inventory) from the hero's own source to the base game. A file is
+    taken from the first layer that has it: a mod that replaces only a skin sheet uses the game's skeleton.
+    ``cache`` keeps finished pictures by the fingerprints of the files they were made from.
+    """
+    from dd_viewer.backend.resources.hero_pose import standing_png
+    files={}
+    for scope,folder,inventory in layers:
+        for entry,obs in inventory:
+            files.setdefault(entry.ref.path[len(folder)+1:],(scope,entry,obs))
+    if not layers:return None
+    key=layers[0][1].rsplit("/",1)[-1]
+    letters={m.group(1):scope is layers[0][0] for name,(scope,_,_) in reversed(files.items())
+        if (m:=re.fullmatch(re.escape(key)+r"_([A-Z])/.+",name))}
+    letters=sorted(letters,key=lambda letter:(not letters[letter],letter))      # the hero's own skins first
+
+    def read(name,limit):
+        scope,entry,_=files[name]
+        raw=read_scope(scope,entry.ref,max_bytes=limit)
+        if entry.ref.fingerprint is None or hashlib.sha256(raw).hexdigest()!=entry.ref.fingerprint.digest:
+            raise ValueError("fingerprint changed")
+        return raw
+
+    for pose in ("idle","combat"):
+        stem="anim/"+key+".sprite."+pose
+        for folder in (*(key+"_"+letter+"/" for letter in letters),""):
+            sheet=folder+stem+".png"
+            # The skeleton lies in the shared anim folder; some skins bring their own.
+            own=[next((f+stem+suffix for f in dict.fromkeys((folder,"")) if f+stem+suffix in files),None) for suffix in (".skel",".atlas")]
+            if sheet not in files or None in own:continue
+            ref=files[sheet][1].ref
+            token=tuple(files[name][1].ref.fingerprint and files[name][1].ref.fingerprint.digest for name in (*own,sheet))
+            made=cache.get(token) if cache is not None and None not in token else None
+            if made is None:
+                try:
+                    made=standing_png(read(own[0],4*1024*1024),read(own[1],2*1024*1024),
+                        {sheet.rsplit("/",1)[-1]:read(sheet,MAX_SHEET_BYTES)},pose)
+                except (ValueError,OSError):
+                    made=()
+                if cache is not None and None not in token:
+                    cache[token]=made
+                    while len(cache)>256:cache.pop(next(iter(cache)))
+            if made:
+                return HeroImage("STANDING","PNG_READY",ref,made[1],made[0],reason=STILL_POSE)
+    for letter in letters:
+        found=files.get(key+"_"+letter+"/"+key+"_portrait_roster.png")
+        if found is None:continue
+        image=exact_png(found[0],found[1].ref,found[2],role="STANDING",palette=letter,budget=[MAX_IMAGE_BYTES],size_bytes=found[1].size_bytes)
+        if image.status=="PNG_READY":return replace(image,reason=ROSTER_AS_STANDING)
+    return None
 
 
 def exact_png(scope,file,obs,*,role,palette=None,load=True,budget,size_bytes=None):

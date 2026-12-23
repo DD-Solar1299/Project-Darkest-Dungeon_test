@@ -1240,7 +1240,10 @@ class IndexStore:
         parent=info_ref.path.rsplit("/",1)[0]
         key=parent.rsplit("/",1)[-1]
         paths=(parent+"/"+key+"_standing.png",parent+"/"+key+"_guild_header.png",
-            *(parent+"/"+key+"_"+letter+"/"+key+"_portrait_roster.png" for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
+            *(parent+"/"+key+"_"+letter+"/"+key+"_portrait_roster.png" for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"),
+            *(parent+"/"+folder+"anim/"+key+".sprite."+pose+suffix for pose in ("idle","combat")
+                for folder in ("",*(key+"_"+letter+"/" for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
+                for suffix in (".skel",".atlas",".png")))
         rows=self._db.execute("SELECT * FROM files WHERE source_id=? AND path IN ("+
             ",".join("?" for _ in paths)+") ORDER BY path",(sid,*paths)).fetchall()
         items=[]
@@ -1251,6 +1254,15 @@ class IndexStore:
             observed=self.resource_observation(entry.ref)
             items.append((entry,observed[0] if observed is not None and not observed[2] else None))
         return tuple(items),True
+
+    def hero_info_file(self, source_id, hero_id):
+        """The one ``heroes/<id>/<id>.info.darkest`` of a source, also below a DLC folder; None when it has none."""
+        tail="heroes/"+hero_id+"/"+hero_id+".info.darkest"
+        rows=self._db.execute("SELECT * FROM files WHERE source_id=? AND (path=? OR substr(path,?)=?)",
+            (str(source_id),tail,-len(tail)-1,"/"+tail)).fetchall()
+        # The installed DLC folders are there twice (dlc/<id> and dlc/dlc/<id>): take the outer one.
+        rows=sorted(rows,key=lambda row:(row["path"].count("/"),row["path"]))
+        return self._file_entry(rows[0]).ref if rows else None
 
     def resource_entry(self, source_id, path):
         """Committed RESOURCE file at an exact source-relative path: (entry, observation|None) or None."""

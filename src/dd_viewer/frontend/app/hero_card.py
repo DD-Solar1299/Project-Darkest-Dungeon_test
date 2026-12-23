@@ -1,11 +1,13 @@
 """P02 card and exact read-only inspector. No domain route or game calculation."""
-from dataclasses import dataclass
+from dataclasses import dataclass,replace
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QDialog,QVBoxLayout,QHBoxLayout,QGridLayout,QWidget,QLabel,
-    QPushButton,QCheckBox,QScrollArea,QStackedWidget,QStyle,QPlainTextEdit)
-from dd_viewer.frontend.app.hero_image_preview import standing_label,header_label
+    QFrame,QPushButton,QCheckBox,QScrollArea,QStackedWidget)
+from dd_viewer.frontend.app.hero_image_preview import HeroStage
 from dd_viewer.frontend.app.viewer_preview import ViewerPreview
 from dd_viewer.frontend.app.hero_copy import HeroCopyPanel
+from dd_viewer.frontend.app.source_text import source_text
+from dd_viewer.frontend.components.primitives import present_toggle
 from dd_viewer.frontend.components.window_frame import dress
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.viewer import ViewerDetail
@@ -50,6 +52,26 @@ def plain(text):
     label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
     return label
 
+def stat_table(rows,columns=4):
+    """Bordered table: a shaded row of names over a row of values. rows = (name, value, hint, object name)."""
+    frame=QFrame()
+    frame.setObjectName("heroStatTable")
+    grid=QGridLayout(frame)
+    grid.setContentsMargins(1,1,1,1)
+    grid.setSpacing(1)          # the frame's color shows through as the lines
+    values=[]
+    for i,(name,value,hint,object_name) in enumerate(rows):
+        for row,text,part in ((i//columns*2,name,"name"),(i//columns*2+1,value,"value")):
+            cell=plain(text)
+            cell.setProperty("statCell",part)
+            cell.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            cell.setToolTip(hint)
+            grid.addWidget(cell,row,i%columns)
+        cell.setObjectName(object_name)
+        values.append(cell)
+    for column in range(columns):grid.setColumnStretch(column,1)
+    return frame,values
+
 class HeroCardDialog(QDialog):
     def __init__(self,panel,item,context):
         super().__init__(panel)
@@ -74,81 +96,55 @@ class HeroCardDialog(QDialog):
         self.status=plain(self.shell.ui("status.read_only_raw_observations"))
         self.status.setObjectName("hero_card_status")
         layout.addWidget(self.status)
-        toggles=QHBoxLayout()
-        self.name_toggle=QCheckBox(self.shell.ui("label.name_highlight"))
-        self.background_toggle=QCheckBox(self.shell.ui("label.background"))
-        self.image_toggle=QCheckBox(self.shell.ui("label.image"))
-        self.path_toggle=QCheckBox(self.shell.ui("label.path"))
-        for key,button in (("name",self.name_toggle),("background",self.background_toggle),
-                           ("image",self.image_toggle),("path",self.path_toggle)):
-            button.setObjectName("hero_toggle_"+key)
-            toggles.addWidget(button)
-            button.setChecked(True)
-        layout.addLayout(toggles)
         scroll=QScrollArea()
         scroll.setWidgetResizable(True)
         body=QWidget()
         content=QVBoxLayout(body)
         scroll.setWidget(body)
         layout.addWidget(scroll,1)
-        self.name=plain(item.display_name or item.candidate.candidate_name)
-        self.name.setObjectName("hero_card_name")
-        self.name.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        content.addWidget(self.name)
-        assets=item.images
-        row=QHBoxLayout()
-        self.image=standing_label(assets.standing if assets else None,self.shell.ui("label.placeholder_rendering_blocked"))
-        self.background=header_label(assets.guild_header if assets else None,self.shell.ui("label.default_background"))
-        self.image.setObjectName("hero_card_image")
-        self.background.setObjectName("hero_card_background")
-        row.addWidget(self.image)
-        row.addWidget(self.background,1)
-        content.addLayout(row)
-        c=item.candidate
-        self.path=plain(c.info_ref.path+"\n"+str(c.info_ref.source_id)+"\nSHA-256: "+c.info_ref.fingerprint.digest)
-        self.path.setObjectName("hero_card_path")
-        content.addWidget(self.path)
         ui=self.shell.ui
+        c=item.candidate
+        self.name=QPushButton((item.display_name or c.candidate_name).replace("&","&&"))
+        self.name.setObjectName("hero_card_name")
+        self.name.setCheckable(True)
+        self.name.setMinimumHeight(46)
+        self.name.setToolTip(ui("alpha.hero_card.name_hint"))
+        self.name.setCursor(Qt.CursorShape.PointingHandCursor)
+        content.addWidget(self.name,0,Qt.AlignmentFlag.AlignCenter)
+        source=plain(source_text(self.shell,c.info_ref.source.value,c.info_ref.source_id))
+        source.setProperty("tone","muted")
+        source.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        content.addWidget(source)
+        assets=item.images
+        self.stage=HeroStage(assets.standing if assets else None,assets.guild_header if assets else None,ui("alpha.hero_card.no_picture"))
+        self.stage.setObjectName("hero_card_stage")
+        content.addWidget(self.stage)
+        stat_keys={"Max HP":"stat.max_hp","DMG":"stat.damage","Protection":"stat.protection","DODGE":"stat.dodge","SPD":"stat.speed","ACC":"stat.accuracy","CRIT":"stat.critical","Virtue Chance":"stat.virtue_chance"}
+        tables=[]
+        for labels,title,kind in ((BASE_STATS,"label.base_stats_8_rank_zero_raw_equipment_fields","stat"),(RESISTANCES,"label.resistances_8_4_2","resistance")):
+            content.addWidget(plain(ui(title)))
+            table,values=stat_table([(ui(stat_keys[label] if kind=="stat" else "resistance."+label.lower()),
+                *stat_display(item,label,ui("common.unknown")),f"hero_{kind}_value_{i}") for i,label in enumerate(labels)])
+            content.addWidget(table)
+            tables.append(dict(zip(labels,values)))
+        self.stats,self.resistances=tables
+        content.addWidget(plain(ui("alpha.hero_card.unverified_note")))
+        # Where the data came from goes last.
+        self.path_toggle=QCheckBox(ui("label.path"))
+        self.path_toggle.setObjectName("hero_toggle_path")
+        self.path_toggle.setChecked(True)
+        content.addWidget(self.path_toggle)
         identity=[c.info_ref.source.value,item.identity_status,ui("field.source_revision_value").format(c_source_revision=c.source_revision),
                   ui("field.index_revision_value.4392014a").format(context_index_revision=context.index_revision),ui("label.localization_value").format(item_localization_status=item.localization_status)]
         if item.record_ref is not None:
             identity.extend((f"DataID: {item.record_ref.data_id}",ui("label.recordid_value").format(record_ref_record_id=item.record_ref.record_id),
                 ui("field.record_revision_value").format(record_ref_record_revision=item.record_ref.record_revision),ui("label.id_index_value").format(item_id_index=item.id_index)))
-        if item.localized is not None:
+        if item.localized is not None and item.localized.language is not None:
             identity.append(ui("label.language_value_fallback_value").format(localized_language=item.localized.language,localized_fallback_step=item.localized.fallback_step))
-        content.addWidget(plain(" | ".join(identity)))
-        if assets is not None:
-            content.addWidget(plain(ui("label.standing_value_value_guild_value_roster_value_metadata_dropdown_only").format(standing_status=assets.standing.status,assets_render_status=assets.render_status,guild_header_status=assets.guild_header.status,assets_roster_count=len(assets.roster))))
-        content.addWidget(plain(self.shell.ui("label.base_stats_8_rank_zero_raw_equipment_fields")))
-        self.stats={}
-        self.resistances={}
-        for labels,table,kind in ((BASE_STATS,self.stats,"stat"),(RESISTANCES,self.resistances,"resistance")):
-            if kind=="resistance":
-                content.addWidget(plain(self.shell.ui("label.resistances_8_4_2")))
-            grid=QGridLayout()
-            for i,label in enumerate(labels):
-                cell=QWidget()
-                cell.setObjectName(f"hero_{kind}_{i}")
-                column=QVBoxLayout(cell)
-                column.setContentsMargins(4,4,4,4)
-                heading=QHBoxLayout()
-                if kind=="resistance":
-                    icon=QLabel()
-                    icon.setPixmap(self.style().standardIcon(QStyle.StandardPixmap.SP_FileDialogInfoView).pixmap(16,16))
-                    icon.setToolTip(self.shell.ui("hint.unverified_game_icon_placeholder"))
-                    heading.addWidget(icon)
-                stat_keys={"Max HP":"stat.max_hp","DMG":"stat.damage","Protection":"stat.protection","DODGE":"stat.dodge","SPD":"stat.speed","ACC":"stat.accuracy","CRIT":"stat.critical","Virtue Chance":"stat.virtue_chance"}
-                heading.addWidget(plain(ui(stat_keys[label] if kind=="stat" else "resistance."+label.lower())),1)
-                column.addLayout(heading)
-                value,reason=stat_display(item,label,self.shell.ui("common.unknown"))
-                value_widget=plain(value)
-                value_widget.setObjectName(f"hero_{kind}_value_{i}")
-                value_widget.setToolTip(reason)
-                column.addWidget(value_widget)
-                table[label]=value_widget
-                grid.addWidget(cell,i//4,i%4)
-            content.addLayout(grid)
-        content.addWidget(plain(self.shell.ui("label.effective_spd_acc_and_virtue_chance_unverified_resistance_icons_are_pl")))
+        self.path=plain(c.info_ref.path+"\n"+str(c.info_ref.source_id)+"\nSHA-256: "+c.info_ref.fingerprint.digest+"\n"+" | ".join(identity))
+        self.path.setObjectName("hero_card_path")
+        self.path.setProperty("tone","muted")
+        content.addWidget(self.path)
         content.addStretch()
         nav=QGridLayout()
         self.destinations={}
@@ -174,8 +170,10 @@ class HeroCardDialog(QDialog):
         layout.addLayout(nav)
         layout.addWidget(plain(ui("alpha.ui.hero_card_scope")))
         actions=QHBoxLayout()
-        self.pin=QPushButton(self.shell.ui("action.unpin") if item.pinned else self.shell.ui("action.pin"))
-        self.favorite=QPushButton("★" if self.shell.is_favorite(panel.target(item)) else "☆")
+        self.pin=QPushButton()
+        self.pin.setObjectName("hero_card_pin")
+        self.favorite=QPushButton()
+        self.favorite.setObjectName("hero_card_favorite")
         self.inspect=QPushButton(self.shell.ui("label.common_detail"))
         self.inspect.setObjectName("hero_common_detail")
         self.copy=QPushButton(self.shell.ui("action.workspace_copy"))
@@ -190,11 +188,8 @@ class HeroCardDialog(QDialog):
         self.stack.addWidget(self.copy_panel)
         self.inspector.clear()
         self.stack.setCurrentWidget(self.card_page)
-        self.name_toggle.toggled.connect(self.name_changed)
-        self.background_toggle.toggled.connect(self.background.setVisible)
-        self.image_toggle.toggled.connect(self.image.setVisible)
+        self.name.toggled.connect(self.emphasize)
         self.path_toggle.toggled.connect(self.path.setVisible)
-        self.name_changed(True)
         self.pin.clicked.connect(lambda:self.change_preference(panel.toggle_pin))
         self.favorite.clicked.connect(lambda:self.change_preference(panel.toggle_record_favorite))
         self.inspect.clicked.connect(self.open_inspector)
@@ -205,15 +200,12 @@ class HeroCardDialog(QDialog):
 
     def t(self,ko,en): return self.panel.t(ko,en)
 
-    def name_changed(self,enabled):
-        font=self.name.font()
-        font.setBold(enabled)
-        font.setPointSize(16 if enabled else 11)
-        self.name.setFont(font)
-        if enabled:
-            self.background_toggle.setChecked(True)
-            self.background.show()
-        # Uncheck removes emphasis only; independently chosen background stays.
+    def emphasize(self,on):
+        self.name.setProperty("emphasized",on)
+        self.name.style().unpolish(self.name)
+        self.name.style().polish(self.name)
+        self.name.updateGeometry()      # the larger letters need a wider button
+        self.stage.set_background(on)
 
     def start(self):
         if self.item.record_ref is not None:
@@ -233,8 +225,14 @@ class HeroCardDialog(QDialog):
         skin=self.shell.state.service.resolve_record(self.item.record_ref,'hero.skin') if self.item.record_ref else None
         self.destinations['hero.skin'].setEnabled(bool(ready and skin and skin.supported and self.shell.hero_skin_panel is not None))
         self.copy.setEnabled(ready and self.shell.workspace_page is not None)
-        self.pin.setEnabled(ready and self.shell.favorites is not None)
-        self.favorite.setEnabled(ready and self.shell.favorites is not None)
+        pinned=self.panel.is_pinned(self.item)
+        favored=self.shell.is_favorite(self.panel.target(self.item))
+        self.pin.setText(self.shell.ui("action.unpin" if pinned else "action.pin"))
+        self.favorite.setText("★" if favored else "☆")
+        present_toggle(self.pin,pinned,self.pin.text())
+        present_toggle(self.favorite,favored,self.shell.ui("label.remove_record_favorite" if favored else "label.add_record_favorite"))
+        for button in (self.pin,self.favorite):
+            button.setEnabled(ready and self.shell.favorites is not None and self.panel.can_mark(self.item))
         self.inspector.update_buttons()
         if self.stack.currentWidget() is self.copy_panel:
             self.copy_panel.render()
@@ -346,8 +344,16 @@ class HeroCardDialog(QDialog):
     def change_preference(self,action):
         if self.invalid or self.initial_result is None or not self.bridge.accepting:
             return
-        self.accept()
         action(self.item)
+        self.update_actions()
+
+    def list_reloaded(self,item,context):
+        """The list behind the open card was read again after a pin or favorite; keep this card's place in it."""
+        if item is not None:
+            self.item=item
+        self.context=replace(self.context,preference_revision=context.preference_revision,index_revision=context.index_revision,
+            page_cursor=context.page_cursor,selected=item.record_ref if item is not None else None)
+        self.update_actions()
 
     def done(self,result):
         if self.copy_panel.blocks_close():
