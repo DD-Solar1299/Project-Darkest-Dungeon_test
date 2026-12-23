@@ -106,21 +106,21 @@ def test_shell_error_count_clear_logs_and_verified_recheck(tmp_path):
         path.write_bytes(b"invalid header")
         panel.submit_refresh(ref)
         wait_for(lambda:not bridge.busy and diag.snapshot().data.issue_count==1)
-        assert window.labels[4].text().endswith("1")
-        window.labels[4].click()
+        assert window.issues_label.text().endswith("1")
+        window.issues_label.click()
         dp=window.diagnostic_panel
         assert dp.isVisible() and dp.tabs.currentIndex()==1 and dp.items.count()==1
         dp.tabs.setCurrentIndex(2)
         dp.confirm=lambda message:True
         dp.clear_logs()
         assert diag.snapshot().data.logs==() and diag.snapshot().data.issue_count==1
-        assert window.labels[4].text().endswith("1")
+        assert window.issues_label.text().endswith("1")
         dp.tabs.setCurrentIndex(1)
         path.write_bytes(raw)
         dp.recheck.click()
         wait_for(lambda:not bridge.busy and diag.snapshot().data.issue_count==0)
-        assert window.labels[4].text().endswith("0") and dp.items.count()==0
-        window.labels[0].click()
+        assert window.issues_label.text().endswith("0") and dp.items.count()==0
+        window.version_label.click()
         assert dp.tabs.currentIndex()==0
         window.task_button.click()
         assert dp.tabs.currentIndex()==3 and dp.items.count()>0

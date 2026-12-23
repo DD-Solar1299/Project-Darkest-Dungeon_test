@@ -208,4 +208,6 @@ def main(argv=None,*,app_root=None):
     QTimer.singleShot(0,window.home_purpose.load_sources)
     if "--smoke" in args:
         QTimer.singleShot(0,window.close)
+    else:
+        window.read_panel.load_sources()
     return app.exec()
