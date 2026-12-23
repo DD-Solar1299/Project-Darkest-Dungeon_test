@@ -63,7 +63,7 @@ manifest.json lists SHA-256 digests.
 
 # Types a mod carries that have no syntax reader here: copied as they are, never edited.
 OPAQUE = (".png", ".atlas", ".skel", ".loc2", ".bank", ".ogg", ".wav", ".mp3", ".ttf", ".fnt", ".font", ".bik",
-          ".mp4", ".wmv", ".csv", ".txt", ".dm")
+          ".mp4", ".wmv", ".csv", ".txt", ".dm", ".tga", ".dds", ".jpg", ".jpeg", ".bk2", ".fsb", ".ogv", ".webm")
 
 
 def file_problem(inspect, workspace_id, file):

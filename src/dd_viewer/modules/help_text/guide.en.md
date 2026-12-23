@@ -28,7 +28,7 @@ Registered folders are remembered. After a restart, select the sources and refre
 | Trinkets, quirks, diseases, skills, effects | Codex |
 | Plan a hero build and share it as a file | Hero > Build |
 | Mod order and conflicts | Tools > Mod Manager |
-| Missing translations | Tools > Translation |
+| Missing translations | Tools > Resource Manager > Texts |
 | Images, skins, sounds | Tools > Resource Manager |
 | A mod that changes one hero or monster | Settings page of that group |
 | Merge several mods | Tools > Mod Builder |
