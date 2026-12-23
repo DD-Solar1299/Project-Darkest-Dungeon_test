@@ -24,7 +24,8 @@ def normalize(result):
         # Lenient catalog tier: never blocks a source refresh (see catalog_content).
         return normalize_catalog(result)
     if result.status is not ParseStatus.OK:
-        return NormalizationReport((), ("parse not complete; previous records must be retained",), False)
+        # The parser's own reason first, so the user sees why the file was read only in part.
+        return NormalizationReport((), (*result.diagnostics[:1], "parse not complete; previous records must be retained"), False)
     if result.kind in (FileKind.TRINKET,FileKind.TRINKET_SET,FileKind.QUIRK_LIBRARY):
         from dd_viewer.backend.normalization.build_modifiers import normalize_modifiers
         return normalize_modifiers(result)

@@ -230,6 +230,10 @@ def parse_bytes(ref, kind, raw, *, expected=None):
             return ParseResult(ref, kind, actual, PARSER_VERSION, status, raw, nodes, diagnostics=errors)
         data = parse_json(text) if kind in JSON_KINDS else parse_xml(text)
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.OK, raw, structured=data)
+    except UnicodeDecodeError:
+        # Observed: dlc/1117860_arena_mp/trinkets/arena.entries.trinkets.json is not text at all
+        # (near-random bytes, size a multiple of 16; probably encrypted). Say so instead of "syntax".
+        return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.ERROR, raw, diagnostics=("not text (binary or encrypted data)",))
     except (UnicodeError, ValueError, ET.ParseError, RecursionError):
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.ERROR, raw, diagnostics=("encoding, syntax or structure limit",))
 
