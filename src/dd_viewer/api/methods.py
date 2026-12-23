@@ -235,6 +235,11 @@ def _overwrite():
     return create_service()
 
 
+def _br_convert():
+    from dd_viewer.modules._br_convert_setup import create_service
+    return create_service()
+
+
 def _dll_edit():
     from dd_viewer.modules._dll_edit_setup import create_service
     return create_service()
@@ -330,6 +335,8 @@ def _folder_command(name: str, module: str, factory: Callable[[], Any], allowed:
         data = _cut(data, rows)
         if isinstance(data, dict) and isinstance(data.get("plan"), Mapping):
             data["plan"] = _cut(data["plan"], rows)
+            if isinstance(data["plan"].get("options"), Mapping):  # lists of IDs to choose from
+                data["plan"]["options"] = _cut(data["plan"]["options"], rows)
         return data
     return call
 
@@ -410,6 +417,7 @@ METHODS: dict[str, Method] = {m.name: m for m in (
          ("source", "features", "name", "number", "title", "title_en", "details", "details_en", "game")),
         ("mod.overwrite.plan", "modding.overwrite_package", _overwrite, ("source", "game", "kind", "title", "mods")),
         ("mod.overwrite.status", "modding.overwrite_package", _overwrite, ("folder", "game")),
+        ("mod.br.plan", "modding.br_convert", _br_convert, ("source", "br", "dd1", "title", "choices", "borrow_art")),
         *((f"mod.dll.{command}", "modding.dll_edit", _dll_edit, allowed) for command, allowed in (
             ("find_dlls", ("folders", "game")), ("inspect", ("source", "game")), ("texts", ("source", "text", "sentences")),
             ("find_value", ("source", "kind", "value")), ("edit", ("source", "change")), ("compare", ("source", "changed")),
