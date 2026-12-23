@@ -144,7 +144,7 @@ class AnimationView(QWidget):
         self.table.blockSignals(True)
         self.table.setColumnCount(len(columns))
         self.table.setHorizontalHeaderLabels([self.say("col."+c) for c in columns])
-        for i,width in enumerate((170,200,120,60,80) if mode=="sets" else (150,110,110,120,120,120,100)):
+        for i,width in enumerate((170,150,110,60,70) if mode=="sets" else (150,110,110,120,120,120,100)):
             self.table.setColumnWidth(i,width)
         self.table.setRowCount(len(self.rows))
         for i,row in enumerate(self.rows):

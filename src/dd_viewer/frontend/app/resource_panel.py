@@ -52,8 +52,8 @@ def short_text(text,limit=MAX_BUTTON_TEXT):
 
 
 class ResourcePanel(QWidget):
-    def __init__(self,shell,bridge,saved_service,skin_service,book_service,colour_service,text_service,font_service,glossary,media_service,layout_service,
-            animation_service):
+    def __init__(self,shell,bridge,saved_service,skin_service,book_service,colour_service,text_service,font_service,glossary,desk,
+            media_service,layout_service,animation_service):
         super().__init__()
         self.setObjectName("resourcePanel")
         self.shell,self.bridge=shell,bridge
@@ -89,7 +89,7 @@ class ResourcePanel(QWidget):
         self.work.say_status=self.say_status
         outer.insertWidget(1,self.work)
         outer.addWidget(self.saved_view,1)
-        self.text_view=TextView(shell,bridge,self.work,text_service,colour_service,font_service,glossary,self.ask_text)
+        self.text_view=TextView(shell,bridge,self.work,text_service,colour_service,font_service,glossary,self.ask_text,desk)
         self.text_scope=self.media_scope=None
         self.text_view.hide()
         outer.addWidget(self.text_view,1)
@@ -783,7 +783,9 @@ def create(shell,bridge):
     from dd_viewer.backend.services.modding.saved_media import SavedMediaService
     from dd_viewer.backend.services.modding.saved_skins import SavedSkinService
     from dd_viewer.backend.services.modding.saved_texts import SavedTextService
+    from dd_viewer.backend.services.texttools.desk import TextDesk
     saved=SavedResourceService(app_context().workspace_saves())
-    return ResourcePanel(shell,bridge,saved,SavedSkinService(saved),SavedBookService(saved),SavedColourService(saved),SavedTextService(saved),
-        SavedFontService(saved),GlossaryService(app_context().app_root),SavedMediaService(saved),SavedLayoutService(saved),
-        SavedAnimationService(saved))
+    books,glossary=SavedBookService(saved),GlossaryService(app_context().app_root)
+    return ResourcePanel(shell,bridge,saved,SavedSkinService(saved),books,SavedColourService(saved),SavedTextService(saved),
+        SavedFontService(saved),glossary,TextDesk(saved,books,app_context().app_root,glossary.terms),
+        SavedMediaService(saved),SavedLayoutService(saved),SavedAnimationService(saved))

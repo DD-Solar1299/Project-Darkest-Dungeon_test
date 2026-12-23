@@ -8,12 +8,13 @@ import re
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout,QLabel,QMenu,QTableWidgetItem
 from dd_viewer.frontend.app.text_colours_view import swatch
-from dd_viewer.frontend.app.translation_panel import TranslationPanel
+from dd_viewer.frontend.app.translation_panel import PAGE,TranslationPanel
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton
 from dd_viewer.shared.models.text_colours import resolve
 
 MAX_MENU=40
+BOOK="book"
 MAX_WORDS=12
 _TAG=re.compile(r"\{colour_start\|([^{}|]+)\}|\{colour_end\}")
 
@@ -34,8 +35,8 @@ def coloured(text,colours):
 
 
 class TextTranslationView(TranslationPanel):
-    def __init__(self,shell,bridge,book,service,colours,glossary):
-        self.book,self.service,self.colours,self.glossary=book,service,colours,glossary
+    def __init__(self,shell,bridge,book,service,colours,glossary,desk):
+        self.book,self.service,self.colours,self.glossary,self.desk=book,service,colours,glossary,desk
         self.drafts={}                      # (language, source, file, key, occurrence) -> unsaved text
         self.current=None
         self.filling=True
@@ -81,6 +82,48 @@ class TextTranslationView(TranslationPanel):
             self.detail_source.setAccessibleName(self.ui("alpha.translation.col.reference"))
             self.detail_target.setAccessibleName(self.ui("alpha.translation.col.target"))
 
+    # -- the book as a source -------------------------------------------
+    def fill_sources(self):
+        """The texts of the open book can be translated too, such as those made from a .loc2."""
+        mine=self.source.currentData()==BOOK
+        super().fill_sources()
+        self.source.blockSignals(True)
+        self.source.insertItem(1,self.ui("alpha.texttools.book_source"),BOOK)
+        if mine:
+            self.source.setCurrentIndex(1)
+        self.source.blockSignals(False)
+
+    def show_book(self,reference,target):
+        self.fill_sources()
+        self.query.clear()
+        for box,value in ((self.reference,reference),(self.target,target),(self.source,BOOK),(self.status_filter,"ALL")):
+            box.blockSignals(True)
+            box.setCurrentIndex(max(0,box.findData(value)))
+            box.blockSignals(False)
+        self.loaded=False
+
+    def request(self,offset):
+        if self.source.currentData()!=BOOK:
+            return super().request(offset)
+        reference,target=self.reference.currentData(),self.target.currentData()
+        if reference==target:
+            self.status.setText(self.ui("alpha.translation.distinct_languages"))
+            return False
+        self.task_id=self.queued=None           # an answer for the registered sources comes too late now
+        self.loaded=True
+        self.show_page(self.desk.book_page(self.book.texts,reference,target,self.status_filter.currentData() or "ALL",
+            self.query.text(),offset,PAGE,self.ui("alpha.texttools.book_source")))
+        return True
+
+    def shown_rows(self):
+        """(reference, target, ((row, text now, changed here), ...)) of the page on screen."""
+        page=self.page
+        if page is None:
+            return self.reference.currentData(),self.target.currentData(),()
+        mine=self.source.currentData()==BOOK
+        return page.source_language,page.target_language,tuple((r,self.text_of(r),self.draft_key(r) in self.drafts or
+            (r.status in ("OK","MULTI") if mine else self.book_text(r) is not None)) for r in page.rows)
+
     # -- rows -----------------------------------------------------------
     def draft_key(self,row):
         return self.page.target_language,row.source_id,row.file_path,row.key,row.occurrence
@@ -104,7 +147,7 @@ class TextTranslationView(TranslationPanel):
         state=self.ui("alpha.translation.status."+row.status.lower())
         if self.draft_key(row) in self.drafts:
             state=self.say("draft")
-        elif self.book_text(row) is not None:
+        elif self.source.currentData()!=BOOK and self.book_text(row) is not None:
             state=self.say("in_book")
         for column,text in ((2,self.text_of(row)),(3,state)):
             item=QTableWidgetItem(text.replace("\n"," ⏎ ")[:300])
@@ -119,6 +162,10 @@ class TextTranslationView(TranslationPanel):
         self.current=index if 0<=index<len(rows) else None
         if self.current is not None:
             self.detail_target.setPlainText(self.text_of(rows[index]))
+            key=rows[index].key
+            rules=self.desk.rules(key,self.page.target_language,self.shell.language)
+            self.detail_meta.setText("\n".join([self.desk.about(key,self.shell.language,[r.key for r in rows]),self.detail_meta.text(),
+                *([self.ui("alpha.texttools.rules").format(text=" ".join(rule for _,rule in rules))] if rules else [])]))
         self.filling=False
         self.update_preview()
 
@@ -173,6 +220,8 @@ class TextTranslationView(TranslationPanel):
             or idle and self.book_text(row) is not None))
 
     def book_changed(self):
+        if self.source.currentData()==BOOK and self.loaded:
+            self.request(self.offset)
         if self.page is not None:
             for i in range(len(self.page.rows)):
                 self.mark(i)
