@@ -5,6 +5,7 @@ The app discovers every file in this package at start and merges what each decla
 
 - ``groups``     new sidebar groups (e.g. a new "data analysis" group).
 - ``routes``     new routes (``ModuleRoute``) or existing route ids (``"monster.viewer"``) to enable.
+- ``moved``      ``(old route id, dd1:// address)`` of menus that became a part of this screen.
 - ``panel``      ``"package.module:Class"`` built as ``Class(shell, bridge)``. The panel has
                  ``translate()``, ``show_route(route)`` and, when it accepts address parameters,
                  ``open_params(route, params)``. One panel may serve several routes. A module route
@@ -17,7 +18,8 @@ The app discovers every file in this package at start and merges what each decla
 - ``app_context()`` gives panels and factories the app data folder, protected folders and the
                  saved-Workspace storage (``app_context().workspace_saves()``).
 - ``strings``    a JSON file next to the module file: ``{"ko": {...}, "en": {...}}``. Keys start with
-                 ``"alpha.<module_id>."``; other UI languages fall back to English.
+                 ``"alpha.<module_id>."``; other UI languages use
+                 ``frontend/Languages/More`` and then English. Menu names are the key ``menu.<id>`` there.
 - ``categories`` extra shared-catalog categories as plain dicts (CatalogCategory fields), served by
                  ``catalog_provider`` = ``"package.module:factory"`` → object with ``list``, ``find`` and
                  ``detail`` like ``CatalogService``.
@@ -61,6 +63,7 @@ class ScreenModule:
     module_id: str
     routes: tuple = ()            # ModuleRoute (new) or str (existing route id to enable)
     groups: tuple = ()
+    moved: tuple = ()             # (old route id, address): no menu any more, the address opens instead
     panel: str | None = None
     address_params: frozenset = frozenset()
     read_scope: str | None = None
@@ -173,6 +176,12 @@ def strings(language):
                 raise ValueError(f"module {m.module_id}: string key {key!r} must start with {prefix!r}")
             out[key] = value
     return out
+
+
+def menu_names(language):
+    """``menu.<id>`` → name of every module group and new route, so that language files can translate them."""
+    return {f"menu.{getattr(item, 'group_id', None) or item.route_id}": getattr(item, language)
+            for m in modules() for item in (*m.groups, *m.routes) if not isinstance(item, str)}
 
 
 def module_for_scope(scope):

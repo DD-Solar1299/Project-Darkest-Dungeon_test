@@ -11,10 +11,12 @@ from dd_viewer.frontend.app.navigation_state import NavigationState
 from dd_viewer.shared.models.navigation import RouteSupport,RouteResolution
 from dd_viewer.frontend.app.read_panel import ReadPanel
 from dd_viewer.frontend.app.workspace_page import WorkspacePage
-from dd_viewer.frontend.components.theme import palette,stylesheet,tokens
+from dd_viewer.frontend.components.theme import look_problem,palette,set_look,stylesheet,tokens
 from dd_viewer.frontend.components.icons import icon,set_icon,tint
 from dd_viewer.frontend.components.camp_banner import CampBanner
 from dd_viewer.frontend.app.preferences_panel import PreferencesPanel
+from dd_viewer.frontend.app.extension_panel import extension_service
+from dd_viewer.frontend.app.words_panel import load_user_words
 from dd_viewer.frontend.app.diagnostics_panel import DiagnosticsPanel,STATE_LABELS
 from dd_viewer.shared.models.preferences import FavoriteKind,FavoriteTarget,SettingsPatch
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -128,7 +130,7 @@ class GroupWidget(QFrame):
         state=self.shell.state
         name=self.shell.route_label(self.group)
         opened=state.expanded(self.group.group_id)
-        self.button.setText("" if state.collapsed else name)
+        self.button.setText("" if state.collapsed else name.replace("&","&&"))
         colors=self.shell.colors
         self.button.arrow=(icon("chevron_up" if opened else "chevron_down",colors["brand_text"])
             if self.group.routes and not state.collapsed else None)
@@ -146,7 +148,7 @@ class GroupWidget(QFrame):
         self.sub.setVisible(bool(self.group.routes) and state.expanded(self.group.group_id))
         for route,button in self.items:
             label=self.shell.route_label(route)
-            button.setText(label)
+            button.setText(label.replace("&","&&"))     # a single & marks a shortcut letter
             button.setAccessibleName(label)
             # Deferred routes remain visible but cannot open V2 screens.
             button.setEnabled(route.support is RouteSupport.READY)
@@ -188,6 +190,9 @@ class AppShell(QMainWindow):
         self.diagnostic_panel=None
         self.applied_settings=settings_service.get().data if settings_service is not None else None
         self.language=self.applied_settings.ui_language if self.applied_settings else "koreana"
+        self.look=None               # AddonLook in use (Settings > links and add-ons)
+        self._theme="dark"
+        load_user_words(self)
         self.version=version
         self.bridge=bridge
         self.setWindowTitle("DD Viewer")
@@ -354,7 +359,7 @@ class AppShell(QMainWindow):
                 from dd_viewer.frontend.app.catalog_panel import CatalogPanel
                 self.catalog_panel=CatalogPanel(self,bridge)
                 self.page_layout.addWidget(self.catalog_panel)
-            if navigation.resolve_menu('tools.translation').supported:
+            if navigation.resolve_menu('tools.translation').supported and navigation.moved('tools.translation') is None:
                 from dd_viewer.frontend.app.translation_panel import TranslationPanel
                 self.translation_panel=TranslationPanel(self,bridge)
                 self.page_layout.addWidget(self.translation_panel)
@@ -424,7 +429,8 @@ class AppShell(QMainWindow):
             button.setFixedSize(38,28)
         root.addWidget(self.bottom)
         self._system_dark=self.palette().window().color().lightness()<128
-        self.preview_theme(self.applied_settings.theme if self.applied_settings else "dark")
+        self._theme=self.applied_settings.theme if self.applied_settings else "dark"
+        self.refresh_look()
         self.resize(1280,800)
         # Start with no control highlighted; the first Tab goes to the toolbar.
         central.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
@@ -513,7 +519,22 @@ class AppShell(QMainWindow):
         self.lang.setCurrentIndex(self.lang.findData(self.language))
         self.lang.blockSignals(False)
 
+    def preview_look(self,look):
+        """Paint the whole program with this look; None is the program's own."""
+        home=self.home_purpose.current_layout()
+        self.look=look
+        set_look(look)
+        self.preview_theme(self._theme)
+        if self.home_purpose.current_layout()!=home:
+            self.home_purpose.render()
+
+    def refresh_look(self):
+        """Use the first look add-on that is on, shown and readable."""
+        looks=extension_service(self).looks()
+        self.preview_look(next((look for _,look in looks if look_problem(look) is None),None))
+
     def preview_theme(self,theme):
+        self._theme=theme
         if hasattr(self,"_system_dark"):
             self.colors=tokens(theme,system_dark=self._system_dark)
             self.setPalette(palette(theme,system_dark=self._system_dark))
@@ -765,7 +786,7 @@ class AppShell(QMainWindow):
         menu.setToolTipsVisible(True)
         menu.setTitle(self.route_label(group))
         for route in group.routes:
-            action=menu.addAction(self.route_label(route))
+            action=menu.addAction(self.route_label(route).replace("&","&&"))
             action.setData(route.route_id)
             action.setEnabled(route.support is RouteSupport.READY)
             if route.support is not RouteSupport.READY:action.setToolTip(self.reason(route.support))
@@ -838,6 +859,9 @@ class AppShell(QMainWindow):
         return result
 
     def open_route(self,key):
+        moved=self.state.service.moved(key)
+        if moved is not None:
+            return self.open_address(moved)
         if self.hero_viewer_panel is not None and self.hero_viewer_panel.copy_dialog is not None:
             return RouteResolution(key,False,'hero_copy_dialog_open')
         if self.state.active_route=='settings' and key!='settings' and self.preference_panel is not None and self.state.service.resolve_menu(key).supported:

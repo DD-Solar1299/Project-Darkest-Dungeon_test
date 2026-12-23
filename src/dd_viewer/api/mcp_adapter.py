@@ -20,6 +20,7 @@ from dd_viewer.api.methods import METHODS
 from dd_viewer.shared.models.catalog import CATEGORY_BY_ID
 from dd_viewer.shared.models.creation import RECIPES
 from dd_viewer.shared.models.mod_builder import MODES, NUMERIC
+from dd_viewer.shared.models.dll_edit import EDIT_KINDS, SEARCHABLE
 from dd_viewer.shared.models.overwrite_package import KINDS
 
 LATEST = "2025-11-25"
@@ -68,6 +69,12 @@ _PLAN = {"plan": {"type": "object", "description": "A whole creation plan, inste
          "known": {"type": "object", "description": "{kind: [ids]} from dd1_creation_ids, to check references."}}
 
 
+_DLL_FILE = {"type": "string", "description": "Full path of a DLL file on this PC."}
+_DLL_CHANGE = {"type": "object", "description": "One replacement of the same length. Give value (new text or number) or new (bytes as hex).",
+               "properties": {"at": {"type": ["string", "integer"], "description": "Position in the file, e.g. \"0x1a2b0\"."},
+                              "kind": {"enum": list(EDIT_KINDS)}, "value": {"type": ["string", "number"]}, "new": {"type": "string"},
+                              "old": {"type": "string", "description": "Expected bytes as hex; read from the DLL when left out."},
+                              "note": {"type": "string"}}, "required": ["at", "kind"]}
 _SAMPLES = {"type": "object", "description": "Records the combat and quests forms start from, as dd1_creation_samples returns them for filters {\"ids\": [...]}."}
 
 
@@ -177,6 +184,24 @@ TOOLS: dict[str, tuple[str, dict]] = {
                                                                 "title": _STR, "borrow_art": {"type": "boolean"},
                                                                 "choices": {"type": "object", "description": "{\"<kind> <missing id>\": \"<Black Reliquary id>\" or \"\" to take it out}"},
                                                                 "max_rows": _ROWS}, ("source", "br"))}),
+    "dd1_mod_dll_find_dlls": ("mod.dll.find_dlls", {"description": "DLL mods in the given mod folders and next to the game program.",
+                                                    "inputSchema": _schema({"folders": {"type": "array", "items": _FOLDER}, "game": _GAME, "max_rows": _ROWS})}),
+    "dd1_mod_dll_inspect": ("mod.dll.inspect", {"description": "What a DLL mod is, the settings files it names and whether the game functions it needs exist in this game. Read as bytes, never run.",
+                                                "inputSchema": _schema({"source": _DLL_FILE, "game": _GAME, "max_rows": _ROWS}, ("source",))}),
+    "dd1_mod_dll_texts": ("mod.dll.texts", {"description": "Texts stored in a DLL with file position and room in bytes.",
+                                            "inputSchema": _schema({"source": _DLL_FILE, "text": _STR, "sentences": {"type": "boolean", "description": "Only texts that read like sentences (default true)."},
+                                                                    "max_rows": _ROWS}, ("source",))}),
+    "dd1_mod_dll_find_value": ("mod.dll.find_value", {"description": "File positions in a DLL that hold a number.",
+                                                      "inputSchema": _schema({"source": _DLL_FILE, "kind": {"enum": list(SEARCHABLE)}, "value": {"type": ["string", "number"]},
+                                                                              "max_rows": _ROWS}, ("source", "kind", "value"))}),
+    "dd1_mod_dll_edit": ("mod.dll.edit", {"description": "Check one change to a DLL and complete it with the old bytes. Nothing is written.",
+                                          "inputSchema": _schema({"source": _DLL_FILE, "change": _DLL_CHANGE, "max_rows": _ROWS}, ("source", "change"))}),
+    "dd1_mod_dll_compare": ("mod.dll.compare", {"description": "The changes between a DLL and a changed copy of it of the same size.",
+                                                "inputSchema": _schema({"source": _DLL_FILE, "changed": _DLL_FILE, "max_rows": _ROWS}, ("source", "changed"))}),
+    "dd1_mod_dll_read_list": ("mod.dll.read_list", {"description": "A saved list of DLL changes; with source, refused unless it was made for that exact DLL.",
+                                                    "inputSchema": _schema({"path": {**_STR, "description": "Full path of a dll_edits.json."}, "source": _DLL_FILE, "max_rows": _ROWS}, ("path",))}),
+    "dd1_mod_dll_plan": ("mod.dll.plan", {"description": "Check a set of DLL changes together, with the fit to this game before and after. Nothing is written; the changed copy is made in the app.",
+                                          "inputSchema": _schema({"source": _DLL_FILE, "edits": {"type": "array", "items": _DLL_CHANGE}, "game": _GAME, "max_rows": _ROWS}, ("source", "edits"))}),
     "dd1_mod_creation_check": ("mod.creation.check", {"description": "Check a system/overhaul creation plan: missing pieces, broken links, lost outputs. Give plan_id or plan.",
                                                       "inputSchema": _schema({**_PLAN, "max_rows": _ROWS})}),
     "dd1_mod_creation_combine": ("mod.creation.combine", {"description": "Preview the one mod made from a creation plan's finished pieces. Nothing is written. Give plan_id or plan.",

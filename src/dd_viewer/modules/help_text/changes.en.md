@@ -7,7 +7,7 @@ No version has been released yet. Included now:
 - **Browse**: heroes, monsters, curios, dungeons, hamlet and codex, with original and mod comparison
 - **Translate**: find missing text, edit in a workspace copy, build `.loc2`
 - **Manage mods**: list, order, conflict checks, game log comparison, order export
-- **Make mods**: per-group settings, merging, system and overhaul creation, DLC folders, overwrite packages, conversion for Black Reliquary, export
+- **Make mods**: per-group settings, merging, system and overhaul creation, DLC folders, overwrite packages, conversion for Black Reliquary, DLL edit, export
 - **Resource Manager**: image editing, skins, video and sound playback
 - **Analysis**: relations, systems, combat, balance, performance, reports
 - **Document export**: PowerPoint, Excel, Word, text

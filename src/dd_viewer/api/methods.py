@@ -240,6 +240,11 @@ def _br_convert():
     return create_service()
 
 
+def _dll_edit():
+    from dd_viewer.modules._dll_edit_setup import create_service
+    return create_service()
+
+
 def _creation():
     from dd_viewer.backend.services.creation.service import CreationService
     from dd_viewer.modules import app_context
@@ -413,6 +418,10 @@ METHODS: dict[str, Method] = {m.name: m for m in (
         ("mod.overwrite.plan", "modding.overwrite_package", _overwrite, ("source", "game", "kind", "title", "mods")),
         ("mod.overwrite.status", "modding.overwrite_package", _overwrite, ("folder", "game")),
         ("mod.br.plan", "modding.br_convert", _br_convert, ("source", "br", "dd1", "title", "choices", "borrow_art")),
+        *((f"mod.dll.{command}", "modding.dll_edit", _dll_edit, allowed) for command, allowed in (
+            ("find_dlls", ("folders", "game")), ("inspect", ("source", "game")), ("texts", ("source", "text", "sentences")),
+            ("find_value", ("source", "kind", "value")), ("edit", ("source", "change")), ("compare", ("source", "changed")),
+            ("read_list", ("path", "source")), ("plan", ("source", "edits", "game")))),
     )),
     *(Method(name, 2, local=_folder_command(name, "creation.service", _creation, allowed, prepare), slow=True)
       for name, allowed, prepare in (

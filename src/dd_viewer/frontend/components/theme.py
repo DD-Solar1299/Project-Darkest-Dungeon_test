@@ -5,6 +5,7 @@ top bar, a tree menu, white work panels with colored title strips, folder tabs a
 a colored title. Ember is the single highlight color. Screens never hard-code colors; they use
 the tokens here or the widget properties the stylesheet understands (component, actionRole, tone).
 """
+import re
 from types import MappingProxyType
 from PySide6.QtGui import QColor,QPalette
 from dd_viewer.frontend.components import theme_images  # noqa: F401  registers :/dd_viewer/theme images
@@ -46,13 +47,94 @@ def _is_dark(theme,system_dark):
     return theme=="dark" or (theme=="system" and system_dark)
 
 
+_look=None       # AddonLook of the one look add-on in use, or None
+_painted=None    # the tokens the program was last painted with
+
+
+def set_look(look):
+    """Change colors, text size and corners until the next call; None goes back to the program's own look."""
+    global _look
+    _look=look
+
+
+def painted(widget):
+    """Tokens for a window by its palette (brand colors are not palette roles)."""
+    dark=widget.palette().window().color().lightness()<128
+    if _painted is not None and dark==(QColor(_painted["bg_app"]).lightness()<128):
+        return _painted
+    return DARK if dark else LIGHT
+
+
+def contrast(a,b):
+    """WCAG contrast ratio of two #rrggbb colors."""
+    def light(color):
+        parts=[int(color[i:i+2],16)/255 for i in (1,3,5)]
+        r,g,b=(v/12.92 if v<=0.04045 else ((v+0.055)/1.055)**2.4 for v in parts)
+        return 0.2126*r+0.7152*g+0.0722*b
+    high,low=sorted((light(a),light(b)),reverse=True)
+    return (high+0.05)/(low+0.05)
+
+
+# Text that must stay readable whatever a look changes: (text, background).
+READABLE=(("text_primary","bg_app"),("text_primary","surface_panel"),("text_primary","surface_input"),
+    ("text_primary","surface_sidebar"),("text_primary","surface_raised"),("text_muted","surface_sidebar"),
+    ("text_muted","surface_panel"),("on_brand","brand"),("on_brand","brand_deep"),("on_accent","accent"),
+    ("selection_text","accent_soft"),("brand_text","brand_soft"),("brand_text","surface_panel"))
+MIN_CONTRAST=3.0
+
+
+def look_problem(look):
+    """"look_contrast" when a look would make some text unreadable, else None."""
+    for base,changed in ((DARK,look.dark),(LIGHT,look.light)):
+        colors={**base,**dict(changed)}
+        if changed and any(contrast(colors[a],colors[b])<MIN_CONTRAST for a,b in READABLE):
+            return "look_contrast"
+    return None
+
+
+def _mix(a,b,share):
+    """``share`` of b in a."""
+    parts=[(int(a[i:i+2],16),int(b[i:i+2],16)) for i in (1,3,5)]
+    return "#"+"".join(f"{round(x+(y-x)*share):02x}" for x,y in parts)
+
+
+def _on(color):
+    return max(("#ffffff","#14161c"),key=lambda text:contrast(text,color))
+
+
+def look_colors(dark,*,background=None,panel=None,text=None,brand=None,accent=None):
+    """A full, matching token set from the few colors a person picks."""
+    base=DARK if dark else LIGHT
+    c={}
+    if background or panel or text:
+        back,area=background or base["bg_app"],panel or base["surface_panel"]
+        ink=text or (base["text_primary"] if contrast(base["text_primary"],area)>=4.5 else _on(area))
+        c.update(bg_app=back,surface_panel=area,surface_sidebar=_mix(area,back,0.35),surface_input=_mix(area,back,0.5) if dark else area,
+            surface_raised=_mix(area,ink,0.08),surface_hover=_mix(area,ink,0.15),text_primary=ink,text_muted=_mix(ink,area,0.3),
+            text_disabled=_mix(ink,area,0.5),border_default=_mix(area,ink,0.22),border_divider=_mix(area,ink,0.12),scroll_handle=_mix(area,ink,0.3))
+    area,ink=c.get("surface_panel",base["surface_panel"]),c.get("text_primary",base["text_primary"])
+    if brand or c:
+        color=brand or base["brand"]
+        c.update(brand=color,brand_deep=_mix(color,"#000000",0.2),on_brand=_on(color),on_brand_muted=_mix(_on(color),color,0.2),
+            brand_soft=_mix(area,color,0.15),brand_text=_mix(ink,color,0.25))
+    if accent or c:
+        color=accent or base["accent"]
+        c.update(accent=color,accent_hover=_mix(color,ink,0.2),accent_soft=_mix(area,color,0.18),on_accent=_on(color),
+            border_focus=color,selection_text=_mix(ink,color,0.2))
+    return c
+
+
 def tokens(theme,*,system_dark):
-    return DARK if _is_dark(theme,system_dark) else LIGHT
+    dark=_is_dark(theme,system_dark)
+    base=DARK if dark else LIGHT
+    changed=() if _look is None else (_look.dark if dark else _look.light)
+    return MappingProxyType({**base,**dict(changed)}) if changed else base
 
 
 def palette(theme,*,system_dark=True):
     """Same tokens for the parts Qt paints itself (scroll viewports, item views, links)."""
-    c=tokens(theme,system_dark=system_dark)
+    global _painted
+    c=_painted=tokens(theme,system_dark=system_dark)
     result=QPalette()
     role=QPalette.ColorRole
     for key,name in ((role.Window,"bg_app"),(role.WindowText,"text_primary"),(role.Base,"surface_input"),
@@ -69,10 +151,12 @@ def palette(theme,*,system_dark=True):
 
 def stylesheet(theme,*,system_dark=True):
     c=tokens(theme,system_dark=system_dark)
-    image=":/dd_viewer/theme/"+("dark" if c is DARK else "light")+"_"
+    image=":/dd_viewer/theme/"+("dark" if QColor(c["surface_input"]).lightness()<128 else "light")+"_"
     r,card=RADIUS["control"],RADIUS["card"]
+    if _look is not None and _look.corner is not None:
+        r,card=_look.corner,_look.corner and _look.corner+3
     fonts=",".join(f'"{name}"' for name in FONT_FAMILIES)
-    return f"""
+    sheet=f"""
         QWidget {{ color:{c['text_primary']}; font-family:{fonts}; font-size:{TYPE_SIZE['body']}px; }}
         QMainWindow {{ background:{c['bg_app']}; }}
         QDialog,QWidget#quickLookupWindow {{ background:{c['surface_panel']}; }}
@@ -136,7 +220,7 @@ def stylesheet(theme,*,system_dark=True):
         QLabel#bannerText {{ color:#dccfc6; }}
         QLabel#homePurposeHeading,QLabel#catalogTitle {{ color:{c['brand_text']}; font-size:18px; font-weight:700; }}
         QLabel#homePurposeTitle {{ background:{c['brand_soft']}; color:{c['brand_text']}; font-size:{TYPE_SIZE['panel']}px; font-weight:600; padding:9px 16px;
-            border-bottom:1px solid {c['border_default']}; border-top-left-radius:{card-1}px; border-top-right-radius:{card-1}px; }}
+            border-bottom:1px solid {c['border_default']}; border-top-left-radius:{max(card-1,0)}px; border-top-right-radius:{max(card-1,0)}px; }}
         QLabel[tone="muted"] {{ color:{c['text_muted']}; }}
         QLabel#notice {{ background:{c['accent_soft']}; color:{c['warning']}; border-radius:{r}px; padding:8px 12px; }}
 
@@ -226,3 +310,7 @@ def stylesheet(theme,*,system_dark=True):
         QLabel[dataState="LOADING"] {{ color:{c['info']}; }}
         QLabel[dataState="READY"] {{ color:{c['success']}; }}
     """
+    if _look is not None and _look.text_size is not None:
+        scale=_look.text_size/TYPE_SIZE["body"]
+        sheet=re.sub(r"font-size:(\d+)px",lambda m:f"font-size:{round(int(m[1])*scale)}px",sheet)
+    return sheet

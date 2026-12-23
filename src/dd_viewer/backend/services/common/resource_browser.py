@@ -13,17 +13,19 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 from dd_viewer.backend.resources.media import MediaChanged, read_media
 from dd_viewer.backend.services.common.resources import ResourceService
+from dd_viewer.backend.services.common.text_colours import TextColourService
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode, ErrorCategory, Severity, ErrorInfo
 from dd_viewer.shared.models.address import Address
 from dd_viewer.shared.models.catalog import (CATEGORIES, CATEGORY_BY_ENTITY, CatalogLink, CatalogSection,
     record_address, search_address)
 from dd_viewer.shared.models.identity import SourceType
-from dd_viewer.shared.models.resource_browser import (DETAIL_SCOPE, FILES_SCOPE, GROUPS, LIST_SCOPE, MAX_LINKS,
-    MAX_MEDIA_BYTES, MAX_PICKED, MAX_PICKED_BYTES, MAX_ROWS, MAX_TEXT, MEDIA_SCOPE, PLAYABLE, ResourceDetail, ResourceFiles,
-    ResourceMedia, ResourcePage, ResourceRow, group_of, resource_address, support_of, top_folder)
+from dd_viewer.shared.models.resource_browser import (AREAS, DETAIL_SCOPE, FILES_SCOPE, GROUPS, LIST_SCOPE, MAX_LINKS,
+    MAX_MEDIA_BYTES, MAX_PICKED, MAX_PICKED_BYTES, MAX_ROWS, MAX_TEXT, MEDIA_SCOPE, PLAYABLE, ROUTE, ResourceDetail, ResourceFiles,
+    ResourceMedia, ResourcePage, ResourceRow, group_of, in_area, resource_address, support_of, top_folder)
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.shared.models.snapshot import Verification
+from dd_viewer.shared.models.text_colours import COLOURS_SCOPE, USES_SCOPE
 
 COMMANDS = {
     "resource.list": {"access": "read", "summary": "List files of the registered sources with type and issues"},
@@ -133,6 +135,7 @@ class ResourceBrowserService:
     def __init__(self, store):
         self._store = store
         self._resources = ResourceService()
+        self._colours = TextColourService(store)
         self._cache = None                    # (revision, sources) -> _Inventory of the latest request
 
     def _inventory(self, sources, cancelled):
@@ -156,6 +159,10 @@ class ResourceBrowserService:
             return self.list(query, sources=sources, cancelled=cancelled)
         if query.scope == MEDIA_SCOPE:
             return self._media(query, sources, scopes, cancelled)
+        if query.scope == COLOURS_SCOPE:
+            return self._colours.colours(query.language, sources, scopes, cancelled)
+        if query.scope == USES_SCOPE:
+            return self._colours.uses(query.filters.get("name"), query.language, sources, cancelled)
         if query.scope == FILES_SCOPE:
             return self._files(query, sources, scopes, cancelled)
         if query.scope != DETAIL_SCOPE:
@@ -221,7 +228,7 @@ class ResourceBrowserService:
     def list(self, query, *, sources, cancelled=lambda: False):
         """``sources``: ((source_id, label), ...) already scoped by the caller.
 
-        Filters: ``group``, ``folder`` (top folder), ``issue`` (True = only files with an issue),
+        Filters: ``area`` (part of the Resource Manager), ``group``, ``folder`` (top folder), ``issue`` (True = only files with an issue),
         ``offset``. ``query.text`` matches the path. ``query.source_filter`` narrows the rows but
         same-path and texture lookups still use every source in ``sources``.
         """
@@ -231,8 +238,9 @@ class ResourceBrowserService:
         group = query.filters.get("group") or "ALL"
         folder = query.filters.get("folder")
         only_issues = query.filters.get("issue") or False
+        area = query.filters.get("area") or ""
         offset = query.filters.get("offset") or 0
-        if (group != "ALL" and group not in GROUPS) or type(offset) is not int or offset < 0 \
+        if (group != "ALL" and group not in GROUPS) or area not in AREAS or type(offset) is not int or offset < 0 \
                 or type(only_issues) is not bool or (folder is not None and not isinstance(folder, str)):
             return failure(ErrorCode.INVALID_INPUT, "alpha.resource.bad_filter")
         limit = min(query.page_request.limit if query.page_request is not None else 200, MAX_ROWS)
@@ -241,7 +249,7 @@ class ResourceBrowserService:
             inventory = self._inventory(sources, cancelled)
         except InterruptedError:
             return Result(ResultStatus.CANCELLED)
-        rows = inventory.rows
+        rows = [r for r in inventory.rows if in_area(r.path, r.group, area)] if area else inventory.rows
         if query.source_filter is not None:
             wanted = set(query.source_filter)
             rows = [r for r in rows if r.source_id in wanted]
@@ -380,5 +388,5 @@ class ResourceBrowserService:
                     if any(exists(e, data_id) for e in category.entity_types):
                         add(data_id, record_address(category.category_id, data_id))
         if group_of(item.path) == "TEXT":
-            add("", Address("tools.translation").format())
+            add("", Address(ROUTE, (("area", "text"),)).format())
         return tuple(links.values())

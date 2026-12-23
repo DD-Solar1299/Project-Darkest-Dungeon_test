@@ -148,7 +148,7 @@ def test_detail_records_duplicates_and_missing(tmp_path):
     monster = get("monsters/skeleton_defender/skeleton_defender_A/skeleton_defender_A.info.darkest")
     assert monster.support == "RECORDS" and monster.links[0].address.startswith("dd1://monster.list?id=skeleton_defender_A")
     text = get("localization/misc.string_table.xml")
-    assert text.support == "TRANSLATION" and [l.address for l in text.links] == ["dd1://tools.translation"]
+    assert text.support == "TRANSLATION" and [l.address for l in text.links] == ["dd1://tools.resource_manager?area=text"]
     assert svc.detail("nope.png", sources=sources).status is ResultStatus.ERROR
     assert svc.detail("panels/copy.png", sources=sources[:1]).status is ResultStatus.ERROR     # out of scope
     assert svc.detail(None, sources=sources).status is ResultStatus.ERROR
