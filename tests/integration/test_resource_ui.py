@@ -807,3 +807,69 @@ def test_layouts(tmp_path,monkeypatch):
         assert not panel.part.isVisibleTo(panel)
     finally:
         w.close();session.close();set_app_context(before)
+
+
+def test_animations(tmp_path,monkeypatch):
+    import time
+    from dd_viewer.frontend.app import animation_view as module,resource_panel as panel_module,work_book as book_module
+    from tests.unit.test_resource_browser import atlas,png,skel
+    from dd_viewer.modules import AppContext,app_context,set_app_context
+    game=tmp_path/"game"
+    base_fixture(game);fill_base(game)
+    for who,name in (("crusader","smite"),("vestal","glow")):
+        for ext,raw in (("skel",skel()),("atlas",atlas(f"{who}.sprite.{name}.png")),("png",png(8,8,3 if name=="glow" else 5))):
+            put(game,f"heroes/{who}/fx/{who}.sprite.{name}.{ext}",raw)
+    put(game,"heroes/crusader/crusader.art.darkest",b'combat_skill: .id "smite" .anim "attack" .fx "smite"\n')
+    root=tmp_path/"app";root.mkdir()
+    before=app_context()
+    set_app_context(AppContext(app_root=root))
+    session=create_read_session(app_root=root)
+    register(session,game)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.translation","tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",SyncBridge(session),favorites=fav,settings_service=settings)
+    try:
+        panel=w.module_panels["resource"]
+        owner,view=panel.saved_view,panel.animation_view
+        def ready():
+            for _ in range(300):
+                settle()
+                if not owner.busy and owner.task_id is None and not owner.list_pending and panel.task_id is None and panel.queued is None:
+                    settle()
+                    if not owner.busy and owner.task_id is None:return
+                time.sleep(.01)
+            raise AssertionError("animation view stayed busy")
+        monkeypatch.setattr(module,"confirm",lambda *a:asked.append(a[2]) or True)
+        monkeypatch.setattr(book_module.QInputDialog,"getText",lambda *a,**k:("효과 북",True))
+        asked,offered=[],[]
+        def choose(word):
+            def run(self):
+                offered[:]=[text for text,_ in self.choices]
+                return next((v,) for text,v in self.choices if word in text)
+            monkeypatch.setattr(module.PickDialog,"choose",run)
+        w.open_address("dd1://tools.resource_manager?area=animation");ready()
+        assert view.isVisibleTo(panel) and not panel.browser.isVisibleTo(panel) and view.table.rowCount()>=4
+        view.query.setText("crusader.sprite.smite");ready()
+        assert view.table.rowCount()==1 and "smite" in view.info.text() and not view.picture.pixmap().isNull()
+        choose("vestal.sprite.glow");view.buttons["replace"].click();ready()
+        files={f.path:f.size_bytes for f in panel.work.view.files}
+        assert {f"heroes/crusader/fx/crusader.sprite.smite.{e}" for e in ("skel","atlas","png")}<=set(files) and view.table.item(0,5).text()=="북"
+        view.buttons["reset"].click();ready()                # the title file stays
+        assert not any("smite" in f.path for f in panel.work.view.files)
+        monkeypatch.setattr(panel_module,"ask_change",lambda *_:True)
+        view.buttons["put"].click();ready()
+        assert "heroes/crusader/fx/crusader.sprite.smite.png" in {f.path for f in panel.work.view.files}
+        view.mode.setCurrentIndex(1);view.query.clear();ready()
+        assert view.table.rowCount()==1 and view.table.item(0,4).text()=="smite"
+        view.table.setCurrentCell(0,5)
+        choose("glow");view.buttons["effect"].click();ready()
+        assert offered[0].startswith("smite") and view.table.item(0,5).text()=="glow" and view.table.item(0,2).text()=="북"
+        assert "heroes/crusader/fx/crusader.sprite.glow.skel" in {f.path for f in panel.work.view.files}
+        view.table.setCurrentCell(0,5);view.buttons["no_effect"].click();ready()
+        assert view.table.item(0,5).text()=="" and view.table.item(0,4).text()=="smite"
+        view.buttons["reset_art"].click();ready()
+        assert view.table.item(0,2).text()!="북"
+        panel.part.setCurrentIndex(1);ready()
+        assert panel.browser.isVisibleTo(panel) and not view.isVisibleTo(panel) and panel.table.rowCount()>0
+    finally:
+        w.close();session.close();set_app_context(before)

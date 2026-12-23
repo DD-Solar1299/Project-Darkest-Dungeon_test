@@ -35,7 +35,7 @@ class AnimationSet:
     atlas: str | None
     pages: tuple[tuple[str, tuple[str, ...]], ...]      # name in the atlas, the files found for it
     version: str
-    size_bytes: int = 0
+    owners: tuple[tuple[UUID, str], ...] = ()           # every file with its source; a mod may use another source's picture
 
     @property
     def complete(self):

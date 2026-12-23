@@ -21,11 +21,11 @@ def list_sets(inventory):
         if not item.path.casefold().endswith(".skel"):
             continue
         atlas = next(iter(inventory.partner(item)), None)
-        pages = tuple((name, tuple(dict.fromkeys(f.path for f in inventory.find_page(atlas, name)))) for name in inventory.pages(atlas)) \
-            if atlas is not None else ()
+        homes = [(name, inventory.find_page(atlas, name)) for name in inventory.pages(atlas)] if atlas is not None else []
+        pages = tuple((name, tuple(dict.fromkeys(f.path for f in found))) for name, found in homes)
         version = item.observation.metadata.get("header_version") if item.observation is not None else None
         out.append(AnimationSet(item.source_id, item.label, item.path, atlas.path if atlas else None, pages, str(version or ""),
-            item.entry.size_bytes))
+            tuple(dict.fromkeys((f.source_id, f.path) for f in (item, *((atlas,) if atlas else ()), *(f for _, found in homes for f in found))))))
     return tuple(out)
 
 

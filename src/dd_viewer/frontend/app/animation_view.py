@@ -175,9 +175,9 @@ class AnimationView(QWidget):
         self.pages.blockSignals(True)
         self.pages.clear()
         if row is not None and not isinstance(row,SkillEffects):
-            for name,found in row.pages:
-                for path in found:
-                    self.pages.addItem(path,path)
+            for source,path in row.owners:
+                if path.casefold().endswith(".png"):
+                    self.pages.addItem(path,(str(source),path))
             lines=[row.skel.rpartition("/")[2],self.named(row.source_label),self.say("facts",version=row.version or "?",pages=len(row.pages))]
             lost=[name for name,found in row.pages if not found]
             if row.atlas is None:
@@ -206,16 +206,16 @@ class AnimationView(QWidget):
 
     def ask_picture(self):
         """Only when nothing else is being read: a picture never pushes a change aside."""
-        path,row=self.pages.currentData(),self.selected()
+        found,row=self.pages.currentData(),self.selected()
         self.picture.clear()
-        if path is None or row is None or self.waiting is not None or self.isHidden():
+        if found is None or row is None or self.waiting is not None or self.isHidden():
             return
-        self.picture_for=path
-        self.ask(DETAIL_SCOPE,{"path":path})
+        self.picture_for=tuple(found)
+        self.ask(DETAIL_SCOPE,{"source":found[0],"path":found[1]})
 
     def takes(self,detail):
         """True when this answer is the picture that was asked for here."""
-        if self.isHidden() or self.picture_for is None or detail.row.path.casefold()!=self.picture_for.casefold():
+        if self.isHidden() or self.picture_for is None or (str(detail.row.source_id),detail.row.path)!=self.picture_for:
             return False
         self.picture_for=None
         pixmap=preview(detail.image,360,300)
@@ -272,10 +272,10 @@ class AnimationView(QWidget):
         self.waiting=self.picture_for=None
 
     def put(self):
-        row=self.selected()
-        # Pictures of another source are named by path only; the set's own source is asked first.
-        own=tuple(dict.fromkeys(row.files))
-        return self.put_files(tuple((str(row.source_id),p) for p in own))
+        one={}
+        for source,path in self.selected().owners:      # one file for each path: the first source found
+            one.setdefault(path.casefold(),(str(source),path))
+        return self.put_files(tuple(one.values()))
 
     def replace(self):
         row=self.selected()
