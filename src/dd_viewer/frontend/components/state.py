@@ -75,9 +75,10 @@ class ViewStateLabel(QLabel):
         self.setWordWrap(True)
         self.presentation=Presentation(DataState.INITIAL)
 
-    def present(self,presentation,translate,*,detail=""):
+    def present(self,presentation,translate,*,detail="",brief=False):
+        """``brief`` shows only the plain sentence in ``detail``; the state still sets the color."""
         self.presentation=presentation
-        self._last_render=(presentation,translate,detail)
+        self._last_render=(presentation,translate,detail,brief)
         ui=self.ui
         state=ui("display.state."+presentation.data.value.lower()) if ui else translate(*LABELS[presentation.data])
         verification=(ui("status.verification") if ui else translate("검증","Verification"))+": "+presentation.verification.value
@@ -88,7 +89,7 @@ class ViewStateLabel(QLabel):
         if presentation.index_revision is not None:
             text+=ui("field.index_revision_value").format(presentation_index_revision=presentation.index_revision) if ui else f" · Index revision: {presentation.index_revision}"
         if detail:
-            text+="\n"+detail
+            text=detail if brief else text+"\n"+detail
         self.setText(text)
         self.setAccessibleName(text)
         self.setProperty("dataState",presentation.data.value)
@@ -98,8 +99,8 @@ class ViewStateLabel(QLabel):
 
     def translate_current(self):
         if self._last_render is not None:
-            presentation,translate,detail=self._last_render
-            self.present(presentation,translate,detail=detail)
+            presentation,translate,detail,brief=self._last_render
+            self.present(presentation,translate,detail=detail,brief=brief)
 
 
 def present_status_badge(widget,text,*,state=None):
