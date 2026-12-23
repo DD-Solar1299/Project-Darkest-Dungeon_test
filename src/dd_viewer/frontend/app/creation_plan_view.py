@@ -2,9 +2,10 @@
 from copy import deepcopy
 
 from PySide6.QtGui import QGuiApplication
-from PySide6.QtWidgets import (QAbstractItemView, QGridLayout, QGroupBox, QHeaderView, QPlainTextEdit, QTableWidget, QTableWidgetItem,
-                               QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QAbstractItemView, QGridLayout, QGroupBox, QHeaderView, QPlainTextEdit, QScrollArea, QTableWidget,
+                               QTableWidgetItem,                               QVBoxLayout, QWidget)
 
+from dd_viewer.frontend.app.creation_flow_view import FlowView
 from dd_viewer.frontend.components import dialogs
 from dd_viewer.frontend.components.primitives import ReadOnlyText
 from dd_viewer.frontend.components.primitives import label as plain_label
@@ -137,6 +138,13 @@ class PlanView(QWidget):
         self.add_link_button = f.button("add_link", "creationAddLink", self.add_link)
         self.remove_link_button = f.button("remove_link", "creationRemoveLink", self.remove_link)
         f.row(box, self.add_link_button, self.remove_link_button)
+        self.flow_title = f.label("flow_hint")
+        box.addWidget(self.flow_title)
+        self.flow = FlowView()
+        self.flow.picked.connect(self.pick_piece)
+        self.flow_area = QScrollArea()
+        self.flow_area.setWidget(self.flow)
+        box.addWidget(self.flow_area)
 
     def _build_check(self, box):
         f = self.form
@@ -232,6 +240,17 @@ class PlanView(QWidget):
         self.render_combined()
         self.update_buttons()
 
+    def draw_flow(self):
+        layout, piece = self.service.flow_layout(self.plan), self.picked()
+        for widget in (self.flow_title, self.flow_area):
+            widget.setVisible(bool(layout["nodes"]))
+        words = lambda x: x["condition"].strip() or ("" if x["kind"] == "next" else self.words("l." + x["kind"]))
+        self.flow.show_flow(layout, {k: self.label_of(k) for k in layout["nodes"]}, words, piece["key"] if piece else None, self.words("flow_picture"))
+        self.flow_area.setFixedHeight(min(420, self.flow.height()) + self.flow_area.horizontalScrollBar().sizeHint().height() + 2 * self.flow_area.frameWidth())
+
+    def pick_piece(self, key):
+        self.pieces.selectRow(next(i for i, p in enumerate(self.plan["pieces"]) if p["key"] == key))
+
     @staticmethod
     def _select(widget, row):
         if widget.rowCount():
@@ -321,6 +340,7 @@ class PlanView(QWidget):
         self.combined.setPlainText("\n".join(lines))
 
     def update_buttons(self):
+        self.draw_flow()
         idle, piece = self.panel.job is None, self.picked()
         self.setEnabled(idle)               # the plan must not change under a running command
         row = self.pieces.currentRow()
@@ -514,7 +534,7 @@ class PlanView(QWidget):
     # ------------------------------------------------------------ checks and the combined mod
     def check(self):
         self.outputs = self.panel.mods()
-        self.checked = self.service.check(self.plan, self.panel.known)
+        self.checked = self.service.check(self.plan, self.panel.known, self.panel.places)
         self.render_report()
 
     def combine(self):

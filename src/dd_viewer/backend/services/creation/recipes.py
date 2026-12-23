@@ -11,6 +11,7 @@ from uuid import uuid4
 
 from dd_viewer.backend.localization.loc2 import Loc2Error, compile_string_table
 from dd_viewer.backend.services.creation import map_file
+from dd_viewer.backend.services.creation.hero_file import HeroFile
 from dd_viewer.backend.services.hamlet.mod_maker import references as event_references
 from dd_viewer.backend.services.modding import codex_template as ct
 from dd_viewer.shared.models.codex_draft import DRAFT_BY_ID, Draft
@@ -93,14 +94,16 @@ def build(recipe_id, mod_id, title, values, rows, known=(), samples=None):
         return _map(mod_id, title, values, rows, known, (samples or {}).get("quest") or {}, found)
     if recipe_id == "modes":
         return _modes(mod_id, title, values, rows, known, samples or {}, found)
+    heroes = []
     if recipe_id == "combat":
         drafts, made = _combat(mod_id, rows, known, (samples or {}).get("effect") or {}, found)
+        heroes = _into_skills(mod_id, rows, (samples or {}).get("hero") or {}, found) if made else []
     else:
         drafts, made = (_progression if recipe_id == "progression" else _conditional)(mod_id, values, rows, known, found)
     if not drafts:
         return _result(found)
     files, resources = _codex_files(mod_id, title, drafts, known, found)
-    return _result(found, files, resources, made)
+    return _result(found, [*files, *heroes], resources, made)
 
 
 def _codex_files(mod_id, title, drafts, known, found):
@@ -296,9 +299,29 @@ def _combat(mod_id, rows, known, samples, found):
                 found.add("warning", "buff_duration", f"{i}")
         drafts.append(Draft("effect", "effect: " + " ".join(" ".join(("." + k, *v)) for k, v in fields.items())))
         made.append({"type": "effect", "id": name, "name": name})
-    if made:
+    if made and not all(row["skill"] for row in rows):
         found.add("info", "effect_order", ".effect " + " ".join(f'"{m["id"]}"' for m in made))
     return drafts, made
+
+
+def _into_skills(mod_id, rows, samples, found):
+    """Changed copies of the hero files whose skills were chosen: every level of the skill gets the new effect after its own."""
+    heroes = {}
+    for i, row in enumerate(rows, 1):
+        if not row["skill"]:
+            continue
+        hero, _, skill = row["skill"].partition("/")
+        if hero not in heroes and hero in samples:
+            heroes[hero] = HeroFile(samples[hero])
+            found.add("warning", "mode_whole_file", samples[hero]["path"])
+        levels = heroes[hero].levels(skill) if hero in heroes else ()
+        if not levels:
+            found.add("error", "mode_skill", f"{i}")
+        for line in levels:
+            HeroFile.put(line, "effect", *HeroFile.get(line, "effect"), f'"{mod_id} combat {i}"')
+        if levels:
+            found.add("info", "effect_added", f"{i}: {skill}")
+    return [h.file() for h in heroes.values()]
 
 
 # ---------------------------------------------------------------- quests that open one after another
@@ -452,24 +475,10 @@ def _modes(mod_id, title, values, rows, known, samples, found):
     if sample is None:
         found.add("error", "mode_hero")
         return _result(found)
-    lines = [[n.name, [[f.name, [v.raw for v in f.values]] for f in n.fields]] for n in parse_darkest(sample["text"])[0]]
-
-    def get(line, key):
-        return next((v for k, v in line[1] if k == key), [])
-
-    def put(line, key, *new):
-        """Replaces the field where it stands, or adds it at the end."""
-        field = next((f for f in line[1] if f[0] == key), None)
-        if field is None:
-            line[1].append([key, list(new)])
-        else:
-            field[1] = list(new)
-
-    def ident(line):
-        return "".join(get(line, "id")).strip('"')
-
-    combat, modes = [x for x in lines if x[0] == "combat_skill"], [x for x in lines if x[0] == "mode"]
-    skills, has_form = list(dict.fromkeys(map(ident, combat))), len(modes) > 1
+    file = HeroFile(sample)
+    lines, combat, skills, get, put, ident = file.lines, file.combat, file.skills, file.get, file.put, file.ident
+    modes = [x for x in lines if x[0] == "mode"]
+    has_form = len(modes) > 1
 
     def skill_of(ref, where):
         name = ref.removeprefix(hero + "/")
@@ -558,7 +567,7 @@ def _modes(mod_id, title, values, rows, known, samples, found):
                     ("koreana", key, "변신: " + values["name"]), ("english", key, "Transform: " + english)]
     found.add("warning", "mode_whole_file", sample["path"])
     files, resources = _codex_files(mod_id, title, drafts, known, found) if drafts else ([{"path": "project.xml", "content": ct._project(title)}], [])
-    files.append({"path": sample["path"], "content": "".join(f"{name}: " + " ".join(" ".join(("." + k, *v)) for k, v in fields) + "\n" for name, fields in lines)})
+    files.append(file.file())
     if entries:
         files.append(_table(mod_id, entries, found))
     return _result(found, files, resources, [{"type": "hero", "id": hero, "name": values["name"] or sample["name"] or hero}])
