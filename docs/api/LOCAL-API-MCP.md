@@ -48,6 +48,7 @@ MCP 연결 프로그램은 별도 프로그램(`dd1-mcp`)이다. 게임 데이�
 | dd1_mod_builder_saved_copies / inspect_all / plan (2등급) | 모드 합치기 미리보기: 저장본 목록, 모드 내용, 합친 결과 계획과 충돌 |
 | dd1_mod_dlc_inspect / plan (2등급) | DLC 폴더 만들기 미리보기 |
 | dd1_mod_overwrite_plan / status (2등급) | 덮어쓰기 묶음 미리보기, 이미 만든 묶음의 적용 상태 |
+| dd1_mod_dll_find_dlls / inspect / texts / find_value / edit / compare / read_list / plan (2등급) | DLL 모드 읽기와 수정 미리보기: 게임과 맞는지, 문구와 값의 위치, 바꾼 뒤 상태 |
 | dd1_creation_ids / plans / requests | 등록된 자료의 ID 목록, 저장한 제작 계획 목록, 사용자가 외부 AI에 열어 둔 요청 |
 | dd1_creation_samples (2등급) | 전투·퀘스트 양식의 출발점이 되는 게임 기록. 원문이 들어 있어 2등급이다. `filters`의 `names_only`로 ID만 보고, `ids`로 고른 기록을 받아 `samples` 인자로 넘긴다 |
 | dd1_mod_creation_check / build / combine (2등급) | 시스템·오버홀 제작 미리보기: 계획 검사(`plan_id`로 저장한 계획 지정), 시스템 한 개의 파일(combat·quests는 `samples` 필요), 완성한 조각을 합친 모드 |
@@ -74,4 +75,4 @@ API는 Workspace 사본의 목록·계획 미리보기·확정을 하지 않는�
 `mod.hero_template.write`(파일 묶음 생성)는 API·MCP에 열지 않는다. 쓰기는 앱 화면 승인 규칙을 따른다. 외부 프로그램은 `ui.open`으로 영웅 제작 화면을 열어 입력 칸을 채우고, 사용자가 앱에서 확인 후 만든다. 화면 주소는 `hero_template.ADDRESS`를 따른다(PR 11 이후 `dd1://hero.settings?new=hero&id=..&base=..`, 그 전에는 `dd1://tools.mod_builder?kind=hero&id=..&base=..`). API 코드는 주소를 직접 쓰지 않으므로 화면 이동만 바뀐다.
 
 ## 모드 도구 쓰기 (가정, 2026-12-23)
-모드 합치기·DLC·덮어쓰기 묶음·시스템·오버홀 제작은 미리보기(plan)까지만 API에 연다. 저장·쓰기(`mod.builder.save`, `mod.dlc.write`, `mod.overwrite.write`, `mod.creation.save_*`·`write_tool`)는 앱 화면에서 사용자가 실행한다. 긴 목록은 기본 200줄로 줄이고(`max_rows`로 1~5000), 줄인 목록의 원래 길이는 `cut`에 적는다. 몬스터·던전·골동품·마을·도감의 모드 만들기 계획은 원문 텍스트가 있어야 해서 열지 않으며, `ui.open`으로 해당 설정 화면을 연다.
+모드 합치기·DLC·덮어쓰기 묶음·시스템·오버홀 제작은 미리보기(plan)까지만 API에 연다. 저장·쓰기(`mod.builder.save`, `mod.dlc.write`, `mod.overwrite.write`, `mod.dll.write`, `mod.creation.save_*`·`write_tool`)는 앱 화면에서 사용자가 실행한다. 긴 목록은 기본 200줄로 줄이고(`max_rows`로 1~5000), 줄인 목록의 원래 길이는 `cut`에 적는다. 몬스터·던전·골동품·마을·도감의 모드 만들기 계획은 원문 텍스트가 있어야 해서 열지 않으며, `ui.open`으로 해당 설정 화면을 연다.
