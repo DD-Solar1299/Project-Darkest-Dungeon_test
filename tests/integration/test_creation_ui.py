@@ -5,7 +5,7 @@ from time import monotonic, sleep
 import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QGuiApplication
-from PySide6.QtWidgets import QFileDialog
+from PySide6.QtWidgets import QFileDialog, QLabel
 
 from dd_viewer.backend.services.common.navigation import RouteRegistry
 from dd_viewer.bootstrap import APP_ROUTES, create_preferences, create_read_session, module_routes
@@ -164,6 +164,7 @@ def test_make_a_system_and_combine(window):
     add(view, "quirk", "하나")
     pick(view.output, view.outputs[-1][1])
     type_in(view.title, "안개 오버홀")
+    assert "허락" in panel.findChild(QLabel, "creationRightsNote").text()
     view.preview_button.click()
     until(lambda: panel.job is None)
     assert view.save_mod_button.isEnabled(), view.combined.toPlainText()

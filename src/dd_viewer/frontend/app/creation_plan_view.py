@@ -160,6 +160,10 @@ class PlanView(QWidget):
         self.combined.setMinimumHeight(110)
         f.bind(self.combined.setAccessibleName, "box_combine")
         box.addWidget(self.combined)
+        rights = plain_label()              # the same words as on the Mod Builder screen
+        rights.setObjectName("creationRightsNote")
+        f.bind(lambda _: rights.setText(self.panel.shell.ui("alpha.modbuild.rights_note")), "box_combine")
+        box.addWidget(rights)
 
     # ------------------------------------------------------------ drawing
     def translate(self):
