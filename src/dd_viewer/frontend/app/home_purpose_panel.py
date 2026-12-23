@@ -126,6 +126,7 @@ class HomePurposePanel(QWidget):
         while self.grid.count():
             item=self.grid.takeAt(0)
             if item.widget() is not None:
+                item.widget().hide()
                 item.widget().deleteLater()
         self.cards,self.target_buttons,self.visibility,self.move_buttons={},{},{},{}
         layout=self.current_layout()
