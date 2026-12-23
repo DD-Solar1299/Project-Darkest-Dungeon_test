@@ -115,3 +115,40 @@ def test_settings_opens_from_the_menu(window):
     assert settings.base.original_id=="sun_ring"
     settings.raw.setPlainText("{")
     assert settings.apply_raw() is False and settings.text!="{"
+
+
+def test_settings_drafts_are_saved_and_opened_again(window,tmp_path):
+    settings=window.module_panels["codex"]
+    window.open_address("dd1://codex.settings?type=subtitle&id=vo_ruin")
+    settle();settle()
+    field=settings.name_fields[("desc","english")]
+    assert field.text()=="Ruin has come\nto our family." and settings.hint.text()
+    settings.save_project()
+    assert not settings.storage.list()                                         # no name yet
+    field.setText("Ruin has come\nonce more.")
+    settings.add_draft()
+    settings.type_box.setCurrentIndex(settings.type_box.findData("narration"))
+    settings.start_blank()
+    settings.table.setCurrentCell(next(r for r,(p,_) in enumerate(settings.rows) if p[-1]=="audio_event"),2)
+    settings.copy_button.click()
+    assert sum(p[-1]=="audio_event" for p,_ in settings.rows)==2
+    settings.mod_id.setText("voices")
+    settings.save_project()
+    assert [p.name for p in settings.storage.list()]==["voices"]
+    # Work after the save is not thrown away by one press.
+    settings.remove_draft()
+    settings.mod_title.setText("changed")
+    settings.open_project()
+    assert settings.mod_title.text()=="changed"
+    settings.open_project()
+    assert settings.mod_title.text()=="" and len(settings.basket)==1
+    assert settings.base.type_id=="narration" and sum(p[-1]=="audio_event" for p,_ in settings.rows)==2
+    settings.basket_list.setCurrentRow(0)
+    settings.edit_again()
+    assert field.text()=="Ruin has come\nonce more."
+    settings.preview()
+    assert settings.plan.ok,settings.report.toPlainText()
+    settings.delete_project()
+    assert settings.storage.list()
+    settings.delete_project()
+    assert not settings.storage.list() and len(settings.basket)==1

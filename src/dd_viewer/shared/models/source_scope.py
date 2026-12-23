@@ -32,3 +32,17 @@ class SourceScope:
         if any(type(value) is not str for value in context):
             raise ValueError("text source context required")
         object.__setattr__(self, "context", context)
+
+    @property
+    def read_exclusions(self):
+        """Case-folded paths never read from this source (with everything below them).
+        Base game: the game's own ``mods`` folder holds separate mods, and a nested ``dlc/dlc`` copy is
+        not content the game loads (it sees ``dlc/dlc`` as one DLC without data folders); both used to be
+        indexed as base game records (observed on a real install: ~63% of 37,624 files)."""
+        values = tuple(x.casefold() for x in self.exclusions)
+        if self.ref.source_type is SourceType.BASE_GAME:
+            values += tuple(x for x in BASE_GAME_EXCLUSIONS if x not in values)
+        return values
+
+
+BASE_GAME_EXCLUSIONS = ("mods", "dlc/dlc")

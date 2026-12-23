@@ -109,7 +109,7 @@ def test_problem_to_merged_mod_and_back(window, tmp_path, monkeypatch):
     until(lambda: view.copy.isEnabled())
     view.render_files(select="heroes/kn/i.png")
     monkeypatch.setattr(view, "pick_file", lambda *a: str(new))
-    view.replace_file()
+    assert view.replace_file()
     until(lambda: app_context().workspace_saves().list()[0].generation > 0)
     window.open_address("dd1://tools.mod_builder")
     settle()

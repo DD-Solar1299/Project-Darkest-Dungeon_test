@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+from time import sleep
 from uuid import UUID
 
 from dd_viewer.backend.settings.ui_layout_storage import _check_root
@@ -22,6 +23,8 @@ SCHEMA = 1
 FOLDER = "workspaces"
 MAX_FILE_BYTES = 96 * 1024 * 1024
 MAX_SAVES = 64
+REPLACE_TRIES = 20
+REPLACE_WAIT = .05
 
 
 class SavedProject:
@@ -61,6 +64,17 @@ def decode(raw):
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _replace(temp, path):
+    """Atomic replace. Windows refuses it while anyone reads the old file, so wait up to a second."""
+    for left in reversed(range(REPLACE_TRIES)):
+        try:
+            return os.replace(temp, path)
+        except PermissionError:
+            if not left:
+                raise
+            sleep(REPLACE_WAIT)
 
 
 class SessionWorkspaceSaveStorage:
@@ -139,7 +153,7 @@ class FileWorkspaceSaveStorage(SessionWorkspaceSaveStorage):
                 handle.write(raw)
                 handle.flush()
                 os.fsync(handle.fileno())
-            os.replace(temp, path)
+            _replace(temp, path)
         except BaseException:
             try:
                 os.unlink(temp)

@@ -386,3 +386,41 @@ def test_ref_lists_are_reused_until_the_store_changes(tmp_path, monkeypatch):
     assert len([c for c in calls if c == {"data_type": "monster"}]) == 1
     store.clear_derived()   # any write invalidates the kept lists
     assert catalog.find("monster", "skeleton_defender_A", allowed_sources=allowed) == ()
+
+
+def test_base_game_never_indexes_its_mods_or_nested_dlc_copy(tmp_path):
+    # Real install: game/mods (separate mods) and game/dlc/dlc (a copy the game does not load)
+    # were indexed as base game records (~63% of 37,624 files).
+    root = tmp_path / "base"
+    base_fixture(root)
+    put(root, "Mods/m/monsters/extra/extra_A/extra_A.info.darkest", CORPSE)
+    put(root, "dlc/dlc/580100_crimson_court/monsters/extra2/extra2_A/extra2_A.info.darkest", CORPSE)
+    put(root, "dlc/580100_crimson_court/monsters/cc/cc_A/cc_A.info.darkest", CORPSE)
+    store = IndexStore()
+    report, ok = IndexService(ScannerService(), ParserService(), store).refresh(scope(root), expected_revision=0, generation=0)
+    assert ok
+    paths = {e.ref.path.casefold() for e in report.entries}
+    assert not any(p.startswith(("mods/", "dlc/dlc/")) for p in paths)
+    assert "dlc/580100_crimson_court/monsters/cc/cc_a/cc_a.info.darkest" in paths
+    assert {r.data_id for r in store.list_refs(data_type="monster")} == {"skeleton_defender_A", "corpse_A", "cc_A"}
+
+
+def test_game_folder_is_refused_as_a_mod(tmp_path):
+    from dd_viewer.backend.discovery.sources import inspect_root
+    root = tmp_path / "DarkestDungeon"
+    for d in ("heroes", "effects", "shared"):
+        (root / d).mkdir(parents=True)
+    (root / "_windows").mkdir()
+    (root / "_windows" / "Darkest.exe").write_bytes(b"MZ")
+    as_mod = inspect_root(root, SourceType.LOCAL_MOD)
+    assert as_mod.status is SourceStatus.INVALID and as_mod.reasons == ("game folder; register as base game",)
+    assert inspect_root(root, SourceType.BASE_GAME).status is SourceStatus.CANDIDATE
+
+
+def test_name_lookup_uses_the_localization_index():
+    store = IndexStore()
+    plan = store._db.execute("EXPLAIN QUERY PLAN SELECT entry_key,text FROM localization_entries WHERE source_id=? AND language=? "
+        "AND entry_key IN (?,?) ORDER BY +path,rowid", ("s", "english", "a", "b")).fetchall()
+    assert any("localization_lookup" in str(tuple(row)) for row in plan)
+    import inspect
+    assert "ORDER BY +path,rowid" in inspect.getsource(IndexStore.localization_texts)

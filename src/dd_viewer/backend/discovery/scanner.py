@@ -102,7 +102,7 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
     entries, diagnostics, deltas = [], [], []
     folded = {}
     visited_dirs = {}
-    exclusions = tuple(x.casefold() for x in scope.exclusions)
+    exclusions = scope.read_exclusions
 
     def report(status, complete):
         if status is ScanStatus.CANCELLED:
