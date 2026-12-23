@@ -50,6 +50,7 @@ def main():
         '--name','DD Viewer','--distpath',str(output/'dist'),'--workpath',str(output/'work'),
         '--specpath',str(output),'--collect-data','dd_viewer.frontend',
         '--collect-data','dd_viewer.modules','--collect-submodules','dd_viewer',  # screens are imported by name
+        '--collect-data','docx','--collect-data','pptx',  # their blank document templates
         '--copy-metadata','dd-viewer',
         str(root/'windows_gui_entry.py')],check=True)
     package=output/'dist'/'DD Viewer'

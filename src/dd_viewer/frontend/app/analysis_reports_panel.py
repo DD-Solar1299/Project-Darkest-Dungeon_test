@@ -12,6 +12,7 @@ from dd_viewer.frontend.components.primitives import ActionButton,label as plain
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.models.document_export import DocEntry,DocSection,Document,ROUTE as DOCUMENT_ROUTE
 from dd_viewer.shared.models.analysis_reports import PLANNED,ROUTE,SCOPE_BUILD,SCOPE_SOURCES,Report,ReportKind,ReportSources,Size,Word
 
 PREFIX="alpha.analysis_reports."
@@ -81,6 +82,7 @@ class AnalysisReportsPanel(QWidget):
         row=QHBoxLayout()
         self.make_button=self._button("Make",self.make,row,"primary")
         self.copy_button=self._button("Copy",self.copy,row)
+        self.document_button=self._button("Document",self.make_document,row)
         self.open_button=self._button("Open",self.open_row,row)
         row.addStretch(1)
         root.addLayout(row)
@@ -142,7 +144,7 @@ class AnalysisReportsPanel(QWidget):
             box.setAccessibleName(self.text("field."+name))
         for i in range(self.kind_box.count()):
             self.kind_box.setItemText(i,self.text("report."+ReportKind(self.kind_box.itemData(i)).value))
-        for button,key in ((self.make_button,"make"),(self.copy_button,"copy"),(self.open_button,"open")):
+        for button,key in ((self.make_button,"make"),(self.copy_button,"copy"),(self.document_button,"document"),(self.open_button,"open")):
             button.setText(self.text(key))
             button.setAccessibleName(self.text(key))
         self.planned.setText(" ".join((self.text("planned"),*(self.text("planned."+p) for p in PLANNED))))
@@ -252,6 +254,7 @@ class AnalysisReportsPanel(QWidget):
             page.deleteLater()
         self.tabs.setVisible(report is not None)
         self.copy_button.setEnabled(report is not None)
+        self.document_button.setEnabled(report is not None and self._document_panel() is not None)
         if report is None:
             self.summary.setText(self.text("hint"))
             self._selection()
@@ -349,6 +352,28 @@ class AnalysisReportsPanel(QWidget):
             out+=["","| "+" | ".join(self.text("column."+c) for c in section.columns)+" |","|"+" --- |"*len(section.columns)]
             out+=["| "+" | ".join(clean(self.cell(c)) for c in row.cells)+" |" for row in section.rows]
         return "\n".join(out)+"\n"
+
+    # -- document --------------------------------------------------------------
+    def _document_panel(self):
+        return getattr(self.shell,"module_panels",{}).get("document")
+
+    def as_document(self):
+        """The report as Document Export prints it: one entry per part, in the words on this screen."""
+        entries=[]
+        for section in self.report.sections:
+            note=self.text("section."+section.name+".note")
+            if section.total>len(section.rows):
+                note+="\n"+self.text("shortened",shown=f"{len(section.rows):,}",total=f"{section.total:,}")
+            table=DocSection("",tuple(tuple(str(self.cell(c)) for c in row.cells) for row in section.rows),
+                tuple(self.text("column."+c) for c in section.columns),"" if section.rows else self.text("empty"))
+            entries.append(DocEntry(self.text("section."+section.name),description=note,sections=(table,)))
+        return Document(self.text("report."+self.report.kind.value),tuple(self._heading()),tuple(entries))
+
+    def make_document(self):
+        panel=self._document_panel()
+        if self.report is not None and panel is not None:
+            panel.take(self.as_document())
+            self.shell.open_address("dd1://"+DOCUMENT_ROUTE)
 
     def copy(self):
         if self.report is not None:

@@ -14,6 +14,8 @@ from dd_viewer.frontend.components.primitives import ActionButton,TextField,labe
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.models.address import Address
+from dd_viewer.shared.models.document_export import ROUTE as DOCUMENT_ROUTE
 from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE,CatalogList,CatalogDetail,MAX_TEXT
 from dd_viewer.frontend.app.hero_image_preview import preview
 
@@ -263,6 +265,12 @@ class CatalogPanel(QWidget):
         title.setTextFormat(Qt.TextFormat.PlainText)
         title.setWordWrap(True)
         self.detail_layout.addWidget(title)
+        if "document" in getattr(self.shell,"module_panels",{}):
+            button=ActionButton(self.ui("alpha.document.send"))
+            button.setObjectName("catalogDocument")
+            address=Address(DOCUMENT_ROUTE,(("category",detail.category_id),("id",detail.data_id),("source",str(detail.ref.source_id))))
+            button.clicked.connect(lambda checked=False:self.shell.open_address(str(address)))
+            self.detail_layout.addWidget(button,0,Qt.AlignmentFlag.AlignLeft)
         pixmap=preview(detail.image,96,192) if detail.image is not None else None
         if pixmap is not None:
             icon=QLabel()
