@@ -179,7 +179,7 @@ class AnalysisReportsPanel(QWidget):
     def _say(self,key):
         self.message=key
         lines=[self.text(key)] if key else []
-        if self.sources is not None and not self.sources.sources:
+        if self.sources is not None and not self.sources.sources and ReportKind(self.kind_box.currentData()) not in SAVE_KINDS:
             lines.append(self.text("no_sources"))
         self.status.setText("\n".join(lines))
         self.status.setVisible(bool(lines))
@@ -373,13 +373,14 @@ class AnalysisReportsPanel(QWidget):
             QTreeWidgetItem(tree,[self.text("empty")])
         if section.bar is not None:
             tree.setItemDelegateForColumn(len(columns)-1,_Bar(tree))
+        numbers=section.bar is None and any(isinstance(r.cells[-1],(int,Size,Change)) for r in section.rows)
+        tree.header().setStretchLastSection(not numbers)        # a right-aligned number stays next to its row
         for i in range(tree.columnCount()):
             tree.resizeColumnToContents(i)
             tree.setColumnWidth(i,min(420,max(110,tree.columnWidth(i)+16)))
             if i<len(section.columns) and section.rows and isinstance(section.rows[0].cells[i],(int,Size,Change)):
                 tree.headerItem().setTextAlignment(i,Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
         tree.header().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
-        tree.header().setStretchLastSection(True)
         tree.header().setSortIndicator(-1,Qt.SortOrder.AscendingOrder)      # keep the report's own order until a column is clicked
         tree.setSortingEnabled(True)
         tree.currentItemChanged.connect(lambda *_:self._selection())

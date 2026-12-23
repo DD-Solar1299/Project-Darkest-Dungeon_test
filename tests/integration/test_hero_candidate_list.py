@@ -209,7 +209,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert shell.state.active_route=="hero.build" and build.snapshot.hero_ref==ref
         assert build.snapshot.mode=="BASE" and build.snapshot.selection.weapon.data_id=="alpha_weapon_0"
         assert "Max HP: 33" in build.panes["Base stats"].toPlainText()
-        assert not build.preview.isEnabled() and all(not w.isEnabled() for w in build.pending_buttons)
+        assert not build.preview.isEnabled() and build.share_save.isEnabled()
         assert build.tabs.isTabVisible(build.tabs.indexOf(build.mechanic_page))
         assert not build.mechanic_mode.isEnabled() and build.mechanic_mode.count()==3
         assert "Actual state: UNKNOWN_NOT_SIMULATED" in build.mechanic_text.toPlainText()

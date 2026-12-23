@@ -11,8 +11,7 @@ Commands ``resource.list`` / ``resource.get`` (read).
 """
 from collections import defaultdict
 from dataclasses import dataclass, replace
-from hashlib import sha256
-from dd_viewer.backend.io_readonly import read_scope
+from dd_viewer.backend.resources.media import MediaChanged, read_media
 from dd_viewer.backend.services.common.resources import ResourceService
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode, ErrorCategory, Severity, ErrorInfo
@@ -180,11 +179,11 @@ class ResourceBrowserService:
             return failure(ErrorCode.UNSUPPORTED, "alpha.resource.media_limit")
         scope = next(s for s in scopes if s.ref.source_id == row.source_id)
         try:
-            data = read_scope(scope, entry.ref, max_bytes=MAX_MEDIA_BYTES)
+            data = read_media(scope, entry.ref, max_bytes=MAX_MEDIA_BYTES)
+        except MediaChanged:
+            return failure(ErrorCode.STALE_REVISION, "alpha.resource.media_unreadable")
         except (OSError, ValueError):
             return failure(ErrorCode.RESOURCE_MISSING, "alpha.resource.media_unreadable")
-        if entry.ref.fingerprint is None or sha256(data).hexdigest() != entry.ref.fingerprint.digest:
-            return failure(ErrorCode.STALE_REVISION, "alpha.resource.media_unreadable")
         return Result(ResultStatus.OK, ResourceMedia(row.source_id, row.path, data), verification=Verification.UNVERIFIED)
 
     def list(self, query, *, sources, cancelled=lambda: False):
