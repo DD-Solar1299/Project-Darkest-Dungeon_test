@@ -161,3 +161,13 @@ def test_every_language_shows_the_form(tmp_path):
     for index in range(window.lang.count()):
         window.lang.setCurrentIndex(index)
         assert "{" not in words.count.text() and words.save_button.text()
+
+
+def test_menu_names_of_new_screens_are_translated():
+    from dd_viewer.modules import menu_names
+    names = menu_names("en")
+    assert names["menu.analysis"] == "Analysis & Research"
+    for language in ui_language.LANGUAGE_IDS:
+        assert set(names) <= set(ui_language.shipped_words(language)), language
+    assert ui_language.ui_text("de", "menu.analysis") == "Analyse und Forschung"
+    assert ui_language.ui_text("koreana", "menu.analysis") == "분석 및 연구"

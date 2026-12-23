@@ -17,7 +17,8 @@ The app discovers every file in this package at start and merges what each decla
 - ``app_context()`` gives panels and factories the app data folder, protected folders and the
                  saved-Workspace storage (``app_context().workspace_saves()``).
 - ``strings``    a JSON file next to the module file: ``{"ko": {...}, "en": {...}}``. Keys start with
-                 ``"alpha.<module_id>."``; other UI languages fall back to English.
+                 ``"alpha.<module_id>."``; other UI languages use
+                 ``frontend/Languages/More`` and then English. Menu names are the key ``menu.<id>`` there.
 - ``categories`` extra shared-catalog categories as plain dicts (CatalogCategory fields), served by
                  ``catalog_provider`` = ``"package.module:factory"`` → object with ``list``, ``find`` and
                  ``detail`` like ``CatalogService``.
@@ -173,6 +174,12 @@ def strings(language):
                 raise ValueError(f"module {m.module_id}: string key {key!r} must start with {prefix!r}")
             out[key] = value
     return out
+
+
+def menu_names(language):
+    """``menu.<id>`` → name of every module group and new route, so that language files can translate them."""
+    return {f"menu.{getattr(item, 'group_id', None) or item.route_id}": getattr(item, language)
+            for m in modules() for item in (*m.groups, *m.routes) if not isinstance(item, str)}
 
 
 def module_for_scope(scope):

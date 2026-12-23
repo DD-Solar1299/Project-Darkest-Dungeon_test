@@ -32,10 +32,11 @@ def _delta(language):
         return {}
 
 def _module(language):
-    """Screen-module strings (dd_viewer.modules): Korean for ko*, English otherwise."""
-    from dd_viewer.modules import strings
+    """Screen-module strings and menu names (dd_viewer.modules): Korean for ko*, English otherwise."""
+    from dd_viewer.modules import menu_names,strings
+    language="ko" if language in ("ko","ko-x-project") else "en"
     try:
-        return strings("ko" if language in ("ko","ko-x-project") else "en")
+        return {**menu_names(language),**strings(language)}
     except (OSError,ValueError,KeyError,TypeError):
         return {}
 

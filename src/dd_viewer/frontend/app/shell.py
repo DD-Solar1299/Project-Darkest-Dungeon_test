@@ -130,7 +130,7 @@ class GroupWidget(QFrame):
         state=self.shell.state
         name=self.shell.route_label(self.group)
         opened=state.expanded(self.group.group_id)
-        self.button.setText("" if state.collapsed else name)
+        self.button.setText("" if state.collapsed else name.replace("&","&&"))
         colors=self.shell.colors
         self.button.arrow=(icon("chevron_up" if opened else "chevron_down",colors["brand_text"])
             if self.group.routes and not state.collapsed else None)
@@ -148,7 +148,7 @@ class GroupWidget(QFrame):
         self.sub.setVisible(bool(self.group.routes) and state.expanded(self.group.group_id))
         for route,button in self.items:
             label=self.shell.route_label(route)
-            button.setText(label)
+            button.setText(label.replace("&","&&"))     # a single & marks a shortcut letter
             button.setAccessibleName(label)
             # Deferred routes remain visible but cannot open V2 screens.
             button.setEnabled(route.support is RouteSupport.READY)
@@ -786,7 +786,7 @@ class AppShell(QMainWindow):
         menu.setToolTipsVisible(True)
         menu.setTitle(self.route_label(group))
         for route in group.routes:
-            action=menu.addAction(self.route_label(route))
+            action=menu.addAction(self.route_label(route).replace("&","&&"))
             action.setData(route.route_id)
             action.setEnabled(route.support is RouteSupport.READY)
             if route.support is not RouteSupport.READY:action.setToolTip(self.reason(route.support))
