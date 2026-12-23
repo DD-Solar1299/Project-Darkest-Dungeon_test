@@ -34,7 +34,7 @@ def short_text(text,limit=MAX_BUTTON_TEXT):
 
 
 class ResourcePanel(QWidget):
-    def __init__(self,shell,bridge,saved_service):
+    def __init__(self,shell,bridge,saved_service,skin_service):
         super().__init__()
         self.setObjectName("resourcePanel")
         self.shell,self.bridge=shell,bridge
@@ -54,7 +54,7 @@ class ResourcePanel(QWidget):
         root=QVBoxLayout(self.browser)
         root.setContentsMargins(0,0,0,0)
         outer.addWidget(self.browser,1)
-        self.saved_view=SavedResourcesView(shell,bridge,saved_service)
+        self.saved_view=SavedResourcesView(shell,bridge,saved_service,skin_service)
         self.saved_view.hide()
         outer.addWidget(self.saved_view,1)
         top=QHBoxLayout()
@@ -480,4 +480,6 @@ class ResourcePanel(QWidget):
 def create(shell,bridge):
     from dd_viewer.backend.services.modding.saved_resources import SavedResourceService
     from dd_viewer.modules import app_context
-    return ResourcePanel(shell,bridge,SavedResourceService(app_context().workspace_saves()))
+    from dd_viewer.backend.services.modding.saved_skins import SavedSkinService
+    saved=SavedResourceService(app_context().workspace_saves())
+    return ResourcePanel(shell,bridge,saved,SavedSkinService(saved))

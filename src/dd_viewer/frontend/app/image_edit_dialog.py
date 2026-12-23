@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QDialog,QDialogButtonBox,QGridLayout,QHBoxLayout,
     QVBoxLayout,QWidget)
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.components.primitives import ActionButton,ChoiceField,label as plain_label
+from dd_viewer.frontend.components.window_frame import dress
 from dd_viewer.shared.models.hero_images import MAX_DIMENSION
 from dd_viewer.shared.models.image_edit import ImageEdit
 from dd_viewer.shared.models.saved_resources import REFUSALS
@@ -69,12 +70,17 @@ class CropView(QWidget):
 class ImageEditDialog(QDialog):
     _done=Signal(int,object,object)        # (request number, (change, image), error)
 
-    def __init__(self,parent,shell,image,compute):
-        """``image``: HeroImage-shaped original. ``compute(edit)`` returns (ChangeCheck, preview image)."""
+    def __init__(self,parent,shell,image,compute,*,colours_only=False,unchanged_ok=False):
+        """``image``: HeroImage-shaped original. ``compute(edit)`` returns (ChangeCheck, preview image).
+
+        ``colours_only``: one sample image of a whole skin; crop and size are not offered.
+        ``unchanged_ok``: keeping the colours is a valid answer.
+        """
         super().__init__(parent)
         self.setObjectName("imageEditDialog")
         self.setModal(True)
         self.shell,self.compute=shell,compute
+        self.unchanged_ok=unchanged_ok
         self.original=image.dimensions
         self.change=None
         self.request=0
@@ -85,9 +91,10 @@ class ImageEditDialog(QDialog):
         self._done.connect(self.finished_compute)
         self.delay=QTimer(self);self.delay.setSingleShot(True);self.delay.setInterval(180)
         self.delay.timeout.connect(self.start_compute)
-        self.setWindowTitle(self.say("title"))
+        self.setWindowTitle(self.say("title_skin" if colours_only else "title"))
         root=QVBoxLayout(self)
-        intro=plain_label(self.say("intro"))
+        intro=plain_label(self.say("intro_skin" if colours_only else "intro"))
+        intro.setWordWrap(True)
         root.addWidget(intro)
         images=QHBoxLayout()
         self.crop_view=CropView(preview(image,*VIEW),image.dimensions)
@@ -113,7 +120,10 @@ class ImageEditDialog(QDialog):
         grid.addWidget(plain_label(self.say("size")),1,0)
         self.keep=ChoiceField(self.say("keep_ratio"));self.keep.setChecked(True)
         grid.addWidget(self.keep,1,5,1,4)
-        root.addLayout(grid)
+        self.shape=QWidget();self.shape.setLayout(grid)      # crop and size
+        self.shape.setVisible(not colours_only)
+        self.crop_view.setEnabled(not colours_only)
+        root.addWidget(self.shape)
         sliders=QGridLayout()
         self.values={}
         for row,(key,low,high,neutral) in enumerate((("hue",-180,180,0),("saturation",0,200,100),
@@ -145,6 +155,7 @@ class ImageEditDialog(QDialog):
         for box in self.values.values():
             box.valueChanged.connect(self.changed)
         self.changed()
+        dress(self)
 
     def say(self,key,**values):
         text=self.shell.ui("alpha.resource.image."+key)
@@ -213,6 +224,7 @@ class ImageEditDialog(QDialog):
         if edit==ImageEdit():
             self.result.setPixmap(self.crop_view.pixmap)
             self.status.setText(self.say("unchanged",width=self.original[0],height=self.original[1]))
+            self.ok.setEnabled(self.unchanged_ok)
             return
         self.running=True
         self.status.setText(self.say("working"))
@@ -255,3 +267,7 @@ class ImageEditDialog(QDialog):
         """The change to approve, or None."""
         accepted=self.exec()==QDialog.DialogCode.Accepted
         return self.change if accepted else None
+
+    def choose_edit(self):
+        """The ImageEdit itself, or None when cancelled; for a change that covers more than this image."""
+        return self.edit() if self.exec()==QDialog.DialogCode.Accepted else None
