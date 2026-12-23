@@ -285,10 +285,11 @@ def test_ids_from_registered_data(tmp_path):
 EFFECTS = {"Riposte 1": 'effect: .name "Riposte 1" .target "performer" .chance 100% .riposte 1 .duration 2 .on_hit true .on_miss true',
            "Call": 'effect: .name "Call" .target "performer" .chance 100% .summon_monsters bone_A .summon_count 1',
            "Beast": 'effect: .name "Beast" .target "performer" .chance 100% .set_mode "beast"'}
-QUEST = {"id": "plot_old", "plot_quest_dependency": "x", "is_progression": True, "has_achievement": True, "quest": {"dungeon": "crypts", "difficulty": 1,
+QUEST = {"id": "plot_old", "plot_quest_dependency": "x", "is_progression": True, "has_achievement": True, "post_raid_video": "epilog", "quest": {"dungeon": "crypts", "difficulty": 1,
          "map_name": "m", "completion_reward": {"resolve_xp": 2, "items_definition": {"items": {"0": {"type": "gold", "amount": 100}}}}}}
 SAMPLES = {"effect": EFFECTS, "quest": {"plot_old": {"text": json.dumps(QUEST), "texts": [
-    ("koreana", "town_quest_name_plot_old", "옛것"), ("english", "town_quest_name_plot_old", "Old"), ("koreana", "town_quest_desc_plot_old", "옛 설명")]}}}
+    ("koreana", "town_quest_name_plot_old", "옛것"), ("english", "town_quest_name_plot_old", "Old"), ("koreana", "town_quest_description_plot_old", "옛 설명"),
+    ("koreana", "town_quest_progress_plot_old", "옛것"), ("koreana", "str_embarked_on_plot_old", "{?hero_names}%s 출발")]}}}
 
 
 def test_combat_effects_keep_the_rest_of_the_game_line():
@@ -317,9 +318,10 @@ def test_quests_open_one_after_another():
     made = json.loads(files(built)["campaign/quest/om.quest.plot_quests.json"])["plot_quests"]
     assert [(q["id"], q["plot_quest_dependency"], q["has_achievement"]) for q in made] == [("om_quest1", "plot_old", False), ("om_quest2", "om_quest1", False)]
     assert made[0]["quest"]["completion_reward"] == {"resolve_xp": 2, "items_definition": {"items": {"0": {"type": "gold", "amount": 500}}}}
+    assert all("post_raid_video" not in q for q in made)
     assert made[1]["quest"]["difficulty"] == 3 and made[1]["quest"]["map_name"] == "m"
     names = files(built)["localization/om.string_table.xml"]
-    assert 'town_quest_name_om_quest1' in names and "첫째" in names and "First" in names and "옛것" not in names and "plot_old" not in names
+    assert 'town_quest_name_om_quest1' in names and "첫째" in names and "First" in names and "옛것" not in names and names.count("첫째") == 2 and "%s 출발" in names and "plot_old" not in names
     assert "quest_progression" in levels(built, "warning")
     assert "id_taken" in levels(make("quests", rows=rows, samples={"quest": {**SAMPLES["quest"], "om_quest1": SAMPLES["quest"]["plot_old"]}}), "error")
 

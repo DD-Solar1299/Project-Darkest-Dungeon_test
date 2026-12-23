@@ -298,6 +298,7 @@ def _quests(mod_id, title, values, rows, samples, found):
         if not row["name"]:
             found.add("error", "quest_name", f"{i}")
         quest.update(id=ident, plot_quest_dependency=before)
+        quest.pop("post_raid_video", None)             # the game's ending film belongs to its own last quest
         if quest.get("has_achievement"):
             quest["has_achievement"] = False
         if quest.get("is_progression"):
@@ -315,9 +316,9 @@ def _quests(mod_id, title, values, rows, samples, found):
                 found.add("error", "bad_value", f"{i}. {key}: {row[key]}")
             else:
                 holder[name] = int(row[key])
-        texts = 0
+        texts, names = 0, {(language, old) for language, key, old in sample["texts"] if "quest_name" in key}
         for language, key, old in sample["texts"]:
-            word = row["name"] if re.search("name|title", key) else row["text"] if "desc" in key else ""
+            word = row["name"] if re.search("name|title", key) or (language, old) in names else row["text"] if "desc" in key else ""
             if language == "english" and word == row["name"]:
                 word = row["name_en"] or word
             texts += word == row["name"] and bool(word)
@@ -330,6 +331,7 @@ def _quests(mod_id, title, values, rows, samples, found):
     if not out:
         return _result(found)
     found.add("info", "quest_map")
+    found.add("info", "quest_log")
     found.add("info", "quest_chain")
     files = [{"path": "project.xml", "content": ct._project(title)},
              {"path": f"campaign/quest/{mod_id}.quest.plot_quests.json", "content": json.dumps({"plot_quests": out}, ensure_ascii=False, indent=2) + "\n"}]
