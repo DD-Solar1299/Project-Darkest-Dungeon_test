@@ -4,7 +4,7 @@
 
 - 해시는 기록 당시 Drive 보고값이다. 제품 채택이나 실게임 검증 결과가 아니다.
 - 2026-12-19 작업 파일(<code>mod-load-rules/</code>, <code>dll-mods/</code>)과 12-19 GitHub 브랜치 산출물은 각 영역 색인 페이지의 "주제별 현행 기준" 표에 있다.
-- 2026-12-23에 03 영역에 "외부 공개 자료 (2026-12-23 추가)" 표를 추가했다. 이 표만 원문 표에서 옮긴 것이 아니라 새로 작성했다.
+- 2026-12-23에 03 영역에 "외부 공개 자료 (2026-12-23 추가)"와 "커뮤니티·공식 자료 2차 (2026-12-23 추가)" 표를 추가했다. 이 두 표는 원문 표에서 옮긴 것이 아니라 새로 작성했다.
 - 05 API 개발은 실제 파일이 없어 이 목록에 없다(문서 계약만 있음).
 
 ## 01 원본 게임 분석
@@ -201,6 +201,40 @@ AI와 개발자가 찾아 쓰는 외부 자료다. 원문은 저장하지 않고
 | [스킨 모드 수정 도구 (dd1-skin-fixer)](https://github.com/JarRed0721/dd1-skin-fixer) | 미확인 | DD1 스킨 모드 수정 도구 | 스킨 검사 후보 | 표시 없음 | 대조만. 원문·번역문을 저장소나 프로그램에 넣지 않음 | 소개 글만 확인 (2026-12-23) |
 | [지속 효과 편집기 (DarkestDungeonActorDotEditor)](https://github.com/InuiDame/DarkestDungeonActorDotEditor) | 미확인 | ActorDot 편집 Windows 프로그램 | 효과 편집 화면 비교 | 표시 없음 | 대조만. 원문·번역문을 저장소나 프로그램에 넣지 않음 | 소개 글만 확인 (2026-12-23) |
 | [툴팁 편집기 (DarkestDungeonTooltipAddTool)](https://github.com/InuiDame/DarkestDungeonTooltipAddTool) | 미확인 | 여러 종류의 툴팁 편집 Windows 프로그램 | 툴팁 편집 화면 비교 | 표시 없음 | 대조만. 원문·번역문을 저장소나 프로그램에 넣지 않음 | 소개 글만 확인 (2026-12-23) |
+
+### 커뮤니티·공식 자료 2차 (2026-12-23 추가)
+
+위 "외부 공개 자료 (2026-12-23 추가)" 표와 같은 사용 규칙을 따른다. 커뮤니티 글의 값과 규칙은 작성 당시 빌드 기준이므로 현재 원본 파일이나 실측으로 확인한다. Steam 안내서 일부는 저장된 사본으로 읽었고, 삭제 표시가 함께 보인 것도 있다.
+
+| 자료 | 원문 언어 | 한국어 요약 | 쓸 곳 | 라이선스 | 사용 규칙 | 확인 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [공식 모드 매니저 안내서](https://steamcommunity.com/sharedfiles/filedetails/?id=3823164126) | 영어 | Red Hook 작성, 2026-12-01 게시. 시작 옵션 Play Mod Manager, 설정의 폴더 자동 찾기, 준비 상태 표시, 프로필(없으면 Default에 저장), 작업 화면의 Scan·Install·Check Conflicts, 끌어서 켜기. project.xml 조건·백업·충돌 판정 방식은 설명 없음. 댓글에 폴더 자동 찾기와 순서 적용 오류 제보 | 요구사항 2 모드 매니저 연동 | 저작권 Red Hook | 링크와 사실 대조만. 댓글의 오류 제보는 미확인 | 본문 확인 (2026-12-23) |
+| [모드 제작·파일 수정·한글화 모음집 (디시 다키스트 던전 갤러리)](https://gall.dcinside.com/m/darkest/200470) | 한국어 | 2021-02-02, 시리스. 한국어 모딩 글 약 90개의 링크 모음: 기본·프로그램, 영웅 제작, 스킨(Spine·DragonBones), 던전·전리품, 한글화 오류, 세이브·수치 수정, 모드 적용. 개별 글은 대부분 미확인 | 요구사항 1 번역, 2 제작, 4. 도움말 주제 목록 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [모드 한글화 가이드북 (디시)](https://gall.dcinside.com/m/darkest/274916) | 한국어 | 2023-05-20, v유글레나v. .loc와 .loc2 구분, string_table.xml CDATA 번역, 일괄 처리 파일로 만들기, 분홍 글씨·깜빡임 등 오류 해결, 공유 | 요구사항 1 번역 도구의 오류 안내 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [디버그 기능 사용하기 (디시)](https://gall.dcinside.com/m/darkest/209320) | 한국어 | 2021-04-15, 시리스(출처 O'Nightmare). 시작 옵션 -enabledebuginput, F1~F7 등 단축키, -alltrinkets, -addtrinkets "ID" | 실제 게임 시험 절차 | 표시 없음 | 현재 빌드에서 확인 후 시험 절차에 사용. 시험용 세이브에서만 | 본문 확인 (2026-12-23) |
+| [데이터 파일 수정 안내 (디시)](https://gall.dcinside.com/m/darkest/98718) | 한국어 | 2018-07-20. 스트레스·전투·던전·골동품·전리품 값이 있는 파일 위치와 예시. 예시 값은 작성자가 고친 값일 수 있음 | 요구사항 1·2 파일 위치 대조 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [다키스트 던전 1 공지 (디시)](https://gall.dcinside.com/mgallery/board/view/?id=darkest&no=215075) | 한국어 | 모드 제작·공략·검은 성물 글과 한국 모딩 디스코드 링크의 시작점 | 새 자료를 찾는 출발점 | 표시 없음 | 링크만 | 본문 확인 (2026-12-23) |
+| [모딩용 유틸리티 표](https://docs.google.com/spreadsheets/d/1gRblSb4fI1WFeLhy0teG8FKbdzK8IDflTtDtphS2noo/edit) | 한국어 | 편집기, FMOD·bank 추출, 그림 도구, 아이콘·글꼴 소재, 현지화 도구 약 45개와 주의점 | 자원 관리자의 외부 도구 안내 | 표시 없음 | 도구마다 라이선스 별도 확인. 그림·소리 소재는 가져오지 않음 | 본문 확인 (2026-12-23) |
+| [효과 툴팁 순서 표](https://docs.google.com/spreadsheets/d/1UfrG-Hx1sy9U4Nf8-xPH5QHV5_1Wyvbk14SVn1tPz1M/edit) | 영어 | Sasiji 작성. 효과 종류와 대상에 따라 게임 툴팁이 표시되는 순서 | 스킬·효과 툴팁 표시 순서 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 일부만 확인 (2026-12-23) |
+| [효과 발동 우선순위 표](https://docs.google.com/spreadsheets/d/1y1JdVXZdHgYERmVKakZ8KZpzbUB-FJnH5_L9twQPQq4/edit) | 영어 | Sasiji 작성. friendly_skill_additional_effects, attack_crit_additional_effects 등 발동 조건 15개의 순서와 ID | 요구사항 2·3 규칙, 전투 시험 사례 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음. 순서는 실제 게임 시험으로 확인 | 일부만 확인 (2026-12-23) |
+| [고정 던전 지도 틀 (Map Gen)](https://docs.google.com/spreadsheets/d/1mRNZ0K0F4Z7DBDWzRoWvQq9JpuCEw8tixT68s6V8F0I/edit) | 영어 | example_map·tutorial_crypts·blank_map 탭. 방·복도 칸 코드를 적어 CSV로 내보낸 뒤 모드의 maps 폴더에 넣음 | 던전 설정의 지도 만들기 | 표시 없음 | 형식 대조만. 원본 게임의 maps 파일로 확인 | 본문 확인 (2026-12-23) |
+| [몬스터 AI 매개변수 문서](https://docs.google.com/document/d/1puhnowjg4tpFOz5Lrwn6vbZhnqZApYazqO1DLP0uTCI/edit) | 영어 | TPLuna 작성으로 보임. 사용자가 제공한 "Darkest Dungeon AI Parameters.docx"의 온라인 원문일 가능성이 있음(미대조) | 몬스터 설정의 AI 항목 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 일부만 확인 (2026-12-23) |
+| [캐릭터 기술에 영기 확률 부여 (아카라이브)](https://arca.live/b/darkest/119530680) | 한국어 | 2024-10-24, farge. 버프 추가 → 효과 추가 → 영웅 .effect 연결 예시(resolve_check_percent). 글의 JSON은 괄호가 맞지 않음 | 영웅 제작 예제 후보 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [파란 글씨 없애기 (아카라이브)](https://arca.live/b/darkest/134849601) | 한국어 | 2025-04-23, 리소스. english 번역 파일을 koreana로 바꿔 loc2를 만들고 번역 모드를 영웅 모드 위에 둠 | 번역 누락 안내와 자동 해결 기능 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음. 게임 폴더에 직접 넣는 절차는 따르지 않음 | 본문 확인 (2026-12-23) |
+| [닼던1 정보 정리 시트 (디시·아카라이브)](https://arca.live/b/darkest/149379499) | 한국어 | 2025-09-30 소개 글. 원정 준비, 기벽, 장신구 추천 시트로 연결. 시트 본문은 미확인 | 도감의 한국어 용어 대조 후보 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 일부만 확인 (2026-12-23) |
+| [다키스트 던전 정보글 모음 (아카라이브)](https://arca.live/b/darkest/121557338) | 한국어 | 2024-11-17 작성, 2025-10-03 수정. 1편 공략·모드 글 10개 링크 | 새 자료를 찾는 출발점 | 표시 없음 | 링크만 | 본문 확인 (2026-12-23) |
+| [代码修改详解 (데이터 수정 상세)](https://steamcommunity.com/sharedfiles/filedetails/?id=1677715350) | 중국어(간체) | 2019-03-09 작성, 2020-01-05 수정. 소지품·건물·규칙·버프·효과·장신구·기벽·영웅·적 AI·퀘스트·마을 이벤트·전리품·디스트릭트·현지화 17개 절 | 요구사항 2 각 설정 화면의 필드 설명 대조 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [暗黑地牢部分代码修改指南 (데이터 수정 안내)](https://steamcommunity.com/sharedfiles/filedetails/?id=1380178624) | 중국어(간체) | 2018-05-07. 파일별 구조 설명: rules.json, base.buffs.json, 장신구, 기벽, 캠핑 스킬, monster_brains, 퀘스트 제한, 전리품 등. 일부는 다른 글을 옮긴 것이라고 밝힘 | 요구사항 2 필드 설명 대조 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [ARK_暗黑地牢修改笔记：effect & buff](https://www.bilibili.com/opus/577104104046006909) | 중국어(간체) | 2021-10-09, AR_K. 효과 대상·명중·발동·대기열, 버프 능력치 종류, 지속 시간 종류, 발동 규칙 정리 | 효과·버프 편집 화면, 규칙 대조 | 원저작자 허락 없는 전재 금지 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [《暗黑地牢》人物技能代码规则分析](https://www.bilibili.com/opus/260759434615828192) | 중국어(간체) | 2019-06-03, 丁香与黑醋栗. 기본·DLC 영웅별 스킬과 효과 코드 해설 | 영웅 설정의 스킬 필드 설명 대조 | 원저작자 허락 없는 전재 금지 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [暗黑地牢简易MOD教程 (쉬운 모드 강좌)](https://zhuanlan.zhihu.com/p/349686419) | 중국어(간체) | 제목만 확인. 사이트가 자동 읽기를 막음 | 모드 제작 입문 후보 | 미확인 | 자동으로 읽지 않음. 필요하면 사람이 열어 확인 | 본문 못 읽음 (2026-12-23) |
+| [メモ：Class MOD作成工程 (영웅 모드 제작 과정)](https://steamcommunity.com/sharedfiles/filedetails/?id=3774772128) | 일본어 | punch 작성. 최소 폴더 구성, 기존 영웅 복사 후 이름·ID 바꾸기, 효과·버프, 현지화, 업로드, app.log 오류 찾기, Spine·DragonBones 변환. DLC 업데이트 뒤 업로드 도구와 FMOD 문제 댓글 | 영웅 제작 틀의 단계·점검 목록 대조 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [Hero Porting Tutorial (영웅 스킨 옮기기)](https://steamcommunity.com/sharedfiles/filedetails/?id=2583339977) | 영어 | 2021-08-23 작성, 2022-08-09 수정, S. Agent Gadriel. .atlas·.skel 이름 바꾸기, .art의 .anim·.fx 교체, .anim_override, 소리 guid_overrides, 튕김·흰 상자 해결 | 스킨 설정·검사 규칙 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [Charakter Abilities Modding Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=1732427215) | 영어로 보임 | 제목만 확인. 페이지를 불러오지 못함 | 영웅 스킬 설정 후보 | 미확인 | 본문 확인 뒤 판단 | 본문 못 읽음 (2026-12-23) |
+| [Mod priority and how it works](https://steamcommunity.com/sharedfiles/filedetails/?id=958408606) | 영어 | Moon/Void Slime. 위 모드 우선, 패치→오버홀→작은 변경→새 콘텐츠→스킨 순서 권장. 아래 파일을 읽지 않는다는 주장에는 반론 댓글이 있음 | 모드 관리 순서 추천 대조 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음. 순서 규칙은 우리 실측이 기준 | 본문 확인 (2026-12-23) |
+| [모드 자동 번역 안내 (DDMT 사용법)](https://steamcommunity.com/sharedfiles/filedetails/?id=3465775821) | 러시아어 | 2025-04-17. DDMT로 Google·DeepL·LLM 번역. 결과는 사람이 다듬어야 한다고 설명. loc2 설명 없음 | 요구사항 1 번역 도구의 외부 번역 연결 비교 | 표시 없음 | 사용 방식 비교만 | 본문 확인 (2026-12-23) |
+| [Skin Creation Utility 결과를 독립 모드로 만들기](https://www.nexusmods.com/darkestdungeon/mods/1338) | 영어 | Mizuromo, 1.1(2021-11-02). 사용자 스킨을 넣어 기존 영웅을 본뜬 독립 모드로 출력 | 스킨을 새 영웅으로 내보내는 기능 비교 | 표시 확인 못 함 | 기능 비교만 | 일부만 확인 (2026-12-23) |
+| [Red Hook 옛 보도 자료 페이지](https://old.darkestdungeon.com/press/index.php) | 영어 | 보도용 연락처와 이미지 안내. 이미지 사용 조건은 적혀 있지 않음 | 로고·이미지 사용 문의 | 저작권 Red Hook | 로고·이미지를 가져오지 않음. 필요하면 Red Hook에 문의 | 본문 확인 (2026-12-23) |
 
 ## 04 공통 개발 자산
 
