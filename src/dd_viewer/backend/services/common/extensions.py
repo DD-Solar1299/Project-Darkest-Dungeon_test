@@ -1,4 +1,5 @@
 """Home extension service (V3-NAV-017~022): registrations and target checks. Never opens or runs anything."""
+import json
 import os
 from pathlib import Path
 import stat
@@ -9,7 +10,7 @@ from dd_viewer.backend.settings.ui_layout_storage import read_json
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
 from dd_viewer.shared.models.extensions import (AddonError, EXTERNAL, GUIDE, INTERNAL, KINDS, LINK, ExtensionSet,
-                                                check_url, parse_addon)
+                                                check_url, look_addon, parse_addon)
 
 # Documents only: the system's default app opens these, so nothing executable is accepted.
 GUIDE_SUFFIXES = frozenset({".pdf", ".txt", ".md", ".html", ".htm", ".docx", ".xlsx", ".pptx", ".odt", ".rtf",
@@ -91,10 +92,44 @@ class ExtensionService:
             if kind not in value.enabled:
                 continue
             rows = tuple((i, *self.resolve(i, text)) for i in value.of(kind) if i.shown)
-            rows = tuple(r for r in rows if self.check(kind, r[2]) is None)
+            rows = tuple(r for r in rows if self.check(kind, r[2]) is None and not self._look_only(kind, r[2]))
             if rows:
                 out[kind] = rows
         return out
+
+
+    def _look_only(self, kind, target):
+        """An add-on that only changes the look has nothing to press on Home."""
+        if kind != INTERNAL:
+            return False
+        addon = self.addon(target)
+        return addon.look is not None and not addon.buttons
+
+    def looks(self, value=None):
+        """((item_id, AddonLook), ...) of the add-ons that are on, shown and valid, in list order."""
+        value = self.get() if value is None else value
+        out = []
+        for item in value.of(INTERNAL) if INTERNAL in value.enabled else ():
+            if item.shown and self.check(INTERNAL, item.target) is None:
+                look = self.addon(item.target).look
+                if look is not None:
+                    out.append((item.item_id, look))
+        return tuple(out)
+
+    def save_look(self, folder, name, look):
+        """{"path", "refused"}: a new add-on file with a look made in the program."""
+        from uuid import uuid4
+        from dd_viewer.backend.settings.new_file import refused_folder, write_new
+        from dd_viewer.bootstrap import _export_guard
+        from dd_viewer.modules import app_context
+        context = app_context()
+        data = look_addon("look_" + uuid4().hex[:12], name, look)
+        parse_addon(data)
+        refused = refused_folder(folder, guard=_export_guard(context.protected_roots, context.app_root))
+        if refused:
+            return {"path": None, "refused": refused}
+        text = json.dumps(data, ensure_ascii=False, indent=1)
+        return {"path": str(write_new(folder, name, ".json", text.encode("utf-8"))), "refused": None}
 
 
 def create(app_root=None):

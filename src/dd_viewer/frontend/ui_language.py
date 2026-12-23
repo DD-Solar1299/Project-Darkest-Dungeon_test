@@ -32,16 +32,53 @@ def _delta(language):
         return {}
 
 def _module(language):
-    """Screen-module strings (dd_viewer.modules): Korean for ko*, English otherwise."""
-    from dd_viewer.modules import strings
+    """Screen-module strings and menu names (dd_viewer.modules): Korean for ko*, English otherwise."""
+    from dd_viewer.modules import menu_names,strings
+    language="ko" if language in ("ko","ko-x-project") else "en"
     try:
-        return strings("ko" if language in ("ko","ko-x-project") else "en")
+        return {**menu_names(language),**strings(language)}
     except (OSError,ValueError,KeyError,TypeError):
         return {}
 
+@lru_cache(maxsize=14)
+def _more(language):
+    """Languages/More: wording for newer screens in the languages the module files do not carry."""
+    if language not in LANGUAGE_IDS:
+        return {}
+    try:
+        data=json.loads(files("dd_viewer.frontend").joinpath("Languages","More",language+".json").read_text(encoding="utf-8"))
+        if data["schema_version"]!=1 or data["language_id"]!=language or not isinstance(data["keys"],dict):
+            return {}
+        return data["keys"]
+    except (OSError,ValueError,KeyError,TypeError):
+        return {}
+
+_user={}     # language -> {key: text}: the user's own wording, checked before it is set here
+
+def set_user_words(language,words):
+    _user[ALIASES.get(language,language)]=dict(words)
+
+def user_words(language):
+    return dict(_user.get(ALIASES.get(language,language),{}))
+
+@lru_cache(maxsize=1)
+def english_words():
+    """Every key of the program's screens with its English text."""
+    return {**_module("en"),**_delta("en"),**_catalog("en")}
+
+@lru_cache(maxsize=14)
+def shipped_words(language):
+    """The program's own wording in this language. Text left in English is not counted as translated."""
+    language=ALIASES.get(language,language)
+    english=english_words()
+    own={**(_module(language) if language in ("en","ko","ko-x-project") else {}),**_delta(language),**_catalog(language),**_more(language)}
+    if language in ("en","ko","ko-x-project"):
+        return own
+    return {k:v for k,v in own.items() if k in _more(language) or v!=english.get(k) or not any(c.isalpha() for c in v)}
+
 def ui_text(language,key):
     language=ALIASES.get(language,language)
-    value=_catalog(language).get(key) or _delta(language).get(key) or _module(language).get(key)
+    value=(_user.get(language) or {}).get(key) or _more(language).get(key) or _catalog(language).get(key) or _delta(language).get(key) or _module(language).get(key)
     if isinstance(value,str) and value:
         return value
     value=_catalog("en").get(key) or _delta("en").get(key) or _module("en").get(key)

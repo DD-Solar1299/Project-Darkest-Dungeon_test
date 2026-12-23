@@ -114,7 +114,7 @@ def build(target,source,dist,out):
     # Preserve existing PR88 package data; compare all language JSON bytes with source.
     lang=source/"src/dd_viewer/frontend/Languages"
     expected_lang={"dd_viewer/frontend/"+p.relative_to(lang.parent).as_posix():p.read_bytes()
-                  for group in ("Default","User","Alpha") for p in sorted((lang/group).glob("*.json"))}
+                  for group in ("Default","User","Alpha","More") for p in sorted((lang/group).glob("*.json"))}
     with zipfile.ZipFile(wheel) as z:
         assert z.testzip() is None and expected_lang
         actual_lang={n:z.read(n) for n in z.namelist() if n.startswith("dd_viewer/frontend/Languages/") and n.endswith(".json")}
