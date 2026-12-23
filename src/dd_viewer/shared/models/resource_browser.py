@@ -43,6 +43,16 @@ def group_of(path):
     return next((group for suffix, group in _SUFFIX_GROUPS if name.endswith(suffix)), "OTHER")
 
 
+# Areas of the Resource Manager; "" is every file.
+AREAS = ("", "image", "media", "ui", "animation")
+_AREA_GROUPS = {"image": ("IMAGE",), "media": ("MEDIA",), "ui": ("LAYOUT",), "animation": ("ANIMATION",)}
+_AREA_FOLDERS = {"ui": ("panels/", "cursors/", "overlays/"), "animation": ("fx/",)}
+
+
+def in_area(path, group, area):
+    return not area or group in _AREA_GROUPS[area] or path.casefold().startswith(_AREA_FOLDERS.get(area, "\0"))
+
+
 def support_of(path, has_records=False):
     name = path.casefold()
     if name.endswith(".png"):
