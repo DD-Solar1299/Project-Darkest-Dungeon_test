@@ -24,7 +24,7 @@ from dd_viewer.backend.runtime.workspace_project_session import ProjectEditor
 from dd_viewer.backend.runtime.skin_plan_session import SkinPlanDraftSession
 from dd_viewer.shared.contracts.workspace_store import StoreIntent, StoreOperation as StoreOp, SavedProjectRow, ExportReceipt
 from dd_viewer.backend.settings.workspace_export import export_project
-from dd_viewer.backend.settings.workspace_save_storage import SessionWorkspaceSaveStorage, SavedProject, now as saved_now
+from dd_viewer.backend.settings.workspace_save_storage import SessionWorkspaceSaveStorage, SavedProject, now as saved_now, title_of
 
 MAX_ROWS = 250
 MAX_DRAFTS = 16
@@ -78,7 +78,7 @@ class WorkspaceCopySession:
     def _saved_rows(self):
         saved=self._saves.list()
         rows=tuple(SavedProjectRow(p.workspace_id,p.generation,p.saved_at,tuple(f.path for f in p.files),
-            sum(len(f.content) for f in p.files),p.workspace_id in self._drafts) for p in saved)
+            sum(len(f.content) for f in p.files),p.workspace_id in self._drafts,title_of(p)) for p in saved)
         return dict(saved=rows,saves_persistent=self._saves.persistent,save_load_errors=getattr(self._saves,"load_errors",0))
 
     def _list(self, scopes):

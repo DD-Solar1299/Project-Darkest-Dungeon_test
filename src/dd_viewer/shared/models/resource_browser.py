@@ -13,6 +13,7 @@ ROUTE = "tools.resource_manager"
 LIST_SCOPE = "resource.list"
 DETAIL_SCOPE = "resource.detail"
 MEDIA_SCOPE = "resource.media"
+FILES_SCOPE = "resource.files"
 GROUPS = ("IMAGE", "ANIMATION", "MEDIA", "TEXT", "FONT", "LAYOUT", "DATA", "OTHER")
 # What this program can do with the file today.
 SUPPORT = ("PREVIEW", "PLAY", "METADATA", "RECORDS", "TRANSLATION", "LIST_ONLY")
@@ -21,6 +22,7 @@ MAX_ROWS = 1000
 MAX_TEXT = 128
 MAX_LINKS = 40
 MAX_MEDIA_BYTES = 256 * 1024 * 1024
+MAX_PICKED, MAX_PICKED_BYTES = 500, 64 * 1024 * 1024      # files copied into a book at once
 VIDEO_SUFFIXES = (".ogv", ".mp4", ".webm")
 PLAYABLE = (".ogg", ".wav", ".mp3") + VIDEO_SUFFIXES      # .bank/.fsb (FMOD) and Bink are not decoded
 
@@ -100,6 +102,13 @@ class ResourceMedia:
     @property
     def video(self):
         return self.path.casefold().endswith(VIDEO_SUFFIXES)
+
+
+@dataclass(frozen=True, slots=True)
+class ResourceFiles:
+    """Exact bytes of the chosen files, and the paths that could not be read as registered."""
+    files: tuple[tuple[str, bytes], ...] = field(repr=False)
+    failed: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

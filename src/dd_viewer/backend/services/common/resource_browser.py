@@ -19,8 +19,9 @@ from dd_viewer.shared.models.address import Address
 from dd_viewer.shared.models.catalog import (CATEGORIES, CATEGORY_BY_ENTITY, CatalogLink, CatalogSection,
     record_address, search_address)
 from dd_viewer.shared.models.identity import SourceType
-from dd_viewer.shared.models.resource_browser import (DETAIL_SCOPE, GROUPS, LIST_SCOPE, MAX_LINKS,
-    MAX_MEDIA_BYTES, MAX_ROWS, MAX_TEXT, MEDIA_SCOPE, PLAYABLE, ResourceDetail, ResourceMedia, ResourcePage, ResourceRow, group_of, resource_address, support_of, top_folder)
+from dd_viewer.shared.models.resource_browser import (DETAIL_SCOPE, FILES_SCOPE, GROUPS, LIST_SCOPE, MAX_LINKS,
+    MAX_MEDIA_BYTES, MAX_PICKED, MAX_PICKED_BYTES, MAX_ROWS, MAX_TEXT, MEDIA_SCOPE, PLAYABLE, ResourceDetail, ResourceFiles,
+    ResourceMedia, ResourcePage, ResourceRow, group_of, resource_address, support_of, top_folder)
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.shared.models.snapshot import Verification
 
@@ -142,11 +143,12 @@ class ResourceBrowserService:
         return self._cache[1]
 
     def read(self, query, *, allowed_sources, scopes, cancelled):
-        """Screen-module entry (MODULE_READ): scope ``resource.list``, ``resource.detail`` or ``resource.media``.
+        """Screen-module entry (MODULE_READ): scope ``resource.list``, ``.detail``, ``.media`` or ``.files``.
 
         ``resource.detail`` takes filters ``path`` and optional ``source``; the PNG preview is
         read bounded and checked against the committed fingerprint. ``resource.media`` takes the same
-        filters and gives the bytes of one sound or video to play.
+        filters and gives the bytes of one sound or video to play. ``resource.files`` takes ``files``,
+        pairs of source id and path, and gives their bytes to copy into a book (saved_books).
         """
         sources = tuple((s.ref.source_id, s.ref.source_type.value + " · " + str(s.ref.source_id)[:8]) for s in scopes
             if s.ref.source_id in allowed_sources)
@@ -154,6 +156,8 @@ class ResourceBrowserService:
             return self.list(query, sources=sources, cancelled=cancelled)
         if query.scope == MEDIA_SCOPE:
             return self._media(query, sources, scopes, cancelled)
+        if query.scope == FILES_SCOPE:
+            return self._files(query, sources, scopes, cancelled)
         if query.scope != DETAIL_SCOPE:
             return failure(ErrorCode.UNSUPPORTED, "session.unsupported")
         result = self.detail(query.filters.get("path"), sources=sources, source_id=query.filters.get("source"),
@@ -185,6 +189,34 @@ class ResourceBrowserService:
         except (OSError, ValueError):
             return failure(ErrorCode.RESOURCE_MISSING, "alpha.resource.media_unreadable")
         return Result(ResultStatus.OK, ResourceMedia(row.source_id, row.path, data), verification=Verification.UNVERIFIED)
+
+    def _files(self, query, sources, scopes, cancelled):
+        wanted = query.filters.get("files") or ()
+        if not wanted or len(wanted) > MAX_PICKED:
+            return failure(ErrorCode.INVALID_INPUT, "alpha.resource.bad_filter")
+        try:
+            inventory = self._inventory(sources, cancelled)
+        except InterruptedError:
+            return Result(ResultStatus.CANCELLED)
+        by_id = {str(s.ref.source_id): s for s in scopes}
+        found, failed = [], []
+        for source_id, path in wanted:
+            entry = next((f.entry for f in inventory.by_path.get(path.casefold(), ()) if str(f.source_id) == source_id), None)
+            if entry is None:
+                failed.append(path)
+            else:
+                found.append((by_id[source_id], entry))
+        if sum(entry.size_bytes for _, entry in found) > MAX_PICKED_BYTES:
+            return failure(ErrorCode.UNSUPPORTED, "alpha.resource.book.too_much")
+        files = []
+        for scope, entry in found:
+            if cancelled():
+                return Result(ResultStatus.CANCELLED)
+            try:
+                files.append((entry.ref.path, read_media(scope, entry.ref, max_bytes=MAX_PICKED_BYTES)))
+            except (OSError, ValueError):
+                failed.append(entry.ref.path)
+        return Result(ResultStatus.OK, ResourceFiles(tuple(files), tuple(failed)), verification=Verification.UNVERIFIED)
 
     def list(self, query, *, sources, cancelled=lambda: False):
         """``sources``: ((source_id, label), ...) already scoped by the caller.

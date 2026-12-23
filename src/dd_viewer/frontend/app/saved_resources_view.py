@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTab
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.app.image_edit_dialog import ImageEditDialog
 from dd_viewer.frontend.components.dialogs import confirm
+from dd_viewer.frontend.app.saved_book_view import SavedBookView
 from dd_viewer.frontend.app.saved_skins_view import SavedSkinsView
 from dd_viewer.frontend.components.primitives import ActionButton,SegmentChoice,SelectField,TextField,label as plain_label
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
@@ -38,7 +39,7 @@ def row_size(row):
 class SavedResourcesView(QWidget):
     _done=Signal(object,object,object)     # (finish, result, error) from the worker thread
 
-    def __init__(self,shell,bridge,service,skins):
+    def __init__(self,shell,bridge,service,skins,books,to_browser):
         super().__init__()
         self.setObjectName("savedResources")
         self.shell,self.bridge,self.service=shell,bridge,service
@@ -48,6 +49,8 @@ class SavedResourcesView(QWidget):
         self.wanted=None       # copy id from an address, opened when the list arrives
         self.task_id=None
         self.list_pending=False
+        self.after_list=None   # one caller that only needs the list (resource browser)
+        self.failed=None       # where an error of the running work is reported, when not here
         self.busy=False
         self.pool=QThreadPool(self)
         self.pool.setMaxThreadCount(1)
@@ -62,7 +65,7 @@ class SavedResourcesView(QWidget):
         self.group=SelectField();self.group.setObjectName("savedGroup")
         self.query=TextField();self.query.setObjectName("savedQuery")
         self.mode=SegmentChoice();self.mode.setObjectName("savedMode")
-        self.mode.addItem("","files");self.mode.addItem("","skins")
+        self.mode.addItem("","files");self.mode.addItem("","book");self.mode.addItem("","skins")
         top.addWidget(self.copy_label);top.addWidget(self.copy,2);top.addWidget(self.mode)
         top.addWidget(self.group);top.addWidget(self.query,1)
         root.addLayout(top)
@@ -106,9 +109,11 @@ class SavedResourcesView(QWidget):
         root.addWidget(self.file_view,1)
         self.skin_view=SavedSkinsView(self,skins)
         root.addWidget(self.skin_view,1)
+        self.book_view=SavedBookView(self,books,to_browser)
+        root.addWidget(self.book_view,1)
         self.copy.currentIndexChanged.connect(lambda *_:self.open_copy(self.copy.currentData()))
-        self.group.currentIndexChanged.connect(self.render_files)
-        self.query.textChanged.connect(self.render_files)
+        self.group.currentIndexChanged.connect(self.filter_changed)
+        self.query.textChanged.connect(self.filter_changed)
         self.table.currentCellChanged.connect(lambda r,_c,p,_p:self.select_row() if r!=p else None)
         self.mode.currentIndexChanged.connect(lambda *_:self.show_mode())
         self.show_mode()
@@ -117,12 +122,23 @@ class SavedResourcesView(QWidget):
         self.translate()
 
     def show_mode(self):
-        skins=self.mode.currentData()=="skins"
-        for widget in (self.file_view,self.group,self.query,self.replace_button,self.edit_button,self.add_button,self.remove_button):
-            widget.setVisible(not skins)
-        self.skin_view.setVisible(skins)
-        if skins:
-            self.skin_view.load()
+        mode=self.mode.currentData()
+        for widget in (self.file_view,self.replace_button,self.edit_button,self.add_button,self.remove_button):
+            widget.setVisible(mode=="files")
+        self.group.setVisible(mode!="skins");self.query.setVisible(mode!="skins")
+        self.skin_view.setVisible(mode=="skins")
+        self.book_view.setVisible(mode=="book")
+        self.load_mode()
+
+    def load_mode(self):
+        """Read the open copy again for the skins or book part when that is the one on screen."""
+        active={"skins":self.skin_view,"book":self.book_view}.get(self.mode.currentData())
+        if active is not None:
+            active.load()
+
+    def filter_changed(self,*_):
+        self.render_files()
+        self.book_view.render()
 
     @staticmethod
     def _button(name,slot,role=None):
@@ -144,8 +160,8 @@ class SavedResourcesView(QWidget):
         for button,key in ((self.replace_button,"replace"),(self.edit_button,"edit_image"),(self.add_button,"add"),(self.remove_button,"remove"),
                 (self.undo_button,"undo"),(self.builder_button,"to_builder"),(self.export_button,"to_export")):
             button.setText(self.say(key));button.setAccessibleName(button.text())
-        self.mode.setItemText(0,self.say("mode.files"));self.mode.setItemText(1,self.say("mode.skins"))
-        self.skin_view.translate()
+        self.mode.setItemText(0,self.say("mode.files"));self.mode.setItemText(1,self.say("mode.book"));self.mode.setItemText(2,self.say("mode.skins"))
+        self.skin_view.translate();self.book_view.translate()
         current=self.group.currentData()
         self.group.blockSignals(True)
         self.group.clear()
@@ -162,6 +178,11 @@ class SavedResourcesView(QWidget):
         """Show the view with a fresh list; other screens may have saved, opened or deleted copies."""
         if copy_id is not None:
             self.wanted=copy_id
+        self.request_list()
+
+    def list_for(self,use):
+        """Give the current list of saved copies to ``use`` without opening one here."""
+        self.after_list=use
         self.request_list()
 
     def request_list(self):
@@ -182,8 +203,14 @@ class SavedResourcesView(QWidget):
         if event.task.operation_id==self.task_id:
             self.task_id=None
             if result.status is ResultStatus.OK and isinstance(result.data,CopyProjectsView):
-                self.show_saved(result.data.saved)
+                if self.after_list is not None:
+                    use,self.after_list=self.after_list,None
+                    self.saved=tuple(result.data.saved)
+                    use(self.saved)
+                else:
+                    self.show_saved(result.data.saved)
             else:
+                self.after_list=None
                 self.status.setText(self.shell.ui("alpha.resource.failed"))
         if self.list_pending and self.task_id is None:
             QTimer.singleShot(0,lambda:self.request_list() if self.list_pending else None)
@@ -195,23 +222,26 @@ class SavedResourcesView(QWidget):
         self.copy.blockSignals(True)
         self.copy.clear()
         for row in self.saved:
-            names=", ".join(p.rsplit("/",1)[-1] for p in row.paths[:2])
-            self.copy.addItem(self.say("copy_row",saved_at=row.saved_at.replace("T"," ")[:16],count=len(row.paths),names=names),
-                str(row.workspace_id))
+            self.copy.addItem(self.copy_name(row),str(row.workspace_id))
         index=self.copy.findData(keep) if keep else 0
         self.copy.setCurrentIndex(index)
         self.copy.blockSignals(False)
         if not self.saved:
             self.view=self.content=None
-            self.render_files();self.render_content();self.skin_view.load()
+            self.render_files();self.render_content();self.load_mode()
             self.status.setText(self.say("none"))
         elif index<0:
             # An address or an earlier choice names a copy that is gone; never open another one silently.
             self.view=self.content=None
-            self.render_files();self.render_content();self.skin_view.load()
+            self.render_files();self.render_content();self.load_mode()
             self.status.setText(self.say("refused.copy_missing"))
         else:
             self.open_copy(self.copy.currentData())
+
+    def copy_name(self,row):
+        """Mod name first; a copy without one is told apart by its first files."""
+        return self.say("copy_row",saved_at=row.saved_at.replace("T"," ")[:16],count=len(row.paths),
+            names=row.title or ", ".join(p.rsplit("/",1)[-1] for p in row.paths[:2]))
 
     def opened_elsewhere(self):
         return self.view is not None and any(r.workspace_id==self.view.copy_id and r.opened for r in self.saved)
@@ -232,14 +262,14 @@ class SavedResourcesView(QWidget):
         else:
             self.status.setText(message or self.say("summary",title=view.title or self.say("untitled"),count=len(view.files),
                 size=size_text(sum(f.size_bytes for f in view.files))))
-        if self.mode.currentData()=="skins":
-            self.skin_view.load()
+        self.load_mode()
 
     # -- background work ------------------------------------------------
-    def run(self,call,finish):
+    def run(self,call,finish,failed=None):
+        """``failed(text)`` shows an error elsewhere; without it the status line here does."""
         if self.busy:
             return False
-        self.busy=True
+        self.busy,self.failed=True,failed
         self.update_buttons()
         def work():
             try:
@@ -256,7 +286,7 @@ class SavedResourcesView(QWidget):
             finish(result)
         else:
             reason=getattr(error,"reason",None)
-            self.status.setText(self.say("refused."+(reason if reason in REFUSALS else "not_saved"),
+            (self.failed or self.status.setText)(self.say("refused."+(reason if reason in REFUSALS else "not_saved"),
                 detail=getattr(error,"detail","") or ""))
             if reason=="changed":
                 self.request_list()
@@ -329,7 +359,7 @@ class SavedResourcesView(QWidget):
         self.remove_button.setEnabled(chosen and len(self.view.files)>1)
         self.add_button.setEnabled(ready)
         self.undo_button.setEnabled(ready and self.view.can_undo)
-        self.skin_view.update_buttons()
+        self.skin_view.update_buttons();self.book_view.update_buttons()
         routes=self.shell.state.service
         for button,address in ((self.builder_button,MOD_BUILDER_ADDRESS),(self.export_button,EXPORT_ADDRESS)):
             button.setVisible(routes.resolve_menu(parse_address(address).route_id).supported)
