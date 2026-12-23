@@ -28,6 +28,15 @@ def remove_gpl_only_qt(package):
     return removed
 
 
+def add_mcp(package,built):
+    """Put dd1-mcp next to the app. Both come from the same environment, so they share one _internal folder."""
+    for path in sorted(Path(built).rglob("*")):
+        target=Path(package)/path.relative_to(built)
+        if path.is_file() and not target.exists():
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(path,target)
+
+
 def add_notices(package,repository):
     """Put the license notices next to the executable, where the recipient can find them."""
     for name in ("LICENSE","THIRD_PARTY_NOTICES.md"):
@@ -45,6 +54,7 @@ START_NOTE="""DD Viewer 실행 방법
 - "Windows의 PC 보호" 창이 나오면 "추가 정보" > "실행"을 누릅니다.
   아직 서명하지 않은 프로그램이라 나오는 안내입니다.
 - "_internal" 폴더는 프로그램 부품입니다. exe만 따로 옮기지 마세요.
+- "dd1-mcp.exe"는 AI 프로그램이 부르는 연결 프로그램입니다. 직접 켜지 않습니다. (설정 > CFG-09)
 - 바탕 화면에서 켜려면 "DD Viewer.exe"의 바로 가기를 만드세요.
 - 게임, 모드, 세이브 원본은 읽기만 합니다.
 - 오류가 나면 이 파일을 보내 주세요: %LOCALAPPDATA%\\DDViewer\\logs\\dd-viewer.log
@@ -79,6 +89,13 @@ def main():
         '--copy-metadata','dd-viewer',
         str(root/'windows_gui_entry.py')],check=True)
     package=output/'dist'/'DD Viewer'
+    # AI programs start this one and talk to it over its input and output, so it is a console program.
+    subprocess.run([sys.executable,'-m','PyInstaller','--noconfirm','--console','--onedir','--noupx',
+        '--name','dd1-mcp','--distpath',str(output/'mcp'),'--workpath',str(output/'work-mcp'),
+        '--specpath',str(output/'work-mcp'),'--collect-submodules','dd_viewer',
+        '--collect-data','dd_viewer.modules','--copy-metadata','dd-viewer',
+        str(root/'windows_mcp_entry.py')],check=True)
+    add_mcp(package,output/'mcp'/'dd1-mcp')
     for name in remove_gpl_only_qt(package):
         print('Removed GPL-only Qt file:',name)
     add_notices(package,root.parent)

@@ -32,7 +32,7 @@ from dd_viewer.backend.discovery.mod_files import ModFileReader
 from dd_viewer.backend.services.modding import mod_builder as mb
 from dd_viewer.backend.services.modding import mod_check as mc
 from dd_viewer.backend.services.modding import mod_merge as mm
-from dd_viewer.backend.services.modding.overwrite_package import LEFTOVERS, PROGRAMS, OverwriteRefused, Tree, file_digest
+from dd_viewer.backend.services.modding.overwrite_package import LEFTOVERS, PROGRAMS, OverwriteRefused, Tree
 from dd_viewer.backend.settings.ui_layout_storage import _check_root
 from dd_viewer.backend.settings.workspace_export import _write, refuse_reason
 from dd_viewer.shared.models.br_convert import KINDS, REMOVE, REPLACEMENTS, ROUTE

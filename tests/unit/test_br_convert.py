@@ -7,7 +7,7 @@ import pytest
 
 from dd_viewer.backend.services.modding import br_convert as bc
 from tests.unit.test_mod_builder import put, snapshot
-from tests.unit.test_mod_check_dll_br import RELIQUARY, TYPES, goal
+from tests.unit.test_mod_check_dll_br import RELIQUARY, goal
 from tests.unit.test_mod_manager import project
 
 ABBEY = "campaign/town/buildings/abbey/abbey.building.json"

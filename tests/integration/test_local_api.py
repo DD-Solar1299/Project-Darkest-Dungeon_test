@@ -237,7 +237,7 @@ def test_tier_two_needs_extended_permission_and_ui_open_uses_app_hook(tmp_path):
         session.close()
 
 
-def test_api_switch_storage_and_settings_panel(tmp_path):
+def test_api_switch_storage_and_settings_panel(tmp_path, monkeypatch):
     from dd_viewer.backend.settings.api_settings_storage import ApiSettings, FileApiSettingsStorage
     from dd_viewer.backend.services.common.navigation import RouteRegistry
     from dd_viewer.bootstrap import READ_ROUTES, create_preferences
@@ -261,6 +261,14 @@ def test_api_switch_storage_and_settings_panel(tmp_path):
         panel.api_extended.setChecked(True)
         assert FileApiSettingsStorage(tmp_path).load() == ApiSettings(enabled=True, extended=True)
         assert FileApiSettingsStorage(tmp_path).load().tiers == frozenset({1, 2})
+        assert "Claude" in panel.api_guide.text() and all(b.text() and not b.text().startswith("alpha.") for b, _, _ in panel.api_buttons)
+        panel.api_buttons[2][0].click()
+        assert json.loads(QApplication.clipboard().text())["mcpServers"]["dd1-viewer"]["args"][-1] == "--basic"
+        assert panel.status.text() == window.ui("alpha.api.copied")
+        target = tmp_path / "made.mcpb"
+        monkeypatch.setattr("dd_viewer.frontend.app.preferences_panel.QFileDialog.getSaveFileName", lambda *a: (str(target), ""))
+        panel.api_buttons[0][0].click()
+        assert target.read_bytes()[:2] == b"PK" and panel.status.text() == window.ui("alpha.api.bundle_saved")
         panel.api_enable.setChecked(False)
         assert FileApiSettingsStorage(tmp_path).load() == ApiSettings()
     finally:
@@ -508,7 +516,7 @@ def test_creation_reads_use_saved_plans_and_never_save(tmp_path):
         for params in ({"plan_id": "../x"}, {"plan_id": str(uuid4())}, {"plan_id": plan_id, "plan": saved}, {}):
             reply = call(api, extended, "mod.creation.check", params)
             assert "error" in reply or reply["result"]["status"] == "ERROR", params
-        text = TOOLS["dd1.mod.creation.build"][1]["description"]
+        text = TOOLS["dd1_mod_creation_build"][1]["description"]
         for recipe in RECIPES:
             form = recipes.start(recipe.recipe_id)
             built = call(api, extended, "mod.creation.build", {"recipe": recipe.recipe_id, "mod_id": "my_mod", "title": "T", **form})["result"]
