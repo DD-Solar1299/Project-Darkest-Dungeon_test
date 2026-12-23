@@ -11,6 +11,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import stat
 import tempfile
 from time import sleep
 from uuid import UUID
@@ -66,15 +67,21 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def _replace(temp, path):
-    """Atomic replace. Windows refuses it while anyone reads the old file, so wait up to a second."""
+def _patient(action, *busy):
+    """Windows refuses to replace a file that is being read, and to read one that is being replaced.
+    Both pass quickly, so wait up to a second."""
     for left in reversed(range(REPLACE_TRIES)):
         try:
-            return os.replace(temp, path)
-        except PermissionError:
+            return action()
+        except busy:
             if not left:
                 raise
             sleep(REPLACE_WAIT)
+
+
+def _replace(temp, path):
+    """Atomic replace."""
+    return _patient(lambda: os.replace(temp, path), PermissionError)
 
 
 class SessionWorkspaceSaveStorage:
@@ -114,10 +121,15 @@ class FileWorkspaceSaveStorage(SessionWorkspaceSaveStorage):
             raise TypeError("workspace id required")
         return self.folder / f"{workspace_id}.json"
 
-    def _read(self, path):
-        if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_FILE_BYTES:
+    @staticmethod
+    def _raw(path):
+        info = path.lstat()             # not is_file(): it answers False while the file is being replaced
+        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_FILE_BYTES:
             raise ValueError("workspace save file")
-        project = decode(path.read_bytes())
+        return path.read_bytes()
+
+    def _read(self, path):
+        project = decode(_patient(lambda: self._raw(path), PermissionError, FileNotFoundError))
         if path.name != f"{project.workspace_id}.json":
             raise ValueError("workspace save name")
         return project
