@@ -1,6 +1,6 @@
 """Common intent-only widgets. Controllers own all service calls."""
 from PySide6.QtCore import Qt,Signal
-from PySide6.QtWidgets import (QLabel,QLineEdit,QPlainTextEdit,QPushButton,QToolButton,QComboBox,
+from PySide6.QtWidgets import (QLabel,QLineEdit,QPlainTextEdit,QPushButton,QToolButton,QComboBox,QStyledItemDelegate,
     QTabBar,QTabWidget,QCheckBox,QScrollArea,QFrame,QVBoxLayout,QHBoxLayout)
 
 
@@ -78,7 +78,8 @@ class SelectField(QComboBox):
     def __init__(self,parent=None):
         super().__init__(parent)
         self.setEditable(False)
-        self.setMaxVisibleItems(12)
+        self.setMaxVisibleItems(16)
+        self.setItemDelegate(QStyledItemDelegate(self))   # lets the stylesheet space the rows
 
 
 def add_exact_picker_rows(layout,search,source,load,next_button,choices,open_button):

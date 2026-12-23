@@ -19,8 +19,8 @@ MAX_TEXT = 160000
 SOURCE_LABELS = {
     SourceType.BASE_GAME: "원본 게임",
     SourceType.LOCAL_MOD: "로컬 모드",
-    SourceType.STEAM_MOD: "Steam 모드",
-    SourceType.USER_CUSTOM: "커스텀 모드",
+    SourceType.STEAM_MOD: "스팀 모드",
+    SourceType.USER_CUSTOM: "사용자 모드",
 }
 UNAVAILABLE = {
     FieldStatus.MISSING: "미기록",
