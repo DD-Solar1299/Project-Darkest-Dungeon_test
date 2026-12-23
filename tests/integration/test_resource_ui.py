@@ -98,6 +98,52 @@ def test_resource_panel(tmp_path):
         session.close()
 
 
+def test_play_a_video(tmp_path):
+    from PySide6.QtTest import QTest
+    from tests._media_sample import OGV
+    def wait(done):
+        for _ in range(500):
+            if done():
+                return True
+            QTest.qWait(20)
+        return False
+    game=tmp_path/"game"
+    base_fixture(game);fill_base(game)
+    put(game,"video/intro.ogv",OGV)
+    put(game,"audio/broken.ogg",b"not a sound")
+    session=create_read_session()
+    ref=register(session,game)
+    bridge=SyncBridge(session)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        def media(path):
+            return session.execute(ReadCommand(R.MODULE_READ,query=Query("resource.media","english",
+                filters={"path":path,"source":str(ref.source_id)}),source_types=(SourceType.LOCAL_MOD,)),lambda:False)
+        assert media("video/intro.ogv").data.data==OGV and media("video/intro.ogv").data.video
+        assert media("audio/general.bank").errors[0].message_key=="alpha.resource.media_unsupported"
+        panel=w.module_panels["resource"]
+        assert w.open_address("dd1://tools.resource_manager?path=video/intro.ogv").supported;settle()
+        assert panel.detail.support=="PLAY" and panel.player is None      # nothing is read before the button
+        panel.play_button.click();settle()
+        player=panel.player
+        assert player is not None and player.screen is not None and panel.play_button is None
+        assert wait(lambda:player.player.duration()>0)
+        assert 400<=player.player.duration()<=900 and player.toggle.isEnabled()
+        w.open_route("data.base");settle()
+        assert player.toggle.text()==panel.ui("alpha.resource.media.play")      # leaving the screen stops it
+        assert w.open_address("dd1://tools.resource_manager?path=audio/broken.ogg").supported;settle()
+        assert panel.player is None
+        panel.play_button.click();settle()
+        assert wait(lambda:panel.status.text()==panel.ui("alpha.resource.media_failed"))
+        put(game,"video/intro.ogv",OGV+b"x")                                    # changed after the scan
+        assert media("video/intro.ogv").status is ResultStatus.ERROR
+    finally:
+        w.close()
+        session.close()
+
+
 def test_saved_copy_edit_between_builder_and_export(tmp_path,monkeypatch):
     import time
     from uuid import uuid4

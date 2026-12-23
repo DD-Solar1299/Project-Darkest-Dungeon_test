@@ -20,6 +20,7 @@ from dd_viewer.shared.models.catalog import (CatalogDetail, CatalogItem, Catalog
 from dd_viewer.shared.models.codex_draft import DRAFT_TYPES, settings_address
 from dd_viewer.shared.models.codex_library import CODEX_IDS, ENTITY_PREFIX, label
 from dd_viewer.shared.models.identity import RecordRef, SourceType
+from dd_viewer.shared.models.resource_browser import PLAYABLE, resource_address
 from dd_viewer.shared.models.snapshot import Verification
 
 MAX_LINKS = 40
@@ -420,6 +421,9 @@ class CodexLibraryService:
         comparison = self._compare(ref, found, allowed, language)
         if comparison is not None:
             sections.append(comparison)
+        play = resource_address(ref.data_id, sid) if category_id == "media" and ref.data_id.casefold().endswith(PLAYABLE) else None
+        if play is not None:
+            sections.insert(0, section("play", (), (CatalogLink(label("play", language), play),)))
         make = _make_mod(category_id, ref, language)
         if make is not None:
             sections.append(make)

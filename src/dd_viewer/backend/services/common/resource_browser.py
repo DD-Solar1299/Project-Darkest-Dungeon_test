@@ -1,6 +1,6 @@
 """Resource browser read service (CR-V2-RES-001 S01/S02): every committed file, its origin and references.
 
-Reads the committed index only (no filesystem, no UI, no edits). Shown relations are limited to
+Reads the committed index only (no UI, no edits); the PNG preview and playback read one file each. Shown relations are limited to
 what files state or what their location states:
 - atlas -> texture pages by the page names written in the atlas, and the reverse;
 - skeleton <-> atlas with the same file name stem;
@@ -11,6 +11,8 @@ Commands ``resource.list`` / ``resource.get`` (read).
 """
 from collections import defaultdict
 from dataclasses import dataclass, replace
+from hashlib import sha256
+from dd_viewer.backend.io_readonly import read_scope
 from dd_viewer.backend.services.common.resources import ResourceService
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode, ErrorCategory, Severity, ErrorInfo
@@ -18,8 +20,8 @@ from dd_viewer.shared.models.address import Address
 from dd_viewer.shared.models.catalog import (CATEGORIES, CATEGORY_BY_ENTITY, CatalogLink, CatalogSection,
     record_address, search_address)
 from dd_viewer.shared.models.identity import SourceType
-from dd_viewer.shared.models.resource_browser import (DETAIL_SCOPE, GROUPS, LIST_SCOPE, MAX_LINKS, MAX_ROWS,
-    MAX_TEXT, ResourceDetail, ResourcePage, ResourceRow, group_of, resource_address, support_of, top_folder)
+from dd_viewer.shared.models.resource_browser import (DETAIL_SCOPE, GROUPS, LIST_SCOPE, MAX_LINKS,
+    MAX_MEDIA_BYTES, MAX_ROWS, MAX_TEXT, MEDIA_SCOPE, PLAYABLE, ResourceDetail, ResourceMedia, ResourcePage, ResourceRow, group_of, resource_address, support_of, top_folder)
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.shared.models.snapshot import Verification
 
@@ -141,15 +143,18 @@ class ResourceBrowserService:
         return self._cache[1]
 
     def read(self, query, *, allowed_sources, scopes, cancelled):
-        """Screen-module entry (MODULE_READ): scope ``resource.list`` or ``resource.detail``.
+        """Screen-module entry (MODULE_READ): scope ``resource.list``, ``resource.detail`` or ``resource.media``.
 
-        ``resource.detail`` takes filters ``path`` and optional ``source``; the PNG preview is the
-        only file read, bounded and checked against the committed fingerprint.
+        ``resource.detail`` takes filters ``path`` and optional ``source``; the PNG preview is
+        read bounded and checked against the committed fingerprint. ``resource.media`` takes the same
+        filters and gives the bytes of one sound or video to play.
         """
         sources = tuple((s.ref.source_id, s.ref.source_type.value + " · " + str(s.ref.source_id)[:8]) for s in scopes
             if s.ref.source_id in allowed_sources)
         if query.scope == LIST_SCOPE:
             return self.list(query, sources=sources, cancelled=cancelled)
+        if query.scope == MEDIA_SCOPE:
+            return self._media(query, sources, scopes, cancelled)
         if query.scope != DETAIL_SCOPE:
             return failure(ErrorCode.UNSUPPORTED, "session.unsupported")
         result = self.detail(query.filters.get("path"), sources=sources, source_id=query.filters.get("source"),
@@ -162,6 +167,25 @@ class ResourceBrowserService:
             return result
         scope = next(s for s in scopes if s.ref.source_id == row.source_id)
         return replace(result, data=replace(result.data, image=self._resources.preview_png(scope, *found)))
+
+    def _media(self, query, sources, scopes, cancelled):
+        found = self.detail(query.filters.get("path"), sources=sources, source_id=query.filters.get("source"), cancelled=cancelled)
+        if found.status is not ResultStatus.OK:
+            return found
+        row = found.data.row
+        if found.data.support != "PLAY":
+            return failure(ErrorCode.UNSUPPORTED, "alpha.resource.media_unsupported")
+        entry = next(f.entry for f in self._inventory(sources, cancelled).by_path[row.path.casefold()] if f.source_id == row.source_id)
+        if entry.size_bytes > MAX_MEDIA_BYTES:
+            return failure(ErrorCode.UNSUPPORTED, "alpha.resource.media_limit")
+        scope = next(s for s in scopes if s.ref.source_id == row.source_id)
+        try:
+            data = read_scope(scope, entry.ref, max_bytes=MAX_MEDIA_BYTES)
+        except (OSError, ValueError):
+            return failure(ErrorCode.RESOURCE_MISSING, "alpha.resource.media_unreadable")
+        if entry.ref.fingerprint is None or sha256(data).hexdigest() != entry.ref.fingerprint.digest:
+            return failure(ErrorCode.STALE_REVISION, "alpha.resource.media_unreadable")
+        return Result(ResultStatus.OK, ResourceMedia(row.source_id, row.path, data), verification=Verification.UNVERIFIED)
 
     def list(self, query, *, sources, cancelled=lambda: False):
         """``sources``: ((source_id, label), ...) already scoped by the caller.
