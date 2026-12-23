@@ -89,3 +89,21 @@ def test_sidebar_follows_page_and_notice_takes_no_space_when_empty():
         assert window.notice.isHidden() and not hero.button.property("insideGroup")
     finally:
         window.close()
+
+
+def test_dialog_header_survives_garbage_collection(monkeypatch):
+    """A dialog that Python collects still sends Qt events while it is taken apart."""
+    import gc,sys
+    from PySide6.QtWidgets import QDialog,QLabel,QVBoxLayout
+    from dd_viewer.frontend.components.window_frame import dress
+    app=QApplication.instance() or QApplication([])
+    errors=[]
+    monkeypatch.setattr(sys,"excepthook",lambda *a:errors.append(a[1]))
+    monkeypatch.setattr(sys,"unraisablehook",lambda a:errors.append(a.exc_value))
+    gc.collect();app.processEvents();errors.clear()
+    dialog=QDialog();QVBoxLayout(dialog).addWidget(QLabel("x"));dress(dialog)
+    dialog.show();app.processEvents();dialog.close()
+    dialog.itself=dialog
+    del dialog
+    gc.collect();app.processEvents()
+    assert errors==[]

@@ -39,7 +39,8 @@ class DialogHeader(QFrame):
             event.accept()
 
     def eventFilter(self,watched,event):
-        if watched is self.dialog:
+        # Python may clear this object before Qt has taken the dialog apart: then there is nothing to paint.
+        if watched is self.__dict__.get("dialog",self):
             if event.type()==QEvent.Type.WindowTitleChange:
                 self.title.setText(self.dialog.windowTitle())
             elif event.type()==QEvent.Type.Paint:
