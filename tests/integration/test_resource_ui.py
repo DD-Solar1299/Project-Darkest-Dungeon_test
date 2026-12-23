@@ -1,7 +1,7 @@
 """Resource Manager screen: real read session + panel through a synchronous bridge, offscreen."""
 import os
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
-from PySide6.QtCore import QRect
+from PySide6.QtCore import QPoint,QRect
 from PySide6.QtWidgets import QLabel
 from dd_viewer.bootstrap import create_read_session,create_preferences,READ_ROUTES
 from dd_viewer.backend.services.common.navigation import RouteRegistry
@@ -213,6 +213,11 @@ def test_saved_copy_edit_between_builder_and_export(tmp_path,monkeypatch):
             assert dialog.out_h.value()==16                       # ratio kept
             dialog.keep.setChecked(False);dialog.out_h.setValue(8)
             dialog.values["hue"].setValue(90)
+            dialog.take_colour(QPoint(1,1));dialog.set_colour("swap_new",(1,2,3))
+            assert dialog.edit().swap.new==(1,2,3) and "fx/hit/hit.png" not in dialog.pictures
+            dialog.layer_from_book("missing.png")
+            assert dialog.layer is None and "32 MB" in dialog.status.text()
+            dialog.set_layer(FILES["fx/hit/hit.png"],"hit.png");dialog.layer_opacity.setValue(50)
             for _ in range(300):
                 settle()
                 if dialog.ok.isEnabled():break

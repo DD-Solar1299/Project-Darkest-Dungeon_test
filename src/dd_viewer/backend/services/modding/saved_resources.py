@@ -150,6 +150,9 @@ class SavedResourceService:
         row = _row(f.path, f.content)
         return SavedFileContent(row, self.used_by(project, f.path), self.image_of_row(row, f.content))
 
+    def content(self, copy_id, path):
+        return self._file(self.load(copy_id), path).content
+
     @staticmethod
     def image_of_row(row, content):
         if not row.dimensions:
