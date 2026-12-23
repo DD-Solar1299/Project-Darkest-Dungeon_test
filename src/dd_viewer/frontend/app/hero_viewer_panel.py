@@ -15,6 +15,7 @@ from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.viewer import RawPreview,ViewerDetail
 from dd_viewer.shared.contracts.workspace_copy import CopyOperation
 from dd_viewer.frontend.app.hero_image_preview import standing_label,preview
+from dd_viewer.frontend.app.document_link import document_address
 from dd_viewer.frontend.app.hero_mechanic_text import mechanic_lines
 from dd_viewer.frontend.app.viewer_preview import declaration_preview_text
 from dd_viewer.shared.models.related import RelationDirection
@@ -122,6 +123,10 @@ class HeroViewerPanel(QWidget):
         self.extended=QPushButton()
         self.extended.setEnabled(False)
         self.preview_row.addWidget(self.extended)
+        self.document=QPushButton()
+        self.document.setObjectName("heroDocument")
+        self.document.clicked.connect(self.make_document)
+        self.preview_row.addWidget(self.document)
         layout.addLayout(self.preview_row)
         self.tabs=QTabWidget()
         self.panes={}
@@ -252,6 +257,7 @@ class HeroViewerPanel(QWidget):
         self.load.setText(self.shell.ui("action.load_heroes"))
         self.next.setText(self.shell.ui("action.next"))
         self.select.setText(self.shell.ui("action.open_selected"))
+        self.document.setText(self.shell.ui("alpha.document.send"))
         self.extended.setText(self.shell.ui("label.extended_mode_pending"))
         self.open_file.setText(self.shell.ui("action.read_committed_file"))
         self.import_file.setText(self.shell.ui("action.import_selected_workspace"))
@@ -327,10 +333,17 @@ class HeroViewerPanel(QWidget):
         self.effects.setEnabled(current)
         self.effect_detail.setEnabled(current and self.effects.currentData() is not None)
         self.description.setEnabled(current)
+        self.document.setVisible("document" in getattr(self.shell,"module_panels",{}))
+        self.document.setEnabled(current)
         if self.copy_dialog is not None:self.copy_dialog.copy_panel.render()
         self.pin_description.setEnabled(self.description.isEnabled())
         present_status_badge(self.note,self.shell.ui("label.read_only_basic_static_viewer_spine_combat_calculation_unavailable")
             +(" | "+(self.shell.ui(self.message[0]).format(**self.message[1]) if isinstance(self.message,tuple) else self.shell.ui(self.message)) if self.message else ""),state=DataState.LOADING if self.task_id is not None else DataState.STALE if self.stale and self.snapshot is not None else None)
+
+    def make_document(self):
+        if self.snapshot is not None:
+            ref=self.snapshot.detail.record.ref
+            self.shell.open_address(document_address("hero",ref.data_id,ref.source_id))
 
     def submit(self,command,op):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return

@@ -96,7 +96,7 @@ def test_catalog_button_opens_the_same_record(window):
     settle()
     window.open_address("dd1://codex.trinket?id=sun_ring")
     settle()
-    window.catalog_panel.detail_host.findChildren(type(window.catalog_panel.search_button), "catalogDocument")[-1].click()
+    window.catalog_panel.detail_host.findChildren(type(window.catalog_panel.search_button), "documentLink")[-1].click()
     settle()
     panel = window.module_panels["document"]
     assert window.state.active_route == "tools.document_export" and panel.category.currentData() == "trinket"
@@ -128,3 +128,38 @@ def test_report_becomes_a_document_and_can_be_left(window, tmp_path):
 def test_strings_are_complete():
     ko, en = ({k for k in strings(language) if k.startswith("alpha.document.")} for language in ("ko", "en"))
     assert ko == en and len(ko) > 100
+
+
+@pytest.mark.parametrize("address, category, data_id", (
+    ("dd1://monster.viewer?id=skeleton_defender_A", "monster", "skeleton_defender_A"), ("dd1://dungeon.viewer?id=crypts", "dungeon", "crypts"),
+    ("dd1://hamlet.viewer?kind=event&id=dry_week", "event", "dry_week"), ("dd1://hamlet.viewer?kind=town&id=town", "town", "town"),
+    ("dd1://curio.viewer?id=old_chest", "curio", "old_chest")))
+def test_viewers_hand_their_record_over(tmp_path, address, category, data_id):
+    from tests.unit.test_curio import curio_files
+    from tests.unit.test_dungeon import dungeon_files
+    from tests.unit.test_hamlet import town
+    session = create_read_session(app_root=tmp_path / "app")
+    game = tmp_path / "game"
+    base_fixture(game)
+    for write in (curio_files, dungeon_files, town):
+        write(game)
+    register(session, game)
+    nav = RouteRegistry(enabled_routes=(*APP_ROUTES, *module_routes()), extensions=modules())
+    favorites, settings = create_preferences(nav, ui_language="koreana")
+    window = AppShell(nav, "test", SyncBridge(session), favorites=favorites, settings_service=settings)
+    try:
+        assert window.open_address(address).supported
+        settle()
+        settle()
+        owner = window.module_panels[window.module_for_route(window.state.active_route).module_id]
+        owner.findChildren(object, "documentLink")[-1].click()
+        settle()
+        panel = window.module_panels["document"]
+        assert window.state.active_route == "tools.document_export" and panel.category.currentData() == category
+        assert [i for _, i in panel.chosen()] == [data_id]
+        panel.preview_button.click()
+        settle()
+        assert panel.preview.toPlainText() and "alpha." not in panel.preview.toPlainText()
+    finally:
+        window.close()
+        session.close()

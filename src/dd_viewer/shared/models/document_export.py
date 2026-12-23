@@ -10,6 +10,8 @@ ROUTE = "tools.document_export"
 SCOPE_LIST = "document.list"
 SCOPE_BUILD = "document.build"
 HERO = "hero"                       # category id beside the shared-catalog ones
+TOWN_KINDS = ("town", "district", "event")     # town records the shared catalog does not list
+CHOICES = (HERO, *TOWN_KINDS)
 MAX_ENTRIES = 1000                  # entries of one document
 MAX_IMAGE_TOTAL = 64 * 1024 * 1024  # bytes of pictures in one document
 
@@ -34,6 +36,7 @@ class DocSection:
     rows: tuple                     # (label, value) pairs, or one tuple per line when columns are given
     columns: tuple = ()
     note: str = ""
+    page: int = 0                   # template page this belongs to; 0 = no page template
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,6 +53,21 @@ class Document:
     title: str
     notes: tuple = ()
     entries: tuple = ()
+
+
+@dataclass(frozen=True, slots=True)
+class DocumentItem:
+    source_id: str
+    data_id: str
+    name: str
+    source_label: str
+
+
+@dataclass(frozen=True, slots=True)
+class DocumentList:
+    category_id: str
+    items: tuple
+    total: int
 
 
 @dataclass(frozen=True, slots=True)

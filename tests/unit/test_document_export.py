@@ -55,7 +55,7 @@ def heroes(tmp_path):
 def test_heroes_are_listed_and_compared_with_the_original(heroes):
     read, (base, mod) = heroes
     items = read(SCOPE_LIST, category="hero").data.items
-    assert {(i.data_id, str(i.ref.source_id)) for i in items} == {(h, s) for h in ("crusader", "vestal") for s in (base, mod)}
+    assert {(i.data_id, i.source_id) for i in items} == {(h, s) for h in ("crusader", "vestal") for s in (base, mod)}
     assert len(read(SCOPE_LIST, category="hero", text="vest").data.items) == 2
     guide = read(category="hero", type="guide", records=((mod, "vestal"), (mod, "crusader"))).data
     vestal, crusader = guide.entries
@@ -135,3 +135,51 @@ def test_files_are_new_and_protected_folders_are_refused(tmp_path):
     assert DocumentFileService(None).save(DOCUMENT, "txt", WORDS, folder=str(tmp_path), forbidden=(str(game),))["path"]      # beside it is fine
     assert service.save(DOCUMENT, "txt", WORDS, folder=str(tmp_path / "gone"))["refused"] == "no_folder"
     assert not list(game.iterdir()) and DocumentFileService(None).save(DOCUMENT, "txt", WORDS)["refused"] == "no_folder"
+
+
+def pages_of(entry):
+    return {n: [s.title.rsplit(".", 1)[-1] for s in entry.sections if s.page == n] for n in sorted({s.page for s in entry.sections})}
+
+
+def test_page_templates_of_monster_dungeon_and_town(tmp_path):
+    from tests.unit.test_dungeon import dungeon_files
+    from tests.unit.test_hamlet import town
+    one = scope(tmp_path / "game", SourceType.BASE_GAME)
+    base_fixture(one.root)
+    dungeon_files(one.root)
+    town(one.root)
+    store = IndexStore()
+    assert IndexService(ScannerService(), ParserService(), store).refresh(one, expected_revision=0, generation=0)[1]
+    read, source = reader(store, (one,)), str(one.ref.source_id)
+
+    def entry(category, data_id, kind="guide"):
+        return read(category=category, type=kind, records=((source, data_id),)).data.entries[0]
+    monster = entry("monster", "skeleton_defender_A")
+    pages = pages_of(monster)
+    assert pages[1] == ["basic", "stats", "resists", "skills"] and "encounters" in pages[2] and set(pages) == {1, 2}
+    met = dict(next(s for s in monster.sections if s.title.endswith("encounters")).rows)
+    assert any("(4)" in v for v in met.values()) and all("alpha.dungeon.kind." in k for k in met)
+    dungeon = entry("dungeon", "crypts")
+    pages = pages_of(dungeon)
+    assert "unlock" in pages[1] and pages[2] == ["monsters", "encounters", "props"] and {"bosses", "plot_quests", "goals"} <= set(pages[3])
+    assert dungeon.image and "gold ×4500" in str(dungeon.sections)
+    assert {i.data_id for i in read(SCOPE_LIST, category="event").data.items} == {"dry_week", "new_blood"}
+    whole = entry("town", read(SCOPE_LIST, category="town").data.items[0].data_id)
+    text = str(whole.sections)
+    assert set(pages_of(whole)) == {1, 2, 3} and whole.image and "deed 3" in text and "No drinks." in text and "Bank" in text
+    assert "deed" in str(entry("district", "bank").sections) and entry("event", "dry_week").description == "No drinks."
+    assert read(category="town", type="compare", records=((source, "town"),)).data.skipped == 1
+
+
+def test_each_template_page_starts_on_its_own_slide():
+    from docx import Document as Word
+    from pptx import Presentation
+    entry = DocEntry("십자군", "정보", "", tuple(DocSection(f"묶음 {n}", ((f"값 {n}", "1"),), page=n) for n in (1, 2, 3)), png())
+    plain = DocEntry("카드", "정보")
+    document = Document("제목", (), (entry, plain, plain))
+    deck = Presentation(BytesIO(render(document, DocumentFormat.PPTX, WORDS)))
+    texts = ["\n".join(s.text_frame.text for s in page.shapes if s.has_text_frame) for page in deck.slides]
+    assert len(texts) == 5 and [f"{n}/3" in texts[n] and f"묶음 {n}" in texts[n] for n in (1, 2, 3)] == [True] * 3
+    assert texts[4].count("카드") == 2
+    word = Word(BytesIO(render(document, DocumentFormat.DOCX, WORDS)))
+    assert [p.text for p in word.paragraphs if p.paragraph_format.page_break_before] == ["묶음 2", "묶음 3"]

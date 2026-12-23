@@ -10,6 +10,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QGridLayout,QGroupBox,QListWidget,QListWidgetItem,QLabel,
     QTableWidget,QTableWidgetItem,QAbstractItemView,QHeaderView,QFileDialog,QCompleter)
+from dd_viewer.frontend.app.document_link import document_button
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.components.primitives import ActionButton,TextField,SelectField,DetailTabs,ReadOnlyText,label as plain_label,present_toggle
 from dd_viewer.shared.contracts.query import Query
@@ -368,6 +369,9 @@ class DungeonPanel(QWidget):
         self.body.show()
         self.heading.setText(page.name)
         self.status.setText(f"{page.dungeon_id} · {page.source_label}")
+        button=document_button(self.shell,"dungeon",page.dungeon_id,page.source_id) if page.view=="viewer" else None
+        if button is not None:
+            self.others.addWidget(button)
         if page.others:
             self.others.addWidget(plain_label(self.ui("alpha.dungeon.other_sources"),wrap=False))
             for link in page.others[:6]:

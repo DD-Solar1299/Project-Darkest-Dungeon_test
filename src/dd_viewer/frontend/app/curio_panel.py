@@ -8,6 +8,7 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QGridLayout, QGroupBox, QHBoxLayout, QHeaderView, QLabel,
     QListWidget, QListWidgetItem, QStackedWidget, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
 
+from dd_viewer.frontend.app.document_link import document_button
 from dd_viewer.frontend.app.curio_settings import CurioSettings
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.components.primitives import ActionButton, SelectField, TextField, label as plain_label, present_toggle
@@ -441,6 +442,9 @@ class CurioPanel(QWidget):
         state = {"FALLBACK_SOURCE": "alpha.catalog.name_fallback", "FILE_TITLE": "alpha.catalog.name_file_title",
             "UI_STRING": "alpha.curio.name_ui_string", "MISSING": "alpha.catalog.name_missing"}.get(getattr(data, "name_status", ""))
         self.detail_layout.addWidget(self.text(" · ".join(x for x in (data.data_id, data.source_label, self.ui(state) if state else "") if x)))
+        button = None if isinstance(data, m.CurioSkins) else document_button(self.shell, "curio", data.data_id, data.ref.source_id)
+        if button is not None:
+            self.detail_layout.addWidget(button, 0, Qt.AlignmentFlag.AlignLeft)
         if isinstance(data, m.CurioSkins):
             self.render_skins(data)
         elif self.route == m.CODEX:
