@@ -10,14 +10,12 @@ Export Mod runs, and an image, atlas or skeleton must also have a readable heade
 """
 from hashlib import sha256
 from pathlib import Path
-import re
 from uuid import UUID, uuid4
-from xml.sax.saxutils import unescape
 from dd_viewer.backend.localization.loc2 import Loc2Error, compile_string_table
 from dd_viewer.backend.resources.image_edit import ImageToolMissing, edit_png
 from dd_viewer.backend.resources.metadata import atlas_pages, png_size, spine_header_version
 from dd_viewer.backend.settings.workspace_export import file_problem
-from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
+from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now, title_of
 from dd_viewer.backend.workspace.serializer import is_string_table
 from dd_viewer.shared.models.hero_images import HeroImage, MAX_DIMENSION, MAX_IMAGE_BYTES, MAX_PIXELS
 from dd_viewer.shared.models.resource_browser import group_of
@@ -32,7 +30,6 @@ COMMANDS = {
     "resource.copy.apply": {"access": "approved_write", "summary": "Store a checked change in the saved copy"},
     "resource.copy.undo": {"access": "approved_write", "summary": "Take back the last change of this session"},
 }
-_TITLE = re.compile(r"<Title>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</Title>", re.S | re.I)
 MAX_UNDO = 10
 
 
@@ -72,15 +69,6 @@ def _token(project):
     return h.hexdigest()
 
 
-def _title(project):
-    for f in project.files:
-        if f.path.casefold() == "project.xml":
-            found = _TITLE.search(f.content.decode("utf-8-sig", errors="replace"))
-            if found and found[1].strip():
-                return unescape(found[1].strip())
-    return ""
-
-
 class SavedResourceService:
     def __init__(self, saves):
         self._saves = saves
@@ -102,7 +90,7 @@ class SavedResourceService:
     def _view(self, project):
         token = _token(project)
         history = self._undo.get(project.workspace_id)
-        return SavedCopyView(project.workspace_id, _title(project), project.saved_at, token,
+        return SavedCopyView(project.workspace_id, title_of(project), project.saved_at, token,
             tuple(_row(f.path, f.content) for f in project.files), bool(history) and history[-1][0] == token)
 
     def open(self, copy_id):
@@ -116,7 +104,7 @@ class SavedResourceService:
         return found
 
     @staticmethod
-    def _used_by(project, path):
+    def used_by(project, path):
         """Atlases in the copy that name this image: beside it, or in the folder tree above a palette folder."""
         name = path.rsplit("/", 1)[-1].casefold()
         out = []
@@ -153,7 +141,7 @@ class SavedResourceService:
         project = self.load(copy_id)
         f = self._file(project, path)
         row = _row(f.path, f.content)
-        return SavedFileContent(row, self._used_by(project, f.path), self.image_of_row(row, f.content))
+        return SavedFileContent(row, self.used_by(project, f.path), self.image_of_row(row, f.content))
 
     @staticmethod
     def image_of_row(row, content):
@@ -165,6 +153,10 @@ class SavedResourceService:
 
     def image_of(self, path, content):
         return self.image_of_row(_row(path, content), content)
+
+    @staticmethod
+    def row_of(f):
+        return _row(f.path, f.content)
 
     @staticmethod
     def token_of(project):
@@ -243,7 +235,7 @@ class SavedResourceService:
         if action == "REMOVE":
             if len(project.files) == 1:
                 raise Refused("last_file")
-            used_by = self._used_by(project, old.path)
+            used_by = self.used_by(project, old.path)
             return ChangeCheck("REMOVE", project.workspace_id, token, old.path, _row(old.path, old.content), None,
                 ("ATLAS_USES",) if used_by else (), used_by)
         if action != "REPLACE":
@@ -254,7 +246,7 @@ class SavedResourceService:
         return self._replacement(project, token, old, content)
 
     def _replacement(self, project, token, old, content):
-        before, used_by = _row(old.path, old.content), self._used_by(project, old.path)
+        before, used_by = _row(old.path, old.content), self.used_by(project, old.path)
         after = _row(old.path, content)
         # An atlas gives positions in pixels, so it only matters there when the size changes.
         warnings = (["SIZE_DIFFERS"] + (["ATLAS_USES"] if used_by else [])) if after.dimensions != before.dimensions else []

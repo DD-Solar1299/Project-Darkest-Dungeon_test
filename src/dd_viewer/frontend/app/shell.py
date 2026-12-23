@@ -401,7 +401,7 @@ class AppShell(QMainWindow):
         status.setContentsMargins(12,2,12,2)
         self.labels=[plain_label(wrap=False) for _ in range(5)]
         if self.diagnostic_panel is not None:
-            self.labels[0]=self._button("Alpha",lambda:self.open_diagnostics(0))
+            self.labels[0]=self._button(self.version,lambda:self.open_diagnostics(0))
             self.labels[4]=self._button('',lambda:self.open_diagnostics(1))
         for i,label in enumerate(self.labels):
             status.addWidget(label)
@@ -620,7 +620,7 @@ class AppShell(QMainWindow):
             self.quick_window.translate()
         self.update_home_sources()
         self.notice.clear()
-        values=("Alpha",self.ui("label.sources_unknown"),self.ui("label.records.ece84ae1"),
+        values=(self.version,self.ui("label.sources_unknown"),self.ui("label.records.ece84ae1"),
                 self.ui("common.read_only"),self.ui("label.diagnostics"))
         for label,value in zip(self.labels,values):
             label.setText(value)
