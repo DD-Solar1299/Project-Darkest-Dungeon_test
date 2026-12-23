@@ -10,14 +10,14 @@ Browse Darkest Dungeon 1 game and mod data, translate it, and build and manage m
 4. Preview it, then register and refresh. Large folders take a while.
 5. Register local, Steam Workshop or custom mods the same way.
 
-Registered folders are remembered. After a restart, select the sources and refresh again.
+Registered folders are remembered. After a restart, select the sources and refresh again, or press **Read now** above the search results.
 
 ## 2. Getting around
 
 - **Left menu**: click a group to open its pages.
 - **(+)**: shortcut window. Pin a shortcut to keep it in the top bar.
-- **Lightning button or Ctrl+Shift+F**: quick lookup.
-- **Search box**: find by name or ID.
+- **Ctrl+Shift+F**: quick lookup, a small window that can stay on top of the game.
+- **Search box**: find by name or ID. Click the empty box for recent searches.
 - **Arrows, bottom right**: back and forward.
 
 ## 3. Where to go

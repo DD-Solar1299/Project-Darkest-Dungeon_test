@@ -21,8 +21,8 @@ _CATALOG_ROUTES = frozenset(_CATALOG_BY_ROUTE)
 _GROUPS = (
     _group("data","데이터 파일","Data Files","folder",(
         ("base","기본 게임","Base Game"),("local","로컬 모드","Local Mods"),
-        ("steam","Steam Workshop Mods","Steam Workshop Mods"),("custom","사용자 커스텀 모드","User Custom Mods"),
-        ("workspace","Workspace Copy","Workspace Copy"),("export","모드 내보내기","Export Mod"))),
+        ("steam","스팀 모드","Steam Workshop Mods"),("custom","사용자 모드","User Custom Mods"),
+        ("workspace","작업 진행 모드","Workspace Copy"),("export","모드 내보내기","Export Mod"))),
     _group("favorites","즐겨찾기","Favorites","star",()),
     _group("hero","영웅","Heroes","shield",(
         ("list","영웅 목록","Hero List"),("viewer","영웅 뷰어","Hero Viewer"),("build","영웅 구성","Hero Build"),

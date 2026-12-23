@@ -1,6 +1,6 @@
 """P01 AppShell functional first slice, using shared navigation contract only."""
 from PySide6.QtCore import QPointF,QRect,Qt,QTimer
-from PySide6.QtGui import QColor,QPainter,QPen,QShortcut,QKeySequence
+from PySide6.QtGui import QColor,QIcon,QPainter,QPen,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabel,QToolButton,
     QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy)
 from dd_viewer.frontend.components.primitives import IntentToolButton,SelectField,ScrollContainer,SummaryCard,label as plain_label,CommittedSearchInput
@@ -18,12 +18,20 @@ from dd_viewer.frontend.app.preferences_panel import PreferencesPanel
 from dd_viewer.frontend.app.diagnostics_panel import DiagnosticsPanel,STATE_LABELS
 from dd_viewer.shared.models.preferences import FavoriteKind,FavoriteTarget,SettingsPatch
 from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.contracts.read_session import ReadOperation
+from dd_viewer.shared.contracts.task import TaskState
+from dd_viewer.shared.models.catalog import CATEGORY_BY_ENTITY,record_address
 from dd_viewer.shared.models.address import Address,AddressError,parse_address
 from dd_viewer.frontend.app.shortcut_panel import ShortcutBoard,ShortcutDialog
 from dd_viewer.frontend.app.pinned_bar import PinnedBar
+from dd_viewer.frontend.app.top_search import OptionsPopup,RecentSearches
 from dd_viewer.frontend.app.home_purpose_panel import HomePurposePanel
 from dd_viewer.frontend.app.quick_lookup import QuickLookupWindow
 from dd_viewer.shared.models.home_purpose import QUICK_ROUTE
+
+
+ACTIVITY={ReadOperation.SEARCH:"search",ReadOperation.WORKSPACE:"workspace",**dict.fromkeys(
+    (ReadOperation.PREVIEW,ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.MOD_FOLDER),"source")}
 
 
 class NoticeLabel(QLabel):
@@ -212,8 +220,6 @@ class AppShell(QMainWindow):
         self.shortcut_dialog=None
         self.shortcut_button=self._button("+",self.show_shortcuts)
         self.shortcut_button.setObjectName("shortcutButton")
-        self.quick_button=self._button("⚡",self.show_quick_lookup)
-        self.quick_button.setObjectName("quickButton")
         self.quick_shortcut=QShortcut(QKeySequence("Ctrl+Shift+F"),self)
         self.quick_shortcut.activated.connect(self.show_quick_lookup)
         self.current=self._button('',self.show_location_menu)
@@ -224,7 +230,8 @@ class AppShell(QMainWindow):
         self.search.setEnabled(bridge is not None)
         self.search.setMaxLength(256)
         self.search.setClearButtonEnabled(True)
-        self.search_button=self._button('⌕',lambda:self.read_panel.enter_search() if self.read_panel else None)
+        self.search_icon=self.search.addAction(QIcon(),QLineEdit.ActionPosition.LeadingPosition)
+        self.search_icon.triggered.connect(lambda:self.read_panel.enter_search() if self.read_panel else None)
         self.search_options_button=self._button('⌨',self.show_search_options)
         self.lang=SelectField()
         for value,name in UI_LANGUAGE_OPTIONS:
@@ -240,25 +247,18 @@ class AppShell(QMainWindow):
             line.setProperty("component","separator")
             line.setFixedSize(1,22)
             return line
-        for widget in (self.logo,self.hamburger,self.current,separator(),self.shortcut_button,self.quick_button):
+        for widget in (self.logo,self.hamburger,self.current,separator()):
             top.addWidget(widget)
         top.addWidget(self.search,1)
-        top.addWidget(self.search_button)
         top.addWidget(self.search_options_button)
-        if self.settings_service is not None:
-            self.history_button=self._button('▾',self.show_history)
-            top.addWidget(self.history_button)
         top.addWidget(separator())
-        for widget in (self.lang,self.favorite,self.settings,self.exit):
+        for widget in (self.lang,self.favorite,self.shortcut_button,self.settings,self.exit):
             top.addWidget(widget)
-        for button,key in ((self.hamburger,"menu"),(self.shortcut_button,"plus"),(self.quick_button,"bolt"),
-                (self.search_button,"search"),(self.search_options_button,"options"),
+        for button,key in ((self.hamburger,"menu"),(self.shortcut_button,"plus"),
+                (self.search_options_button,"options"),
                 (self.favorite,"star"),(self.settings,"settings"),(self.exit,"close")):
             set_icon(button,key,tone="on_brand")
             button.setFixedSize(38,36)
-        if self.settings_service is not None:
-            set_icon(self.history_button,"history",tone="on_brand")
-            self.history_button.setFixedSize(38,36)
         root.addWidget(self.toolbar)
         self.pinned_bar=PinnedBar(self,self.shortcut_board)
         self.shortcut_board.on_change=self.pinned_bar.render
@@ -270,6 +270,8 @@ class AppShell(QMainWindow):
         side=QVBoxLayout(self.sidebar)
         side.setContentsMargins(8,8,7,8)
         self.scroll=ScrollContainer(vertical_only=True)
+        # Wheel, touchpad and keyboard still scroll the menu; only the bar is hidden.
+        self.scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         content=QWidget()
         rows=QVBoxLayout(content)
         rows.setContentsMargins(0,0,0,0)
@@ -283,7 +285,7 @@ class AppShell(QMainWindow):
         self.scroll.setWidget(content)
         side.addWidget(self.scroll,1)
         body.addWidget(self.sidebar)
-        main_scroll=ScrollContainer()
+        main_scroll=self.main_scroll=ScrollContainer()
         page=QWidget()
         self.page_layout=QVBoxLayout(page)
         self.page_layout.setContentsMargins(24,18,24,24)
@@ -317,6 +319,10 @@ class AppShell(QMainWindow):
         self.read_panel=ReadPanel(self,bridge) if bridge is not None else None
         if self.read_panel is not None:
             self.page_layout.addWidget(self.read_panel)
+            # Search results and an inspected record come first on every screen, not below its content.
+            self.page_layout.insertWidget(0,self.read_panel.search_box)
+            self.page_layout.insertWidget(1,self.read_panel.viewer_preview)
+            self.search_options_popup=OptionsPopup(self,self.read_panel.search_options)
         if bridge is not None and navigation.resolve_menu('data.workspace').supported:
             self.workspace_page=WorkspacePage(self,bridge)
             self.page_layout.addWidget(self.workspace_page)
@@ -383,7 +389,6 @@ class AppShell(QMainWindow):
         panels=[self.page_layout.itemAt(index).widget() for index in range(self.page_layout.count())]
         if self.read_panel is not None:  # on most screens only its status line is visible
             panels[panels.index(self.read_panel)]=self.read_panel.source_box
-            panels.append(self.read_panel.search_box)
         plain=(None,self.page_title,self.home_card,self.home_purpose,self.notice)
         for panel in panels:
             if panel not in plain and panel.layout() is not None:
@@ -399,21 +404,26 @@ class AppShell(QMainWindow):
         self.bottom.setFixedHeight(36)
         status=QHBoxLayout(self.bottom)
         status.setContentsMargins(12,2,12,2)
-        self.labels=[plain_label(wrap=False) for _ in range(5)]
+        self.version_label=plain_label(wrap=False)
+        self.issues_label=plain_label(wrap=False)
         if self.diagnostic_panel is not None:
-            self.labels[0]=self._button(self.version,lambda:self.open_diagnostics(0))
-            self.labels[4]=self._button('',lambda:self.open_diagnostics(1))
-        for i,label in enumerate(self.labels):
-            status.addWidget(label)
-            if i==1 and self.read_panel is not None:
-                self.scope_button=self._button('',self.read_panel.choose_scope)
-                label.hide()
-                status.addWidget(self.scope_button)
+            self.version_label=self._button(self.version,lambda:self.open_diagnostics(0))
+            self.issues_label=self._button('',lambda:self.open_diagnostics(1))
+        status.addWidget(self.version_label)
+        if self.read_panel is not None:
+            self.scope_button=self._button('',self.read_panel.choose_scope)
+            status.addWidget(self.scope_button)
+        status.addWidget(self.issues_label)
         if self.diagnostic_panel is not None:
             self.task_button=self._button('',lambda:self.open_diagnostics(3))
             status.addWidget(self.task_button)
             self.bridge.diagnostics_changed.connect(self.update_diagnostics)
             self.bridge.event.connect(self.update_diagnostics)
+            # External calls are over in a blink; keep the note long enough to be read.
+            self.external_note=QTimer(self)
+            self.external_note.setSingleShot(True)
+            self.external_note.setInterval(3000)
+            self.external_note.timeout.connect(self.update_diagnostics)
         status.addStretch()
         self.back_button=self._button("←",self.go_back)
         status.addWidget(self.back_button)
@@ -426,6 +436,7 @@ class AppShell(QMainWindow):
         self._system_dark=self.palette().window().color().lightness()<128
         self.preview_theme(self.applied_settings.theme if self.applied_settings else "dark")
         self.resize(1280,800)
+        self.recent_searches=RecentSearches(self)
         # Start with no control highlighted; the first Tab goes to the toolbar.
         central.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         central.setFocus()
@@ -443,16 +454,8 @@ class AppShell(QMainWindow):
             menu.deleteLater()
 
     def show_search_options(self):
-        if self.read_panel is None:return
-        from PySide6.QtWidgets import QMenu,QWidgetAction
-        menu=QMenu(self)
-        action=QWidgetAction(menu)
-        action.setDefaultWidget(self.read_panel.search_options)
-        menu.addAction(action)
-        menu.exec(self.search_options_button.mapToGlobal(self.search_options_button.rect().bottomLeft()))
-        self.read_panel.search_options.setParent(self.read_panel)
-        self.read_panel.search_options.hide()
-        menu.deleteLater()
+        if self.read_panel is not None:
+            self.search_options_popup.open_under(self.search_options_button)
 
     def _build_module_panels(self,bridge,navigation):
         """Screen modules (dd_viewer.modules): one panel per module that has an enabled route."""
@@ -520,6 +523,7 @@ class AppShell(QMainWindow):
             self.setStyleSheet(stylesheet(theme,system_dark=self._system_dark))
             for button in self.findChildren(QToolButton):
                 tint(button,self.colors)
+            self.search_icon.setIcon(icon("search",self.colors["on_brand"],self.colors["on_brand_muted"]))
             if getattr(self,"quick_window",None) is not None:
                 # The quick window is a separate top-level window (stays visible while the main
                 # window is minimized), so it does not inherit the stylesheet by parenting.
@@ -575,17 +579,6 @@ class AppShell(QMainWindow):
         if self.hero_list_panel is not None:
             self.hero_list_panel.preference_changed()
 
-    def show_history(self):
-        if self.settings_service is None or self.read_panel is None:
-            return
-        menu=QMenu(self)
-        for text in self.settings_service.history().data:
-            action=menu.addAction(text)
-            action.triggered.connect(lambda checked=False,value=text:self.use_history(value))
-        if not menu.actions():
-            menu.addAction(self.ui("label.no_recent_searches")).setEnabled(False)
-        menu.exec(self.history_button.mapToGlobal(self.history_button.rect().bottomLeft()))
-
     def use_history(self,text):
         self.search.setText(text)
         if self.read_panel is not None:
@@ -600,14 +593,13 @@ class AppShell(QMainWindow):
         self.current.setToolTip(self.current.text())
         self.search.setPlaceholderText(self.ui("hint.global_search") if self.bridge is not None else self.ui("hint.global_search_pending"))
         self.search.setAccessibleName(self.ui("hint.global_search"))
-        self.search_button.setToolTip(self.ui("alpha.fa08.shell.9"))
-        self.search_button.setAccessibleName(self.search_button.toolTip())
+        self.search_icon.setToolTip(self.ui("alpha.fa08.shell.9"))
         self.search_options_button.setToolTip(self.ui("alpha.fa08.shell.10"))
         self.search_options_button.setAccessibleName(self.search_options_button.toolTip())
         for b,key in ((self.logo,"label.home"),(self.favorite,"label.page_favorite"),(self.settings,"menu.settings"),(self.exit,"label.exit"),(self.hamburger,"label.toggle_sidebar"),(self.back_button,"label.back")):
             b.setToolTip(self.ui(key));b.setAccessibleName(self.ui(key))
         self.lang.setAccessibleName(self.ui("language.program_language"))
-        for b,key in ((self.forward_button,"alpha.shell.forward"),(self.shortcut_button,"alpha.shortcut.title"),(self.quick_button,"alpha.quick.open")):
+        for b,key in ((self.forward_button,"alpha.shell.forward"),(self.shortcut_button,"alpha.shortcut.title")):
             b.setToolTip(self.ui(key));b.setAccessibleName(self.ui(key))
         self.page_title.setText(label)
         self.page_title.setVisible(self.state.active_route!="home")
@@ -620,10 +612,8 @@ class AppShell(QMainWindow):
             self.quick_window.translate()
         self.update_home_sources()
         self.notice.clear()
-        values=(self.version,self.ui("label.sources_unknown"),self.ui("label.records.ece84ae1"),
-                self.ui("common.read_only"),self.ui("label.diagnostics"))
-        for label,value in zip(self.labels,values):
-            label.setText(value)
+        self.version_label.setText(self.version)
+        self.issues_label.setText(self.ui("label.diagnostics"))
         self.update_history_buttons()
         self.pinned_bar.render()
         if self.shortcut_dialog is not None:
@@ -631,12 +621,7 @@ class AppShell(QMainWindow):
         if self.preference_panel is not None:
             self.preference_panel.translate()
             self.preference_panel.show_route(self.state.active_route)
-            self.history_button.setToolTip(self.ui("hint.recent_searches_session"))
-            self.history_button.setAccessibleName(self.ui("hint.recent_searches"))
         if self.read_panel is not None:
-            self.scope_button.setToolTip(self.ui("hint.select_sources"))
-            self.scope_button.setAccessibleName(self.ui("hint.select_sources"))
-            self.scope_button.setText(self.ui('hint.select_sources')+' ▾')
             self.read_panel.translate()
             self.read_panel.show_route(self.state.active_route)
         if self.workspace_page is not None:
@@ -719,16 +704,27 @@ class AppShell(QMainWindow):
             snapshot=None
         count=count_text(None if snapshot is None else snapshot.issue_count)
         label=self.ui("label.unresolved")+count
-        self.labels[4].setText(label)
-        self.labels[4].setAccessibleName(label)
-        self.labels[4].setToolTip(self.ui("hint.unresolved_issues"))
-        self.labels[0].setToolTip(self.ui("hint.program_information"))
-        self.labels[0].setAccessibleName(self.ui("hint.program_information"))
-        task=self.bridge.active
-        state=self.ui("state.taskstate."+task.state.value.lower()) if task is not None else self.ui("status.idle")
-        self.task_button.setText(self.ui("label.task")+state)
+        self.issues_label.setText(label)
+        self.issues_label.setAccessibleName(label)
+        self.issues_label.setToolTip(self.ui("hint.unresolved_issues"))
+        self.version_label.setToolTip(self.ui("hint.program_information"))
+        self.version_label.setAccessibleName(self.ui("hint.program_information"))
+        self.task_button.setText(self.ui("label.task")+self.ui("alpha.topbar."+self.activity()))
         self.task_button.setAccessibleName(self.task_button.text())
         self.task_button.setToolTip(self.ui("hint.task_history_and_cancel"))
+
+    def activity(self):
+        """What the program is doing right now, as the end of an alpha.topbar.* key."""
+        activity=self.bridge.activity
+        if activity is not None and activity[1]:
+            self.external_note.start()
+        if self.external_note.isActive():
+            return "external"
+        if activity is None:
+            return "idle"
+        if self.bridge.active.state is TaskState.CANCEL_REQUESTED:
+            return "cancelling"
+        return "op."+ACTIVITY.get(activity[0],"read")
 
     def update_sidebar(self):
         width=56 if self.state.collapsed else 240
@@ -786,6 +782,20 @@ class AppShell(QMainWindow):
         if result.supported:
             self.hero_viewer_panel.open_exact(ref,index_revision)
         return result
+
+    def open_search_hit(self,hit,index_revision):
+        """Open one search result in the screen made for it; None when there is no such screen."""
+        ref=hit.record_ref
+        if ref.entity_type=="hero_class" and ref.record_revision is not None and self.hero_viewer_panel is not None:
+            return self.open_hero_record(ref,index_revision)
+        if ref.entity_type=="combat_skill" and "codex" in self.module_panels:
+            folders=hit.file_ref.path.split("/")
+            if "heroes" in folders[:-2]:
+                hero=folders[folders.index("heroes")+1]
+                return self.open_address(record_address("skill",f"hero:{hero}:{ref.data_id}",ref.source_id))
+        if ref.entity_type in CATEGORY_BY_ENTITY and self.catalog_panel is not None:
+            return self.open_address(record_address(CATEGORY_BY_ENTITY[ref.entity_type].category_id,ref.data_id,ref.source_id))
+        return None
 
     def open_build_viewer(self,snapshot):
         from dd_viewer.shared.models.hero_build import BuildSnapshot

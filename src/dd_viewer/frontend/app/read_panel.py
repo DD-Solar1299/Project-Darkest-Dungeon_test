@@ -15,13 +15,14 @@ from dd_viewer.shared.models.navigation import RouteSupport
 from dd_viewer.shared.models.preferences import FavoriteTarget,FavoriteKind
 from dd_viewer.frontend.app.viewer_preview import ViewerPreview
 from dd_viewer.shared.models.viewer import ViewerDetail
+from dd_viewer.shared.models.catalog import CATEGORY_BY_ENTITY
 from dd_viewer.shared.models.localization import LocalizationFileList,LocalizationIntegrity,LocalizationStatus
 
 TYPES={
     SourceType.BASE_GAME:("기본 게임","Base Game"),
     SourceType.LOCAL_MOD:("로컬 모드","Local Mods"),
-    SourceType.STEAM_MOD:("Steam Workshop Mods","Steam Workshop Mods"),
-    SourceType.USER_CUSTOM:("사용자 커스텀 모드","User Custom Mods"),
+    SourceType.STEAM_MOD:("스팀 모드","Steam Workshop Mods"),
+    SourceType.USER_CUSTOM:("사용자 모드","User Custom Mods"),
 }
 ROUTES=dict(zip(("data.base","data.local","data.steam","data.custom"),SOURCE_TYPES))
 
@@ -169,11 +170,19 @@ class ReadPanel(QWidget):
         self.search_status=ViewStateLabel(ui=shell.ui)
         self.search_status.setWordWrap(True)
         self.search_status.setTextFormat(Qt.TextFormat.PlainText)
+        self.read_queue=[]           # registered sources still to be read after "read now"
+        self.source_note=plain_label()
+        self.source_note.setProperty("tone","muted")
+        self.source_action=ActionButton(role="primary")
+        self.source_action.clicked.connect(self.run_source_action)
+        note_row=QHBoxLayout()
+        note_row.addWidget(self.source_note,1)
+        note_row.addWidget(self.source_action)
         self.menu_results=ProjectionList()
         self.menu_results.setMaximumHeight(100)
         self.menu_results.itemActivated.connect(lambda item:self.shell.open_route(item.data(Qt.ItemDataRole.UserRole)))
         self.results=ProjectionList()
-        self.results.setMinimumHeight(150)
+        self.results.setMinimumHeight(220)
         self.results.currentRowChanged.connect(self.show_hit)
         self.results.itemActivated.connect(self.activate_hit)
         self.detail=plain_label()
@@ -182,12 +191,23 @@ class ReadPanel(QWidget):
         self.record_favorite=ActionButton()
         self.record_favorite.clicked.connect(self.toggle_record_favorite)
         self.record_favorite.setVisible(shell.favorites is not None)
+        self.open_hit=ActionButton(role="primary")
+        self.open_hit.clicked.connect(self.open_selected_hit)
         self.open_record=ActionButton()
         self.open_record.clicked.connect(self.open_selected_record)
         self.next=ActionButton()
         self.next.clicked.connect(self.next_page)
-        for w in (self.search_status,self.menu_results,self.results,self.detail,self.record_favorite,self.open_record,self.next):
+        search_layout.addWidget(self.search_status)
+        search_layout.addLayout(note_row)
+        for w in (self.menu_results,self.results,self.detail):
             search_layout.addWidget(w)
+        self.hit_buttons=QWidget()
+        hit_row=QHBoxLayout(self.hit_buttons)
+        hit_row.setContentsMargins(0,0,0,0)
+        for w in (self.open_hit,self.open_record,self.record_favorite,self.next):
+            hit_row.addWidget(w)
+        hit_row.addStretch(1)
+        search_layout.addWidget(self.hit_buttons)
         self.layout_root.addWidget(self.search_box)
         self.search_box.hide()
         self.viewer_preview=ViewerPreview(self)
@@ -259,7 +279,7 @@ class ReadPanel(QWidget):
         for widget,key in ((self.browse,"action.browse"),(self.preview,"action.preview"),
             (self.register,"action.register_and_refresh"),(self.refresh,"action.verify_refresh"),
             (self.remove,"action.remove_registration"),(self.settings_link,"label.path_settings"),
-            (self.cancel,"action.request_cancel"),(self.search_cancel,"action.cancel_search"),(self.next,"action.next_page"),(self.open_record,"action.inspect_record")):
+            (self.cancel,"action.request_cancel"),(self.search_cancel,"action.cancel_search"),(self.next,"action.next_page"),(self.open_record,"action.inspect_record"),(self.open_hit,"alpha.topbar.open_hit")):
             widget.setText(self.shell.ui(key))
             widget.setAccessibleName(self.shell.ui(key))
         self.loc_load.setText(self.shell.ui("alpha.loc.diagnostics_files"))
@@ -274,6 +294,7 @@ class ReadPanel(QWidget):
         self.update_buttons()
         self.update_record_favorite()
         self.search_status.translate_current()
+        self.update_source_note()
         self.viewer_preview.translate()
 
     def show_route(self,route):
@@ -358,6 +379,11 @@ class ReadPanel(QWidget):
         item=self.source_list.currentItem()
         return item.data(Qt.ItemDataRole.UserRole) if item is not None else None
 
+    def load_sources(self):
+        """List the saved sources at start; their files are not read yet."""
+        if self.bridge.accepting:
+            self.submit(ReadCommand(ReadOperation.LIST))
+
     def refresh_source(self):
         row=self.selected_row()
         if row is not None and not self.bridge.busy and self.confirm(self.shell.ui("label.verify_the_selected_registered_source_using_full_fingerprints")):
@@ -410,13 +436,14 @@ class ReadPanel(QWidget):
             included="" if row.ref.source_type in self.selected_types else " | "+self.shell.ui("label.excluded_from_common_scope")
             rows.append((f"{self.label_type(row.ref.source_type)} | {row.observation.value} | {row.scan_state} | {count}{included}\n{row.path}",row))
         self.source_list.replace_rows(rows,identity=lambda row:row.ref.source_id,select_first=True)
-        if hasattr(self.shell,"labels"):
+        self.update_source_note()
+        if hasattr(self.shell,"scope_button"):
+            ui,button,total=self.shell.ui,self.shell.scope_button,len(self.rows)
             selected=sum(row.ref.source_type in self.selected_types for row in self.rows)
-            registered=count_text(len(self.rows) if self.rows_observed else None)
-            selected_text=count_text(selected if self.rows_observed else None)
-            self.shell.labels[1].setText(self.shell.ui("label.sources_value_value").format(selected_text=selected_text,registered=registered))
-            if hasattr(self.shell,'scope_button'):
-                self.shell.scope_button.setText(self.shell.labels[1].text()+' ▾')
+            key="sources" if not total else "sources_all" if selected==total else "sources_some"
+            button.setText(ui("alpha.topbar."+key).format(total=total,selected=selected)+" ▾")
+            button.setAccessibleName(ui("hint.select_sources"))
+            button.setToolTip(ui("alpha.topbar.sources_hint"))
             self.shell.update_home_sources()
 
     def update_buttons(self):
@@ -434,6 +461,8 @@ class ReadPanel(QWidget):
         self.search_cancel.setEnabled(cancellable and self.command.operation is ReadOperation.SEARCH)
         self.next.setEnabled(available and self.cursor is not None)
         self.open_record.setEnabled(available and self.record_target() is not None)
+        self.open_hit.setEnabled(available and self.has_screen())
+        self.source_action.setEnabled(available and not self.read_queue)
         self.viewer_preview.update_buttons()
         row=self.selected_row()
         eligible=(row is not None and row.scan_state=="READY" and row.ref.source_type in self.selected_types
@@ -574,6 +603,7 @@ class ReadPanel(QWidget):
         return True
 
     def cancel_task(self):
+        self.read_queue=[]
         if self.bridge.active is not None and self.bridge.cancel(self.bridge.active.operation_id):
             self.pending_search=False
             self.timer.stop()
@@ -599,19 +629,21 @@ class ReadPanel(QWidget):
         self.current_page=None
         self.results.clear()
         self.menu_results.clear()
+        self.results.hide()
+        self.menu_results.hide()
+        self.hit_buttons.hide()
         self.hit_items=[]
         self.detail.clear()
-        if hasattr(self.shell,"labels"):
-            self.shell.labels[2].setText(self.shell.ui("label.records.ece84ae1"))
-            self.shell.labels[2].setToolTip(self.shell.ui("hint.query_scope_unknown"))
         text=self.shell.search.text().strip()
         self.search_box.setVisible(bool(text))
+        if text and hasattr(self.shell,"main_scroll"):
+            self.shell.main_scroll.verticalScrollBar().setValue(0)   # results are at the top
         if self.bridge.busy and self.command and self.command.operation in (ReadOperation.SEARCH,ReadOperation.DETAIL):
             self.bridge.cancel()
         if text and not self.shell.search.composing:
             auto=self.shell.applied_settings is None or self.shell.applied_settings.search_mode=="auto"
             self.search_status.present(Presentation(DataState.INITIAL,permission=PermissionDisplay.READ_ONLY),self.t,
-                detail=self.shell.ui("label.search_pending") if auto else self.shell.ui("label.press_enter_to_search"))
+                detail=self.shell.ui("label.search_pending") if auto else self.shell.ui("label.press_enter_to_search"),brief=True)
             if auto:
                 self.timer.start()
         self.update_buttons()
@@ -633,7 +665,8 @@ class ReadPanel(QWidget):
         self.pending_search=False
         self.submitted_epoch=self.query_epoch
         self.cursor=None
-        self.search_status.present(Presentation(DataState.LOADING,permission=PermissionDisplay.READ_ONLY),self.t)
+        self.search_status.present(Presentation(DataState.LOADING,permission=PermissionDisplay.READ_ONLY),self.t,
+            detail=self.shell.ui("alpha.topbar.op.search"),brief=True)
         language=self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
         self.submit(ReadCommand(ReadOperation.SEARCH,query=Query("GLOBAL",language,text=text,
             filters={"field":self.field.currentData(),"match_mode":self.match.currentData()},
@@ -662,6 +695,7 @@ class ReadPanel(QWidget):
                 item=QListWidgetItem(self.shell.ui("label.menu")+label)
                 item.setData(Qt.ItemDataRole.UserRole,key)
                 self.menu_results.addItem(item)
+        self.menu_results.setVisible(self.menu_results.count()>0)
 
     def completed(self,event,result):
         command=self.command
@@ -706,13 +740,12 @@ class ReadPanel(QWidget):
             if result.status in (ResultStatus.OK,ResultStatus.PARTIAL):
                 self.current_page=data
                 self.cursor=data.next_cursor
-                self.hit_items=list(data.items)
-                rows=[]
-                for hit in self.hit_items:
-                    ref=hit.record_ref
-                    rows.append((f"{hit.display_name} | {ref.entity_type} | {ref.source.value} | {str(ref.source_id)[:8]}"
-                        +(" | STALE" if hit.stale else ""),hit))
-                self.results.replace_rows(rows,identity=lambda hit:hit.record_ref)
+                self.hit_items=self.distinct_hits(data.items)
+                rows=[(self.hit_label(hit),hit) for hit in self.hit_items]
+                self.results.replace_rows(rows,identity=lambda hit:hit.record_ref,select_first=self._restore is None)
+                self.results.setVisible(bool(rows))
+                self.hit_buttons.setVisible(bool(rows))
+                self.menu_matches()
                 restore=self._restore
                 self._restore=None
                 restore_missing=False
@@ -727,14 +760,13 @@ class ReadPanel(QWidget):
                             self.results.setCurrentRow(row)
                             self.results.verticalScrollBar().setValue(context.scroll)
                 self.show_hit(self.results.currentRow())
-                total="—" if data.total is None else str(data.total)
+                count,menus=len(self.hit_items),self.menu_results.count()
+                key="found_more" if data.next_cursor is not None else "found" if count else "found_menus" if menus else "found_none"
+                count=count or menus
                 self.search_status.present(from_result(result,known_total=data.total,stale=any(hit.stale for hit in data.items)),self.t,
-                    detail=self.shell.ui("alpha.common.page_total").format(page=len(data.items),total=total)
-                    + (" · "+self.shell.ui("status.no_selected_available_sources_or_no_matches") if not data.items and result.status is ResultStatus.OK else "")
-                    + (" · "+self.shell.ui("label.previous_exact_reference_not_found_on_first_page") if restore_missing else ""))
-                self.shell.labels[2].setText(self.shell.ui("label.records_value").format(total=total))
-                self.shell.labels[2].setToolTip(self.shell.ui("hint.matched_value_scope_total_unknown_page_value").format(total=total,data_items_count=len(data.items)))
-                self.menu_matches()
+                    detail=self.shell.ui("alpha.topbar."+key).format(count=count)
+                    + (" · "+self.shell.ui("label.previous_exact_reference_not_found_on_first_page") if restore_missing else ""),brief=True)
+                self.update_source_note()
                 if self.shell.settings_service is not None and command.query.page_request.cursor is None:
                     history_result=self.shell.settings_service.remember_search(command.query.text)
                     if history_result.status is not ResultStatus.OK:
@@ -756,6 +788,7 @@ class ReadPanel(QWidget):
         if command.operation in (ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE):
             # A committed or failed refresh changes the coverage; discard old cursors/results.
             self.search_changed()
+            self.read_next_source()
         self.update_buttons()
         if self.shell.preference_panel is not None:
             self.shell.preference_panel.render_favorites()
@@ -767,17 +800,93 @@ class ReadPanel(QWidget):
             self.pending_search=False
             self.run_search()
 
+    # -- search results ------------------------------------------------
+    @staticmethod
+    def distinct_hits(items):
+        """One row per thing: skill levels and the files of one dungeon share a screen."""
+        found={}
+        for hit in items:
+            ref=hit.record_ref
+            category=CATEGORY_BY_ENTITY.get(ref.entity_type)
+            key=(ref.source_id,ref.data_id,category.category_id) if category else (ref.source_id,ref.data_id,ref.entity_type,hit.file_ref.path)
+            found.setdefault(key,hit)
+        # A drawing file (monster_art, skill_art, ...) is left out next to the thing it belongs to.
+        things={(h.record_ref.source_id,h.record_ref.data_id) for h in found.values() if not h.record_ref.entity_type.endswith("_art")}
+        return [h for h in found.values() if not h.record_ref.entity_type.endswith("_art")
+            or (h.record_ref.source_id,h.record_ref.data_id) not in things]
+
+    def hit_label(self,hit):
+        ref=hit.record_ref
+        category=CATEGORY_BY_ENTITY.get(ref.entity_type)
+        kind=(category.label(self.shell.language) if category else self.shell.ui("alpha.topbar.hero") if ref.entity_type=="hero_class"
+            else self.shell.ui("alpha.topbar.hero_skill") if ref.entity_type=="combat_skill" else ref.entity_type)
+        name=hit.display_name if hit.display_name==ref.data_id else f"{hit.display_name} ({ref.data_id})"
+        return f"{name} · {kind} · {self.label_type(ref.source)}"+(" · STALE" if hit.stale else "")
+
+    def has_screen(self):
+        row=self.results.currentRow()
+        return (0<=row<len(self.hit_items) and self.hit_items[row].record_ref.entity_type in
+            {"hero_class","combat_skill",*CATEGORY_BY_ENTITY})
+
+    def open_selected_hit(self):
+        """The screen made for this kind of data; the plain record view when there is none."""
+        row=self.results.currentRow()
+        if 0<=row<len(self.hit_items) and self.current_page is not None:
+            opened=self.shell.open_search_hit(self.hit_items[row],self.current_page.index_revision)
+            if opened is None or not opened.supported:
+                self.open_selected_record()
+
+    # -- sources the search cannot see yet ----------------------------
+    def unread_rows(self):
+        return [row for row in self.rows if row.ref.source_type in self.selected_types and row.scan_state=="NOT_SCANNED"]
+
+    def update_source_note(self):
+        if not hasattr(self,"source_note"):
+            return
+        ui,unread=self.shell.ui,self.unread_rows()
+        text=action=""
+        if self.read_queue:
+            text=ui("alpha.topbar.reading").format(left=len(self.read_queue)+1)
+        elif not self.rows:
+            text,action=ui("alpha.topbar.no_source"),ui("alpha.topbar.add_source")
+        elif not any(row.ref.source_type in self.selected_types for row in self.rows):
+            text=ui("alpha.topbar.none_selected")
+        elif unread:
+            text,action=ui("alpha.topbar.not_read").format(count=len(unread)),ui("alpha.topbar.read_now")
+        self.source_note.setText(text)
+        self.source_note.setVisible(bool(text))
+        self.source_action.setText(action)
+        self.source_action.setAccessibleName(action)
+        self.source_action.setVisible(bool(action))
+
+    def run_source_action(self):
+        if not self.rows:
+            self.shell.open_route("data.base")
+        elif self.bridge.accepting:
+            self.read_queue=[row.ref for row in self.unread_rows()]
+            self.read_next_source()
+
+    def read_next_source(self):
+        """Read (never change) the queued sources one at a time."""
+        if self.read_queue and self.bridge.accepting:
+            self.submit_refresh(self.read_queue.pop(0))
+            self.update_source_note()
+
     def show_hit(self,row):
         if 0<=row<len(self.hit_items):
             hit=self.hit_items[row]
             ref=hit.record_ref
             matches="\n".join(f"{m.field}: {m.text} [{m.span}]" for m in hit.matches)
-            self.detail.setText(f"{ref.data_id}\n{ref.record_id}\n{ref.source_id}\n{hit.file_ref.path}\n{matches}")
+            self.detail.setText(f"{hit.file_ref.path}\n{matches}")
+            self.detail.setToolTip(f"{ref.data_id}\n{ref.record_id}\n{ref.source_id}")
+            self.detail.show()
         else:
             self.detail.clear()
+            self.detail.hide()
         self.update_record_favorite()
         if hasattr(self,'open_record'):
             self.open_record.setEnabled(self.bridge.accepting and self.record_target() is not None)
+            self.open_hit.setEnabled(self.bridge.accepting and self.has_screen())
 
     def record_target(self):
         row=self.results.currentRow()
@@ -824,4 +933,4 @@ class ReadPanel(QWidget):
 
     def activate_hit(self,item):
         self.results.setCurrentItem(item)
-        self.open_selected_record()
+        self.open_selected_hit()

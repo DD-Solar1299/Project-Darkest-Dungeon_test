@@ -103,7 +103,7 @@ def stylesheet(theme,*,system_dark=True):
         QFrame#toolbar QToolButton:hover {{ background:{c['brand_deep']}; }}
         QFrame#toolbar QToolButton:focus {{ border-color:{c['on_brand_muted']}; }}
         QFrame#toolbar QToolButton:disabled {{ border-color:transparent; color:{c['on_brand_muted']}; }}
-        QFrame#toolbar QToolButton#brandButton {{ background:{c['brand_deep']}; border-radius:0; font-size:16px; font-weight:700; text-align:left; padding:0 16px; }}
+        QFrame#toolbar QToolButton#brandButton {{ border-radius:0; font-size:15px; font-weight:600; text-align:left; padding:0 16px; }}
         QFrame#toolbar QToolButton#locationButton {{ font-size:15px; font-weight:600; text-align:left; }}
         QFrame#toolbar QFrame[component="separator"] {{ background:{c['on_brand_muted']}; border:0; }}
         QFrame#toolbar QLineEdit {{ background:{c['brand_deep']}; color:{c['on_brand']}; border:1px solid {c['on_brand_muted']}; padding:6px 12px; }}
@@ -146,10 +146,14 @@ def stylesheet(theme,*,system_dark=True):
         QLineEdit:hover,QComboBox:hover,QSpinBox:hover {{ border-color:{c['scroll_handle']}; }}
         QLineEdit:focus,QComboBox:focus,QSpinBox:focus,QDoubleSpinBox:focus,QPlainTextEdit:focus,QTextEdit:focus {{ border:1px solid {c['border_focus']}; }}
         QLineEdit:disabled,QComboBox:disabled,QSpinBox:disabled,QCheckBox:disabled,QRadioButton:disabled {{ color:{c['text_disabled']}; }}
+        QComboBox {{ combobox-popup:0; }}  /* plain list under the field; the menu-style pop-up paints white edges */
         QComboBox::drop-down {{ border:0; width:26px; }}
         QComboBox::down-arrow {{ image:url({image}down.png); width:12px; height:12px; }}
-        QComboBox QAbstractItemView {{ background:{c['surface_panel']}; border:1px solid {c['border_default']}; padding:4px; outline:0;
+        QComboBox QAbstractItemView {{ background:{c['surface_panel']}; border:1px solid {c['border_default']}; border-radius:0; padding:4px; outline:0;
             selection-background-color:{c['accent_soft']}; selection-color:{c['selection_text']}; }}
+        QComboBox QFrame {{ background:{c['surface_panel']}; border:0; border-radius:0; }}
+        QListWidget#recentSearches,QFrame#searchOptions {{ background:{c['surface_panel']}; border:1px solid {c['border_default']}; border-radius:0; }}
+        QComboBox QAbstractItemView::item {{ min-height:22px; padding:2px 8px; border:0; }}
         QSpinBox::up-button,QSpinBox::down-button,QDoubleSpinBox::up-button,QDoubleSpinBox::down-button {{ border:0; width:20px; background:transparent; }}
         QSpinBox::up-arrow,QDoubleSpinBox::up-arrow {{ image:url({image}up.png); width:10px; height:10px; }}
         QSpinBox::down-arrow,QDoubleSpinBox::down-arrow {{ image:url({image}down.png); width:10px; height:10px; }}
