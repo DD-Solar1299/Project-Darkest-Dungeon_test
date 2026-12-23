@@ -67,7 +67,7 @@ class ModFileReader:
             return None
         if scope.root_identity is not None and scope.root_identity != (info.st_dev, info.st_ino):
             return None
-        excluded = tuple(x.casefold() for x in scope.exclusions)
+        excluded = scope.read_exclusions
         files, problems, stack = {}, {}, [""]
         while stack:
             if cancelled():

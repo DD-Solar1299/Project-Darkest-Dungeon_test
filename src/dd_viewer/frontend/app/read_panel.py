@@ -223,7 +223,7 @@ class ReadPanel(QWidget):
         status_keys={"EMPTY":"status.empty","MISSING":"language.missing",
             **{code:"alpha.source."+code.lower() for code in ("CANDIDATE","VALID","INVALID","INACCESSIBLE","UNREGISTERED","CONFLICT")}}
         reason_keys={"empty":"status.empty","missing":"language.missing","inaccessible":"alpha.source.inaccessible",
-            "missing game structure":"alpha.source.missing_structure","unsafe or unreadable structure":"alpha.source.unsafe_structure",
+            "missing game structure":"alpha.source.missing_structure","game folder; register as base game":"alpha.source.game_folder_as_mod","unsafe or unreadable structure":"alpha.source.unsafe_structure",
             "unrecognized structure":"alpha.source.unrecognized_structure","project.xml invalid or unsupported":"alpha.source.project_invalid",
             "PublishedFileId differs from folder":"alpha.source.published_folder_diff"}
         reasons=[]

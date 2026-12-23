@@ -29,6 +29,20 @@ class SourceCandidate:
     metadata_fingerprint: str | None = None
 
 
+def _game_binaries(root):
+    found = []
+    for rel in ("Darkest.exe", "_windows/Darkest.exe"):
+        try:
+            read_checked(root, rel, max_bytes=0)
+        except FileNotFoundError:
+            continue
+        except ValueError as e:
+            if str(e) != "read limit exceeded":
+                raise
+            found.append(rel)
+    return found
+
+
 def inspect_root(path: Path, source_type: SourceType, *, provider="manual", build_id=None):
     p = Path(path)
     if source_type not in (SourceType.BASE_GAME, SourceType.LOCAL_MOD, SourceType.STEAM_MOD, SourceType.USER_CUSTOM):
@@ -48,23 +62,19 @@ def inspect_root(path: Path, source_type: SourceType, *, provider="manual", buil
             if name in names:
                 checked_path(root / name, directory=True)
                 markers.append(name)
+        game_structure = {"heroes", "effects", "shared"}.issubset(markers)
         if source_type is SourceType.BASE_GAME:
-            if not {"heroes", "effects", "shared"}.issubset(markers):
+            if not game_structure:
                 return SourceCandidate(p, source_type, SourceStatus.INVALID, provider, ("missing game structure",), build_id=build_id)
-            binaries = []
-            for rel in ("Darkest.exe", "_windows/Darkest.exe"):
-                try:
-                    read_checked(root, rel, max_bytes=0)
-                except FileNotFoundError:
-                    continue
-                except ValueError as e:
-                    if str(e) != "read limit exceeded":
-                        raise
-                    binaries.append(rel)
+            binaries = _game_binaries(root)
             # Candidate only: exact executable/platform and content validation remain separate.
             return SourceCandidate(p, source_type, SourceStatus.CANDIDATE, provider,
                 ("structure:" + ",".join(markers), "binary_candidate:" + ",".join(binaries)),
                 ("mods",) if "mods" in names else (), p.name, build_id, identity)
+        if game_structure and _game_binaries(root):
+            # The game folder itself: as a mod it would mix the base game, its mods/ and DLC into one source.
+            return SourceCandidate(p, source_type, SourceStatus.INVALID, provider, ("game folder; register as base game",),
+                folder_name=p.name, build_id=build_id, root_identity=identity)
         title, published, fingerprint = None, None, None
         metadata_notes = []
         if "project.xml" in names:

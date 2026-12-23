@@ -96,7 +96,7 @@ def read_scope(scope, ref, *, max_bytes):
     if ref.source_id != scope.ref.source_id or ref.source != scope.ref.source_type:
         raise UnsafePath("source mismatch")
     path_key = ref.path.casefold()
-    if any(path_key == x.casefold() or path_key.startswith(x.casefold() + "/") for x in scope.exclusions):
+    if any(path_key == x or path_key.startswith(x + "/") for x in scope.read_exclusions):
         raise UnsafePath("excluded source path")
     st = checked_path(scope.root, directory=True).lstat()
     if scope.root_identity is not None and scope.root_identity != (st.st_dev, st.st_ino):
