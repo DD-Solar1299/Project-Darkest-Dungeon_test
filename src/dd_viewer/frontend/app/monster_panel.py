@@ -6,9 +6,11 @@ selected monster stays selected when the page changes. Reads go through the Task
 back/forward and shortcuts work as for menus. Only Settings can write, through the injected
 template service, after the user presses Make.
 """
+import re
+
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (QAbstractItemView, QButtonGroup, QFileDialog, QFrame, QGridLayout, QGroupBox, QHBoxLayout,
-    QHeaderView, QLabel, QListWidget, QListWidgetItem, QRadioButton, QScrollArea, QSplitter, QTableWidget,
+    QHeaderView, QLabel, QListWidget, QListWidgetItem, QRadioButton, QScrollArea, QSplitter, QTabWidget, QTableWidget,
     QTableWidgetItem, QVBoxLayout, QWidget)
 
 from dd_viewer.frontend.app.document_link import document_button
@@ -24,6 +26,7 @@ from dd_viewer.shared.models.monster import (CORE_STATS, MAX_TEXT, RESISTS, ROUT
 
 PARAMS = frozenset(("id", "source", "q", "species", "dungeon", "enemy_type", "boss", "group"))
 MAX_LINKS = 60
+SORTS = ("name", "hp", "spd", "def", "prot")     # name first; numbers from high to low
 PAGE_READS = {"monster.viewer": "viewer", "monster.build": "build", "monster.codex": "codex",
               "monster.skin": "skin", "monster.settings": "settings"}
 
@@ -79,6 +82,12 @@ class MonsterPanel(QWidget):
             box.activated.connect(self.load_list)
             self.filters[key] = box
             filters.addWidget(box, 1)
+        self.sort = SelectField()
+        self.sort.setObjectName("monsterSort")
+        for key in SORTS:
+            self.sort.addItem("", key)
+        self.sort.activated.connect(self._sorted)
+        filters.addWidget(self.sort, 1)
         root.addLayout(filters)
         self.status = plain_label()
         self.status.setObjectName("monsterStatus")
@@ -87,6 +96,8 @@ class MonsterPanel(QWidget):
         self.list = QListWidget()
         self.list.setObjectName("monsterList")
         self.list.setMinimumWidth(240)
+        self.list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.list.setTextElideMode(Qt.TextElideMode.ElideRight)
         self.list.currentRowChanged.connect(self._picked)
         split.addWidget(self.list)
         self.scroll = QScrollArea()
@@ -94,8 +105,8 @@ class MonsterPanel(QWidget):
         self.scroll.setFrameShape(QFrame.Shape.NoFrame)
         split.addWidget(self.scroll)
         split.setStretchFactor(1, 3)
-        split.setSizes([420, 840])
-        split.setMinimumHeight(520)
+        split.setSizes([340, 920])
+        split.setMinimumHeight(620)
         root.addWidget(split, 1)
         if bridge is not None:
             bridge.completed.connect(self._completed)
@@ -122,6 +133,9 @@ class MonsterPanel(QWidget):
             self.filters[key].setItemText(0, self.say("alpha.monster." + first))
         for i, key in enumerate(("any_boss", "only_boss", "no_boss")):
             self.filters["boss"].setItemText(i, self.say("alpha.monster." + key))
+        for i, key in enumerate(SORTS):
+            self.sort.setItemText(i, self.say("alpha.monster.sort_name") if key == "name"
+                else self.say("alpha.monster.sort_high", stat=self._stat_name(key)))
         self._render()                  # the settings form keeps what the user typed
 
     def _facets(self, facets):
@@ -278,21 +292,38 @@ class MonsterPanel(QWidget):
 
     # -- list ------------------------------------------------------------
     def _show_list(self, data):
-        self.list_loaded, self.rows, self.total = True, data.rows, data.total
+        self.list_loaded, self.rows, self.total = True, self._in_order(data.rows), data.total
         self._facets(data.facets)
+        self._fill_list()
+        self.status.setText(self._count() or self.say("alpha.monster.empty"))
+        if self.selected is None and self.rows and self.route not in (None, "monster.codex"):
+            row = self.rows[0]          # never open on an empty page
+            self.select(row.data_id, str(row.ref.source_id))
+
+    def _in_order(self, rows):
+        key = self.sort.currentData()
+        rows = sorted(rows, key=lambda r: (r.name.casefold(), r.data_id, r.source_label, str(r.ref.source_id), r.mode))
+        if key != "name":
+            rows.sort(key=lambda r: _number(dict(r.stats).get(key)), reverse=True)
+        return tuple(rows)
+
+    def _sorted(self, *_):
+        self.rows = self._in_order(self.rows)
+        self._fill_list()
+
+    def _fill_list(self):
         self.list.blockSignals(True)
         self.list.clear()
-        for row in data.rows:
-            name = row.name if row.name == row.data_id else f"{row.name} ({row.data_id})"
+        for row in self.rows:
             stats = dict(row.stats)
-            parts = [name, self.say("alpha.monster.boss") if row.boss else "", "HP " + stats["hp"] if "hp" in stats else "",
-                     ", ".join(row.enemy_types), row.mode, source_text(self.shell, row.source_label, row.ref.source_id)]
-            item = QListWidgetItem(" · ".join(p for p in parts if p))
-            item.setToolTip(item.text())
+            facts = [self.say("alpha.monster.boss") if row.boss else "",
+                     *(f"{self._stat_name(k)} {stats[k]}" for k in ("hp", "spd") if k in stats),
+                     ", ".join(row.enemy_types), row.mode]
+            item = QListWidgetItem(row.name + "\n" + " · ".join(p for p in facts if p))
+            item.setToolTip("\n".join((item.text(), row.data_id, source_text(self.shell, row.source_label, row.ref.source_id))))
             self.list.addItem(item)
         self.list.blockSignals(False)
         self._mark()
-        self.status.setText(self._count() or self.say("alpha.monster.empty"))
 
     def _mark(self):
         for i, row in enumerate(self.rows):
@@ -420,61 +451,109 @@ class MonsterPanel(QWidget):
         marks = [self.say("alpha.monster." + k) for k, on in (("own_side", ranks.own_side), ("all_ranks", ranks.all_ranks)) if on]
         return " ".join((*map(str, ranks.ranks), *marks))
 
+    def _tiles(self, layout, values, columns):
+        """Name above value, side by side, so the main numbers are read at one glance."""
+        grid = QGridLayout()
+        for i, (name, value) in enumerate(values):
+            cell = QVBoxLayout()
+            cell.setSpacing(0)
+            title, number = plain_label(wrap=False), plain_label(wrap=False)
+            title.setText(name)
+            title.setProperty("tone", "muted")
+            number.setText(value)
+            font = number.font()
+            font.setBold(True)
+            font.setPointSizeF(font.pointSizeF() * 1.25)
+            number.setFont(font)
+            cell.addWidget(title)
+            cell.addWidget(number)
+            grid.addLayout(cell, i // columns, i % columns)
+            grid.setColumnStretch(i % columns, 1)
+        layout.addLayout(grid)
+
+    def _tab(self, tabs, key):
+        """New tab; the page helpers write to ``self.body``, so it points at the tab until the next one."""
+        page = QWidget()
+        self.body = QVBoxLayout(page)
+        tabs.addTab(page, self.say("alpha.monster.tab." + key))
+
     def _viewer(self, data):
-        row = data.row
-        self._heading(row)
+        row, main, stats = data.row, self.body, dict(data.row.stats)
+        summary = QHBoxLayout()
+        summary.setSpacing(16)
         self.image_label = QLabel()
         self.image_label.setObjectName("monsterImage")
-        self.body.addWidget(self.image_label)
+        self.image_label.setWordWrap(True)
+        self.image_label.setMaximumWidth(260)
+        summary.addWidget(self.image_label, 0, Qt.AlignmentFlag.AlignTop)
         if data.image is not None:
-            self._note(self.say("alpha.monster.image_note"))
+            self.image_label.setToolTip(self.say("alpha.monster.image_note"))
             self._request("image", self._query("image", id=row.data_id, source=str(row.ref.source_id), path=data.image.file.path))
         else:
             self.image_label.setText(self.say("alpha.monster.no_picture"))
-        basic = [("alpha.monster.names", " / ".join(dict.fromkeys(t for _, t in data.names))), ("alpha.monster.species", row.species),
-                 ("alpha.monster.types", ", ".join(row.enemy_types)), ("alpha.monster.size", row.size)]
-        self._pairs(self._box(self.say("alpha.monster.basic")), [(self.say(k), v) for k, v in basic if v])
-        stats = dict(row.stats)
-        shown = [(k, stats[k]) for k in stats if k not in RESISTS]
-        shown.sort(key=lambda p: CORE_STATS.index(p[0]) if p[0] in CORE_STATS else len(CORE_STATS))
-        self._pairs(self._box(self.say("alpha.monster.stats")), [(self._stat_name(k), v) for k, v in shown])
-        resists = [(self._stat_name(k), stats[k]) for k in RESISTS if k in stats]
-        if resists:
-            self._pairs(self._box(self.say("alpha.monster.resists")), resists)
+        side = QVBoxLayout()
+        side.setSpacing(10)
+        summary.addLayout(side, 1)
+        main.addLayout(summary)
+        self.body = side
+        self._heading(row)
+        basic = [("alpha.monster.species", row.species), ("alpha.monster.types", ", ".join(row.enemy_types)), ("alpha.monster.size", row.size)]
+        self._note(" · ".join(f"{self.say(k)} {v}" for k, v in basic if v))
+        self._tiles(side, [(self._stat_name(k), stats[k]) for k in CORE_STATS if k in stats], 4)
+        self._tiles(side, [(self.say("alpha.monster.resist", name=self._stat_name(k)), stats[k]) for k in RESISTS if k in stats], 5)
+        side.addStretch(1)
+        tabs = QTabWidget()
+        tabs.setObjectName("monsterTabs")
+        main.addWidget(tabs)
+        self._tab(tabs, "skills")
         if data.skills:
-            box = self._box(self.say("alpha.monster.skills"))
-            rows = [(s.data_id, " · ".join(f"{k} {v}" for k, v in s.values if k not in ("launch", "target")), self._ranks(s.launch),
+            rows = [(s.name or s.data_id, " · ".join(f"{self._stat_name(k)} {v}" for k, v in s.values if k not in ("launch", "target")), self._ranks(s.launch),
                 self._ranks(s.target), ", ".join(e.data_id if e.found else self.say("alpha.monster.effect_missing", id=e.data_id)
                     for e in s.effects)) for s in data.skills]
-            table = self._table(box, [self.say("alpha.monster." + k) for k in ("skill", "facts", "launch", "target", "effects")], rows, "monsterSkills")
+            table = self._table(self.body, [self.say("alpha.monster." + k) for k in ("skill", "facts", "launch", "target", "effects")], rows, "monsterSkills")
             for i, skill in enumerate(data.skills):
-                table.item(i, 0).setToolTip("\n".join(f"{k} {v}" for k, v in skill.art) or skill.data_id)
+                table.item(i, 0).setToolTip("\n".join((skill.data_id, *(f"{k} {v}" for k, v in skill.art))))
                 table.item(i, 4).setToolTip("\n\n".join(e.data_id + "\n" + "\n".join(f"{k} {v}" for k, v in e.facts) for e in skill.effects))
-            self._note(self.say("alpha.monster.skill_note"), box)
-        if data.traits:
-            self._pairs(self._box(self.say("alpha.monster.traits")), data.traits)
-        if data.brain:
-            box = self._box(self.say("alpha.monster.ai", brain=data.brain))
-            if data.ai:
-                self._table(box, [self.say("alpha.monster.value"), self.say("alpha.monster.detail")], data.ai, "monsterAi", 260)
-                self._note(self.say("alpha.monster.ai_note"), box)
-            else:
-                self._note(self.say("alpha.monster.ai_unread" if data.ai_status == "NOT_READ" else "alpha.monster.ai_missing",
-                    brain=data.brain), box)
-        for key, links in (("links", data.links), ("siblings", data.siblings), ("appears", data.dungeon_links),
-                           ("other_sources", data.other_sources)):
-            if links:
+            self._note(self.say("alpha.monster.skill_note"))
+        else:
+            self._note(self.say("alpha.monster.no_skills"))
+        self.body.addStretch(1)
+        related = [(k, links) for k, links in (("links", data.links), ("siblings", data.siblings), ("appears", data.dungeon_links),
+                                               ("other_sources", data.other_sources)) if links]
+        if related:
+            self._tab(tabs, "related")
+            for key, links in related:
                 self._links(self._box(self.say("alpha.monster." + key)), links)
-        self._note("\n".join(data.files), self._box(self.say("alpha.monster.files")))
+            self.body.addStretch(1)
+        extra = [(self._stat_name(k), v) for k, v in stats.items() if k not in RESISTS and k not in CORE_STATS]
+        if data.traits or data.brain or extra:
+            self._tab(tabs, "behaviour")
+            if data.brain:
+                box = self._box(self.say("alpha.monster.ai", brain=data.brain))
+                if data.ai:
+                    self._table(box, [self.say("alpha.monster.value"), self.say("alpha.monster.detail")], data.ai, "monsterAi", 260)
+                    self._note(self.say("alpha.monster.ai_note"), box)
+                else:
+                    self._note(self.say("alpha.monster.ai_unread" if data.ai_status == "NOT_READ" else "alpha.monster.ai_missing",
+                        brain=data.brain), box)
+            if data.traits or extra:
+                self._pairs(self._box(self.say("alpha.monster.traits")), [*extra, *data.traits])
+            self.body.addStretch(1)
+        self._tab(tabs, "files")
+        names = " / ".join(dict.fromkeys(t for _, t in data.names))
+        if names:
+            self._pairs(self.body, [(self.say("alpha.monster.names"), names)])
+        self._note("\n".join(data.files))
         raw = ReadOnlyText()
         raw.setPlainText("\n".join(data.raw))
-        raw.setMinimumHeight(160)
-        self._box(self.say("alpha.monster.raw")).addWidget(raw)
+        raw.setMinimumHeight(220)
+        self.body.addWidget(raw)
+        self.body = main
 
     def _show_image(self, image):
         if self.image_label is None:
             return
-        pixmap = preview(image, 480, 260)
+        pixmap = preview(image, 240, 240) if self.route == "monster.viewer" else preview(image, 480, 260)
         if pixmap is None:
             self.image_label.setText(self.say("alpha.monster.failed"))
         else:
@@ -778,3 +857,9 @@ class MonsterPanel(QWidget):
         result = done["result"]
         self.form["result"].setText(self.say("alpha.monster.set.done", count=len(result["written"]) + len(result["borrowed_art"]),
             folder=result["destination"]))
+
+
+def _number(text):
+    """Number at the start of a value as written ("12.5%"); values without one sort last."""
+    found = re.match(r"-?\d+(?:\.\d+)?", text or "")
+    return float(found.group()) if found else float("-inf")

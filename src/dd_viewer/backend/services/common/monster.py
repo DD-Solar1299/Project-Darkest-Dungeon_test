@@ -54,6 +54,7 @@ MAX_AI_BYTES = 8 * 1024 * 1024
 MAX_DEFINITION_BYTES = 1024 * 1024
 MAX_BORROW_BYTES = 48 * 1024 * 1024
 NAME_KEY = "str_monstername_{}"
+SKILL_KEY = "str_monster_skill_{}"
 
 
 def _fail(code, key):
@@ -337,6 +338,17 @@ class MonsterService:
                     return tuple(rows[:MAX_AI_ROWS]), "OK"
         return (), "NOT_READ" if unread or not scopes else "NOT_FOUND"
 
+    def _skill_names(self, data, source, ids, language):
+        """The monster's own source first, then the others; the chosen language before English."""
+        found = {}
+        for lang in dict.fromkeys(x.casefold() for x in (language, "english")):
+            for sid in sorted(data.allowed, key=lambda s: (s != source, str(s))):
+                keys = {SKILL_KEY.format(i): i for i in ids if i not in found}
+                for key, values in (self._store.localization_texts(sid, lang, keys).items() if keys else ()):
+                    if len(values) == 1 and values[0].strip():
+                        found[keys[key]] = values[0]
+        return found
+
     def _viewer(self, query, data, scopes, cancelled):
         found = data.find(query.filters.get("id"), query.filters.get("source"))
         entry = found[0]
@@ -346,10 +358,11 @@ class MonsterService:
         art_rows = {s["id"]: tuple((k, s[k]) for k in ("anim", "fx", "targchestfx") if s.get(k))
                     for s in (art.parsed_data.get("skills") if art else ()) or ()}
         effects = self._effects(data, [e for s in parsed.get("skills") or () for e in s.get("effects") or ()], ref.source_id)
+        skill_names = self._skill_names(data, ref.source_id, [s["id"] for s in parsed.get("skills") or ()], query.language)
         skills = tuple(MonsterSkill(s["id"], tuple((k, s[k]) for k in SKILL_FIELDS if s.get(k)),
             read_ranks(s.get("launch")), read_ranks(s.get("target")),
             tuple(effects.get(e) or MonsterEffect(e, False) for e in s.get("effects") or ()),
-            art_rows.get(s["id"], ())) for s in parsed.get("skills") or ())
+            art_rows.get(s["id"], ()), skill_names.get(s["id"], "")) for s in parsed.get("skills") or ())
         nodes = parsed.get("nodes") or ()
         traits = tuple((name, _line(name, fields).partition(": ")[2]) for name, fields in nodes if name not in SHOWN_ELSEWHERE)
         by_name = {}
