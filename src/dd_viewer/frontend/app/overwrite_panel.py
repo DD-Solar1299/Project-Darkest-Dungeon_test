@@ -41,7 +41,7 @@ class OverwritePanel(QWidget):
             self.buttons[key] = button = ActionButton(role="primary" if key == "make" else None)
             button.setObjectName("overwrite_" + key)
             button.clicked.connect(lambda *_, slot=slot: getattr(self, slot)())
-        for key in ("intro", "safe_note", "step1"):
+        for key in ("intro", "safe_note", "rights_note", "step1"):
             root.addWidget(self._label(key))
         self.source = self._select("overwriteSource")
         self.source.activated.connect(self.invalidate)

@@ -189,6 +189,9 @@ class ModBuilderPanel(QWidget):
         # 5. save and hand over
         self.step5 = plain_label()
         root.addWidget(self.step5)
+        self.rights_note = plain_label()
+        self.rights_note.setObjectName("modBuilderRightsNote")
+        root.addWidget(self.rights_note)
         row = QHBoxLayout()
         self.save_button = self._button("modBuilderSave", self.save, role="primary")
         self.export_button = self._button("modBuilderExport", self.open_export)
@@ -235,7 +238,8 @@ class ModBuilderPanel(QWidget):
     def translate(self):
         u = self.words
         for widget, key in ((self.intro, "intro"), (self.step1, "step1"), (self.step2, "step2"), (self.step3, "step3"),
-                            (self.step4, "step4"), (self.step5, "step5"), (self.title_label, "title"), (self.mode_label, "mode"),
+                            (self.step4, "step4"), (self.step5, "step5"), (self.rights_note, "rights_note"),
+                            (self.title_label, "title"), (self.mode_label, "mode"),
                             (self.game_label, "game"), (self.numeric_label, "numeric"), (self.files_label, "files")):
             widget.setText(u(key))
         for button, key in ((self.add_button, "add"), (self.folder_button, "add_folder"), (self.reload_button, "reload"),

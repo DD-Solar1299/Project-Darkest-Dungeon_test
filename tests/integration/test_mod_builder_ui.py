@@ -231,3 +231,10 @@ def test_resource_step_goes_out_and_shows_what_was_edited(made):
     made.saves.delete(project.workspace_id)
     p.show_route("tools.mod_builder")
     assert "없습니다" in p.edits.text() and not p.export_button.isEnabled()
+
+
+def test_screen_asks_for_the_authors_permission(made):
+    assert "허락" in made.p.rights_note.text()
+    made.shell.language = "en"
+    made.p.translate()
+    assert "permission" in made.p.rights_note.text()
