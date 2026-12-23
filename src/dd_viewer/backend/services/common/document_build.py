@@ -3,6 +3,7 @@
 Heroes come from the hero files, everything else from the shared catalog, so a document says the
 same as the screens. Values stay as written; nothing is calculated.
 """
+from dataclasses import replace
 import re
 from dd_viewer.backend.resources.catalog_images import attach_icon
 from dd_viewer.backend.resources.hero_images import exact_png
@@ -10,18 +11,24 @@ from dd_viewer.backend.services.analysis.combat_simulation import index_for
 from dd_viewer.backend.services.analysis.relation_explorer import RelationExplorerService, _Cancelled, graph_for
 from dd_viewer.backend.services.common.catalog import MAX_LINKS, CatalogService, compare_rows, failure
 from dd_viewer.backend.services.common.codex_library import library
+from dd_viewer.backend.services.common.document_pages import HAMLET_KINDS, PageBuilder
+from dd_viewer.backend.services.common.dungeon import DungeonService
+from dd_viewer.backend.services.common.monster import MonsterService
+from dd_viewer.backend.services.hamlet.service import HamletService
 from dd_viewer.backend.normalization.codex_library import readable
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode
-from dd_viewer.shared.models.catalog import CATEGORY_BY_ID, MAX_ITEMS, MAX_TEXT, CatalogItem, CatalogList
-from dd_viewer.shared.models.document_export import (HERO, MAX_ENTRIES, MAX_IMAGE_TOTAL, SCOPE_BUILD, SCOPE_LIST, BuiltEntry,
-    DocSection, DocumentData, DocumentType)
+from dd_viewer.shared.models.catalog import CATEGORY_BY_ID, MAX_ITEMS, MAX_TEXT
+from dd_viewer.shared.models.document_export import (CHOICES, HERO, MAX_ENTRIES, MAX_IMAGE_TOTAL, SCOPE_BUILD, SCOPE_LIST, TOWN_KINDS,
+    BuiltEntry, DocSection, DocumentData, DocumentItem, DocumentList, DocumentType)
 from dd_viewer.shared.models.hero_images import MAX_IMAGE_BYTES
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.snapshot import Verification
 
+TOWN_COMPARE = "alpha.hamlet.section.compare"
 COMPARE = "alpha.catalog.section.compare_base"
+SCREEN_BUTTONS = ("alpha.dungeon.open_in", "alpha.monster.open_pages")     # buttons, not content
 ART = "alpha.catalog.section.art"
 WRITTEN = "alpha.catalog.note.values_as_written"
 OWN = "alpha.document.section."
@@ -37,12 +44,13 @@ class DocumentService:
         self._store = store
         self._catalog = CatalogService(store)
         self._relations = RelationExplorerService(store)
+        self._screens = {"monster": MonsterService(store), "dungeon": DungeonService(store), "hamlet": HamletService(store)}
 
     def read(self, query, *, allowed_sources, scopes=(), cancelled=lambda: False):
         allowed = tuple(dict.fromkeys(allowed_sources))
         try:
             if query.scope == SCOPE_LIST:
-                return self._list(query, allowed, cancelled)
+                return self._list(query, allowed, scopes, cancelled)
             if query.scope == SCOPE_BUILD:
                 return self._build(query, allowed, scopes, cancelled)
         except _Cancelled:
@@ -50,13 +58,25 @@ class DocumentService:
         return failure(ErrorCode.INVALID_INPUT, "alpha.document.error.request")
 
     # -- list ----------------------------------------------------------------
-    def _list(self, query, allowed, cancelled):
+    def _list(self, query, allowed, scopes, cancelled):
         category = query.filters.get("category")
         text = (query.text or "").strip()
-        if len(text) > MAX_TEXT or (category != HERO and category not in CATEGORY_BY_ID):
+        if len(text) > MAX_TEXT or category not in (*CHOICES, *CATEGORY_BY_ID):
             return failure(ErrorCode.INVALID_INPUT, "alpha.document.error.request")
+        if category in TOWN_KINDS:
+            result = self._screens["hamlet"].read(Query("hamlet.viewer", query.language, text=text or None, filters={"kind": category}),
+                allowed_sources=allowed, scopes=scopes, cancelled=cancelled)
+            if result.data is None:
+                return result
+            # A town record of one ID can stand in several folders of one source; the first one opens on its screen.
+            found = {(i.source_id, i.data_id): DocumentItem(i.source_id, i.data_id, i.name, i.source_label) for i in reversed(result.data.items)}
+            return self._listed(category, tuple(reversed(found.values())))
         if category != HERO:
-            return self._catalog.list(Query("catalog." + category, query.language, text=text or None), allowed_sources=allowed)
+            result = self._catalog.list(Query("catalog." + category, query.language, text=text or None), allowed_sources=allowed)
+            if result.data is None:
+                return result
+            return self._listed(category, tuple(DocumentItem(str(i.ref.source_id), i.data_id, i.name, i.source_label) for i in result.data.items),
+                result.data.total)
         graph = graph_for(self._store, allowed, cancelled)
         heroes = index_for(self._store, graph, cancelled).heroes
         names, folded, items = self._relations._names(heroes, query.language, allowed), text.casefold(), []
@@ -65,10 +85,13 @@ class DocumentService:
             if folded and folded not in name.casefold() and folded not in key[2].casefold():
                 continue
             ref = graph.nodes[key][0]
-            items.append(CatalogItem(HERO, ref, key[2], name, "OK" if key in names else "MISSING", "", self._catalog._source_label(ref)))
-        items.sort(key=lambda i: (i.name.casefold(), i.data_id, i.ref.source is not SourceType.BASE_GAME, str(i.ref.source_id)))
-        return Result(ResultStatus.OK, CatalogList(HERO, tuple(items[:MAX_ITEMS]), self._store.revision, len(items), len(items) > MAX_ITEMS),
-            verification=Verification.UNVERIFIED)
+            items.append((ref.source is not SourceType.BASE_GAME, DocumentItem(str(ref.source_id), key[2], name, self._catalog._source_label(ref))))
+        items.sort(key=lambda i: (i[1].name.casefold(), i[1].data_id, i[0], i[1].source_id))
+        return self._listed(HERO, tuple(i for _, i in items[:MAX_ITEMS]), len(items))
+
+    @staticmethod
+    def _listed(category, items, total=None):
+        return Result(ResultStatus.OK, DocumentList(category, items, len(items) if total is None else total), verification=Verification.UNVERIFIED)
 
     # -- build ---------------------------------------------------------------
     def _build(self, query, allowed, scopes, cancelled):
@@ -78,12 +101,19 @@ class DocumentService:
             chosen = tuple((str(source), str(data_id)) for source, data_id in chosen)
         except (TypeError, ValueError):
             return failure(ErrorCode.INVALID_INPUT, "alpha.document.error.request")
-        if not chosen or len(chosen) > MAX_ENTRIES or (category != HERO and category not in CATEGORY_BY_ID):
+        if not chosen or len(chosen) > MAX_ENTRIES or category not in (*CHOICES, *CATEGORY_BY_ID):
             return failure(ErrorCode.INVALID_INPUT, "alpha.document.error.request")
         revision, budget = self._store.revision, MAX_IMAGE_TOTAL
         heroes = index_for(self._store, graph_for(self._store, allowed, cancelled), cancelled).heroes if category == HERO else {}
         names = self._relations._names(heroes, query.language, allowed) if heroes else {}
         entries, sources, skipped, left_out = [], [], 0, 0
+
+        def ask(name, one):
+            result = self._screens[name].read(one, allowed_sources=allowed, scopes=scopes, cancelled=cancelled)
+            if result.status is ResultStatus.CANCELLED:
+                raise _Cancelled
+            return result.data
+        pages = PageBuilder(ask, query.language)
         for source_id, data_id in chosen:
             if cancelled():
                 raise _Cancelled
@@ -91,7 +121,9 @@ class DocumentService:
                 key = next((k for k in heroes if str(k[0]) == source_id and k[2] == data_id), None)
                 entry = self._hero(key, heroes, names, kind, query.language, allowed, scopes) if key else None
             else:
-                entry = self._record(category, data_id, source_id, query.language, allowed, scopes)
+                entry = self._paged(pages, category, data_id, source_id, kind)
+                if entry is None and category not in TOWN_KINDS:
+                    entry = self._record(category, data_id, source_id, query.language, allowed, scopes)
             if entry is None:
                 return failure(ErrorCode.NOT_FOUND, "alpha.catalog.record_missing")
             if entry.source_label not in sources:
@@ -112,6 +144,16 @@ class DocumentService:
             return failure(ErrorCode.STALE_REVISION, "alpha.catalog.revision_changed")
         return Result(ResultStatus.OK, DocumentData(category, kind, tuple(entries), tuple(sources), revision, skipped, left_out),
             verification=Verification.UNVERIFIED)
+
+    @staticmethod
+    def _paged(pages, category, data_id, source_id, kind):
+        """The record in its own page template, or None when the shared catalog should describe it."""
+        if category in HAMLET_KINDS:
+            entry = pages.hamlet(category, data_id, source_id, kind)
+            return entry and replace(entry, sections=tuple(replace(s, title=COMPARE) if s.title == TOWN_COMPARE else s for s in entry.sections))
+        if kind in (DocumentType.GUIDE, DocumentType.DETAIL) and category in ("monster", "dungeon"):
+            return getattr(pages, category)(data_id, source_id, kind)
+        return None
 
     @staticmethod
     def _shape(entry, kind):
@@ -139,6 +181,8 @@ class DocumentService:
         detail = attach_icon(result.data, store=self._store, scopes=scopes)
         sections = []
         for s in detail.sections:
+            if s.title_key in SCREEN_BUTTONS:
+                continue
             rows = tuple((str(a), str(b)) for a, b in s.rows)
             if not rows:            # lists of other records; buttons to screens have no category
                 rows = tuple(("", link.label) for link in s.links[:MAX_LINKS] if link.category_id)
@@ -155,11 +199,11 @@ class DocumentService:
         sections = []
         stats = tuple((label, " ".join(values)) for label, _, values, _, status in hero["parsed"].get("stat_fields") or () if values)
         if stats:
-            sections.append(DocSection(OWN + "hero_stats", stats, note=WRITTEN))
+            sections.append(DocSection(OWN + "hero_stats", stats, note=WRITTEN, page=1))
         for part, fields in (("weapon", ("atk", "dmg", "crit", "spd")), ("armour", ("def", "prot", "hp", "spd"))):
             rows = tuple((str(step + 1), _facts(values, fields)) for step, values in hero[part])
             if rows:
-                sections.append(DocSection(OWN + part, rows))
+                sections.append(DocSection(OWN + part, rows, page=3))
         texts = self._catalog._one_text
         rows = []
         for skill in hero["skills"].values():
@@ -169,7 +213,7 @@ class DocumentService:
                 level = " ".join(fields.get("level", ()))
                 rows.append((readable(name) + (f" (Lv {int(level) + 1})" if level.isdigit() else ""), _facts(fields, SKILL_FIELDS)))
         if rows:
-            sections.append(DocSection(OWN + "combat_skills", tuple(rows), note=WRITTEN))
+            sections.append(DocSection(OWN + "combat_skills", tuple(rows), note=WRITTEN, page=2))
         camp = []
         for data_id, found in library(self._store).records(key[0], "skill").items():
             row = found[0].payload
@@ -178,16 +222,32 @@ class DocumentService:
                 facts = {k: (str(row[k]),) for k in ("cost", "use_limit") if row.get(k) is not None}
                 camp.append((readable(texts(key[0], language, "camping_skill_name_" + skill, allowed) or skill), _facts(facts, facts)))
         if camp:
-            sections.append(DocSection(OWN + "camping_skills", tuple(camp)))
+            sections.append(DocSection(OWN + "camping_skills", tuple(camp), page=2))
+        trinkets = self._trinkets(key, ref, language, allowed)
+        if trinkets:
+            sections.append(DocSection(OWN + "own_trinkets", trinkets, page=3))
         base = next((k for k in heroes if k[2] == key[2] and k != key and ref.source is not SourceType.BASE_GAME
             and self._source_type(k[0]) is SourceType.BASE_GAME), None)
         if base:
             rows = compare_rows(self._plain(heroes[base][0]), self._plain(hero))
             if rows:
-                sections.append(DocSection(COMPARE, tuple(rows), note="alpha.catalog.note.compare_as_written"))
+                sections.append(DocSection(COMPARE, tuple(rows), note="alpha.catalog.note.compare_as_written", page=3))
         image = self._portrait(key, files, scopes)
         return BuiltEntry(readable(names.get(key, key[2])), "OK" if key in names else "MISSING", key[2], self._catalog._source_label(ref), "",
             tuple(sections), files, image.png if image else None, image.status if image else "MISSING")
+
+    def _trinkets(self, key, ref, language, allowed):
+        """Trinkets that name this hero, from the hero's own source and the original game."""
+        found = {}
+        refs = [r for r in self._store.list_refs(data_type="trinket") if r.source_id in allowed
+            and (r.source_id == key[0] or r.source is SourceType.BASE_GAME)]
+        for r in sorted(refs, key=lambda r: r.source_id != key[0]):
+            parsed = self._store.get(r).parsed_data
+            if r.data_id not in found and key[2] in (parsed.get("hero_class_requirements") or ()):
+                name = self._catalog._one_text(key[0], language, CATEGORY_BY_ID["trinket"].name_for(r.data_id), allowed) or r.data_id
+                facts = {"rarity": (str(parsed.get("rarity") or ""),), "buffs": tuple(map(str, parsed.get("buffs") or ()))}
+                found[r.data_id] = (readable(name), _facts({k: v for k, v in facts.items() if any(v)}, facts))
+        return tuple(sorted(found.values()))
 
     def _source_type(self, source_id):
         refs = self._store.list_refs(source_id=source_id, data_type="hero_class")

@@ -11,6 +11,7 @@ from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import (QFrame, QGridLayout, QGroupBox, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
     QScrollArea, QSizePolicy, QSplitter, QVBoxLayout, QWidget)
 
+from dd_viewer.frontend.app.document_link import document_button
 from dd_viewer.frontend.app.hamlet_settings import HamletSettingsEditor
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.components.primitives import ActionButton, ReadOnlyText, SelectField, TextField
@@ -378,6 +379,9 @@ class HamletPanel(QWidget):
         meta = [self.ui("alpha.hamlet.kind." + item.kind), "" if item.kind == "town" else item.data_id, item.source_label, item.context,
                 {"FALLBACK_SOURCE": self.ui("alpha.hamlet.name_other"), "MISSING": self.ui("alpha.hamlet.name_none")}.get(item.name_status, "")]
         self.body.addWidget(plain_label(" · ".join(m for m in meta if m)))
+        button = document_button(self.shell, item.kind, item.data_id, item.source_id) if self.screen in ("list", "viewer") else None
+        if button is not None:
+            self.body.addWidget(button, 0, Qt.AlignmentFlag.AlignLeft)
         if detail.links:
             self.body.addWidget(self.link_grid(detail.links, "hamletGo"))
         for key, value in detail.warnings:

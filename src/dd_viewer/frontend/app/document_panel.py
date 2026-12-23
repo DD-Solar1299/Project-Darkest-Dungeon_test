@@ -18,9 +18,9 @@ from dd_viewer.frontend.ui_language import ui_text
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import SOURCE_TYPES, ReadCommand, ReadOperation, SourceUpdate
 from dd_viewer.shared.contracts.result import ResultStatus
-from dd_viewer.shared.models.catalog import CATEGORIES, MAX_TEXT, CatalogList
-from dd_viewer.shared.models.document_export import (HERO, MAX_ENTRIES, ROUTE, SCOPE_BUILD, SCOPE_LIST, DocEntry, DocSection, Document,
-    DocumentData, DocumentFormat, DocumentType)
+from dd_viewer.shared.models.catalog import CATEGORIES, MAX_TEXT
+from dd_viewer.shared.models.document_export import (CHOICES, HERO, MAX_ENTRIES, ROUTE, SCOPE_BUILD, SCOPE_LIST, DocEntry, DocSection, Document,
+    DocumentData, DocumentFormat, DocumentList, DocumentType)
 
 PREFIX = "alpha.document."
 PARTS = ("image", "description", "values", "ids", "files")
@@ -28,6 +28,7 @@ DEFAULT_PARTS = {DocumentType.GUIDE: ("image", "description", "values"), Documen
     DocumentType.COMPARE: ("image", "values", "ids"), DocumentType.CHECK: ("ids",)}
 WORDS = ("overview", "details", "about", "number", "name", "info", "description", "section", "item", "value", "continued")
 AS_WRITTEN = "alpha.catalog.note.values_as_written"     # said once for the whole document
+KEYS = re.compile(r"alpha\.[a-z_]+(?:\.\w+)+")
 KEY = Qt.ItemDataRole.UserRole
 
 
@@ -59,7 +60,7 @@ class DocumentPanel(QWidget):
         box = QVBoxLayout(self.chooser)
         box.setContentsMargins(0, 0, 0, 0)
         box.addWidget(self._label("step1"))
-        self.category = self._select("category", (HERO, *(c.category_id for c in CATEGORIES)), self.request_list)
+        self.category = self._select("category", (HERO, *(c.category_id for c in CATEGORIES), *CHOICES[1:]), self.request_list)
         self.query = TextField()
         self.query.setObjectName("documentQuery")
         self.query.setMaxLength(MAX_TEXT)
@@ -195,7 +196,7 @@ class DocumentPanel(QWidget):
     def category_name(category_id, language):
         category = next((c for c in CATEGORIES if c.category_id == category_id), None)
         if category is None:
-            return ui_text(language, PREFIX + "hero")
+            return ui_text(language, PREFIX + category_id)
         return category.ko if language in ("koreana", "ko", "ko-x-project") else category.en
 
     def suggest_title(self):
@@ -357,7 +358,7 @@ class DocumentPanel(QWidget):
             self.say(result.errors[0].message_key if result.errors else "rejected")
         elif isinstance(result.data, SourceUpdate):
             self.write(tuple(row.path for row in result.data.rows))
-        elif isinstance(result.data, CatalogList):
+        elif isinstance(result.data, DocumentList):
             self.show_items(result.data)
         elif isinstance(result.data, DocumentData):
             if result.data.entries:
@@ -375,7 +376,7 @@ class DocumentPanel(QWidget):
         self.list.blockSignals(True)
         self.list.clear()
         for item in data.items:
-            key = (str(item.ref.source_id), item.data_id)
+            key = (item.source_id, item.data_id)
             row = QListWidgetItem((item.name if item.name == item.data_id else f"{item.name}  ({item.data_id})") + "  · " + item.source_label)
             row.setData(KEY, key)
             ticked = key in self.kept or (self.wanted is not None and item.data_id == self.wanted[0] and self.wanted[1] in (None, key[0]))
@@ -393,8 +394,13 @@ class DocumentPanel(QWidget):
         on = {name for name, part in self.parts.items() if part.isChecked()}
 
         def named(key):                             # section titles and notes are keys; a missing one stays blank
-            text = ui_text(language, key) if key else ""
+            if not key.startswith("alpha."):
+                return key                          # a name from the files
+            text = ui_text(language, key)
             return "" if text == key else text
+
+        def keys(text):                             # text keys inside a label or value; an unknown one shows its last part
+            return KEYS.sub(lambda m: named(m[0]) or m[0].rpartition(".")[2], text)
 
         def word(group, text):
             key = f"{PREFIX}{group}.{text}"
@@ -408,7 +414,7 @@ class DocumentPanel(QWidget):
                 first, _, rest = part.partition(" ")
                 shown = word("field", first) if rest else first
                 parts.append(f"{shown} {word('value', rest)}" if rest and shown != first else word("value", part))
-            return " · ".join(parts)
+            return keys(" · ".join(parts))
 
         entries = []
         for e in data.entries:
@@ -418,10 +424,10 @@ class DocumentPanel(QWidget):
             if data.document_type is DocumentType.CHECK or ("ids" in on and e.name_status != "OK"):
                 meta += [say("problem.name." + e.name_status)] if e.name_status != "OK" else []
                 meta += [say("problem.image")] if e.image_status not in ("", "PNG_READY") else []
-            sections = [DocSection(named(s.title), tuple((word("field", a), value(b)) for a, b in s.rows), note="" if s.note == AS_WRITTEN else named(s.note))
+            sections = [DocSection(named(s.title), tuple((keys(word("field", a)), value(b)) for a, b in s.rows), page=s.page, note="" if s.note == AS_WRITTEN else named(s.note))
                 for s in e.sections] if "values" in on else []
             if "files" in on and e.files:
-                sections.append(DocSection(named("alpha.catalog.files"), tuple(("", f) for f in e.files)))
+                sections.append(DocSection(named("alpha.catalog.files"), tuple(("", f) for f in e.files), page=max((s.page for s in sections), default=0)))
             entries.append(DocEntry(e.name, " · ".join(meta), e.description if "description" in on else "", tuple(sections),
                 e.image if "image" in on else None))
         notes = [say("note.made", time=datetime.now().strftime("%Y-%m-%d %H:%M"), count=len(entries)),

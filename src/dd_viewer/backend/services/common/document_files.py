@@ -3,6 +3,7 @@
 Every format holds the same text. Files carry no macros, links or formulas. An existing file is
 never replaced, and game, mod, Save and program folders are refused.
 """
+from dataclasses import replace
 from datetime import datetime
 from importlib.util import find_spec
 from io import BytesIO
@@ -35,6 +36,16 @@ def _line(text):
 
 def available(fmt):
     return fmt not in LIBRARY or find_spec(LIBRARY[fmt]) is not None
+
+
+def paged(entry):
+    """[(page, entry with only that page), ...] for a page template, else None. Picture and text stand on the first page."""
+    numbers = sorted({s.page for s in entry.sections if s.page})
+    if not numbers:
+        return None
+    first = numbers[0]
+    return [(n, replace(entry, sections=tuple(s for s in entry.sections if (s.page or numbers[-1]) == n),
+        **({} if n == first else {"meta": "", "description": "", "image": None}))) for n in numbers]
 
 
 # -- TXT -------------------------------------------------------------------
@@ -79,8 +90,11 @@ def render_docx(document):
     doc.add_heading(_line(document.title), 0)
     for note in document.notes:
         small(note)
-    for entry in document.entries:
-        doc.add_heading(_line(entry.name), 1)
+    for number, entry in enumerate(document.entries):
+        pages = paged(entry)
+        head = doc.add_heading(_line(entry.name), 1)
+        head.paragraph_format.page_break_before = bool(pages and number)
+        on = min((s.page for s in entry.sections if s.page), default=0)
         if entry.meta:
             small(entry.meta)
         if entry.image:
@@ -88,9 +102,11 @@ def render_docx(document):
             doc.add_picture(BytesIO(entry.image), Inches(width), Inches(height))
         if entry.description:
             doc.add_paragraph(clean(entry.description))
-        for s in entry.sections:
+        for s in entry.sections if pages is None else [s for _, part in pages for s in part.sections]:
             if s.title:
-                doc.add_heading(_line(s.title), 2)
+                head = doc.add_heading(_line(s.title), 2)
+                if s.page > on:
+                    head.paragraph_format.page_break_before, on = True, s.page
             rows = ([s.columns] if s.columns else []) + list(s.rows)
             if rows:
                 table = doc.add_table(rows=len(rows), cols=len(rows[0]))
@@ -257,7 +273,12 @@ def render_pptx(document, continued):
     for n, note in enumerate(document.notes):
         run(frame.paragraphs[0] if n == 0 else frame.add_paragraph(), clean(note), 14, SOFT)
     page, side = None, 2
-    for entry in document.entries:
+    whole = [(n, len(split), part) for entry in document.entries for split in [paged(entry) or [(0, entry)]] for n, part in split]
+    before = 0
+    for template, count, entry in whole:
+        if template or before:
+            side = 2                                        # a template page shares its slide with nothing else
+        before = template
         tables = bool(entry.sections) and not entry.image and all(s.columns for s in entry.sections)
         parts = [] if tables else cards(entry)              # a table carries its own description
         for n, part in enumerate(parts):
@@ -268,7 +289,7 @@ def render_pptx(document, continued):
             frame = box(page, left, 0.7, 6.15, 0.5, HEAD)
             frame.vertical_anchor = MSO_ANCHOR.MIDDLE
             name = _line(entry.name)
-            run(frame.paragraphs[0], (name if _width(name) <= 50 else name[:24] + "…") + (f" ({continued})" if n else ""), 16, (255, 255, 255), True)
+            run(frame.paragraphs[0], (name if _width(name) <= 50 else name[:24] + "…") + (f"  {template}/{count}" if template else "") + (f" ({continued})" if n else ""), 16, (255, 255, 255), True)
             top = 1.2
             if n == 0 and entry.image:
                 width, height = _fit(entry.image, 5.8, 1.45)

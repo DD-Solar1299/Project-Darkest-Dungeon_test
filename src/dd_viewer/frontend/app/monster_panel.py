@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QButtonGroup, QFileDialog, QFr
     QHeaderView, QLabel, QListWidget, QListWidgetItem, QRadioButton, QScrollArea, QSplitter, QTableWidget,
     QTableWidgetItem, QVBoxLayout, QWidget)
 
+from dd_viewer.frontend.app.document_link import document_button
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.components.primitives import ActionButton, ChoiceField, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
@@ -342,6 +343,9 @@ class MonsterPanel(QWidget):
                  self.say("alpha.monster.mode", mode=row.mode) if row.mode else "", row.source_label,
                  self.say("alpha.monster." + name) if name else ""]
         self._note(" · ".join(p for p in parts if p))
+        button = document_button(self.shell, "monster", row.data_id, row.ref.source_id) if self.route == "monster.viewer" else None
+        if button is not None:
+            self.body.addWidget(button, 0, Qt.AlignmentFlag.AlignLeft)
 
     def _note(self, text, layout=None):
         note = plain_label()
