@@ -12,7 +12,7 @@ from dd_viewer.backend.services.analysis.relation_explorer import (HERO_PARTS, L
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode
 from dd_viewer.shared.models.analysis_relations import LinkStatus
-from dd_viewer.shared.models.analysis_reports import (MAX_ROWS, SCOPE_BUILD, SCOPE_SOURCES, Report, ReportKind, ReportRow, ReportSection,
+from dd_viewer.shared.models.analysis_reports import (MAX_ROWS, SAVE_KINDS, SCOPE_BUILD, SCOPE_SOURCES, Report, ReportKind, ReportRow, ReportSection,
     ReportSource, ReportSources, Size, Word)
 from dd_viewer.shared.models.identity import RevisionContext
 from dd_viewer.shared.models.refresh_plan import RefreshNeed
@@ -96,6 +96,8 @@ class ReportService:
         if set(filters) - {"kind", "base", "other"}:
             raise ValueError("unknown filter")
         kind = ReportKind(filters.get("kind"))
+        if kind in SAVE_KINDS:
+            raise ValueError("save reports are made from save folders")
         graph = graph_for(self._store, allowed, cancelled)
         used = scopes
         if kind is ReportKind.COMPARE:

@@ -6,12 +6,16 @@ from types import SimpleNamespace
 import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication,QTreeWidget
+from dd_viewer.backend.services.analysis.play_report import PlayReportService
 from dd_viewer.backend.services.analysis.reports import ReportService
 from dd_viewer.frontend.app.analysis_reports_panel import SHARED,AnalysisReportsPanel
 from dd_viewer.frontend.ui_language import ui_text
 from dd_viewer.modules import strings
-from dd_viewer.shared.models.analysis_reports import PLANNED,ReportKind
+from dd_viewer.backend.services.common.resume import HERO_STATUS
+from dd_viewer.shared.models.play_report import RULES,VERDICTS
+from dd_viewer.shared.models.analysis_reports import PLANNED,SAVE_KINDS,ReportKind
 from tests.integration.test_analysis_relations_ui import Bridge,app,settle
+from tests.unit.test_play_report import save
 from tests.unit.test_reports import load
 
 
@@ -23,7 +27,10 @@ def panel(tmp_path):
     opened=[]
     shell=SimpleNamespace(language="ko",applied_settings=None,read_panel=None,open_address=opened.append)
     shell.ui=lambda key:ui_text(shell.language,key)
-    panel=AnalysisReportsPanel(shell,Bridge(SimpleNamespace(read=read),tuple(s.ref.source_id for s in scopes)))
+    panel=AnalysisReportsPanel(shell,Bridge(SimpleNamespace(read=read),tuple(s.ref.source_id for s in scopes)),PlayReportService(tmp_path/"app"))
+    for name in ("profile_0","profile_1"):
+        panel.options.add_save(str(save(tmp_path/name)))
+    panel.options.fields["weeks"][1].setValue(10)       # also turns the rule on
     panel.opened=opened
     panel.show_route("analysis.reports")
     settle()
@@ -33,6 +40,8 @@ def panel(tmp_path):
 def make(panel,kind):
     panel.kind_box.setCurrentIndex(list(ReportKind).index(kind))
     panel.make_button.click()
+    if kind in SAVE_KINDS:
+        assert panel.pool.waitForDone(20000)
     settle()
 
 
@@ -71,12 +80,40 @@ def test_open_sort_copy_and_choices(panel):
     assert "서로 다른 두 출처" in panel.status.text()
 
 
+def test_play_and_challenge_from_saves(panel,tmp_path):
+    make(panel,ReportKind.STATUS)
+    assert panel.options.isHidden()
+    make(panel,ReportKind.PLAY)
+    assert not panel.options.isHidden() and panel.options.rules.isHidden()
+    text=panel.as_text()
+    assert "| 항목 | profile_0 | profile_1 |" in text and "| 주차 | 17 | 17 (=) |" in text and "계산 기준" not in panel.summary.text()
+    assert panel.as_document().entries[0].sections[0].columns==("항목","profile_0","profile_1")
+    make(panel,ReportKind.CHALLENGE)
+    assert not panel.options.rules.isHidden() and "| profile_0 | 주차 이하 | 10 | 17 | 위반 | 지금 상태 |" in panel.as_text()
+    options=panel.options
+    options.name.setText("짧게")
+    options.keep_set()
+    options.fields["weeks"][0].setChecked(False)
+    make(panel,ReportKind.CHALLENGE)
+    assert "규칙을 하나 이상" in panel.status.text()
+    options.use_set()
+    assert options.fields["weeks"][0].isChecked() and options.fields["weeks"][1].value()==10
+    options.drop_set()
+    assert not options.service.rule_sets() and "지웠어요" in panel.status.text()
+    options.add_save(str(tmp_path))
+    held=panel.report
+    make(panel,ReportKind.PLAY)
+    assert "읽지 못한 폴더" in panel.status.text() and panel.report is held
+
+
 def test_all_words_exist():
     for language in ("ko","en"):
         table=strings(language)
         wanted=[*("report."+k.value for k in ReportKind),*("note."+k.value for k in ReportKind),*("planned."+p for p in PLANNED),
             *("state."+s for s in ("ready","old","none")),*("read."+s for s in ("partial","error","unsupported","stale")),
-            *("error."+e for e in ("scope","query","source_missing","two_sources"))]
+            *("rule."+r for r in RULES),*("verdict."+v for v in VERDICTS),*("scope."+s for s in ("now","log")),*("hero_status."+s for s in HERO_STATUS.values()),
+            *("file_state."+s for s in ("read","missing","unreadable")),"section.save_overview_modes",
+            *("error."+e for e in ("scope","query","source_missing","two_sources","many_saves","rules_not_kept","rule_set"))]
         assert not [k for k in wanted if "alpha.analysis_reports."+k not in table]
         assert all(any(k.startswith(p) for k in table) for p in SHARED.values())
 
