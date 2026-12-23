@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from dd_viewer.backend.localization.loc2 import compile_string_table
-from dd_viewer.backend.services.creation import plans, recipes
+from dd_viewer.backend.services.creation import ai, plans, recipes, tools
 from dd_viewer.backend.services.creation.service import COMMANDS, CreationService, create
 from dd_viewer.backend.settings.creation_plan_storage import CreationPlanStorage, PlanChanged
 from dd_viewer.backend.settings.workspace_save_storage import FileWorkspaceSaveStorage, SessionWorkspaceSaveStorage
@@ -135,11 +135,11 @@ def test_brief_names_no_local_paths():
 
 # ---------------------------------------------------------------- recipes
 
-def make(recipe, mod_id="om", values=None, rows=None, known=None):
+def make(recipe, mod_id="om", values=None, rows=None, known=None, samples=None):
     form = recipes.start(recipe)
     base = recipes.blank_row(model.RECIPE_BY_ID[recipe])
     rows = form["rows"] if rows is None else [{**base, **r} for r in rows]
-    return recipes.build(recipe, mod_id, "제목", {**form["values"], **(values or {})}, rows, known)
+    return recipes.build(recipe, mod_id, "제목", {**form["values"], **(values or {})}, rows, known, samples)
 
 
 def files(built):
@@ -268,11 +268,192 @@ def test_ids_from_registered_data(tmp_path):
     put(base, "shared/quirk/x.quirk_library.json", b'{"quirks":[{"id":"tough","is_positive":true,"is_disease":false,"classification":"physical",'
         b'"buffs":[],"incompatible_quirks":[],"random_chance":1}]}')
     put(base, "campaign/town_events/x.town_events.events.json", b'{"events":[{"id":"fair","data":[]}]}')
+    put(base, "effects/x.effects.darkest", ("\n".join(EFFECTS.values()) + '\neffect: .name "Plain" .target "target" .chance 100% .stun 1\n').encode())
+    put(base, "campaign/quest/x.quest.plot_quests.json", json.dumps({"plot_quests": [QUEST]}).encode())
     store, scopes = index(tmp_path)[:2]
     allowed = tuple(s.ref.source_id for s in scopes)
     result = create(store).read(Query("creation.ids", "english"), allowed_sources=allowed)
     assert "tough" in result.data["quirk"] and result.data["town_event"] == ("fair",) and "skeleton_defender_A" in result.data["monster"]
+    samples = create(store).read(Query("creation.samples", "english"), allowed_sources=allowed, scopes=scopes).data
+    assert dict(samples["effect"]).keys() >= EFFECTS.keys() and "Plain" not in samples["effect"] and json.loads(samples["quest"]["plot_old"]["text"]) == QUEST
+    assert make("combat", rows=[{"sample": n} for n in EFFECTS], samples=samples)["ok"]
     assert create(store).read(Query("creation.nothing", "english"), allowed_sources=allowed).errors
+
+
+# ---------------------------------------------------------------- effects and quests that start from game records
+
+EFFECTS = {"Riposte 1": 'effect: .name "Riposte 1" .target "performer" .chance 100% .riposte 1 .duration 2 .on_hit true .on_miss true',
+           "Call": 'effect: .name "Call" .target "performer" .chance 100% .summon_monsters bone_A .summon_count 1',
+           "Beast": 'effect: .name "Beast" .target "performer" .chance 100% .set_mode "beast"'}
+QUEST = {"id": "plot_old", "plot_quest_dependency": "x", "is_progression": True, "has_achievement": True, "quest": {"dungeon": "crypts", "difficulty": 1,
+         "map_name": "m", "completion_reward": {"resolve_xp": 2, "items_definition": {"items": {"0": {"type": "gold", "amount": 100}}}}}}
+SAMPLES = {"effect": EFFECTS, "quest": {"plot_old": {"text": json.dumps(QUEST), "texts": [
+    ("koreana", "town_quest_name_plot_old", "옛것"), ("english", "town_quest_name_plot_old", "Old"), ("koreana", "town_quest_desc_plot_old", "옛 설명")]}}}
+
+
+def test_combat_effects_keep_the_rest_of_the_game_line():
+    built = make("combat", rows=[{"sample": "Riposte 1", "percent": "80", "duration": "3", "skill_buff": "damage", "amount": 10},
+                                 {"sample": "Call", "swap": "bone_B"}, {"sample": "Beast", "swap": "wolf"}], known={"monster": ("bone_A",)}, samples=SAMPLES)
+    assert built["ok"], built["findings"]
+    text = "\n".join(files(built).values())
+    assert '.name "om combat 1" .target "performer" .chance 80% .riposte 1 .duration 3 .on_hit true .on_miss true .buff_ids "om_' in text
+    assert '.summon_monsters bone_B .summon_count 1' in text and '.set_mode "wolf"' in text
+    assert {"condition_unknown", "mode_needed"} <= set(levels(built, "warning")) and {"effect_order", "summon_unchecked"} <= set(levels(built, "info"))
+    assert [m["id"] for m in built["made"]] == ["om combat 1", "om combat 2", "om combat 3"]
+
+
+@pytest.mark.parametrize("row, code", [({}, "no_sample"), ({"sample": "gone"}, "no_sample"), ({"sample": "Call", "duration": 2}, "no_field"),
+    ({"sample": "Call", "swap": "a b\""}, "swap_id"), ({"sample": "Riposte 1", "percent": 0}, "chance"), ({"sample": "Riposte 1", "skill_buff": "damage"}, "no_effect")])
+def test_combat_refusals(row, code):
+    built = make("combat", rows=[row], samples=SAMPLES)
+    assert not built["ok"] and code in levels(built, "error") and not built["files"]
+    assert not make("combat", rows=[row])["ok"]             # nothing registered to start from
+
+
+def test_quests_open_one_after_another():
+    rows = [{"sample": "plot_old", "name": "첫째", "name_en": "First", "text": "설명", "gold": 500}, {"sample": "plot_old", "name": "둘째", "difficulty": 3}]
+    built = make("quests", values={"after": "plot_old"}, rows=rows, samples=SAMPLES)
+    assert built["ok"], built["findings"]
+    made = json.loads(files(built)["campaign/quest/om.quest.plot_quests.json"])["plot_quests"]
+    assert [(q["id"], q["plot_quest_dependency"], q["has_achievement"]) for q in made] == [("om_quest1", "plot_old", False), ("om_quest2", "om_quest1", False)]
+    assert made[0]["quest"]["completion_reward"] == {"resolve_xp": 2, "items_definition": {"items": {"0": {"type": "gold", "amount": 500}}}}
+    assert made[1]["quest"]["difficulty"] == 3 and made[1]["quest"]["map_name"] == "m"
+    names = files(built)["localization/om.string_table.xml"]
+    assert 'town_quest_name_om_quest1' in names and "첫째" in names and "First" in names and "옛것" not in names and "plot_old" not in names
+    assert "quest_progression" in levels(built, "warning")
+    assert "id_taken" in levels(make("quests", rows=rows, samples={"quest": {**SAMPLES["quest"], "om_quest1": SAMPLES["quest"]["plot_old"]}}), "error")
+
+
+# ---------------------------------------------------------------- outside AI
+
+WORDS = lambda key, **values: TEXTS["ko"].get("alpha.creation." + key, key)
+
+
+def answer(request, *items, **more):
+    return json.dumps({"request_id": request["id"], "items": list(items), **more}, ensure_ascii=False)
+
+
+def test_ai_request_holds_only_plan_words():
+    p = plan([piece("a", note="메모", output={"kind": "folder", "path": "C:/Users/somebody/mod"}), piece("b", name="비밀")], title="섬")
+    request = ai.new_request(p, "fill", ["a"], "짧게", "Hamlet = 영지", WORDS)
+    assert "메모" in request["text"] and request["id"] in request["text"] and "Hamlet = 영지" in request["text"]
+    assert "somebody" not in request["text"] and "비밀" not in request["text"] and not request["open"]
+    system = ai.new_request(p, "system", [], "", "", WORDS, "combat", SAMPLES)
+    assert "Riposte 1" in system["text"] and "ai." not in system["text"]
+
+
+def test_ai_answers_are_checked_and_only_accepted_ones_used():
+    p = plan([piece("a"), piece("b", name="섬")])
+    request = ai.new_request(p, "ideas", ["a"], "", "Hamlet = 영지", WORDS)
+    items = [{"kind": "piece", "ref": "n", "type": "trinket", "name": "등불", "data_id": "lamp", "note": "Hamlet의 등불"},
+             {"kind": "piece", "type": "scene", "name": "섬", "data_id": "", "note": "{colour_start|notable}끝"},
+             {"kind": "link", "from": "a", "relation": "needs", "to": "n", "condition": ""},
+             {"kind": "link", "from": "a", "relation": "needs", "to": "gone", "condition": ""},
+             {"kind": "remark", "target": "a", "text": "x"}, {"kind": "piece", "type": "rocket", "name": "x"}, 5]
+    raw = "답입니다 {참고}\n```json\n" + answer(request, *items) + "\n```\n끝"
+    got = ai.read_reply(request, raw)["request"]
+    assert [c["kind"] for c in got["replies"][0]["items"]] == ["piece", "piece", "link", "link"] and len(got["replies"][0]["dropped"]) == 3
+    assert ai.read_reply(got, raw)["refused"] == "reply_again"
+    found = [[f["code"] for f in x] for x in ai.review(got, p, None, {"trinket": ("LAMP",)})["items"]]
+    assert [sorted(x) for x in found] == [["ai_guess", "id_exists", "term"], ["ai_guess", "colour_marks", "same_name"], ["link_needs_piece"], ["target_gone"]]
+    assert ai.apply(got, p)["count"] == 0
+    first = ai.apply(ai.decide(got, 0, "accepted"), p)
+    assert [x["name"] for x in first["plan"]["pieces"]] == ["a", "섬", "등불"] and first["plan"]["pieces"][2]["support"] == "unknown" and len(p["pieces"]) == 2
+    later = ai.apply(ai.decide(first["request"], 2, "accepted"), first["plan"])         # accepted another day, still finds its piece
+    assert later["plan"]["links"] == [{"from": "a", "to": first["plan"]["pieces"][2]["key"], "kind": "needs", "condition": ""}]
+    assert ai.apply(later["request"], later["plan"])["count"] == 0                      # never twice
+    assert ai.decide(later["request"], 0, "rejected")["replies"][0]["items"][0]["decision"] == "accepted"
+
+
+def test_ai_answer_for_changed_or_missing_targets():
+    p = plan([piece("a", note="원래"), piece("b")])
+    request = ai.new_request(p, "lines", ["a", "b"], "", "", WORDS)
+    got = ai.read_reply(request, answer(request, {"kind": "line", "target": "a", "speaker": "등대지기", "language": "koreana", "situation": "만남", "text": "누구냐"},
+                                        {"kind": "line", "target": "z", "text": "x"}))["request"]
+    assert ai.review(got, p, None)["missing"] == ["b"] and got["replies"][0]["dropped"] == ["2: target"]
+    p["pieces"][0]["note"] = "바뀜"
+    assert "target_changed" in [f["code"] for f in ai.review(got, p, None)["items"][0]]
+    done = ai.apply(ai.decide(got, 0, "accepted"), p)["plan"]["pieces"][0]
+    assert done["note"].startswith("바뀜\n") and "누구냐" in done["note"]
+
+
+@pytest.mark.parametrize("raw, code", [("", "reply_no_json"), ("{" * 6000, "reply_no_json"), ('{"items": 3}', "reply_no_json"), ("x" * 400_001, "reply_too_long"),
+    ('{"request_id": "other", "items": []}', "reply_other_request"), ('{"items":' + "[" * 100_000, "reply_no_json")])
+def test_bad_ai_answers(raw, code):
+    request = ai.new_request(plan([piece("a")]), "ideas", [], "", "", WORDS)
+    assert ai.read_reply(request, raw)["refused"] == code
+
+
+def test_ai_system_form_goes_through_the_recipe_checks():
+    service, p = CreationService(), plan()
+    request = service.new_request(p, "system", [], "", "", WORDS, "combat", SAMPLES)
+    ask = lambda rows, values=None: service.read_reply(request, answer(request, {"kind": "system", "recipe": "combat", "values": values or {}, "rows": rows}))["request"]
+    good = ask([{"sample": "Riposte 1", "percent": 50}])
+    assert service.review_reply(good, p, None, SAMPLES)["items"] == [[]]
+    bad = ask([{"sample": "nothing", "percent": [1], "swap": {"a": 1}, "skill_buff": None}])
+    assert "error" in {f["level"] for f in service.review_reply(bad, p, None, SAMPLES)["items"][0]}
+    assert not ask([{"sample": "Riposte 1", "code": "x"}])["replies"][0]["items"]        # a field the form does not have
+    done = service.apply_accepted(service.decide(good, 0, "accepted"), p, ())
+    assert done["systems"][0]["rows"] == [{"sample": "Riposte 1", "percent": 50}] and done["plan"] == p
+
+
+def test_only_opened_requests_are_shown_outside(tmp_path):
+    service = CreationService(app_root=tmp_path)
+    saved = [service.save_request(service.new_request(plan(), "ideas", [], t, "", WORDS))["plan"] for t in ("하나", "둘")]
+    assert service.save_request({**saved[1], "open": True})["refused"] is None
+    from dd_viewer.modules import AppContext, app_context, set_app_context
+    old = app_context()
+    set_app_context(AppContext(tmp_path))
+    try:
+        shown = create(index(tmp_path)[0]).read(Query("creation.requests", "english"), allowed_sources=()).data["requests"]
+    finally:
+        set_app_context(old)
+    assert [r["id"] for r in shown] == [saved[1]["id"]] and "둘" in shown[0]["text"]
+
+
+# ---------------------------------------------------------------- own tools
+
+def tool():
+    form = recipes.start("progression")
+    made = {**tools.new_tool("병 만들기"), "steps": [tools.step("progression", form["values"], form["rows"]), tools.step("combat", {}, [{"sample": "Riposte 1"}])]}
+    made["inputs"] = [{"step": 0, "row": -1, "key": "infect_chance", "label": "확률"}, {"step": 1, "row": 0, "key": "sample", "label": ""}]
+    return tools.normal(made)
+
+
+def test_tool_runs_its_steps_as_one_mod():
+    made = tool()
+    built = tools.run(made, "fog", "안개", ["35", "Beast"], None, SAMPLES)
+    assert built["ok"], built["findings"]
+    paths = [f["path"] for f in built["files"]]
+    text = "\n".join(f["content"] for f in built["files"])
+    assert paths.count("project.xml") == 1 and len(paths) == len(set(paths)) and "35%" in text and "fog_2 combat 1" in text and "fog_stage1" in text
+    assert made == tool() | {"id": made["id"]}                                    # the definition stays as it was
+    wrong = tools.run(made, "fog", "안개", ["많이", "Beast"], None, SAMPLES)
+    assert not wrong["ok"] and wrong["files"] == []
+
+
+def test_tool_needs_review_before_it_makes_a_mod(tmp_path):
+    saves = FileWorkspaceSaveStorage(tmp_path / "app")
+    service, made = CreationService(saves=saves, app_root=tmp_path / "app"), tool()
+    arguments = ("fog", "안개", ["35", "Beast"], None, SAMPLES)
+    assert service.save_tool_mod(made, *arguments)["refused"] == "tool_not_reviewed" and not saves.list()
+    made["reviewed"] = service.tool_digest(made)
+    assert service.save_tool_mod(made, *arguments)["refused"] is None and len(saves.list()) == 1
+    raw = service.export_tool(made)
+    assert "reviewed" not in raw and made["id"] not in raw
+    copy = service.import_tool(raw)["tool"]
+    assert copy["id"] != made["id"] and copy["steps"] == made["steps"] and copy["reviewed"] == "" and not service.tool_list()["tools"]
+    made["steps"][0]["rows"][0]["name"] = "다름"
+    assert service.save_tool_mod(made, *arguments)["refused"] == "tool_not_reviewed"
+    made["steps"][0]["form"] = "old"
+    assert "tool_old_form" in [f["code"] for f in tools.check(made)]
+
+
+@pytest.mark.parametrize("raw", ["", "[]", "{", '{"dd_viewer_creation_tool": 1}', "[" * 100_000, "x" * 500_001,
+    '{"dd_viewer_creation_tool":1,"name":"a","purpose":"","steps":[],"inputs":[{"step":0,"row":0,"key":"a","label":""}]}',
+    '{"dd_viewer_creation_tool":1,"name":"a","purpose":"","steps":[{"recipe":"combat","form":"","values":{"a":[1]},"rows":[]}],"inputs":[]}'])
+def test_bad_tool_files(raw):
+    assert tools.import_text(raw) == {"tool": None, "refused": "tool_file"}
 
 
 # ---------------------------------------------------------------- words
@@ -281,12 +462,22 @@ def test_every_word_has_text():
     assert TEXTS["ko"].keys() == TEXTS["en"].keys()
     has = lambda *keys: [k for k in keys if "alpha.creation." + k not in TEXTS["ko"]]
     source = {n: (SRC / n).read_text(encoding="utf-8") for n in ("backend/services/creation/plans.py", "backend/services/creation/recipes.py",
-        "frontend/app/creation_panel.py", "frontend/app/creation_plan_view.py", "frontend/app/creation_system_view.py")}
+        "backend/services/creation/ai.py", "backend/services/creation/tools.py", "backend/services/creation/service.py", "frontend/app/creation_panel.py",
+        "frontend/app/creation_plan_view.py", "frontend/app/creation_system_view.py", "frontend/app/creation_ai_view.py", "frontend/app/creation_tools_view.py")}
     found = re.findall(r'add\([^,]*?"(?:error|warning|info)"(?: if [^,]*)?, "(\w+)"', source["backend/services/creation/plans.py"])
     assert len(found) > 15 and not has(*(f"f.{c}" for c in {*found, "support_engine", "support_external", "support_unknown", "ends", "no_end", "needs_missing"} - {"support_"}))
     built = re.findall(r'found\.add\("\w+", "(\w+)"', source["backend/services/creation/recipes.py"])
     assert len(built) > 25 and not has(*(f"b.{c}" for c in built))
-    for prefix, values in (("k.", model.PLAN_KINDS), ("t.", model.TYPE_BY_ID), ("d.", model.DOMAINS), ("i.", model.INTENTS), ("p.", model.PROGRESS),
+    said = lambda name: re.findall(r'add\("\w+", "(\w+)"', source[f"backend/services/creation/{name}.py"])
+    assert len(said("ai")) > 8 and not has(*(f"ai.f.{c}" for c in said("ai"))) and len(said("tools")) > 5 and not has(*(f"b.{c}" for c in said("tools")))
+    refused = {c for text in source.values() for c in re.findall(r'"refused": "(\w+)"', text)}
+    builder = json.loads((SRC / "modules/mod_builder.json").read_text(encoding="utf-8"))["ko"]       # its reasons are shown as they are
+    assert len(refused) > 6 and not [k for k in has(*(f"refused_{c}" for c in refused)) if "alpha.modbuild." + k not in builder]
+    asked = re.findall(r"words\([\"']([\w.]+)[\"']\)", source["backend/services/creation/ai.py"])
+    assert len(asked) > 5 and not has(*asked)
+    kinds = {f.kind for r in model.RECIPES for f in (*r.fields, *r.columns)}
+    for prefix, values in (("ai.kind.", model.AI_KINDS), ("ai.head.", model.AI_KINDS), ("ai.item.", ai.FIELDS), ("ai.state.", (*model.DECISIONS, "applied")),
+                           ("ai.do.", ("accepted", "rejected", "held")), ("ai.type.", kinds), ("tab_", model.VIEWS), ("k.", model.PLAN_KINDS), ("t.", model.TYPE_BY_ID), ("d.", model.DOMAINS), ("i.", model.INTENTS), ("p.", model.PROGRESS),
                            ("s.", model.SUPPORT), ("l.", model.LINK_KINDS), ("stat.", model.STATS), ("rule.", model.CONDITIONS), ("act.", model.ACTIONS),
                            ("carrier.", model.CARRIERS), ("tone.", model.TONES), ("recipe.", model.RECIPE_BY_ID), ("about.", model.RECIPE_BY_ID),
                            ("rows.", model.RECIPE_BY_ID), ("r.", ("none", "done", "stale")), ("sort.", ("disease", "quirk")), ("ending.", ("stay", "loop", "death")),
@@ -294,9 +485,10 @@ def test_every_word_has_text():
         assert not has(*(prefix + v for v in values))
     used = {k for n, text in source.items() if "frontend" in n for k in re.findall(r'(?:words|label|button|bind|field|select|_box)\((?:[\w.]+, )?"([\w.]+)"', text)}
     assert not [k for k in has(*used) if not k.endswith((".", "_"))]
-    assert {name for name, spec in COMMANDS.items() if spec["access"] == "approved_write"} == {"mod.creation.save_plan", "mod.creation.save_mod", "mod.creation.save_combined"}
+    assert {name for name, spec in COMMANDS.items() if spec["access"] == "approved_write"} == {"mod.creation.save_plan", "mod.creation.save_mod", "mod.creation.save_combined",
+        "mod.creation.save_request", "mod.creation.save_tool", "mod.creation.save_tool_mod", "mod.creation.write_tool"}
 
 
 def test_outside_programs_can_read_but_not_save():
     from dd_viewer.api.methods import module_methods
-    assert {m.name for m in module_methods() if "creation" in m.name} == {"creation.ids", "creation.plans"}
+    assert {m.name for m in module_methods() if "creation" in m.name} == {"creation.ids", "creation.plans", "creation.samples", "creation.requests"}

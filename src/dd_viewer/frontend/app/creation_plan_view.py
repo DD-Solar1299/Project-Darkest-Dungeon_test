@@ -40,8 +40,9 @@ def table(name, columns, height, picked):
 class PlanView(QWidget):
     def __init__(self, panel):
         super().__init__()
-        from dd_viewer.frontend.app.creation_panel import Form
+        from dd_viewer.frontend.app.creation_panel import Form, local_time
         self.panel, self.service, self.words = panel, panel.service, panel.words
+        self.local_time = local_time
         self.form = Form(panel.words)
         self.plan = self.service.new_plan()
         self.dirty = self.filling = False
@@ -173,7 +174,7 @@ class PlanView(QWidget):
         self.plans.clear()
         for plan in found["plans"]:
             self.plans.addItem(f"{plan['title'].strip() or self.words('untitled')} · {self.words('k.' + plan['kind'])} · "
-                               f"{plan['saved_at'][:16].replace('T', ' ')}", plan["id"])
+                               f"{self.local_time(plan['saved_at'])}", plan["id"])
         self._choose(self.plans, self.plan["id"])
         if found["unreadable"] and self.message is None:
             self.message = ("plans_unreadable", {"count": len(found["unreadable"])})
@@ -345,6 +346,7 @@ class PlanView(QWidget):
         self.dirty, self.message = True, None
         self.render_status()
         self.stale()
+        self.panel.ai_view.plan_changed()
 
     def plan_edited(self, *_):
         if self.filling:
@@ -391,10 +393,16 @@ class PlanView(QWidget):
         self.render(piece=len(self.plan["pieces"]) - 1)
         self.name.setFocus()
 
-    def add_pieces(self, pieces, needs=()):
-        """Pieces from the system tab. A stage chain is linked in order through ``needs``."""
+    def add_pieces(self, pieces):
+        """Pieces from another tab, with the saved mod that holds them."""
+        self.outputs = self.panel.mods()
         self.plan["pieces"] += pieces
-        self.plan["links"] += [{"from": a, "to": b, "kind": "needs", "condition": ""} for a, b in needs]
+        self.changed()
+        self.render(piece=len(self.plan["pieces"]) - 1)
+
+    def take(self, plan):
+        """The same plan with accepted AI candidates in it. It stays unsaved until the person saves."""
+        self.plan = plan
         self.changed()
         self.render(piece=len(self.plan["pieces"]) - 1)
 
@@ -447,6 +455,7 @@ class PlanView(QWidget):
         self.plan, self.dirty, self.message = plan, False, None
         self.checked = self.preview = self.saved_id = None
         self.refresh()
+        self.panel.ai_view.plan_changed(opened=True)
 
     def new(self):
         if self.leave():

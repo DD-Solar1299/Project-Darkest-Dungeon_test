@@ -1,4 +1,4 @@
-"""Saved creation plans: app data ``creation/plans/<plan id>/<revision>.json`` only.
+"""Saved creation plans, AI requests and own tools: app data ``creation/<kind>/<id>/<revision>.json`` only.
 
 Each save adds a revision; an earlier one is never changed or removed, so an older state can be
 opened again. A file that cannot be read is reported and left as it is.
@@ -19,10 +19,12 @@ class PlanChanged(ValueError):
 
 
 class CreationPlanStorage:
-    """``app_root`` None keeps the plans in memory for this session."""
+    """``app_root`` None keeps the records in memory for this session. ``check`` returns a record with
+    every field checked, or raises PlanError."""
 
-    def __init__(self, app_root=None):
-        self.root = None if app_root is None else _check_root(app_root) / "creation" / "plans"
+    def __init__(self, app_root=None, folder="plans", check=normal):
+        self.check = check
+        self.root = None if app_root is None else _check_root(app_root) / "creation" / folder
         self.memory = {}
 
     @property
@@ -49,12 +51,12 @@ class CreationPlanStorage:
         if revision not in found:
             return None
         if self.root is None:
-            return normal(json.loads(self.memory[plan_id][revision]))
+            return self.check(json.loads(self.memory[plan_id][revision]))
         path = self.root / plan_id / f"{revision:06d}.json"
         try:
             if path.is_symlink() or path.stat().st_size > MAX_BYTES:
                 return None
-            plan = normal(json.loads(path.read_text(encoding="utf-8")))
+            plan = self.check(json.loads(path.read_text(encoding="utf-8")))
             return plan if plan["id"] == plan_id and plan["revision"] == revision else None
         except (OSError, ValueError, RecursionError):
             return None
@@ -69,7 +71,7 @@ class CreationPlanStorage:
 
     def save(self, plan):
         """Adds the next revision and returns the saved plan. The plan must build on the latest one."""
-        plan = normal(plan)
+        plan = self.check(plan)
         found = self._revisions(plan["id"])
         latest = found[-1] if found else 0
         if plan["revision"] != latest:
