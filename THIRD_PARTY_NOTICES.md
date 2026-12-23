@@ -4,7 +4,7 @@
 
 _This is an unofficial, fan-made tool. It is not a Red Hook Studios product and is not endorsed by Red Hook Studios. Darkest Dungeon and its assets belong to Red Hook Studios._
 
-저장소의 `LICENSE`(Unlicense)는 이 프로젝트가 직접 쓴 코드에만 적용됩니다. 아래 구성 요소는 각자의 라이선스를 따릅니다. 라이선스 원문은 `licenses` 폴더에 있습니다.
+저장소의 `LICENSE`(MIT)는 이 프로젝트가 직접 쓴 코드에만 적용됩니다. 아래 구성 요소는 각자의 라이선스를 따릅니다. 라이선스 원문은 `licenses` 폴더에 있습니다.
 
 ## 실행 파일에 들어가는 것
 

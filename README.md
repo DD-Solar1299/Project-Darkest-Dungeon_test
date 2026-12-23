@@ -20,4 +20,4 @@ v1: common foundation, AppShell, Home, data sources, search, favorites, settings
 Target layout: docs/architecture/ENV-06-LAYOUT.md. Existing root backend scaffold and STATUS.md / docs/BACKEND_PHASE1.md are historical implementation evidence, not current requirements. Build shared foundations before individual viewers. Plan/Tasks require approved requirement IDs and acceptance criteria.
 
 ## License
-This is an unofficial, fan-made tool, not a Red Hook Studios product. Own code: [LICENSE](LICENSE) (Unlicense). Third-party components keep their own licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+This is an unofficial, fan-made tool, not a Red Hook Studios product. Own code: [LICENSE](LICENSE) (MIT). This license covers the program, not the mods you make with it: we claim no rights in those. Third-party components keep their own licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
