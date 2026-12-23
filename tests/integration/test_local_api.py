@@ -58,7 +58,8 @@ def test_method_table_tiers_and_hides_internal_names():
     tier2 = {"ui.open", "file.read", "loc.files", "loc.diagnose", "mod.hero_template.plan", "mod.hero_template.check",
              "mod.builder.saved_copies", "mod.builder.inspect_all", "mod.builder.plan", "mod.dlc.inspect", "mod.dlc.plan",
              "mod.overwrite.plan", "mod.overwrite.status",
-             "mod.creation.check", "mod.creation.build", "mod.creation.combine"}
+             "mod.creation.check", "mod.creation.build", "mod.creation.combine",
+             "mod.creation.tool_list", "mod.creation.run_tool"}
     assert not any((name.rsplit(".", 1)[-1] + "_").startswith(("write_", "save_", "apply_")) for name in METHODS)
     core = {n: m for n, m in METHODS.items() if m.summary is None}  # screen-module reads are tested separately
     assert {n for n, m in core.items() if m.tier == 1} == tier1
@@ -511,8 +512,59 @@ def test_creation_reads_use_saved_plans_and_never_save(tmp_path):
             form = recipes.start(recipe.recipe_id)
             built = call(api, extended, "mod.creation.build", {"recipe": recipe.recipe_id, "mod_id": "my_mod", "title": "T", **form})["result"]
             assert built["status"] == "OK" and "files" in built["data"] and recipe.recipe_id in text, built
-        for name in ("save_plan", "save_mod", "save_combined"):
+        for name in ("save_plan", "save_mod", "save_combined", "save_request", "save_tool", "save_tool_mod", "write_tool"):
             assert call(api, extended, "mod.creation." + name)["error"]["code"] == -32601
+        assert {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+    finally:
+        session.close()
+        set_app_context(context)
+
+
+def test_creation_samples_and_own_tools(tmp_path):
+    from dd_viewer.backend.services.creation import tools
+    from dd_viewer.backend.services.creation.service import CreationService
+    from dd_viewer.modules import AppContext, app_context, set_app_context
+    context, home, mod = app_context(), tmp_path / "app", tmp_path / "a"
+    home.mkdir()
+    fixture(mod)
+    (mod / "effects/c.effects.darkest").write_bytes(b'effect: .name "Riposte 1" .target "performer" .chance 100% .riposte 1 .duration 2\n'
+                                                    b'effect: .name "Guard" .target "target" .chance 100% .guard 1 .duration 2')
+    set_app_context(AppContext(app_root=home))
+    session = create_read_session(app_root=home)
+    try:
+        register(session, mod, SourceType.USER_CUSTOM)
+        api, basic, extended = ApiDispatcher(SessionExecutor(session)), Connection(), Connection(tiers=frozenset({1, 2}))
+        for conn in (basic, extended):
+            call(api, conn, "session.hello", {"client": "t"})
+
+        def data(name, params):
+            reply = call(api, extended, name, params)["result"]
+            assert reply["status"] == "OK", reply
+            return reply["data"]
+
+        assert call(api, basic, "creation.samples")["result"]["errors"][0]["code"] == "ACCESS_DENIED"
+        assert "Riposte 1" in data("creation.samples", {"filters": {"names_only": True}})["effect"]
+        samples = data("creation.samples", {"filters": {"ids": ["Riposte 1"]}})
+        assert list(samples["effect"]) == ["Riposte 1"]
+        form = {"mod_id": "my_mod", "title": "T"}
+        combat = {**form, "recipe": "combat", "values": {}, "rows": [{"sample": "Riposte 1", "percent": "80"}]}
+        assert not data("mod.creation.build", combat)["ok"]
+        built = data("mod.creation.build", {**combat, "samples": samples})
+        assert built["ok"] and any(".chance 80%" in f["content"] for f in built["files"]), built
+        for bad in ("x", {"effect": {"a": 1}}, {"quest": {"q": {"text": "["}}}, {"quest": {"q": {"text": "{}", "texts": [1]}}}):
+            assert call(api, extended, "mod.creation.build", {**combat, "samples": bad})["error"]["code"] == -32602, bad
+
+        tool = {**tools.new_tool("Mine"), "steps": [tools.step("combat", {}, combat["rows"])],
+                "inputs": [{"step": 0, "row": 0, "key": "percent", "label": "chance"}]}
+        tool = CreationService(app_root=home).save_tool(tool)["plan"]
+        before = {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        assert [t["id"] for t in data("mod.creation.tool_list", {})["tools"]] == [tool["id"]]
+        run = {**form, "tool_id": tool["id"], "samples": samples}
+        for answers, chance in (({}, "80%"), ({"answers": ["35"]}, "35%")):
+            made = data("mod.creation.run_tool", {**run, **answers})
+            assert made["ok"] and any(".chance " + chance in f["content"] for f in made["files"]), made
+        for change in ({"answers": ["1", "2"]}, {"answers": "35"}, {"tool_id": str(uuid4())}, {"tool": tool}):
+            assert call(api, extended, "mod.creation.run_tool", {**run, **change})["error"]["code"] == -32602, change
         assert {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
     finally:
         session.close()
