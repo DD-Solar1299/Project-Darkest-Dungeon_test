@@ -60,6 +60,21 @@ def _hash_lookup(names):
     return {string_hash(n): n for n in names}
 
 
+def decode_profile(reads):
+    """({file name: decoded document}, [SaveFileInfo]) of ``read_profile`` results."""
+    documents, files = {}, []
+    for item in reads:
+        if item.state != "read":
+            files.append(SaveFileInfo(item.name, item.state, reason=item.reason))
+            continue
+        try:
+            documents[item.name] = load(item.data)
+            files.append(SaveFileInfo(item.name, "read", item.modified))
+        except DsonError as error:
+            files.append(SaveFileInfo(item.name, "unreadable", item.modified, error.reason))
+    return documents, files
+
+
 class ResumeService:
     def __init__(self, notes_storage=None, *, hero_classes=BASE_HERO_CLASSES, dungeons=BASE_DUNGEONS):
         self._notes = notes_storage if notes_storage is not None else SessionResumeNotesStorage()
@@ -95,16 +110,7 @@ class ResumeService:
             reads = read_profile(folder, SAVE_FILES, max_bytes=MAX_SAVE_BYTES)
         except ValueError:
             return _error(ErrorCode.INVALID_INPUT, "resume.folder_invalid")
-        documents, files = {}, []
-        for item in reads:
-            if item.state != "read":
-                files.append(SaveFileInfo(item.name, item.state, reason=item.reason))
-                continue
-            try:
-                documents[item.name] = load(item.data)
-                files.append(SaveFileInfo(item.name, "read", item.modified))
-            except DsonError as error:
-                files.append(SaveFileInfo(item.name, "unreadable", item.modified, error.reason))
+        documents, files = decode_profile(reads)
         if not documents:
             return _error(ErrorCode.NOT_FOUND, "resume.no_save_files")
         summary = ResumeSummary(tuple(files), self._heroes(documents.get("persist.roster.json")),
@@ -159,20 +165,21 @@ class ResumeService:
         if document is None:
             return None, None
         base = _base(document)
-        weeks = _int(base.get("total_weeks"))
-        last = None
-        for chapter in _dict(base.get("chapters")).values():
-            for event in _dict(chapter).values():
-                event = _dict(event)
-                if event.get("rtti") == MISSION_EVENT_RTTI and event.get("start") is not True:
-                    last = event
-        if last is None:
-            return weeks, None
+        missions = self._missions(document)
+        return _int(base.get("total_weeks")), missions[-1] if missions else None
+
+    def _missions(self, document):
+        """Every finished expedition the log still holds, in the log's order."""
+        return [self._mission(event) for chapter in _dict(_base(document).get("chapters")).values()
+            for event in map(_dict, _dict(chapter).values())
+            if event.get("rtti") == MISSION_EVENT_RTTI and event.get("start") is not True]
+
+    def _mission(self, last):
         dungeon_hash = _int(last.get("dungeon_type"))
         heroes = tuple((h.get("name"), h.get("died") is True) for h in map(_dict, _dict(last.get("heroes")).values())
                        if _text(h.get("name")))
         success = last.get("success")
-        return weeks, ResumeMission(
+        return ResumeMission(
             self._dungeons.get(dungeon_hash) if dungeon_hash is not None else _text(last.get("dungeon_type")),
             dungeon_hash, _int(last.get("difficulty")), _int(last.get("length")),
             success if isinstance(success, bool) else None, heroes)

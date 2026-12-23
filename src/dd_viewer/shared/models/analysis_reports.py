@@ -16,9 +16,12 @@ class ReportKind(str, Enum):
     COMPARE = "compare"
     RELATIONS = "relations"
     CHECKS = "checks"
+    PLAY = "play"
+    CHALLENGE = "challenge"
 
 
-PLANNED = ("guide", "detail", "play", "challenge")      # approved report uses that are not made yet
+SAVE_KINDS = (ReportKind.PLAY, ReportKind.CHALLENGE)    # read save folders, not the loaded game data
+PLANNED = ("guide", "detail")                           # made on another screen
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,8 +36,20 @@ class Size:
 
 
 @dataclass(frozen=True, slots=True)
+class Name:
+    """A column title that is a name from the data, not a text key."""
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
+class Change:
+    value: int
+    difference: int                 # from the first save
+
+
+@dataclass(frozen=True, slots=True)
 class ReportRow:
-    cells: tuple                    # Word, Size, int or str, one per column
+    cells: tuple                    # Word, Size, Change, int or str, one per column
     address: str | None = None      # another screen that shows this row
 
 
@@ -64,7 +79,7 @@ class Report:
     kind: ReportKind
     sections: tuple
     sources: tuple                  # labels of what was read
-    index_revision: int
+    index_revision: int | None      # None: not made from the loaded data
     made_at: str                    # UTC, ISO 8601
     incomplete_sources: tuple = ()
     base_missing: bool = False

@@ -227,6 +227,8 @@ def test_media(tmp_path):
     detail, s = opened(catalog, allowed, "media", "video/intro.ogv")
     assert detail.files == ("video/intro.ogv", "video/intro.sub", "campaign/town/statue_media_info.json")
     assert ("category", "c") in s["ancestor_statue"].rows
+    assert s["play"].links[0].address.startswith("dd1://tools.resource_manager?path=video")
+    assert "play" not in opened(catalog, allowed, "media", "audio/town.bank")[1]       # FMOD banks are not decoded
     assert detail.description == "Once, long ago."
 
 

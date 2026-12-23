@@ -4,7 +4,7 @@ Resource browser: every file of the selected sources in one table with filters (
 top folder, files with a problem, path text). The selected file shows its origin, a PNG preview,
 the files it names or is named by, and buttons to the screens that use it. Buttons carry
 internal dd1:// addresses opened through AppShell.open_address. Requests go through the
-TaskBridge (MODULE_READ, scopes resource.list / resource.detail); no direct storage or filesystem access.
+TaskBridge (MODULE_READ, scopes resource.list / resource.detail / resource.media); no direct storage or filesystem access.
 
 The second tab, saved copies, holds the last edits before Export Mod (saved_resources_view).
 """
@@ -14,12 +14,13 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTab
     QAbstractItemView,QSplitter,QScrollArea,QFrame,QLabel,QGroupBox,QGridLayout)
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.app.saved_resources_view import SavedResourcesView,size_text
+from dd_viewer.frontend.components.media_player import MediaPlayer
 from dd_viewer.frontend.components.primitives import ActionButton,ChoiceField,SegmentChoice,SelectField,TextField,label as plain_label
 from dd_viewer.shared.contracts.query import Query,PageRequest
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
-from dd_viewer.shared.models.resource_browser import (ROUTE,GROUPS,LIST_SCOPE,DETAIL_SCOPE,MAX_TEXT,
-    ResourceDetail,ResourcePage)
+from dd_viewer.shared.models.resource_browser import (ROUTE,GROUPS,LIST_SCOPE,DETAIL_SCOPE,MAX_TEXT,MEDIA_SCOPE,
+    ResourceDetail,ResourceMedia,ResourcePage)
 
 PAGE=200
 MAX_BUTTON_TEXT=44
@@ -40,6 +41,7 @@ class ResourcePanel(QWidget):
         self.shell,self.bridge=shell,bridge
         self.page=None
         self.detail=None
+        self.player=self.play_button=None
         self.task_id=None
         self.queued=None
         self.offset=0
@@ -218,6 +220,8 @@ class ResourcePanel(QWidget):
         # retranslate() calls this again for the same screen; only a real entry reloads saved copies.
         entered=visible and self.isHidden()
         self.setVisible(visible)
+        if not visible and self.player is not None:
+            self.player.stop()
         if visible:
             self.show_tab(entered)
 
@@ -292,10 +296,13 @@ class ResourcePanel(QWidget):
             page_request=PageRequest(PAGE)),source_types=self.source_types()))
 
     def request_detail(self,path,source=None):
+        return self._request_file(DETAIL_SCOPE,path,source)
+
+    def _request_file(self,scope,path,source):
         filters={"path":path}
         if source:
             filters["source"]=str(source)
-        return self._submit(ReadCommand(ReadOperation.MODULE_READ,query=Query(DETAIL_SCOPE,self.shell.language,
+        return self._submit(ReadCommand(ReadOperation.MODULE_READ,query=Query(scope,self.shell.language,
             filters=filters),source_types=self.source_types()))
 
     def _submit(self,command):
@@ -323,6 +330,9 @@ class ResourcePanel(QWidget):
                 self.show_page(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,ResourceDetail):
                 self.render_detail(result.data)
+                self.show_summary()
+            elif result.status is ResultStatus.OK and isinstance(result.data,ResourceMedia):
+                self.play(result.data)
                 self.show_summary()
             elif result.status is ResultStatus.CANCELLED:
                 self.status.setText(self.ui("state.taskstate.cancelled"))
@@ -422,6 +432,9 @@ class ResourcePanel(QWidget):
 
     def render_detail(self,detail):
         self.detail=detail
+        if self.player is not None:
+            self.player.stop()
+        self.player=self.play_button=None
         while self.detail_layout.count():
             widget=self.detail_layout.takeAt(0).widget()
             if widget is not None:
@@ -443,6 +456,12 @@ class ResourcePanel(QWidget):
             else:
                 limit=detail.image is not None and detail.image.status=="LIMIT"
                 self.detail_layout.addWidget(self._text(self.ui("alpha.resource.preview_limit" if limit else "alpha.resource.preview_unavailable")))
+        elif detail.support=="PLAY":
+            self.play_button=ActionButton(self.ui("alpha.resource.media.load"),role="primary")
+            self.play_button.setObjectName("resourcePlay")
+            self.play_button.setAccessibleName(self.play_button.text())
+            self.play_button.clicked.connect(lambda *_:self._request_file(MEDIA_SCOPE,detail.row.path,detail.row.source_id))
+            self.detail_layout.addWidget(self.play_button)
         if detail.links:
             box=QGroupBox(self.ui("alpha.resource.section.screens"))
             QVBoxLayout(box).addWidget(self._links(detail.links))
@@ -475,6 +494,29 @@ class ResourcePanel(QWidget):
         self.detail_layout.addWidget(self._text(self.ui("alpha.resource.read_only")))
         self.detail_layout.addStretch(1)
         self.mark_detail()
+
+    def play(self,media):
+        """Put the player where the button was; an answer for a file that is no longer open is dropped."""
+        row=self.detail.row if self.detail is not None else None
+        if self.play_button is None or row is None or (row.source_id,row.path)!=(media.source_id,media.path):
+            return
+        texts={k:self.ui("alpha.resource.media."+k) for k in ("play","pause","position","volume")}
+        try:
+            player=MediaPlayer(media.path.rsplit("/",1)[-1],media.data,media.video,texts)
+        except (ImportError,RuntimeError):
+            self._cannot_play()
+            return
+        self.player=player
+        player.failed.connect(self._cannot_play)
+        self.detail_layout.replaceWidget(self.play_button,player)
+        self.play_button.hide()
+        self.play_button.deleteLater()
+        self.play_button=None
+        if not self.isHidden():
+            player.play_pause()
+
+    def _cannot_play(self):
+        self.status.setText(self.ui("alpha.resource.media_failed"))
 
 
 def create(shell,bridge):

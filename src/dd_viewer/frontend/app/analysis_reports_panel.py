@@ -1,19 +1,22 @@
 """Reports screen (Analysis & Research > analysis.reports).
 
 One tab per part of the report: a table with, where it helps, one bar per row. The report can be
-copied as text; document files are made by Document Export.
+copied as text; document files are made by Document Export. Play and challenge reports read the save
+folders the user picks, on a worker thread, and nothing else of the save is kept.
 """
 from datetime import datetime
-from PySide6.QtCore import QRectF,Qt,QTimer
+from PySide6.QtCore import QRectF,Qt,QThreadPool,QTimer,Signal
 from PySide6.QtGui import QColor,QPainter,QPainterPath
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QGridLayout,QComboBox,QTabWidget,QTreeWidget,QTreeWidgetItem,QHeaderView,
     QStyledItemDelegate,QStyleOptionViewItem,QStyle,QApplication)
+from dd_viewer.frontend.app.save_report_options import SaveReportOptions
 from dd_viewer.frontend.components.primitives import ActionButton,label as plain_label
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.document_export import DocEntry,DocSection,Document,ROUTE as DOCUMENT_ROUTE
-from dd_viewer.shared.models.analysis_reports import PLANNED,ROUTE,SCOPE_BUILD,SCOPE_SOURCES,Report,ReportKind,ReportSources,Size,Word
+from dd_viewer.shared.models.analysis_reports import (PLANNED,ROUTE,SAVE_KINDS,SCOPE_BUILD,SCOPE_SOURCES,Change,Name,Report,ReportKind,
+    ReportSources,Size,Word)
 
 PREFIX="alpha.analysis_reports."
 SHARED={"type":"alpha.analysis.type.","status":"alpha.analysis.status.","kind_of":"alpha.analysis.kind.","kind":"alpha.analysis_performance.kind."}
@@ -54,8 +57,10 @@ class _Row(QTreeWidgetItem):
 
 class AnalysisReportsPanel(QWidget):
     routes=(ROUTE,)
+    _done=Signal(object,object)     # (Report, error) from the worker thread
 
-    def __init__(self,shell,bridge):
+    def __init__(self,shell,bridge,saves=None):
+        """``saves``: makes the reports that read save folders; without it only the data reports are offered."""
         super().__init__()
         self.setObjectName("analysisReportsPanel")
         self.shell,self.bridge=shell,bridge
@@ -75,10 +80,21 @@ class AnalysisReportsPanel(QWidget):
             grid.addWidget(box,1,i)
         self.kind_box,self.base_box,self.other_box=(self.labels[n][1] for n in ("report","base","other"))
         for kind in ReportKind:
+            if kind in SAVE_KINDS and saves is None:
+                continue
             self.kind_box.addItem("",kind)
         self.kind_box.currentIndexChanged.connect(lambda _:self._show_parts())
         grid.setColumnStretch(3,1)
         root.addLayout(grid)
+        self.save_service,self.options,self.reading=saves,None,False
+        if saves is not None:
+            resume=getattr(shell,"resume_service",None)
+            self.options=SaveReportOptions(self.text,saves,resume.notes().data.save_folder if resume is not None else None)
+            self.options.said.connect(self._say)
+            root.addWidget(self.options)
+            self.pool=QThreadPool(self)
+            self.pool.setMaxThreadCount(1)
+            self._done.connect(self._saves_read)
         row=QHBoxLayout()
         self.make_button=self._button("Make",self.make,row,"primary")
         self.copy_button=self._button("Copy",self.copy,row)
@@ -135,9 +151,16 @@ class AnalysisReportsPanel(QWidget):
     def cell(self,value):
         if isinstance(value,Word):
             return self.word(value.key)
+        if isinstance(value,Change):
+            return f"{value.value:,} ({value.difference:+,})" if value.difference else f"{value.value:,} (=)"
         return self._bytes(value.value) if isinstance(value,Size) else f"{value:,}" if isinstance(value,int) else value
 
+    def column(self,name):
+        return name.text if isinstance(name,Name) else self.text("column."+name)
+
     def translate(self):
+        if self.options is not None:
+            self.options.translate()
         self.intro.setText(self.text("intro"))
         for name,(label,box) in self.labels.items():
             label.setText(self.text("field."+name))
@@ -156,7 +179,7 @@ class AnalysisReportsPanel(QWidget):
     def _say(self,key):
         self.message=key
         lines=[self.text(key)] if key else []
-        if self.sources is not None and not self.sources.sources:
+        if self.sources is not None and not self.sources.sources and ReportKind(self.kind_box.currentData()) not in SAVE_KINDS:
             lines.append(self.text("no_sources"))
         self.status.setText("\n".join(lines))
         self.status.setVisible(bool(lines))
@@ -217,6 +240,9 @@ class AnalysisReportsPanel(QWidget):
 
     def make(self):
         kind=ReportKind(self.kind_box.currentData())
+        if kind in SAVE_KINDS:
+            self._read_saves(kind)
+            return
         filters={"kind":kind.value}
         if kind is ReportKind.COMPARE:
             base,other=self.base_box.currentData(),self.other_box.currentData()
@@ -226,8 +252,47 @@ class AnalysisReportsPanel(QWidget):
             filters.update(base=base,other=other)
         self._submit(Query(SCOPE_BUILD,self._language(),filters=filters))
 
+    def _read_saves(self,kind):
+        folders,rules=self.options.folders(),()
+        if self.reading:
+            return
+        if not folders:
+            self._say("error.no_saves")
+            return
+        if kind is ReportKind.CHALLENGE:
+            try:
+                rules=self.options.chosen_rules()
+            except ValueError:
+                rules=()
+            if not rules:
+                self._say("error.no_rules")
+                return
+        self.reading=True
+        self._say("reading_saves")
+
+        def run():
+            try:
+                report,error=self.save_service.make(kind,folders,rules),None
+            except Exception as exc:            # shown to the user; a worker must never end silently
+                report,error=None,exc
+            self._done.emit(report,error)
+        self.pool.start(run)
+
+    def _saves_read(self,report,error):
+        self.reading=False
+        if error is not None:
+            self._say("error.save_folder")
+            return
+        self.report=report
+        self._render()
+        self._say(None)
+
     # -- view ----------------------------------------------------------------
     def _show_parts(self):
+        kind=ReportKind(self.kind_box.currentData())
+        if self.options is not None:
+            self.options.setVisible(kind in SAVE_KINDS)
+            self.options.rules.setVisible(kind is ReportKind.CHALLENGE)
         compare=ReportKind(self.kind_box.currentData()) is ReportKind.COMPARE
         for name in ("base","other"):
             for widget in self.labels[name]:
@@ -268,8 +333,10 @@ class AnalysisReportsPanel(QWidget):
     def _heading(self):
         report=self.report
         made=datetime.fromisoformat(report.made_at).astimezone().strftime("%Y-%m-%d %H:%M")
-        lines=[self.text("made",name=self.text("report."+report.kind.value),time=made,revision=report.index_revision),
-            self.text("read_from",sources=", ".join(report.sources) or "-"),self.text("note."+report.kind.value)]
+        name=self.text("report."+report.kind.value)
+        saves=report.kind in SAVE_KINDS
+        lines=[self.text("made_from_saves",name=name,time=made) if saves else self.text("made",name=name,time=made,revision=report.index_revision),
+            self.text("read_saves" if saves else "read_from",sources=", ".join(report.sources) or "-"),self.text("note."+report.kind.value)]
         if report.base_missing:
             lines.append(self.shell.ui("alpha.analysis.limit.base"))
         if report.incomplete_sources:
@@ -287,7 +354,7 @@ class AnalysisReportsPanel(QWidget):
         tree=QTreeWidget()
         tree.setObjectName("reportTable_"+section.name)
         tree.setRootIsDecorated(False)
-        columns=[self.text("column."+c) for c in section.columns]+([""] if section.bar is not None else [])
+        columns=[self.column(c) for c in section.columns]+([""] if section.bar is not None else [])
         tree.setColumnCount(len(columns))
         tree.setHeaderLabels(columns)
         top=max((r.cells[section.bar] for r in section.rows),default=0) if section.bar is not None else 0
@@ -296,8 +363,8 @@ class AnalysisReportsPanel(QWidget):
             item.setData(0,ADDRESS,row.address)
             for i,value in enumerate(row.cells):
                 item.setToolTip(i,item.text(i))
-                if isinstance(value,(int,Size)):
-                    item.setData(i,VALUE,value.value if isinstance(value,Size) else value)
+                if isinstance(value,(int,Size,Change)):
+                    item.setData(i,VALUE,value if isinstance(value,int) else value.value)
                     item.setTextAlignment(i,Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
             if section.bar is not None and top:
                 item.setData(len(row.cells),VALUE,row.cells[section.bar]/top)
@@ -306,13 +373,14 @@ class AnalysisReportsPanel(QWidget):
             QTreeWidgetItem(tree,[self.text("empty")])
         if section.bar is not None:
             tree.setItemDelegateForColumn(len(columns)-1,_Bar(tree))
+        numbers=section.bar is None and any(isinstance(r.cells[-1],(int,Size,Change)) for r in section.rows)
+        tree.header().setStretchLastSection(not numbers)        # a right-aligned number stays next to its row
         for i in range(tree.columnCount()):
             tree.resizeColumnToContents(i)
             tree.setColumnWidth(i,min(420,max(110,tree.columnWidth(i)+16)))
-            if i<len(section.columns) and section.rows and isinstance(section.rows[0].cells[i],(int,Size)):
+            if i<len(section.columns) and section.rows and isinstance(section.rows[0].cells[i],(int,Size,Change)):
                 tree.headerItem().setTextAlignment(i,Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
         tree.header().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
-        tree.header().setStretchLastSection(True)
         tree.header().setSortIndicator(-1,Qt.SortOrder.AscendingOrder)      # keep the report's own order until a column is clicked
         tree.setSortingEnabled(True)
         tree.currentItemChanged.connect(lambda *_:self._selection())
@@ -349,7 +417,7 @@ class AnalysisReportsPanel(QWidget):
             if not section.rows:
                 out+=["",self.text("empty")]
                 continue
-            out+=["","| "+" | ".join(self.text("column."+c) for c in section.columns)+" |","|"+" --- |"*len(section.columns)]
+            out+=["","| "+" | ".join(self.column(c) for c in section.columns)+" |","|"+" --- |"*len(section.columns)]
             out+=["| "+" | ".join(clean(self.cell(c)) for c in row.cells)+" |" for row in section.rows]
         return "\n".join(out)+"\n"
 
@@ -365,7 +433,7 @@ class AnalysisReportsPanel(QWidget):
             if section.total>len(section.rows):
                 note+="\n"+self.text("shortened",shown=f"{len(section.rows):,}",total=f"{section.total:,}")
             table=DocSection("",tuple(tuple(str(self.cell(c)) for c in row.cells) for row in section.rows),
-                tuple(self.text("column."+c) for c in section.columns),"" if section.rows else self.text("empty"))
+                tuple(self.column(c) for c in section.columns),"" if section.rows else self.text("empty"))
             entries.append(DocEntry(self.text("section."+section.name),description=note,sections=(table,)))
         return Document(self.text("report."+self.report.kind.value),tuple(self._heading()),tuple(entries))
 

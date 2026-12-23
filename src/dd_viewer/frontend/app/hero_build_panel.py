@@ -5,7 +5,7 @@ from dd_viewer.frontend.components.state import DataState,present_status_badge,T
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QShortcut,QKeySequence
 import html
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QCheckBox,QListWidget,QListWidgetItem,QTableWidget,QTableWidgetItem,QHeaderView,QSpinBox
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QCheckBox,QListWidget,QListWidgetItem,QTableWidget,QTableWidgetItem,QHeaderView,QSpinBox,QFileDialog,QMessageBox
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus,RecordSnapshot
@@ -14,6 +14,7 @@ from dd_viewer.shared.models.hero_build import BuildSelection,BuildSnapshot,Stat
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.build_library import BuildReferenceCheck,BuildRecord
 from dd_viewer.shared.models.build_comparison import BuildComparisonRequest,BuildComparison
+from dd_viewer.shared.models.build_share import MATCH_SCOPE,ShareError,SharedBuildMatch,share
 from dd_viewer.shared.models.hero_viewer import StaticHeroViewer
 from dd_viewer.frontend.app.build_library_panel import BuildLibraryPanel
 from dd_viewer.frontend.app.hero_mechanic_text import mechanic_lines
@@ -201,13 +202,12 @@ class HeroBuildPanel(QWidget):
         self.tabs.addTab(compare_page,self.shell.ui("tab.compare_builds"))
         layout.addWidget(self.tabs)
         row=QHBoxLayout()
-        self.pending_buttons=[]
-        for name in ("Share file — BLOCKED_A01",):
-            w=QPushButton(name)
-            w.setEnabled(False)
-            w.setToolTip(self.shell.ui("hint.pending_verified_rules_or_app_build_persistence_contract"))
-            self.pending_buttons.append(w)
-            row.addWidget(w)
+        self.share_save=QPushButton()
+        self.share_save.setObjectName("buildShareSave")
+        self.share_open=QPushButton()
+        self.share_open.setObjectName("buildShareOpen")
+        self.share_job=None
+        for w in (self.share_save,self.share_open):row.addWidget(w)
         self.send_viewer=QPushButton("Send applied snapshot to Viewer")
         row.addWidget(self.send_viewer)
         layout.addLayout(row)
@@ -215,6 +215,8 @@ class HeroBuildPanel(QWidget):
         self.compare_right.currentIndexChanged.connect(self.clear_comparison)
         self.compare.clicked.connect(self.compare_selected)
         self.send_viewer.clicked.connect(self.handoff)
+        self.share_save.clicked.connect(self.save_share_file)
+        self.share_open.clicked.connect(self.open_share_file)
         self.load.clicked.connect(lambda:self.load_heroes(None))
         self.next.clicked.connect(lambda:self.load_heroes(self.page.next_cursor if self.page else None))
         self.search.returnPressed.connect(lambda:self.load_heroes(None))
@@ -276,7 +278,10 @@ class HeroBuildPanel(QWidget):
             relabel_choice(self.mod_kind,kind,ui(key))
         key,values=self.compare_note_spec
         self.set_compare_note(key,**values)
-        for w in self.pending_buttons:w.setText(ui("label.share_file_blocked_a01"))
+        for w,name in ((self.share_save,"save"),(self.share_open,"open")):
+            w.setText(ui("alpha.build_share."+name))
+            w.setAccessibleName(w.text())
+            w.setToolTip(ui("alpha.build_share."+name+".tip"))
         relabel_choice(self.mode,"BASE",self.shell.ui("field.base"))
         relabel_choice(self.mode,"USER_PREVIEW",self.shell.ui("field.user_preview"))
         relabel_choice(self.mode,"SAVE",self.shell.ui("field.save_blocked_a06"))
@@ -287,8 +292,6 @@ class HeroBuildPanel(QWidget):
             self.override_inputs[stat_name].setPlaceholderText(self.shell.ui("hint.min_max") if unit=="range" else (self.shell.ui("hint.percentage_points") if unit=="percent" else self.shell.ui("alpha.common.integer")))
         relabel_choice(self.mechanic_mode,None,self.shell.ui("field.no_virtual_mode_selected"))
         self.compare_table.setHorizontalHeaderLabels([self.shell.ui("field.category"),self.shell.ui("field.field_ref"),self.shell.ui("field.left"),self.shell.ui("field.right"),self.shell.ui("field.difference")])
-        for w in self.pending_buttons:
-            w.setToolTip(self.shell.ui("hint.pending_verified_rules_or_app_build_persistence_contract"))
         relabel_choice(self.heroes,None,self.shell.ui("field.select_hero"))
         relabel_choice(self.mod_choices,None,self.shell.ui("field.select_exact_definition"))
         relabel_choice(self.mod_links,None,self.shell.ui("field.candidate_or_select_related_record"))
@@ -440,6 +443,8 @@ class HeroBuildPanel(QWidget):
                 or (self.direct.isChecked() and any(self.override_inputs[name].text().strip()!=' '.join(next((o.values for o in sel.overrides if o.name==name),())) for name,_ in STAT_SLOTS)))
         self.library.update_buttons(valid=valid,pending=pending,ready=ready)
         self.send_viewer.setEnabled(bool(valid and not pending and self.shell.hero_viewer_panel is not None))
+        self.share_save.setEnabled(valid and not pending and self.shell.settings_service is not None)
+        self.share_open.setEnabled(ready and self.shell.settings_service is not None)
         for w in (self.compare_left,self.compare_right):w.setEnabled(valid and not pending)
         self.compare.setEnabled(bool(valid and not pending and self.comparison_request() is not None))
         present_status_badge(self.note,self.shell.ui("status.read_only_original_virtual_preview_calculation_disk_save_blocked")+
@@ -683,6 +688,72 @@ class HeroBuildPanel(QWidget):
     def handoff(self):
         if self.send_viewer.isEnabled():self.shell.open_build_viewer(self.snapshot)
 
+    # -- share file (HB-U03) ------------------------------------------------
+    def save_share_file(self):
+        """The applied build as one new file. The registered folders are asked for first: none of them is written."""
+        if not self.share_save.isEnabled():return
+        folder=QFileDialog.getExistingDirectory(self,self.shell.ui("alpha.build_share.pick_folder"))
+        if not folder:return
+        self.share_job=(share(self.snapshot,self.library.name.text().strip() or self.snapshot.hero_ref.data_id),folder)
+        self.submit(ReadCommand(R.LIST),"share_save")
+
+    def open_share_file(self):
+        if not self.share_open.isEnabled():return
+        path,_=QFileDialog.getOpenFileName(self,self.shell.ui("alpha.build_share.pick_file"),"",self.shell.ui("alpha.build_share.filter")+" (*.json)")
+        if not path:return
+        try:build=self.shell.settings_service.open_build_file(path)
+        except ShareError as error:
+            self.message="alpha.build_share.error."+error.reason
+            self.update_buttons()
+            return
+        self.submit(ReadCommand(R.MODULE_READ,query=Query(MATCH_SCOPE,self.language(),filters={"build":build}),source_types=SOURCE_TYPES),"share_open")
+
+    def share_completed(self,op,result):
+        """These answers never touch the build on screen, so a failure keeps it."""
+        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
+            self.message=result.errors[0].message_key if result.errors else "state.resultstatus."+result.status.value.lower()
+        elif op=="share_save":
+            (build,folder),self.share_job=self.share_job,None
+            try:saved=self.shell.settings_service.save_build_file(build,folder,sources=tuple(row.path for row in result.data.rows))
+            except OSError:self.message="alpha.build_share.save_failed"
+            else:
+                self.message=("alpha.build_share.saved",{"path":saved["path"]}) if saved["path"] else "alpha.document.refused."+saved["refused"]
+        elif isinstance(result.data,SharedBuildMatch):
+            self.add_shared(result.data)
+        self.update_buttons()
+
+    def add_shared(self,match):
+        ui=self.shell.ui
+        if match.draft is None:
+            self.message=("alpha.build_share.hero_"+match.missing[0].reason,{"id":match.build.hero.data_id})
+            return
+        def names(lines):
+            return lines[:20]+([ui("alpha.build_share.more").format(count=len(lines)-20)] if len(lines)>20 else [])
+        other=ui("alpha.build_share.elsewhere").format(names=", ".join(names([p.data_id for p in match.elsewhere]))) if match.elsewhere else ""
+        title=ui("alpha.build_share.partial.title")
+        if match.missing:
+            lines=names([f"{m.part.data_id}"+(f" {m.part.level}" if m.part.level is not None else "")+f" ({ui('alpha.build_share.reason.'+m.reason)})" for m in match.missing])
+            text="\n".join((ui("alpha.build_share.partial.text"),"",*lines,*(("",other) if other else ())))
+            if QMessageBox.question(self,title,text)!=QMessageBox.StandardButton.Yes:
+                self.message=""
+                return
+        elif other:QMessageBox.information(self,ui("alpha.build_share.open"),other)
+        service=self.shell.settings_service
+        known={x.build_id for x in service.build_library().data.records}
+        result=service.save_build(match.draft,expected_revision=service.build_library().data.revision,confirmed=True)
+        self.library.accept_result(result,"label.build_stored_partial_recheck_required")
+        record=next((x for x in result.data.records if x.build_id not in known),None) if result.status is ResultStatus.OK else None
+        if record is None:
+            self.message=result.errors[0].message_key
+            return
+        self.library.records.setCurrentIndex(self.library.records.findData(record.build_id))
+        self.message=("alpha.build_share.opened",{"name":record.draft.name})
+        self.library.check_target=record
+        self.library.checked=None
+        draft=record.draft
+        self.submit(ReadCommand(R.HERO_BUILD,record_ref=draft.hero_ref,expected_index_revision=draft.observed_index_revision,
+            hero_language=self.language(),source_types=SOURCE_TYPES,build_selection=draft.selection,build_check=True),"restore_build")
+
     def load_saved_build(self,record):
         if not self.active or not self.bridge.accepting or self.task_id is not None:return
         revision=self.snapshot.index_revision if self.snapshot is not None and not self.stale else (self.page.index_revision if self.page is not None and not self.picker_stale else None)
@@ -711,6 +782,9 @@ class HeroBuildPanel(QWidget):
         op,self.operation=self.operation,None
         if not self.active or self.request_conditions[2]!=self.language():
             self.invalidate("label.selection_no_longer_current")
+            return
+        if op in ("share_save","share_open"):
+            self.share_completed(op,result)
             return
         self.loaded_language=self.language()
         if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):

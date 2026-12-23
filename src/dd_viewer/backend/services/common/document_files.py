@@ -7,14 +7,13 @@ from dataclasses import replace
 from datetime import datetime
 from importlib.util import find_spec
 from io import BytesIO
-import os
 from pathlib import Path
 import re
-from uuid import uuid4
 
 from dd_viewer.backend.services.common.document_docx import _check_package as _check_docx
 from dd_viewer.backend.services.common.document_pptx import _check_package as _check_pptx, _width
-from dd_viewer.backend.settings.workspace_export import FOLDER, refuse_reason
+from dd_viewer.backend.settings.new_file import refused_folder, write_new
+from dd_viewer.backend.settings.workspace_export import FOLDER
 from dd_viewer.shared.models.document_export import Document, DocumentFormat
 
 LIBRARY = {DocumentFormat.PPTX: "pptx", DocumentFormat.XLSX: "openpyxl", DocumentFormat.DOCX: "docx"}
@@ -362,26 +361,9 @@ class DocumentFileService:
         target = Path(folder) if folder else self.root
         if target is None:
             return {"path": None, "refused": "no_folder"}
-        reason = refuse_reason(target.absolute(), self.forbidden)
-        real = target.resolve()
-        if any(real.is_relative_to(Path(root).resolve()) for root in forbidden):    # beside a registered folder is fine
-            reason = "source_or_program_folder"
+        reason = refused_folder(target, guard=self.forbidden, sources=forbidden)      # beside a registered folder is fine
         if reason or (folder and not target.is_dir()):
             return {"path": None, "refused": reason or "no_folder"}
         content = render(document, fmt, words)
-        target.mkdir(parents=True, exist_ok=True)
-        stem = re.sub(r'[<>:"/\\|?*]', " ", _line(document.title)).strip(" .")[:60] or "document"
-        stem += clock().strftime("_%Y%m%d-%H%M%S")
-        path, n = target / f"{stem}.{fmt.value}", 2
-        temporary = target / f".tmp-{uuid4().hex}"
-        try:
-            with open(temporary, "xb") as handle:
-                handle.write(content)
-                handle.flush()
-                os.fsync(handle.fileno())
-            while path.exists():
-                path, n = target / f"{stem}_{n}.{fmt.value}", n + 1
-            os.rename(temporary, path)
-        finally:
-            temporary.unlink(missing_ok=True)
+        path = write_new(target, _line(document.title), f".{fmt.value}", content, clock=clock)
         return {"path": str(path), "refused": None}

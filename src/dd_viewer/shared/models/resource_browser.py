@@ -12,13 +12,17 @@ from dd_viewer.shared.models.catalog import CatalogLink, CatalogSection
 ROUTE = "tools.resource_manager"
 LIST_SCOPE = "resource.list"
 DETAIL_SCOPE = "resource.detail"
+MEDIA_SCOPE = "resource.media"
 GROUPS = ("IMAGE", "ANIMATION", "MEDIA", "TEXT", "FONT", "LAYOUT", "DATA", "OTHER")
 # What this program can do with the file today.
-SUPPORT = ("PREVIEW", "METADATA", "RECORDS", "TRANSLATION", "LIST_ONLY")
+SUPPORT = ("PREVIEW", "PLAY", "METADATA", "RECORDS", "TRANSLATION", "LIST_ONLY")
 ISSUES = ("PAGE_NOT_FOUND", "ATLAS_NOT_FOUND", "UNREADABLE", "UNSUPPORTED_VERSION")
 MAX_ROWS = 1000
 MAX_TEXT = 128
 MAX_LINKS = 40
+MAX_MEDIA_BYTES = 256 * 1024 * 1024
+VIDEO_SUFFIXES = (".ogv", ".mp4", ".webm")
+PLAYABLE = (".ogg", ".wav", ".mp3") + VIDEO_SUFFIXES      # .bank/.fsb (FMOD) and Bink are not decoded
 
 _SUFFIX_GROUPS = (
     (".layout.darkest", "LAYOUT"), (".colours.darkest", "LAYOUT"),
@@ -41,6 +45,8 @@ def support_of(path, has_records=False):
     name = path.casefold()
     if name.endswith(".png"):
         return "PREVIEW"
+    if name.endswith(PLAYABLE):
+        return "PLAY"
     if name.endswith((".skel", ".atlas")):
         return "METADATA"
     if name.endswith(".string_table.xml"):
@@ -82,6 +88,18 @@ class ResourcePage:
     offset: int
     index_revision: int
     truncated: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class ResourceMedia:
+    """The bytes of one sound or video, equal to the committed file."""
+    source_id: UUID
+    path: str
+    data: bytes = field(repr=False)
+
+    @property
+    def video(self):
+        return self.path.casefold().endswith(VIDEO_SUFFIXES)
 
 
 @dataclass(frozen=True, slots=True)
