@@ -37,4 +37,4 @@ SignPath 조건과 우리 상태(2026-12-23 확인):
 
 ## 묶음 안에 있는 것
 
-`DD Viewer.exe`, 부품 폴더 `_internal`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`, 바깥에 `실행방법.txt`. 게임이나 모드 파일은 들어 있지 않습니다. 빌드는 GPL 전용 Qt 부품을 빼고, 남아 있으면 실패합니다.
+`DD Viewer.exe`, AI 연결용 `dd1-mcp.exe`, 부품 폴더 `_internal`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`, 바깥에 `실행방법.txt`. 게임이나 모드 파일은 들어 있지 않습니다. 빌드는 GPL 전용 Qt 부품을 빼고, 남아 있으면 실패합니다.

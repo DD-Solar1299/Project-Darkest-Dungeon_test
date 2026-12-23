@@ -47,7 +47,7 @@ A DLC added to an estate cannot be removed. Ask the author before you share a re
 
 ## 5. External AI and programs
 
-Turn on the local API in Settings > CFG-09. It is off by default and starts with the next launch. Saving and exporting always need you in the program.
+Turn on the local API in Settings > CFG-09. It is off by default and starts with the next launch. The same page saves a connection file for Claude Desktop and copies the settings other AI programs need. Keep DD Viewer running while you use them. Saving and exporting always need you in the program.
 
 ## 6. Files and problems
 

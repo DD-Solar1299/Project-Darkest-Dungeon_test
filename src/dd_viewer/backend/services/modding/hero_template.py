@@ -417,6 +417,8 @@ def plan(hero_id, *, mod_title=None, display_name=None, components=None, base_id
             text = _rename(base_texts[src], base_id, h)
             if "audio" not in keys:  # no own sound bank: keep the base hero's sound events
                 text = re.sub(rf"(/char/[A-Za-z_]+/){re.escape(h)}(?![A-Za-z0-9])", rf"\g<1>{base_id}", text)
+            if key == "info":  # two heroes must not share the base hero's index
+                text = re.sub(r"(?m)^(id_index:\s*\.index\s+)-?\d+", rf"\g<1>{id_index(h)}", text)
             return text, f"base:{base_id}"
         return None, None
 
