@@ -14,6 +14,7 @@ from dataclasses import dataclass, replace
 from dd_viewer.backend.resources.media import MediaChanged, read_media
 from dd_viewer.backend.services.common.resources import ResourceService
 from dd_viewer.backend.services.common.game_fonts import GameFontService
+from dd_viewer.backend.services.common.game_media import GameMediaService
 from dd_viewer.backend.services.common.glossary import GlossaryReads
 from dd_viewer.backend.services.common.text_colours import TextColourService
 from dd_viewer.shared.contracts.result import Result, ResultStatus
@@ -22,6 +23,7 @@ from dd_viewer.shared.models.address import Address
 from dd_viewer.shared.models.catalog import (CATEGORIES, CATEGORY_BY_ENTITY, CatalogLink, CatalogSection,
     record_address, search_address)
 from dd_viewer.shared.models.game_fonts import FONTS_SCOPE, SAMPLE_SCOPE
+from dd_viewer.shared.models.game_media import BANK_SCOPE, MEDIA_LIST_SCOPE
 from dd_viewer.shared.models.glossary import CHECK_SCOPE, NAMES_SCOPE
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.resource_browser import (AREAS, DETAIL_SCOPE, FILES_SCOPE, GROUPS, LIST_SCOPE, MAX_LINKS,
@@ -142,6 +144,7 @@ class ResourceBrowserService:
         self._colours = TextColourService(store)
         self._fonts = GameFontService(store)
         self._words = GlossaryReads(store)
+        self._media_files = GameMediaService(store)
         self._cache = None                    # (revision, sources) -> _Inventory of the latest request
 
     def _inventory(self, sources, cancelled):
@@ -169,6 +172,10 @@ class ResourceBrowserService:
             return self._colours.colours(query.language, sources, scopes, cancelled)
         if query.scope == USES_SCOPE:
             return self._colours.uses(query.filters.get("name"), query.language, sources, cancelled)
+        if query.scope == MEDIA_LIST_SCOPE:
+            return self._media_files.list(sources, scopes, cancelled)
+        if query.scope == BANK_SCOPE:
+            return self._media_files.bank(query.filters, sources, scopes)
         if query.scope == NAMES_SCOPE:
             return self._words.names(query, sources, scopes, cancelled)
         if query.scope == CHECK_SCOPE:

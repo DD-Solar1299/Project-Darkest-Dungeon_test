@@ -15,6 +15,7 @@ from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTableWidgetItem,QHeaderView,
     QAbstractItemView,QSplitter,QScrollArea,QFrame,QLabel,QGroupBox,QGridLayout)
 from dd_viewer.frontend.app.hero_image_preview import preview
+from dd_viewer.frontend.app.media_view import MediaView
 from dd_viewer.frontend.app.saved_book_view import BookChoiceDialog,ask_change
 from dd_viewer.frontend.app.saved_resources_view import SavedResourcesView,size_text
 from dd_viewer.frontend.app.text_view import TextView
@@ -27,6 +28,7 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.resource_browser import (ROUTE,GROUPS,LIST_SCOPE,DETAIL_SCOPE,FILES_SCOPE,MAX_TEXT,MEDIA_SCOPE,
     ResourceDetail,ResourceFiles,ResourceMedia,ResourcePage)
 from dd_viewer.shared.models.saved_resources import EXPORT_ADDRESS
+from dd_viewer.shared.models.game_media import BankAnswer,MediaList
 from dd_viewer.shared.models.game_fonts import FontPage,FontSample
 from dd_viewer.shared.models.glossary import OfficialNames,TermCheck
 from dd_viewer.shared.models.text_colours import ColourPage,ColourUses
@@ -45,7 +47,7 @@ def short_text(text,limit=MAX_BUTTON_TEXT):
 
 
 class ResourcePanel(QWidget):
-    def __init__(self,shell,bridge,saved_service,skin_service,book_service,colour_service,text_service,font_service,glossary):
+    def __init__(self,shell,bridge,saved_service,skin_service,book_service,colour_service,text_service,font_service,glossary,media_service):
         super().__init__()
         self.setObjectName("resourcePanel")
         self.shell,self.bridge=shell,bridge
@@ -75,15 +77,18 @@ class ResourcePanel(QWidget):
         self.saved_view.hide()
         def contents(copy_id):
             view,colours=colour_service.colours(copy_id)
-            return view,colours,text_service.texts(copy_id),font_service.fonts(copy_id)
+            return view,colours,text_service.texts(copy_id),font_service.fonts(copy_id),media_service.events(copy_id)
         self.work=WorkBook(shell,self.saved_view,contents,self.open_book,lambda:shell.open_address(EXPORT_ADDRESS))
         self.work.say_status=self.say_status
         outer.insertWidget(1,self.work)
         outer.addWidget(self.saved_view,1)
         self.text_view=TextView(shell,bridge,self.work,text_service,colour_service,font_service,glossary,self.ask_text)
-        self.text_scope=None
+        self.text_scope=self.media_scope=None
         self.text_view.hide()
         outer.addWidget(self.text_view,1)
+        self.media_view=MediaView(shell,self.work,media_service,self.ask_text,self.named)
+        self.media_view.hide()
+        outer.addWidget(self.media_view,1)
         top=QHBoxLayout()
         self.source=SelectField();self.source.setObjectName("resourceSource")
         self.group=SelectField();self.group.setObjectName("resourceGroup")
@@ -177,7 +182,7 @@ class ResourcePanel(QWidget):
     def translate(self):
         for i,tab in enumerate(TABS):
             self.tabs.setItemText(i,self.ui("alpha.resource.tab."+(tab or "browse")))
-        self.work.translate();self.saved_view.translate();self.text_view.translate()
+        self.work.translate();self.saved_view.translate();self.text_view.translate();self.media_view.translate()
         self.source_label.setText(self.ui("alpha.resource.source"))
         self.group_label.setText(self.ui("alpha.resource.group"))
         self.folder_label.setText(self.ui("alpha.resource.folder"))
@@ -254,8 +259,10 @@ class ResourcePanel(QWidget):
         # retranslate() calls this again for the same screen; only a real entry reloads saved copies.
         entered=visible and self.isHidden()
         self.setVisible(visible)
-        if not visible and self.player is not None:
-            self.player.stop()
+        if not visible:
+            self.media_view.stop()
+            if self.player is not None:
+                self.player.stop()
         if visible:
             self.show_tab(entered)
 
@@ -271,9 +278,18 @@ class ResourcePanel(QWidget):
             self.work.refresh(str(view.copy_id) if view is not None else None)
         self.last_tab=tab
         self.work.setVisible(not saved)
-        self.browser.setVisible(not saved and tab!="text")
+        self.browser.setVisible(not saved and tab not in ("text","media"))
         self.saved_view.setVisible(saved)
         self.text_view.setVisible(tab=="text")
+        self.media_view.setVisible(tab=="media")
+        if tab!="media":
+            self.media_view.stop()
+        elif entered:
+            changed=self.media_scope!=self.scope_key()
+            self.media_scope=self.scope_key()
+            self.media_view.present(changed)
+        if tab=="media":
+            return
         if tab=="text":
             if entered:
                 changed=self.text_scope!=self.scope_key()
@@ -326,10 +342,17 @@ class ResourcePanel(QWidget):
             if params.get("q"):
                 self.text_view.show_text(params["q"][:MAX_TEXT])
             return True
+        if area=="media" and not params.get("path"):
+            self.show_tab(True)
+            self.media_view.query.setText((params.get("q") or "")[:MAX_TEXT])
+            return True
+        if area=="media":                   # one file by its path: the table of all files shows it
+            area=""
+            self.select_tab(area)
         self.set_area(area)
         self.last_tab=area
         self.work.refresh()
-        self.work.show();self.browser.show();self.saved_view.hide();self.text_view.hide()
+        self.work.show();self.browser.show();self.saved_view.hide();self.text_view.hide();self.media_view.hide()
         if params.get("path"):
             return self.request_detail(params["path"],params.get("source"))
         self.query.setText((params.get("q") or "")[:MAX_TEXT])
@@ -373,7 +396,8 @@ class ResourcePanel(QWidget):
 
     def say_status(self,text):
         """Status of a change to the book."""
-        self.text_view.say(text) if self.tabs.currentData()=="text" else self.status.setText(text)
+        tab=self.tabs.currentData()
+        self.text_view.say(text) if tab=="text" else (self.media_view if tab=="media" else self).status.setText(text)
 
     def note(self,text):
         """Status of a read, on the tab the user is looking at."""
@@ -416,8 +440,15 @@ class ResourcePanel(QWidget):
                 self.render_detail(result.data)
                 self.show_summary()
             elif result.status is ResultStatus.OK and isinstance(result.data,ResourceMedia):
-                self.play(result.data)
-                self.show_summary()
+                if self.tabs.currentData()=="media":
+                    self.media_view.show_file(result.data)
+                else:
+                    self.play(result.data)
+                    self.show_summary()
+            elif result.status is ResultStatus.OK and isinstance(result.data,MediaList):
+                self.media_view.show_media(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,BankAnswer):
+                self.media_view.show_bank(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,ResourceFiles):
                 self.check_book(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,ColourPage):
@@ -683,8 +714,9 @@ def create(shell,bridge):
     from dd_viewer.backend.services.modding.saved_books import SavedBookService
     from dd_viewer.backend.services.modding.saved_colours import SavedColourService
     from dd_viewer.backend.services.modding.saved_fonts import SavedFontService
+    from dd_viewer.backend.services.modding.saved_media import SavedMediaService
     from dd_viewer.backend.services.modding.saved_skins import SavedSkinService
     from dd_viewer.backend.services.modding.saved_texts import SavedTextService
     saved=SavedResourceService(app_context().workspace_saves())
     return ResourcePanel(shell,bridge,saved,SavedSkinService(saved),SavedBookService(saved),SavedColourService(saved),SavedTextService(saved),
-        SavedFontService(saved),GlossaryService(app_context().app_root))
+        SavedFontService(saved),GlossaryService(app_context().app_root),SavedMediaService(saved))

@@ -674,3 +674,75 @@ def test_word_list(tmp_path,monkeypatch):
         w.close()
         session.close()
         set_app_context(before)
+
+
+def test_media(tmp_path,monkeypatch):
+    import time
+    from dd_viewer.frontend.app import media_view as module,work_book as book_module
+    from dd_viewer.modules import AppContext,app_context,set_app_context
+    from tests.unit.test_game_media import GUID_A,GUID_B,bank,ogv
+    game,pc=tmp_path/"game",tmp_path/"pc"
+    pc.mkdir()
+    base_fixture(game);fill_base(game)
+    put(game,"video/intro.ogv",ogv());put(game,"video/intro.sub",b"1");put(game,"audio/secondary_banks/zz.bank",bank(("vo_a",44100,False,None)))
+    put(game,"audio/zz.campaign.load_order.json",b'{"load_order":["secondary_banks/zz.bank"]}')
+    put(game,"audio/zz.campaign.guid_overrides.json",('{"event_guid_overrides":[{"event_id":"event:/vo/zz","guid_override":"%s"}]}'%GUID_A).encode())
+    (pc/"new.ogv").write_bytes(ogv(640,480));(pc/"new.bank").write_bytes(bank(("mine",10,False,None),version=70))
+    root=tmp_path/"app";root.mkdir()
+    before=app_context()
+    set_app_context(AppContext(app_root=root))
+    session=create_read_session(app_root=root)
+    register(session,game)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.translation","tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",SyncBridge(session),favorites=fav,settings_service=settings)
+    try:
+        panel=w.module_panels["resource"]
+        owner,view=panel.saved_view,panel.media_view
+        def ready():
+            for _ in range(300):
+                settle()
+                if not owner.busy and owner.task_id is None and not owner.list_pending and panel.task_id is None and panel.queued is None:
+                    settle()
+                    if not owner.busy and owner.task_id is None:return
+                time.sleep(.01)
+            raise AssertionError("media view stayed busy")
+        def mode(name):
+            view.mode.setCurrentIndex(view.mode.findData(name));ready()
+        def pick(text):
+            view.query.setText(text);view.table.setCurrentCell(0,0)
+        asked=[]
+        monkeypatch.setattr(module,"confirm",lambda _p,_t,question:asked.append(question) or True)
+        monkeypatch.setattr(book_module.QInputDialog,"getText",lambda *a,**k:("소리 북",True))
+        w.open_address("dd1://tools.resource_manager?area=media");ready()
+        pick("intro")
+        assert view.isVisibleTo(panel) and not panel.browser.isVisibleTo(panel) and "intro.sub" in view.info.text()
+        view.buttons["play"].click();ready()
+        assert view.waiting is None                                                  # answered; the fake video cannot be decoded
+        monkeypatch.setattr(module.QFileDialog,"getOpenFileName",lambda *a,**k:(str(pc/"new.ogv"),""))
+        view.buttons["replace"].click();ready()
+        assert "640×480" in asked[-1] and view.table.item(0,4).text()=="바꿈"
+        mode("BANK");pick("zz.bank")
+        assert "zz.campaign.load_order.json" in view.info.text()
+        view.buttons["contents"].click();ready()
+        assert view.sounds.item(0,0).text()=="vo_a" and "Vorbis" in view.status.text()
+        monkeypatch.setattr(module.BankDialog,"choose",lambda self:("my_bank","town",str(pc/"new.bank"),(("event:/vo/my",GUID_B),)))
+        view.buttons["add_bank"].click();ready()
+        assert "66 → 70" in asked[-1] and "audio/my_bank.town.load_order.json" in asked[-1]
+        view.query.clear();ready()
+        assert [l.name for l in view.lines if l.row is None]==["audio/secondary_banks/my_bank.bank"]
+        mode("EVENT");pick("vo/zz")
+        monkeypatch.setattr(module.EventDialog,"choose",lambda self:(self.event.text(),GUID_B,self.when.currentData()))
+        view.buttons["set_event"].click();ready()
+        assert view.table.item(0,1).text()==GUID_B and panel.work.events["event:/vo/zz"][1].endswith("_sound.campaign.guid_overrides.json")
+        view.buttons["reset_event"].click();ready()
+        assert view.table.item(0,1).text()==GUID_A
+        mode("BANK");pick("my_bank");view.buttons["reset"].click();ready()
+        assert {f.path for f in panel.work.view.files}=={"project.xml","video/intro.ogv"}
+        assert w.open_address("dd1://tools.resource_manager?area=media&path=video/intro.ogv").supported
+        ready()
+        assert panel.browser.isVisibleTo(panel) and panel.detail.row.path=="video/intro.ogv"
+    finally:
+        w.close()
+        session.close()
+        set_app_context(before)

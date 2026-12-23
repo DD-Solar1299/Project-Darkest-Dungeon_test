@@ -13,7 +13,7 @@ REFUSALS = ("no_app_data", "copy_missing", "changed", "file_missing", "file_exis
     "unreadable", "too_large", "last_file", "same_content", "nothing_to_undo", "not_saved", "bad_edit", "no_image_tool",
     "bad_hero", "bad_slot", "slot_taken", "same_slot", "no_images", "not_a_skin",
     "nothing_added", "no_title", "bad_colour_name", "colour_in_base", "bad_text", "table_shape",
-    "bad_font", "font_page_missing", "no_font_in_book")
+    "bad_font", "font_page_missing", "no_font_in_book", "bad_media", "bad_bank_name", "bad_event")
 
 
 @dataclass(frozen=True, slots=True)
