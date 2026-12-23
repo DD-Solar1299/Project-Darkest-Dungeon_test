@@ -1085,6 +1085,18 @@ class IndexStore:
         return tuple(r[0] for r in self._db.execute(
             "SELECT DISTINCT language FROM localization_entries WHERE source_id=? ORDER BY language", (str(source_id),)))
 
+    def localization_keys(self, source_id, language=None):
+        """Every distinct entry key of one source, or of one language in it."""
+        where, values = ("", ()) if language is None else (" AND language=?", (language.casefold(),))
+        return {r[0] for r in self._db.execute(
+            "SELECT DISTINCT entry_key FROM localization_entries WHERE source_id=?" + where, (str(source_id), *values))}
+
+    def localization_error_paths(self, source_id):
+        """Localization tables of one source that could not be read."""
+        return tuple(r[0] for r in self._db.execute(
+            "SELECT path FROM localization_files WHERE source_id=? AND status=? ORDER BY path",
+            (str(source_id), LocalizationStatus.ERROR.value)))
+
     def localization_snapshot(self, source_id):
         """Read exact committed localization revision, not a fresh filesystem lookup."""
         sid = str(source_id)

@@ -270,7 +270,8 @@ class SavedBookView(QWidget):
     def edit(self):
         view,page=self.view,self.pages()[0]
         change=ImageEditDialog(self,self.shell,page.image,
-            lambda edit:self.owner.service.edit_image(view.copy_id,view.token,page.row.path,edit)).choose()
+            lambda edit:self.owner.service.edit_image(view.copy_id,view.token,page.row.path,edit),
+            **self.owner.other_pictures(view.copy_id,[p.row for p in view.pages],page.row.path)).choose()
         if change is None:
             return self.cancelled()
         self.owner.approve(change)

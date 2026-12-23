@@ -23,6 +23,7 @@ from dd_viewer.backend.services.modding import hero_template as ht
 from dd_viewer.backend.services.modding.hero_template import Finding, PlannedFile
 from dd_viewer.backend.settings.workspace_export import refuse_reason
 from dd_viewer.shared.models.codex_draft import DRAFT_BY_ID
+from dd_viewer.shared.models.game_media import EVENT, GUID, LOAD_WHEN     # LOAD_WHEN: names seen in the game's files
 
 MOD_ID = re.compile(r"[a-z][a-z0-9_]{1,31}")
 NEW_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,63}")
@@ -35,9 +36,6 @@ ID_RULES = {
     "video": (re.compile(r"(?:dlc/(?:[A-Za-z0-9_]+/)+)?video/[A-Za-z0-9_]{1,64}\.ogv"), "video/이름.ogv처럼 적고 이름은 영문·숫자·밑줄만 쓴다"),
 }
 DEFAULT_ID_RULE = (NEW_ID, "영문으로 시작하고 영문·숫자·밑줄만 쓴다")
-LOAD_WHEN = ("app", "campaign", "dungeon", "heroes", "narration", "raid", "system", "town", "wave_dungeon")   # names seen in the game's files
-GUID = re.compile(r"\{[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}\}")
-EVENT = re.compile(r"event:/[^\s\"]+[^\s\"/]")
 MAX_TEXT = 200_000
 MAX_ATTACHMENT = 512 * 1024 * 1024
 OBJECT_LISTS = frozenset(("combat_start_turn_act_outs", "reaction_act_outs", "effects", "upgrade_requirements", "audio_events",

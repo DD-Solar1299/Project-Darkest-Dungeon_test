@@ -14,7 +14,10 @@ from uuid import UUID
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTableWidgetItem,QHeaderView,
     QAbstractItemView,QSplitter,QScrollArea,QFrame,QLabel,QGroupBox,QGridLayout)
+from dd_viewer.frontend.app.animation_view import AnimationView
 from dd_viewer.frontend.app.hero_image_preview import preview
+from dd_viewer.frontend.app.layout_view import LayoutView
+from dd_viewer.frontend.app.media_view import MediaView
 from dd_viewer.frontend.app.saved_book_view import BookChoiceDialog,ask_change
 from dd_viewer.frontend.app.saved_resources_view import SavedResourcesView,size_text
 from dd_viewer.frontend.app.text_view import TextView
@@ -27,6 +30,9 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.resource_browser import (ROUTE,GROUPS,LIST_SCOPE,DETAIL_SCOPE,FILES_SCOPE,MAX_TEXT,MEDIA_SCOPE,
     ResourceDetail,ResourceFiles,ResourceMedia,ResourcePage)
 from dd_viewer.shared.models.saved_resources import EXPORT_ADDRESS
+from dd_viewer.shared.models.game_animations import AnimationPage,SetFiles
+from dd_viewer.shared.models.game_layouts import LayoutPage
+from dd_viewer.shared.models.game_media import BankAnswer,MediaList
 from dd_viewer.shared.models.game_fonts import FontPage,FontSample
 from dd_viewer.shared.models.glossary import OfficialNames,TermCheck
 from dd_viewer.shared.models.text_colours import ColourPage,ColourUses
@@ -36,6 +42,7 @@ MAX_BUTTON_TEXT=44
 NARROW=860            # below this width the detail goes under the table
 SOURCE_MENU={"base_game":"menu.data.base","local_mod":"menu.data.local","steam_mod":"menu.data.steam","user_custom":"menu.data.custom"}
 PARAMS=frozenset(("path","source","q","group","copy","area"))
+PARTS=("own","files")
 TABS=("",*("image","text","media","ui","animation"),"saved")      # "" is every file; the rest are areas
 
 
@@ -45,7 +52,8 @@ def short_text(text,limit=MAX_BUTTON_TEXT):
 
 
 class ResourcePanel(QWidget):
-    def __init__(self,shell,bridge,saved_service,skin_service,book_service,colour_service,text_service,font_service,glossary):
+    def __init__(self,shell,bridge,saved_service,skin_service,book_service,colour_service,text_service,font_service,glossary,desk,
+            media_service,layout_service,animation_service):
         super().__init__()
         self.setObjectName("resourcePanel")
         self.shell,self.bridge=shell,bridge
@@ -75,15 +83,31 @@ class ResourcePanel(QWidget):
         self.saved_view.hide()
         def contents(copy_id):
             view,colours=colour_service.colours(copy_id)
-            return view,colours,text_service.texts(copy_id),font_service.fonts(copy_id)
+            return (view,colours,text_service.texts(copy_id),font_service.fonts(copy_id),media_service.events(copy_id),
+                layout_service.layouts(copy_id),animation_service.arts(copy_id))
         self.work=WorkBook(shell,self.saved_view,contents,self.open_book,lambda:shell.open_address(EXPORT_ADDRESS))
         self.work.say_status=self.say_status
         outer.insertWidget(1,self.work)
         outer.addWidget(self.saved_view,1)
-        self.text_view=TextView(shell,bridge,self.work,text_service,colour_service,font_service,glossary,self.ask_text)
-        self.text_scope=None
+        self.text_view=TextView(shell,bridge,self.work,text_service,colour_service,font_service,glossary,self.ask_text,desk)
+        self.text_scope=self.media_scope=None
         self.text_view.hide()
         outer.addWidget(self.text_view,1)
+        self.media_view=MediaView(shell,self.work,media_service,self.ask_text,self.named)
+        self.media_view.hide()
+        outer.addWidget(self.media_view,1)
+        self.part=SegmentChoice();self.part.setObjectName("resourcePart")
+        for part in PARTS:                      # game UI and animation: their own screen, or the files of the area
+            self.part.addItem("",part)
+        self.part.hide()
+        outer.insertWidget(2,self.part)
+        self.layout_view=LayoutView(shell,self.work,layout_service,self.ask_text,self.named)
+        self.animation_view=AnimationView(shell,self.work,animation_service,self.ask_text,self.named,self.put_files)
+        self.own_views={"ui":self.layout_view,"animation":self.animation_view}
+        self.own_scopes={}
+        for view in self.own_views.values():
+            view.hide()
+            outer.addWidget(view,1)
         top=QHBoxLayout()
         self.source=SelectField();self.source.setObjectName("resourceSource")
         self.group=SelectField();self.group.setObjectName("resourceGroup")
@@ -160,6 +184,7 @@ class ResourcePanel(QWidget):
         if bridge is not None:
             bridge.completed.connect(self.completed)
         self.tabs.currentChanged.connect(lambda *_:self.tab_changed())
+        self.part.currentChanged.connect(lambda *_:self.tab_changed())
         self.hide()
         self.translate()
 
@@ -177,7 +202,8 @@ class ResourcePanel(QWidget):
     def translate(self):
         for i,tab in enumerate(TABS):
             self.tabs.setItemText(i,self.ui("alpha.resource.tab."+(tab or "browse")))
-        self.work.translate();self.saved_view.translate();self.text_view.translate()
+        self.work.translate();self.saved_view.translate();self.text_view.translate();self.media_view.translate();self.layout_view.translate();self.animation_view.translate()
+        self.name_parts()
         self.source_label.setText(self.ui("alpha.resource.source"))
         self.group_label.setText(self.ui("alpha.resource.group"))
         self.folder_label.setText(self.ui("alpha.resource.folder"))
@@ -254,8 +280,10 @@ class ResourcePanel(QWidget):
         # retranslate() calls this again for the same screen; only a real entry reloads saved copies.
         entered=visible and self.isHidden()
         self.setVisible(visible)
-        if not visible and self.player is not None:
-            self.player.stop()
+        if not visible:
+            self.media_view.stop()
+            if self.player is not None:
+                self.player.stop()
         if visible:
             self.show_tab(entered)
 
@@ -271,9 +299,29 @@ class ResourcePanel(QWidget):
             self.work.refresh(str(view.copy_id) if view is not None else None)
         self.last_tab=tab
         self.work.setVisible(not saved)
-        self.browser.setVisible(not saved and tab!="text")
+        own=self.own_view()
+        self.part.setVisible(tab in self.own_views)
+        self.name_parts()
+        self.browser.setVisible(not saved and own is None and tab not in ("text","media"))
+        for view in self.own_views.values():
+            view.setVisible(view is own)
         self.saved_view.setVisible(saved)
         self.text_view.setVisible(tab=="text")
+        self.media_view.setVisible(tab=="media")
+        if tab!="media":
+            self.media_view.stop()
+        elif entered:
+            changed=self.media_scope!=self.scope_key()
+            self.media_scope=self.scope_key()
+            self.media_view.present(changed)
+        if tab=="media":
+            return
+        if own is not None:
+            if entered:
+                changed=self.own_scopes.get(tab)!=self.scope_key()
+                self.own_scopes[tab]=self.scope_key()
+                own.present(changed)
+            return
         if tab=="text":
             if entered:
                 changed=self.text_scope!=self.scope_key()
@@ -289,6 +337,15 @@ class ResourcePanel(QWidget):
         self.fill_sources()
         if self.loaded_scope!=self.scope_key() and self.task_id is None and self.queued is None:
             self.request(0)
+
+    def own_view(self):
+        """The screen made for the area on the open tab, unless its files are shown."""
+        return self.own_views.get(self.tabs.currentData()) if self.part.currentData()=="own" else None
+
+    def name_parts(self):
+        tab=self.tabs.currentData()
+        for i,part in enumerate(PARTS):
+            self.part.setItemText(i,self.ui("alpha.resource.part."+(tab if part=="own" and tab in self.own_views else part)))
 
     def set_area(self,area):
         """Show the files of another area with fresh filters."""
@@ -326,10 +383,29 @@ class ResourcePanel(QWidget):
             if params.get("q"):
                 self.text_view.show_text(params["q"][:MAX_TEXT])
             return True
+        if area=="media" and not params.get("path"):
+            self.show_tab(True)
+            self.media_view.query.setText((params.get("q") or "")[:MAX_TEXT])
+            return True
+        if area=="media":                   # one file by its path: the table of all files shows it
+            area=""
+            self.select_tab(area)
+        if area in self.own_views:
+            files=bool(set(params)-{"area"})    # a search or a file is about the files of the area
+            self.part.blockSignals(True)
+            self.part.setCurrentIndex(int(files))
+            self.part.blockSignals(False)
+            if not files:
+                self.show_tab(True)
+                return True
+        self.part.setVisible(area in self.own_views)
+        self.name_parts()
+        for view in self.own_views.values():
+            view.hide()
         self.set_area(area)
         self.last_tab=area
         self.work.refresh()
-        self.work.show();self.browser.show();self.saved_view.hide();self.text_view.hide()
+        self.work.show();self.browser.show();self.saved_view.hide();self.text_view.hide();self.media_view.hide()
         if params.get("path"):
             return self.request_detail(params["path"],params.get("source"))
         self.query.setText((params.get("q") or "")[:MAX_TEXT])
@@ -373,7 +449,8 @@ class ResourcePanel(QWidget):
 
     def say_status(self,text):
         """Status of a change to the book."""
-        self.text_view.say(text) if self.tabs.currentData()=="text" else self.status.setText(text)
+        tab=self.tabs.currentData()
+        self.text_view.say(text) if tab=="text" else (self.media_view if tab=="media" else self.own_view() or self).status.setText(text)
 
     def note(self,text):
         """Status of a read, on the tab the user is looking at."""
@@ -413,11 +490,25 @@ class ResourcePanel(QWidget):
                 self.loaded_scope=self.scope_key()
                 self.show_page(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,ResourceDetail):
-                self.render_detail(result.data)
-                self.show_summary()
+                if not any(v.takes(result.data) for v in self.own_views.values()):
+                    self.render_detail(result.data)
+                    self.show_summary()
             elif result.status is ResultStatus.OK and isinstance(result.data,ResourceMedia):
-                self.play(result.data)
-                self.show_summary()
+                if self.tabs.currentData()=="media":
+                    self.media_view.show_file(result.data)
+                else:
+                    self.play(result.data)
+                    self.show_summary()
+            elif result.status is ResultStatus.OK and isinstance(result.data,MediaList):
+                self.media_view.show_media(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,AnimationPage):
+                self.animation_view.show_page(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,SetFiles):
+                self.animation_view.show_set(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,LayoutPage):
+                self.layout_view.show_page(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,BankAnswer):
+                self.media_view.show_bank(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,ResourceFiles):
                 self.check_book(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,ColourPage):
@@ -435,6 +526,7 @@ class ResourcePanel(QWidget):
             elif result.status is ResultStatus.CANCELLED:
                 self.note(self.ui("state.taskstate.cancelled"))
             else:
+                self.animation_view.read_failed()
                 key=result.errors[0].message_key if result.errors else "alpha.resource.failed"
                 self.note(self.ui(key))
         elif self.task_id is not None:
@@ -519,11 +611,14 @@ class ResourcePanel(QWidget):
 
     def put_in_book(self):
         """Choose a book, read the chosen files as registered, then check and ask before storing."""
-        chosen=tuple((str(r.source_id),r.path) for r in self.chosen_rows())
+        return self.put_files(tuple((str(r.source_id),r.path) for r in self.chosen_rows()))
+
+    def put_files(self,chosen):
+        """``chosen``: (source id, path) pairs."""
         if not chosen:
             return False
         if self.saved_view.busy:
-            self.status.setText(self.ui("alpha.resource.waiting"))
+            self.say_status(self.ui("alpha.resource.waiting"))
             return False
         def read():
             self._submit(ReadCommand(ReadOperation.MODULE_READ,query=Query(FILES_SCOPE,self.shell.language,
@@ -537,7 +632,7 @@ class ResourcePanel(QWidget):
             books=[(self.saved_view.copy_name(r),str(r.workspace_id)) for r in saved if not r.opened]
             picked=BookChoiceDialog(self,self.saved_view.book_view.say,books,len(chosen)).choose()
             if picked is None:
-                self.status.setText(self.saved_view.say("cancelled"))
+                self.say_status(self.saved_view.say("cancelled"))
                 return
             self.book=picked
             read()
@@ -552,14 +647,14 @@ class ResourcePanel(QWidget):
             return self.books.check_add(copy_id,token,found.files,title,found.failed)
         def approve(change):
             if not ask_change(self,say,view.say("confirm.scope"),change):
-                self.status.setText(view.say("cancelled"))
+                self.say_status(view.say("cancelled"))
                 return
             def stored(saved):
                 self.work.refresh(str(saved.copy_id),say("done.add",title=change.title,count=change.count))
-            view.run(lambda:self.books.apply(change),stored,self.status.setText)
-        self.status.setText(say("working"))
-        if not view.run(check,approve,self.status.setText):
-            self.status.setText(self.ui("alpha.resource.waiting"))
+            view.run(lambda:self.books.apply(change),stored,self.say_status)
+        self.say_status(say("working"))
+        if not view.run(check,approve,self.say_status):
+            self.say_status(self.ui("alpha.resource.waiting"))
 
     # -- detail ---------------------------------------------------------
     def _text(self,text):
@@ -680,11 +775,17 @@ def create(shell,bridge):
     from dd_viewer.backend.services.modding.saved_resources import SavedResourceService
     from dd_viewer.backend.services.common.glossary import GlossaryService
     from dd_viewer.modules import app_context
+    from dd_viewer.backend.services.modding.saved_animations import SavedAnimationService
     from dd_viewer.backend.services.modding.saved_books import SavedBookService
     from dd_viewer.backend.services.modding.saved_colours import SavedColourService
     from dd_viewer.backend.services.modding.saved_fonts import SavedFontService
+    from dd_viewer.backend.services.modding.saved_layouts import SavedLayoutService
+    from dd_viewer.backend.services.modding.saved_media import SavedMediaService
     from dd_viewer.backend.services.modding.saved_skins import SavedSkinService
     from dd_viewer.backend.services.modding.saved_texts import SavedTextService
+    from dd_viewer.backend.services.texttools.desk import TextDesk
     saved=SavedResourceService(app_context().workspace_saves())
-    return ResourcePanel(shell,bridge,saved,SavedSkinService(saved),SavedBookService(saved),SavedColourService(saved),SavedTextService(saved),
-        SavedFontService(saved),GlossaryService(app_context().app_root))
+    books,glossary=SavedBookService(saved),GlossaryService(app_context().app_root)
+    return ResourcePanel(shell,bridge,saved,SavedSkinService(saved),books,SavedColourService(saved),SavedTextService(saved),
+        SavedFontService(saved),glossary,TextDesk(saved,books,app_context().app_root,glossary.terms),
+        SavedMediaService(saved),SavedLayoutService(saved),SavedAnimationService(saved))

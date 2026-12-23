@@ -378,12 +378,18 @@ class SavedResourcesView(QWidget):
         source=self.pick_file(self.say("replace"),path) if path else None
         return self.check("REPLACE",path,source) if source else False
 
+    def other_pictures(self,copy_id,rows,path):
+        """PNGs of the copy that can be put on the one that is edited."""
+        return {"pictures":tuple(f.path for f in rows if f.dimensions and f.path!=path),
+            "load":lambda p:self.service.content(copy_id,p)}
+
     def edit_image(self):
         content,view=self.content,self.view
         if content is None or view is None or preview(content.image,320,260) is None:
             return False
         change=ImageEditDialog(self,self.shell,content.image,
-            lambda edit:self.service.edit_image(view.copy_id,view.token,content.row.path,edit)).choose()
+            lambda edit:self.service.edit_image(view.copy_id,view.token,content.row.path,edit),
+            **self.other_pictures(view.copy_id,view.files,content.row.path)).choose()
         if change is None:
             self.status.setText(self.say("cancelled"))
             return False

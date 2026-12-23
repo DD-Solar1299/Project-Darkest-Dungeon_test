@@ -1,17 +1,20 @@
-"""Resource Manager > texts: translation, colours and fonts of the same book, and the user's word list."""
+"""Resource Manager > texts: everything about the texts of one book, and the user's word list and tone guide."""
 from PySide6.QtWidgets import QVBoxLayout,QWidget
+from dd_viewer.frontend.app.text_ai_view import TextAiView
 from dd_viewer.frontend.app.text_colours_view import TextColoursView
 from dd_viewer.frontend.app.text_fonts_view import TextFontsView
 from dd_viewer.frontend.app.text_glossary_view import TextGlossaryView
+from dd_viewer.frontend.app.text_guide_view import TextGuideView
+from dd_viewer.frontend.app.text_problems_view import TextProblemsView
 from dd_viewer.frontend.app.text_translation_view import TextTranslationView
 from dd_viewer.frontend.app.translation_panel import ROUTE as TRANSLATION_ROUTE
 from dd_viewer.frontend.components.primitives import SegmentChoice
 
-PARTS=("translation","glossary","colours","fonts")
+PARTS=("translation","glossary","colours","fonts","problems","guide","ai")
 
 
 class TextView(QWidget):
-    def __init__(self,shell,bridge,book,texts,colours,fonts,glossary,ask):
+    def __init__(self,shell,bridge,book,texts,colours,fonts,glossary,ask,desk):
         super().__init__()
         self.setObjectName("resourceText")
         self.shell,self.book=shell,book
@@ -23,9 +26,12 @@ class TextView(QWidget):
         root.addWidget(self.mode)
         self.colours=TextColoursView(shell,book,colours,ask,self.show_text)
         self.glossary=TextGlossaryView(shell,glossary,ask,self.show_text)
-        self.translation=TextTranslationView(shell,bridge,book,texts,self.colours,self.glossary)
+        self.translation=TextTranslationView(shell,bridge,book,texts,self.colours,self.glossary,desk)
         self.fonts=TextFontsView(shell,book,fonts,ask,self.show_text)
-        self.parts={"translation":self.translation,"glossary":self.glossary,"colours":self.colours,"fonts":self.fonts}
+        self.problems=TextProblemsView(shell,bridge,book,desk,self.show_book)
+        self.guide=TextGuideView(shell,desk)
+        self.ai=TextAiView(shell,book,desk,self.translation.shown_rows)
+        self.parts={part:getattr(self,part) for part in PARTS}
         for part in self.parts.values():
             root.addWidget(part,1)
         self.reload=False
@@ -48,6 +54,7 @@ class TextView(QWidget):
         if reload:
             self.translation.loaded=False
             self.colours.page=self.fonts.page=None
+            self.problems.present(True)
         self.translation.show_route(TRANSLATION_ROUTE if part=="translation" else "")
         # One read at a time: the translation preview needs the colours too.
         (self.colours if part=="translation" else self.parts[part]).present(False)
@@ -60,4 +67,9 @@ class TextView(QWidget):
     def show_text(self,key):
         self.translation.query.setText(key)
         self.translation.loaded=False
+        self.mode.setCurrentIndex(self.mode.findData("translation"))
+
+    def show_book(self,reference,target):
+        """The translation table on the texts that stand in the open book."""
+        self.translation.show_book(reference,target)
         self.mode.setCurrentIndex(self.mode.findData("translation"))

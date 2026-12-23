@@ -96,3 +96,27 @@ def test_edit_in_a_saved_copy(tmp_path):
     refused(lambda: service.edit_image(copy, token, "scripts/rules.json", ImageEdit()), "other_type")
     refused(lambda: service.edit_image(copy, token, "fx/hit/hit.png", ImageEdit(crop=(0, 0, 99, 1))), "bad_edit")
     refused(lambda: service.edit_image(copy, "old", "fx/hit/hit.png", ImageEdit(hue=5)), "changed")
+
+
+def test_swap_and_layer():
+    from dd_viewer.shared.models.image_edit import ColourSwap, ImageLayer
+    base = image(mode="RGBA", color=(200, 40, 40, 255))
+    size = pixels(base).size
+    assert pixels(edit_png(base, ImageEdit(swap=ColourSwap((210, 50, 50), (50, 50, 210), 20)))).getpixel((0, 0)) == (40, 40, 200, 255)
+    assert pixels(edit_png(base, ImageEdit(swap=ColourSwap((90, 50, 50), (0, 0, 0), 20)))).getpixel((0, 0)) == (200, 40, 40, 255)
+    out = BytesIO()
+    Image.new("RGBA", (2, 2), (0, 0, 255, 255)).save(out, "PNG")
+    blue = out.getvalue()
+    over = pixels(edit_png(base, ImageEdit(layer=ImageLayer(blue, 1, 0))))
+    assert over.size == size and [over.getpixel((x, 0))[:3] for x in range(4)] == [(200, 40, 40), (0, 0, 255), (0, 0, 255), (200, 40, 40)]
+    assert pixels(edit_png(base, ImageEdit(layer=ImageLayer(blue, mode="under")))).getpixel((0, 0))[:3] == (200, 40, 40)
+    assert pixels(edit_png(base, ImageEdit(opacity=0, layer=ImageLayer(blue, mode="under")))).getpixel((0, 0)) == (0, 0, 255, 255)
+    assert pixels(edit_png(base, ImageEdit(layer=ImageLayer(blue, mode="multiply")))).getpixel((0, 0))[:3] == (0, 0, 40)
+    assert pixels(edit_png(base, ImageEdit(layer=ImageLayer(blue, mode="screen")))).getpixel((0, 0))[:3] == (200, 40, 255)
+    half = pixels(edit_png(base, ImageEdit(layer=ImageLayer(blue, -1, 0, 100, 50)))).getpixel((0, 0))
+    assert abs(half[0] - 100) < 3 and half[3] == 255
+    assert pixels(edit_png(base, ImageEdit(layer=ImageLayer(blue, 0, 0, 200)))).getpixel((3, 3))[:3] == (0, 0, 255)
+    for bad in (lambda: ImageLayer(b""), lambda: ImageLayer(blue, mode="x"), lambda: ImageLayer(blue, scale=0), lambda: ColourSwap((1, 2), (1, 2, 3)),
+            lambda: edit_png(base, ImageEdit(layer=ImageLayer(b"not a png")))):
+        with pytest.raises(ValueError):
+            bad()
