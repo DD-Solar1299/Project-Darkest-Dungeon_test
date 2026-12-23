@@ -46,7 +46,7 @@ class BarChart(QWidget):
     def _columns(self):
         """(name width, bar left, longest bar)"""
         text = self.fontMetrics()
-        name = min(max((text.horizontalAdvance(r.name) for r in self.rows), default=0), int(self.width() * .45))
+        name = min(max((text.horizontalAdvance(r.name) + 2 for r in self.rows), default=0), int(self.width() * .45))
         end = max((text.horizontalAdvance(r.end) for r in self.rows), default=0)
         return name, name + SPACE, max(10, self.width() - name - end - 2 * SPACE)
 

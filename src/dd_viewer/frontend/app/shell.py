@@ -33,7 +33,7 @@ from dd_viewer.shared.models.home_purpose import QUICK_ROUTE
 
 
 ACTIVITY={ReadOperation.SEARCH:"search",ReadOperation.WORKSPACE:"workspace",**dict.fromkeys(
-    (ReadOperation.PREVIEW,ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.MOD_FOLDER),"source")}
+    (ReadOperation.PREVIEW,ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.MOD_FOLDER,ReadOperation.ADD_MODS),"source")}
 
 
 class NoticeLabel(QLabel):
