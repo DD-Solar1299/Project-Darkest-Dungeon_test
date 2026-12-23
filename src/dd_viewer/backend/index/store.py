@@ -18,6 +18,7 @@ from dd_viewer.shared.contracts.query import Resolution, ResolutionKind, Query, 
 from dd_viewer.shared.models.index_state import IdentityEntry, IdentityCheckpoint, FileSnapshot
 from dd_viewer.shared.models.hero_list import HeroFileCandidate
 from dd_viewer.shared.models.parsed import ParseResult, ParseStatus, JsonObject, Node, Field, Token
+from dd_viewer.backend.localization.loc2 import Loc2Error, key_hash, plain_text, read_loc2
 from dd_viewer.shared.models.localization import LocalizationStatus, LocalizationEntry, LocalizationReport, LocalizationSnapshot, LocalizationSearch
 from dd_viewer.shared.models.resource_metadata import ResourceFileObservation, MetadataStatus
 
@@ -109,6 +110,7 @@ class IndexStore:
         if checkpoint is not None and not isinstance(checkpoint, IdentityCheckpoint):
             raise TypeError("trusted internal identity checkpoint required")
         self._instance_id = uuid4()
+        self._compiled = (None, {})     # (change stamp, {(source id, language): .loc2 tables})
         self._db = sqlite3.connect(":memory:")
         self._db.row_factory = sqlite3.Row
         self._db.create_function("dd_casefold", 1, str.casefold, deterministic=True)
@@ -1024,7 +1026,9 @@ class IndexStore:
         """Catalog name lookup: exact committed entries for given keys in one language.
 
         Returns {key: (text, ...)} with every distinct text observed (several = ambiguous).
-        No fallback, no key inference; the caller owns the key convention.
+        No fallback language, no key inference; the caller owns the key convention. Keys without an
+        XML entry are looked up in the source's .loc2 files, which are what the game itself reads:
+        mods often ship them alone, or next to an XML table that is broken or out of date.
         """
         keys = tuple(dict.fromkeys(k for k in keys if isinstance(k, str) and k))
         out = {}
@@ -1037,7 +1041,35 @@ class IndexStore:
                 texts = out.setdefault(row["entry_key"], ())
                 if row["text"] not in texts:
                     out[row["entry_key"]] = texts + (row["text"],)
+        missing = [k for k in keys if k not in out]
+        compiled = self._compiled_texts(str(source_id), language.casefold()) if missing else ()
+        for key in missing:
+            for table in compiled:
+                for found in table.get(key_hash(key), ()):
+                    text = plain_text(found.raw)
+                    if text not in out.get(key, ()):
+                        out[key] = out.get(key, ()) + (text,)
         return out
+
+    def _compiled_texts(self, sid, language):
+        """Readable .loc2 tables of one source and language, kept until the index changes."""
+        stamp = self.change_stamp
+        if self._compiled[0] != stamp:
+            self._compiled = (stamp, {})
+        cache = self._compiled[1]
+        if (sid, language) not in cache:
+            tables = []
+            for row in self._db.execute("SELECT path,raw FROM localization_files WHERE source_id=? AND status=? ORDER BY path",
+                    (sid, LocalizationStatus.UNSUPPORTED.value)):
+                name = row["path"].rsplit("/", 1)[-1].casefold()
+                if name != language + ".loc2" and not name.endswith("_" + language + ".loc2"):
+                    continue
+                try:
+                    tables.append(read_loc2(row["raw"]))
+                except Loc2Error:
+                    continue
+            cache[(sid, language)] = tuple(tables)
+        return cache[(sid, language)]
 
     def localization_rows(self, source_id, languages):
         """Translation table input: committed entries of one source in the given languages,

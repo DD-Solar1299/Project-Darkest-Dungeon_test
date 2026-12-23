@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (QFrame, QGridLayout, QGroupBox, QHBoxLayout, QLab
     QScrollArea, QSizePolicy, QSplitter, QVBoxLayout, QWidget)
 
 from dd_viewer.frontend.app.document_link import document_button
+from dd_viewer.frontend.app.source_text import source_text
 from dd_viewer.frontend.app.hamlet_settings import HamletSettingsEditor
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.components.primitives import ActionButton, ReadOnlyText, SelectField, TextField
@@ -21,7 +22,7 @@ from dd_viewer.shared.contracts.read_session import SOURCE_TYPES, ReadCommand, R
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hamlet import (KINDS_BY_SCREEN, MAX_TEXT, ROUTES, HamletDetail, HamletList, hamlet_address)
 
-LINKS_PER_ROW = 4
+LINKS_PER_ROW = 3
 IMAGES_PER_PAGE = 12
 _INDEX = re.compile(r"(\[\d+\])+$")
 
@@ -315,9 +316,9 @@ class HamletPanel(QWidget):
         self.list.blockSignals(True)
         self.list.clear()
         for item in data.items:
-            name = item.name if item.name == item.data_id or item.kind == "town" else f"{item.name} ({item.data_id})"
+            name = source_text(self.shell, item.name) if item.name == item.data_id or item.kind == "town" else f"{item.name} ({item.data_id})"
             facts = " · ".join(f"{self.field_name(k)} {v}" for k, v in item.summary[:3])
-            place = "" if item.kind == "town" else "\n" + item.source_label + (f" / {item.context}" if item.context else "")
+            place = "" if item.kind == "town" else "\n" + source_text(self.shell, item.source_label) + (f" / {item.context}" if item.context else "")
             row = QListWidgetItem(f"[{self.ui('alpha.hamlet.kind.' + item.kind)}] {name}{place}" + (f"\n{facts}" if facts else ""))
             row.setToolTip(item.path)
             self.list.addItem(row)
@@ -356,7 +357,7 @@ class HamletPanel(QWidget):
         grid = QGridLayout(host)
         grid.setContentsMargins(0, 0, 0, 0)
         for i, link in enumerate(links):
-            button = ActionButton(self.ui(link.label) if link.label.startswith("alpha.") else link.label)
+            button = ActionButton(self.ui(link.label) if link.label.startswith("alpha.") else source_text(self.shell, link.label))
             button.setObjectName(name)
             button.setProperty("hamletAddress", link.address)      # internal; the user sees the label only
             button.clicked.connect(lambda checked=False, a=link.address: self.shell.open_address(a))
@@ -374,9 +375,9 @@ class HamletPanel(QWidget):
         self.status.setText(self.ui("alpha.hamlet.count", count=len(self.items), total=len(self.items)) if self.items else "")
         title = plain_label()
         title.setObjectName("catalogTitle")
-        title.setText(item.name)
+        title.setText(source_text(self.shell, item.name))
         self.body.addWidget(title)
-        meta = [self.ui("alpha.hamlet.kind." + item.kind), "" if item.kind == "town" else item.data_id, item.source_label, item.context,
+        meta = [self.ui("alpha.hamlet.kind." + item.kind), "" if item.kind == "town" else item.data_id, source_text(self.shell, item.source_label), item.context,
                 {"FALLBACK_SOURCE": self.ui("alpha.hamlet.name_other"), "MISSING": self.ui("alpha.hamlet.name_none")}.get(item.name_status, "")]
         self.body.addWidget(plain_label(" · ".join(m for m in meta if m)))
         button = document_button(self.shell, item.kind, item.data_id, item.source_id) if self.screen in ("list", "viewer") else None

@@ -606,6 +606,8 @@ class DungeonService:
                 for e in self._inventory(s.ref.source_id):
                     others.setdefault(e.ref.path, []).append(labels[s.ref.source_id])
         out = []
+        if limit is not None:           # the viewer shows a few: colour tables are not pictures of the place
+            entries = sorted(entries, key=lambda e: "colour_grade" in e.ref.path.casefold())
         for e in entries:
             if not e.ref.path.casefold().endswith(".png"):
                 continue
