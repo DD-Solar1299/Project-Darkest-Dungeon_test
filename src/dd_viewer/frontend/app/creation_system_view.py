@@ -1,28 +1,37 @@
 """System tab of System & Overhaul Creation: pick a recipe, fill the form, save the files as a mod."""
-from PySide6.QtWidgets import QCheckBox, QGridLayout, QGroupBox, QHeaderView, QTableWidget, QVBoxLayout, QWidget
+from collections.abc import Mapping
 
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QCheckBox, QGridLayout, QGroupBox, QHeaderView, QScrollArea, QTableWidget, QVBoxLayout, QWidget
+
+from dd_viewer.frontend.app.creation_map_view import MapView
 from dd_viewer.frontend.components.primitives import ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
-from dd_viewer.shared.models.creation import RECIPE_BY_ID, RECIPES
+from dd_viewer.shared.models.creation import MAP_HALLS, RECIPE_BY_ID, RECIPES
 
 # Wording of the choices of a form field, when it is not the plain list for that field name.
 CHOICE_WORDS = {"stat": "stat.", "stat2": "stat.", "condition": "rule.", "action": "act.", "carrier": "carrier.", "tone": "tone.",
-                "ending": "ending.", "sort": "sort.", "skill_buff": "stat."}
+                "ending": "ending.", "sort": "sort.", "skill_buff": "stat.", "room": "room.", "right": "hall.", "up": "hall.", "form": "form."}
 ROW_HEIGHT = 48                             # an input with its padding, without cutting Korean letters
 
 
-def input_widget(words, form, value, changed, name, samples=None):
-    """One input for a form field. ``changed(value)`` gets the raw value; the service checks it."""
+def input_widget(words, form, value, changed, name, samples=None, hero=None):
+    """One input for a form field. ``changed(value)`` gets the raw value; the service checks it.
+    ``hero`` narrows a list of hero skills to those of one hero."""
     if form.kind in ("choice", "sample"):
         widget = SelectField()
         if form.kind == "choice":
             for choice in form.choices:
                 widget.addItem(words(CHOICE_WORDS[form.key] + choice), choice)
         else:
-            ids = sorted((samples or {}).get(form.choices[0], ()))
+            records = (samples or {}).get(form.choices[0]) or {}
+            own = f"{hero}/" if hero and form.choices[0] == "hero_skill" else ""
+            ids = sorted(i for i in records if i.startswith(own))
             widget.addItem(words("sample_pick" if ids else "sample_none"), "")
             for ident in ids if value in ids or not value else [value, *ids]:       # a missing one stays visible
-                widget.addItem(ident, ident)
+                record = records.get(ident)
+                title = record.get("name", "") if isinstance(record, Mapping) else ""
+                widget.addItem(f"{title} ({ident.removeprefix(own)})" if title else ident.removeprefix(own), ident)
         widget.setCurrentIndex(max(0, widget.findData(value)))
         widget.activated.connect(lambda *_: changed(widget.currentData()))
     elif form.kind == "check":
@@ -33,6 +42,7 @@ def input_widget(words, form, value, changed, name, samples=None):
         widget = TextField()
         widget.setMaxLength(2000 if form.key == "text" else 200)
         widget.setText(str(value))
+        widget.setCursorPosition(0)                 # a long text shows its start
         if form.kind == "keep":
             widget.setPlaceholderText(words("keep"))
         widget.textEdited.connect(changed)
@@ -80,13 +90,23 @@ class SystemView(QWidget):
         f.bind(self.fields_box.setTitle, "recipe_fields")
         self.fields_grid = QGridLayout(self.fields_box)
         root.addWidget(self.fields_box)
+        self.map = MapView(panel.words)
+        self.map.room_clicked.connect(self.map_room)
+        self.map.hall_clicked.connect(self.map_hall)
+        self.map_hint = f.label("map_hint")
+        root.addWidget(self.map_hint)
+        self.map_area = QScrollArea()
+        self.map_area.setWidget(self.map)
+        self.map_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        root.addWidget(self.map_area)
         self.rows_title = plain_label()
         root.addWidget(self.rows_title)
         self.rows = QTableWidget()
         self.rows.setObjectName("creationRows")
         self.rows.setMinimumHeight(230)
+        self.rows.currentCellChanged.connect(lambda *_: self.draw_map())
         root.addWidget(self.rows)
-        self.add_row_button = f.button("add_row", "creationAddRow", self.add_row)
+        self.add_row_button = f.button("add_row", "creationAddRow", lambda *_: self.add_row())
         self.remove_row_button = f.button("remove_row", "creationRemoveRow", self.remove_row)
         f.row(root, self.add_row_button, self.remove_row_button)
         self.preview_button = f.button("preview", "creationPreview", self.preview)
@@ -148,10 +168,14 @@ class SystemView(QWidget):
         self.fields = {}
         for i, form in enumerate(spec.fields):
             put = lambda value, key=form.key: self._put(state["values"], key, value)
-            self.fields[form.key] = widget = input_widget(self.words, form, state["values"][form.key], put, "creationField_" + form.key, self.panel.samples)
+            if form.key == "hero":
+                put = self.hero_picked
+            self.fields[form.key] = widget = input_widget(self.words, form, state["values"][form.key], put, "creationField_" + form.key, self.panel.samples, state["values"].get("hero"))
             self.fields_grid.addWidget(plain_label(self.words("c." + form.key), wrap=False), i // 2, i % 2 * 2)
             self.fields_grid.addWidget(widget, i // 2, i % 2 * 2 + 1)
         self.fields_box.setVisible(bool(spec.fields))
+        for widget in (self.map_hint, self.map_area):
+            widget.setVisible(spec.recipe_id == "map")
         self._show_rows()
         if keep:
             self.render()
@@ -167,11 +191,11 @@ class SystemView(QWidget):
         header = self.rows.horizontalHeader()
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         for c, form in enumerate(spec.columns):
-            self.rows.setColumnWidth(c, {"choice": 170, "sample": 230, "text": 150}.get(form.kind, 90))
+            self.rows.setColumnWidth(c, {"choice": 170, "sample": 230, "text": 250 if form.key == "monsters" else 150}.get(form.kind, 90))
         for r, row in enumerate(state["rows"]):
             for c, form in enumerate(spec.columns):
                 put = lambda value, target=row, key=form.key: self._put(target, key, value)
-                self.rows.setCellWidget(r, c, input_widget(self.words, form, row[form.key], put, f"creationRow{r}_{form.key}", self.panel.samples))
+                self.rows.setCellWidget(r, c, input_widget(self.words, form, row[form.key], put, f"creationRow{r}_{form.key}", self.panel.samples, state["values"].get("hero")))
         self.rows.verticalHeader().setDefaultSectionSize(ROW_HEIGHT)
         if state["rows"]:
             self.rows.setCurrentCell(len(state["rows"]) - 1 if select is None else select, 0)
@@ -182,10 +206,46 @@ class SystemView(QWidget):
         target[key] = value
         self.stale()
 
-    def add_row(self):
+    def hero_picked(self, hero):
+        """Skills belong to a hero, so the ones chosen for another are cleared."""
+        state, spec = self.state(), self.spec()
+        for forms, targets in ((spec.fields, [state["values"]]), (spec.columns, state["rows"])):
+            for form in forms:
+                if form.choices == ("hero_skill",):
+                    for target in targets:
+                        target[form.key] = ""
+        state["values"]["hero"] = hero
+        self.show_recipe()
+
+    # -- map picture
+    def draw_map(self):
+        if self.spec().recipe_id == "map":
+            state = self.state()
+            self.map.show_rows(state["rows"], state["values"]["start"], self.rows.currentRow())
+            self.map_area.setFixedHeight(self.map.height() + self.map_area.horizontalScrollBar().sizeHint().height() + 2 * self.map_area.frameWidth())
+
+    def map_room(self, x, y):
+        """Selects the room of a place, or adds one there."""
+        rows = self.state()["rows"]
+        at = next((i for i, row in enumerate(rows) if (str(row["x"]).strip(), str(row["y"]).strip()) == (str(x), str(y))), None)
+        if at is not None:
+            self.rows.setCurrentCell(at, 0)
+        elif len(rows) < self.spec().max_rows:
+            self.add_row(len(rows), x=x, y=y)
+
+    def map_hall(self, x, y, way):
+        """The next kind of hall between two rooms, starting over after the last."""
+        rows = self.state()["rows"]
+        at = next(i for i, row in enumerate(rows) if (int(row["x"]), int(row["y"])) == (x, y))
+        rows[at][way] = MAP_HALLS[(MAP_HALLS.index(rows[at][way]) + 1) % len(MAP_HALLS)]
+        self._show_rows(at)
+        self.stale()
+
+    def add_row(self, at=None, **values):
         state = self.state()
-        at = self.rows.currentRow() + 1 if state["rows"] else 0
-        state["rows"].insert(at, {c.key: c.default for c in self.spec().columns})
+        if at is None:
+            at = self.rows.currentRow() + 1 if state["rows"] else 0
+        state["rows"].insert(at, {**{c.key: c.default for c in self.spec().columns}, **values})
         self._show_rows(at)
         self.stale()
 
@@ -199,6 +259,7 @@ class SystemView(QWidget):
     # ------------------------------------------------------------ result
     def stale(self, *_):
         self.built = self.saved = self.message = None
+        self.draw_map()
         self.render()
 
     def _arguments(self):

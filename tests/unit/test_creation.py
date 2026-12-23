@@ -1,17 +1,25 @@
 """Creation plans (checks, reviews, storage) and system recipes (files, refusals)."""
+from base64 import b64decode
 import json
 import re
 from pathlib import Path
+from uuid import UUID, uuid4
 
 import pytest
 
+from dd_viewer.backend.discovery.scanner import classify
 from dd_viewer.backend.localization.loc2 import compile_string_table
+from dd_viewer.backend.parser.formats import parse_bytes
+from dd_viewer.backend.save import dson
 from dd_viewer.backend.services.creation import ai, plans, recipes, tools
 from dd_viewer.backend.services.creation.service import COMMANDS, CreationService, create
 from dd_viewer.backend.settings.creation_plan_storage import CreationPlanStorage, PlanChanged
-from dd_viewer.backend.settings.workspace_save_storage import FileWorkspaceSaveStorage, SessionWorkspaceSaveStorage
+from dd_viewer.backend.settings.workspace_save_storage import FileWorkspaceSaveStorage, SavedProject, SessionWorkspaceSaveStorage, now
+from dd_viewer.backend.settings.workspace_export import export_project
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.models import creation as model
+from dd_viewer.shared.models.workspace import WorkspaceFile
+from dd_viewer.backend.workspace.serializer import LexicalSerializer
 from tests.unit.test_catalog import index, put
 from tests.unit.test_mod_builder import put as put_mod, snapshot
 
@@ -270,12 +278,15 @@ def test_ids_from_registered_data(tmp_path):
     put(base, "campaign/town_events/x.town_events.events.json", b'{"events":[{"id":"fair","data":[]}]}')
     put(base, "effects/x.effects.darkest", ("\n".join(EFFECTS.values()) + '\neffect: .name "Plain" .target "target" .chance 100% .stun 1\n').encode())
     put(base, "campaign/quest/x.quest.plot_quests.json", json.dumps({"plot_quests": [QUEST]}).encode())
+    put(base, "heroes/wolf/wolf.info.darkest", WOLF.encode())
     store, scopes = index(tmp_path)[:2]
     allowed = tuple(s.ref.source_id for s in scopes)
     result = create(store).read(Query("creation.ids", "english"), allowed_sources=allowed)
     assert "tough" in result.data["quirk"] and result.data["town_event"] == ("fair",) and "skeleton_defender_A" in result.data["monster"]
     samples = create(store).read(Query("creation.samples", "english"), allowed_sources=allowed, scopes=scopes).data
     assert dict(samples["effect"]).keys() >= EFFECTS.keys() and "Plain" not in samples["effect"] and json.loads(samples["quest"]["plot_old"]["text"]) == QUEST
+    assert samples["hero"]["wolf"]["path"] == "heroes/wolf/wolf.info.darkest" and {"wolf/turn", "wolf/bite", "wolf/punch"} <= samples["hero_skill"].keys()
+    assert make("modes", values={"hero": "wolf", "limit": ""}, rows=[{"skill": "wolf/punch", "form": "both"}], samples=samples)["ok"]
     assert make("combat", rows=[{"sample": n} for n in EFFECTS], samples=samples)["ok"]
     assert create(store).read(Query("creation.nothing", "english"), allowed_sources=allowed).errors
 
@@ -324,6 +335,110 @@ def test_quests_open_one_after_another():
     assert 'town_quest_name_om_quest1' in names and "첫째" in names and "First" in names and "옛것" not in names and names.count("첫째") == 2 and "%s 출발" in names and "plot_old" not in names
     assert "quest_progression" in levels(built, "warning")
     assert "id_taken" in levels(make("quests", rows=rows, samples={"quest": {**SAMPLES["quest"], "om_quest1": SAMPLES["quest"]["plot_old"]}}), "error")
+
+
+MAP = {"name": "안개", "name_en": "Fog", "sample": "plot_old", "hall_monsters": "bone_A bone_A", "hall_curio": "crate"}
+ROOMS = [{"right": "battle"}, {"x": 2, "right": "trap", "up": "curio", "room": "battle_curio", "monsters": "bone_A, bone_B", "curio": "altar"}, {"x": 3}, {"x": 2, "y": 2}]
+
+
+def test_map_is_a_file_the_reader_understands(tmp_path):
+    built = make("map", values=MAP, rows=ROOMS, known={"monster": ("bone_A",), "curio": ("altar", "crate")}, samples=SAMPLES)
+    assert built["ok"], built["findings"]
+    assert [f["detail"] for f in built["findings"] if f["code"] == "condition_unknown"] == ["2: bone_B"]
+    quest = json.loads(files(built)["campaign/quest/om.quest.plot_quests.json"])["plot_quests"][0]["quest"]
+    assert quest["map_name"] == "om_map" and quest["dungeon"] == "crypts"
+    assert files(built)["dungeons/crypts/om.crypts.1.mash.darkest"] == ("named: .name om_map_1 .chance 1 .types bone_A bone_A\n"
+                                                                       "named: .name om_map_2 .chance 1 .types bone_A bone_B\n")
+    raw = b64decode(next(f["data"] for f in built["files"] if f["path"] == "maps/om_map.dm"))
+    whole = dson.decode(raw)
+    root = whole["base_root"]["map"] if "base_root" in whole else whole["map"]
+    fixed, live = root["static_dynamic"]["static_save"], root["static_dynamic"]["areas"]
+    fixed = fixed.get("base_root", fixed)["areas"]
+    assert list(fixed) == list(live) == ["rooA", "corA", "rooB", "corB", "rooC", "corC", "rooD"]
+    assert root["entrance_id"] == fixed["rooA"]["id"] and fixed["rooA"]["door0"]["area_to"] == fixed["corA"]["id"] == fixed["rooB"]["door4"]["area_to"]
+    assert live["rooB"]["tiles"]["tile0"]["content"] == 6 and live["rooB"]["tiles"]["tile0"]["mash_name"] == "om_map_2"
+    assert fixed["rooB"]["tiles"]["tile0"]["curio_prop"] == dson.string_hash("altar")
+    assert [t["content"] for t in live["corA"]["tiles"].values()] == [0, 0, 0, 1, 0, 0]
+    saves = FileWorkspaceSaveStorage(tmp_path / "saves")
+    values, blank = {**recipes.start("map")["values"], **MAP}, recipes.blank_row(model.RECIPE_BY_ID["map"])
+    saved = CreationService(saves=saves, app_root=tmp_path).save_mod("map", "om", "O", values, [{**blank, **r} for r in ROOMS], None, SAMPLES)
+    assert saved["refused"] is None
+    kept = next(f for f in saves.get(UUID(saved["workspace_id"])).files if f.path.endswith(".dm"))
+    assert kept.content == raw
+
+
+@pytest.mark.parametrize("recipe, values, rows, samples", [("map", MAP, ROOMS, SAMPLES), ("modes", None, [{"skill": "knight/lance"}], None)])
+def test_new_recipes_export_as_a_mod(tmp_path, recipe, values, rows, samples):
+    built = make(recipe, values=values or FORM, rows=rows, samples=samples or HEROES)
+    made = tuple(WorkspaceFile(uuid4(), f["path"], b64decode(f["data"]) if "data" in f else f["content"].encode()) for f in built["files"])
+    out = export_project(tmp_path / "out", SavedProject(uuid4(), 1, now(), made), inspect=LexicalSerializer(classify=classify, parse=parse_bytes).inspect)
+    assert not out.blocked and not out.loc2_skipped
+    folder = Path(out.folder)
+    assert all((folder / f.path).read_bytes() == f.content for f in made)
+
+
+@pytest.mark.parametrize("values, rows, code", [({}, [{}, {"x": 9}], "map_place"), ({}, [{}, {}], "map_same_place"), ({}, [{"right": "open"}, {"y": 2}], "map_no_neighbour"),
+    ({}, [{}, {"x": 2}], "map_unreachable"), ({"start": 5}, ROOMS, "map_start"), ({"hall": 2}, ROOMS, "map_hall"), ({"difficulty": 0}, ROOMS, "map_difficulty"),
+    ({"hall_monsters": ""}, ROOMS, "map_monsters"), ({"hall_curio": "a b"}, ROOMS, "map_curio"), ({"sample": ""}, ROOMS, "no_sample")])
+def test_map_refusals(values, rows, code):
+    built = make("map", values={**MAP, **values}, rows=rows, samples=SAMPLES)
+    assert not built["ok"] and code in levels(built, "error") and not built["files"]
+
+
+HERO = """combat_skill: .id "hit" .level 0 .type "melee" .atk 85% .launch 21 .target 12 .effect "Stun 1"
+combat_skill: .id "hit" .level 1 .type "melee" .atk 90% .launch 21 .target 12 .effect "Stun 2"
+combat_skill: .id "shout" .level 0 .heal 1 1 .launch 1234 .target @1234
+combat_skill: .id "shout" .level 1 .heal 2 2 .launch 1234 .target @1234
+combat_skill: .id "lance" .level 0 .type "melee" .atk 85% .launch 34 .target 234
+combat_move_skill: .id "move" .level 0 .type "move" .move 1 1 .launch 4321
+armour: .name "knight_armour_0" .def 5% .prot 0 .hp 33 .spd 0
+skill_selection: .can_select_combat_skills true .number_of_selected_combat_skills_max 4
+generation: .is_generation_enabled true .number_of_random_combat_skills 4
+"""
+WOLF = """combat_skill: .id "turn" .level 0 .valid_modes human beast .human_effects to_beast .beast_effects to_human .per_battle_limit 2
+combat_skill: .id "bite" .level 0 .atk 80% .valid_modes beast
+combat_skill: .id "punch" .level 0 .atk 80% .valid_modes human
+mode: .id human .is_raid_default true
+mode: .id beast .stress_damage_per_turn 6
+"""
+HEROES = {"hero": {n: {"text": t, "path": f"heroes/{n}/{n}.info.darkest", "name": ""} for n, t in (("knight", HERO), ("wolf", WOLF))},
+          "hero_skill": {k: {"name": ""} for k in ("knight/hit", "knight/shout", "knight/lance", "wolf/turn", "wolf/bite", "wolf/punch")}}
+FORM = {"hero": "knight", "switch": "knight/shout", "name": "광전사", "name_en": "Berserk", "stress": "3", "stat": "crit", "amount": 5}
+
+
+def test_second_form_for_a_hero():
+    built = make("modes", values=FORM, rows=[{"skill": "knight/lance"}], samples=HEROES)
+    assert built["ok"], built["findings"]
+    lines, before = files(built)["heroes/knight/knight.info.darkest"].splitlines(), HERO.splitlines()
+    assert lines[0] == before[0] + " .valid_modes om_base om_form" and lines[4].endswith(".valid_modes om_form") and lines[6] == before[6]
+    turn = lines[3]
+    assert '.level 1 ' in turn and ".heal" not in turn and ".om_base_effects om_to_form om_form_bonus .om_form_effects om_to_base" in turn and ".per_battle_limit 2" in turn
+    assert ".can_select_combat_skills false .number_of_selected_combat_skills_max 3" in lines[7] and lines[8].endswith("skills 3")
+    assert lines[-2:] == ["mode: .id om_base .is_raid_default true", "mode: .id om_form .battle_complete_combat_skill_id shout .stress_damage_per_turn 3"]
+    effects = files(built)["effects/om.effects.darkest"]
+    assert '.name "om_to_form" .target "performer" .set_mode om_form' in effects and '.buff_ids "om_form_buff" .duration 4' in effects
+    buff = json.loads(files(built)["shared/buffs/om.buffs.json"])["buffs"][0]
+    assert buff["rule_type"] == "in_mode" and buff["rule_data"]["string"] == "om_form"
+    texts = files(built)["localization/om.string_table.xml"]
+    assert "str_skill_mode_info_om_form" in texts and "combat_skill_name_knight_shout" in texts and "변신: 광전사" in texts
+    assert {"mode_look", "mode_whole_file"} <= set(levels(built, "warning"))
+
+
+def test_a_hero_that_already_transforms_keeps_its_forms():
+    built = make("modes", values={"hero": "wolf", "limit": ""}, rows=[{"skill": "wolf/punch", "form": "both"}], samples=HEROES)
+    assert built["ok"], built["findings"]
+    lines, before = files(built)["heroes/wolf/wolf.info.darkest"].splitlines(), WOLF.splitlines()
+    assert [i for i, (a, b) in enumerate(zip(lines, before, strict=True)) if a != b] == [2] and lines[2].endswith(".valid_modes human beast")
+    assert set(files(built)) == {"project.xml", "heroes/wolf/wolf.info.darkest"} and "mode_look" not in levels(built, "warning")
+
+
+@pytest.mark.parametrize("values, rows, code", [({"hero": ""}, [{}], "mode_hero"), ({"switch": "wolf/turn"}, [{}], "mode_skill"), ({"name": ""}, [{}], "mode_name"),
+    ({}, [{"skill": "wolf/bite"}], "mode_skill"), ({}, [{"skill": "knight/hit"}] * 2, "mode_skill_twice"), ({}, [{"skill": "knight/shout"}], "mode_switch_row"),
+    ({}, [{"skill": "knight/hit"}, {"skill": "knight/lance"}], "mode_no_skill"), ({"limit": 0}, [{}], "mode_limit"), ({"stress": -1}, [{}], "bad_value"),
+    ({"amount": 0}, [{}], "no_effect"), ({"duration": 0}, [{}], "duration")])
+def test_form_refusals(values, rows, code):
+    built = make("modes", values={**FORM, **values}, rows=rows, samples=HEROES)
+    assert not built["ok"] and code in levels(built, "error") and not built["files"]
 
 
 # ---------------------------------------------------------------- outside AI
@@ -465,7 +580,7 @@ def test_every_word_has_text():
     has = lambda *keys: [k for k in keys if "alpha.creation." + k not in TEXTS["ko"]]
     source = {n: (SRC / n).read_text(encoding="utf-8") for n in ("backend/services/creation/plans.py", "backend/services/creation/recipes.py",
         "backend/services/creation/ai.py", "backend/services/creation/tools.py", "backend/services/creation/service.py", "frontend/app/creation_panel.py",
-        "frontend/app/creation_plan_view.py", "frontend/app/creation_system_view.py", "frontend/app/creation_ai_view.py", "frontend/app/creation_tools_view.py")}
+        "frontend/app/creation_plan_view.py", "frontend/app/creation_system_view.py", "frontend/app/creation_ai_view.py", "frontend/app/creation_tools_view.py", "frontend/app/creation_map_view.py")}
     found = re.findall(r'add\([^,]*?"(?:error|warning|info)"(?: if [^,]*)?, "(\w+)"', source["backend/services/creation/plans.py"])
     assert len(found) > 15 and not has(*(f"f.{c}" for c in {*found, "support_engine", "support_external", "support_unknown", "ends", "no_end", "needs_missing"} - {"support_"}))
     built = re.findall(r'found\.add\("\w+", "(\w+)"', source["backend/services/creation/recipes.py"])
@@ -482,7 +597,7 @@ def test_every_word_has_text():
                            ("ai.do.", ("accepted", "rejected", "held")), ("ai.type.", kinds), ("tab_", model.VIEWS), ("k.", model.PLAN_KINDS), ("t.", model.TYPE_BY_ID), ("d.", model.DOMAINS), ("i.", model.INTENTS), ("p.", model.PROGRESS),
                            ("s.", model.SUPPORT), ("l.", model.LINK_KINDS), ("stat.", model.STATS), ("rule.", model.CONDITIONS), ("act.", model.ACTIONS),
                            ("carrier.", model.CARRIERS), ("tone.", model.TONES), ("recipe.", model.RECIPE_BY_ID), ("about.", model.RECIPE_BY_ID),
-                           ("rows.", model.RECIPE_BY_ID), ("r.", ("none", "done", "stale")), ("sort.", ("disease", "quirk")), ("ending.", ("stay", "loop", "death")),
+                           ("rows.", model.RECIPE_BY_ID), ("r.", ("none", "done", "stale")), ("sort.", ("disease", "quirk")), ("ending.", ("stay", "loop", "death")), ("room.", model.MAP_ROOMS), ("hall.", model.MAP_HALLS), ("form.", model.MODE_FORMS),
                            ("c.", {f.key for r in model.RECIPES for f in (*r.fields, *r.columns)})):
         assert not has(*(prefix + v for v in values))
     used = {k for n, text in source.items() if "frontend" in n for k in re.findall(r'(?:words|label|button|bind|field|select|_box)\((?:[\w.]+, )?"([\w.]+)"', text)}

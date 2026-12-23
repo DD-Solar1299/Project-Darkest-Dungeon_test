@@ -5,6 +5,7 @@ from time import monotonic, sleep
 import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QGuiApplication
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QFileDialog, QLabel
 
 from dd_viewer.backend.services.common.navigation import RouteRegistry
@@ -207,6 +208,38 @@ def test_recipes_screens_and_language(window):
     panel.translate()
     assert panel.tabs.tabText(0) == "Creation plan" and panel.plan_view.save_button.text() == "Save plan"
     assert panel.system_view.recipe.itemText(0) == english["alpha.creation.recipe.progression"]
+
+
+def test_draw_a_map(window):
+    view = window.module_panels["creation"].system_view
+    view.open_recipe("map")
+    assert not view.map_area.isHidden() and view.rows.rowCount() == 4
+    click = lambda point: QTest.mouseClick(view.map, Qt.MouseButton.LeftButton, pos=point.toPoint())
+    click(view.map._middle(3, 2))
+    rows = view.state()["rows"]
+    assert (rows[4]["x"], rows[4]["y"]) == (3, 2) and view.rows.currentRow() == 4
+    between = (view.map._middle(2, 2) + view.map._middle(3, 2)) / 2
+    click(between)
+    click(between)
+    assert rows[3]["right"] == "battle" and view.rows.currentRow() == 3
+    click(view.map._middle(1, 1))
+    assert view.rows.currentRow() == 0 and len(rows) == 5
+    type_in(view.rows.cellWidget(4, 0), "x")            # a place that is not a number is only left out of the picture
+    assert not view.map.grab().isNull() and view.map.target(between)[0] == "room"
+    view.open_recipe("events")
+    assert view.map_area.isHidden()
+
+
+def test_hero_skills_follow_the_hero(window):
+    view = window.module_panels["creation"].system_view
+    view.panel.samples = {"hero": {"a": {"name": "가"}, "b": {"name": ""}}, "hero_skill": {"a/x": {"name": "베기"}, "b/y": {"name": ""}}}
+    view.open_recipe("modes")
+    pick(view.fields["hero"], "a")
+    switch = view.fields["switch"]
+    assert view.fields["hero"].currentText() == "가 (a)" and [switch.itemText(i) for i in range(1, switch.count())] == ["베기 (x)"]
+    pick(switch, "a/x")
+    pick(view.fields["hero"], "b")
+    assert view.state()["values"]["switch"] == "" and view.rows.cellWidget(0, 0).itemData(1) == "b/y"
 
 
 def test_unreadable_mod_is_explained(window, tmp_path):

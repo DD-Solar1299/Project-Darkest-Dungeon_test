@@ -4,16 +4,19 @@ Every file is additive (own name + fixed suffix), so nothing of the game or anot
 replaced. Only fields seen in the original game and official DLC files are written. How the parts
 act together in the game has not been run, and every result says so.
 """
+from base64 import b64encode
 import json
 import re
 from uuid import uuid4
 
 from dd_viewer.backend.localization.loc2 import Loc2Error, compile_string_table
+from dd_viewer.backend.services.creation import map_file
 from dd_viewer.backend.services.hamlet.mod_maker import references as event_references
 from dd_viewer.backend.services.modding import codex_template as ct
 from dd_viewer.shared.models.codex_draft import DRAFT_BY_ID, Draft
 from dd_viewer.backend.parser.formats import parse_darkest
-from dd_viewer.shared.models.creation import ACTIONS, CONDITIONS, PLAIN_STATS, RECIPE_BY_ID, SPECIAL_EFFECTS, STATS
+from dd_viewer.shared.models.creation import ACTIONS, CONDITIONS, MAP_SIZE, PLAIN_STATS, RECIPE_BY_ID, SPECIAL_EFFECTS, STATS
+from dd_viewer.shared.models.dungeon import MAX_SLOTS
 
 MAX_NUMBER = 1_000_000
 _DATA_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,63}")
@@ -66,7 +69,7 @@ def _read(form, value, where, found):
 def build(recipe_id, mod_id, title, values, rows, known=(), samples=None):
     """``samples`` = {group: {ID: record}} from ``creation.samples``.
 
-    {"ok", "files": [{path, content}], "resources": [paths], "findings", "made": [{type, id, name}]}. Writes nothing."""
+    {"ok", "files": [{path, content}], "resources": [paths], "findings", "made": [{type, id, name}]}. A binary file has its bytes in "data" (base64) and a readable picture in "content". Writes nothing."""
     recipe = RECIPE_BY_ID.get(recipe_id)
     found = _Findings()
     if recipe is None:
@@ -86,20 +89,39 @@ def build(recipe_id, mod_id, title, values, rows, known=(), samples=None):
         return _events(mod_id, title, rows, known, found)
     if recipe_id == "quests":
         return _quests(mod_id, title, values, rows, (samples or {}).get("quest") or {}, found)
+    if recipe_id == "map":
+        return _map(mod_id, title, values, rows, known, (samples or {}).get("quest") or {}, found)
+    if recipe_id == "modes":
+        return _modes(mod_id, title, values, rows, known, samples or {}, found)
     if recipe_id == "combat":
         drafts, made = _combat(mod_id, rows, known, (samples or {}).get("effect") or {}, found)
     else:
         drafts, made = (_progression if recipe_id == "progression" else _conditional)(mod_id, values, rows, known, found)
     if not drafts:
         return _result(found)
+    files, resources = _codex_files(mod_id, title, drafts, known, found)
+    return _result(found, files, resources, made)
+
+
+def _codex_files(mod_id, title, drafts, known, found):
+    """(files, pictures to add) of codex records; their findings are added to ``found``."""
     # Every ID group is present, empty when nothing was read: the maker then reports it as unchecked.
     groups = {**dict.fromkeys(ct._KIND_WORDS, frozenset()), **known}
     planned = ct.plan(tuple(drafts), mod_id=mod_id, title=title, known=tuple(groups.items()))
     # The codex maker words its own findings; its note on .loc2 is about writing a folder, not a saved copy.
     found.extend({"level": f.level, "code": "", "detail": f.message + (f" ({f.path})" if f.path else "")}
                  for f in planned.findings if f.code not in ("loc_build", "not_game_tested"))
-    files = [{"path": f.path, "content": f.content} for f in planned.files if f.content is not None]
-    return _result(found, files, [f.path for f in planned.files if f.content is None], made)
+    return [{"path": f.path, "content": f.content} for f in planned.files if f.content is not None], [f.path for f in planned.files if f.content is None]
+
+
+def _table(mod_id, entries, found):
+    """The file of the mod's own texts, checked the way the export will compile it."""
+    path, table = f"localization/{mod_id}.string_table.xml", ct._names_xml(entries)
+    try:
+        compile_string_table(path, table.encode())
+    except Loc2Error as error:
+        found.add("error", "bad_text", error)
+    return {"path": path, "content": table}
 
 
 def _result(found, files=(), resources=(), made=()):
@@ -281,7 +303,8 @@ def _combat(mod_id, rows, known, samples, found):
 
 # ---------------------------------------------------------------- quests that open one after another
 
-def _quests(mod_id, title, values, rows, samples, found):
+def _quests(mod_id, title, values, rows, samples, found, place=None, more=()):
+    """``place``: values laid over each quest, and ``more``: files that go with them, when the quests get a map of their own."""
     out, entries, made, before = [], [], [], values["after"]
     if before and not _DATA_ID.fullmatch(before):
         found.add("error", "condition_id", "after")
@@ -304,6 +327,7 @@ def _quests(mod_id, title, values, rows, samples, found):
         if quest.get("is_progression"):
             found.add("warning", "quest_progression", f"{i}: {row['sample']}")
         inner = quest.get("quest") if isinstance(quest.get("quest"), dict) else {}
+        inner.update(place or {})
         reward = inner.get("completion_reward") if isinstance(inner.get("completion_reward"), dict) else {}
         items = (reward.get("items_definition") or {}).get("items") or {}
         gold = next((x for x in (items.values() if isinstance(items, dict) else items) if isinstance(x, dict) and x.get("type") == "gold"), {})
@@ -330,19 +354,214 @@ def _quests(mod_id, title, values, rows, samples, found):
         before = ident
     if not out:
         return _result(found)
-    found.add("info", "quest_map")
+    if place is None:
+        found.add("info", "quest_map")
     found.add("info", "quest_log")
     found.add("info", "quest_chain")
     files = [{"path": "project.xml", "content": ct._project(title)},
-             {"path": f"campaign/quest/{mod_id}.quest.plot_quests.json", "content": json.dumps({"plot_quests": out}, ensure_ascii=False, indent=2) + "\n"}]
+             {"path": f"campaign/quest/{mod_id}.quest.plot_quests.json", "content": json.dumps({"plot_quests": out}, ensure_ascii=False, indent=2) + "\n"}, *more]
     if entries:
-        path, table = f"localization/{mod_id}.string_table.xml", ct._names_xml(entries)
-        try:
-            compile_string_table(path, table.encode())
-        except Loc2Error as error:
-            found.add("error", "bad_text", error)
-        files.append({"path": path, "content": table})
+        files.append(_table(mod_id, entries, found))
     return _result(found, files, (), made)
+
+
+# ---------------------------------------------------------------- a map of its own with the quest that uses it
+
+def _map(mod_id, title, values, rows, known, samples, found):
+    name, fights, spots = f"{mod_id}_map", {}, {}
+
+    def fight(text, where):
+        """The ``named:`` encounter of one battle; the same party is written once."""
+        party = tuple(text.replace(",", " ").split())
+        if not 1 <= len(party) <= MAX_SLOTS or not all(_DATA_ID.fullmatch(m) for m in party):
+            found.add("error", "map_monsters", where)
+            return ""
+        for monster in party:
+            if known.get("monster") and monster not in known["monster"]:
+                found.add("warning", "condition_unknown", f"{where}: {monster}")
+        return fights.setdefault(party, f"{mod_id}_map_{len(fights) + 1}")
+
+    def curio(text, where):
+        if not _DATA_ID.fullmatch(text):
+            found.add("error", "map_curio", where)
+            return ""
+        if known.get("curio") and text not in known["curio"]:
+            found.add("warning", "condition_unknown", f"{where}: {text}")
+        return text
+
+    rooms = []
+    for i, row in enumerate(rows, 1):
+        spot = row["x"], row["y"]
+        if not all(1 <= n <= MAP_SIZE for n in spot):
+            found.add("error", "map_place", f"{i}")
+        elif spot in spots:
+            found.add("error", "map_same_place", f"{spots[spot]}, {i}")
+        spots.setdefault(spot, i)
+        room = {**row, "fight": fight(row["monsters"], f"{i}") if "battle" in row["room"] else "",
+                "curio": curio(row["curio"], f"{i}") if "curio" in row["room"] or "treasure" in row["room"] else ""}
+        for way in ("right", "up"):
+            room[way + "_fight"] = fight(values["hall_monsters"], "hall_monsters") if row[way] == "battle" else ""
+            room[way + "_curio"] = curio(values["hall_curio"], "hall_curio") if row[way] == "curio" else ""
+        rooms.append(room)
+    joined = {(a, way) for a, _, way, _ in map_file.links(rooms)}
+    for i, room in enumerate(rooms):
+        for way in ("right", "up"):
+            if room[way] != "none" and (i, way) not in joined:
+                found.add("error", "map_no_neighbour", f"{i + 1}")
+    if not 1 <= values["start"] <= len(rooms):
+        found.add("error", "map_start", values["start"])
+    else:
+        lost = map_file.unreachable(rooms, values["start"] - 1)
+        if lost:
+            found.add("error", "map_unreachable", ", ".join(str(i + 1) for i in lost))
+        if rooms[values["start"] - 1]["room"] != "empty":
+            found.add("warning", "map_start_full", values["start"])
+    if not 4 <= values["hall"] <= 12:
+        found.add("error", "map_hall", "4~12")
+    if not 1 <= values["difficulty"] <= 6:
+        found.add("error", "map_difficulty", "1~6")
+    dungeon = values["dungeon"]
+    if not _DATA_ID.fullmatch(dungeon):
+        found.add("error", "condition_id", "dungeon")
+    elif known.get("dungeon") and dungeon not in known["dungeon"]:
+        found.add("warning", "condition_unknown", dungeon)
+    sample = samples.get(values["sample"])
+    goals = (json.loads(sample["text"]).get("quest") or {}).get("goal_ids") if sample else None
+    if goals not in (None, ["explore_all_rooms"]):
+        found.add("warning", "map_goal", ", ".join(map(str, goals)))
+    more = []
+    if not any(f["level"] == "error" for f in found):
+        start = values["start"] - 1
+        more.append({"path": f"maps/{name}.dm", "content": map_file.drawing(rooms, start),
+                     "data": b64encode(map_file.build(rooms, start, values["hall"])).decode("ascii")})
+        if fights:
+            more.append({"path": f"dungeons/{dungeon}/{mod_id}.{dungeon}.{values['difficulty']}.mash.darkest",
+                         "content": "".join(f"named: .name {n} .chance 1 .types {' '.join(party)}\n" for party, n in fights.items())})
+        found.add("info", "map_made", f"{len(rooms)}")
+        if any("trap" in (r["right"], r["up"]) or "obstacle" in (r["right"], r["up"]) for r in rooms):
+            found.add("info", "map_trap")
+    return _quests(mod_id, title, values, [values], samples, found, {"map_name": name, "dungeon": dungeon}, more)
+
+
+# ---------------------------------------------------------------- a second form for a hero
+
+def _modes(mod_id, title, values, rows, known, samples, found):
+    """A changed copy of one hero file. A hero without modes gets two, and one skill becomes the switch, with the fields the
+    Abomination uses; a hero that has them keeps its own modes and switch, and only gets what the form asks for."""
+    hero, sample = values["hero"], (samples.get("hero") or {}).get(values["hero"])
+    if sample is None:
+        found.add("error", "mode_hero")
+        return _result(found)
+    lines = [[n.name, [[f.name, [v.raw for v in f.values]] for f in n.fields]] for n in parse_darkest(sample["text"])[0]]
+
+    def get(line, key):
+        return next((v for k, v in line[1] if k == key), [])
+
+    def put(line, key, *new):
+        """Replaces the field where it stands, or adds it at the end."""
+        field = next((f for f in line[1] if f[0] == key), None)
+        if field is None:
+            line[1].append([key, list(new)])
+        else:
+            field[1] = list(new)
+
+    def ident(line):
+        return "".join(get(line, "id")).strip('"')
+
+    combat, modes = [x for x in lines if x[0] == "combat_skill"], [x for x in lines if x[0] == "mode"]
+    skills, has_form = list(dict.fromkeys(map(ident, combat))), len(modes) > 1
+
+    def skill_of(ref, where):
+        name = ref.removeprefix(hero + "/")
+        if name in skills:
+            return name
+        found.add("error", "mode_skill", where)
+        return ""
+
+    if has_form:
+        usual = next((m for m in modes if get(m, "is_raid_default") == ["true"]), modes[0])
+        form = next(m for m in modes if m is not usual)
+        base_id, form_id = ident(usual), ident(form)
+        turns = [x for x in combat if get(x, base_id + "_effects")]
+        found.add("info", "mode_has", f"{base_id}, {form_id}")
+        if values["switch"]:
+            found.add("warning", "mode_switch_kept")
+        if not turns:
+            found.add("error", "mode_no_switch")
+    else:
+        base_id, form_id = ident(modes[0]) if modes else f"{mod_id}_base", f"{mod_id}_form"
+        switch = skill_of(values["switch"], "switch")
+        turns = [x for x in combat if ident(x) == switch]
+        if not values["name"]:
+            found.add("error", "mode_name")
+        for line in turns:
+            line[1] = [["id", get(line, "id")], ["level", get(line, "level")], ["type", ['"ranged"']], ["atk", ["0%"]], ["dmg", ["0%"]], ["crit", ["0%"]],
+                       ["launch", ["4321"]], ["target", []], ["is_crit_valid", ["True"]], ["valid_modes", [base_id, form_id]],
+                       [base_id + "_effects", [f"{mod_id}_to_form"]], [form_id + "_effects", [f"{mod_id}_to_base"]],
+                       ["is_continue_turn", ["true"]], ["per_turn_limit", ["1"]], ["per_battle_limit", ["2"]], ["is_stall_invalidating", ["false"]], ["refresh_after_each_wave", ["true"]]]
+        form = ["mode", [["id", [form_id]], ["battle_complete_combat_skill_id", [switch]]]]
+        lines += [*([] if modes else [["mode", [["id", [base_id]], ["is_raid_default", ["true"]]]]]), form]
+        for line in lines:
+            if line[0] in ("combat_skill", "combat_move_skill"):
+                put(line, "valid_modes", base_id, form_id)
+            elif line[0] == "skill_selection":
+                # With a choice of four, the switch could be left at home.
+                put(line, "can_select_combat_skills", "false")
+                put(line, "number_of_selected_combat_skills_max", str(len(skills)))
+            elif line[0] == "generation":
+                put(line, "number_of_random_combat_skills", str(len(skills)))
+        found.add("info", "mode_all_skills", len(skills))
+        found.add("warning", "mode_look", ", ".join(f"{a}_{m}" for m in (base_id, form_id) for a in ("combat", "defend", "death")))
+    if values["limit"] != "":
+        if values["limit"] < 1:
+            found.add("error", "mode_limit")
+        for line in turns:
+            put(line, "per_battle_limit", str(values["limit"]))
+    if values["stress"] != "":
+        put(form, "stress_damage_per_turn", str(values["stress"]))
+
+    seen, switches = set(), {ident(x) for x in turns}
+    for i, row in enumerate(rows, 1):
+        name = skill_of(row["skill"], f"{i}") if row["skill"] else ""
+        if not name:
+            continue
+        if name in seen or name in switches:
+            found.add("error", "mode_skill_twice" if name in seen else "mode_switch_row", f"{i}")
+        seen.add(name)
+        for line in combat:
+            if ident(line) == name:
+                put(line, "valid_modes", *{"base": (base_id,), "form": (form_id,), "both": (base_id, form_id)}[row["form"]])
+    if not seen:
+        found.add("warning", "mode_same_skills")
+    for mode in (base_id, form_id):
+        if not any(mode in get(x, "valid_modes") for x in combat if ident(x) not in switches):
+            found.add("error", "mode_no_skill", mode)
+
+    drafts = [] if has_form else [Draft("effect", f'effect: .name "{mod_id}_to_{name}" .target "performer" .set_mode {mode} .chance 100% .on_hit true .on_miss false .queue false')
+                                  for name, mode in (("form", form_id), ("base", base_id))]
+    if values["stat"] != "none":
+        if not values["amount"]:
+            found.add("error", "no_effect", "stat")
+        if not 1 <= values["duration"] <= 100:
+            found.add("error", "duration", values["duration"])
+        ids, buffs = _buffs(f"{mod_id}_form_buff", values["stat"], values["amount"], "in_mode", text=form_id)
+        drafts += [*buffs, Draft("effect", f'effect: .name "{mod_id}_form_bonus" .target "performer" .chance 100% .buff_ids ' + " ".join(f'"{b}"' for b in ids)
+                                 + f' .duration {values["duration"]} .on_hit true .on_miss false .queue false')]
+        for line in turns:
+            put(line, base_id + "_effects", *get(line, base_id + "_effects"), f"{mod_id}_form_bonus")
+    entries, english = [], values["name_en"] or values["name"]
+    if values["name"]:
+        entries += [("koreana", f"str_skill_mode_info_{form_id}", values["name"] + ":"), ("english", f"str_skill_mode_info_{form_id}", english + ":")]
+    if not has_form:
+        key = f"combat_skill_name_{hero}_{'/'.join(switches)}"
+        entries += [("koreana", f"str_skill_mode_info_{base_id}", "원래 모습:"), ("english", f"str_skill_mode_info_{base_id}", "Usual form:"),
+                    ("koreana", key, "변신: " + values["name"]), ("english", key, "Transform: " + english)]
+    found.add("warning", "mode_whole_file", sample["path"])
+    files, resources = _codex_files(mod_id, title, drafts, known, found) if drafts else ([{"path": "project.xml", "content": ct._project(title)}], [])
+    files.append({"path": sample["path"], "content": "".join(f"{name}: " + " ".join(" ".join(("." + k, *v)) for k, v in fields) + "\n" for name, fields in lines)})
+    if entries:
+        files.append(_table(mod_id, entries, found))
+    return _result(found, files, resources, [{"type": "hero", "id": hero, "name": values["name"] or sample["name"] or hero}])
 
 
 # ---------------------------------------------------------------- town events by week, with money in and out
@@ -399,14 +618,9 @@ def _events(mod_id, title, rows, known, found):
         found.add("info", "activity_unchecked")
     for path in resources:
         found.add("warning", "event_image", path)
-    table_path, table = f"localization/{mod_id}.string_table.xml", ct._names_xml(entries)
-    try:
-        compile_string_table(table_path, table.encode())
-    except Loc2Error as error:
-        found.add("error", "bad_text", error)
     files = [{"path": "project.xml", "content": ct._project(title)},
              {"path": f"campaign/town_events/{mod_id}.town_events.events.json", "content": json.dumps({"events": events}, ensure_ascii=False, indent=2) + "\n"},
-             {"path": table_path, "content": table}]
+             _table(mod_id, entries, found)]
     return _result(found, files, resources, made)
 
 

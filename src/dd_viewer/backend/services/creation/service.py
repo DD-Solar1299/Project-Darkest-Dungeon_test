@@ -3,8 +3,10 @@
 ``CreationService`` keeps plans in app data and stores finished mods as saved Workspace copies, which
 Data Files > Export Mod checks and writes out. ``CreationReader`` is the index side (MODULE_READ).
 """
+from base64 import b64decode
 import json
 from pathlib import Path
+import re
 from uuid import UUID, uuid4
 
 from dd_viewer.backend.services.common.codex_drafts import CodexDraftService
@@ -20,6 +22,8 @@ from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severit
 from dd_viewer.shared.models.creation import SPECIAL_EFFECTS
 from dd_viewer.shared.models.parsed import FileKind, ParseStatus
 from dd_viewer.shared.models.workspace import WorkspaceFile, validated_files
+
+HERO_INFO = re.compile(r"(?:^|/)heroes/([^/]+)/\1\.info\.darkest$")
 
 
 class CreationService:
@@ -90,7 +94,7 @@ class CreationService:
         if self.saves is None or not self.saves.persistent:
             return {"built": made, "workspace_id": None, "refused": "no_app_data"}
         try:
-            files = validated_files([WorkspaceFile(uuid4(), f["path"], f["content"].encode()) for f in made["files"]])
+            files = validated_files([WorkspaceFile(uuid4(), f["path"], b64decode(f["data"]) if "data" in f else f["content"].encode()) for f in made["files"]])
             project = SavedProject(uuid4(), 0, now(), files)
             self.saves.save(project)
         except (OSError, ValueError):
@@ -243,8 +247,9 @@ class CreationReader:
         return {k: tuple(sorted(v)) for k, v in out.items()}
 
     def _samples(self, allowed, scopes, cancelled):
-        """{"effect": {name: line}, "quest": {id: {"text": JSON, "texts": [(language, key, text)]}}}; the first source wins."""
-        effects, quests = {}, {}
+        """{"effect": {name: line}, "quest": {id: {"text": JSON, "texts": [(language, key, text)]}}, "hero": {id: {"text", "path", "name"}},
+        "hero_skill": {"hero/skill": {"name"}}}; the first source wins."""
+        effects, quests, heroes, skills, labels = {}, {}, {}, {}, {}
         roots = {s.ref.source_id: s for s in scopes}
         for source_id in allowed:
             own = {}
@@ -260,20 +265,33 @@ class CreationReader:
                         name = next((v.value for f in node.fields if f.name == "name" for v in f.values), "")
                         if name:
                             effects.setdefault(name, darkest_line(node))
+                elif found := HERO_INFO.search(entry.ref.path):
+                    snapshot = self._store.file_snapshot(entry.ref)
+                    nodes = snapshot.parsed.nodes if snapshot and snapshot.parsed and snapshot.parsed.status is ParseStatus.OK else ()
+                    if nodes and found[1] not in heroes:
+                        heroes[found[1]] = {"text": "".join(darkest_line(n) + "\n" for n in nodes), "path": entry.ref.path, "name": ""}
+                        skills.update((f"{found[1]}/{v.value}", {"name": ""}) for n in nodes if n.name == "combat_skill"
+                                      for f in n.fields if f.name == "id" for v in f.values)
                 elif entry.ref.path.casefold().endswith("quest.plot_quests.json") and source_id in roots:
                     parsed = parse_entry(roots[source_id], entry)
                     data = plain(parsed.structured) if parsed.status is ParseStatus.OK else None
                     for quest in (data.get("plot_quests") if isinstance(data, dict) else None) or ():
                         if isinstance(quest, dict) and isinstance(quest.get("id"), str) and quest["id"] and quest["id"] not in quests:
                             own[quest["id"]] = quests[quest["id"]] = {"text": json.dumps(quest, ensure_ascii=False), "texts": []}
-            if own:
+            if own or heroes:
                 # The game's text keys for a quest hold its ID; the longest ID in a key is its owner.
                 ids = sorted(own, key=len, reverse=True)
                 for _, language, key, text in self._store.localization_rows(source_id, ("koreana", "english")):
+                    if key.startswith(("hero_class_name_", "combat_skill_name_")) and (language == "koreana" or key not in labels):
+                        labels[key] = text
                     owner = next((i for i in ids if i in key), None)
                     if owner:
                         own[owner]["texts"].append((language, key, text))
-        return {"effect": effects, "quest": quests}
+        for ident, hero in heroes.items():
+            hero["name"] = labels.get("hero_class_name_" + ident, "")
+        for ident, skill in skills.items():
+            skill["name"] = labels.get("combat_skill_name_" + ident.replace("/", "_"), "")
+        return {"effect": effects, "quest": quests, "hero": heroes, "hero_skill": skills}
 
 
 def create(store):
@@ -290,7 +308,7 @@ COMMANDS = {
     "creation.ids": {"access": "read", "summary": "Record IDs in the registered sources, by kind"},
     "creation.plans": {"access": "read", "summary": "Saved creation plans with progress counts"},
     "creation.samples": {"access": "read", "tier": 2,    # the records are original game text
-                         "summary": "Special combat effects and plot quests the combat and quests forms can start from. "
+                         "summary": "Special combat effects, plot quests, hero files and hero skills the combat, quests, map and modes forms can start from. "
                                     "filters: {\"names_only\": true} for IDs, {\"ids\": [...]} for the records to pass on as samples"},
     "creation.requests": {"access": "read", "summary": "Creation requests the user opened to outside AI programs"},
     **{f"mod.creation.{name}": {"handler": _command(name), "access": access} for name, access in (

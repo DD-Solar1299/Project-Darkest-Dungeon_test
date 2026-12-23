@@ -134,6 +134,11 @@ MONEY_ACTIONS = ("bonus_currency", "event_cost", "provision_item_type_cost_chang
                  "free_activity", "activity_lock")
 TONES = ("neutral", "good", "bad")
 
+MAP_ROOMS = ("empty", "battle", "battle_curio", "curio", "treasure", "battle_treasure")
+MAP_HALLS = ("none", "open", "battle", "trap", "obstacle", "curio")
+MODE_FORMS = ("form", "base", "both")
+MAP_SIZE = 8                                # rooms per side; the largest base map spans about 50 tiles
+
 _NAMES = (FormField("name", "text"), FormField("name_en", "text"), FormField("text", "text"))
 
 
@@ -166,6 +171,19 @@ RECIPES = (
     Recipe("quests", (FormField("after", "text"),),
            (*_NAMES, FormField("sample", "sample", "", ("quest",)), FormField("difficulty", "keep"), FormField("resolve_xp", "keep"),
             FormField("gold", "keep")), ({}, {}), 1, 12),
+    # A map of rooms on a grid with a quest that uses it (backend/services/creation/map_file.py).
+    Recipe("map", (*_NAMES, FormField("dungeon", "text", "crypts"), FormField("difficulty", "count", 1),
+                   FormField("sample", "sample", "plot_tutorial_crypts", ("quest",)), FormField("after", "text"),
+                   FormField("resolve_xp", "keep"), FormField("gold", "keep"), FormField("start", "count", 1), FormField("hall", "count", 6),
+                   FormField("hall_monsters", "text"), FormField("hall_curio", "text")),
+           (FormField("x", "count", 1), FormField("y", "count", 1), FormField("room", "choice", "empty", MAP_ROOMS), FormField("monsters", "text"),
+            FormField("curio", "text"), FormField("right", "choice", "none", MAP_HALLS), FormField("up", "choice", "none", MAP_HALLS)),
+           ({"right": "open"}, {"x": 2, "right": "open", "up": "open"}, {"x": 3}, {"x": 2, "y": 2}), 2, 26),
+    # A second form for a hero, written the way the Abomination does it.
+    Recipe("modes", (FormField("hero", "sample", "", ("hero",)), FormField("switch", "sample", "", ("hero_skill",)), FormField("name", "text"), FormField("name_en", "text"),
+                     FormField("limit", "keep", 2), FormField("stress", "keep"), FormField("stat", "choice", "none", tuple(STATS)), FormField("amount", "number", 0),
+                     FormField("duration", "count", 4)),
+           (FormField("skill", "sample", "", ("hero_skill",)), FormField("form", "choice", "form", MODE_FORMS)), ({}, {}), 1, 12),
     Recipe("events", (), _event_columns(tuple(ACTIONS)),
            ({"week": 1, "once": True, "action": "roster_stress_heal", "amount": 10}, {"week": 5, "once": True, "action": "bonus_currency",
              "target": "gold", "amount": 1000}), 1, 24),
