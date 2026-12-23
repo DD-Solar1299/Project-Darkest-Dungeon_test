@@ -4,7 +4,7 @@
 
 - 해시는 기록 당시 Drive 보고값이다. 제품 채택이나 실게임 검증 결과가 아니다.
 - 2026-12-19 작업 파일(<code>mod-load-rules/</code>, <code>dll-mods/</code>)과 12-19 GitHub 브랜치 산출물은 각 영역 색인 페이지의 "주제별 현행 기준" 표에 있다.
-- 2026-12-23에 03 영역에 "외부 공개 자료 (2026-12-23 추가)"와 "커뮤니티·공식 자료 2차 (2026-12-23 추가)" 표를 추가했다. 이 두 표는 원문 표에서 옮긴 것이 아니라 새로 작성했다.
+- 2026-12-23에 03 영역에 "외부 공개 자료 (2026-12-23 추가)", "커뮤니티·공식 자료 2차 (2026-12-23 추가)", "개별 글·안내서 3차 (2026-12-23 추가)" 표를 추가했다. 이 세 표는 원문 표에서 옮긴 것이 아니라 새로 작성했다.
 - 05 API 개발은 실제 파일이 없어 이 목록에 없다(문서 계약만 있음).
 
 ## 01 원본 게임 분석
@@ -215,8 +215,8 @@ AI와 개발자가 찾아 쓰는 외부 자료다. 원문은 저장하지 않고
 | [데이터 파일 수정 안내 (디시)](https://gall.dcinside.com/m/darkest/98718) | 한국어 | 2018-07-20. 스트레스·전투·던전·골동품·전리품 값이 있는 파일 위치와 예시. 예시 값은 작성자가 고친 값일 수 있음 | 요구사항 1·2 파일 위치 대조 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
 | [다키스트 던전 1 공지 (디시)](https://gall.dcinside.com/mgallery/board/view/?id=darkest&no=215075) | 한국어 | 모드 제작·공략·검은 성물 글과 한국 모딩 디스코드 링크의 시작점 | 새 자료를 찾는 출발점 | 표시 없음 | 링크만 | 본문 확인 (2026-12-23) |
 | [모딩용 유틸리티 표](https://docs.google.com/spreadsheets/d/1gRblSb4fI1WFeLhy0teG8FKbdzK8IDflTtDtphS2noo/edit) | 한국어 | 편집기, FMOD·bank 추출, 그림 도구, 아이콘·글꼴 소재, 현지화 도구 약 45개와 주의점 | 자원 관리자의 외부 도구 안내 | 표시 없음 | 도구마다 라이선스 별도 확인. 그림·소리 소재는 가져오지 않음 | 본문 확인 (2026-12-23) |
-| [효과 툴팁 순서 표](https://docs.google.com/spreadsheets/d/1UfrG-Hx1sy9U4Nf8-xPH5QHV5_1Wyvbk14SVn1tPz1M/edit) | 영어 | Sasiji 작성. 효과 종류와 대상에 따라 게임 툴팁이 표시되는 순서 | 스킬·효과 툴팁 표시 순서 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 일부만 확인 (2026-12-23) |
-| [효과 발동 우선순위 표](https://docs.google.com/spreadsheets/d/1y1JdVXZdHgYERmVKakZ8KZpzbUB-FJnH5_L9twQPQq4/edit) | 영어 | Sasiji 작성. friendly_skill_additional_effects, attack_crit_additional_effects 등 발동 조건 15개의 순서와 ID | 요구사항 2·3 규칙, 전투 시험 사례 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음. 순서는 실제 게임 시험으로 확인 | 일부만 확인 (2026-12-23) |
+| [효과 툴팁 순서 표](https://docs.google.com/spreadsheets/d/1UfrG-Hx1sy9U4Nf8-xPH5QHV5_1Wyvbk14SVn1tPz1M/edit) | 영어 | Sasiji 작성. 효과 종류와 대상에 따라 게임 툴팁이 표시되는 순서 | 스킬·효과 툴팁 표시 순서 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [효과 발동 우선순위 표](https://docs.google.com/spreadsheets/d/1y1JdVXZdHgYERmVKakZ8KZpzbUB-FJnH5_L9twQPQq4/edit) | 영어 | Sasiji 작성. friendly_skill_additional_effects, attack_crit_additional_effects 등 발동 조건 14개의 순서와 ID | 요구사항 2·3 규칙, 전투 시험 사례 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음. 순서는 실제 게임 시험으로 확인 | 본문 확인 (2026-12-23) |
 | [고정 던전 지도 틀 (Map Gen)](https://docs.google.com/spreadsheets/d/1mRNZ0K0F4Z7DBDWzRoWvQq9JpuCEw8tixT68s6V8F0I/edit) | 영어 | example_map·tutorial_crypts·blank_map 탭. 방·복도 칸 코드를 적어 CSV로 내보낸 뒤 모드의 maps 폴더에 넣음 | 던전 설정의 지도 만들기 | 표시 없음 | 형식 대조만. 원본 게임의 maps 파일로 확인 | 본문 확인 (2026-12-23) |
 | [몬스터 AI 매개변수 문서](https://docs.google.com/document/d/1puhnowjg4tpFOz5Lrwn6vbZhnqZApYazqO1DLP0uTCI/edit) | 영어 | TPLuna 작성으로 보임. 사용자가 제공한 "Darkest Dungeon AI Parameters.docx"의 온라인 원문일 가능성이 있음(미대조) | 몬스터 설정의 AI 항목 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 일부만 확인 (2026-12-23) |
 | [캐릭터 기술에 영기 확률 부여 (아카라이브)](https://arca.live/b/darkest/119530680) | 한국어 | 2024-10-24, farge. 버프 추가 → 효과 추가 → 영웅 .effect 연결 예시(resolve_check_percent). 글의 JSON은 괄호가 맞지 않음 | 영웅 제작 예제 후보 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
@@ -235,6 +235,45 @@ AI와 개발자가 찾아 쓰는 외부 자료다. 원문은 저장하지 않고
 | [모드 자동 번역 안내 (DDMT 사용법)](https://steamcommunity.com/sharedfiles/filedetails/?id=3465775821) | 러시아어 | 2025-04-17. DDMT로 Google·DeepL·LLM 번역. 결과는 사람이 다듬어야 한다고 설명. loc2 설명 없음 | 요구사항 1 번역 도구의 외부 번역 연결 비교 | 표시 없음 | 사용 방식 비교만 | 본문 확인 (2026-12-23) |
 | [Skin Creation Utility 결과를 독립 모드로 만들기](https://www.nexusmods.com/darkestdungeon/mods/1338) | 영어 | Mizuromo, 1.1(2021-11-02). 사용자 스킨을 넣어 기존 영웅을 본뜬 독립 모드로 출력 | 스킨을 새 영웅으로 내보내는 기능 비교 | 표시 확인 못 함 | 기능 비교만 | 일부만 확인 (2026-12-23) |
 | [Red Hook 옛 보도 자료 페이지](https://old.darkestdungeon.com/press/index.php) | 영어 | 보도용 연락처와 이미지 안내. 이미지 사용 조건은 적혀 있지 않음 | 로고·이미지 사용 문의 | 저작권 Red Hook | 로고·이미지를 가져오지 않음. 필요하면 Red Hook에 문의 | 본문 확인 (2026-12-23) |
+
+### 개별 글·안내서 3차 (2026-12-23 추가)
+
+2차 표의 모음집과 Steam 목록에서 개별 글을 읽은 결과다. 사용 규칙은 위 두 표와 같다. 디시 글의 이름은 원래 제목이 아니라 내용을 줄인 것이다.
+
+| 자료 | 원문 언어 | 한국어 요약 | 쓸 곳 | 라이선스 | 사용 규칙 | 확인 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [외부 자료에서 뽑은 내용 (우리 정리)](https://claude.ai/artifact/R8Eb4rhcSk71uSsSatHxEM) | 한국어 | 한글화 오류표, 전투 공식 비교, 효과 발동 순서 14개, 제작 도움말, 소리 모드, 새 검사 후보 7개. 이 표 자료의 결론은 여기부터 읽음 | 요구사항 1 번역, 2 제작·모드 관리 | 우리 문서 | 커뮤니티 내용은 가설로 표시되어 있음. 게임 시험 뒤에 규칙으로 씀 | 본문 확인 (2026-12-23) |
+| [파란 글씨 해결 (디시)](https://gall.dcinside.com/m/darkest/180604) | 한국어 | 번역 누락과 모드 순서로 생기는 파란 글씨 해결, 번역을 별도 모드로 두기 | 번역 도구 오류 안내 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [한글화 글자 깨짐과 파란 글씨 (디시)](https://gall.dcinside.com/m/darkest/124573) | 한국어 | UTF-8 저장, 빠진 글 채우기 | 번역 도구 오류 안내 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [분홍 글씨와 색상표 (디시)](https://gall.dcinside.com/m/darkest/183600) | 한국어 | Invalid Colour Id 오류의 원인과 colours 폴더 추가 | 색 이름 검사 후보 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [글자 겹침·깜빡임 (디시)](https://gall.dcinside.com/m/darkest/98959) | 한국어 | 같은 글 ID가 두 곳에 다른 내용으로 있을 때의 증상 | 같은 글 ID 비교 검사 후보 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [업데이트 뒤 번역이 사라지는 문제 (디시)](https://gall.dcinside.com/m/darkest/75048) | 한국어 | 원래 모드를 고치지 않고 번역 파일을 따로 두는 방법 | 번역 내보내기 도움말 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [.loc와 .loc2 구분 (디시)](https://gall.dcinside.com/m/darkest/206465) | 한국어 | 비 Steam판과 서커스 이전 판은 .loc가 필요하다는 설명 | 번역 내보내기 도움말 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [한 줄 개수 제한 (디시)](https://gall.dcinside.com/m/darkest/204378) | 한국어 | 2021년 Sasiji. 한 줄에 effect 8, valid_modes 4, 모드별 effects 6, 기벽 16까지라는 주장과 줄 나누기 | 확인 권장 안내. 원본 관측 최댓값은 6·2·6 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [확률 고정 효과와 실행 순서 (디시)](https://gall.dcinside.com/m/darkest/209302) | 한국어 | 효과는 적힌 순서대로, queue true는 뒤에 실행된다는 설명 | 효과 편집 도움말, 전투 시험 사례 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [반격 만들기 (디시)](https://gall.dcinside.com/m/darkest/160534) | 한국어 | 반격 기본 명중 85·치명 5%, 레벨별 값은 효과의 attack_rating_add | 영웅 제작 예제 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [스킬 사용 시 튕김 (디시)](https://gall.dcinside.com/m/darkest/222654) | 한국어 | 스킬 ID와 같은 슬롯 없음, 큰 그림·뼈대, 그리기 순서 키프레임 | 스킨 도움말·검사 후보 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [피해 반사 버프 (디시)](https://gall.dcinside.com/m/darkest/139104) | 한국어 | damage_reflect_percent 예시. 작성자가 시험하지 않음 | 버프 편집 도움말 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [몬스터·던전 만들기 (디시)](https://gall.dcinside.com/m/darkest/136742) | 한국어 | 몬스터 파일, AI, mash 편성 파일 위치, 크기 2 이상 몬스터의 빈 칸 | 몬스터·던전 설정 도움말 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [변신 영웅 만들기 (디시)](https://gall.dcinside.com/m/darkest/138586) | 한국어 | 2019-08-13. 모드 정의, valid_modes, 변신 효과, 모드 이름 글, 모드별 소리의 다섯 곳 | 영웅 제작 점검 목록 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [스킬 쿨타임 만들기 (디시)](https://gall.dcinside.com/m/darkest/200950) | 한국어 | 2021-02-05. disable_combat_skill_attribute 버프, 지속은 원하는 턴 + 1 | 영웅 제작 예제 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [추가 턴 만들기 (디시)](https://gall.dcinside.com/m/darkest/139103) | 한국어 | 2019-08-19. initiative_change 효과와 툴팁용 버프 | 영웅 제작 예제 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [Workshop 올리기 (디시)](https://gall.dcinside.com/m/darkest/171264) | 한국어 | preview_icon.png 550픽셀 이하, 태그는 영어 | 내보내기 도움말 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [모드가 많을 때 튕김 (디시)](https://gall.dcinside.com/m/darkest/182282) | 한국어 | 2020년 정보. 전체 파일 수와 max_resource_entries 설정 | 모드 관리 도움말. 설치 폴더 수정은 안내만 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [모딩하며 고생한 점 정리 (디시)](https://gall.dcinside.com/m/darkest/96216) | 한국어 | 2018-07-16. quickbms로 bank 풀기, 새 FMOD 프로젝트의 bank는 읽히지 않는다는 주장, 옛 .loc 만들기 | 소리 도움말 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [[<青文字>]って考察 (파란 글씨 분석)](https://steamcommunity.com/sharedfiles/filedetails/?id=3752930857) | 일본어 | punch. 글 ID를 찾는 순서, 문법 오류가 있으면 아래 모드의 글이 쓰임, 서식 기호 순서가 바뀌면 오류 없이 튕김 | 번역 도구 오류 안내, 서식 기호 순서 검사 후보 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [Class MOD制作 audio編 (영웅 소리)](https://steamcommunity.com/sharedfiles/filedetails/?id=3776448444) | 일본어 | punch. guid_overrides·load_order 작성법과 _miss 규칙, DLC 소리 조건, FMOD 버전 불일치 주장 | 소리 설정 도움말 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [DLC Audio GUIDs](https://steamcommunity.com/sharedfiles/filedetails/?id=3479048362) | 영어 | Sherin. 채찍질꾼·방패 파괴자의 스킬·캠핑 소리 GUID 목록 | 소리 설정 대조 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [The Definitive GUID DLC Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3769849860) | 영어로 보임 | NeMeSiS. DLC 전체 소리 GUID 모음이라고 소개함 | 소리 설정 대조 후보 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 못 읽음 (2026-12-23) |
+| [My sounds are too loud](https://steamcommunity.com/sharedfiles/filedetails/?id=1466814941) | 영어 | BayBot, 2018-08. 소리를 all_sum/sfx/Verb_grp 묶음에 넣어야 음량 조절이 됨 | 소리 도움말 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [How to fix transparency issues without Spine](https://steamcommunity.com/sharedfiles/filedetails/?id=3648375522) | 영어 | Sherin. DragonBones 그림은 색에 투명도를 미리 곱해야 함 | 스킨 도움말, 그림 편집 기능 후보 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [No space Characters Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2518006600) | 영어 | Sasiji. 폭 없는 글자로 툴팁 꾸미기. 글자 수 한도: 무기 이름 127, 스킬 이름 63, 스킬 설명 511, 장신구 발동 1023 | 번역 도구 길이 안내 후보. 글자·바이트 기준은 미확인 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [Custom Tooltips - Basics](https://steamcommunity.com/sharedfiles/filedetails/?id=2748453292) | 영어로 보임 | Sasiji. 직접 만든 툴팁의 기본. 목록 소개만 확인 | 툴팁 편집 도움말 후보 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 일부만 확인 (2026-12-23) |
+| [PSYCHO solution for trinkets overflow](https://steamcommunity.com/sharedfiles/filedetails/?id=2697523031) | 영어 | Genlis_Tin, 2021-12. 장신구가 너무 많아 첫 로딩에서 튕긴다는 추정과 보정 모드 만들기. 한도 숫자 없음 | 모드 관리 도움말 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 확인 (2026-12-23) |
+| [Modded Class Boilerplate Generator Tutorial](https://steamcommunity.com/sharedfiles/filedetails/?id=3665143106) | 영어로 보임 | MikuSama. 영웅 모드 틀 생성 도구 사용법. 목록 소개만 확인 | 영웅 제작 틀 비교 후보 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음 | 본문 못 읽음 (2026-12-23) |
+| [FMOD Resources for sound modding](https://steamcommunity.com/app/262060/discussions/4/4031350196528941251/?l=swedish) | 영어 | FMOD Studio 1.06.07, 예제 프로젝트, 설명 문서 링크 | 소리 도움말 | 표시 없음 | 링크만. 예제 프로젝트를 내려받거나 배포하지 않음 | 본문 확인 (2026-12-23) |
+| [Hit % chance 토론](https://steamcommunity.com/app/262060/discussions/0/1727575977595458943/) | 영어 | 숨은 명중 +5, 상한 95, 연속 빗나감 +4 주장. 실측 없음 | 전투 공식 CF-01 시험 | 표시 없음 | 대조와 링크만. 원문·번역문을 저장하지 않음. 게임 시험으로 확인 | 본문 확인 (2026-12-23) |
+| [Combat Mechanics (wiki.gg)](https://darkestdungeon.wiki.gg/wiki/Combat_Mechanics_(Darkest_Dungeon)) | 영어 | 명중·치명·보호·행동 순서 공식. 명중 하한 5%와 최대 피해 기준 치명이 우리 자료와 다름 | 전투 공식 CF-01·02 시험 | 위키 이용 조건 확인 필요 | 대조와 링크만. 원문·번역문을 저장하지 않음. 게임 시험으로 확인 | 본문 확인 (2026-12-23) |
 
 ## 04 공통 개발 자산
 
