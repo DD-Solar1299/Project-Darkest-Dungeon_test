@@ -30,9 +30,9 @@ from dd_viewer.shared.models.game_layouts import LAYOUTS_SCOPE
 from dd_viewer.shared.models.game_media import BANK_SCOPE, MEDIA_LIST_SCOPE
 from dd_viewer.shared.models.glossary import CHECK_SCOPE, NAMES_SCOPE
 from dd_viewer.shared.models.identity import SourceType
-from dd_viewer.shared.models.resource_browser import (AREAS, DETAIL_SCOPE, FILES_SCOPE, GROUPS, LIST_SCOPE, MAX_LINKS,
+from dd_viewer.shared.models.resource_browser import (AREAS, CATEGORIES as MENUS, DETAIL_SCOPE, FILES_SCOPE, GROUPS, LIST_SCOPE, MAX_LINKS,
     MAX_MEDIA_BYTES, MAX_PICKED, MAX_PICKED_BYTES, MAX_ROWS, MAX_TEXT, MEDIA_SCOPE, PLAYABLE, ROUTE, ResourceDetail, ResourceFiles,
-    ResourceMedia, ResourcePage, ResourceRow, group_of, in_area, resource_address, support_of, top_folder)
+    ResourceMedia, ResourcePage, ResourceRow, category_of, group_of, in_area, resource_address, support_of, top_folder)
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.models.text_colours import COLOURS_SCOPE, USES_SCOPE
@@ -263,7 +263,8 @@ class ResourceBrowserService:
     def list(self, query, *, sources, cancelled=lambda: False):
         """``sources``: ((source_id, label), ...) already scoped by the caller.
 
-        Filters: ``area`` (part of the Resource Manager), ``group``, ``folder`` (top folder), ``issue`` (True = only files with an issue),
+        Filters: ``area`` (part of the Resource Manager), ``group``, ``category`` (menu the file
+        belongs to), ``folder`` (top folder), ``issue`` (True = only files with an issue),
         ``offset``. ``query.text`` matches the path. ``query.source_filter`` narrows the rows but
         same-path and texture lookups still use every source in ``sources``.
         """
@@ -272,11 +273,12 @@ class ResourceBrowserService:
             return failure(ErrorCode.INVALID_INPUT, "alpha.resource.query_too_long")
         group = query.filters.get("group") or "ALL"
         folder = query.filters.get("folder")
+        category = query.filters.get("category") or ""
         only_issues = query.filters.get("issue") or False
         area = query.filters.get("area") or ""
         offset = query.filters.get("offset") or 0
         if (group != "ALL" and group not in GROUPS) or area not in AREAS or type(offset) is not int or offset < 0 \
-                or type(only_issues) is not bool or (folder is not None and not isinstance(folder, str)):
+                or category not in ("", *MENUS) or type(only_issues) is not bool or (folder is not None and not isinstance(folder, str)):
             return failure(ErrorCode.INVALID_INPUT, "alpha.resource.bad_filter")
         limit = min(query.page_request.limit if query.page_request is not None else 200, MAX_ROWS)
         revision = self._store.revision
@@ -288,18 +290,22 @@ class ResourceBrowserService:
         if query.source_filter is not None:
             wanted = set(query.source_filter)
             rows = [r for r in rows if r.source_id in wanted]
-        counts, folders, issues = defaultdict(int), set(), 0
+        counts, menus, folders, issues = defaultdict(int), defaultdict(int), set(), 0
         matched = []
         for row in rows:
             counts[row.group] += 1
+            menu = category_of(row.path)
+            menus[menu] += 1
             top = top_folder(row.path)
             folders.add(top)
             issues += row.issue is not None
-            if (group == "ALL" or row.group == group) and (folder is None or top.casefold() == folder.casefold()) \
+            if (group == "ALL" or row.group == group) and (not category or menu == category) \
+                    and (folder is None or top.casefold() == folder.casefold()) \
                     and (not only_issues or row.issue is not None) and (not text or text in row.path.casefold()):
                 matched.append(row)
         page = ResourcePage(tuple(matched[offset:offset + limit]), len(matched),
             tuple((g, counts[g]) for g in GROUPS if counts[g]), tuple(sorted(folders, key=str.casefold)),
+            tuple((m, menus[m]) for m in MENUS if menus[m]),
             len(rows), issues, offset, revision, offset + limit < len(matched))
         if self._store.revision != revision:
             return failure(ErrorCode.STALE_REVISION, "alpha.resource.revision_changed")

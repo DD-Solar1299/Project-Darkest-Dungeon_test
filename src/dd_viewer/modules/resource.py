@@ -7,7 +7,7 @@ MODULE = ScreenModule(
     # R003 N02: the translation tool is a part of the Resource Manager, not a menu of its own.
     moved=(("tools.translation", "dd1://tools.resource_manager?area=text"),),
     panel="dd_viewer.frontend.app.resource_panel:create",
-    address_params=frozenset({"path", "source", "q", "group", "copy", "area"}),
+    address_params=frozenset({"path", "source", "q", "group", "category", "copy", "area"}),
     read_scope="resource",
     service="dd_viewer.backend.services.common.resource_browser:ResourceBrowserService",
     strings="resource.json",

@@ -27,7 +27,7 @@ from dd_viewer.frontend.components.primitives import ActionButton,ChoiceField,Se
 from dd_viewer.shared.contracts.query import Query,PageRequest
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
-from dd_viewer.shared.models.resource_browser import (ROUTE,GROUPS,LIST_SCOPE,DETAIL_SCOPE,FILES_SCOPE,MAX_TEXT,MEDIA_SCOPE,
+from dd_viewer.shared.models.resource_browser import (ROUTE,CATEGORIES,GROUPS,LIST_SCOPE,DETAIL_SCOPE,FILES_SCOPE,MAX_TEXT,MEDIA_SCOPE,
     ResourceDetail,ResourceFiles,ResourceMedia,ResourcePage)
 from dd_viewer.shared.models.saved_resources import EXPORT_ADDRESS
 from dd_viewer.shared.models.game_animations import AnimationPage,SetFiles
@@ -41,7 +41,7 @@ PAGE=200
 MAX_BUTTON_TEXT=44
 NARROW=860            # below this width the detail goes under the table
 SOURCE_MENU={"base_game":"menu.data.base","local_mod":"menu.data.local","steam_mod":"menu.data.steam","user_custom":"menu.data.custom"}
-PARAMS=frozenset(("path","source","q","group","copy","area"))
+PARAMS=frozenset(("path","source","q","group","category","copy","area"))
 PARTS=("own","files")
 TABS=("",*("image","text","media","ui","animation"),"saved")      # "" is every file; the rest are areas
 
@@ -111,10 +111,24 @@ class ResourcePanel(QWidget):
         top=QHBoxLayout()
         self.source=SelectField();self.source.setObjectName("resourceSource")
         self.group=SelectField();self.group.setObjectName("resourceGroup")
+        self.category=SelectField();self.category.setObjectName("resourceCategory")
         self.folder=SelectField();self.folder.setObjectName("resourceFolder")
+        # The choices arrive after the first show, so the boxes have to grow with them. Mod names can be very
+        # long: the source box takes the free width of its row, and its open list shows them whole.
+        for box in (self.group,self.category,self.folder):
+            box.setSizeAdjustPolicy(SelectField.SizeAdjustPolicy.AdjustToContents)
+        self.source.setSizeAdjustPolicy(SelectField.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.source.setMinimumWidth(300)
+        self.source.currentTextChanged.connect(self.source.setToolTip)
         self.issues=ChoiceField();self.issues.setObjectName("resourceIssues")
-        self.source_label=plain_label();self.group_label=plain_label();self.folder_label=plain_label()
-        for label,box in ((self.source_label,self.source),(self.group_label,self.group),(self.folder_label,self.folder)):
+        self.source_label=plain_label();self.group_label=plain_label();self.folder_label=plain_label();self.category_label=plain_label()
+        self.filters=((self.source_label,self.source),(self.category_label,self.category),(self.group_label,self.group),
+            (self.folder_label,self.folder))
+        for label,box in self.filters[:2]:
+            top.addWidget(label);top.addWidget(box,1 if box is self.source else 0)
+        root.addLayout(top)
+        top=QHBoxLayout()
+        for label,box in self.filters[2:]:
             top.addWidget(label);top.addWidget(box)
         top.addWidget(self.issues)
         top.addStretch(1)
@@ -178,7 +192,7 @@ class ResourcePanel(QWidget):
         split.setSizes((600,400))
         split.setMinimumHeight(520)
         root.addWidget(split,1)
-        for box in (self.source,self.group,self.folder):
+        for _,box in self.filters:
             box.currentIndexChanged.connect(self.filter_changed)
         self.issues.toggled.connect(self.filter_changed)
         if bridge is not None:
@@ -207,10 +221,11 @@ class ResourcePanel(QWidget):
         self.source_label.setText(self.ui("alpha.resource.source"))
         self.group_label.setText(self.ui("alpha.resource.group"))
         self.folder_label.setText(self.ui("alpha.resource.folder"))
+        self.category_label.setText(self.ui("alpha.resource.category"))
         self.issues.setText(self.ui("alpha.resource.only_issues"))
         self.query.setPlaceholderText(self.ui("alpha.resource.search_placeholder"))
         self.query.setAccessibleName(self.ui("alpha.resource.search_placeholder"))
-        for box,label in ((self.source,self.source_label),(self.group,self.group_label),(self.folder,self.folder_label)):
+        for label,box in self.filters:
             box.setAccessibleName(label.text())
         for button,key in ((self.search_button,"alpha.resource.search"),(self.prev_button,"alpha.resource.prev"),
                 (self.next_button,"alpha.resource.next"),(self.book_button,"alpha.resource.book.put"),
@@ -219,6 +234,7 @@ class ResourcePanel(QWidget):
         self.table.setHorizontalHeaderLabels([self.ui(k) for k in ("alpha.resource.col.path","alpha.resource.col.group",
             "alpha.resource.col.size","alpha.resource.col.source","alpha.resource.col.issue")])
         self.fill_groups()
+        self.fill_categories()
         self.fill_folders()
         if self.page is not None:
             self.show_page(self.page)
@@ -236,6 +252,8 @@ class ResourcePanel(QWidget):
             box.addItem(text,value)
         index=box.findData(current) if current is not None else 0
         box.setCurrentIndex(max(0,index))
+        box.setToolTip(box.currentText())
+        box.view().setMinimumWidth(min(900,box.view().sizeHintForColumn(0)+40))
         box.blockSignals(False)
 
     def fill_groups(self):
@@ -247,6 +265,14 @@ class ResourcePanel(QWidget):
             text=self.ui("alpha.resource.group."+group.lower())
             items.append((f"{text} ({counts[group]:,})" if group in counts else text,group))
         self._fill(self.group,items,self.group.currentData())
+
+    def fill_categories(self):
+        counts=dict(self.page.categories) if self.page is not None else {}
+        items=[(self.ui("alpha.resource.group.all"),None)]
+        for category in CATEGORIES:
+            text=self.ui("menu."+category)
+            items.append((f"{text} ({counts.get(category,0):,})" if self.page is not None else text,category))
+        self._fill(self.category,items,self.category.currentData())
 
     def fill_folders(self):
         folders=self.page.folders if self.page is not None else ()
@@ -351,12 +377,12 @@ class ResourcePanel(QWidget):
         """Show the files of another area with fresh filters."""
         self.area,self.loaded_scope,self.page=area,None,None
         self.skin_button.setVisible(area=="image")
-        for box in (self.group,self.folder):
+        for box in (self.group,self.category,self.folder):
             box.blockSignals(True)
             box.setCurrentIndex(0)
             box.blockSignals(False)
         self.query.clear()
-        self.fill_groups();self.fill_folders()
+        self.fill_groups();self.fill_categories();self.fill_folders()
 
     def select_tab(self,name):
         self.tabs.blockSignals(True)
@@ -364,7 +390,7 @@ class ResourcePanel(QWidget):
         self.tabs.blockSignals(False)
 
     def open_params(self,route,params):
-        """Address entry: ?path=<file>[&source=<id>] opens one file; ?q= and ?group= filter the list;
+        """Address entry: ?path=<file>[&source=<id>] opens one file; ?q=, ?group= and ?category= filter the list;
         ?copy=<saved copy id> opens a saved copy for the last edits before export;
         ?area=image|text|media|ui|animation opens one area, with ?q= the search in it."""
         params=dict(params)
@@ -413,6 +439,9 @@ class ResourcePanel(QWidget):
         self.group.blockSignals(True)
         self.group.setCurrentIndex(max(0,index))
         self.group.blockSignals(False)
+        self.category.blockSignals(True)
+        self.category.setCurrentIndex(max(0,self.category.findData(params.get("category"))) if params.get("category") else 0)
+        self.category.blockSignals(False)
         return self.request(0)
 
     # -- requests -------------------------------------------------------
@@ -437,6 +466,8 @@ class ResourcePanel(QWidget):
     def request(self,offset):
         source=self.source.currentData()
         filters={"area":self.area,"group":self.group.currentData() or "ALL","issue":self.issues.isChecked(),"offset":offset}
+        if self.category.currentData() is not None:
+            filters["category"]=self.category.currentData()
         if self.folder.currentData() is not None:
             filters["folder"]=self.folder.currentData()
         return self._submit(ReadCommand(ReadOperation.MODULE_READ,query=Query(LIST_SCOPE,self.shell.language,
@@ -544,6 +575,7 @@ class ResourcePanel(QWidget):
         self.page=page
         self.offset=page.offset
         self.fill_groups()
+        self.fill_categories()
         self.fill_folders()
         self.table.blockSignals(True)
         self.table.clearSelection()

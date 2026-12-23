@@ -152,3 +152,23 @@ def test_detail_records_duplicates_and_missing(tmp_path):
     assert svc.detail("nope.png", sources=sources).status is ResultStatus.ERROR
     assert svc.detail("panels/copy.png", sources=sources[:1]).status is ResultStatus.ERROR     # out of scope
     assert svc.detail(None, sources=sources).status is ResultStatus.ERROR
+
+
+def test_categories():
+    from dd_viewer.shared.models.resource_browser import category_of
+    for path, menu in (("heroes/a/a.info.darkest", "hero"), ("dlc/5_x/heroes/a/a.png", "hero"), ("upgrades/heroes/a.upgrades.json", "hero"),
+            ("raid/camping/a.json", "hero"), ("raid/ai/a.json", ""), ("monsters/m/m_A/fx/a.skel", "monster"), ("curios/a.csv", "curio"),
+            ("modes/x/dungeons/c/c.dungeon.json", "dungeon"), ("campaign/quest/a.json", "dungeon"), ("campaign/town/buildings/a/a.png", "hamlet"),
+            ("campaign/town_events/a.json", "hamlet"), ("upgrades/building/a.json", "hamlet"), ("shared/buffs/a.json", "codex"),
+            ("panels/icons_equip/trinket/a.png", "codex"), ("panels/a.png", ""), ("heroes.png", ""), ("fonts/a.fnt", "")):
+        assert category_of(path) == menu, path
+
+
+def test_list_by_category(tmp_path):
+    svc, sources = service(tmp_path)
+    page = listing(svc, sources).data
+    counts = dict(page.categories)
+    assert counts["hero"] == sum(r.path.startswith("heroes/") for r in page.rows) and counts["codex"] >= 3
+    found = listing(svc, sources, category="hero").data
+    assert found.total == counts["hero"] and all(r.path.startswith("heroes/") for r in found.rows) and dict(found.categories) == counts
+    assert listing(svc, sources, category="x").status is not ResultStatus.OK
