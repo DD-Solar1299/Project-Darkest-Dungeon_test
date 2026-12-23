@@ -205,7 +205,6 @@ def main(argv=None,*,app_root=None):
     api=start_api(bridge,app_version,tiers=switch.tiers,ui_open=window.open_address) if switch.enabled or "--api" in args else None
     window.api_running=api is not None
     window.show()
-    QTimer.singleShot(0,window.home_purpose.load_sources)
     if "--smoke" in args:
         QTimer.singleShot(0,window.close)
     else:

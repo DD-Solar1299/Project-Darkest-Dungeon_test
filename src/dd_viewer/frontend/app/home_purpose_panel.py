@@ -6,14 +6,13 @@ API/MCP callers. Unbuilt destinations stay visible but disabled with their reaso
 presentation preferences saved through UiLayoutService and changed in Settings > main page.
 """
 from dataclasses import replace
-from PySide6.QtCore import QPoint,QRect,QTimer
+from PySide6.QtCore import QPoint,QRect
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QSizePolicy
 from dd_viewer.frontend.components.icons import set_icon,tint
 from dd_viewer.frontend.components.primitives import IntentToolButton,bind_label,titled_card,label as plain_label
 from dd_viewer.frontend.app.extension_panel import ExtensionHomeSection
 from dd_viewer.frontend.app.home_drop import HomeDrop
 from dd_viewer.frontend.app.home_sections import AddSection,ShortcutSection,StatusSection,TileGrid,muted
-from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.home_purpose import PURPOSES,PURPOSE_KEYS,QUICK_ROUTE,purpose
 
@@ -144,16 +143,6 @@ class HomePurposePanel(QWidget):
             panel.sections.setCurrentIndex(panel.sections.findData("CFG-08"))
 
     # -- registered mods ------------------------------------------------
-    def load_sources(self):
-        """Ask once for the registered mods, so the counts are there without opening another screen."""
-        panel,bridge=self.shell.read_panel,self.shell.bridge
-        if panel is None or panel.rows_observed or self.shell.state.active_route!="home":
-            return
-        if not bridge.accepting:
-            QTimer.singleShot(300,self.load_sources)
-            return
-        panel.submit(ReadCommand(ReadOperation.LIST))
-
     def read_rest(self):
         self.drop.read(self.status.mods.waiting())
 
