@@ -142,3 +142,12 @@ def test_base_sized_string_table_is_read_not_refused():
     report = read_localization(ref, raw)
     assert report.status is LocalizationStatus.OK and len(report.entries) == 12 * 4400
     assert serializer.MAX_BYTES >= formats.MAX_BYTES
+
+
+def test_binary_json_says_not_text_and_why_it_is_partial():
+    # Real base game: dlc/1117860_arena_mp/trinkets/arena.entries.trinkets.json is not text (probably encrypted).
+    raw = bytes.fromhex("750e57055760 8e65826e2e21de72ecbd".replace(" ", "")) * 4
+    result = parse(raw, FileKind.TRINKET, "dlc/1117860_arena_mp/trinkets/arena.entries.trinkets.json")
+    assert result.status is ParseStatus.ERROR and result.diagnostics == ("not text (binary or encrypted data)",)
+    report = normalize(result)
+    assert not report.complete and report.diagnostics[0] == "not text (binary or encrypted data)"
