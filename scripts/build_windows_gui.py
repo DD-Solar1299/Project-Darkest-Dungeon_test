@@ -35,9 +35,34 @@ def add_notices(package,repository):
     shutil.copytree(Path(repository)/"licenses",Path(package)/"licenses",dirs_exist_ok=True)
 
 
+START_NOTE="""DD Viewer 실행 방법
+
+1. 받은 ZIP 파일을 마우스 오른쪽 단추로 누르고 "압축 풀기"를 고릅니다.
+   (ZIP 안에서 바로 실행하면 켜지지 않습니다.)
+2. 풀린 "DD Viewer" 폴더를 엽니다.
+3. "DD Viewer.exe"를 두 번 누릅니다. Python이나 다른 설치는 필요 없습니다.
+
+- "Windows의 PC 보호" 창이 나오면 "추가 정보" > "실행"을 누릅니다.
+  아직 서명하지 않은 프로그램이라 나오는 안내입니다.
+- "_internal" 폴더는 프로그램 부품입니다. exe만 따로 옮기지 마세요.
+- 바탕 화면에서 켜려면 "DD Viewer.exe"의 바로 가기를 만드세요.
+- 게임, 모드, 세이브 원본은 읽기만 합니다.
+- 오류가 나면 이 파일을 보내 주세요: %LOCALAPPDATA%\\DDViewer\\logs\\dd-viewer.log
+- 지우려면 폴더를 삭제합니다. 설정과 작업 사본은 %LOCALAPPDATA%\\DDViewer 에 남습니다.
+
+버전 {version} / 코드 {commit}
+"""
+
+
+def add_start_note(folder,app_version,commit):
+    """Write the how-to-start note beside the program folder (BOM so old Notepad reads it)."""
+    (Path(folder)/"실행방법.txt").write_text(START_NOTE.format(version=app_version,commit=commit),encoding="utf-8-sig")
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--commit',default='unknown',help='source commit written in the start note')
     args=parser.parse_args()
     if sys.platform!='win32' or sys.version_info[:3]!=(3,14,10):
         parser.error('Use Windows x64 CPython 3.14.10')
@@ -57,6 +82,7 @@ def main():
     for name in remove_gpl_only_qt(package):
         print('Removed GPL-only Qt file:',name)
     add_notices(package,root.parent)
+    add_start_note(package.parent,version('dd-viewer'),args.commit)
 
 
 if __name__=='__main__':main()
