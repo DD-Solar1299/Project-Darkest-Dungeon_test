@@ -10,6 +10,7 @@ from dd_viewer.shared.models.preferences import FavoriteKind,SettingsPatch,SETTI
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.navigation import RouteSupport
 from dd_viewer.frontend.app.extension_panel import ExtensionSettings
+from dd_viewer.frontend.app.words_panel import WordsSettings
 
 
 class PreferencesPanel(QWidget):
@@ -105,6 +106,9 @@ class PreferencesPanel(QWidget):
                 control.toggled.connect(self.save_api_settings)
                 layout.addWidget(control)
             self.forms["CFG-09"]=form
+        # CFG-03: the user's own wording, saved at once.
+        self.words=WordsSettings(shell)
+        self.forms["CFG-03"].layout().addWidget(self.words)
         # CFG-08: links, add-ons and guides; its draft follows this panel's Apply/Cancel.
         self.extensions=ExtensionSettings(shell,lambda:self.update_draft_buttons())
         self.forms["CFG-08"]=self.extensions
@@ -184,6 +188,7 @@ class PreferencesPanel(QWidget):
             (self.history_remove,"label.remove_selected_history"),(self.history_clear,"label.clear_history")):
             w.setText(ui(key));w.setAccessibleName(ui(key))
         self.extensions.translate()
+        self.words.translate()
         self.render_favorites()
         self.render_history()
         self.show_section()

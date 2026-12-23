@@ -5,10 +5,11 @@ AppShell.open_address, the same entry point as shortcuts and future API/MCP call
 Unbuilt destinations stay visible but disabled with their reason. Door order and
 visibility are presentation preferences saved through UiLayoutService.
 """
+from dataclasses import replace
 from PySide6.QtWidgets import QWidget,QGridLayout,QVBoxLayout,QHBoxLayout,QSizePolicy
 from dd_viewer.frontend.components.primitives import ActionButton,IntentToolButton,ChoiceField,titled_card,label as plain_label
 from dd_viewer.frontend.app.extension_panel import ExtensionHomeSection
-from dd_viewer.shared.models.home_purpose import PURPOSES,QUICK_ROUTE,purpose
+from dd_viewer.shared.models.home_purpose import PURPOSES,PURPOSE_KEYS,QUICK_ROUTE,purpose
 from dd_viewer.shared.contracts.result import ResultStatus
 
 COLUMNS=2
@@ -51,13 +52,20 @@ class HomePurposePanel(QWidget):
 
     # -- layout state -------------------------------------------------
     def current_layout(self):
-        return self.layout_service.get().data
+        """The user's own arrangement; until there is one, the arrangement of the look add-on in use."""
+        layout,look=self.layout_service.get().data,getattr(self.shell,"look",None)
+        if look is None or layout.home_order!=PURPOSE_KEYS or layout.home_hidden:
+            return layout
+        order=(*look.home_order,*(k for k in PURPOSE_KEYS if k not in look.home_order))
+        return replace(layout,home_order=order,home_hidden=look.home_hidden)
 
     def visible_keys(self):
         layout=self.current_layout()
         return tuple(k for k in layout.home_order if self.editing or k not in layout.home_hidden)
 
     def _save(self,**changes):
+        layout=self.current_layout()        # what is on screen, also when it comes from a look
+        changes={"home_order":layout.home_order,"home_hidden":layout.home_hidden,**changes}
         result=self.layout_service.update(**changes)
         if result.status is not ResultStatus.OK:
             self.status.setText(self.shell.ui("alpha.home.not_saved"))
