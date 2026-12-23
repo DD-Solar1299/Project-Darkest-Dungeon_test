@@ -99,3 +99,10 @@ def test_route_is_in_the_data_group():
     panel.show_route("data.overwrite_export")
     assert not panel.isHidden()
     panel.close()
+
+
+def test_screen_asks_for_the_authors_permission(made):
+    assert "허락" in made.p.labels["rights_note"].text()
+    made.shell.language = "en"
+    made.p.translate()
+    assert "permission" in made.p.labels["rights_note"].text()
