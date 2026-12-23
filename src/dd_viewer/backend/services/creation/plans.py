@@ -8,7 +8,7 @@ import json
 import re
 from uuid import UUID, uuid4
 
-from dd_viewer.shared.models.creation import (DOMAINS, FLOW, INTENTS, LINK_KINDS, MAX_LINE, MAX_LINKS, MAX_PIECES, MAX_TEXT,
+from dd_viewer.shared.models.creation import (DLC_WORDS, DOMAINS, FLOW, INTENTS, LINK_KINDS, MAX_LINE, MAX_LINKS, MAX_PIECES, MAX_TEXT,
                                               OUT_OF_DATA, PLAN_KINDS, PROGRESS, SUPPORT, TYPE_BY_ID)
 
 SCHEMA = 1
@@ -99,6 +99,62 @@ def review_state(plan, piece):
     return "done" if piece["reviewed"] == review_mark(plan, piece["key"]) else "stale"
 
 
+# ---------------------------------------------------------------- the course of the story as a picture
+
+def flow_layout(plan):
+    """{"nodes": {key: (column, row)}, "links": [{"from", "to", "kind", "condition", "back", "through"}], "columns", "rows"}.
+
+    A piece stands right of everything that leads to it; a link that goes back to an earlier piece is marked ``back``.
+    ``through`` = the free places a long link passes, so it crosses no box."""
+    keys = [p["key"] for p in plan["pieces"] if p["progress"] != "excluded"]
+    flow = [x for x in plan["links"] if x["kind"] in FLOW and x["from"] in keys and x["to"] in keys]
+    members = [k for k in keys if any(k in (x["from"], x["to"]) for x in flow)]
+    after, entered = {}, {x["to"] for x in flow}
+    for x in flow:
+        after.setdefault(x["from"], []).append(x["to"])
+    state, back, done = {}, set(), []           # 1 = on the way, 2 = finished
+    for root in [k for k in members if k not in entered] + members:
+        if root in state:
+            continue
+        state[root], work = 1, [(root, iter(after.get(root, ())))]
+        while work:
+            key, following = work[-1]
+            step = next(following, None)
+            if step is None:
+                state[key] = 2
+                done.append(key)
+                work.pop()
+            elif state.get(step) == 1:
+                back.add((key, step))
+            elif step not in state:
+                state[step] = 1
+                work.append((step, iter(after.get(step, ()))))
+    column = dict.fromkeys(members, 0)
+    for key in reversed(done):
+        for step in after.get(key, ()):
+            if (key, step) not in back:
+                column[step] = max(column[step], column[key] + 1)
+    links = [{**x, "back": (x["from"], x["to"]) in back} for x in flow]
+    width = max(column.values(), default=-1) + 1
+    places = [[k for k in members if column[k] == c] for c in range(width)]
+    lead = {}                                   # {place: the places left of it}
+    for i, x in enumerate(links):
+        if not x["back"]:
+            chain = [x["from"], *((i, c) for c in range(column[x["from"]] + 1, column[x["to"]])), x["to"]]
+            for a, b in zip(chain, chain[1:]):
+                lead.setdefault(b, []).append(a)
+            for spot in chain[1:-1]:
+                places[spot[1]].append(spot)
+    row = {}
+    for spots in places:
+        # Each stands near what leads to it; the order of the pieces decides the rest.
+        spots.sort(key=lambda s: sum(row[a] for a in lead.get(s, ())) / len(lead[s]) if s in lead else 0)
+        row.update((s, i) for i, s in enumerate(spots))
+    for i, x in enumerate(links):
+        x["through"] = [] if x["back"] else [(c, row[i, c]) for c in range(column[x["from"]] + 1, column[x["to"]])]
+    return {"nodes": {k: (column[k], row[k]) for k in members}, "links": links, "columns": width, "rows": max(map(len, places), default=0)}
+
+
 # ---------------------------------------------------------------- checks
 
 def _loops(keys, edges):
@@ -138,9 +194,40 @@ def _loops(keys, edges):
     return out
 
 
-def check(plan, known=None, outputs=None):
+def _plain_words(text):
+    return "".join(c for c in text.casefold() if c.isalnum())
+
+
+def _place_words(place, title):
+    """The ways a DLC folder or mod is written: its folder, its title, and for an official DLC its usual names."""
+    out = {_plain_words(place), _plain_words(re.sub(r"^[0-9]+_", "", place)), _plain_words(title)}
+    for ending, words in DLC_WORDS.items():
+        if place.casefold().endswith(ending):
+            out.update(map(_plain_words, words))
+    return {word for word in out if len(word) > 1}
+
+
+def _check_places(plan, active, places, add):
+    """The DLCs and mods written under "needs", and those the pieces take game records from, against the registered ones."""
+    there = {place: _place_words(place, title) for place, title in places["names"].items()}
+    typed = [part.strip() for part in re.split(r"[,;\n]", plan["target"]) if _plain_words(part)]
+    match = lambda part: {place for place, words in there.items() if any(w in _plain_words(part) or _plain_words(part) in w for w in words)}
+    named = {part: match(part) for part in typed}
+    for part, found in named.items():
+        if not found:
+            add("warning", "place_missing", (), part)
+    said, wanted = set().union(*named.values()) if named else set(), {}
+    for p in active:
+        owners = places["only_in"].get(TYPE_BY_ID[p["type"]].known, {}).get(p["data_id"].strip(), ()) if p["intent"] != "new" else ()
+        if owners and not said & set(owners):
+            wanted.setdefault(tuple(owners), []).append(p["key"])
+    for owners, keys in wanted.items():
+        add("warning", "place_not_named", keys, " / ".join(places["names"].get(o) or o for o in owners))
+
+
+def check(plan, known=None, outputs=None, places=None):
     """{"ok", "findings", "counts"}. ``known`` = {ID group: IDs} of the registered sources, ``outputs`` =
-    {piece key: bool} whether the linked mod can still be opened; None = not looked at."""
+    {piece key: bool} whether the linked mod can still be opened, ``places`` = ``creation.places``; None = not looked at."""
     plan = normal(plan)
     findings, pieces = [], {p["key"]: p for p in plan["pieces"]}
     active = [p for p in plan["pieces"] if p["progress"] != "excluded"]
@@ -178,6 +265,11 @@ def check(plan, known=None, outputs=None):
             add("warning", "repeated", same, data_id)
     if unchecked:
         add("info", "ids_unchecked", [k for k in keys if k in unchecked])
+
+    if places is not None:
+        _check_places(plan, active, places, add)
+    elif plan["target"].strip():
+        add("info", "places_unchecked")
 
     # -- what the game can do and what has been made
     for state in (*OUT_OF_DATA, "unknown"):

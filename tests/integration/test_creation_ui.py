@@ -210,6 +210,25 @@ def test_recipes_screens_and_language(window):
     assert panel.system_view.recipe.itemText(0) == english["alpha.creation.recipe.progression"]
 
 
+def test_story_is_drawn_and_clickable(window):
+    view = window.module_panels["creation"].plan_view
+    assert view.flow_area.isHidden()
+    for name in ("도착", "전투", "끝"):
+        add(view, "scene", name)
+    keys = [p["key"] for p in view.plan["pieces"]]
+    for a, kind, b in ((0, "next", 1), (1, "success", 2), (1, "fail", 0)):
+        pick(view.link_from, keys[a])
+        pick(view.link_kind, kind)
+        pick(view.link_to, keys[b])
+        view.add_link_button.click()
+    assert not view.flow_area.isHidden() and list(view.flow.layout_["nodes"]) == keys and not view.flow.grab().isNull()
+    QTest.mouseClick(view.flow, Qt.MouseButton.LeftButton, pos=view.flow.box(*view.flow.layout_["nodes"][keys[1]]).center().toPoint())
+    assert view.picked()["key"] == keys[1] == view.flow.current
+    type_in(view.target, "없는 DLC")
+    view.check()
+    assert "없는 DLC" in view.report.toPlainText()
+
+
 def test_draw_a_map(window):
     view = window.module_panels["creation"].system_view
     view.open_recipe("map")

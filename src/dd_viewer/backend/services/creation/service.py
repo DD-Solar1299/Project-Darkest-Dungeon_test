@@ -7,6 +7,7 @@ from base64 import b64decode
 import json
 from pathlib import Path
 import re
+from html import unescape
 from uuid import UUID, uuid4
 
 from dd_viewer.backend.services.common.codex_drafts import CodexDraftService
@@ -20,10 +21,23 @@ from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
 from dd_viewer.shared.models.creation import SPECIAL_EFFECTS
+from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.parsed import FileKind, ParseStatus
 from dd_viewer.shared.models.workspace import WorkspaceFile, validated_files
 
+DLC_FOLDER = re.compile(r"dlc/([0-9]+_[^/]+)/")
+_TITLE = re.compile(r"<Title>\s*(.*?)\s*</Title>", re.S)
 HERO_INFO = re.compile(r"(?:^|/)heroes/([^/]+)/\1\.info\.darkest$")
+
+
+def _mod_title(root):
+    """The title in a registered mod's project.xml, "" when there is none."""
+    try:
+        with open(root / "project.xml", "rb") as file:
+            found = _TITLE.search(file.read(1 << 20).decode("utf-8", "replace"))
+    except OSError:
+        return ""
+    return unescape(found[1].removeprefix("<![CDATA[").removesuffix("]]>")) if found else ""
 
 
 class CreationService:
@@ -41,6 +55,7 @@ class CreationService:
     brief = staticmethod(plans.brief)
     review_mark = staticmethod(plans.review_mark)
     review_state = staticmethod(plans.review_state)
+    flow_layout = staticmethod(plans.flow_layout)
 
     def plans(self):
         found, broken = self.storage.list()
@@ -66,8 +81,8 @@ class CreationService:
         except (OSError, ValueError):
             return {"plan": None, "refused": "not_saved"}
 
-    def check(self, plan, known=None):
-        return plans.check(plan, known, self._outputs(plan))
+    def check(self, plan, known=None, places=None):
+        return plans.check(plan, known, self._outputs(plan), places)
 
     def _outputs(self, plan):
         there = {r["id"] for r in self.saved_copies()}
@@ -190,14 +205,15 @@ class CreationService:
 
 
 class CreationReader:
-    """``creation.ids``: IDs in the registered sources by group. ``creation.plans``: saved plans with their checks.
+    """``creation.ids``: IDs in the registered sources by group. ``creation.places``: the DLCs and mods they
+    come from. ``creation.plans``: saved plans with their checks.
     ``creation.samples``: records the forms can start from. ``creation.requests``: requests opened to outside programs."""
 
     def __init__(self, store, storage=None, requests=None):
         self._store, self._storage, self._requests = store, storage, requests
         self._samples_kept = (None, None)
         self._drafts = CodexDraftService(store)
-        self._kept = (None, None)
+        self._kept = self._places_kept = (None, None)
 
     def read(self, query, *, allowed_sources, scopes=(), cancelled=lambda: False):
         if query.scope == "creation.ids":
@@ -216,6 +232,14 @@ class CreationReader:
                     return Result(ResultStatus.CANCELLED)
                 self._samples_kept = key, samples
             return Result(ResultStatus.OK, self._chosen(self._samples_kept[1], query.filters))
+        if query.scope == "creation.places":
+            key = (self._store.revision, tuple(allowed_sources))
+            if self._places_kept[0] != key:
+                places = self._places(allowed_sources, scopes, cancelled)
+                if cancelled():
+                    return Result(ResultStatus.CANCELLED)
+                self._places_kept = key, places
+            return Result(ResultStatus.OK, self._places_kept[1])
         if query.scope == "creation.requests":
             found = [] if self._requests is None else self._requests.list()[0]
             return Result(ResultStatus.OK, {"requests": [{"id": r["id"], "kind": r["kind"], "text": r["text"]} for r in found if r["open"]]})
@@ -245,6 +269,33 @@ class CreationReader:
             for group, entries in (("town_event", town.events), ("district", town.districts), ("building", town.buildings)):
                 out.setdefault(group, set()).update(e.data_id for e in entries)
         return {k: tuple(sorted(v)) for k, v in out.items()}
+
+    def _places(self, allowed, scopes, cancelled):
+        """{"names": {DLC or mod folder: title}, "only_in": {ID group: {ID: (folders)}}}; IDs of the game itself are left out."""
+        roots, names = {s.ref.source_id: s for s in scopes if s.ref.source_id in allowed}, {}
+        for scope in roots.values():
+            if scope.ref.source_type is SourceType.BASE_GAME:
+                for entry in self._store.list_inventory(scope.ref.source_id):
+                    if found := DLC_FOLDER.match(entry.ref.path):
+                        names[found[1]] = ""
+            else:
+                names[scope.root.name] = _mod_title(scope.root)
+        owners = {}
+        for kind, group in (("quirk", "quirk"), ("disease", "quirk"), ("trinket", "trinket"), ("effect", "effect"), ("hero_class", "hero"),
+                            ("monster", "monster"), ("curio", "curio"), ("dungeon", "dungeon")):
+            for ref in self._store.list_refs(data_type=kind):
+                if cancelled():
+                    return {}
+                scope = roots.get(ref.source_id)
+                if scope is None:
+                    continue
+                place = scope.root.name
+                if scope.ref.source_type is SourceType.BASE_GAME:
+                    snapshot = self._store.get(ref)
+                    found = snapshot and DLC_FOLDER.match(snapshot.related_files[0].path)
+                    place = found[1] if found else None
+                owners.setdefault(group, {}).setdefault(ref.data_id, set()).add(place)
+        return {"names": names, "only_in": {group: {i: tuple(sorted(places)) for i, places in ids.items() if None not in places} for group, ids in owners.items()}}
 
     def _samples(self, allowed, scopes, cancelled):
         """{"effect": {name: line}, "quest": {id: {"text": JSON, "texts": [(language, key, text)]}}, "hero": {id: {"text", "path", "name"}},
@@ -310,6 +361,7 @@ COMMANDS = {
     "creation.samples": {"access": "read", "tier": 2,    # the records are original game text
                          "summary": "Special combat effects, plot quests, hero files and hero skills the combat, quests, map and modes forms can start from. "
                                     "filters: {\"names_only\": true} for IDs, {\"ids\": [...]} for the records to pass on as samples"},
+    "creation.places": {"access": "read", "summary": "Registered DLC folders and mods, and the records that only they hold"},
     "creation.requests": {"access": "read", "summary": "Creation requests the user opened to outside AI programs"},
     **{f"mod.creation.{name}": {"handler": _command(name), "access": access} for name, access in (
         ("check", "read"), ("build", "read"), ("combine", "read"),

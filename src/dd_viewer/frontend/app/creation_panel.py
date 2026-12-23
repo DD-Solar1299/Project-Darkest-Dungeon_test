@@ -109,6 +109,7 @@ class CreationPanel(QWidget):
         self.shell, self.bridge, self.service = shell, bridge, service
         self.known = None                   # {ID group: IDs}, None = not read
         self.samples = {}                   # {group: {ID: record}} the forms can start from
+        self.places = None                  # registered DLCs and mods, None = not read
         self.reading = None                 # (scope, operation ID) of the running read
         self.unread = []                    # scopes still to read
         self.job = None
@@ -171,7 +172,7 @@ class CreationPanel(QWidget):
     def show_route(self, route):
         self.setVisible(route == ROUTE)
         if route == ROUTE:
-            self.unread = ["creation.ids", "creation.samples"]
+            self.unread = ["creation.ids", "creation.samples", "creation.places"]
             self.read_next()
             self.plan_view.refresh()
 
@@ -226,13 +227,15 @@ class CreationPanel(QWidget):
         if self.reading is not None and event.task.operation_id == self.reading[1]:
             scope, self.reading = self.reading[0], None
             data = result.data if result.status is ResultStatus.OK and isinstance(result.data, Mapping) else {}
-            before = self.known, self.samples
+            before = self.known, self.samples, self.places
             if scope == "creation.ids":
                 self.known = {k: v for k, v in data.items() if v} or None
+            elif scope == "creation.places":
+                self.places = data if data.get("names") or data.get("only_in") else None
             else:
                 self.samples = {group: dict(records) for group, records in data.items()}
             self.render_data()
-            if (self.known, self.samples) != before:        # a check against the same data still counts
+            if (self.known, self.samples, self.places) != before:        # a check against the same data still counts
                 self.plan_view.stale()
                 self.system_view.data_changed()
                 self.ai_view.render()

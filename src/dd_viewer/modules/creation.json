@@ -329,7 +329,7 @@
     "alpha.creation.sample_pick": "고르세요",
     "alpha.creation.sample_none": "등록한 자료에 없음",
     "alpha.creation.keep": "그대로",
-    "alpha.creation.about.combat": "반격, 보호, 표식, 소환, 변신 같은 전투 효과를 등록한 자료에 있는 효과를 본떠 만듭니다. 만든 효과 이름을 스킬에 적으면 쓰입니다.",
+    "alpha.creation.about.combat": "등록한 게임의 효과(반격, 보호, 표식, 소환, 변신 등)를 본떠 새 효과를 만듭니다. 영웅과 스킬을 고르면 그 스킬에 효과를 넣은 영웅 파일도 만들고, 비워 두면 효과만 만듭니다.",
     "alpha.creation.rows.combat": "효과 (스킬에 적을 순서)",
     "alpha.creation.about.quests": "앞 퀘스트를 끝내야 다음이 열리는 퀘스트들을 만듭니다. 지도와 목표는 본뜬 퀘스트의 것을 그대로 씁니다.",
     "alpha.creation.rows.quests": "퀘스트 (위에서 아래로 열림)",
@@ -537,7 +537,7 @@
     "alpha.creation.b.map_made": "지도 파일은 원본 지도와 같은 형식입니다. 아래 그림은 내용 확인용입니다 (방 수)",
     "alpha.creation.b.map_trap": "함정과 장애물의 종류는 던전이 정합니다. 함정 번호는 원본 지도에서 짐작한 값입니다",
     "alpha.creation.b.mode_hero": "영웅을 고르세요. 원본 게임을 등록하면 목록이 나옵니다",
-    "alpha.creation.b.mode_skill": "이 영웅의 스킬을 고르세요 (위치)",
+    "alpha.creation.b.mode_skill": "영웅과 그 영웅의 스킬을 고르세요 (위치)",
     "alpha.creation.b.mode_name": "변신한 모습의 이름을 적으세요",
     "alpha.creation.b.mode_has": "이미 변신하는 영웅이라 있는 모습과 변신 스킬을 그대로 씁니다",
     "alpha.creation.b.mode_switch_kept": "고른 변신 스킬은 쓰지 않습니다",
@@ -549,7 +549,13 @@
     "alpha.creation.b.mode_switch_row": "변신 스킬은 두 모습에서 모두 써야 합니다 (줄)",
     "alpha.creation.b.mode_same_skills": "모습마다 다른 스킬이 없습니다",
     "alpha.creation.b.mode_no_skill": "쓸 스킬이 하나도 없는 모습입니다",
-    "alpha.creation.b.mode_whole_file": "영웅 파일 전체를 바꾸는 방식이라, 같은 영웅 파일을 바꾸는 다른 모드와는 하나만 적용됩니다"
+    "alpha.creation.b.mode_whole_file": "영웅 파일 전체를 바꾸는 방식이라, 같은 영웅 파일을 바꾸는 다른 모드와는 하나만 적용됩니다",
+    "alpha.creation.flow_hint": "순서도. 상자를 누르면 위 표에서 그 구성 요소를 고릅니다.",
+    "alpha.creation.flow_picture": "이야기 순서도. 순서 표와 같은 내용입니다.",
+    "alpha.creation.f.place_missing": "필요한 환경에 적은 이름을 등록한 DLC·모드에서 찾지 못했습니다. 이름이 다르거나 등록하지 않았을 수 있습니다",
+    "alpha.creation.f.place_not_named": "이 DLC나 모드에만 있는 것을 씁니다. 받는 사람도 필요하니 '필요한 환경'에 적으세요",
+    "alpha.creation.f.places_unchecked": "등록한 자료를 읽지 못해 필요한 환경이 있는지 확인하지 않았습니다",
+    "alpha.creation.b.effect_added": "고른 스킬의 모든 레벨에 새 효과를 원래 효과 뒤에 넣었습니다 (줄)"
   },
   "en": {
     "alpha.creation.intro": "Plan a large mod, make systems that work together, and combine the finished parts into one mod. Game, mod and save files are never changed.",
@@ -881,7 +887,7 @@
     "alpha.creation.sample_pick": "Choose",
     "alpha.creation.sample_none": "None in the registered data",
     "alpha.creation.keep": "Unchanged",
-    "alpha.creation.about.combat": "Makes combat effects such as riposte, guard, mark, summon and transformation from effects in the registered data. Name them in a skill to use them.",
+    "alpha.creation.about.combat": "Makes new effects from those of the registered game (riposte, guard, mark, summon, transformation...). Choose a hero and a skill to also get the hero file with the effect in that skill; leave them empty for the effect alone.",
     "alpha.creation.rows.combat": "Effects (in the order for the skill)",
     "alpha.creation.about.quests": "Makes quests where each opens after the one before is finished. The map and goals stay those of the quest it starts from.",
     "alpha.creation.rows.quests": "Quests (open from top to bottom)",
@@ -1089,7 +1095,7 @@
     "alpha.creation.b.map_made": "The map file has the format of the game's own maps; the drawing below only shows what is in it (rooms)",
     "alpha.creation.b.map_trap": "The dungeon decides which trap or obstacle appears; the number for traps is inferred from the game's maps",
     "alpha.creation.b.mode_hero": "Choose a hero; register the original game to fill the list",
-    "alpha.creation.b.mode_skill": "Choose a skill of this hero (place)",
+    "alpha.creation.b.mode_skill": "Choose a hero and one of that hero's skills (place)",
     "alpha.creation.b.mode_name": "Enter a name for the new form",
     "alpha.creation.b.mode_has": "This hero already transforms, so its forms and switch are kept",
     "alpha.creation.b.mode_switch_kept": "The chosen switch skill is not used",
@@ -1101,6 +1107,12 @@
     "alpha.creation.b.mode_switch_row": "The switch must work in both forms (row)",
     "alpha.creation.b.mode_same_skills": "No skill differs between the forms",
     "alpha.creation.b.mode_no_skill": "This form has no skill to use",
-    "alpha.creation.b.mode_whole_file": "This replaces the whole hero file, so only one mod that changes it takes effect"
+    "alpha.creation.b.mode_whole_file": "This replaces the whole hero file, so only one mod that changes it takes effect",
+    "alpha.creation.flow_hint": "Course of the story. Click a box to select the piece in the table above.",
+    "alpha.creation.flow_picture": "Picture of the story; it shows the same links as the table.",
+    "alpha.creation.f.place_missing": "A name under Needs was not found among the registered DLCs and mods; it may be written differently or not be registered",
+    "alpha.creation.f.place_not_named": "These are only in this DLC or mod; players need it too, so write it under Needs",
+    "alpha.creation.f.places_unchecked": "The registered data could not be read, so what the plan needs was not looked for",
+    "alpha.creation.b.effect_added": "The new effect was added after the skill's own, at every level (row)"
   }
 }

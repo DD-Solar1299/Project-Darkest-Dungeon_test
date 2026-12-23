@@ -58,6 +58,13 @@ LINK_KINDS = (*FLOW, "needs")
 AI_KINDS = ("ideas", "fill", "lines", "review", "system")
 DECISIONS = ("open", "accepted", "rejected", "held")
 
+# Official DLC folders by the end of their name, and the words people write for them.
+DLC_WORDS = {
+    "crimson_court": ("crimson court", "핏빛 궁정", "핏빛궁정", "크림슨 코트", "크림슨코트"), "shieldbreaker": ("shieldbreaker", "방패파괴자", "방패 파괴자"),
+    "color_of_madness": ("color of madness", "colour of madness", "광기의 색채", "광기의 색"), "musketeer": ("musketeer", "총사", "머스킷티어"),
+    "arena_mp": ("butcher", "도살자"),
+}
+
 MAX_PIECES, MAX_LINKS, MAX_TEXT, MAX_LINE = 300, 900, 20_000, 200
 
 
@@ -164,8 +171,8 @@ RECIPES = (
             FormField("unless", "check", False), FormField("stat", "choice", "accuracy", tuple(STATS)), FormField("amount", "number", 5)),
            ({"value": "26", "stat": "crit", "amount": 5}, {"condition": "lightabove", "value": "75", "stat": "dodge", "amount": -5})),
     # Both start from a record of the registered data, so only values seen in a real file are written.
-    Recipe("combat", (),
-           (FormField("sample", "sample", "", ("effect",)), FormField("percent", "keep"), FormField("duration", "keep"),
+    Recipe("combat", (FormField("hero", "sample", "", ("hero",)),),
+           (FormField("sample", "sample", "", ("effect",)), FormField("skill", "sample", "", ("hero_skill",)), FormField("percent", "keep"), FormField("duration", "keep"),
             FormField("swap", "text"), FormField("skill_buff", "choice", "none", tuple(STATS)), FormField("amount", "number", 0)),
            ({},), 1, 12),
     Recipe("quests", (FormField("after", "text"),),

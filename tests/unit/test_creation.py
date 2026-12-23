@@ -95,6 +95,30 @@ def test_ids_support_and_outputs():
     assert codes(plans.check(p, known, {"a": False}))["output_gone"] == ["a"]
 
 
+def test_needed_dlcs_and_mods():
+    places = {"names": {"580100_crimson_court": "", "123": "Fog Isle"}, "only_in": {"quirk": {"vamp": ("580100_crimson_court",), "damp": ("123",)}}}
+    p = plan([piece("a", "quirk", data_id="vamp", intent="keep"), piece("b", "quirk", data_id="damp", intent="modify"), piece("c", "quirk", data_id="vamp"),
+              piece("d", "quirk", data_id="tough", intent="keep")], target="핏빛 궁정 DLC, 없는 모드")
+    found = {f["code"]: (f["pieces"], f["detail"]) for f in plans.check(p, places=places)["findings"]}
+    assert found["place_missing"] == ([], "없는 모드") and found["place_not_named"] == (["b"], "Fog Isle") and "places_unchecked" not in found
+    p["target"] = "fog isle; Crimson Court"
+    assert not {"place_missing", "place_not_named"} & codes(plans.check(p, places=places)).keys()
+    assert "places_unchecked" in codes(plans.check(p))
+
+
+def test_story_picture():
+    p = plan([piece(k) for k in "abcdex"], [link("a", "next", "b"), link("b", "success", "c"), link("b", "fail", "d"), link("a", "choice", "d"), link("c", "next", "e"),
+                                           link("d", "next", "b"), link("e", "next", "e"), link("x", "needs", "a")])
+    made = plans.flow_layout(p)
+    assert {k: c for k, (c, _) in made["nodes"].items()} == {"a": 0, "b": 1, "c": 2, "d": 2, "e": 3}        # "x" is in no order
+    assert [(x["from"], x["to"]) for x in made["links"] if x["back"]] == [("d", "b"), ("e", "e")]
+    long = next(x for x in made["links"] if (x["from"], x["to"]) == ("a", "d"))
+    assert len(long["through"]) == 1 and tuple(long["through"][0]) not in made["nodes"].values() and len(set(made["nodes"].values())) == 5
+    assert (made["columns"], made["rows"]) == (4, 2) and plans.flow_layout(plan())["nodes"] == {}
+    keys = [f"k{i}" for i in range(300)]
+    assert plans.flow_layout(plan([piece(k) for k in keys], [link(a, "next", b) for a, b in zip(keys, keys[1:])]))["columns"] == 300
+
+
 def test_review_goes_stale_with_what_it_depends_on():
     p = plan([piece("a"), piece("b"), piece("c")], [link("a", "needs", "b")])
     p["pieces"][0]["reviewed"] = plans.review_mark(p, "a")
@@ -288,6 +312,11 @@ def test_ids_from_registered_data(tmp_path):
     assert samples["hero"]["wolf"]["path"] == "heroes/wolf/wolf.info.darkest" and {"wolf/turn", "wolf/bite", "wolf/punch"} <= samples["hero_skill"].keys()
     assert make("modes", values={"hero": "wolf", "limit": ""}, rows=[{"skill": "wolf/punch", "form": "both"}], samples=samples)["ok"]
     assert make("combat", rows=[{"sample": n} for n in EFFECTS], samples=samples)["ok"]
+    put(base, "dlc/580100_crimson_court/shared/quirk/c.quirk_library.json", b'{"quirks":[{"id":"vamp","is_positive":true,"is_disease":false,'
+        b'"classification":"physical","buffs":[],"incompatible_quirks":[],"random_chance":1}]}')
+    store, scopes = index(tmp_path)
+    places = create(store).read(Query("creation.places", "english"), allowed_sources=tuple(s.ref.source_id for s in scopes), scopes=scopes).data
+    assert "580100_crimson_court" in places["names"] and places["only_in"]["quirk"] == {"vamp": ("580100_crimson_court",)}
     assert create(store).read(Query("creation.nothing", "english"), allowed_sources=allowed).errors
 
 
@@ -312,6 +341,18 @@ def test_combat_effects_keep_the_rest_of_the_game_line():
     assert '.summon_monsters bone_B .summon_count 1' in text and '.set_mode "wolf"' in text
     assert {"condition_unknown", "mode_needed"} <= set(levels(built, "warning")) and {"effect_order", "summon_unchecked"} <= set(levels(built, "info"))
     assert [m["id"] for m in built["made"]] == ["om combat 1", "om combat 2", "om combat 3"]
+
+
+def test_combat_effect_goes_into_the_chosen_skill():
+    rows = [{"sample": "Riposte 1", "skill": "knight/hit"}, {"sample": "Riposte 1", "skill": "knight/shout"}, {"sample": "Riposte 1", "skill": "wolf/bite"}, {"sample": "Riposte 1"}]
+    built = make("combat", rows=rows, samples={**SAMPLES, **HEROES})
+    assert built["ok"], built["findings"]
+    lines, before = files(built)["heroes/knight/knight.info.darkest"].splitlines(), HERO.splitlines()
+    assert [i for i, (a, b) in enumerate(zip(lines, before, strict=True)) if a != b] == [0, 1, 2, 3]
+    assert lines[1].endswith('.effect "Stun 2" "om combat 1"') and lines[2] == before[2] + ' .effect "om combat 2"'
+    assert '.effect "om combat 3"' in files(built)["heroes/wolf/wolf.info.darkest"]
+    assert "effect_order" in levels(built, "info") and levels(built, "info").count("effect_added") == 3
+    assert "mode_skill" in levels(make("combat", rows=[{"sample": "Riposte 1", "skill": "knight/no"}], samples={**SAMPLES, **HEROES}), "error")
 
 
 @pytest.mark.parametrize("row, code", [({}, "no_sample"), ({"sample": "gone"}, "no_sample"), ({"sample": "Call", "duration": 2}, "no_field"),
@@ -580,9 +621,9 @@ def test_every_word_has_text():
     has = lambda *keys: [k for k in keys if "alpha.creation." + k not in TEXTS["ko"]]
     source = {n: (SRC / n).read_text(encoding="utf-8") for n in ("backend/services/creation/plans.py", "backend/services/creation/recipes.py",
         "backend/services/creation/ai.py", "backend/services/creation/tools.py", "backend/services/creation/service.py", "frontend/app/creation_panel.py",
-        "frontend/app/creation_plan_view.py", "frontend/app/creation_system_view.py", "frontend/app/creation_ai_view.py", "frontend/app/creation_tools_view.py", "frontend/app/creation_map_view.py")}
+        "frontend/app/creation_plan_view.py", "frontend/app/creation_system_view.py", "frontend/app/creation_ai_view.py", "frontend/app/creation_tools_view.py", "frontend/app/creation_map_view.py", "frontend/app/creation_flow_view.py")}
     found = re.findall(r'add\([^,]*?"(?:error|warning|info)"(?: if [^,]*)?, "(\w+)"', source["backend/services/creation/plans.py"])
-    assert len(found) > 15 and not has(*(f"f.{c}" for c in {*found, "support_engine", "support_external", "support_unknown", "ends", "no_end", "needs_missing"} - {"support_"}))
+    assert len(found) > 15 and not has(*(f"f.{c}" for c in {*found, "place_missing", "place_not_named", "support_engine", "support_external", "support_unknown", "ends", "no_end", "needs_missing"} - {"support_"}))
     built = re.findall(r'found\.add\("\w+", "(\w+)"', source["backend/services/creation/recipes.py"])
     assert len(built) > 25 and not has(*(f"b.{c}" for c in built))
     said = lambda name: re.findall(r'add\("\w+", "(\w+)"', source[f"backend/services/creation/{name}.py"])
@@ -608,4 +649,4 @@ def test_every_word_has_text():
 
 def test_outside_programs_can_read_but_not_save():
     from dd_viewer.api.methods import module_methods
-    assert {m.name for m in module_methods() if "creation" in m.name} == {"creation.ids", "creation.plans", "creation.samples", "creation.requests"}
+    assert {m.name for m in module_methods() if "creation" in m.name} == {"creation.ids", "creation.plans", "creation.samples", "creation.requests", "creation.places"}
