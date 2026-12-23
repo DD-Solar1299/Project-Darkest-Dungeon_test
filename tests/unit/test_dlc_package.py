@@ -164,3 +164,60 @@ def test_saved_copy_and_icon(service, tmp_path):
 def test_suggested_names():
     assert [suggest_name(t) for t in ("Eos Fantasi 1.31", "성전사 강화", "1st Mod", "Crème--Brûlée")] == \
         ["eos_fantasi_1_31", "my_dlc", "my_dlc", "creme_brulee"]
+
+
+def feature(root, name, **texts):
+    return {"source": folder(root), "name": name, **texts}
+
+
+@pytest.fixture
+def two(tmp_path):
+    return (put(tmp_path / "in" / "hero", {"heroes/kn/kn.info.darkest": "x", "localization/s.string_table.xml": TABLE}, "Knight"),
+            put(tmp_path / "in" / "town", {"campaign/town/t.json": "{}", "preview_icon.png": dp.plain_icon((9, 9, 9))}, "Town"))
+
+
+def test_features_are_added_one_by_one(service, mod, two, tmp_path):
+    options = {"name": "my_pack", "title": "묶음", "features": [feature(two[0], "knight", title="기사"), feature(two[1], "town", title_en="Town")]}
+    before = [snapshot(p) for p in (mod, *two)]
+    plan = service.plan(folder(mod), **options)["plan"]
+    assert plan["ok"] and [f["name"] for f in plan["features"]] == ["knight", "town"] and "features_overlap" not in codes(plan)
+    done = service.write(folder(mod), plan["digest"], accepted_permanent=True, clock=CLOCK, **options)
+    assert done["refused"] is None
+    root = tmp_path / "app" / "exports" / "20261223-010203_dlc_my_pack"
+    dlc = snapshot(root / "dlc" / "000000_my_pack")
+    assert {"effects/x.effects.darkest", "features/knight/heroes/kn/kn.info.darkest", "features/knight/localization/s_koreana.loc2",
+            "features/town/campaign/town/t.json", "features/knight/preview_icon.png"} <= dlc.keys()
+    assert dlc["features/town/preview_icon.png"] == before[2]["preview_icon.png"] and not [p for p in dlc if p.endswith("project.xml")]
+    keys = read_loc2(dlc["localization/dlc_my_pack_koreana.loc2"])
+    for name in ("knight", "town", "my_pack"):
+        assert {key_hash(f"str_dlc_title_{name}"), key_hash(f"str_confirm_dlc_details_{name}")} <= set(keys)
+    guide = (root / "README_DLC_설치.txt").read_text(encoding="utf-8-sig")
+    assert "기사 (features/knight)" in guide and "Town (features/town)" in guide
+    assert [snapshot(p) for p in (mod, *two)] == before
+
+
+def test_features_without_shared_part_and_with_the_dlc_name(service, two):
+    plan = service.plan(None, name="knight", features=[feature(two[0], "knight")])["plan"]
+    assert plan["ok"] and all(f["path"].startswith(("features/knight/", "localization/dlc_knight", "preview_icon")) for f in plan["files"])
+    assert codes(service.plan(None, name="x1")["plan"], "error") == {"no_features"}
+
+
+def test_feature_checks(service, mod, two, tmp_path):
+    plan = lambda *features, **more: service.plan(None, name="my_pack", features=list(features), **more)
+    assert codes(plan(feature(two[0], "same"), feature(two[1], "same"))["plan"], "error") == {"same_feature_name"}
+    assert codes(plan(feature(two[0], "flagellant"), feature(two[1], "Bad"))["plan"], "error") == {"reserved_name", "bad_name"}
+    assert plan(feature(tmp_path / "none", "x1"))["refused"] == "folder_missing"
+    put(two[0], {"effects/x.effects.darkest": "y", "features/z/a.json": "{}", "features/readme.json": "{}"})
+    g = game(tmp_path, {"effects/x.effects.darkest": "z", "dlc/12_other/features/town/a": "b"})
+    found = {f["code"]: f["paths"] for f in service.plan(folder(mod), name="my_pack", game=str(g),
+             features=[feature(two[0], "knight"), feature(two[1], "town")])["plan"]["findings"]}
+    assert found["features_overlap"] == ["effects/x.effects.darkest · features/knight/effects/x.effects.darkest"]
+    assert len(found["inner_features"]) == 2 and "features/knight/effects/x.effects.darkest" in found["replaces_original"]
+    assert found["same_name_installed"] == ["dlc/12_other/features/town"]
+
+
+def test_output_may_not_be_inside_a_feature_source(service, two):
+    options = {"name": "my_pack", "features": [feature(two[0], "knight")]}
+    digest = service.plan(None, **options)["plan"]["digest"]
+    done = service.write(None, digest, accepted_permanent=True, destination=str(two[0] / "heroes"), **options)
+    assert done["refused"] == "source_or_program_folder"
