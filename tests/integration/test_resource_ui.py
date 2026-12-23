@@ -478,7 +478,7 @@ def test_text_colours(tmp_path,monkeypatch):
         assert w.state.active_route=="tools.resource_manager" and panel.tabs.currentData()=="text"
         text,work=panel.text_view.translation,panel.work
         assert not text.isHidden() and text.page.rows
-        panel.text_view.mode.setCurrentIndex(1);ready()
+        panel.text_view.mode.setCurrentIndex(panel.text_view.mode.findData("colours"));ready()
         assert panel.text_view.translation.isHidden() and view.rows==("notable",)
         view.used_only.setChecked(False)
         assert set(view.rows)=={"notable","borrow","panel_only"} and "#C8B46E" in view.table.item(view.rows.index("borrow"),1).text()
@@ -534,7 +534,7 @@ def test_text_colours(tmp_path,monkeypatch):
         assert not work.texts and text.detail_target.toPlainText()=="plain" and set(work.colours)=={"notable"}
         work.buttons["undo"].click();ready()
         assert work.texts
-        panel.text_view.mode.setCurrentIndex(1);ready()
+        panel.text_view.mode.setCurrentIndex(panel.text_view.mode.findData("colours"));ready()
         view.table.setCurrentCell(view.rows.index("notable"),0)
         view.buttons["reset"].click();ready()
         colour[0]=QColor()                                                                  # picker closed
@@ -586,7 +586,7 @@ def test_fonts(tmp_path,monkeypatch):
                 time.sleep(.01)
             raise AssertionError("font view stayed busy")
         w.open_address("dd1://tools.resource_manager?area=text");ready()
-        panel.text_view.mode.setCurrentIndex(2);ready()
+        panel.text_view.mode.setCurrentIndex(panel.text_view.mode.findData("fonts"));ready()
         lost={font:{l.letter for l in letters} for font,letters,_ in view.page.missing}
         assert [(r.font,r.role,r.problem) for r in view.rows()]==[("title","BASE",None),("title","ADDED",None),("small","BASE",None)]
         assert "다" in lost["title"] and "a" not in lost["title"] and "가" in lost["small"] and "{" not in lost["small"]
@@ -606,6 +606,70 @@ def test_fonts(tmp_path,monkeypatch):
         assert not view.sample.pixmap().isNull()
         view.buttons["reset"].click();ready()
         assert not work.fonts and (game/"fonts/ko.fnt").read_bytes()==fnt("가나",("ko_0.tga",))
+    finally:
+        w.close()
+        session.close()
+        set_app_context(before)
+
+
+def test_word_list(tmp_path,monkeypatch):
+    import time
+    from dd_viewer.frontend.app import text_glossary_view as module,text_translation_view as edit_module,work_book as book_module
+    from dd_viewer.modules import AppContext,app_context,set_app_context
+    game=tmp_path/"game"
+    base_fixture(game);fill_base(game)
+    def table(language,*rows):
+        return f'<language id="{language}">'+"".join(f'<entry id="{k}"><![CDATA[{t}]]></entry>' for k,t in rows)+"</language>"
+    put(game,"localization/zz.string_table.xml",("<root>"
+        +table("english",("hero_class_name_zz","Bone Knight"),("zz_1","The {colour_start|x}Bone{colour_end} Knight bleeds"),("zz_2","A bone knight"))
+        +table("koreana",("hero_class_name_zz","뼈 기사"),("zz_1","뼈 기사가 출혈"),("zz_2","백골 기사"))+"</root>").encode())
+    root=tmp_path/"app";root.mkdir()
+    before=app_context()
+    set_app_context(AppContext(app_root=root))
+    session=create_read_session(app_root=root)
+    for folder in ("effects","shared"):
+        put(game,folder+"/readme.txt",b"x")     # what a game folder is known by
+    register(session,game,SourceType.BASE_GAME)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.translation","tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",SyncBridge(session),favorites=fav,settings_service=settings)
+    try:
+        panel=w.module_panels["resource"]
+        owner,view,text=panel.saved_view,panel.text_view.glossary,panel.text_view.translation
+        def ready():
+            for _ in range(300):
+                settle()
+                if not owner.busy and owner.task_id is None and not owner.list_pending and panel.task_id is None and panel.queued is None \
+                        and text.task_id is None and text.queued is None:
+                    settle()
+                    if not owner.busy and owner.task_id is None:return
+                time.sleep(.01)
+            raise AssertionError("word list view stayed busy")
+        asked=[]
+        for m in (module,edit_module):
+            monkeypatch.setattr(m,"confirm",lambda _p,_t,question:asked.append(question) or True)
+        monkeypatch.setattr(book_module.QInputDialog,"getText",lambda *a,**k:("단어 북",True))
+        w.open_address("dd1://tools.resource_manager?area=text");ready()
+        panel.text_view.mode.setCurrentIndex(panel.text_view.mode.findData("glossary"));ready()
+        assert not view.buttons["save"].isEnabled() and not view.buttons["check"].isEnabled()
+        view.buttons["names"].click();ready()
+        assert "Bone Knight → 뼈 기사" in {f"{t.source} → {t.target}" for t in view.shown} and "이름" in asked[-1]
+        view.query.setText("bone kn");view.table.setCurrentCell(0,0)
+        assert view.word.text()=="Bone Knight"
+        view.fixed.setChecked(True);view.buttons["save"].click()
+        assert view.selected().fixed and (root/"glossary.json").exists()
+        view.buttons["check"].click();ready()
+        assert [view.found.item(i,3).text() for i in range(view.found.rowCount())]==["zz_2"]
+        view.found.cellDoubleClicked.emit(0,0);ready()
+        text.table.setCurrentCell(0,0)
+        assert text.words.isVisibleTo(text) and "고정 용어" in text.words.text()
+        text.detail_target.setPlainText("어느 기사");text.save_button.click();ready()
+        assert "Bone Knight → 뼈 기사" in asked[-1]
+        text.detail_target.setPlainText("");text.put_word("0")
+        assert text.detail_target.toPlainText()=="뼈 기사" and "✓" in text.words.text()
+        count=len(asked)
+        text.save_button.click();ready()
+        assert len(asked)==count and panel.work.texts["koreana","zz_2"]==("뼈 기사",)
     finally:
         w.close()
         session.close()

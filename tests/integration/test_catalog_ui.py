@@ -54,9 +54,9 @@ class SyncBridge(QObject):
         return True
 
 
-def register(session,root):
+def register(session,root,source_type=SourceType.LOCAL_MOD):
     run=lambda c:session.execute(c,lambda:False)
-    p=run(ReadCommand(R.PREVIEW,path=str(root),source_type=SourceType.LOCAL_MOD)).data
+    p=run(ReadCommand(R.PREVIEW,path=str(root),source_type=source_type)).data
     ref=run(ReadCommand(R.REGISTER,token=p.token,confirmed=True)).data.refresh_ref
     assert run(ReadCommand(R.REFRESH,source_id=ref.source_id,source_revision=ref.source_revision,confirmed=True)).status is ResultStatus.OK
     return ref
