@@ -1,4 +1,4 @@
-"""Data Files > Overwrite Package (data.overwrite_export): pick a pack, see what it changes, make a result.
+"""Tools > Mod Builder > Overwrite Package (data.overwrite_export): pick a pack, see what it changes, make a result.
 
 Screen only: every action calls a mod.overwrite command. The pack and the game folder are only read;
 files are written to a new folder when the user presses Make and confirms.

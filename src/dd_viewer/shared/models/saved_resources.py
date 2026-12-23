@@ -2,7 +2,7 @@
 from dataclasses import dataclass, field
 from uuid import UUID
 
-MOD_BUILDER_ADDRESS = "dd1://tools.mod_builder"
+MOD_BUILDER_ADDRESS = "dd1://tools.mod_builder?make=last"    # the page there that was left
 EXPORT_ADDRESS = "dd1://data.export"
 MAX_FILE_BYTES = 32 * 1024 * 1024
 MAX_COPY_BYTES = 64 * 1024 * 1024

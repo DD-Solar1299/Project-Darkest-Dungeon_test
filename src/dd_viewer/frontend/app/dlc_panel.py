@@ -1,4 +1,4 @@
-"""Data Files > Make DLC (data.dlc_export): pick a mod, name the DLC, check it, make the folder.
+"""Tools > Mod Builder > Make DLC (data.dlc_export): pick a mod, name the DLC, check it, make the folder.
 
 Screen only: every action calls a mod.dlc command. Mods and the game folder are only read; files are
 written to a new folder when the user presses Make and accepts that a DLC cannot be switched off.

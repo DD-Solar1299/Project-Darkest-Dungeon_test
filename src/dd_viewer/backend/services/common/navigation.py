@@ -2,6 +2,7 @@
 from dataclasses import replace
 from dd_viewer.shared.models.navigation import Route, RouteGroup, RouteResolution, RouteSupport
 from dd_viewer.shared.models.identity import RecordRef
+from dd_viewer.shared.models.address import parse_address
 
 # Stable internal candidate IDs; labels are separate UI-language resources.
 # PLAN05-04 order is authoritative. Deferred categories are sidebar-only in V1.
@@ -99,7 +100,9 @@ class RouteRegistry:
             self._routes[key]=replace(route,support=RouteSupport.READY)
         # A menu that moved into another screen leaves the sidebar; its id still opens the new place.
         self._moved={old:address for m in extensions for old,address in m.moved
-            if any(self._routes[key].support is RouteSupport.READY for key in m.route_ids)}
+            if self._routes[parse_address(address).route_id].support is RouteSupport.READY}
+        for old,address in self._moved.items():     # named after the group it is in now
+            self._routes[old]=replace(self._routes[old],group_id=self._routes[parse_address(address).route_id].group_id)
         self._groups=tuple(replace(g,routes=tuple(self._routes[r.route_id] for r in g.routes if r.route_id not in self._moved))
             for g in self._groups)
 
@@ -109,6 +112,9 @@ class RouteRegistry:
     def moved(self,route_id):
         """Address that replaced this menu, or None."""
         return self._moved.get(route_id)
+
+    def moved_routes(self):
+        return tuple(self._moved)
 
     def route(self,route_id):
         return self._routes.get(route_id)

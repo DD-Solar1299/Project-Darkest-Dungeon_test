@@ -1,4 +1,4 @@
-"""Data Files > Overwrite Package (data.overwrite_export): changes made outside the game's ``mods`` folder.
+"""Tools > Mod Builder > Overwrite Package (data.overwrite_export): changes made outside the game's ``mods`` folder.
 
 Some packs ask the user to copy files over the game installation. ``plan`` compares such a pack with
 the registered original game and says what it would change; ``write`` makes one of two results in a

@@ -1,4 +1,4 @@
-"""Data Files > Make DLC (data.dlc_export): names shared by the screen and the service."""
+"""Tools > Mod Builder > Make DLC (data.dlc_export): names shared by the screen and the service."""
 import re
 import unicodedata
 

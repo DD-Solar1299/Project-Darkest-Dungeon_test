@@ -686,6 +686,7 @@ class ReadPanel(QWidget):
         for group in self.shell.state.service.groups():
             keys.append(group.group_id)
             keys.extend(r.route_id for r in group.routes)
+        keys.extend(self.shell.state.service.moved_routes())
         for key in keys:
             route=self.shell.state.service.route(key)
             label=self.shell.route_label(route) if route else ""

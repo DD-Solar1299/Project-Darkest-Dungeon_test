@@ -31,8 +31,9 @@ Registered folders are remembered. After a restart, select the sources and refre
 | Missing translations | Tools > Resource Manager > Texts |
 | Images, skins, sounds | Tools > Resource Manager |
 | A mod that changes one hero or monster | Settings page of that group |
-| Merge several mods | Tools > Mod Builder |
-| Plan a large mod | Tools > System & Overhaul Creation |
+| Merge several mods | Tools > Mod Builder > Merge Mods |
+| Plan a large mod | Tools > Mod Builder > System & Overhaul Creation |
+| Turn a mod into a DLC, compare a pack that changes the game folder | Tools > Mod Builder |
 | See whether a DLL mod fits this game, change its texts and values in a copy | Tools > DLL Edit |
 | Guides and tables as documents | Tools > Document Export |
 | Play history and challenges | Analysis & Research > Reports |
@@ -40,7 +41,7 @@ Registered folders are remembered. After a restart, select the sources and refre
 ## 4. Making a mod
 
 1. Edit in a group's settings page or in Data Files > Workspace Copy, then save the copy.
-2. To merge mods, add them in Tools > Mod Builder and settle conflicts in the preview.
+2. To merge mods, add them in Tools > Mod Builder > Merge Mods and settle conflicts in the preview.
 3. Export in Data Files > Mod Export. If any file fails its check, nothing is written.
 4. Copy the exported folder into the game's `mods` folder yourself.
 

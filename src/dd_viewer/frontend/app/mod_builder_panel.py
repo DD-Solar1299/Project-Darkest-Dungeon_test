@@ -1,4 +1,4 @@
-"""Tools > Mod Builder (tools.mod_builder): combine mods, pick features, settle conflicts.
+"""Tools > Mod Builder > Merge Mods: combine mods, pick features, settle conflicts.
 
 Screen only: every action calls a Mod Builder command (mod.builder.saved_copies / inspect / plan /
 save). Mod folders and the game folder are only read. "Save" is the approved_write step: it stores
