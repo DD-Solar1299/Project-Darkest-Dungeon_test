@@ -66,6 +66,30 @@ def _project_xml(title):
         "    <ItemDescription></ItemDescription>\n</project>\n").encode()
 
 
+def recolour_files(files, edit):
+    """({path: new bytes}, images left as they were). Crop and size never apply to many images."""
+    if edit is None:
+        return {}, ()
+    if edit.crop is not None or edit.size is not None:
+        raise ValueError("only colours can be changed for many images")
+    if edit == ImageEdit():
+        return {}, ()
+    images = [f for f in files if _is_png(f.path)]
+
+    def one(f):
+        try:
+            return edit_png(f.content, edit)
+        except ImageToolMissing as error:
+            raise Refused("no_image_tool") from error
+        except ValueError:
+            return None                        # too large or 16-bit: kept and named in the warning
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        results = list(pool.map(one, images))
+    return ({f.path: raw for f, raw in zip(images, results) if raw is not None},
+        tuple(f.path for f, raw in zip(images, results) if raw is None))
+
+
 class SavedSkinService:
     def __init__(self, resources: SavedResourceService):
         self._resources = resources
@@ -163,7 +187,7 @@ class SavedSkinService:
         home, hero, _ = self._skin(project, folder)
         target = self._free_target(project.files, home, slot)
         source = self._inside(project, folder)
-        contents, kept = self._recoloured(source, edit)
+        contents, kept = recolour_files(source, edit)
         added = [self._new_file(target + f.path[len(folder):], contents.get(f.path, f.content)) for f in source]
         warnings = self._slot_notes(slot) + ([("NOT_RECOLOURED", kept)] if kept else [])
         return self._change("COPY", project, folder, target, len(added), warnings, (*project.files, *added))
@@ -196,7 +220,7 @@ class SavedSkinService:
             raise Refused("file_missing", folder)
         source = [f for f in self._inside(project, folder)
             if (s := _set_of(f.path)) is not None and s[1] == folder]
-        contents, kept = self._recoloured(source, edit)
+        contents, kept = recolour_files(source, edit)
         if not contents:
             raise Refused("same_content", folder)
         files = [WorkspaceFile(f.file_id, f.path, contents[f.path], f.origin) if f.path in contents else f
@@ -282,30 +306,6 @@ class SavedSkinService:
             return WorkspaceFile(uuid4(), path, content)
         except ValueError as error:
             raise Refused("bad_path", path) from error
-
-    @staticmethod
-    def _recoloured(files, edit):
-        """({path: new bytes}, images left as they were). Crop and size never apply to a whole skin."""
-        if edit is None:
-            return {}, ()
-        if edit.crop is not None or edit.size is not None:
-            raise ValueError("only colours can be changed for a whole skin")
-        if edit == ImageEdit():
-            return {}, ()
-        images = [f for f in files if _is_png(f.path)]
-
-        def one(f):
-            try:
-                return edit_png(f.content, edit)
-            except ImageToolMissing as error:
-                raise Refused("no_image_tool") from error
-            except ValueError:
-                return None                        # too large or 16-bit: kept and named in the warning
-
-        with ThreadPoolExecutor(WORKERS) as pool:
-            results = list(pool.map(one, images))
-        return ({f.path: raw for f, raw in zip(images, results) if raw is not None},
-            tuple(f.path for f, raw in zip(images, results) if raw is None))
 
     def _change(self, action, project, folder, target, count, warnings, files):
         try:

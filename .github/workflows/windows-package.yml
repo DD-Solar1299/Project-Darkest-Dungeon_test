@@ -9,6 +9,9 @@ on:
       - 'scripts/build_windows_gui.py'
       - 'scripts/windows_gui_entry.py'
       - 'packaging-windows.lock'
+      - 'scripts/windows_mcp_entry.py'
+      - 'scripts/check_mcp_program.py'
+      - 'src/dd_viewer/api/**'
 permissions:
   contents: read
 concurrency:
@@ -67,6 +70,18 @@ jobs:
           Get-Content $log
           if (Select-String -Path $log -Pattern ' ERROR ' -Quiet) { throw 'Errors in the program log' }
           if (!$p.MainWindowTitle) { throw 'No program window' }
+      - name: Connect to the running program with dd1-mcp, as an AI program does
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = Join-Path $env:RUNNER_TEMP 'build/dist/DD Viewer'
+          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'appdata'
+          $p = Start-Process (Join-Path $package 'DD Viewer.exe') -ArgumentList '--api' -PassThru
+          Start-Sleep 25
+          python -I scripts/check_mcp_program.py (Join-Path $package 'dd1-mcp.exe')
+          $code = $LASTEXITCODE
+          $p.Kill()
+          if ($code -ne 0) { throw 'dd1-mcp check failed' }
       - uses: actions/upload-artifact@v4
         with:
           name: DD-Viewer-Windows

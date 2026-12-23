@@ -11,10 +11,12 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 import stat
 import tempfile
 from time import sleep
 from uuid import UUID
+from xml.sax.saxutils import unescape
 
 from dd_viewer.backend.settings.ui_layout_storage import _check_root
 from dd_viewer.backend.workspace.durable_metadata import _origin, _read_origin
@@ -33,6 +35,19 @@ class SavedProject:
 
     def __init__(self, workspace_id, generation, saved_at, files):
         self.workspace_id, self.generation, self.saved_at, self.files = workspace_id, generation, saved_at, tuple(files)
+
+
+_TITLE = re.compile(r"(<Title>\s*)(<!\[CDATA\[)?(.*?)(\]\]>)?(\s*</Title>)", re.S | re.I)
+
+
+def title_of(project):
+    """Mod name written in the copy's project.xml, or ""."""
+    for f in project.files:
+        if f.path.casefold() == "project.xml":
+            found = _TITLE.search(f.content.decode("utf-8-sig", errors="replace"))
+            if found:
+                return found[3].strip() if found[2] else unescape(found[3].strip())
+    return ""
 
 
 def encode(project):

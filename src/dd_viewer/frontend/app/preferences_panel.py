@@ -1,7 +1,9 @@
 """P01 preferences UI. Pure session services, no disk access or data lookup."""
+from pathlib import Path
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QComboBox,QPushButton,
-    QTabBar,QLineEdit,QListWidget,QListWidgetItem,QCheckBox,QMessageBox)
+    QTabBar,QLineEdit,QListWidget,QListWidgetItem,QCheckBox,QMessageBox,QFileDialog)
 from dd_viewer.frontend.components.primitives import ActionButton,TextField,SelectField,ChoiceField,SegmentBar,label as plain_label
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.dialogs import confirm as confirm_dialog,question
@@ -90,7 +92,8 @@ class PreferencesPanel(QWidget):
                     control.currentIndexChanged.connect(self.draft_changed)
                 self.controls[field]=control
                 layout.addWidget(control)
-        self.api_enable=self.api_extended=None
+        self.api_enable=self.api_extended=self.api_guide=None
+        self.api_buttons=()
         if getattr(self.shell,"api_settings",None) is not None:
             # CFG-09: saved immediately to its own app-data file; applied at the next start.
             form=QWidget()
@@ -105,6 +108,15 @@ class PreferencesPanel(QWidget):
             for control in (self.api_enable,self.api_extended):
                 control.toggled.connect(self.save_api_settings)
                 layout.addWidget(control)
+            self.api_guide=plain_label()
+            self.api_guide.setWordWrap(True)
+            layout.addWidget(self.api_guide)
+            self.api_buttons=((ActionButton(),"alpha.api.save_bundle",self.save_ai_bundle),
+                (ActionButton(),"alpha.api.copy",lambda:self.copy_ai_settings(False)),
+                (ActionButton(),"alpha.api.copy_basic",lambda:self.copy_ai_settings(True)))
+            for button,_,action in self.api_buttons:
+                button.clicked.connect(lambda _=False,run=action:run())
+                layout.addWidget(button)
             self.forms["CFG-09"]=form
         # CFG-03: the user's own wording, saved at once.
         self.words=WordsSettings(shell)
@@ -176,6 +188,9 @@ class PreferencesPanel(QWidget):
         if self.api_enable is not None:
             for control,key in ((self.api_enable,"alpha.api.enable"),(self.api_extended,"alpha.api.extended")):
                 control.setText(ui(key));control.setAccessibleName(ui(key))
+            self.api_guide.setText(ui("alpha.api.guide"))
+            for button,key,_ in self.api_buttons:
+                button.setText(ui(key));button.setAccessibleName(ui(key))
         option_keys={"theme":{"dark":"label.dark","light":"label.light","system":"label.system"},
             "game_language":{"koreana":"label.korean","english":"label.english"},
             "search_mode":{"auto":"label.automatic","enter":"label.enter_only"}}
@@ -209,6 +224,24 @@ class PreferencesPanel(QWidget):
         except (OSError,ValueError,TypeError):
             self.status.setText(self.shell.ui("alpha.api.save_failed"))
         self.show_section()
+
+    def copy_ai_settings(self,basic):
+        """The MCP settings text for AI programs such as Claude Desktop or LM Studio."""
+        from dd_viewer.api.connect import settings_text
+        QGuiApplication.clipboard().setText(settings_text(basic))
+        self.status.setText(self.shell.ui("alpha.api.copied"))
+
+    def save_ai_bundle(self):
+        from dd_viewer.api.connect import bundle
+        path,_=QFileDialog.getSaveFileName(self,self.shell.ui("alpha.api.save_bundle"),"DD Viewer.mcpb","Claude Desktop (*.mcpb)")
+        if not path:
+            return
+        try:
+            Path(path).write_bytes(bundle(self.shell.version))
+        except OSError:
+            self.status.setText(self.shell.ui("alpha.api.bundle_failed"))
+        else:
+            self.status.setText(self.shell.ui("alpha.api.bundle_saved"))
 
     def change_section(self,*_):
         self.section_id=self.sections.currentData()

@@ -1,12 +1,15 @@
 """API stage 5: MCP stdio adapter forwarding to the app's local API (synthetic roots only)."""
 import os
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+import io
 import json
 import queue
+import re
 import subprocess
 import sys
 import threading
 import time
+import zipfile
 from uuid import uuid4
 
 from PySide6.QtTest import QTest
@@ -45,20 +48,20 @@ def test_handshake_tool_list_and_error_mapping_without_app():
     assert rpc(mcp, "initialize", {"protocolVersion": "1999-01-01"})["result"]["protocolVersion"] == LATEST
     assert mcp.handle({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
     tools = rpc(mcp, "tools/list")["result"]["tools"]
-    assert [t["name"] for t in tools] == list(TIER1) and "dd1.ui.open" not in TIER1
+    assert [t["name"] for t in tools] == list(TIER1) and "dd1_ui_open" not in TIER1
     allowed[:] = ["ui.open", "loc.files"]
     names = [t["name"] for t in rpc(mcp, "tools/list")["result"]["tools"]]
     assert names == [n for n, (api, _) in TOOLS.items() if n in TIER1 or api in ("ui.open", "loc.files")]
-    assert "dd1.ui.open" in names and "dd1.loc.files" in names and "dd1.monster.list" in TIER1
+    assert "dd1_ui_open" in names and "dd1_loc_files" in names and "dd1_monster_list" in TIER1
     tools = rpc(mcp, "tools/list")["result"]["tools"]
     assert all(t["annotations"]["readOnlyHint"] and t["inputSchema"]["type"] == "object" for t in tools)
     assert {api for api, _ in TOOLS.values()} == set(METHODS) - {"session.hello", "system.capabilities"}
 
-    ok = rpc(mcp, "tools/call", {"name": "dd1.data.search", "arguments": {"language": "koreana"}})["result"]
+    ok = rpc(mcp, "tools/call", {"name": "dd1_data_search", "arguments": {"language": "koreana"}})["result"]
     assert ok["isError"] is False and ok["structuredContent"]["data"] == {"x": 1}
     assert calls[-1] == ("data.search", {"language": "koreana"})
-    assert rpc(mcp, "tools/call", {"name": "dd1.data.get", "arguments": {}})["result"]["isError"] is True
-    assert "index_revision" in rpc(mcp, "tools/call", {"name": "dd1.hero.get", "arguments": {}})["result"]["content"][0]["text"]
+    assert rpc(mcp, "tools/call", {"name": "dd1_data_get", "arguments": {}})["result"]["isError"] is True
+    assert "index_revision" in rpc(mcp, "tools/call", {"name": "dd1_hero_get", "arguments": {}})["result"]["content"][0]["text"]
     assert rpc(mcp, "tools/call", {"name": "workspace.apply"})["error"]["code"] == -32602
     assert rpc(mcp, "resources/list")["error"]["code"] == -32601
 
@@ -96,10 +99,10 @@ def test_adapter_process_reaches_running_api_over_ipc(tmp_path):
     try:
         assert ask({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": LATEST}})["result"]["serverInfo"]["name"] == "dd1-viewer"
         found = ask({"jsonrpc": "2.0", "id": 2, "method": "tools/call",
-                     "params": {"name": "dd1.data.search", "arguments": {"language": "koreana", "text": "same"}}})["result"]
+                     "params": {"name": "dd1_data_search", "arguments": {"language": "koreana", "text": "same"}}})["result"]
         assert found["isError"] is False and found["structuredContent"]["data"]["total"] == 1
         assert str(tmp_path) not in json.dumps(found)
-        bad = ask({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "dd1.hero.get", "arguments": {}}})["result"]
+        bad = ask({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "dd1_hero_get", "arguments": {}}})["result"]
         assert bad["isError"] is True
     finally:
         proc.stdin.close()
@@ -115,7 +118,7 @@ def test_adapter_process_reaches_running_api_over_ipc(tmp_path):
 def test_adapter_reports_missing_app_as_tool_error(tmp_path):
     proc = subprocess.run([sys.executable, "-I", "-m", "dd_viewer.api.mcp_adapter", "--server-name", f"dd1-none-{uuid4().hex[:8]}"],
                           input=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-                                            "params": {"name": "dd1.system.status", "arguments": {}}}) + "\n",
+                                            "params": {"name": "dd1_system_status", "arguments": {}}}) + "\n",
                           capture_output=True, text=True, encoding="utf-8", cwd=tmp_path, timeout=30,
                           env={**os.environ, "QT_QPA_PLATFORM": "offscreen"})
     reply = json.loads(proc.stdout)
@@ -135,8 +138,8 @@ def test_stateless_revision_checks_every_request():
     assert found["supportedVersions"] == ["2026-07-28"] and found["resultType"] == "complete" and found["capabilities"] == {"tools": {}}
     assert found["_meta"][prefix + "serverInfo"]["name"] == "dd1-viewer" and found["ttlMs"] > 0 and found["cacheScope"] == "public"
     listed = rpc(mcp, "tools/list", {"_meta": meta})["result"]
-    assert listed["cacheScope"] == "private" and "ttlMs" in listed and "dd1.ui.open" in [t["name"] for t in listed["tools"]]
-    done = rpc(mcp, "tools/call", {"_meta": meta, "name": "dd1.system.status", "arguments": {}})["result"]
+    assert listed["cacheScope"] == "private" and "ttlMs" in listed and "dd1_ui_open" in [t["name"] for t in listed["tools"]]
+    done = rpc(mcp, "tools/call", {"_meta": meta, "name": "dd1_system_status", "arguments": {}})["result"]
     assert done["resultType"] == "complete" and done["isError"] is False
     assert rpc(mcp, "tools/call", {"_meta": meta, "name": "nope"})["error"]["code"] == -32602
     wrong = rpc(mcp, "tools/list", {"_meta": {**meta, prefix + "protocolVersion": "1900-01-01"}})["error"]
@@ -151,5 +154,36 @@ def test_stateless_revision_checks_every_request():
 
 def test_catalog_tool_offers_every_category():
     from dd_viewer.shared.models.catalog import CATEGORY_BY_ID
-    schema = TOOLS["dd1.catalog.list"][1]["inputSchema"]
+    schema = TOOLS["dd1_catalog_list"][1]["inputSchema"]
     assert set(schema["properties"]["category"]["enum"]) == set(CATEGORY_BY_ID)
+
+
+def test_tool_names_fit_every_client_and_basic_lists_a_few():
+    from dd_viewer.api.mcp_adapter import BASIC
+    assert all(re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", name) for name in TOOLS)
+    seen = []
+
+    def fake(method, params):
+        seen.append(method)
+        return {"jsonrpc": "2.0", "id": 1, "result": {"status": "OK", "data": {"methods": list(METHODS)}}}
+
+    listed = rpc(McpServer(fake, basic=True), "tools/list")["result"]["tools"]
+    assert {t["name"] for t in listed} == set(BASIC) and set(BASIC) <= set(TOOLS) and len(json.dumps(listed)) < 16_000
+    assert "result" in rpc(McpServer(fake), "tools/call", {"name": "dd1.hero_template.check_id", "arguments": {"hero_id": "x"}})
+    assert seen[-1] == "mod.hero_template.check_id"
+
+
+def test_connection_settings_start_this_installation(tmp_path, monkeypatch):
+    from dd_viewer.api import connect
+    made = json.loads(connect.settings_text(basic=True))["mcpServers"]["dd1-viewer"]
+    run = subprocess.run([made["command"], *made["args"], "--server-name", f"dd1-none-{uuid4().hex[:8]}"],
+                         input=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "ping"}) + "\n", capture_output=True, text=True,
+                         encoding="utf-8", cwd=tmp_path, timeout=30, env={**os.environ, "QT_QPA_PLATFORM": "offscreen"})
+    assert json.loads(run.stdout)["result"] == {}
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "executable", str(tmp_path / "DD Viewer.exe"))
+    assert connect.command() == {"command": str(tmp_path / "dd1-mcp.exe"), "args": []}
+    with zipfile.ZipFile(io.BytesIO(connect.bundle("1.2.3rc1"))) as bundle:
+        manifest = json.loads(bundle.read("manifest.json"))
+        assert manifest["server"]["entry_point"] in bundle.namelist()
+    assert manifest["version"] == "1.2.0" and manifest["server"]["mcp_config"] == connect.command()
