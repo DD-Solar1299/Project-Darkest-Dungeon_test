@@ -11,6 +11,7 @@ from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QGridLayout,QGroupBox,QListWidget,QListWidgetItem,QLabel,
     QTableWidget,QTableWidgetItem,QAbstractItemView,QHeaderView,QFileDialog,QCompleter)
 from dd_viewer.frontend.app.document_link import document_button
+from dd_viewer.frontend.app.source_text import source_text
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.components.primitives import ActionButton,TextField,SelectField,DetailTabs,ReadOnlyText,label as plain_label,present_toggle
 from dd_viewer.shared.contracts.query import Query
@@ -270,7 +271,7 @@ class DungeonPanel(QWidget):
             self.shell.open_address(dungeon_address(self.view,data[0],data[1]))
 
     def link_button(self,link):
-        button=ActionButton(link.label)
+        button=ActionButton(source_text(self.shell,link.label))
         button.setObjectName("dungeonLink")
         button.setProperty("catalogAddress",link.address)
         button.clicked.connect(lambda checked=False,a=link.address:self.shell.open_address(a))
@@ -356,7 +357,7 @@ class DungeonPanel(QWidget):
         self.pick.clear()
         for c in page.choices:
             name=c.name if c.name==c.dungeon_id else f"{c.name} ({c.dungeon_id})"
-            self.pick.addItem(f"{name} · {c.source_label}",(c.dungeon_id,str(c.source_id)))
+            self.pick.addItem(f"{name} · {source_text(self.shell,c.source_label,c.source_id)}",(c.dungeon_id,str(c.source_id)))
             if (c.dungeon_id,c.source_id)==(page.dungeon_id,page.source_id):
                 self.pick.setCurrentIndex(self.pick.count()-1)
         self.pick.blockSignals(False)
@@ -368,7 +369,7 @@ class DungeonPanel(QWidget):
             return
         self.body.show()
         self.heading.setText(page.name)
-        self.status.setText(f"{page.dungeon_id} · {page.source_label}")
+        self.status.setText(f"{page.dungeon_id} · {source_text(self.shell,page.source_label,page.source_id)}")
         button=document_button(self.shell,"dungeon",page.dungeon_id,page.source_id) if page.view=="viewer" else None
         if button is not None:
             self.others.addWidget(button)
@@ -403,7 +404,7 @@ class DungeonPanel(QWidget):
         self.basic=plain_label()
         root.addWidget(self.basic)
         self.images_box=QGroupBox()
-        self.images_row=QHBoxLayout(self.images_box)
+        self.images_row=QGridLayout(self.images_box)
         root.addWidget(self.images_box)
         self.plan_box=QGroupBox()
         box=QVBoxLayout(self.plan_box)
@@ -432,11 +433,11 @@ class DungeonPanel(QWidget):
                 picture=QLabel()
                 picture.setPixmap(pixmap)
                 picture.setToolTip(image.path)
-                self.images_row.addWidget(picture)
+                self.images_row.addWidget(picture,shown//3,shown%3)
                 shown+=1
         if not shown:
             self.images_row.addWidget(plain_label(self.ui("alpha.dungeon.no_images")))
-        self.images_row.addStretch(1)
+        self.images_row.setColumnStretch(3,1)
         self.clear_layout(self.cards)
         links={}
         encounters=page.table("encounters")

@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QButtonGroup, QFileDialog, QFr
 
 from dd_viewer.frontend.app.document_link import document_button
 from dd_viewer.frontend.app.hero_image_preview import preview
+from dd_viewer.frontend.app.source_text import source_text
 from dd_viewer.frontend.components.primitives import ActionButton, ChoiceField, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
 from dd_viewer.shared.contracts.query import Query
@@ -93,6 +94,7 @@ class MonsterPanel(QWidget):
         self.scroll.setFrameShape(QFrame.Shape.NoFrame)
         split.addWidget(self.scroll)
         split.setStretchFactor(1, 3)
+        split.setSizes([420, 840])
         split.setMinimumHeight(520)
         root.addWidget(split, 1)
         if bridge is not None:
@@ -284,7 +286,7 @@ class MonsterPanel(QWidget):
             name = row.name if row.name == row.data_id else f"{row.name} ({row.data_id})"
             stats = dict(row.stats)
             parts = [name, self.say("alpha.monster.boss") if row.boss else "", "HP " + stats["hp"] if "hp" in stats else "",
-                     ", ".join(row.enemy_types), row.mode, row.source_label]
+                     ", ".join(row.enemy_types), row.mode, source_text(self.shell, row.source_label, row.ref.source_id)]
             item = QListWidgetItem(" · ".join(p for p in parts if p))
             item.setToolTip(item.text())
             self.list.addItem(item)
@@ -340,7 +342,7 @@ class MonsterPanel(QWidget):
         self.body.addWidget(title)
         name = {"FALLBACK_SOURCE": "name_fallback", "MISSING": "name_missing"}.get(row.name_status)
         parts = [row.data_id, self.say("alpha.monster.boss." + row.boss) if row.boss else "",
-                 self.say("alpha.monster.mode", mode=row.mode) if row.mode else "", row.source_label,
+                 self.say("alpha.monster.mode", mode=row.mode) if row.mode else "", source_text(self.shell, row.source_label, row.ref.source_id),
                  self.say("alpha.monster." + name) if name else ""]
         self._note(" · ".join(p for p in parts if p))
         button = document_button(self.shell, "monster", row.data_id, row.ref.source_id) if self.route == "monster.viewer" else None
@@ -399,7 +401,7 @@ class MonsterPanel(QWidget):
     def _links(self, layout, links):
         grid = QGridLayout()
         for i, link in enumerate(links[:MAX_LINKS]):
-            button = ActionButton(link.label)
+            button = ActionButton(source_text(self.shell, link.label))
             button.setObjectName("monsterLink")
             button.setProperty("monsterAddress", link.address)
             button.clicked.connect(lambda checked=False, a=link.address: self.shell.open_address(a))
@@ -513,7 +515,7 @@ class MonsterPanel(QWidget):
         if data.encounters:
             self._table(box, [self.say("alpha.monster." + k) for k in ("dungeon", "file", "slot", "weight", "share", "group", "source")],
                 [(e.dungeon, e.file, e.slot + (" · " + self.say("alpha.monster.conditional") if e.conditional else ""), e.chance, e.share or "-",
-                  " + ".join(e.monsters), e.source_label) for e in data.encounters], "monsterEncounters", 360)
+                  " + ".join(e.monsters), source_text(self.shell, e.source_label)) for e in data.encounters], "monsterEncounters", 360)
             self._note(self.say("alpha.monster.encounter_note"), box)
         else:
             self._note(self.say("alpha.monster.no_encounter"), box)
@@ -564,7 +566,7 @@ class MonsterPanel(QWidget):
         rows = self.data.groups[index].rows
         table = self._table(self.group_body, [self.say("alpha.monster." + k) for k in ("names", "types", "size", "stat.hp", "stat.spd", "appears", "source")],
             [(r.name if r.name == r.data_id else f"{r.name} ({r.data_id})", ", ".join(r.enemy_types), r.size, dict(r.stats).get("hp", ""),
-              dict(r.stats).get("spd", ""), ", ".join(r.dungeons), r.source_label) for r in rows], "monsterGroupTable")
+              dict(r.stats).get("spd", ""), ", ".join(r.dungeons), source_text(self.shell, r.source_label, r.ref.source_id)) for r in rows], "monsterGroupTable")
         table.cellClicked.connect(lambda r, _c: self.shell.open_address(
             monster_address("monster.viewer", rows[r].data_id, rows[r].ref.source_id)))
 

@@ -74,6 +74,11 @@ def encode_text(text):
     return bytes(out + text[cursor:].encode("utf-8"))
 
 
+def plain_text(raw):
+    """Stored bytes as shown to people: colour marks (``<c>`` + six bytes, ``</c>``) removed."""
+    return re.sub(rb"<c>.{6}|</c>", b"", raw, flags=re.S).decode("utf-8", errors="replace")
+
+
 def text_flags(text):
     """0 for text with a line break or an unpaired '%' at its end, 0x100 otherwise (its use is unknown)."""
     return UNCLEAN if "\n" in text or text.replace("%%", "").endswith("%") else CLEAN

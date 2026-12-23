@@ -15,6 +15,7 @@ from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.frontend.app.document_link import document_button
+from dd_viewer.frontend.app.source_text import source_text
 from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE,CatalogList,CatalogDetail,MAX_TEXT
 from dd_viewer.frontend.app.hero_image_preview import preview
 
@@ -69,6 +70,7 @@ class CatalogPanel(QWidget):
         self.detail_scroll.setWidget(self.detail_host)
         split.addWidget(self.detail_scroll)
         split.setStretchFactor(1,2)
+        split.setSizes([420,840])
         split.setMinimumHeight(420)
         root.addWidget(split,1)
         if bridge is not None:
@@ -215,8 +217,8 @@ class CatalogPanel(QWidget):
             text=item.name if item.name==item.data_id else f"{item.name}  ({item.data_id})"
             if item.summary:
                 text+="  · "+item.summary
-            row=QListWidgetItem(text+"  · "+item.source_label)
-            row.setToolTip(f"{item.data_id} | {item.source_label}")
+            row=QListWidgetItem(text+"  · "+source_text(self.shell,item.source_label,item.ref.source_id))
+            row.setToolTip(row.text())
             self.list.addItem(row)
         self.list.blockSignals(False)
         count=self.ui("alpha.catalog.count").format(count=len(data.items),total=data.total)
@@ -248,8 +250,24 @@ class CatalogPanel(QWidget):
             if widget is not None:
                 widget.deleteLater()
 
+    def _row_name(self,name):
+        """File field names with a known meaning are shown in words; others stay as written."""
+        if self.category is None or self.category.category_id!="monster":
+            return name
+        for key in ("alpha.monster.stat."+name,"alpha.monster."+name):
+            text=self.ui(key)
+            if text!=key:
+                return text
+        return name
+
+    def _place_links(self,grid,links):
+        """Three to a row: one long row would push the whole page sideways."""
+        for i,link in enumerate(links[:MAX_LINKS]):
+            grid.addWidget(self._link_button(link),i//3,i%3,Qt.AlignmentFlag.AlignLeft)
+        grid.setColumnStretch(3,1)
+
     def _link_button(self,link):
-        button=ActionButton(link.label)
+        button=ActionButton(source_text(self.shell,link.label))
         button.setObjectName("catalogLink")
         # The address is internal; the user only sees the label.
         button.setProperty("catalogAddress",link.address)
@@ -277,7 +295,7 @@ class CatalogPanel(QWidget):
         meta=plain_label()
         meta.setWordWrap(True)
         status_key={"OK":None,"FALLBACK_SOURCE":"alpha.catalog.name_fallback","FILE_TITLE":"alpha.catalog.name_file_title","MISSING":"alpha.catalog.name_missing"}.get(detail.name_status)
-        meta.setText(" · ".join(x for x in (detail.data_id,detail.source_label,self.ui(status_key) if status_key else "") if x))
+        meta.setText(" · ".join(x for x in (detail.data_id,source_text(self.shell,detail.source_label,detail.ref.source_id),self.ui(status_key) if status_key else "") if x))
         self.detail_layout.addWidget(meta)
         if detail.description:
             desc=plain_label()
@@ -288,18 +306,16 @@ class CatalogPanel(QWidget):
             box=QGroupBox(self.ui(section.title_key))
             grid=QGridLayout(box)
             for r,(name,value) in enumerate(section.rows):
-                key=QLabel(name);key.setTextFormat(Qt.TextFormat.PlainText)
+                key=QLabel(self._row_name(name));key.setTextFormat(Qt.TextFormat.PlainText)
                 val=QLabel(value);val.setTextFormat(Qt.TextFormat.PlainText);val.setWordWrap(True)
                 val.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
                 grid.addWidget(key,r,0,Qt.AlignmentFlag.AlignTop)
                 grid.addWidget(val,r,1)
             if section.links:
                 links=QWidget()
-                flow=QHBoxLayout(links)
+                flow=QGridLayout(links)
                 flow.setContentsMargins(0,0,0,0)
-                for link in section.links[:MAX_LINKS]:
-                    flow.addWidget(self._link_button(link))
-                flow.addStretch(1)
+                self._place_links(flow,section.links)
                 grid.addWidget(links,len(section.rows),0,1,2)
             if section.note_key:
                 note=plain_label();note.setWordWrap(True);note.setText(self.ui(section.note_key))
@@ -307,10 +323,7 @@ class CatalogPanel(QWidget):
             self.detail_layout.addWidget(box)
         if detail.other_sources:
             box=QGroupBox(self.ui("alpha.catalog.section.other_sources"))
-            flow=QHBoxLayout(box)
-            for link in detail.other_sources[:MAX_LINKS]:
-                flow.addWidget(self._link_button(link))
-            flow.addStretch(1)
+            self._place_links(QGridLayout(box),detail.other_sources)
             self.detail_layout.addWidget(box)
         files=plain_label()
         files.setWordWrap(True)

@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QGridLayout, QGroup
 from dd_viewer.frontend.app.document_link import document_button
 from dd_viewer.frontend.app.curio_settings import CurioSettings
 from dd_viewer.frontend.app.hero_image_preview import preview
+from dd_viewer.frontend.app.source_text import source_text
 from dd_viewer.frontend.components.primitives import ActionButton, SelectField, TextField, label as plain_label, present_toggle
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand, ReadOperation, SOURCE_TYPES
@@ -318,13 +319,14 @@ class CurioPanel(QWidget):
         self.grid.clear()
         for row, card in enumerate(data.items):
             values = (card.name, card.data_id, card.alignment, ", ".join(card.kinds), ", ".join(card.items),
-                ", ".join(card.dungeons) or ", ".join(card.regions), card.source_label)
+                ", ".join(card.dungeons) or ", ".join(card.regions),
+                source_text(self.shell, card.source_label, card.ref.source_id))
             for column, value in enumerate(values):
                 item = QTableWidgetItem(value)
                 item.setToolTip(value)
                 self.table.setItem(row, column, item)
             item = QListWidgetItem(f"{card.name}\n{card.data_id}\n{card.alignment} · {', '.join(card.kinds)}")
-            item.setToolTip(card.source_label)
+            item.setToolTip(source_text(self.shell, card.source_label, card.ref.source_id))
             self.grid.addItem(item)
         if first:
             for column, width in enumerate((170, 170, 80, 210, 190, 150)):
@@ -337,7 +339,7 @@ class CurioPanel(QWidget):
             self.picker.clear()
             for card in data.items:
                 text = card.name if card.name == card.data_id else f"{card.name} ({card.data_id})"
-                self.picker.addItem(f"{text} · {card.source_label}", (card.data_id, str(card.ref.source_id)))
+                self.picker.addItem(f"{text} · {source_text(self.shell, card.source_label, card.ref.source_id)}", (card.data_id, str(card.ref.source_id)))
         if self.route != m.LIST and first:
             self.request_page()
 
@@ -399,7 +401,7 @@ class CurioPanel(QWidget):
         grid = QGridLayout(host)
         grid.setContentsMargins(0, 0, 0, 0)
         for i, link in enumerate(links[:MAX_LINKS]):
-            button = ActionButton(link.label)
+            button = ActionButton(source_text(self.shell, link.label))
             button.setObjectName("curioLink")
             button.setProperty("catalogAddress", link.address)
             button.clicked.connect(lambda checked=False, a=link.address: self.shell.open_address(a))
@@ -420,10 +422,10 @@ class CurioPanel(QWidget):
                 item = QTableWidgetItem(value)
                 item.setToolTip(value)
                 table.setItem(r, c, item)
-        table.resizeColumnsToContents()
-        for c in range(len(headers)):
-            table.setColumnWidth(c, min(table.columnWidth(c), 320))
-        table.horizontalHeader().setStretchLastSection(True)
+        header = table.horizontalHeader()      # measured again once the theme's font is applied
+        header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        header.setMaximumSectionSize(320)
+        header.setStretchLastSection(True)
         table.resizeRowsToContents()
         height = sum(table.rowHeight(r) for r in range(len(rows))) + 60
         table.setFixedHeight(min(height, 460))
@@ -441,7 +443,7 @@ class CurioPanel(QWidget):
         self.detail_layout.addWidget(title)
         state = {"FALLBACK_SOURCE": "alpha.catalog.name_fallback", "FILE_TITLE": "alpha.catalog.name_file_title",
             "UI_STRING": "alpha.curio.name_ui_string", "MISSING": "alpha.catalog.name_missing"}.get(getattr(data, "name_status", ""))
-        self.detail_layout.addWidget(self.text(" · ".join(x for x in (data.data_id, data.source_label, self.ui(state) if state else "") if x)))
+        self.detail_layout.addWidget(self.text(" · ".join(x for x in (data.data_id, source_text(self.shell, data.source_label, data.ref.source_id), self.ui(state) if state else "") if x)))
         button = None if isinstance(data, m.CurioSkins) else document_button(self.shell, "curio", data.data_id, data.ref.source_id)
         if button is not None:
             self.detail_layout.addWidget(button, 0, Qt.AlignmentFlag.AlignLeft)
@@ -504,7 +506,7 @@ class CurioPanel(QWidget):
 
     def render_codex(self, d):
         # Forced interaction: only quirks whose own curio_tag is one of this curio's tags.
-        rows = tuple((q.link.label, self.ui("alpha.curio.tag_chance", tag=q.tag, chance=q.chance or "-") + f" · {q.source_label}")
+        rows = tuple((q.link.label, self.ui("alpha.curio.tag_chance", tag=q.tag, chance=q.chance or "-") + f" · {source_text(self.shell, q.source_label)}")
             for q in d.quirks)
         self.section("alpha.curio.sec.quirks", rows, tuple(q.link for q in d.quirks),
             self.ui("alpha.curio.note.quirks" if rows else "alpha.curio.note.no_quirks"), "curioQuirks")
@@ -520,11 +522,11 @@ class CurioPanel(QWidget):
         self.section("alpha.curio.sec.given", tuple(rows), tuple(found.values()),
             None if rows else self.ui("alpha.curio.none_written"), "curioGiven")
         if d.effects:
-            self.section("alpha.curio.sec.effects", tuple((f"{e.name} · {e.source_label}", " · ".join(f"{k} {v}" for k, v in e.fields))
+            self.section("alpha.curio.sec.effects", tuple((f"{e.name} · {source_text(self.shell, e.source_label)}", " · ".join(f"{k} {v}" for k, v in e.fields))
                 for e in d.effects), note=self.ui("alpha.curio.note.effects"), name="curioEffects")
         box = self.section("alpha.curio.sec.loot", note=self.ui("alpha.curio.note.loot" if d.loot else "alpha.curio.note.no_loot"), name="curioLoot")
         if d.loot:
-            rows = [(t.table_id, t.difficulty or "-", t.dungeon or "-", f"{kind} {target}".strip(), chance, f"{t.source_label} · {t.path}")
+            rows = [(t.table_id, t.difficulty or "-", t.dungeon or "-", f"{kind} {target}".strip(), chance, f"{source_text(self.shell, t.source_label)} · {t.path}")
                 for t in d.loot for kind, target, chance in t.entries]
             box.layout().addWidget(self.grid_table([self.ui("alpha.curio.col." + c)
                 for c in ("table", "difficulty", "dungeon", "entry", "weight", "source")], rows, "curioLootTable"), 0, 0, 1, 2)
@@ -539,7 +541,7 @@ class CurioPanel(QWidget):
             rows = [(self.ui("alpha.curio.prop"), image.prop), (self.ui("alpha.curio.sprite"), image.sprite or "-"),
                 (self.ui("alpha.curio.art_state"), self.ui("alpha.curio.art." + image.status.casefold()))]
             if image.folder:
-                rows += [(self.ui("alpha.curio.folder"), f"{image.source_label} · {image.folder}"),
+                rows += [(self.ui("alpha.curio.folder"), f"{source_text(self.shell, image.source_label)} · {image.folder}"),
                     (self.ui("alpha.curio.sec.files"), ", ".join(image.files))]
             rows += [(self.ui("alpha.curio.atlas_page"), name + ("" if found else " · " + self.ui("alpha.curio.not_found")))
                 for name, found in image.pages]
