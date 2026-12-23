@@ -13,14 +13,15 @@ from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTableWidgetItem,QHeaderView,
     QAbstractItemView,QSplitter,QScrollArea,QFrame,QLabel,QGroupBox,QGridLayout)
 from dd_viewer.frontend.app.hero_image_preview import preview
+from dd_viewer.frontend.app.saved_book_view import BookChoiceDialog,ask_change
 from dd_viewer.frontend.app.saved_resources_view import SavedResourcesView,size_text
 from dd_viewer.frontend.components.media_player import MediaPlayer
 from dd_viewer.frontend.components.primitives import ActionButton,ChoiceField,SegmentChoice,SelectField,TextField,label as plain_label
 from dd_viewer.shared.contracts.query import Query,PageRequest
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
-from dd_viewer.shared.models.resource_browser import (ROUTE,GROUPS,LIST_SCOPE,DETAIL_SCOPE,MAX_TEXT,MEDIA_SCOPE,
-    ResourceDetail,ResourceMedia,ResourcePage)
+from dd_viewer.shared.models.resource_browser import (ROUTE,GROUPS,LIST_SCOPE,DETAIL_SCOPE,FILES_SCOPE,MAX_TEXT,MEDIA_SCOPE,
+    ResourceDetail,ResourceFiles,ResourceMedia,ResourcePage)
 
 PAGE=200
 MAX_BUTTON_TEXT=44
@@ -35,7 +36,7 @@ def short_text(text,limit=MAX_BUTTON_TEXT):
 
 
 class ResourcePanel(QWidget):
-    def __init__(self,shell,bridge,saved_service,skin_service):
+    def __init__(self,shell,bridge,saved_service,skin_service,book_service):
         super().__init__()
         self.setObjectName("resourcePanel")
         self.shell,self.bridge=shell,bridge
@@ -46,6 +47,8 @@ class ResourcePanel(QWidget):
         self.queued=None
         self.offset=0
         self.loaded_scope=None
+        self.books=book_service
+        self.book=None          # (copy id or None, title) the chosen files go to
         outer=QVBoxLayout(self)
         outer.setContentsMargins(0,0,0,0)
         self.tabs=SegmentChoice()
@@ -56,7 +59,7 @@ class ResourcePanel(QWidget):
         root=QVBoxLayout(self.browser)
         root.setContentsMargins(0,0,0,0)
         outer.addWidget(self.browser,1)
-        self.saved_view=SavedResourcesView(shell,bridge,saved_service,skin_service)
+        self.saved_view=SavedResourcesView(shell,bridge,saved_service,skin_service,book_service,self.pick_for_book)
         self.saved_view.hide()
         outer.addWidget(self.saved_view,1)
         top=QHBoxLayout()
@@ -83,8 +86,13 @@ class ResourcePanel(QWidget):
         self.next_button.clicked.connect(lambda:self.request(self.offset+PAGE))
         self.prev_button.setEnabled(False);self.next_button.setEnabled(False)
         row.addWidget(self.query,1)
-        for button in (self.search_button,self.prev_button,self.next_button):
+        self.book_button=ActionButton();self.book_button.setObjectName("resourceToBook")
+        self.book_button.clicked.connect(lambda *_:self.put_in_book())
+        self.open_book_button=ActionButton();self.open_book_button.setObjectName("resourceOpenBook")
+        self.open_book_button.clicked.connect(lambda *_:self.open_book())
+        for button in (self.search_button,self.prev_button,self.next_button,self.book_button,self.open_book_button):
             row.addWidget(button)
+        self.book_button.setEnabled(False);self.open_book_button.hide()
         root.addLayout(row)
         self.status=plain_label()
         self.status.setObjectName("resourceStatus")
@@ -95,7 +103,8 @@ class ResourcePanel(QWidget):
         self.table=QTableWidget(0,5)
         self.table.setObjectName("resourceTable")
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
-        self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.table.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        self.table.itemSelectionChanged.connect(lambda:self.book_button.setEnabled(bool(self.chosen_rows())))
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.verticalHeader().hide()
         header=self.table.horizontalHeader()
@@ -156,7 +165,8 @@ class ResourcePanel(QWidget):
         for box,label in ((self.source,self.source_label),(self.group,self.group_label),(self.folder,self.folder_label)):
             box.setAccessibleName(label.text())
         for button,key in ((self.search_button,"alpha.resource.search"),(self.prev_button,"alpha.resource.prev"),
-                (self.next_button,"alpha.resource.next")):
+                (self.next_button,"alpha.resource.next"),(self.book_button,"alpha.resource.book.put"),
+                (self.open_book_button,"alpha.resource.book.open")):
             button.setText(self.ui(key));button.setAccessibleName(self.ui(key))
         self.table.setHorizontalHeaderLabels([self.ui(k) for k in ("alpha.resource.col.path","alpha.resource.col.group",
             "alpha.resource.col.size","alpha.resource.col.source","alpha.resource.col.issue")])
@@ -334,6 +344,8 @@ class ResourcePanel(QWidget):
             elif result.status is ResultStatus.OK and isinstance(result.data,ResourceMedia):
                 self.play(result.data)
                 self.show_summary()
+            elif result.status is ResultStatus.OK and isinstance(result.data,ResourceFiles):
+                self.check_book(result.data)
             elif result.status is ResultStatus.CANCELLED:
                 self.status.setText(self.ui("state.taskstate.cancelled"))
             else:
@@ -403,6 +415,70 @@ class ResourcePanel(QWidget):
         rows=self.page.rows if self.page is not None else ()
         if 0<=index<len(rows):
             self.request_detail(rows[index].path,rows[index].source_id)
+
+    # -- books ----------------------------------------------------------
+    def pick_for_book(self):
+        """From the book: choose pictures here; the open book is offered as the place to put them."""
+        view=self.saved_view.view
+        if view is not None:
+            self.set_book((str(view.copy_id),view.title))
+        self.group.blockSignals(True)
+        self.group.setCurrentIndex(max(0,self.group.findData("IMAGE")))
+        self.group.blockSignals(False)
+        self.loaded_scope=None
+        self.select_tab("browse")
+        self.show_tab(True)
+
+    def set_book(self,book):
+        self.book=book
+        self.open_book_button.setVisible(book is not None and book[0] is not None)
+
+    def open_book(self):
+        self.select_tab("saved")
+        self.saved_view.mode.setCurrentIndex(self.saved_view.mode.findData("book"))
+        self.show_tab(True,self.book[0])
+
+    def chosen_rows(self):
+        rows=self.page.rows if self.page is not None else ()
+        return [rows[i.row()] for i in self.table.selectionModel().selectedRows() if i.row()<len(rows)]
+
+    def put_in_book(self):
+        """Choose a book, read the chosen files as registered, then check and ask before storing."""
+        chosen=tuple((str(r.source_id),r.path) for r in self.chosen_rows())
+        if not chosen:
+            return False
+        if self.saved_view.busy:
+            self.status.setText(self.ui("alpha.resource.waiting"))
+            return False
+        def ask(saved):
+            books=[(self.saved_view.copy_name(r),str(r.workspace_id)) for r in saved if not r.opened]
+            picked=BookChoiceDialog(self,self.saved_view.book_view.say,books,len(chosen),self.book[0] if self.book else None).choose()
+            if picked is None:
+                self.status.setText(self.saved_view.say("cancelled"))
+                return
+            self.book=picked
+            self._submit(ReadCommand(ReadOperation.MODULE_READ,query=Query(FILES_SCOPE,self.shell.language,
+                filters={"files":chosen}),source_types=self.source_types()))
+        self.saved_view.list_for(lambda saved:QTimer.singleShot(0,lambda:ask(saved)))
+        return True
+
+    def check_book(self,found):
+        copy_id,title=self.book
+        view,say=self.saved_view,self.saved_view.book_view.say
+        def check():
+            token=self.books.open(copy_id).token if copy_id else None
+            return self.books.check_add(copy_id,token,found.files,title,found.failed)
+        def approve(change):
+            if not ask_change(self,say,view.say("confirm.scope"),change):
+                self.status.setText(view.say("cancelled"))
+                return
+            def stored(saved):
+                self.set_book((str(saved.copy_id),saved.title))
+                self.status.setText(say("done.add",title=change.title,count=change.count))
+            view.run(lambda:self.books.apply(change),stored,self.status.setText)
+        self.status.setText(say("working"))
+        if not view.run(check,approve,self.status.setText):
+            self.status.setText(self.ui("alpha.resource.waiting"))
 
     # -- detail ---------------------------------------------------------
     def _text(self,text):
@@ -522,6 +598,7 @@ class ResourcePanel(QWidget):
 def create(shell,bridge):
     from dd_viewer.backend.services.modding.saved_resources import SavedResourceService
     from dd_viewer.modules import app_context
+    from dd_viewer.backend.services.modding.saved_books import SavedBookService
     from dd_viewer.backend.services.modding.saved_skins import SavedSkinService
     saved=SavedResourceService(app_context().workspace_saves())
-    return ResourcePanel(shell,bridge,saved,SavedSkinService(saved))
+    return ResourcePanel(shell,bridge,saved,SavedSkinService(saved),SavedBookService(saved))

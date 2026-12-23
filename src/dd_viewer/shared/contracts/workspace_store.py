@@ -56,6 +56,7 @@ class SavedProjectRow:
     paths: tuple[str, ...]
     size: int
     opened: bool = False
+    title: str = ""             # mod name in its project.xml
 
 
 @dataclass(frozen=True, slots=True)

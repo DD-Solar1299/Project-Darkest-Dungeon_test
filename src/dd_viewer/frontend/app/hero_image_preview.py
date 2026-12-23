@@ -5,6 +5,11 @@ from PySide6.QtWidgets import QLabel,QStyle
 from dd_viewer.shared.models.hero_images import MAX_IMAGE_BYTES,MAX_DIMENSION,MAX_PIXELS
 
 def preview(asset,width,height):
+    image=preview_image(asset,width,height)
+    return None if image is None else QPixmap.fromImage(image)
+
+def preview_image(asset,width,height):
+    """The scaled picture as QImage, which a worker thread may make; None when it cannot be shown."""
     if asset is None or asset.status!="PNG_READY" or asset.png is None or asset.dimensions is None:
         return None
     w,h=asset.dimensions
@@ -20,7 +25,7 @@ def preview(asset,width,height):
         return None
     reader.setScaledSize(size.scaled(QSize(width,height),Qt.AspectRatioMode.KeepAspectRatio))
     image=reader.read()
-    return None if image.isNull() else QPixmap.fromImage(image)
+    return None if image.isNull() else image
 
 def set_standing(button,asset,*,stale=False):
     pixmap=preview(asset,120,105) if not stale else None

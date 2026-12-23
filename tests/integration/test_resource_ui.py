@@ -328,3 +328,114 @@ def test_skins_of_a_saved_copy(tmp_path,monkeypatch):
         w.close()
         session.close()
         set_app_context(before)
+
+
+def test_book_from_browser_to_edit(tmp_path,monkeypatch):
+    import time
+    from dd_viewer.frontend.app import resource_panel as browser_module,saved_book_view as module
+    from dd_viewer.modules import AppContext,app_context,set_app_context
+    game=tmp_path/"game"
+    base_fixture(game);fill_base(game)
+    original=(game/ICON).read_bytes()
+    root=tmp_path/"app";root.mkdir()
+    before=app_context()
+    set_app_context(AppContext(app_root=root))
+    session=create_read_session(app_root=root)
+    register(session,game)
+    bridge=SyncBridge(session)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        panel=w.module_panels["resource"]
+        owner,book=panel.saved_view,panel.saved_view.book_view
+        def ready():
+            for _ in range(300):
+                settle()
+                if not owner.busy and owner.task_id is None and not owner.list_pending and not book.pending and panel.task_id is None:
+                    settle()
+                    if not owner.busy:return
+                time.sleep(.01)
+            raise AssertionError("book view stayed busy")
+        asked=[]
+        monkeypatch.setattr(module,"confirm",lambda _p,_t,text:asked.append(text) or True)
+        # An empty book, then pictures from the registered game.
+        w.open_address("dd1://tools.resource_manager")
+        panel.tabs.setCurrentIndex(panel.tabs.findData("saved"));ready()
+        owner.mode.setCurrentIndex(owner.mode.findData("book"));ready()
+        assert not book.isHidden() and owner.file_view.isHidden() and not owner.query.isHidden()
+        monkeypatch.setattr(module.QInputDialog,"getText",lambda *a,**k:("내 북",True))
+        book.buttons["new"].click();ready()
+        assert book.view.title=="내 북" and book.list.count()==0 and "내 북" in owner.copy.currentText()
+        book.buttons["from_game"].click();ready()
+        assert owner.isHidden() and panel.group.currentData()=="IMAGE" and not panel.open_book_button.isHidden()
+        assert not panel.book_button.isEnabled()
+        panel.table.selectAll();settle()
+        count=len(panel.page.rows)
+        assert panel.book_button.isEnabled() and count>1
+        seen=[]
+        def choose(dialog):
+            seen.append((dialog.book.count(),dialog.book.currentText(),dialog.title.isHidden()))
+            return dialog.DialogCode.Accepted
+        monkeypatch.setattr(browser_module.BookChoiceDialog,"exec",choose)
+        panel.book_button.click();ready()
+        assert seen[0][0]==2 and "내 북" in seen[0][1] and seen[0][2]              # the open book is offered first
+        count-=1                                                                 # the fixture's broken image is left out
+        assert "내 북" in panel.status.text() and str(count) in panel.status.text()
+        assert "넣지 않습니다" in asked[-1]
+        panel.open_book_button.click();ready()
+        assert not book.isHidden() and book.list.count()==count
+        assert all(not book.list.item(i).icon().isNull() for i in range(count))
+        # Filter, choose one, edit it.
+        owner.query.setText("sun_ring")
+        assert book.list.count()==1
+        book.list.item(0).setSelected(True)
+        assert book.buttons["edit"].isEnabled() and not book.image.isHidden()
+        def drive(value):
+            def run(dialog):
+                dialog.show()
+                dialog.values["brightness"].setValue(value)
+                for _ in range(300):
+                    settle()
+                    if dialog.ok.isEnabled():break
+                    time.sleep(.01)
+                dialog.accept()
+                return dialog.DialogCode.Accepted
+            return run
+        from dd_viewer.frontend.app import saved_resources_view
+        monkeypatch.setattr(saved_resources_view,"confirm",lambda *_:True)
+        monkeypatch.setattr(module.ImageEditDialog,"exec",drive(50))
+        token=book.view.token
+        book.buttons["edit"].click();ready()
+        assert book.view.token!=token and book.pages()[0].image.png!=original and (game/ICON).read_bytes()==original
+        # Several at once: one step, one undo.
+        owner.query.setText("")
+        book.list.selectAll()
+        assert not book.buttons["edit"].isEnabled() and not book.buttons["replace"].isEnabled()
+        token=book.view.token
+        book.buttons["recolour"].click();ready()
+        assert str(count) in asked[-1] and book.view.token!=token and len(book.selected_paths())==count
+        owner.undo_button.click();ready()
+        book.list.clearSelection();book.list.item(0).setSelected(True)
+        book.buttons["remove"].click();ready()
+        assert book.list.count()==count-1
+        # A file changed since the scan is named, not copied.
+        put(game,ICON,png(4,4,200))
+        panel.tabs.setCurrentIndex(panel.tabs.findData("browse"));ready()
+        panel.query.setText("sun_ring");panel.run_search();ready()
+        panel.table.selectAll();settle()
+        def new(dialog):
+            dialog.book.setCurrentIndex(0)
+            assert not dialog.ok.isEnabled()
+            dialog.title.setText("둘째")
+            assert dialog.ok.isEnabled()
+            return dialog.DialogCode.Accepted
+        monkeypatch.setattr(browser_module.BookChoiceDialog,"exec",new)
+        panel.book_button.click();ready()
+        assert "sun_ring" in panel.status.text() and len(owner.saved)==1
+        w.lang.setCurrentIndex(w.lang.findData("english"));settle()
+        assert panel.book_button.text()=="Put in a book"
+    finally:
+        w.close()
+        session.close()
+        set_app_context(before)
