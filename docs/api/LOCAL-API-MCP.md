@@ -12,43 +12,49 @@ python -m dd_viewer --api
 ## MCP 클라이언트에 연결
 MCP 연결 프로그램은 별도 프로그램(`dd1-mcp`)이다. 게임 데이터나 권한을 갖지 않고, 실행 중인 앱에 요청만 전달한다. 앱이 꺼져 있으면 도구 오류로 "start it with --api"라고 알려 준다.
 
-MCP 클라이언트 설정 예(stdio):
+프로그램만으로 모든 작업을 할 수 있고, AI 연결은 반복 작업·계산·초안을 맡기는 선택 기능이다. 설정 > CFG-09에 안내와 단추 세 개가 있다(`api/connect.py`).
+
+- **Claude 데스크톱용 연결 파일 저장**: `.mcpb` 파일을 만든다. Claude 데스크톱의 설정 > 확장 프로그램에 끌어다 놓는다. 파일 안에는 이 PC에 설치된 `dd1-mcp`의 위치만 있으므로, 프로그램 폴더를 옮기면 다시 만든다.
+- **연결 설정 복사**: 아래 모양의 글을 복사한다. LM Studio 등은 `mcp.json`에 붙여 넣는다.
+- **도구를 줄인 연결 설정 복사**: `--basic`을 붙인다. 도구 11개만 보여 준다. 전체 목록은 글자 수가 약 65,000자라 문맥이 짧은 로컬 모델에는 너무 길 수 있다(실제 로컬 모델 시험은 아직 안 함).
 
 ```json
 {
   "mcpServers": {
-    "dd1-viewer": { "command": "dd1-mcp" }
+    "dd1-viewer": { "command": "C:\\...\\DD Viewer\\dd1-mcp.exe", "args": [] }
   }
 }
 ```
 
-`dd1-mcp`가 PATH에 없으면 `"command": "<가상환경>/Scripts/python.exe", "args": ["-m", "dd_viewer.api.mcp_adapter"]`를 쓴다.
+설치용 폴더에는 `DD Viewer.exe` 옆에 `dd1-mcp.exe`가 있어 파이썬이 필요 없다. 파이썬으로 실행한 경우에는 그 파이썬과 `-m dd_viewer.api.mcp_adapter`가 들어간다.
+
+도구 이름은 `dd1_data_search`처럼 밑줄만 쓴다. Claude 데스크톱은 이름에 점이 있는 도구가 하나라도 있으면 서버 전체를 거절한다고 알려져 있다(`^[a-zA-Z0-9_-]{1,64}$`). 이전 이름(`dd1.data.search`)으로 불러도 동작한다.
 
 ## 도구 (모두 읽기 전용, 원본 파일은 바꾸지 않음)
 | MCP 도구 | API 메서드 |
 |---|---|
-| dd1.system.status | system.status |
-| dd1.source.list | source.list |
-| dd1.data.search | data.search |
-| dd1.data.list | data.list |
-| dd1.data.get | data.get |
-| dd1.hero.get / build / codex / skins | hero.get / hero.build / hero.codex / hero.skins |
-| dd1.catalog.list / dd1.catalog.get | catalog.list / catalog.get — 장신구·몬스터·던전·마을 건물·기벽·골동품·질병·효과·버프·스킬·미덕/고뇌·아이템·내레이션·일지·미디어 도감 15종 (목록 항목의 `ref`를 `record_ref`로) |
-| dd1.translation.table | translation.table — 파일별 번역 키와 상태(누락, 원문과 같음, 기호 불일치 등) |
-| dd1.loc.resolve | loc.resolve — 번역 키(최대 200개)로 글 찾기. 상태는 FOUND, SEVERAL(글이 여러 개, 게임이 무엇을 쓰는지는 정하지 않음), FALLBACK(대체 언어에만 있음), MISSING |
-| dd1.hero_template.catalog / check_id | mod.hero_template.catalog / check_id — 새 영웅 모드 구성 요소 목록, 새 영웅 ID 검사 |
-| dd1.hero_template.plan / check (2등급) | mod.hero_template.plan / check — 영웅 모드 파일 계획(쓰지 않음), 기존 모드 폴더 검사. 사용자가 지정한 폴더를 읽으므로 확장 허용 필요 |
+| dd1_system_status | system.status |
+| dd1_source_list | source.list |
+| dd1_data_search | data.search |
+| dd1_data_list | data.list |
+| dd1_data_get | data.get |
+| dd1_hero_get / build / codex / skins | hero.get / hero.build / hero.codex / hero.skins |
+| dd1_catalog_list / dd1_catalog_get | catalog.list / catalog.get — 장신구·몬스터·던전·마을 건물·기벽·골동품·질병·효과·버프·스킬·미덕/고뇌·아이템·내레이션·일지·미디어 도감 15종 (목록 항목의 `ref`를 `record_ref`로) |
+| dd1_translation_table | translation.table — 파일별 번역 키와 상태(누락, 원문과 같음, 기호 불일치 등) |
+| dd1_loc_resolve | loc.resolve — 번역 키(최대 200개)로 글 찾기. 상태는 FOUND, SEVERAL(글이 여러 개, 게임이 무엇을 쓰는지는 정하지 않음), FALLBACK(대체 언어에만 있음), MISSING |
+| dd1_hero_template_catalog / check_id | mod.hero_template.catalog / check_id — 새 영웅 모드 구성 요소 목록, 새 영웅 ID 검사 |
+| dd1_hero_template_plan / check (2등급) | mod.hero_template.plan / check — 영웅 모드 파일 계획(쓰지 않음), 기존 모드 폴더 검사. 사용자가 지정한 폴더를 읽으므로 확장 허용 필요 |
 | dd1.<화면 모듈 명령> | 화면 모듈이 자기 서비스의 `COMMANDS`에 "read"로 선언한 읽기 명령이 자동으로 붙는다: monster.list/viewer/build/codex/skin, dungeon.viewer/build/codex/skin, curio.list/viewer/codex/skin, hamlet.list/get, mods.list/check, resource.list/get, analysis.relations.*, analysis_systems.*, analysis_combat.*, analysis_balance.*, analysis_performance.sources, analysis_reports.sources/build, codex.choices. `"tier": 2`를 적은 명령은 확장 허용이 필요하다(analysis_performance.run — 오래 걸리고 그동안 화면 조회가 기다린다). 인자는 공통(language, text, filters, sort, page, source_types, source_ids). 원본 바이트·원문 텍스트를 돌려주는 monster.image/settings, dungeon.image/settings, curio.source, codex.record는 제외 |
-| dd1.mod.builder.saved_copies / inspect_all / plan (2등급) | 모드 합치기 미리보기: 저장본 목록, 모드 내용, 합친 결과 계획과 충돌 |
-| dd1.mod.dlc.inspect / plan (2등급) | DLC 폴더 만들기 미리보기 |
-| dd1.mod.overwrite.plan / status (2등급) | 덮어쓰기 묶음 미리보기, 이미 만든 묶음의 적용 상태 |
-| dd1.creation.ids / plans / requests | 등록된 자료의 ID 목록, 저장한 제작 계획 목록, 사용자가 외부 AI에 열어 둔 요청 |
-| dd1.creation.samples (2등급) | 전투·퀘스트 양식의 출발점이 되는 게임 기록. 원문이 들어 있어 2등급이다. `filters`의 `names_only`로 ID만 보고, `ids`로 고른 기록을 받아 `samples` 인자로 넘긴다 |
-| dd1.mod.creation.check / build / combine (2등급) | 시스템·오버홀 제작 미리보기: 계획 검사(`plan_id`로 저장한 계획 지정), 시스템 한 개의 파일(combat·quests는 `samples` 필요), 완성한 조각을 합친 모드 |
-| dd1.mod.creation.tool_list / run_tool (2등급) | 사용자가 저장한 제작 도구 목록, 도구 결과 미리보기(`tool_id`로 지정, `answers`는 입력 칸 순서대로) |
-| dd1.ui.open (2등급) | ui.open — `dd1://` 주소의 화면을 앱에 띄움 |
-| dd1.file.read (2등급) | file.read — 영웅 관련 파일의 확정된 텍스트 미리보기(128KB까지) |
-| dd1.loc.files / dd1.loc.diagnose (2등급) | loc.files / loc.diagnose — 번역 파일 목록·누락 검사 |
+| dd1_mod_builder_saved_copies / inspect_all / plan (2등급) | 모드 합치기 미리보기: 저장본 목록, 모드 내용, 합친 결과 계획과 충돌 |
+| dd1_mod_dlc_inspect / plan (2등급) | DLC 폴더 만들기 미리보기 |
+| dd1_mod_overwrite_plan / status (2등급) | 덮어쓰기 묶음 미리보기, 이미 만든 묶음의 적용 상태 |
+| dd1_creation_ids / plans / requests | 등록된 자료의 ID 목록, 저장한 제작 계획 목록, 사용자가 외부 AI에 열어 둔 요청 |
+| dd1_creation_samples (2등급) | 전투·퀘스트 양식의 출발점이 되는 게임 기록. 원문이 들어 있어 2등급이다. `filters`의 `names_only`로 ID만 보고, `ids`로 고른 기록을 받아 `samples` 인자로 넘긴다 |
+| dd1_mod_creation_check / build / combine (2등급) | 시스템·오버홀 제작 미리보기: 계획 검사(`plan_id`로 저장한 계획 지정), 시스템 한 개의 파일(combat·quests는 `samples` 필요), 완성한 조각을 합친 모드 |
+| dd1_mod_creation_tool_list / run_tool (2등급) | 사용자가 저장한 제작 도구 목록, 도구 결과 미리보기(`tool_id`로 지정, `answers`는 입력 칸 순서대로) |
+| dd1_ui_open (2등급) | ui.open — `dd1://` 주소의 화면을 앱에 띄움 |
+| dd1_file_read (2등급) | file.read — 영웅 관련 파일의 확정된 텍스트 미리보기(128KB까지) |
+| dd1_loc_files / dd1_loc_diagnose (2등급) | loc.files / loc.diagnose — 번역 파일 목록·누락 검사 |
 
 2등급 도구는 앱이 확장 기능을 허용할 때만 MCP 도구 목록에 나타난다.
 

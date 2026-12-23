@@ -29,3 +29,12 @@ def test_every_license_named_in_the_notices_is_shipped(tmp_path):
     shipped={path.name for path in (tmp_path/"licenses").iterdir()}
     assert named and named==shipped
     assert (tmp_path/"LICENSE").is_file()
+
+
+def test_mcp_program_joins_the_app_folder_without_replacing_its_files(tmp_path):
+    package,built=tmp_path/"app",tmp_path/"mcp"
+    for path,data in ((package/"_internal"/"a.dll",b"app"),(built/"_internal"/"a.dll",b"mcp"),(built/"_internal"/"x"/"b.dll",b"b"),(built/"dd1-mcp.exe",b"exe")):
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_bytes(data)
+    build.add_mcp(package,built)
+    assert (package/"_internal"/"a.dll").read_bytes()==b"app" and (package/"_internal"/"x"/"b.dll").is_file() and (package/"dd1-mcp.exe").is_file()
