@@ -58,6 +58,7 @@ def test_method_table_tiers_and_hides_internal_names():
     tier2 = {"ui.open", "file.read", "loc.files", "loc.diagnose", "mod.hero_template.plan", "mod.hero_template.check",
              "mod.builder.saved_copies", "mod.builder.inspect_all", "mod.builder.plan", "mod.dlc.inspect", "mod.dlc.plan",
              "mod.overwrite.plan", "mod.overwrite.status",
+             *("mod.dll." + n for n in ("find_dlls", "inspect", "texts", "find_value", "edit", "compare", "read_list", "plan")),
              "mod.creation.check", "mod.creation.build", "mod.creation.combine",
              "mod.creation.tool_list", "mod.creation.run_tool"}
     assert not any((name.rsplit(".", 1)[-1] + "_").startswith(("write_", "save_", "apply_")) for name in METHODS)
@@ -453,7 +454,7 @@ def test_mod_tool_previews_read_folders_and_write_nothing(tmp_path):
     for params in ({"source": "x", "name": "a"}, {"source": source}, {"source": source, "name": "a", "destination": "/"},
                    {"source": source, "name": "a", "max_rows": 0}):
         assert call(api, extended, "mod.dlc.plan", params)["error"]["code"] == -32602, params
-    for name in ("mod.builder.save", "mod.dlc.write", "mod.overwrite.write"):
+    for name in ("mod.builder.save", "mod.dlc.write", "mod.overwrite.write", "mod.dll.write"):
         assert call(api, extended, name)["error"]["code"] == -32601
     assert {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
 
