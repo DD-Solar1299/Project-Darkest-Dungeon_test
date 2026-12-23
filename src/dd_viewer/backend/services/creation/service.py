@@ -18,9 +18,11 @@ from dd_viewer.backend.services.modding.codex_template import darkest_line
 from dd_viewer.backend.services.modding.mod_builder import ModBuilderService
 from dd_viewer.backend.settings.creation_plan_storage import CreationPlanStorage, PlanChanged
 from dd_viewer.backend.settings.workspace_save_storage import SavedProject, now
+from dd_viewer.backend.settings.work_history import note_kind
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
 from dd_viewer.shared.models.creation import SPECIAL_EFFECTS
+from dd_viewer.shared.models.home_overview import CREATED
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.parsed import FileKind, ParseStatus
 from dd_viewer.shared.models.workspace import WorkspaceFile, validated_files
@@ -112,6 +114,7 @@ class CreationService:
             files = validated_files([WorkspaceFile(uuid4(), f["path"], b64decode(f["data"]) if "data" in f else f["content"].encode()) for f in made["files"]])
             project = SavedProject(uuid4(), 0, now(), files)
             self.saves.save(project)
+            note_kind(self.saves, project.workspace_id, CREATED)
         except (OSError, ValueError):
             return {"built": made, "workspace_id": None, "refused": "not_saved"}
         return {"built": made, "workspace_id": str(project.workspace_id), "refused": None}

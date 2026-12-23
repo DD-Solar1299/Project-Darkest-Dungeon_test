@@ -57,7 +57,7 @@ def test_method_table_tiers_and_hides_internal_names():
              "mod.hero_template.catalog", "mod.hero_template.check_id", "loc.resolve"}
     tier2 = {"ui.open", "file.read", "loc.files", "loc.diagnose", "mod.hero_template.plan", "mod.hero_template.check",
              "mod.builder.saved_copies", "mod.builder.inspect_all", "mod.builder.plan", "mod.dlc.inspect", "mod.dlc.plan",
-             "mod.overwrite.plan", "mod.overwrite.status",
+             "mod.overwrite.plan", "mod.overwrite.status", "mod.br.plan",
              *("mod.dll." + n for n in ("find_dlls", "inspect", "texts", "find_value", "edit", "compare", "read_list", "plan")),
              "mod.creation.check", "mod.creation.build", "mod.creation.combine",
              "mod.creation.tool_list", "mod.creation.run_tool"}
@@ -450,11 +450,12 @@ def test_mod_tool_previews_read_folders_and_write_nothing(tmp_path):
     assert dlc["plan"]["folder"].startswith("dlc/") and dlc["plan"]["cut"]["files"] > 1
     over = data("mod.overwrite.plan", {"source": source, "game": str(game)})
     assert over["refused"] is None and over["plan"]["changed"] == 1, over
+    assert data("mod.br.plan", {"source": str(mod), "br": str(game)})["refused"] == "not_reliquary"
     assert data("mod.overwrite.status", {"folder": str(mod), "game": str(game)})["refused"] == "not_a_result"
     for params in ({"source": "x", "name": "a"}, {"source": source}, {"source": source, "name": "a", "destination": "/"},
                    {"source": source, "name": "a", "max_rows": 0}):
         assert call(api, extended, "mod.dlc.plan", params)["error"]["code"] == -32602, params
-    for name in ("mod.builder.save", "mod.dlc.write", "mod.overwrite.write", "mod.dll.write"):
+    for name in ("mod.builder.save", "mod.dlc.write", "mod.overwrite.write", "mod.br.write", "mod.dll.write"):
         assert call(api, extended, name)["error"]["code"] == -32601
     assert {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
 

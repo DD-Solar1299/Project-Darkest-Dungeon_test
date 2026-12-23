@@ -24,6 +24,7 @@ from dd_viewer.shared.models.mod_rules import RULE_BY_ID
 
 ROUTE="tools.mod_manager"
 BUILDER_ROUTE="tools.mod_builder"
+CONVERT_ROUTE="tools.br_convert"
 DLL_ROUTE="tools.dll_edit"
 TRANSLATION_ROUTE="tools.translation"
 SOURCE_KEYS={SourceType.LOCAL_MOD:"menu.data.local",SourceType.STEAM_MOD:"menu.data.steam",SourceType.USER_CUSTOM:"menu.data.custom"}
@@ -174,7 +175,7 @@ class ModManagerPanel(QWidget):
         inner.addWidget(self.explain)
         actions=QHBoxLayout()
         for name,slot in (("raise_other",self.raise_other),("to_top",lambda:self.act_move("top")),("to_bottom",lambda:self.act_move("bottom")),
-                ("turn_off_other",self.turn_off_other),("open_builder",self.merge_finding),("open_dll",self.dll_finding),
+                ("turn_off_other",self.turn_off_other),("open_builder",self.merge_finding),("open_convert",self.convert_finding),("open_dll",self.dll_finding),
                 ("open_translation",lambda:self.shell.open_route(TRANSLATION_ROUTE))):
             actions.addWidget(self._button(name,slot))
         actions.addStretch(1)
@@ -532,6 +533,11 @@ class ModManagerPanel(QWidget):
         order=self.enabled()
         return self.merge(order if f.rule_id=="P02" else tuple(i for i in order if i==f.mod_id or i in f.others))
 
+    def convert_finding(self):
+        """A copy of this mod for Black Reliquary, in its own screen."""
+        f=self.finding()
+        return self.shell.open_address(f"dd1://{CONVERT_ROUTE}?mod={f.mod_id}") if f is not None else None
+
     def dll_finding(self):
         """The DLLs of this mod in their own screen."""
         f=self.finding()
@@ -662,6 +668,7 @@ class ModManagerPanel(QWidget):
         visible={"raise_other":live and rule in RAISE_OTHER and bool(other),"to_top":live and rule=="P01",
             "to_bottom":live and rule in ("C06","T02"),"turn_off_other":live and rule in ("L05","C07") and bool(other),
             "open_builder":f is not None and rule in MERGE and self.supported(BUILDER_ROUTE),
+            "open_convert":f is not None and rule=="L09" and self.supported(CONVERT_ROUTE),
             "open_dll":f is not None and rule in ("L04","L08") and self.supported(DLL_ROUTE),
             "open_translation":f is not None and rule=="E07" and self.supported(TRANSLATION_ROUTE)}
         for name,shown in visible.items():

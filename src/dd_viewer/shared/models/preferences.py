@@ -83,7 +83,7 @@ UI_LANGUAGE_VALUES=tuple(value for value,_ in UI_LANGUAGE_OPTIONS)
 SETTINGS_SECTIONS=(
     ("CFG-01","일반","General"),("CFG-02","경로","Paths"),("CFG-03","언어","Language"),
     ("CFG-04","검색","Search"),("CFG-05","단축키","Shortcuts"),("CFG-06","Workspace","Workspace"),
-    ("CFG-07","로그 및 정보","Logs and information"),("CFG-08","외부 링크","External links"),("CFG-09","AI 연동","AI integration"),
+    ("CFG-07","로그 및 정보","Logs and information"),("CFG-08","메인 페이지","Main page"),("CFG-09","AI 연동","AI integration"),
 )
 # Only currently wired controls. Not a representation of all approved CFG fields.
 SETTINGS_FIELDS={
