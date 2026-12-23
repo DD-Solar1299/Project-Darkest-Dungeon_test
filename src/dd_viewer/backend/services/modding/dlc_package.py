@@ -1,4 +1,4 @@
-"""Data Files > Make DLC (data.dlc_export): turn a finished mod into a folder for the game's ``dlc``.
+"""Tools > Mod Builder > Make DLC (data.dlc_export): turn a finished mod into a folder for the game's ``dlc``.
 
 Input is a mod folder (read only) or a saved Workspace copy. Output is a new folder
 

@@ -5,6 +5,7 @@ lets the user pick which features go in, and hands the result to Data Files > Ex
 """
 
 ROUTE = "tools.mod_builder"
+MERGE_ROUTE = "tools.mod_merge"      # the merge page inside that screen
 EXPORT_ROUTE = "data.export"
 RESOURCE_ROUTE = "tools.resource_manager"  # last look at pictures, sounds and so on before Export
 

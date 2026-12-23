@@ -85,7 +85,7 @@ def add(view, kind, name):
 
 
 def test_plan_a_story_save_and_reopen(window):
-    panel = window.module_panels["creation"]
+    panel = window.module_panels["modbuild"].pages["system"]
     view = panel.plan_view
     assert panel.known and "tough" in panel.known["quirk"] and "맞춰" in panel.data_status.text()
     type_in(view.title, "안개 섬")
@@ -140,7 +140,7 @@ def test_plan_a_story_save_and_reopen(window):
 
 
 def test_make_a_system_and_combine(window):
-    panel, before = window.module_panels["creation"], [snapshot(f) for f in window.folders]
+    panel, before = window.module_panels["modbuild"].pages["system"], [snapshot(f) for f in window.folders]
     system, view = panel.system_view, panel.plan_view
     assert window.open_address("dd1://tools.creation?recipe=progression").supported and panel.tabs.currentIndex() == 1
     type_in(system.mod_id, "fog")
@@ -186,7 +186,7 @@ def test_make_a_system_and_combine(window):
 
 
 def test_recipes_screens_and_language(window):
-    panel = window.module_panels["creation"]
+    panel = window.module_panels["modbuild"].pages["system"]
     for recipe in RECIPES:
         panel.system_view.open_recipe(recipe.recipe_id)
         assert panel.system_view.rows.rowCount() == len(recipe.start_rows)
@@ -211,7 +211,7 @@ def test_recipes_screens_and_language(window):
 
 
 def test_story_is_drawn_and_clickable(window):
-    view = window.module_panels["creation"].plan_view
+    view = window.module_panels["modbuild"].pages["system"].plan_view
     assert view.flow_area.isHidden()
     for name in ("도착", "전투", "끝"):
         add(view, "scene", name)
@@ -230,7 +230,7 @@ def test_story_is_drawn_and_clickable(window):
 
 
 def test_draw_a_map(window):
-    view = window.module_panels["creation"].system_view
+    view = window.module_panels["modbuild"].pages["system"].system_view
     view.open_recipe("map")
     assert not view.map_area.isHidden() and view.rows.rowCount() == 4
     click = lambda point: QTest.mouseClick(view.map, Qt.MouseButton.LeftButton, pos=point.toPoint())
@@ -250,7 +250,7 @@ def test_draw_a_map(window):
 
 
 def test_hero_skills_follow_the_hero(window):
-    view = window.module_panels["creation"].system_view
+    view = window.module_panels["modbuild"].pages["system"].system_view
     view.panel.samples = {"hero": {"a": {"name": "가"}, "b": {"name": ""}}, "hero_skill": {"a/x": {"name": "베기"}, "b/y": {"name": ""}}}
     view.open_recipe("modes")
     pick(view.fields["hero"], "a")
@@ -262,18 +262,18 @@ def test_hero_skills_follow_the_hero(window):
 
 
 def test_unreadable_mod_is_explained(window, tmp_path):
-    view = window.module_panels["creation"].plan_view
+    view = window.module_panels["modbuild"].pages["system"].plan_view
     add(view, "quirk", "하나")
     view.plan["pieces"][0]["output"] = {"kind": "folder", "path": str(tmp_path / "gone")}
     view.render()
     assert view.output.currentText() == "연결한 모드를 찾을 수 없음"
     view.preview_button.click()
-    until(lambda: window.module_panels["creation"].job is None)
+    until(lambda: window.module_panels["modbuild"].pages["system"].job is None)
     assert "고쳐야 할" in view.combined.toPlainText() and not view.save_mod_button.isEnabled()
 
 
 def test_ask_an_outside_ai_and_use_the_answer(window):
-    panel = window.module_panels["creation"]
+    panel = window.module_panels["modbuild"].pages["system"]
     view, page, before = panel.plan_view, panel.ai_view, [snapshot(f) for f in window.folders]
     add(view, "scene", "도착")
     assert window.open_address("dd1://tools.creation?view=ai").supported and panel.tabs.currentIndex() == VIEWS.index("ai")
@@ -317,7 +317,7 @@ def test_ask_an_outside_ai_and_use_the_answer(window):
 
 
 def test_ai_system_answer_opens_in_the_form(window):
-    panel = window.module_panels["creation"]
+    panel = window.module_panels["modbuild"].pages["system"]
     page = panel.ai_view
     panel.plan_view.save_button.click()
     pick(page.kind, "system")
@@ -338,7 +338,7 @@ def test_ai_system_answer_opens_in_the_form(window):
 
 
 def test_make_and_reuse_an_own_tool(window, tmp_path, monkeypatch):
-    panel, before = window.module_panels["creation"], [snapshot(f) for f in window.folders]
+    panel, before = window.module_panels["modbuild"].pages["system"], [snapshot(f) for f in window.folders]
     page, system = panel.tools_view, panel.system_view
     assert window.open_address("dd1://tools.creation?view=tools").supported
     system.open_recipe("combat")

@@ -1,6 +1,6 @@
 # DLC 만들기 (data.dlc_export)
 
-완성한 모드를 게임의 `dlc` 폴더에 넣는 형태로 바꾼다. 화면은 데이터 파일 > DLC 만들기, 주소는 `dd1://data.dlc_export`.
+완성한 모드를 게임의 `dlc` 폴더에 넣는 형태로 바꾼다. 화면은 도구 > 모드 생성 > DLC 만들기, 주소는 `dd1://tools.mod_builder?make=dlc`(옛 주소 `dd1://data.dlc_export`도 열림).
 
 ## 결과
 

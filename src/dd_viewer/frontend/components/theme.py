@@ -242,6 +242,7 @@ def stylesheet(theme,*,system_dark=True):
         QLabel#homeDropTitle {{ color:{c['text_primary']}; font-size:30px; font-weight:700; }}
         QLabel#homeDropTitle[refused="true"] {{ color:{c['error']}; }}
         QLabel[tone="muted"] {{ color:{c['text_muted']}; }}
+        QLabel[tone="heading"] {{ color:{c['brand_text']}; font-size:{TYPE_SIZE['panel']}px; font-weight:600; }}
         QLabel#notice {{ background:{c['accent_soft']}; color:{c['warning']}; border-radius:{r}px; padding:8px 12px; }}
 
         QLineEdit,QComboBox,QSpinBox,QDoubleSpinBox {{ background:{c['surface_input']}; border:1px solid {c['border_default']}; border-radius:{r}px; padding:6px 10px; }}

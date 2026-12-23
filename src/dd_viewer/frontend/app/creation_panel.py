@@ -1,4 +1,4 @@
-"""Tools > System & Overhaul Creation (tools.creation): the page with its tabs.
+"""Tools > Mod Builder > System & Overhaul Creation (tools.creation): the page with its tabs.
 
 - plan tab (creation_plan_view): the pieces of a large mod, their links, the checks, one combined mod;
 - system tab (creation_system_view): forms that write the files of one connected system;
