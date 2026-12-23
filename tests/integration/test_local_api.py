@@ -57,8 +57,9 @@ def test_method_table_tiers_and_hides_internal_names():
              "mod.hero_template.catalog", "mod.hero_template.check_id", "loc.resolve"}
     tier2 = {"ui.open", "file.read", "loc.files", "loc.diagnose", "mod.hero_template.plan", "mod.hero_template.check",
              "mod.builder.saved_copies", "mod.builder.inspect_all", "mod.builder.plan", "mod.dlc.inspect", "mod.dlc.plan",
-             "mod.overwrite.plan", "mod.overwrite.status"}
-    assert not any(name.rsplit(".", 1)[-1] in ("write", "save", "apply") for name in METHODS)
+             "mod.overwrite.plan", "mod.overwrite.status",
+             "mod.creation.check", "mod.creation.build", "mod.creation.combine"}
+    assert not any(name.rsplit(".", 1)[-1] .startswith(("write", "save", "apply")) for name in METHODS)
     core = {n: m for n, m in METHODS.items() if m.summary is None}  # screen-module reads are tested separately
     assert {n for n, m in core.items() if m.tier == 1} == tier1
     assert {n for n, m in core.items() if m.tier == 2} == tier2 and set(core) == tier1 | tier2
@@ -472,3 +473,47 @@ def test_slow_calls_leave_the_ui_thread_and_are_bounded(monkeypatch):
     wait_for(lambda: len(out) == background.MAX_WAITING + 1)
     assert [o["result"]["data"] for o in out[1:]] == list(range(background.MAX_WAITING))
     assert threading.current_thread() not in threads
+
+
+def test_creation_reads_use_saved_plans_and_never_save(tmp_path):
+    from dd_viewer.api.mcp_adapter import TOOLS
+    from dd_viewer.backend.services.creation import plans, recipes
+    from dd_viewer.backend.settings.creation_plan_storage import CreationPlanStorage
+    from dd_viewer.modules import AppContext, app_context, set_app_context
+    from dd_viewer.shared.models.creation import RECIPES
+    context, home = app_context(), tmp_path / "app"
+    home.mkdir()
+    set_app_context(AppContext(app_root=home))
+    session = create_read_session(app_root=home)
+    try:
+        fixture(tmp_path / "a")
+        register(session, tmp_path / "a", SourceType.USER_CUSTOM)
+        saved = CreationPlanStorage(home).save({**plans.new_plan("overhaul"), "title": "Big"})
+        before = {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        api, basic, extended = ApiDispatcher(SessionExecutor(session)), Connection(), Connection(tiers=frozenset({1, 2}))
+        for conn in (basic, extended):
+            call(api, conn, "session.hello", {"client": "t"})
+        listed = call(api, basic, "creation.plans")["result"]
+        assert listed["data"]["plans"][0]["title"] == "Big" and str(tmp_path) not in json.dumps(listed)
+        known = call(api, basic, "creation.ids")["result"]["data"]
+        assert known["effect"] == ["same"]
+        plan_id = listed["data"]["plans"][0]["id"]
+        assert call(api, basic, "mod.creation.check", {"plan_id": plan_id})["result"]["errors"][0]["code"] == "ACCESS_DENIED"
+        checked = call(api, extended, "mod.creation.check", {"plan_id": plan_id, "known": known})["result"]
+        assert checked["status"] == "OK" and "findings" in checked["data"], checked
+        assert call(api, extended, "mod.creation.check", {"plan": saved})["result"]["data"]["ok"] == checked["data"]["ok"]
+        assert call(api, extended, "mod.creation.combine", {"plan_id": plan_id})["result"]["data"]["refused"]
+        for params in ({"plan_id": "../x"}, {"plan_id": str(uuid4())}, {"plan_id": plan_id, "plan": saved}, {}):
+            reply = call(api, extended, "mod.creation.check", params)
+            assert "error" in reply or reply["result"]["status"] == "ERROR", params
+        text = TOOLS["dd1.mod.creation.build"][1]["description"]
+        for recipe in RECIPES:
+            form = recipes.start(recipe.recipe_id)
+            built = call(api, extended, "mod.creation.build", {"recipe": recipe.recipe_id, "mod_id": "my_mod", "title": "T", **form})["result"]
+            assert built["status"] == "OK" and "files" in built["data"] and recipe.recipe_id in text, built
+        for name in ("save_plan", "save_mod", "save_combined"):
+            assert call(api, extended, "mod.creation." + name)["error"]["code"] == -32601
+        assert {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+    finally:
+        session.close()
+        set_app_context(context)

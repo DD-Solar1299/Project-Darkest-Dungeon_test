@@ -234,6 +234,26 @@ def _overwrite():
     return create_service()
 
 
+def _creation():
+    from dd_viewer.backend.services.creation.service import CreationService
+    from dd_viewer.backend.settings.creation_plan_storage import CreationPlanStorage
+    from dd_viewer.modules import app_context
+    context = app_context()
+    return CreationService(CreationPlanStorage(context.app_root), context.workspace_saves())
+
+
+def _saved_plan(service, p):
+    """``plan_id`` (from creation.plans) stands for the whole saved plan."""
+    if "plan_id" not in p:
+        return p
+    if "plan" in p:
+        raise InvalidParams("give plan or plan_id, not both")
+    plan = service.get_plan(str(_uuid(p, "plan_id")))
+    if plan is None:
+        raise InvalidParams("no saved plan with this plan_id")
+    return {**{k: v for k, v in p.items() if k != "plan_id"}, "plan": plan}
+
+
 def _cut(value: Any, rows: int) -> Any:
     """Shorten long lists of a plan; ``cut`` says how many rows each one really has."""
     if not isinstance(value, Mapping):
@@ -248,7 +268,8 @@ def _cut(value: Any, rows: int) -> Any:
     return out
 
 
-def _folder_command(name: str, module: str, factory: Callable[[], Any], allowed: tuple[str, ...]):
+def _folder_command(name: str, module: str, factory: Callable[[], Any], allowed: tuple[str, ...],
+                    prepare: Callable[[Any, dict], dict] = lambda service, p: p):
     """A read command of a folder-based mod tool (its COMMANDS table). Writing stays in the app."""
     def call(p):
         unknown = set(p) - set(allowed) - {"max_rows"}
@@ -258,11 +279,14 @@ def _folder_command(name: str, module: str, factory: Callable[[], Any], allowed:
         if type(rows) is not int or not 1 <= rows <= 5000:
             raise InvalidParams("max_rows must be 1..5000")
         from importlib import import_module
-        spec = import_module("dd_viewer.backend.services.modding." + module).COMMANDS[name]
+        spec = import_module("dd_viewer.backend.services." + module).COMMANDS[name]
         if spec["access"] != "read":
             raise InvalidParams("not a read command")
         try:
-            data = spec["handler"](factory(), **{k: v for k, v in p.items() if k != "max_rows"})
+            service = factory()
+            data = spec["handler"](service, **prepare(service, {k: v for k, v in p.items() if k != "max_rows"}))
+        except InvalidParams:
+            raise
         except ValueError as exc:
             reason = getattr(exc, "reason", None)  # the tool's own refusal, e.g. "empty_mod"
             if not isinstance(reason, str):
@@ -342,16 +366,21 @@ METHODS: dict[str, Method] = {m.name: m for m in (
     Method("mod.hero_template.check", 2, local=_hero_template("check", ("hero_id", "folder", "game")), slow=True),
     *(Method(name, 2, local=_folder_command(name, module, factory, allowed), slow=True)
       for name, module, factory, allowed in (
-        ("mod.builder.saved_copies", "mod_builder", _mod_builder, ()),
-        ("mod.builder.inspect_all", "mod_builder", _mod_builder, ("sources",)),
-        ("mod.builder.plan", "mod_builder", _mod_builder,
+        ("mod.builder.saved_copies", "modding.mod_builder", _mod_builder, ()),
+        ("mod.builder.inspect_all", "modding.mod_builder", _mod_builder, ("sources",)),
+        ("mod.builder.plan", "modding.mod_builder", _mod_builder,
          ("mods", "game", "mode", "title", "keep_base", "numeric", "choices", "excluded")),
-        ("mod.dlc.inspect", "dlc_package", _dlc, ("source",)),
-        ("mod.dlc.plan", "dlc_package", _dlc,
+        ("mod.dlc.inspect", "modding.dlc_package", _dlc, ("source",)),
+        ("mod.dlc.plan", "modding.dlc_package", _dlc,
          ("source", "features", "name", "number", "title", "title_en", "details", "details_en", "game")),
-        ("mod.overwrite.plan", "overwrite_package", _overwrite, ("source", "game", "kind", "title", "mods")),
-        ("mod.overwrite.status", "overwrite_package", _overwrite, ("folder", "game")),
+        ("mod.overwrite.plan", "modding.overwrite_package", _overwrite, ("source", "game", "kind", "title", "mods")),
+        ("mod.overwrite.status", "modding.overwrite_package", _overwrite, ("folder", "game")),
     )),
+    Method("mod.creation.build", 2, local=_folder_command(
+        "mod.creation.build", "creation.service", _creation, ("recipe", "mod_id", "title", "values", "rows", "known")), slow=True),
+    *(Method(name, 2, local=_folder_command(name, "creation.service", _creation, allowed, _saved_plan), slow=True)
+      for name, allowed in (("mod.creation.check", ("plan", "plan_id", "known")),
+                            ("mod.creation.combine", ("plan", "plan_id", "title", "game", "known")))),
 )}
 for _method in module_methods():
     METHODS.setdefault(_method.name, _method)

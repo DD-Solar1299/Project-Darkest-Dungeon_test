@@ -42,6 +42,8 @@ MCP 클라이언트 설정 예(stdio):
 | dd1.mod.builder.saved_copies / inspect_all / plan (2등급) | 모드 합치기 미리보기: 저장본 목록, 모드 내용, 합친 결과 계획과 충돌 |
 | dd1.mod.dlc.inspect / plan (2등급) | DLC 폴더 만들기 미리보기 |
 | dd1.mod.overwrite.plan / status (2등급) | 덮어쓰기 묶음 미리보기, 이미 만든 묶음의 적용 상태 |
+| dd1.creation.ids / plans | 등록된 자료의 ID 목록, 저장한 제작 계획 목록 |
+| dd1.mod.creation.check / build / combine (2등급) | 시스템·오버홀 제작 미리보기: 계획 검사(`plan_id`로 저장한 계획 지정), 시스템 한 개의 파일, 완성한 조각을 합친 모드 |
 | dd1.ui.open (2등급) | ui.open — `dd1://` 주소의 화면을 앱에 띄움 |
 | dd1.file.read (2등급) | file.read — 영웅 관련 파일의 확정된 텍스트 미리보기(128KB까지) |
 | dd1.loc.files / dd1.loc.diagnose (2등급) | loc.files / loc.diagnose — 번역 파일 목록·누락 검사 |
@@ -64,4 +66,4 @@ API는 Workspace 사본의 목록·계획 미리보기·확정을 하지 않는�
 `mod.hero_template.write`(파일 묶음 생성)는 API·MCP에 열지 않는다. 쓰기는 앱 화면 승인 규칙을 따른다. 외부 프로그램은 `ui.open`으로 영웅 제작 화면을 열어 입력 칸을 채우고, 사용자가 앱에서 확인 후 만든다. 화면 주소는 `hero_template.ADDRESS`를 따른다(PR 11 이후 `dd1://hero.settings?new=hero&id=..&base=..`, 그 전에는 `dd1://tools.mod_builder?kind=hero&id=..&base=..`). API 코드는 주소를 직접 쓰지 않으므로 화면 이동만 바뀐다.
 
 ## 모드 도구 쓰기 (가정, 2026-12-23)
-모드 합치기·DLC·덮어쓰기 묶음은 미리보기(plan)까지만 API에 연다. 저장·쓰기(`mod.builder.save`, `mod.dlc.write`, `mod.overwrite.write`)는 앱 화면에서 사용자가 실행한다. 긴 목록은 기본 200줄로 줄이고(`max_rows`로 1~5000), 줄인 목록의 원래 길이는 `cut`에 적는다. 몬스터·던전·골동품·마을·도감의 모드 만들기 계획은 원문 텍스트가 있어야 해서 열지 않으며, `ui.open`으로 해당 설정 화면을 연다.
+모드 합치기·DLC·덮어쓰기 묶음·시스템·오버홀 제작은 미리보기(plan)까지만 API에 연다. 저장·쓰기(`mod.builder.save`, `mod.dlc.write`, `mod.overwrite.write`, `mod.creation.save_*`)는 앱 화면에서 사용자가 실행한다. 긴 목록은 기본 200줄로 줄이고(`max_rows`로 1~5000), 줄인 목록의 원래 길이는 `cut`에 적는다. 몬스터·던전·골동품·마을·도감의 모드 만들기 계획은 원문 텍스트가 있어야 해서 열지 않으며, `ui.open`으로 해당 설정 화면을 연다.

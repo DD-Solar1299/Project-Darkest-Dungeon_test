@@ -18,6 +18,7 @@ from typing import Any, TextIO
 from dd_viewer.api import API_VERSION
 from dd_viewer.api.methods import METHODS
 from dd_viewer.shared.models.catalog import CATEGORY_BY_ID
+from dd_viewer.shared.models.creation import RECIPES
 from dd_viewer.shared.models.mod_builder import MODES, NUMERIC
 from dd_viewer.shared.models.overwrite_package import KINDS
 
@@ -62,6 +63,16 @@ _SOURCE = {"type": "object", "description": "A mod folder {\"kind\": \"folder\",
 _ROWS = {"type": "integer", "minimum": 1, "maximum": 5000,
          "description": "Longest list to return (default 200); \"cut\" gives the real length of shortened lists."}
 _STR = {"type": "string"}
+_PLAN = {"plan": {"type": "object", "description": "A whole creation plan, instead of plan_id."},
+         "plan_id": {"type": "string", "description": "A saved plan's id from dd1.creation.plans."},
+         "known": {"type": "object", "description": "{kind: [ids]} from dd1.creation.ids, to check references."}}
+
+
+def _form(fields) -> str:
+    return ", ".join(f.key + (f" ({'|'.join(map(str, f.choices))})" if f.choices else f" ({f.kind})") for f in fields)
+
+
+_RECIPE_FORMS = "; ".join(f"{r.recipe_id}: values {{{_form(r.fields)}}}, rows [{{{_form(r.columns)}}}]" for r in RECIPES)
 
 
 # MCP tool name -> (API method, definition). Order is deterministic for client caching.
@@ -152,6 +163,15 @@ TOOLS: dict[str, tuple[str, dict]] = {
                                                                               "mods": {"type": "array", "items": _FOLDER}, "max_rows": _ROWS}, ("source", "game"))}),
     "dd1.mod.overwrite.status": ("mod.overwrite.status", {"description": "Whether an earlier overwrite package is applied to the game folder now.",
                                                           "inputSchema": _schema({"folder": _FOLDER, "game": _GAME, "max_rows": _ROWS}, ("folder", "game"))}),
+    "dd1.mod.creation.check": ("mod.creation.check", {"description": "Check a system/overhaul creation plan: missing pieces, broken links, lost outputs. Give plan_id or plan.",
+                                                      "inputSchema": _schema({**_PLAN, "max_rows": _ROWS})}),
+    "dd1.mod.creation.combine": ("mod.creation.combine", {"description": "Preview the one mod made from a creation plan's finished pieces. Nothing is written. Give plan_id or plan.",
+                                                          "inputSchema": _schema({**_PLAN, "title": _STR, "game": _GAME, "max_rows": _ROWS})}),
+    "dd1.mod.creation.build": ("mod.creation.build", {"description": "Preview the mod files of one connected system from a filled-in form. Nothing is written. Forms: " + _RECIPE_FORMS,
+                                                      "inputSchema": _schema({"recipe": {"enum": [r.recipe_id for r in RECIPES]}, "mod_id": _STR, "title": _STR,
+                                                                              "values": {"type": "object"}, "rows": {"type": "array", "items": {"type": "object"}},
+                                                                              "known": _PLAN["known"], "max_rows": _ROWS},
+                                                                             ("recipe", "mod_id", "title", "values", "rows"))}),
 }
 _MODULE_SCHEMA = _schema({"language": _LANG, "text": {"type": "string"},
                           "filters": {"type": "object", "description": "Screen filters, e.g. {\"id\": \"<data id>\"} for one record."},
