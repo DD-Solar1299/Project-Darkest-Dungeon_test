@@ -5,6 +5,7 @@ The app discovers every file in this package at start and merges what each decla
 
 - ``groups``     new sidebar groups (e.g. a new "data analysis" group).
 - ``routes``     new routes (``ModuleRoute``) or existing route ids (``"monster.viewer"``) to enable.
+- ``moved``      ``(old route id, dd1:// address)`` of menus that became a part of this screen.
 - ``panel``      ``"package.module:Class"`` built as ``Class(shell, bridge)``. The panel has
                  ``translate()``, ``show_route(route)`` and, when it accepts address parameters,
                  ``open_params(route, params)``. One panel may serve several routes. A module route
@@ -61,6 +62,7 @@ class ScreenModule:
     module_id: str
     routes: tuple = ()            # ModuleRoute (new) or str (existing route id to enable)
     groups: tuple = ()
+    moved: tuple = ()             # (old route id, address): no menu any more, the address opens instead
     panel: str | None = None
     address_params: frozenset = frozenset()
     read_scope: str | None = None

@@ -64,11 +64,12 @@ def test_resource_panel(tmp_path):
         settle()
         assert not panel.isHidden() and ICON in paths(panel) and panel.page.issues_total==4
         # Leaving and returning keeps the loaded list.
-        sent=len(bridge.commands)
-        w.open_route("tools.translation");settle()
-        middle=len(bridge.commands)
+        lists=lambda:sum(c.operation is R.MODULE_READ for c in bridge.commands)
+        sent=lists()
+        w.open_route("codex.trinket");settle()
+        middle=lists()
         w.go_back();settle()
-        assert not panel.isHidden() and len(bridge.commands)==middle>=sent
+        assert not panel.isHidden() and lists()==middle==sent
         panel.group.setCurrentIndex(panel.group.findData("MEDIA"));settle()
         assert paths(panel)==["audio/general.bank"]
         panel.group.setCurrentIndex(0);settle()
@@ -368,22 +369,18 @@ def test_book_from_browser_to_edit(tmp_path,monkeypatch):
         book.buttons["new"].click();ready()
         assert book.view.title=="내 북" and book.list.count()==0 and "내 북" in owner.copy.currentText()
         book.buttons["from_game"].click();ready()
-        assert owner.isHidden() and panel.group.currentData()=="IMAGE" and not panel.open_book_button.isHidden()
+        assert owner.isHidden() and panel.tabs.currentData()==panel.area=="image" and panel.work.copy_id is not None
         assert not panel.book_button.isEnabled()
         panel.table.selectAll();settle()
         count=len(panel.page.rows)
         assert panel.book_button.isEnabled() and count>1
-        seen=[]
-        def choose(dialog):
-            seen.append((dialog.book.count(),dialog.book.currentText(),dialog.title.isHidden()))
-            return dialog.DialogCode.Accepted
-        monkeypatch.setattr(browser_module.BookChoiceDialog,"exec",choose)
+        assert "내 북" in panel.work.copy.currentText()                              # the open book takes them, no question which
+        monkeypatch.setattr(browser_module.BookChoiceDialog,"exec",lambda *_:pytest.fail("asked for the book again"))
         panel.book_button.click();ready()
-        assert seen[0][0]==2 and "내 북" in seen[0][1] and seen[0][2]              # the open book is offered first
         count-=1                                                                 # the fixture's broken image is left out
         assert "내 북" in panel.status.text() and str(count) in panel.status.text()
         assert "넣지 않습니다" in asked[-1]
-        panel.open_book_button.click();ready()
+        panel.work.buttons["open"].click();ready()
         assert not book.isHidden() and book.list.count()==count
         assert all(not book.list.item(i).icon().isNull() for i in range(count))
         # Filter, choose one, edit it.
@@ -435,6 +432,119 @@ def test_book_from_browser_to_edit(tmp_path,monkeypatch):
         assert "sun_ring" in panel.status.text() and len(owner.saved)==1
         w.lang.setCurrentIndex(w.lang.findData("english"));settle()
         assert panel.book_button.text()=="Put in a book"
+    finally:
+        w.close()
+        session.close()
+        set_app_context(before)
+
+
+def test_text_colours(tmp_path,monkeypatch):
+    import time
+    from PySide6.QtGui import QColor
+    from dd_viewer.frontend.app import text_colours_view as module,text_translation_view as text_module,work_book as book_module
+    from dd_viewer.modules import AppContext,app_context,set_app_context
+    game=tmp_path/"game"
+    base_fixture(game);fill_base(game)
+    base=b'colour: .id "notable" .rgba 200 180 110 255\ncolour: .id "borrow" .shared_id notable\ncolour: .id "panel_only" .rgba #fff\n.\n'
+    put(game,"colours/base.colours.darkest",base)
+    put(game,"localization/zz.string_table.xml",'<?xml version="1.0" encoding="utf-8"?><root><language id="koreana">'
+        '<entry id="t1"><![CDATA[A {colour_start|notable}big{colour_end} day]]></entry><entry id="t2"><![CDATA[plain]]></entry>'
+        '</language></root>'.encode())
+    root=tmp_path/"app";root.mkdir()
+    before=app_context()
+    set_app_context(AppContext(app_root=root))
+    session=create_read_session(app_root=root)
+    register(session,game)
+    bridge=SyncBridge(session)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.translation","tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        panel=w.module_panels["resource"]
+        owner,view=panel.saved_view,panel.text_view.colours
+        def ready():
+            for _ in range(300):
+                settle()
+                if not owner.busy and owner.task_id is None and not owner.list_pending and panel.task_id is None and panel.queued is None \
+                        and panel.text_view.translation.task_id is None and panel.text_view.translation.queued is None:
+                    settle()
+                    if not owner.busy and owner.task_id is None:return
+                time.sleep(.01)
+            raise AssertionError("colour view stayed busy")
+        w.open_address("dd1://tools.resource_manager");ready()
+        # The old menu is gone from the sidebar and its address opens the texts here.
+        assert "tools.translation" not in [r.route_id for g in nav.groups() for r in g.routes] and w.translation_panel is None
+        assert w.open_route("tools.translation").supported;ready()
+        assert w.state.active_route=="tools.resource_manager" and panel.tabs.currentData()=="text"
+        text,work=panel.text_view.translation,panel.work
+        assert not text.isHidden() and text.page.rows
+        panel.text_view.mode.setCurrentIndex(1);ready()
+        assert panel.text_view.translation.isHidden() and view.rows==("notable",)
+        view.used_only.setChecked(False)
+        assert set(view.rows)=={"notable","borrow","panel_only"} and "#C8B46E" in view.table.item(view.rows.index("borrow"),1).text()
+        view.table.setCurrentCell(view.rows.index("notable"),0)
+        view.buttons["uses"].click();ready()
+        assert view.use_table.rowCount()==1 and view.use_table.item(0,0).text()=="t1"
+        # Change it in a new saved copy, then add one more colour.
+        colour=[QColor(1,2,3)]
+        monkeypatch.setattr(module.QColorDialog,"getColor",lambda *a,**k:colour[0])
+        monkeypatch.setattr(book_module.QInputDialog,"getText",lambda *a,**k:("My colours",True))
+        asked,answer=[],[False]
+        monkeypatch.setattr(module,"confirm",lambda _p,_t,text:asked.append(text) or answer[0])
+        view.buttons["change"].click();ready()
+        assert "#010203" in asked[-1] and not app_context().workspace_saves().list()       # said no
+        answer[0]=True
+        view.buttons["change"].click();ready()
+        assert "My colours" in work.copy.currentText() and work.colours["notable"].rgba==(1,2,3,255)
+        assert view.table.item(view.rows.index("notable"),3).text() and "#010203" in view.table.item(view.rows.index("borrow"),1).text()
+        monkeypatch.setattr(module.QInputDialog,"getText",lambda *a,**k:("notable",True))
+        view.buttons["new"].click();ready()
+        assert "notable" in view.status.text() and len(work.colours)==1                        # the name is taken
+        monkeypatch.setattr(module.QInputDialog,"getText",lambda *a,**k:("fresh",True))
+        view.buttons["new"].click();ready()
+        assert set(work.colours)=={"notable","fresh"} and work.buttons["undo"].isEnabled()
+        work.buttons["undo"].click();ready()
+        assert set(work.colours)=={"notable"}
+        view.table.setCurrentCell(view.rows.index("notable"),0)
+        view.buttons["reset"].click();ready()
+        assert not work.colours and "#C8B46E" in view.table.item(view.rows.index("notable"),1).text()
+        # Translate into the same book, with a colour mark; the unsaved text survives another row.
+        colour[0]=QColor(9,8,7)
+        view.buttons["change"].click();ready()
+        view.use_table.cellDoubleClicked.emit(0,0) if view.use_table.rowCount() else view.buttons["uses"].click()
+        ready()
+        if text.isHidden():
+            view.use_table.cellDoubleClicked.emit(0,0);ready()
+        assert not text.isHidden() and [r.key for r in text.page.rows]==["t1"]
+        text.query.clear();text.run_search();ready()
+        find=lambda key:next(i for i,r in enumerate(text.page.rows) if r.key==key)
+        text.table.setCurrentCell(find("t2"),0)
+        text.detail_target.setPlainText("새 글 ")
+        text.detail_target.moveCursor(text.detail_target.textCursor().MoveOperation.End)
+        text.put_colour("notable")
+        assert text.save_button.isEnabled() and "rgb(9,8,7)" in text.preview.text()
+        text.table.setCurrentCell(find("t1"),0);text.table.setCurrentCell(find("t2"),0)
+        written="새 글 {colour_start|notable}{colour_end}"
+        assert text.detail_target.toPlainText()==written and text.table.item(find("t2"),3).text()=="저장 안 함"
+        text.save_button.click();ready()
+        assert work.texts=={("koreana","t2"):(written,)} and set(work.colours)=={"notable"}
+        assert text.table.item(find("t2"),3).text()=="북에 있음" and text.detail_target.toPlainText()==written
+        monkeypatch.setattr(text_module,"confirm",lambda *a:True)
+        text.reset_button.click();ready()
+        assert not work.texts and text.detail_target.toPlainText()=="plain" and set(work.colours)=={"notable"}
+        work.buttons["undo"].click();ready()
+        assert work.texts
+        panel.text_view.mode.setCurrentIndex(1);ready()
+        view.table.setCurrentCell(view.rows.index("notable"),0)
+        view.buttons["reset"].click();ready()
+        colour[0]=QColor()                                                                  # picker closed
+        view.buttons["change"].click();ready()
+        assert not work.colours
+        work.buttons["open"].click();ready()
+        assert panel.text_view.isHidden() and owner.view.title=="My colours"
+        assert (game/"colours/base.colours.darkest").read_bytes()==base
+        w.lang.setCurrentIndex(w.lang.findData("english"));settle()
+        assert view.buttons["change"].text()=="Change colour"
     finally:
         w.close()
         session.close()

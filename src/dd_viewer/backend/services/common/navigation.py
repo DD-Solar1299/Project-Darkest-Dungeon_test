@@ -97,10 +97,18 @@ class RouteRegistry:
             if route is None or route.support is RouteSupport.DEFERRED:
                 raise ValueError("unsupported enabled route")
             self._routes[key]=replace(route,support=RouteSupport.READY)
-        self._groups=tuple(replace(g,routes=tuple(self._routes[r.route_id] for r in g.routes)) for g in self._groups)
+        # A menu that moved into another screen leaves the sidebar; its id still opens the new place.
+        self._moved={old:address for m in extensions for old,address in m.moved
+            if any(self._routes[key].support is RouteSupport.READY for key in m.route_ids)}
+        self._groups=tuple(replace(g,routes=tuple(self._routes[r.route_id] for r in g.routes if r.route_id not in self._moved))
+            for g in self._groups)
 
     def groups(self):
         return self._groups
+
+    def moved(self,route_id):
+        """Address that replaced this menu, or None."""
+        return self._moved.get(route_id)
 
     def route(self,route_id):
         return self._routes.get(route_id)
