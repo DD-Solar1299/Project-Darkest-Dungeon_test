@@ -10,6 +10,7 @@ import re
 from urllib.parse import urlsplit
 
 from dd_viewer.shared.models.address import AddressError, parse_address
+from dd_viewer.shared.models.home_purpose import PURPOSE_KEYS
 
 LINK, GUIDE, EXTERNAL, INTERNAL = "link", "guide", "external", "internal"
 KINDS = (LINK, GUIDE, EXTERNAL, INTERNAL)
@@ -27,9 +28,18 @@ _ID = re.compile(r"[a-z0-9_]{1,40}")
 
 ADDON_FORMAT = "dd1-addon"
 ADDON_VERSION = 1
-ADDON_PERMISSIONS = frozenset({"navigate"})
+ADDON_PERMISSIONS = frozenset({"navigate", "look"})
 MAX_ADDON_BUTTONS = 12
-_ADDON_KEYS = {"format", "format_version", "id", "name", "version", "author", "description", "permissions", "buttons"}
+_ADDON_KEYS = {"format", "format_version", "id", "name", "version", "author", "description", "permissions", "buttons", "look"}
+# Colors a look may change: the names in frontend/components/theme.py.
+LOOK_COLORS = frozenset({
+    "bg_app", "surface_panel", "surface_sidebar", "surface_raised", "surface_hover", "surface_input", "text_primary",
+    "text_muted", "text_disabled", "border_default", "border_divider", "border_focus", "brand", "brand_deep", "on_brand",
+    "on_brand_muted", "flame", "brand_soft", "brand_text", "accent", "accent_hover", "accent_soft", "on_accent",
+    "scroll_handle", "warning", "success", "error", "info", "selection_text"})
+LOOK_TEXT_SIZE = (11, 18)
+LOOK_CORNER = (0, 16)
+_COLOR = re.compile(r"#[0-9a-f]{6}")
 
 
 def _plain(value, limit, *, empty=False):
@@ -117,20 +127,70 @@ class ExtensionSet:
 
 
 @dataclass(frozen=True, slots=True)
+class AddonLook:
+    """How the program looks: colors, text size, corners and the Home cards. None/empty = the program's own."""
+    dark: tuple[tuple[str, str], ...] = ()        # (color name, "#rrggbb")
+    light: tuple[tuple[str, str], ...] = ()
+    text_size: int | None = None
+    corner: int | None = None
+    home_order: tuple[str, ...] = ()
+    home_hidden: frozenset[str] = frozenset()
+
+    def to_json(self):
+        out = {"dark": dict(self.dark), "light": dict(self.light), "text_size": self.text_size, "corner": self.corner,
+               "home_order": list(self.home_order), "home_hidden": sorted(self.home_hidden)}
+        return {key: value for key, value in out.items() if value not in (None, {}, [])}
+
+
+@dataclass(frozen=True, slots=True)
 class AddonManifest:
-    """An internal add-on is data only: text and buttons that open internal addresses. No code."""
+    """An internal add-on is data only: text, buttons that open internal addresses and a look. No code."""
     addon_id: str
     name: str
     version: str
     author: str
     description: str
     buttons: tuple[tuple[str, str], ...]
+    look: AddonLook | None = None
 
 
 class AddonError(ValueError):
     def __init__(self, reason):
         super().__init__(reason)
         self.reason = reason
+
+
+def _parse_look(data):
+    if not isinstance(data, dict) or set(data) - {"dark", "light", "text_size", "corner", "home_order", "home_hidden"}:
+        raise AddonError("addon_look")
+    colors = []
+    for name in ("dark", "light"):
+        table = data.get(name, {})
+        if not isinstance(table, dict) or not set(table) <= LOOK_COLORS:
+            raise AddonError("addon_look")
+        rows = tuple((key, value.lower() if isinstance(value, str) else "") for key, value in table.items())
+        if not all(_COLOR.fullmatch(value) for _, value in rows):
+            raise AddonError("addon_look")
+        colors.append(rows)
+    numbers = []
+    for name, (low, high) in (("text_size", LOOK_TEXT_SIZE), ("corner", LOOK_CORNER)):
+        value = data.get(name)
+        if value is not None and (type(value) is not int or not low <= value <= high):
+            raise AddonError("addon_look")
+        numbers.append(value)
+    homes = []
+    for name in ("home_order", "home_hidden"):
+        keys = data.get(name, [])
+        if not isinstance(keys, list) or not all(k in PURPOSE_KEYS for k in keys) or len(set(keys)) != len(keys):
+            raise AddonError("addon_look")
+        homes.append(tuple(keys))
+    return AddonLook(*colors, *numbers, homes[0], frozenset(homes[1]))
+
+
+def look_addon(addon_id, name, look):
+    """The add-on file for a look made inside the program."""
+    return {"format": ADDON_FORMAT, "format_version": ADDON_VERSION, "id": addon_id, "name": name, "version": "1.0",
+            "permissions": ["look"], "look": look.to_json()}
 
 
 def parse_addon(data):
@@ -163,4 +223,7 @@ def parse_addon(data):
             raise AddonError("addon_address") from None
     if buttons and "navigate" not in wanted:
         raise AddonError("addon_permission")
-    return AddonManifest(data["id"], *texts, tuple(buttons))
+    look = _parse_look(data["look"]) if "look" in data else None
+    if look is not None and "look" not in wanted:
+        raise AddonError("addon_permission")
+    return AddonManifest(data["id"], *texts, tuple(buttons), look)
