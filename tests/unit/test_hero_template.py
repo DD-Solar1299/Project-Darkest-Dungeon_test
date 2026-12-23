@@ -99,6 +99,13 @@ def test_plan_from_base_hero_renames_ids_only():
     assert "foreign_tree_id" not in _codes(report["findings"])
 
 
+def test_derived_hero_gets_its_own_index():
+    texts = {"heroes/crusader/crusader.info.darkest": BASE_INFO + "id_index: .index 0\n",
+             "heroes/crusader/crusader.art.darkest": BASE_ART, "upgrades/heroes/crusader.upgrades.json": BASE_UP}
+    info = next(f for f in ht.plan("tinker", base_id="crusader", base_texts=texts).files if f.path.endswith("info.darkest"))
+    assert f"id_index: .index {ht.id_index('tinker')}\n" in info.content and ht.id_index("tinker") >= 4000
+
+
 def test_rename_respects_identifier_boundaries():
     assert ht._rename("fcrusader crusader_a crusader.x crusaders", "crusader", "zz") == "fcrusader zz_a zz.x crusaders"
 
