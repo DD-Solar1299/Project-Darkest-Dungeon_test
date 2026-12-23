@@ -9,13 +9,13 @@ from dataclasses import replace
 
 from PySide6.QtCore import QProcess, Qt, QUrl
 from PySide6.QtGui import QDesktopServices, QGuiApplication
-from PySide6.QtWidgets import (QComboBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QListWidgetItem,
+from PySide6.QtWidgets import (QComboBox, QFileDialog, QGridLayout, QGroupBox, QHBoxLayout, QListWidgetItem,
                                QSizePolicy, QVBoxLayout, QWidget)
 
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.app.look_maker import LookMaker
-from dd_viewer.frontend.components.primitives import (ActionButton, ChoiceField, IntentToolButton, SelectField, titled_card,
+from dd_viewer.frontend.components.primitives import (ActionButton, ChoiceField, IntentToolButton, SegmentChoice, titled_card,
                                                       TextField, label as plain_label)
 from dd_viewer.frontend.components.theme import look_problem
 from dd_viewer.modules import load
@@ -52,6 +52,13 @@ def open_target(shell, kind, target):
     return None if url.isValid() and QDesktopServices.openUrl(url) else "failed"
 
 
+def short_target(target):
+    """The site or file name; the full address is in the tooltip and the form."""
+    if "://" in target:
+        return QUrl(target).host().removeprefix("www.") or target
+    return Path(target).name or target
+
+
 def reason_text(shell, reason):
     return "" if reason == "failed" else shell.ui(P + "reason." + reason)
 
@@ -66,17 +73,7 @@ class ExtensionHomeSection(QWidget):
         self.buttons = {}        # item_id -> button (internal add-ons: (item_id, index))
         self.failed_target = None
         root = QVBoxLayout(self)
-        root.setContentsMargins(0, 8, 0, 0)
-        head = QHBoxLayout()
-        self.heading = plain_label()
-        self.heading.setObjectName("homePurposeHeading")
-        head.addWidget(self.heading, 1)
-        self.manage = ActionButton()
-        self.manage.setObjectName("homeExtensionsManage")
-        self.manage.clicked.connect(self.open_settings)
-        self.manage.setVisible(shell.settings_service is not None)
-        head.addWidget(self.manage)
-        root.addLayout(head)
+        root.setContentsMargins(0, 0, 0, 0)
         fail = QHBoxLayout()
         self.status = plain_label()
         self.copy = ActionButton()
@@ -98,10 +95,8 @@ class ExtensionHomeSection(QWidget):
         self.buttons = {}
         self.status.hide()
         self.copy.hide()
-        self.heading.setText(ui(P + "heading"))
-        for button, key in ((self.manage, "manage"), (self.copy, "copy")):
-            button.setText(ui(P + key))
-            button.setAccessibleName(ui(P + key))
+        self.copy.setText(ui(P + "copy"))
+        self.copy.setAccessibleName(ui(P + "copy"))
         shown = extension_service(self.shell).visible(ui)
         for kind, rows in shown.items():
             self.body.addWidget(self._card(kind, rows))
@@ -178,11 +173,6 @@ class ExtensionHomeSection(QWidget):
             QGuiApplication.clipboard().setText(self.failed_target)
             self.status.setText(self.shell.ui(P + "copied"))
 
-    def open_settings(self):
-        panel = self.shell.preference_panel
-        if panel is not None and self.shell.open_route("settings").supported:
-            panel.sections.setCurrentIndex(panel.sections.findData("CFG-08"))
-
 
 class ExtensionSettings(QWidget):
     """Edits a draft; PreferencesPanel's Apply/Cancel saves or discards it (EL-15)."""
@@ -194,7 +184,7 @@ class ExtensionSettings(QWidget):
         self.draft = self.service.get()
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
-        self.kind = SelectField()
+        self.kind = SegmentChoice()
         for kind in KINDS:
             self.kind.addItem(kind, kind)
         self.kind.currentIndexChanged.connect(self.kind_changed)
@@ -203,7 +193,8 @@ class ExtensionSettings(QWidget):
         self.enable.toggled.connect(self.enable_changed)
         self.list = ProjectionList()
         self.list.setMinimumHeight(170)
-        self.list.currentItemChanged.connect(lambda *_: self.load_fields())
+        self.list.currentItemChanged.connect(self.selection_changed)
+        self.adding = False
         for widget in (self.kind, self.about, self.enable, self.list):
             root.addWidget(widget)
         order = QHBoxLayout()
@@ -220,9 +211,14 @@ class ExtensionSettings(QWidget):
         self.make_look = ActionButton()
         self.make_look.setObjectName("makeLook")
         self.make_look.clicked.connect(self.open_look_maker)
-        for widget in (self.up, self.down, self.remove_button, self.test, self.restore_button, self.make_look):
+        self.new_button = ActionButton()
+        self.new_button.clicked.connect(self.start_new)
+        for widget in (self.new_button, self.up, self.down, self.remove_button, self.test, self.restore_button, self.make_look):
             order.addWidget(widget)
+        order.addStretch(1)
         root.addLayout(order)
+        self.form = QGroupBox()      # shown for the selected item or a new one only
+        inside = QVBoxLayout(self.form)
         form = QGridLayout()
         self.name_label, self.target_label, self.note_label, self.group_label = (plain_label() for _ in range(4))
         self.name, self.target, self.note = TextField(), TextField(), TextField()
@@ -242,7 +238,7 @@ class ExtensionSettings(QWidget):
         form.addWidget(self.browse, 1, 2)
         form.addWidget(self.shown, 4, 1)
         form.setColumnStretch(1, 1)
-        root.addLayout(form)
+        inside.addLayout(form)
         actions = QHBoxLayout()
         self.add_button = ActionButton()
         self.add_button.clicked.connect(self.add)
@@ -250,7 +246,9 @@ class ExtensionSettings(QWidget):
         self.update_button.clicked.connect(self.update_item)
         actions.addWidget(self.add_button)
         actions.addWidget(self.update_button)
-        root.addLayout(actions)
+        actions.addStretch(1)
+        inside.addLayout(actions)
+        root.addWidget(self.form)
         self.status = plain_label()
         root.addWidget(self.status)
         self.translate()
@@ -291,6 +289,8 @@ class ExtensionSettings(QWidget):
                             (self.restore_button, "restore"), (self.make_look, "make_look"), (self.add_button, "add"), (self.update_button, "update")):
             widget.setText(ui(P + key))
             widget.setAccessibleName(ui(P + key))
+        self.new_button.setText(ui("alpha.homepage.set.new"))
+        self.new_button.setAccessibleName(self.new_button.text())
         self.name_label.setText(ui(P + "name"))
         self.group_label.setText(ui(P + "group"))
         self.note_label.setText(ui(P + "note"))
@@ -307,7 +307,23 @@ class ExtensionSettings(QWidget):
         key = self.selected_id()
         return next((i for i in self.draft.items if i.item_id == key), None)
 
+    def selection_changed(self, *_):
+        self.adding = False
+        self.load_fields()
+
+    def start_new(self):
+        """An empty form for a new item of this kind."""
+        self.adding = True
+        self.list.blockSignals(True)
+        self.list.setCurrentRow(-1)
+        self.list.clearSelection()
+        self.list.blockSignals(False)
+        self.status.clear()
+        self.load_fields()
+        self.name.setFocus()
+
     def kind_changed(self, *_):
+        self.adding = False
         self.status.clear()
         self.render()
 
@@ -329,7 +345,9 @@ class ExtensionSettings(QWidget):
         self.list.clear()
         for item in self.draft.of(kind):
             name, target, _note = self.service.resolve(item, ui)
-            text = name + "  [" + group_label(self.shell, item.group) + "]  " + target
+            text = name + "   ·   " + short_target(target)
+            if item.group:
+                text += "   ·   " + group_label(self.shell, item.group)
             if not item.shown:
                 text += "  (" + ui(P + "hidden") + ")"
             reason = self.service.check(kind, target)
@@ -359,6 +377,10 @@ class ExtensionSettings(QWidget):
         for group in ("", *KNOWN_GROUPS, *sorted(extra)):
             self.group.addItem(group_label(self.shell, group), group)
         self.group.setCurrentIndex(self.group.findData(item.group if item is not None else ""))
+        self.form.setVisible(item is not None or self.adding)
+        self.form.setTitle(ui("alpha.homepage.set." + ("edit_title" if item is not None else "new_title")))
+        self.add_button.setVisible(item is None)
+        self.update_button.setVisible(item is not None)
         rows, row = self.list.count(), self.list.currentRow()
         self.up.setEnabled(item is not None and row > 0)
         self.down.setEnabled(item is not None and row < rows - 1)
@@ -407,6 +429,7 @@ class ExtensionSettings(QWidget):
         except ValueError:
             return self._fail("bad_text")
         items = [item if i.item_id == item_id else i for i in self.draft.items] if old else [*self.draft.items, item]
+        self.adding = False
         self._set(items, select=item_id)
         self.status.setText(self.shell.ui(P + "listed"))
         return True

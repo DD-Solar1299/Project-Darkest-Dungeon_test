@@ -96,6 +96,16 @@ class ShortcutBoard:
             return self._refuse()
         return self._set(items=tuple(a for a in self.items if a!=address),pinned=tuple(a for a in self.pinned if a!=address))
 
+    def move(self,address,target):
+        """Put a shortcut where another one stands; the ones between shift by one."""
+        if address==target or address not in self.items or target not in self.items:
+            return self._refuse()
+        items=list(self.items)
+        index=items.index(target)
+        items.remove(address)
+        items.insert(index,address)
+        return self._set(items=tuple(items))
+
     def pin(self,address):
         """Pin a shortcut; an address that is not in the list yet is added too."""
         if not isinstance(address,Address):

@@ -40,18 +40,13 @@ def test_door_hide_reorder_reset_persist(tmp_path):
     layout=UiLayoutService(FileUiLayoutStorage(tmp_path))
     w=make_window(layout)
     panel=w.home_purpose
-    panel.toggle_edit()
-    assert set(panel.visibility)==set("abcdefgh")
-    panel.visibility["b"].setChecked(False)
+    panel.set_hidden("b",True)
     panel.move("h",-1)
-    panel.toggle_edit()
     assert "b" not in panel.cards and list(panel.cards)[-2:]==["h","g"]
     w.close()
     again=make_window(UiLayoutService(FileUiLayoutStorage(tmp_path)))
     assert "b" not in again.home_purpose.cards and list(again.home_purpose.cards)[-1]=="g"
-    again.home_purpose.toggle_edit()
     again.home_purpose.reset()
-    again.home_purpose.toggle_edit()
     assert list(again.home_purpose.cards)==list("abcdefgh")
     again.close()
 
