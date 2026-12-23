@@ -1,0 +1,35 @@
+name: 오류 신고 / Report a problem
+description: 프로그램이 멈추거나 잘못된 결과를 보일 때
+body:
+  - type: markdown
+    attributes:
+      value: 이 글은 누구나 볼 수 있습니다. 오류 기록에 PC 사용자 이름이나 폴더 이름이 있으면 지우고 올려 주세요. 게임 파일이나 다른 사람의 모드는 올리지 마세요.
+  - type: input
+    id: version
+    attributes:
+      label: 프로그램 버전 / Version
+      description: 도움말 > 버전과 업데이트에 나옵니다. 받은 ZIP의 실행방법.txt 맨 아래에 있는 코드 번호도 적어 주시면 좋습니다.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 어느 화면에서 무엇을 눌렀나요? / Steps
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 무엇이 나왔고, 무엇을 기대했나요? / Result and expectation
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows 버전, 게임 버전, 관련 모드 / Environment
+  - type: textarea
+    id: log
+    attributes:
+      label: 오류 기록의 마지막 부분 / Log
+      description: "%LOCALAPPDATA%\\DDViewer\\logs\\dd-viewer.log"
+      render: text
