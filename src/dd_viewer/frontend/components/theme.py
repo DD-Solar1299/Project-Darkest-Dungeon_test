@@ -192,6 +192,7 @@ def stylesheet(theme,*,system_dark=True):
         QFrame#toolbar QFrame[component="separator"] {{ background:{c['on_brand_muted']}; border:0; }}
         QFrame#toolbar QLineEdit {{ background:{c['brand_deep']}; color:{c['on_brand']}; border:1px solid {c['on_brand_muted']}; padding:6px 12px; }}
         QFrame#toolbar QLineEdit:focus {{ border-color:{c['on_brand']}; }}
+        QFrame#toolbar QLineEdit[joined="true"] {{ background:{c['surface_panel']}; color:{c['text_primary']}; border:1px solid {c['border_default']}; border-bottom-left-radius:0; border-bottom-right-radius:0; }}
         QFrame#toolbar QComboBox {{ background:transparent; color:{c['on_brand']}; border:1px solid {c['on_brand_muted']}; }}
         QFrame#toolbar QComboBox::down-arrow {{ image:url(:/dd_viewer/theme/brand_down.png); }}
         QFrame#toolbar QComboBox QAbstractItemView {{ color:{c['text_primary']}; }}
@@ -257,7 +258,8 @@ def stylesheet(theme,*,system_dark=True):
         QComboBox QAbstractItemView {{ background:{c['surface_panel']}; border:1px solid {c['border_default']}; border-radius:0; padding:4px; outline:0;
             selection-background-color:{c['accent_soft']}; selection-color:{c['selection_text']}; }}
         QComboBox QFrame {{ background:{c['surface_panel']}; border:0; border-radius:0; }}
-        QListWidget#recentSearches,QFrame#searchOptions {{ background:{c['surface_panel']}; border:1px solid {c['border_default']}; border-radius:0; }}
+        QFrame#searchOptions {{ background:{c['surface_panel']}; border:1px solid {c['border_default']}; border-radius:0; }}
+        QListWidget#searchSuggestions {{ background:{c['surface_panel']}; border:1px solid {c['border_default']}; border-radius:0; border-bottom-left-radius:{r}px; border-bottom-right-radius:{r}px; padding:0; }}
         QComboBox QAbstractItemView::item {{ min-height:22px; padding:2px 8px; border:0; }}
         QSpinBox::up-button,QSpinBox::down-button,QDoubleSpinBox::up-button,QDoubleSpinBox::down-button {{ border:0; width:20px; background:transparent; }}
         QSpinBox::up-arrow,QDoubleSpinBox::up-arrow {{ image:url({image}up.png); width:10px; height:10px; }}

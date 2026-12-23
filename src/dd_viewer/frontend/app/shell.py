@@ -26,7 +26,7 @@ from dd_viewer.shared.models.catalog import CATEGORY_BY_ENTITY,record_address
 from dd_viewer.shared.models.address import Address,AddressError,parse_address
 from dd_viewer.frontend.app.shortcut_panel import ShortcutBoard,ShortcutDialog
 from dd_viewer.frontend.app.pinned_bar import PinnedBar
-from dd_viewer.frontend.app.top_search import OptionsPopup,RecentSearches
+from dd_viewer.frontend.app.top_search import OptionsPopup,SearchDropdown
 from dd_viewer.frontend.app.home_purpose_panel import HomePurposePanel
 from dd_viewer.frontend.app.quick_lookup import QuickLookupWindow
 from dd_viewer.shared.models.home_purpose import QUICK_ROUTE
@@ -413,7 +413,7 @@ class AppShell(QMainWindow):
         self.version_label=plain_label(wrap=False)
         self.issues_label=plain_label(wrap=False)
         if self.diagnostic_panel is not None:
-            self.version_label=self._button(self.version,lambda:self.open_diagnostics(0))
+            self.version_label=self._button('',lambda:self.open_diagnostics(0))
             self.issues_label=self._button('',lambda:self.open_diagnostics(1))
         status.addWidget(self.version_label)
         if self.read_panel is not None:
@@ -443,7 +443,7 @@ class AppShell(QMainWindow):
         self._theme=self.applied_settings.theme if self.applied_settings else "dark"
         self.refresh_look()
         self.resize(1280,800)
-        self.recent_searches=RecentSearches(self)
+        self.search_dropdown=SearchDropdown(self)
         # Start with no control highlighted; the first Tab goes to the toolbar.
         central.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         central.setFocus()
@@ -546,7 +546,8 @@ class AppShell(QMainWindow):
             self.setStyleSheet(stylesheet(theme,system_dark=self._system_dark))
             for button in self.findChildren(QToolButton):
                 tint(button,self.colors)
-            self.search_icon.setIcon(icon("search",self.colors["on_brand"],self.colors["on_brand_muted"]))
+            if hasattr(self,"search_dropdown"):
+                self.search_dropdown.paint_icon()
             if getattr(self,"quick_window",None) is not None:
                 # The quick window is a separate top-level window (stays visible while the main
                 # window is minimized), so it does not inherit the stylesheet by parenting.
@@ -644,7 +645,7 @@ class AppShell(QMainWindow):
             self.quick_window.translate()
         self.update_home_sources()
         self.notice.clear()
-        self.version_label.setText(self.version)
+        self.version_label.setText(self.ui("alpha.topbar.stage"))   # the number: tooltip and program information
         self.issues_label.setText(self.ui("label.diagnostics"))
         self.update_history_buttons()
         self.pinned_bar.render()
@@ -739,7 +740,7 @@ class AppShell(QMainWindow):
         self.issues_label.setText(label)
         self.issues_label.setAccessibleName(label)
         self.issues_label.setToolTip(self.ui("hint.unresolved_issues"))
-        self.version_label.setToolTip(self.ui("hint.program_information"))
+        self.version_label.setToolTip(self.ui("hint.program_information")+f" · {self.version}")
         self.version_label.setAccessibleName(self.ui("hint.program_information"))
         self.task_button.setText(self.ui("label.task")+self.ui("alpha.topbar."+self.activity()))
         self.task_button.setAccessibleName(self.task_button.text())

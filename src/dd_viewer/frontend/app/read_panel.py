@@ -39,6 +39,9 @@ class SearchReturnContext:
 
 
 class ReadPanel(QWidget):
+    suggestionsChanged=Signal()   # what the list under the search box shows may be different now
+    searchEntered=Signal()        # the user asked for the full results on the page
+
     def __init__(self,shell,bridge):
         super().__init__()
         self.shell,self.bridge=shell,bridge
@@ -51,6 +54,7 @@ class ReadPanel(QWidget):
         self.query_epoch=0
         self.submitted_epoch=-1
         self.pending_search=False
+        self.entered=""              # the text whose full results are on the page
         self.cursor=None
         self.current_page=None
         self.hit_items=[]
@@ -634,28 +638,47 @@ class ReadPanel(QWidget):
         self.hit_buttons.hide()
         self.hit_items=[]
         self.detail.clear()
-        text=self.shell.search.text().strip()
-        self.search_box.setVisible(bool(text))
-        if text and hasattr(self.shell,"main_scroll"):
-            self.shell.main_scroll.verticalScrollBar().setValue(0)   # results are at the top
+        text=self.shell.search.typed_text().strip()
+        if text!=self.entered:
+            self.entered=""
+        self.search_box.setVisible(bool(self.entered))
         if self.bridge.busy and self.command and self.command.operation in (ReadOperation.SEARCH,ReadOperation.DETAIL):
             self.bridge.cancel()
-        if text and not self.shell.search.composing:
+        if text:
             auto=self.shell.applied_settings is None or self.shell.applied_settings.search_mode=="auto"
             self.search_status.present(Presentation(DataState.INITIAL,permission=PermissionDisplay.READ_ONLY),self.t,
                 detail=self.shell.ui("label.search_pending") if auto else self.shell.ui("label.press_enter_to_search"),brief=True)
             if auto:
                 self.timer.start()
         self.update_buttons()
+        self.suggestionsChanged.emit()
 
     def enter_search(self):
-        if not self.shell.search.composing:
+        """Full results on the page. Typing alone only fills the list under the search box."""
+        text=self.shell.search.text().strip()
+        if text and not self.shell.search.composing:
             self.timer.stop()
+            self.entered=text
+            self.search_box.show()
+            if hasattr(self.shell,"main_scroll"):
+                self.shell.main_scroll.verticalScrollBar().setValue(0)   # results are at the top
+            self.searchEntered.emit()
             self.run_search()
 
+    def searching(self):
+        """True until the current text has its answer."""
+        return self.timer.isActive() or self.pending_search or (self.command is not None
+            and self.command.operation is ReadOperation.SEARCH and self.submitted_epoch==self.query_epoch)
+
+    def remember(self,text):
+        if self.shell.settings_service is not None and text:
+            result=self.shell.settings_service.remember_search(text)
+            if result.status is not ResultStatus.OK:
+                self.task_status.setText(self.shell.ui(result.errors[0].message_key))
+
     def run_search(self,cursor=None):
-        text=self.shell.search.text().strip()
-        if not text or self.shell.search.composing:
+        text=self.shell.search.typed_text().strip()
+        if not text:
             return
         if self.bridge.busy:
             if self.command is None or self.command.operation is not ReadOperation.SEARCH or self.submitted_epoch!=self.query_epoch:
@@ -676,12 +699,11 @@ class ReadPanel(QWidget):
         if self.cursor is not None and not self.bridge.busy:
             self.run_search(self.cursor)
 
-    def menu_matches(self):
-        self.menu_results.clear()
-        needle=self.shell.search.text().strip().casefold()
+    def menu_hits(self,text):
+        """(route, label) of the menus whose name contains the text; not a second record search engine."""
+        needle,found=text.strip().casefold(),[]
         if not needle:
-            return
-        # Separate route metadata matches; not a second record search engine.
+            return found
         keys=["home","settings"]
         for group in self.shell.state.service.groups():
             keys.append(group.group_id)
@@ -693,9 +715,15 @@ class ReadPanel(QWidget):
             if route and (needle in label.casefold() or needle in route.label(self.shell.language).casefold()):
                 if route.support is not RouteSupport.READY:
                     label+=" — "+self.shell.reason(route.support)
-                item=QListWidgetItem(self.shell.ui("label.menu")+label)
-                item.setData(Qt.ItemDataRole.UserRole,key)
-                self.menu_results.addItem(item)
+                found.append((key,label))
+        return found
+
+    def menu_matches(self):
+        self.menu_results.clear()
+        for key,label in self.menu_hits(self.shell.search.text()):
+            item=QListWidgetItem(self.shell.ui("label.menu")+label)
+            item.setData(Qt.ItemDataRole.UserRole,key)
+            self.menu_results.addItem(item)
         self.menu_results.setVisible(self.menu_results.count()>0)
 
     def completed(self,event,result):
@@ -768,10 +796,8 @@ class ReadPanel(QWidget):
                     detail=self.shell.ui("alpha.topbar."+key).format(count=count)
                     + (" · "+self.shell.ui("label.previous_exact_reference_not_found_on_first_page") if restore_missing else ""),brief=True)
                 self.update_source_note()
-                if self.shell.settings_service is not None and command.query.page_request.cursor is None:
-                    history_result=self.shell.settings_service.remember_search(command.query.text)
-                    if history_result.status is not ResultStatus.OK:
-                        self.task_status.setText(self.shell.ui(history_result.errors[0].message_key))
+                if self.entered and command.query.page_request.cursor is None:
+                    self.remember(command.query.text)     # not every half-typed word
             elif result.status is ResultStatus.ERROR:
                 self._restore=None
                 self.cursor=None
@@ -800,6 +826,7 @@ class ReadPanel(QWidget):
         if self.pending_search:
             self.pending_search=False
             self.run_search()
+        self.suggestionsChanged.emit()
 
     # -- search results ------------------------------------------------
     @staticmethod
@@ -816,13 +843,17 @@ class ReadPanel(QWidget):
         return [h for h in found.values() if not h.record_ref.entity_type.endswith("_art")
             or (h.record_ref.source_id,h.record_ref.data_id) not in things]
 
-    def hit_label(self,hit):
+    def hit_parts(self,hit):
+        """(name, where it comes from)"""
         ref=hit.record_ref
         category=CATEGORY_BY_ENTITY.get(ref.entity_type)
         kind=(category.label(self.shell.language) if category else self.shell.ui("alpha.topbar.hero") if ref.entity_type=="hero_class"
             else self.shell.ui("alpha.topbar.hero_skill") if ref.entity_type=="combat_skill" else ref.entity_type)
         name=hit.display_name if hit.display_name==ref.data_id else f"{hit.display_name} ({ref.data_id})"
-        return f"{name} · {kind} · {self.label_type(ref.source)}"+(" · STALE" if hit.stale else "")
+        return name,f"{kind} · {self.label_type(ref.source)}"+(" · STALE" if hit.stale else "")
+
+    def hit_label(self,hit):
+        return " · ".join(self.hit_parts(hit))
 
     def has_screen(self):
         row=self.results.currentRow()
@@ -837,13 +868,18 @@ class ReadPanel(QWidget):
             if opened is None or not opened.supported:
                 self.open_selected_record()
 
+    def open_hit_now(self,hit,index_revision):
+        """The same for a result picked in the list under the search box."""
+        opened=self.shell.open_search_hit(hit,index_revision)
+        if opened is None or not opened.supported:
+            self.request_detail(hit.record_ref,index_revision)
+
     # -- sources the search cannot see yet ----------------------------
     def unread_rows(self):
         return [row for row in self.rows if row.ref.source_type in self.selected_types and row.scan_state=="NOT_SCANNED"]
 
-    def update_source_note(self):
-        if not hasattr(self,"source_note"):
-            return
+    def source_message(self):
+        """(what the search cannot see, name of the button that helps)"""
         ui,unread=self.shell.ui,self.unread_rows()
         text=action=""
         if self.read_queue:
@@ -854,11 +890,18 @@ class ReadPanel(QWidget):
             text=ui("alpha.topbar.none_selected")
         elif unread:
             text,action=ui("alpha.topbar.not_read").format(count=len(unread)),ui("alpha.topbar.read_now")
+        return text,action
+
+    def update_source_note(self):
+        if not hasattr(self,"source_note"):
+            return
+        text,action=self.source_message()
         self.source_note.setText(text)
         self.source_note.setVisible(bool(text))
         self.source_action.setText(action)
         self.source_action.setAccessibleName(action)
         self.source_action.setVisible(bool(action))
+        self.suggestionsChanged.emit()
 
     def run_source_action(self):
         if not self.rows:
