@@ -13,6 +13,7 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 from dd_viewer.backend.resources.media import MediaChanged, read_media
 from dd_viewer.backend.services.common.resources import ResourceService
+from dd_viewer.backend.services.common.text_colours import TextColourService
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode, ErrorCategory, Severity, ErrorInfo
 from dd_viewer.shared.models.address import Address
@@ -24,6 +25,7 @@ from dd_viewer.shared.models.resource_browser import (DETAIL_SCOPE, FILES_SCOPE,
     ResourceMedia, ResourcePage, ResourceRow, group_of, resource_address, support_of, top_folder)
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.shared.models.snapshot import Verification
+from dd_viewer.shared.models.text_colours import COLOURS_SCOPE, USES_SCOPE
 
 COMMANDS = {
     "resource.list": {"access": "read", "summary": "List files of the registered sources with type and issues"},
@@ -133,6 +135,7 @@ class ResourceBrowserService:
     def __init__(self, store):
         self._store = store
         self._resources = ResourceService()
+        self._colours = TextColourService(store)
         self._cache = None                    # (revision, sources) -> _Inventory of the latest request
 
     def _inventory(self, sources, cancelled):
@@ -156,6 +159,10 @@ class ResourceBrowserService:
             return self.list(query, sources=sources, cancelled=cancelled)
         if query.scope == MEDIA_SCOPE:
             return self._media(query, sources, scopes, cancelled)
+        if query.scope == COLOURS_SCOPE:
+            return self._colours.colours(query.language, sources, scopes, cancelled)
+        if query.scope == USES_SCOPE:
+            return self._colours.uses(query.filters.get("name"), query.language, sources, cancelled)
         if query.scope == FILES_SCOPE:
             return self._files(query, sources, scopes, cancelled)
         if query.scope != DETAIL_SCOPE:

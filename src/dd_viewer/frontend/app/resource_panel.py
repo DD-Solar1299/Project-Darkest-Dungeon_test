@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTab
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.app.saved_book_view import BookChoiceDialog,ask_change
 from dd_viewer.frontend.app.saved_resources_view import SavedResourcesView,size_text
+from dd_viewer.frontend.app.text_colours_view import TextView
 from dd_viewer.frontend.components.media_player import MediaPlayer
 from dd_viewer.frontend.components.primitives import ActionButton,ChoiceField,SegmentChoice,SelectField,TextField,label as plain_label
 from dd_viewer.shared.contracts.query import Query,PageRequest
@@ -22,6 +23,7 @@ from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SO
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.resource_browser import (ROUTE,GROUPS,LIST_SCOPE,DETAIL_SCOPE,FILES_SCOPE,MAX_TEXT,MEDIA_SCOPE,
     ResourceDetail,ResourceFiles,ResourceMedia,ResourcePage)
+from dd_viewer.shared.models.text_colours import ColourPage,ColourUses
 
 PAGE=200
 MAX_BUTTON_TEXT=44
@@ -36,7 +38,7 @@ def short_text(text,limit=MAX_BUTTON_TEXT):
 
 
 class ResourcePanel(QWidget):
-    def __init__(self,shell,bridge,saved_service,skin_service,book_service):
+    def __init__(self,shell,bridge,saved_service,skin_service,book_service,colour_service):
         super().__init__()
         self.setObjectName("resourcePanel")
         self.shell,self.bridge=shell,bridge
@@ -53,15 +55,20 @@ class ResourcePanel(QWidget):
         outer.setContentsMargins(0,0,0,0)
         self.tabs=SegmentChoice()
         self.tabs.setObjectName("resourceTabs")
-        self.tabs.addItem("","browse");self.tabs.addItem("","saved")
+        self.tabs.addItem("","browse");self.tabs.addItem("","text");self.tabs.addItem("","saved")
         outer.addWidget(self.tabs)
         self.browser=QWidget()
         root=QVBoxLayout(self.browser)
         root.setContentsMargins(0,0,0,0)
         outer.addWidget(self.browser,1)
-        self.saved_view=SavedResourcesView(shell,bridge,saved_service,skin_service,book_service,self.pick_for_book)
+        self.saved_view=SavedResourcesView(shell,bridge,saved_service,skin_service,book_service,self.pick_for_book,self.named)
         self.saved_view.hide()
         outer.addWidget(self.saved_view,1)
+        self.text_view=TextView(shell,bridge,self.saved_view,colour_service,self.ask_colours,self.open_book)
+        self.saved_view.idle=(self.text_view.colours.update_buttons,)
+        self.text_scope=None
+        self.text_view.hide()
+        outer.addWidget(self.text_view,1)
         top=QHBoxLayout()
         self.source=SelectField();self.source.setObjectName("resourceSource")
         self.group=SelectField();self.group.setObjectName("resourceGroup")
@@ -154,8 +161,9 @@ class ResourcePanel(QWidget):
 
     def translate(self):
         self.tabs.setItemText(0,self.ui("alpha.resource.tab.browse"))
-        self.tabs.setItemText(1,self.ui("alpha.resource.tab.saved"))
-        self.saved_view.translate()
+        self.tabs.setItemText(1,self.ui("alpha.resource.tab.text"))
+        self.tabs.setItemText(2,self.ui("alpha.resource.tab.saved"))
+        self.saved_view.translate();self.text_view.translate()
         self.source_label.setText(self.ui("alpha.resource.source"))
         self.group_label.setText(self.ui("alpha.resource.group"))
         self.folder_label.setText(self.ui("alpha.resource.folder"))
@@ -240,9 +248,17 @@ class ResourcePanel(QWidget):
             self.show_tab(True)
 
     def show_tab(self,entered,copy_id=None):
-        saved=self.tabs.currentData()=="saved"
-        self.browser.setVisible(not saved)
+        tab=self.tabs.currentData()
+        saved=tab=="saved"
+        self.browser.setVisible(tab=="browse")
         self.saved_view.setVisible(saved)
+        self.text_view.setVisible(tab=="text")
+        if tab=="text":
+            if entered:
+                changed=self.text_scope!=self.scope_key()
+                self.text_scope=self.scope_key()
+                self.text_view.show_mode(changed)
+            return
         if saved:
             if entered:
                 self.saved_view.present(copy_id)
@@ -267,7 +283,7 @@ class ResourcePanel(QWidget):
             self.show_tab(True,params["copy"])
             return True
         self.select_tab("browse")
-        self.browser.show();self.saved_view.hide()
+        self.browser.show();self.saved_view.hide();self.text_view.hide()
         if params.get("path"):
             return self.request_detail(params["path"],params.get("source"))
         self.query.setText((params.get("q") or "")[:MAX_TEXT])
@@ -305,6 +321,14 @@ class ResourcePanel(QWidget):
             source_filter=(UUID(source),) if source else None,text=self.query.text().strip() or None,filters=filters,
             page_request=PageRequest(PAGE)),source_types=self.source_types()))
 
+    def ask_colours(self,scope,filters):
+        return self._submit(ReadCommand(ReadOperation.MODULE_READ,query=Query(scope,self.shell.language,filters=filters),
+            source_types=self.source_types()))
+
+    def note(self,text):
+        """Status of a read, on the tab the user is looking at."""
+        (self.text_view.colours.status if self.tabs.currentData()=="text" else self.status).setText(text)
+
     def request_detail(self,path,source=None):
         return self._request_file(DETAIL_SCOPE,path,source)
 
@@ -317,19 +341,19 @@ class ResourcePanel(QWidget):
 
     def _submit(self,command):
         if self.bridge is None:
-            self.status.setText(self.ui("alpha.resource.no_data"))
+            self.note(self.ui("alpha.resource.no_data"))
             return False
         if self.task_id is not None or not self.bridge.accepting:
             self.queued=command                     # only the latest choice matters
-            self.status.setText(self.ui("alpha.resource.waiting"))
+            self.note(self.ui("alpha.resource.waiting"))
             return False
         try:
             task=self.bridge.submit(command)
         except ValueError:
-            self.status.setText(self.ui("status.task_request_rejected"))
+            self.note(self.ui("status.task_request_rejected"))
             return False
         self.task_id=task.operation_id
-        self.status.setText(self.ui("alpha.resource.loading"))
+        self.note(self.ui("alpha.resource.loading"))
         return True
 
     def completed(self,event,result):
@@ -346,11 +370,15 @@ class ResourcePanel(QWidget):
                 self.show_summary()
             elif result.status is ResultStatus.OK and isinstance(result.data,ResourceFiles):
                 self.check_book(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,ColourPage):
+                self.text_view.colours.show_page(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,ColourUses):
+                self.text_view.colours.show_uses(result.data)
             elif result.status is ResultStatus.CANCELLED:
-                self.status.setText(self.ui("state.taskstate.cancelled"))
+                self.note(self.ui("state.taskstate.cancelled"))
             else:
                 key=result.errors[0].message_key if result.errors else "alpha.resource.failed"
-                self.status.setText(self.ui(key))
+                self.note(self.ui(key))
         elif self.task_id is not None:
             return
         if self.queued is not None:
@@ -433,10 +461,10 @@ class ResourcePanel(QWidget):
         self.book=book
         self.open_book_button.setVisible(book is not None and book[0] is not None)
 
-    def open_book(self):
+    def open_book(self,copy_id=None):
         self.select_tab("saved")
         self.saved_view.mode.setCurrentIndex(self.saved_view.mode.findData("book"))
-        self.show_tab(True,self.book[0])
+        self.show_tab(True,copy_id or self.book[0])
 
     def chosen_rows(self):
         rows=self.page.rows if self.page is not None else ()
@@ -599,6 +627,7 @@ def create(shell,bridge):
     from dd_viewer.backend.services.modding.saved_resources import SavedResourceService
     from dd_viewer.modules import app_context
     from dd_viewer.backend.services.modding.saved_books import SavedBookService
+    from dd_viewer.backend.services.modding.saved_colours import SavedColourService
     from dd_viewer.backend.services.modding.saved_skins import SavedSkinService
     saved=SavedResourceService(app_context().workspace_saves())
-    return ResourcePanel(shell,bridge,saved,SavedSkinService(saved),SavedBookService(saved))
+    return ResourcePanel(shell,bridge,saved,SavedSkinService(saved),SavedBookService(saved),SavedColourService(saved))

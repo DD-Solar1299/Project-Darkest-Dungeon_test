@@ -439,3 +439,82 @@ def test_book_from_browser_to_edit(tmp_path,monkeypatch):
         w.close()
         session.close()
         set_app_context(before)
+
+
+def test_text_colours(tmp_path,monkeypatch):
+    import time
+    from PySide6.QtGui import QColor
+    from dd_viewer.frontend.app import text_colours_view as module
+    from dd_viewer.modules import AppContext,app_context,set_app_context
+    game=tmp_path/"game"
+    base_fixture(game);fill_base(game)
+    base=b'colour: .id "notable" .rgba 200 180 110 255\ncolour: .id "borrow" .shared_id notable\ncolour: .id "panel_only" .rgba #fff\n.\n'
+    put(game,"colours/base.colours.darkest",base)
+    put(game,"localization/zz.string_table.xml",'<?xml version="1.0" encoding="utf-8"?><root><language id="koreana">'
+        '<entry id="t1"><![CDATA[A {colour_start|notable}big{colour_end} day]]></entry><entry id="t2"><![CDATA[plain]]></entry>'
+        '</language></root>'.encode())
+    root=tmp_path/"app";root.mkdir()
+    before=app_context()
+    set_app_context(AppContext(app_root=root))
+    session=create_read_session(app_root=root)
+    register(session,game)
+    bridge=SyncBridge(session)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"tools.resource_manager"),extensions=modules())
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    w=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        panel=w.module_panels["resource"]
+        owner,view=panel.saved_view,panel.text_view.colours
+        def ready():
+            for _ in range(300):
+                settle()
+                if not owner.busy and owner.task_id is None and not owner.list_pending and panel.task_id is None and panel.queued is None:
+                    settle()
+                    if not owner.busy:return
+                time.sleep(.01)
+            raise AssertionError("colour view stayed busy")
+        w.open_address("dd1://tools.resource_manager");ready()
+        panel.tabs.setCurrentIndex(panel.tabs.findData("text"));ready()
+        assert not panel.text_view.translation.isHidden() and panel.text_view.translation.page.rows    # the translation tool itself
+        panel.text_view.mode.setCurrentIndex(1);ready()
+        assert panel.text_view.translation.isHidden() and view.rows==("notable",)
+        view.used_only.setChecked(False)
+        assert set(view.rows)=={"notable","borrow","panel_only"} and "#C8B46E" in view.table.item(view.rows.index("borrow"),1).text()
+        view.table.setCurrentCell(view.rows.index("notable"),0)
+        view.buttons["uses"].click();ready()
+        assert view.use_table.rowCount()==1 and view.use_table.item(0,0).text()=="t1"
+        # Change it in a new saved copy, then add one more colour.
+        colour=[QColor(1,2,3)]
+        monkeypatch.setattr(module.QColorDialog,"getColor",lambda *a,**k:colour[0])
+        monkeypatch.setattr(module.QInputDialog,"getText",lambda *a,**k:("My colours",True))
+        asked,answer=[],[False]
+        monkeypatch.setattr(module,"confirm",lambda _p,_t,text:asked.append(text) or answer[0])
+        view.buttons["change"].click();ready()
+        assert "#010203" in asked[-1] and not app_context().workspace_saves().list()       # said no
+        answer[0]=True
+        view.buttons["change"].click();ready()
+        assert "My colours" in view.copy.currentText() and view.mine["notable"].rgba==(1,2,3,255)
+        assert view.table.item(view.rows.index("notable"),3).text() and "#010203" in view.table.item(view.rows.index("borrow"),1).text()
+        monkeypatch.setattr(module.QInputDialog,"getText",lambda *a,**k:("notable",True))
+        view.buttons["new"].click();ready()
+        assert "notable" in view.status.text() and len(view.mine)==1                        # the name is taken
+        monkeypatch.setattr(module.QInputDialog,"getText",lambda *a,**k:("fresh",True))
+        view.buttons["new"].click();ready()
+        assert set(view.mine)=={"notable","fresh"} and view.buttons["undo"].isEnabled()
+        view.buttons["undo"].click();ready()
+        assert set(view.mine)=={"notable"}
+        view.table.setCurrentCell(view.rows.index("notable"),0)
+        view.buttons["reset"].click();ready()
+        assert not view.mine and "#C8B46E" in view.table.item(view.rows.index("notable"),1).text()
+        colour[0]=QColor()                                                                  # picker closed
+        view.buttons["change"].click();ready()
+        assert not view.mine
+        view.buttons["open"].click();ready()
+        assert panel.text_view.isHidden() and owner.view.title=="My colours"
+        assert (game/"colours/base.colours.darkest").read_bytes()==base
+        w.lang.setCurrentIndex(w.lang.findData("english"));settle()
+        assert view.buttons["change"].text()=="Change colour"
+    finally:
+        w.close()
+        session.close()
+        set_app_context(before)
