@@ -9,7 +9,7 @@ from dd_viewer.backend.services.common.navigation import RouteRegistry
 from dd_viewer.bootstrap import APP_ROUTES, create_preferences, create_read_session, module_routes
 from dd_viewer.frontend.app.shell import AppShell
 from dd_viewer.modules import modules, strings
-from dd_viewer.shared.models.document_export import DocumentFormat, DocumentType
+from dd_viewer.shared.models.document_export import BuiltEntry, DocSection, DocumentData, DocumentFormat, DocumentType
 from tests.integration.test_catalog_ui import SyncBridge, app, register, settle  # noqa: F401 (app keeps Qt alive)
 from tests.unit.test_catalog import base_fixture, put
 from tests.unit.test_combat_simulation import HERO
@@ -55,7 +55,7 @@ def test_hero_document_from_list_to_file(window, tmp_path):
     panel.preview_button.click()
     settle()
     text = panel.preview.toPlainText()
-    assert "smite (Lv 2): 종류 근접 · 명중 90% · 피해 0% · 치명타 1% · 사용 위치 12 · 대상 위치 12" in text and "[무기 단계]" in text
+    assert "smite (Lv 2): 종류 근접 · 명중 90% · 피해 0% · 치명타 1% · 사용 위치 1·2열 · 대상 위치 적 1·2열 중 하나" in text and "[무기 단계]" in text
     assert not re.search(r"alpha\.", text) and not list(tmp_path.glob("*.*"))
     for fmt in DocumentFormat:
         pick(panel.format, fmt)
@@ -163,3 +163,44 @@ def test_viewers_hand_their_record_over(tmp_path, address, category, data_id):
     finally:
         window.close()
         session.close()
+
+
+def test_documents_go_to_downloads_unless_that_is_not_possible(window, tmp_path):
+    window.open_address("dd1://tools.document_export")
+    settle()
+    panel = window.module_panels["document"]
+    downloads = tmp_path / "Downloads"
+    (downloads / "DD Viewer").mkdir(parents=True)
+    panel.service.downloads, panel.service.root = downloads, tmp_path / "app" / "exports"
+    panel.service.forbidden = (downloads / "DD Viewer",)        # the program itself was unpacked there
+    panel.all_button.click()
+    pick(panel.format, DocumentFormat.TXT)
+    panel.render()
+    assert str(downloads) in panel.target.text() and "다운로드 폴더" in panel.target.text()
+    panel.make_button.click()
+    finish(panel)
+    assert Path(panel.made_path).parent == downloads, panel.status.text()
+    panel.service.downloads = tmp_path / "gone"
+    panel.render()
+    assert "내보내기 폴더" in panel.target.text()
+    panel.make_button.click()
+    finish(panel)
+    assert Path(panel.made_path).parent == panel.service.root
+
+
+def test_facts_become_tables_and_comparisons_show_only_what_differs(window):
+    window.open_address("dd1://tools.document_export")
+    settle()
+    panel = window.module_panels["document"]
+    pick(panel.language, "koreana")
+    rows = (("weapon 1", "atk 0% · dmg 6 12 → atk 0% · dmg 7 13"), ("smite Lv 1", "launch 12 · move 0 1 → launch 34 · move 1 0"))
+    facts = (("가", "atk 90% · target ~12"), ("나", "heal 2 2 · target @1234 · effect Stun 1, Mark"), ("다", "target ?34"))
+    entry = BuiltEntry("영웅", "OK", "x", "local_mod", "", (DocSection("alpha.catalog.section.compare_base", rows),
+        DocSection("alpha.document.section.combat_skills", facts), DocSection("alpha.document.section.hero_stats", (("DMG", "6 12"), ("Stun", "40%")))))
+    made = panel.document(DocumentData("hero", DocumentType.GUIDE, (entry,), (("local_mod", "x"),), 1)).entries[0]
+    compare, skills, stats = made.sections
+    assert compare.grid == (("항목", "원본 게임", "이 출처"), (("무기 단계 1", "피해 6~12", "피해 7~13"),
+        ("smite Lv 1", "사용 위치 1·2열 · 이동 앞으로 1", "사용 위치 3·4열 · 이동 뒤로 1")))
+    assert skills.grid == (("스킬", "명중", "회복", "대상 위치", "효과"), (("가", "90%", "", "적 1·2열 전체", ""),
+        ("나", "", "2", "아군 1·2·3·4열 중 하나", "Stun 1, Mark"), ("다", "", "", "적 3·4열 중 무작위", "")))
+    assert stats.rows == (("피해", "6~12"), ("기절 저항", "40%")) and not stats.grid

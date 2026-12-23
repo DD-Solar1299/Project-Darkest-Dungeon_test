@@ -183,3 +183,57 @@ def test_each_template_page_starts_on_its_own_slide():
     assert texts[4].count("카드") == 2
     word = Word(BytesIO(render(document, DocumentFormat.DOCX, WORDS)))
     assert [p.text for p in word.paragraphs if p.paragraph_format.page_break_before] == ["묶음 2", "묶음 3"]
+
+
+def test_skill_tables_carry_icons_and_long_tables_continue_inside_the_slide():
+    from openpyxl import load_workbook
+    from pptx import Presentation
+    columns, rows = ("스킬", "명중", "효과"), tuple((f"스킬 {i}", "90%", "기절 " * (i * 4)) for i in range(40))
+    section = DocSection("전투 스킬", tuple((a, b) for a, b, _ in rows), page=1, grid=(columns, rows), icons=(png(),) * 40, note="메모")
+    entries = tuple(DocEntry(f"영웅 {n}", sections=(section,)) for n in range(5))
+    deck = Presentation(BytesIO(render(Document("제목", (), entries), "pptx", WORDS)))
+    shapes = [s for page in deck.slides for s in page.shapes]
+    names = [row.cells[0].text_frame.text for s in shapes if s.has_table for row in s.table.rows]
+    assert [n for n in names if n.startswith("스킬 ")] == [f"스킬 {i}" for i in range(40)] * 5 and names.count("스킬") > 5
+    assert sum(s.shape_type == 13 for s in shapes) == 200
+    assert all(s.top + s.height <= deck.slide_height and s.left + s.width <= deck.slide_width for s in shapes)
+    contents = "\n".join(s.text_frame.text for s in deck.slides[1].shapes if s.has_text_frame)
+    first = next(n for n, page in enumerate(deck.slides, 1) if n > 2 and any(s.has_text_frame and "영웅 3" in s.text_frame.text for s in page.shapes))
+    assert f"{first}   영웅 3" in contents
+    book = load_workbook(BytesIO(render(Document("제목", (), entries), "xlsx", WORDS)))
+    assert book["전투 스킬"].max_row == 201 and [c.value for c in book["전투 스킬"][1]] == ["number", "name", *columns] and "details" not in book.sheetnames
+
+
+def test_small_cards_share_a_slide():
+    from pptx import Presentation
+    entries = tuple(DocEntry(f"장신구 {n}", sections=(DocSection("기본", (("희귀도", "흔함"),)),)) for n in range(12))
+    deck = Presentation(BytesIO(render(Document("제목", (), entries), "pptx", WORDS)))
+    assert len(deck.slides) == 3                    # cover, contents, one slide of cards
+
+
+def test_hero_skill_icons_come_from_the_art_file(tmp_path):
+    one = scope(tmp_path / "game", SourceType.BASE_GAME)
+    put(one.root, "heroes/crusader/crusader.info.darkest", HERO)
+    put(one.root, "heroes/crusader/crusader.art.darkest", b'combat_skill: .id "smite" .icon "two" .anim "a"\ncombat_skill: .id "holy_lance" .icon "nine"\n')
+    put(one.root, "heroes/crusader/crusader.ability.two.png", png(8, 8))
+    store = IndexStore()
+    assert IndexService(ScannerService(), ParserService(), store).refresh(one, expected_revision=0, generation=0)[1]
+    read, source = reader(store, (one,)), str(one.ref.source_id)
+    skills = next(s for s in read(category="hero", type="guide", records=((source, "crusader"),)).data.entries[0].sections if s.title.endswith("combat_skills"))
+    assert dict(zip((a for a, _ in skills.rows), skills.icons)) == {"smite (Lv 2)": png(8, 8), "stunning_blow (Lv 1)": None, "holy_lance (Lv 1)": None,
+        "battle_heal (Lv 1)": None, "bulwark (Lv 1)": None}
+    assert "effect Stun 1, Self Buff" in str(skills.rows)
+
+
+def test_a_file_may_go_beside_protected_folders_but_not_inside(tmp_path):
+    downloads, program = tmp_path / "Downloads", tmp_path / "Downloads" / "DD Viewer"
+    (downloads / "game").mkdir(parents=True)
+    (downloads / "game" / "Darkest.exe").write_bytes(b"")
+    program.mkdir()
+    service = DocumentFileService(tmp_path / "app", (program,), downloads)
+    assert service.default_folder() == downloads
+    assert service.save(DOCUMENT, "txt", WORDS)["path"].startswith(str(downloads))
+    assert DocumentFileService(tmp_path / "app", (downloads,), downloads).default_folder() == tmp_path / "app" / "exports"
+    for inside in (program, downloads / "game"):
+        assert service.save(DOCUMENT, "txt", WORDS, folder=str(inside))["refused"]
+        assert DocumentFileService(tmp_path / "app", (program,), inside).default_folder() == tmp_path / "app" / "exports"

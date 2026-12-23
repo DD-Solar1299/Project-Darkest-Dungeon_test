@@ -85,7 +85,7 @@ def render_docx(document):
             return
         plain = not columns and not any(row[0] for row in rows)         # a list of names has no labels
         lines = [row[1:] for row in lines] if plain else lines
-        pad = 0.4 if any(s.icons) else 0
+        pad = 0.55 if any(s.icons) else 0
         widths = column_widths([[clean(v) for v in row] for row in lines], room - pad, 9) if columns else [room] if plain else [room * 0.28, room * 0.72]
         widths[0] += pad if columns else 0
         table = doc.add_table(rows=len(lines), cols=len(widths))
