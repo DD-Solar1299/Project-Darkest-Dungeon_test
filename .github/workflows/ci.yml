@@ -101,6 +101,8 @@ jobs:
             }
             $log = Join-Path $env:LOCALAPPDATA 'DDViewer/logs/dd-viewer.log'
             if (!(Test-Path $log -PathType Leaf)) { throw 'GUI lifecycle log missing' }
+            if (!(Test-Path (Join-Path $package 'THIRD_PARTY_NOTICES.md') -PathType Leaf)) { throw 'License notices missing' }
+            if (Get-ChildItem $package -Recurse -Filter *VirtualKeyboard*) { throw 'GPL-only Qt part packaged' }
             if (!(Select-String -Path $log -SimpleMatch 'Application starting' -Quiet) -or
                 !(Select-String -Path $log -SimpleMatch 'Application stopped' -Quiet)) {
               throw 'GUI lifecycle markers missing'

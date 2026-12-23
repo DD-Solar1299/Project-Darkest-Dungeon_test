@@ -18,3 +18,6 @@ Use --smoke for automatic exit. This is a blank Qt startup check, not a working 
 v1: common foundation, AppShell, Home, data sources, search, favorites, settings, MCP, hero and tools. Monster, curio, dungeon, hamlet and standalone codex sidebar only. Read AGENTS.md and docs/HANDOFF.md before work. All original sources including User Custom Mods and Save are read-only; edit Workspace Copy only, explicit approved Export. No guessed relationships or game rules.
 
 Target layout: docs/architecture/ENV-06-LAYOUT.md. Existing root backend scaffold and STATUS.md / docs/BACKEND_PHASE1.md are historical implementation evidence, not current requirements. Build shared foundations before individual viewers. Plan/Tasks require approved requirement IDs and acceptance criteria.
+
+## License
+This is an unofficial, fan-made tool, not a Red Hook Studios product. Own code: [LICENSE](LICENSE) (Unlicense). Third-party components keep their own licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
