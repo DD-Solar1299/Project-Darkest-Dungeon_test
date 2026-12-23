@@ -27,6 +27,8 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.resource_browser import (ROUTE,GROUPS,LIST_SCOPE,DETAIL_SCOPE,FILES_SCOPE,MAX_TEXT,MEDIA_SCOPE,
     ResourceDetail,ResourceFiles,ResourceMedia,ResourcePage)
 from dd_viewer.shared.models.saved_resources import EXPORT_ADDRESS
+from dd_viewer.shared.models.game_fonts import FontPage,FontSample
+from dd_viewer.shared.models.glossary import OfficialNames,TermCheck
 from dd_viewer.shared.models.text_colours import ColourPage,ColourUses
 
 PAGE=200
@@ -43,7 +45,7 @@ def short_text(text,limit=MAX_BUTTON_TEXT):
 
 
 class ResourcePanel(QWidget):
-    def __init__(self,shell,bridge,saved_service,skin_service,book_service,colour_service,text_service):
+    def __init__(self,shell,bridge,saved_service,skin_service,book_service,colour_service,text_service,font_service,glossary):
         super().__init__()
         self.setObjectName("resourcePanel")
         self.shell,self.bridge=shell,bridge
@@ -73,12 +75,12 @@ class ResourcePanel(QWidget):
         self.saved_view.hide()
         def contents(copy_id):
             view,colours=colour_service.colours(copy_id)
-            return view,colours,text_service.texts(copy_id)
+            return view,colours,text_service.texts(copy_id),font_service.fonts(copy_id)
         self.work=WorkBook(shell,self.saved_view,contents,self.open_book,lambda:shell.open_address(EXPORT_ADDRESS))
         self.work.say_status=self.say_status
         outer.insertWidget(1,self.work)
         outer.addWidget(self.saved_view,1)
-        self.text_view=TextView(shell,bridge,self.work,text_service,colour_service,self.ask_colours)
+        self.text_view=TextView(shell,bridge,self.work,text_service,colour_service,font_service,glossary,self.ask_text)
         self.text_scope=None
         self.text_view.hide()
         outer.addWidget(self.text_view,1)
@@ -365,8 +367,8 @@ class ResourcePanel(QWidget):
             source_filter=(UUID(source),) if source else None,text=self.query.text().strip() or None,filters=filters,
             page_request=PageRequest(PAGE)),source_types=self.source_types()))
 
-    def ask_colours(self,scope,filters):
-        return self._submit(ReadCommand(ReadOperation.MODULE_READ,query=Query(scope,self.shell.language,filters=filters),
+    def ask_text(self,scope,filters,language=None):
+        return self._submit(ReadCommand(ReadOperation.MODULE_READ,query=Query(scope,language or self.shell.language,filters=filters),
             source_types=self.source_types()))
 
     def say_status(self,text):
@@ -375,7 +377,7 @@ class ResourcePanel(QWidget):
 
     def note(self,text):
         """Status of a read, on the tab the user is looking at."""
-        (self.text_view.colours.status if self.tabs.currentData()=="text" else self.status).setText(text)
+        self.say_status(text)
 
     def request_detail(self,path,source=None):
         return self._request_file(DETAIL_SCOPE,path,source)
@@ -422,6 +424,14 @@ class ResourcePanel(QWidget):
                 self.text_view.colours.show_page(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,ColourUses):
                 self.text_view.colours.show_uses(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,FontPage):
+                self.text_view.fonts.show_page(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,FontSample):
+                self.text_view.fonts.show_drawn(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,OfficialNames):
+                self.text_view.glossary.show_names(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,TermCheck):
+                self.text_view.glossary.show_check(result.data)
             elif result.status is ResultStatus.CANCELLED:
                 self.note(self.ui("state.taskstate.cancelled"))
             else:
@@ -668,10 +678,13 @@ class ResourcePanel(QWidget):
 
 def create(shell,bridge):
     from dd_viewer.backend.services.modding.saved_resources import SavedResourceService
+    from dd_viewer.backend.services.common.glossary import GlossaryService
     from dd_viewer.modules import app_context
     from dd_viewer.backend.services.modding.saved_books import SavedBookService
     from dd_viewer.backend.services.modding.saved_colours import SavedColourService
+    from dd_viewer.backend.services.modding.saved_fonts import SavedFontService
     from dd_viewer.backend.services.modding.saved_skins import SavedSkinService
     from dd_viewer.backend.services.modding.saved_texts import SavedTextService
     saved=SavedResourceService(app_context().workspace_saves())
-    return ResourcePanel(shell,bridge,saved,SavedSkinService(saved),SavedBookService(saved),SavedColourService(saved),SavedTextService(saved))
+    return ResourcePanel(shell,bridge,saved,SavedSkinService(saved),SavedBookService(saved),SavedColourService(saved),SavedTextService(saved),
+        SavedFontService(saved),GlossaryService(app_context().app_root))

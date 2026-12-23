@@ -13,12 +13,16 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 from dd_viewer.backend.resources.media import MediaChanged, read_media
 from dd_viewer.backend.services.common.resources import ResourceService
+from dd_viewer.backend.services.common.game_fonts import GameFontService
+from dd_viewer.backend.services.common.glossary import GlossaryReads
 from dd_viewer.backend.services.common.text_colours import TextColourService
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode, ErrorCategory, Severity, ErrorInfo
 from dd_viewer.shared.models.address import Address
 from dd_viewer.shared.models.catalog import (CATEGORIES, CATEGORY_BY_ENTITY, CatalogLink, CatalogSection,
     record_address, search_address)
+from dd_viewer.shared.models.game_fonts import FONTS_SCOPE, SAMPLE_SCOPE
+from dd_viewer.shared.models.glossary import CHECK_SCOPE, NAMES_SCOPE
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.resource_browser import (AREAS, DETAIL_SCOPE, FILES_SCOPE, GROUPS, LIST_SCOPE, MAX_LINKS,
     MAX_MEDIA_BYTES, MAX_PICKED, MAX_PICKED_BYTES, MAX_ROWS, MAX_TEXT, MEDIA_SCOPE, PLAYABLE, ROUTE, ResourceDetail, ResourceFiles,
@@ -136,6 +140,8 @@ class ResourceBrowserService:
         self._store = store
         self._resources = ResourceService()
         self._colours = TextColourService(store)
+        self._fonts = GameFontService(store)
+        self._words = GlossaryReads(store)
         self._cache = None                    # (revision, sources) -> _Inventory of the latest request
 
     def _inventory(self, sources, cancelled):
@@ -163,6 +169,14 @@ class ResourceBrowserService:
             return self._colours.colours(query.language, sources, scopes, cancelled)
         if query.scope == USES_SCOPE:
             return self._colours.uses(query.filters.get("name"), query.language, sources, cancelled)
+        if query.scope == NAMES_SCOPE:
+            return self._words.names(query, sources, scopes, cancelled)
+        if query.scope == CHECK_SCOPE:
+            return self._words.check(query, sources, cancelled)
+        if query.scope == FONTS_SCOPE:
+            return self._fonts.fonts(query.language, sources, scopes, cancelled)
+        if query.scope == SAMPLE_SCOPE:
+            return self._fonts.sample(query.filters, sources, scopes)
         if query.scope == FILES_SCOPE:
             return self._files(query, sources, scopes, cancelled)
         if query.scope != DETAIL_SCOPE:
