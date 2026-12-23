@@ -17,7 +17,7 @@ def test_alpha_catalogs_and_route_keys():
 
 
 def test_alpha_delta_is_separate_complete_and_resolvable():
-    from dd_viewer.frontend.ui_language import _delta
+    from dd_viewer.frontend.ui_language import _delta,_more
     keys=set(_delta("en"))
     # Floor, not exact: new screens add strings in their own module file (dd_viewer.modules),
     # so this shared test no longer changes with every screen.
@@ -27,7 +27,7 @@ def test_alpha_delta_is_separate_complete_and_resolvable():
         assert keys.isdisjoint(_catalog(language))
         assert len(_catalog(language))==1189
         for key in keys:
-            assert ui_text(language,key)==_delta(language)[key]
+            assert ui_text(language,key)==(_more(language).get(key) or _delta(language)[key])
             assert ui_text(language,key)!=key
     assert ui_text("unknown","alpha.skin.merge_gated")==_delta("en")["alpha.skin.merge_gated"]
     assert ui_text("ko-x-project","alpha.loc.not_approval")=="읽기 전용 · 번역 승인 아님"

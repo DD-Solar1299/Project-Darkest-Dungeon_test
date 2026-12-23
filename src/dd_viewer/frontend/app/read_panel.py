@@ -688,8 +688,8 @@ class ReadPanel(QWidget):
             keys.extend(r.route_id for r in group.routes)
         for key in keys:
             route=self.shell.state.service.route(key)
-            if route and needle in route.label(self.shell.language).casefold():
-                label=route.label(self.shell.language)
+            label=self.shell.route_label(route) if route else ""
+            if route and (needle in label.casefold() or needle in route.label(self.shell.language).casefold()):
                 if route.support is not RouteSupport.READY:
                     label+=" — "+self.shell.reason(route.support)
                 item=QListWidgetItem(self.shell.ui("label.menu")+label)
