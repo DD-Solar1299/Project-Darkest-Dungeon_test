@@ -59,7 +59,7 @@ def test_method_table_tiers_and_hides_internal_names():
              "mod.builder.saved_copies", "mod.builder.inspect_all", "mod.builder.plan", "mod.dlc.inspect", "mod.dlc.plan",
              "mod.overwrite.plan", "mod.overwrite.status",
              "mod.creation.check", "mod.creation.build", "mod.creation.combine"}
-    assert not any(name.rsplit(".", 1)[-1] .startswith(("write", "save", "apply")) for name in METHODS)
+    assert not any((name.rsplit(".", 1)[-1] + "_").startswith(("write_", "save_", "apply_")) for name in METHODS)
     core = {n: m for n, m in METHODS.items() if m.summary is None}  # screen-module reads are tested separately
     assert {n for n, m in core.items() if m.tier == 1} == tier1
     assert {n for n, m in core.items() if m.tier == 2} == tier2 and set(core) == tier1 | tier2
