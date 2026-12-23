@@ -36,6 +36,7 @@ class TranslationRow:
     status: str
     file_path: str
     link: TranslationLink | None = None
+    siblings: tuple[str, ...] = ()   # every target text of a repeating key, in file order
 
 
 @dataclass(frozen=True, slots=True)

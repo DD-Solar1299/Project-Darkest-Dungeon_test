@@ -39,10 +39,12 @@ def row_size(row):
 class SavedResourcesView(QWidget):
     _done=Signal(object,object,object)     # (finish, result, error) from the worker thread
 
-    def __init__(self,shell,bridge,service,skins,books,to_browser):
+    def __init__(self,shell,bridge,service,skins,books,to_browser,named=str):
         super().__init__()
         self.setObjectName("savedResources")
         self.shell,self.bridge,self.service=shell,bridge,service
+        self.named=named       # source label -> the name the user registered
+        self.idle=()           # called when the worker is free again
         self.saved=()          # SavedProjectRow list from the Workspace session
         self.view=None         # SavedCopyView
         self.content=None
@@ -291,6 +293,8 @@ class SavedResourcesView(QWidget):
             if reason=="changed":
                 self.request_list()
         self.update_buttons()
+        for call in self.idle:
+            call()
 
     # -- files ----------------------------------------------------------
     def selected_path(self):

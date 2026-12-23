@@ -359,7 +359,7 @@ class AppShell(QMainWindow):
                 from dd_viewer.frontend.app.catalog_panel import CatalogPanel
                 self.catalog_panel=CatalogPanel(self,bridge)
                 self.page_layout.addWidget(self.catalog_panel)
-            if navigation.resolve_menu('tools.translation').supported:
+            if navigation.resolve_menu('tools.translation').supported and navigation.moved('tools.translation') is None:
                 from dd_viewer.frontend.app.translation_panel import TranslationPanel
                 self.translation_panel=TranslationPanel(self,bridge)
                 self.page_layout.addWidget(self.translation_panel)
@@ -406,7 +406,7 @@ class AppShell(QMainWindow):
         status.setContentsMargins(12,2,12,2)
         self.labels=[plain_label(wrap=False) for _ in range(5)]
         if self.diagnostic_panel is not None:
-            self.labels[0]=self._button("Alpha",lambda:self.open_diagnostics(0))
+            self.labels[0]=self._button(self.version,lambda:self.open_diagnostics(0))
             self.labels[4]=self._button('',lambda:self.open_diagnostics(1))
         for i,label in enumerate(self.labels):
             status.addWidget(label)
@@ -641,7 +641,7 @@ class AppShell(QMainWindow):
             self.quick_window.translate()
         self.update_home_sources()
         self.notice.clear()
-        values=("Alpha",self.ui("label.sources_unknown"),self.ui("label.records.ece84ae1"),
+        values=(self.version,self.ui("label.sources_unknown"),self.ui("label.records.ece84ae1"),
                 self.ui("common.read_only"),self.ui("label.diagnostics"))
         for label,value in zip(self.labels,values):
             label.setText(value)
@@ -859,6 +859,9 @@ class AppShell(QMainWindow):
         return result
 
     def open_route(self,key):
+        moved=self.state.service.moved(key)
+        if moved is not None:
+            return self.open_address(moved)
         if self.hero_viewer_panel is not None and self.hero_viewer_panel.copy_dialog is not None:
             return RouteResolution(key,False,'hero_copy_dialog_open')
         if self.state.active_route=='settings' and key!='settings' and self.preference_panel is not None and self.state.service.resolve_menu(key).supported:

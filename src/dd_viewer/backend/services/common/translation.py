@@ -169,7 +169,7 @@ class TranslationService:
                     if text and text not in key.casefold() and text not in (s or "").casefold() and text not in (t or "").casefold():
                         continue
                     matched.append(TranslationRow(source_id, label, key, i, len(a), s or "", t or "", status,
-                        path, link))
+                        path, link, tuple(b) if n > 1 else ()))
         page = TranslationPage(reference, target, tuple(matched[offset:offset + limit]), len(matched),
             tuple((s, counts[s]) for s in STATUSES if counts[s]), keys_total, offset, revision,
             tuple(sorted(languages)), offset + limit < len(matched))

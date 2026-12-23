@@ -80,6 +80,8 @@ class TranslationPanel(QWidget):
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         self.table.horizontalHeader().setStretchLastSection(True)
+        for column,width in enumerate((210,320,320)):
+            self.table.setColumnWidth(column,width)
         self.table.currentCellChanged.connect(lambda r,*_:self.show_row(r))
         split.addWidget(self.table)
         detail=QWidget()
