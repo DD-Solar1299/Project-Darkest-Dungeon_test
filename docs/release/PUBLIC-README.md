@@ -4,7 +4,7 @@
 
 DD Viewer is a free desktop tool for Darkest Dungeon 1: browse game and mod data, translate it, and build and manage mods. Original game, mod and save files are only read. [English below](#english).
 
-> 시험 중인 **베타** 버전입니다. 게임에서 아직 확인하지 못한 기능은 [사용 설명서](src/dd_viewer/modules/help_text/guide.ko.md)의 "게임 안 미검증"에 있습니다.
+> 시험 중인 **알파** 버전입니다. 게임에서 아직 확인하지 못한 기능은 [사용 설명서](src/dd_viewer/modules/help_text/guide.ko.md)의 "게임 안 미검증"에 있습니다.
 
 ## 받아서 실행하기
 
@@ -25,7 +25,7 @@ DD Viewer is a free desktop tool for Darkest Dungeon 1: browse game and mod data
 
 ## English
 
-This is a **beta**. Features not yet checked in the game are listed in the [guide](src/dd_viewer/modules/help_text/guide.en.md) under "Not tested in the game yet".
+This is an **alpha**. Features not yet checked in the game are listed in the [guide](src/dd_viewer/modules/help_text/guide.en.md) under "Not tested in the game yet".
 
 Download from [Releases](https://github.com/DD-Solar1299/DD-Viewer/releases). On Windows, extract the ZIP and run `DD Viewer.exe` in the `DD Viewer` folder. Windows may warn you because the program is not signed yet. Linux and macOS packages are experimental and have not been tried with the real game.
 

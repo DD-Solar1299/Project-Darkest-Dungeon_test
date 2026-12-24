@@ -2,6 +2,9 @@ name: DD Viewer Linux and macOS packages
 # Builds the downloadable Linux and macOS programs and starts them. Started by hand; it also runs when the build itself
 # changes. Not on every push: in a private repository macOS time counts many times over against the free minutes.
 on:
+  workflow_call:   # release.yml
+    inputs:
+      full_tests: { type: boolean, default: false }
   workflow_dispatch:
     inputs:
       full_tests:

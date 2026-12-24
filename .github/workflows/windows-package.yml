@@ -2,6 +2,7 @@ name: DD Viewer Windows package
 # Builds the downloadable program folder. Start by hand for any branch; also runs when the build itself changes.
 on:
   workflow_dispatch:
+  workflow_call:   # release.yml
   pull_request:
     branches: [main]
     paths:
