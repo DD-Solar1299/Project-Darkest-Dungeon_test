@@ -7,12 +7,12 @@ Browse Darkest Dungeon 1 game and mod data, translate it, and build and manage m
 1. Extract the ZIP and double-click `DD Viewer.exe` in the `DD Viewer` folder.
 2. Open Settings (gear, top right) and pick **CFG-02** (paths).
 3. Choose the base game and select your game folder, usually `C:\Program Files (x86)\Steam\steamapps\common\DarkestDungeon`.
-4. Preview it, then register and refresh. Large folders take a while.
+4. Preview it, then register and refresh. Large folders take a while, but you can pick and register other folders in the meantime. They are read in turn.
 5. Add mods by dropping a mod folder or .zip on the Home page, or register them the same way. Picking the folder the mods are in (the game's `mods`, the Workshop's `262060`) finds every mod inside.
-6. A game that runs on its own, such as Black Reliquary, is registered as a **base game** too. Select it in the list and press **Show this game** to switch.
+6. A game that runs on its own, such as Black Reliquary, is registered as a **base game** too. Select it in the list and press **Show this game** to switch. To register several games at once, use **Pick several** and hold Ctrl; they are listed by folder name. Picking the folder the games are in (`steamapps\common`) finds all of them too.
 7. A pack that is copied over the game folder is registered as a **custom mod**. Mods in its own `mods` folder are found as well.
 
-Registered folders are remembered. After a restart, select the sources and refresh again, or press **Read now** above the search results. If you moved a game or mod folder, select it and use **Connect moved folder**; favourites and mod lists are kept.
+Registered folders and what was read from them are kept, so everything is there after a restart. A folder that changed since is marked in the list; refresh it, or press **Read now** above the search results, to read only that one again. A new version has to read everything once more. If you moved a game or mod folder, select it and use **Connect moved folder**; favourites and mod lists are kept.
 
 ## 2. Getting around
 

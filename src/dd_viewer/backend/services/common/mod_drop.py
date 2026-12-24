@@ -118,7 +118,7 @@ def look(service, path, chosen, *, cancelled=lambda: False):
         if own.status is SourceStatus.INVALID and own.reasons == ("missing game structure",):
             games = [c for c in (inspect_root(p, chosen) for p in map(game_data_folder, _children(path)))
                      if c.status is SourceStatus.CANDIDATE and _game_binaries(c.path)]
-            if len(games) == 1:
+            if games:
                 return games
         return [own]
     scopes = service.list_scopes()

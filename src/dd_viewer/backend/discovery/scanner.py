@@ -268,3 +268,36 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
         return report(ScanStatus.FAILED, False)
     finally:
         readers.shutdown(cancel_futures=True)
+
+
+def unchanged(scope: SourceScope, inventory, *, cancelled=lambda: False):
+    """True when the folder holds exactly the files of ``inventory`` with the same size and date.
+
+    A quick look for the start of the program: directory listings only, no file is opened. A change that keeps
+    size and date is not seen; a refresh always verifies the content.
+    """
+    left = {e.ref.path: (e.size_bytes, e.mtime_ns) for e in inventory}
+    exclusions = scope.read_exclusions
+    stack = [""]
+    try:
+        while stack:
+            if cancelled():
+                raise InterruptedError
+            prefix = stack.pop()
+            with os.scandir(scope.root / prefix if prefix else scope.root) as children:
+                for child in children:
+                    path = f"{prefix}/{child.name}" if prefix else child.name
+                    key = path.casefold()
+                    if any(key == e or key.startswith(e + "/") for e in exclusions):
+                        continue
+                    if child.is_dir(follow_symlinks=False):
+                        stack.append(path)
+                        continue
+                    st = child.stat(follow_symlinks=False)
+                    if left.pop(path, None) != (st.st_size, st.st_mtime_ns):
+                        return False
+    except OSError as error:
+        if isinstance(error, InterruptedError):
+            raise
+        return False
+    return not left

@@ -9,6 +9,7 @@ from uuid import UUID, uuid4
 from dd_viewer.backend.discovery.sources import (MAC_DATA, in_mac_app, inspect_root, SourceCandidate,
     discover_selected, read_steam_library_metadata, steam_game_folder)
 from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus
+from dd_viewer.shared.models.registration import MAX_GAMES
 from dd_viewer.shared.models.source_scope import SourceScope, used_scopes
 
 
@@ -18,7 +19,7 @@ class RegistrationStore(Protocol):
 
 
 class RegistrationRefused(ValueError):
-    """``reason``: protected, same_folder, other_type, overlap, changed."""
+    """``reason``: protected, same_folder, other_type, overlap, changed, too_many_games."""
     def __init__(self, reason, text):
         super().__init__(text)
         self.reason = reason
@@ -133,6 +134,8 @@ class SourceService:
             if (new.is_relative_to(old) or old.is_relative_to(new)) and not (scope.may_hold(added) or added.may_hold(scope)):
                 raise RegistrationRefused("overlap", "overlapping roots")
         games = [s for s in previous if s.ref.source_type is SourceType.BASE_GAME]
+        if candidate.source_type is SourceType.BASE_GAME and len(games) >= MAX_GAMES:
+            raise RegistrationRefused("too_many_games", "too many registered games")
         if candidate.source_type is SourceType.BASE_GAME and games and not games[0].root.is_dir():
             updated = (added, *previous)       # the game in use is gone, so the new one takes its place
         else:

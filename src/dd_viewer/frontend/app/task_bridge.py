@@ -1,6 +1,7 @@
 """Qt queued single-flight bridge; exact task lifecycle and diagnostic isolation."""
+from collections import deque
 from queue import Queue
-from threading import Event
+from threading import Event,get_ident
 from dataclasses import replace
 from uuid import uuid4
 import logging
@@ -13,6 +14,10 @@ from dd_viewer.shared.errors import ErrorInfo,ErrorCategory,ErrorCode,Severity
 
 TERMINAL={ResultStatus.OK:TaskState.SUCCEEDED,ResultStatus.PARTIAL:TaskState.PARTIAL,
     ResultStatus.ERROR:TaskState.FAILED,ResultStatus.CANCELLED:TaskState.CANCELLED}
+# Short work on the registrations only. It never touches the index, so it may run at a safe point of a long
+# REFRESH: folders can be picked and registered while another one is being read.
+ASIDE=(ReadOperation.PREVIEW,ReadOperation.REGISTER)
+WAKE=object()
 
 
 def failed(key="worker.failed"):
@@ -21,12 +26,34 @@ def failed(key="worker.failed"):
 
 class _Thread(QThread):
     delivered=Signal(object,object)
+    aside_delivered=Signal(object,object)
     close_failed=Signal()
 
     def __init__(self,factory,parent):
         super().__init__(parent)
         self.factory=factory
-        self.queue=Queue(maxsize=1)
+        self.queue=Queue()
+        self.aside=deque()
+
+    def _run_aside(self,session):
+        while self.aside:
+            command=self.aside.popleft()
+            try:
+                result=session.execute(command,lambda:False) if session is not None else failed("worker.start_failed")
+            except Exception:
+                logging.getLogger('dd_viewer').exception('Read service task failed')
+                result=failed()
+            logging.getLogger('dd_viewer').info('Aside %s finished %s',command.operation.value,result.status.value)
+            self.aside_delivered.emit(command,result)
+
+    def _checkpoint(self,session,cancel):
+        """``cancelled`` of a REFRESH. The scanner also asks from its reader threads; those must not run commands."""
+        owner=get_ident()
+        def asked():
+            if self.aside and get_ident()==owner:
+                self._run_aside(session)
+            return cancel.is_set()
+        return asked
 
     def run(self):
         session=None
@@ -40,11 +67,14 @@ class _Thread(QThread):
                 job=self.queue.get()
                 if job is None:
                     break
+                if job is WAKE:
+                    self._run_aside(session)
+                    continue
                 task,command,cancel=job
                 logging.getLogger('dd_viewer').info('Task %s %s started',task.operation_id,command.operation.value)
                 self.delivered.emit(TaskEvent(replace(task,state=TaskState.RUNNING),1,"task.running"),None)
                 try:
-                    result=session.execute(command,cancel.is_set) if session is not None else failed("worker.start_failed")
+                    result=session.execute(command,self._checkpoint(session,cancel) if command.operation is ReadOperation.REFRESH else cancel.is_set) if session is not None else failed("worker.start_failed")
                     if not isinstance(result,Result):
                         result=failed()
                 except Exception:
@@ -68,6 +98,7 @@ class TaskBridge(QObject):
     # Local API reads finish here instead of ``completed`` so UI panels never
     # treat an external read as a foreign change to their own projection.
     external_completed=Signal(object,object)
+    aside_completed=Signal(object,object)      # (command, result) of ``submit_aside``
     diagnostics_changed=Signal()
 
     def __init__(self,factory,parent=None,*,diagnostics=None):
@@ -76,9 +107,11 @@ class TaskBridge(QObject):
         self.diagnostics_available=diagnostics is not None
         self._thread=_Thread(factory,self)
         self._thread.delivered.connect(self._receive,Qt.ConnectionType.QueuedConnection)
+        self._thread.aside_delivered.connect(self._receive_aside,Qt.ConnectionType.QueuedConnection)
         self._thread.close_failed.connect(self._close_failed,Qt.ConnectionType.QueuedConnection)
         self._thread.finished.connect(self._finished,Qt.ConnectionType.QueuedConnection)
         self._active=None
+        self._aside=None
         self._command=None
         self._external=False
         self._cancel=None
@@ -109,6 +142,24 @@ class TaskBridge(QObject):
     @property
     def accepting(self):
         return not self._closing and not self._delivering_terminal and self._thread.isRunning() and not self.busy
+
+    @property
+    def accepting_aside(self):
+        """True while a source is being read and a folder can still be looked at or registered."""
+        return (self.busy and self._command.operation is ReadOperation.REFRESH and self._aside is None
+            and not self._closing and not self._delivering_terminal and self._thread.isRunning())
+
+    def submit_aside(self,command):
+        if not isinstance(command,ReadCommand) or command.operation not in ASIDE or not self.accepting_aside:
+            raise ValueError("worker unavailable or busy")
+        self._aside=command
+        self._thread.aside.append(command)
+        self._thread.queue.put_nowait(WAKE)      # in case the reading ends before it is seen
+
+    @Slot(object,object)
+    def _receive_aside(self,command,result):
+        self._aside=None
+        self.aside_completed.emit(command,result)
 
     def _diagnostic(self,event,result=None):
         if self.diagnostics is None:
@@ -206,7 +257,7 @@ class TaskBridge(QObject):
 
     def shutdown(self):
         # Never destroy an active worker, force-stop or claim a cancelled commit.
-        if self.busy or self._delivering_terminal:
+        if self.busy or self._delivering_terminal or self._aside is not None:
             return False
         if not self._closing:
             self._closing=True
