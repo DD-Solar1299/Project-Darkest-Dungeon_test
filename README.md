@@ -2,13 +2,13 @@
 
 다키스트 던전 1의 게임과 모드 자료를 보고, 번역하고, 모드를 만들고 관리하는 Windows 프로그램입니다. 원본 게임, 모드, 세이브는 읽기만 합니다.
 
-> 아직 완성 전인 **알파** 버전입니다. 지금 되는 것과 남은 것은 [STATUS.md](STATUS.md)에 있습니다.
+> 시험 중인 **베타** 버전입니다. 지금 되는 것과 남은 것은 [STATUS.md](STATUS.md)에 있습니다.
 
 ## 실행하기
 
 이 저장소를 그대로 내려받으면 소스 코드만 있고 **실행 파일은 없습니다**. 실행 파일은 따로 받습니다.
 
-1. [Windows 실행 파일 목록](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_test/actions/workflows/windows-package.yml?query=is%3Asuccess+event%3Aworkflow_dispatch)에서 맨 위 항목을 엽니다. GitHub 로그인이 필요하고, 만든 지 14일이 지나면 받을 수 없습니다. 정식 버전부터는 [Releases](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_test/releases)에 올립니다.
+1. [Windows 실행 파일 목록](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_test/actions/workflows/windows-package.yml?query=is%3Asuccess+event%3Aworkflow_dispatch)에서 맨 위 항목을 엽니다. GitHub 로그인이 필요하고, 만든 지 14일이 지나면 받을 수 없습니다. 베타부터는 공개 저장소의 [Releases](https://github.com/DD-Solar1299/DD-Viewer/releases)에 올립니다.
 2. 아래쪽 Artifacts의 `DD-Viewer-Windows`를 받아 압축을 풉니다.
 3. `DD Viewer` 폴더의 `DD Viewer.exe`를 실행합니다. Python은 필요 없습니다.
 
@@ -23,7 +23,7 @@
 | 출시 전에 할 일 | [출시 체크리스트](docs/release/RELEASE-CHECKLIST.md) |
 | 외부 AI와 프로그램 연결 | [로컬 API와 MCP](docs/api/LOCAL-API-MCP.md) |
 
-오류는 [오류 신고](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_test/issues/new?template=bug_report.yml)로 알려 주세요.
+오류는 [오류 신고](https://github.com/DD-Solar1299/DD-Viewer/issues/new?template=bug_report.yml)로 알려 주세요.
 
 ## 개발하기
 
