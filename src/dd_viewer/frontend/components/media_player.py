@@ -3,14 +3,28 @@
 Qt's own multimedia part does the decoding. It is loaded on first use, so a computer where it cannot
 start loses only this widget.
 """
-from PySide6.QtCore import QBuffer,QByteArray,QIODevice,Qt,QUrl,Signal
+from PySide6.QtCore import QBuffer,QByteArray,QIODevice,QObject,Qt,QUrl,Signal
 from PySide6.QtWidgets import QHBoxLayout,QSlider,QVBoxLayout,QWidget
+from shiboken6 import delete
 from dd_viewer.frontend.components.primitives import ActionButton,label as plain_label
 
 
 def clock(ms):
     seconds=max(0,ms)//1000
     return f"{seconds//60}:{seconds%60:02d}"
+
+
+def settle_notifications(sender,signal):
+    """Make ``sender`` look up its Python overrides of (dis)connectNotify now, on this thread.
+
+    Qt's audio thread disconnects from the audio output while it holds a Qt lock. The first such call
+    on an object made in Python waits for the interpreter lock, and the main thread may hold that one
+    while it waits for the Qt lock: the program then stops for good. The answer is kept per object, so
+    asking once here means the audio thread never has to.
+    """
+    probe=QObject()
+    signal.connect(probe.deleteLater)
+    delete(probe)      # ends the connection the way the audio thread does
 
 
 class MediaPlayer(QWidget):
@@ -27,6 +41,7 @@ class MediaPlayer(QWidget):
         column.setContentsMargins(0,0,0,0)
         self.player=QMediaPlayer(self)
         self.audio=QAudioOutput(self)
+        settle_notifications(self.audio,self.audio.volumeChanged)
         self.player.setAudioOutput(self.audio)
         self.screen=None
         if video:
