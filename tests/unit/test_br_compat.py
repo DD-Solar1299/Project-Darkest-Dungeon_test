@@ -187,3 +187,17 @@ def test_refusals_write_nothing(world):
     assert write(["quirk brave"], digest, accepted=True) == "has_errors"
     assert write(["quirk kleptomaniac"], digest, accepted=True, destination=str(world.br)) in ("source_or_program_folder", "steam_library")
     assert not (world.app / "exports").exists()
+
+
+def test_an_install_with_mode_monsters_and_add_ons(world):
+    """Seen in a real install: a monster under modes/, an add-on DLC folder and a tool's folder."""
+    court = "dlc/580100_crimson_court/features/crimson_court"
+    dd1 = put(world.tmp / "installed" / "DarkestDungeon", {
+        **ORIGINAL,
+        f"{court}/modes/bloodmoon/monsters/sapper/sapper_D/sapper_D.info.darkest": "display: .size 1\n",
+        "dlc/000000_fan_hero/shared/quirk/fan.quirk_library.json": j({"quirks": [{"id": "fan_quirk"}]}),
+        "ddmodloader/x/shared/quirk/tool.quirk_library.json": j({"quirks": [{"id": "tool_quirk"}]})})
+    answer = world.service.missing(br=str(world.br), dd1=str(dd1))
+    names = {r["id"] for r in answer["rows"]}
+    assert answer["refused"] is None and answer["test"][-1] == "monster hag_B"
+    assert {"hag_A", "fly_A", "kleptomaniac"} <= names and not names & {"sapper_D", "fan_quirk", "tool_quirk"}

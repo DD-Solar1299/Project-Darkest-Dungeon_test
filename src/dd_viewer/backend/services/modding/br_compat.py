@@ -33,6 +33,7 @@ from dd_viewer.backend.settings.ui_layout_storage import _check_root
 from dd_viewer.backend.settings.workspace_export import _write
 from dd_viewer.shared.models.br_convert import REPLACEMENTS
 from dd_viewer.shared.models.curio import loot_table_ids, split_library
+from dd_viewer.shared.models.dlc_package import OFFICIAL_NUMBERS
 from dd_viewer.shared.models.identity import SourceType
 
 SETTING = "br_compat.json"
@@ -43,6 +44,9 @@ MAKES = ("quirk", "disease", "curio_type", "curio", "monster")
 LISTED = (*MAKES, "trinket")
 NAMED = ("effect", "buff", "loot_table")           # looked up by the check on top of br_convert.KINDS
 _DLC = re.compile(r"^dlc/[^/]+/(?:features/[^/]+/)?", re.I)
+# Where the game's own data lives. An install also holds tools (ddmodloader), files of one game mode
+# (modes/bloodmoon) and add-on DLC folders; none of that is the original game's normal campaign.
+_DATA = frozenset(("campaign", "curios", "dungeons", "effects", "heroes", "inventory", "loot", "monsters", "raid", "shared", "trinkets"))
 _BRAINS = r"\.monster_brains\.json$"
 _TEXTS = {"monster": ("str_monstername_",), "quirk": ("str_quirk_",), "disease": ("str_quirk_",),
           "curio": ("str_curio_",), "curio_type": ("str_curio_",)}
@@ -123,15 +127,23 @@ def _ids(node, key=None):
                 yield from _ids(child, key)
 
 
+def _original(low):
+    """Data of the original game or an official DLC, by its path in the install."""
+    if low.startswith("dlc/") and low.split("/")[1].split("_")[0] not in OFFICIAL_NUMBERS:
+        return False
+    return _DLC.sub("", low).split("/")[0] in _DATA
+
+
 class Index:
     """{kind: {lower id: (id, path, data)}} of one game or mod. A later file wins; DLC is read after the base game."""
 
-    def __init__(self, view):
+    def __init__(self, view, only=None):
         self.view = view
         self.all = {k: {} for k in (*LISTED, *NAMED, "brain")}
         self.prologue = self.props_header = None
         for low in sorted(view.files, key=lambda p: (p.startswith("dlc/"), p)):
-            self._read(low)
+            if only is None or only(low):
+                self._read(low)
 
     def _put(self, kind, name, path, data):
         self.all[kind][name.casefold()] = (name, path, data)
@@ -343,7 +355,8 @@ def trial_picks(br_index, dd1_index):
             families[parts[1]] = total + size, drawn or low.endswith(".skel")
     small = []
     for name, low, _ in dd1_index.all["monster"].values():
-        family = families[_DLC.sub("", low).split("/")[1]] if low.count("/") > 1 and "monsters/" in low else (0, False)
+        parts = _DLC.sub("", low).split("/")
+        family = families.get(parts[1], (0, False)) if parts[0] == "monsters" and len(parts) > 2 else (0, False)
         if family[1] and br_index.get("monster", name) is None:
             small.append((len(set(_closure(br_index, dd1_index, [("monster", name)])[0])), family[0], name))
     return picks + [("monster", n) for _, _, n in sorted(small)[:1]]
@@ -596,7 +609,7 @@ class BrCompatService(bc.BrConvertService):
             h.update(f"{low}\0{size}\0{stamp}\0".encode())
         have = self._indexes.get(key)
         if have is None or have[0] != h.digest():
-            have = self._indexes[key] = (h.digest(), Index(view))
+            have = self._indexes[key] = (h.digest(), Index(view, _original if key == "dd1" else None))
         return have[1]
 
     def _content(self, content):
