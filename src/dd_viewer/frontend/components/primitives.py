@@ -1,7 +1,7 @@
 """Common intent-only widgets. Controllers own all service calls."""
 from PySide6.QtCore import Qt,Signal
 from PySide6.QtWidgets import (QLabel,QLineEdit,QPlainTextEdit,QPushButton,QToolButton,QComboBox,QStyledItemDelegate,
-    QTabBar,QTabWidget,QCheckBox,QScrollArea,QFrame,QVBoxLayout,QHBoxLayout)
+    QTabBar,QTabWidget,QCheckBox,QScrollArea,QFrame,QLayout,QVBoxLayout,QHBoxLayout)
 
 
 def label(text="",*,wrap=True):
@@ -15,6 +15,22 @@ def bind_label(widget,text):
     widget.setText(text)
     widget.setAccessibleName(text)
     widget.setToolTip(text)
+
+
+def leave_layout(widget):
+    """Take a widget out of the layout that holds it. Call this before giving it to another layout or parent.
+
+    Otherwise Qt deletes the old layout item by itself and PySide 6.11 may keep its address; a later list entry at
+    the same address can then end the program in QListWidget.clear().
+    """
+    parent=widget.parentWidget()
+    layout=parent.layout() if parent is not None else None
+    if layout is None:
+        return
+    for holder in (layout,*layout.findChildren(QLayout)):
+        if holder.indexOf(widget)>=0:
+            holder.removeWidget(widget)
+            return
 
 
 class ActionButton(QPushButton):

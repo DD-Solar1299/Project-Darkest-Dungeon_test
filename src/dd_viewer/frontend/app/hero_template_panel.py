@@ -34,7 +34,7 @@ from dd_viewer.frontend.components.primitives import (
     SelectField,
     TextField,
 )
-from dd_viewer.frontend.components.primitives import label as plain_label
+from dd_viewer.frontend.components.primitives import label as plain_label, leave_layout
 from dd_viewer.shared.models.hero_template import (
     BASE_HERO_IDS,
     CATALOG,
@@ -226,6 +226,7 @@ class HeroTemplatePanel(QWidget):
         """Become the "new hero" tab of the Hero Settings sections (added last, so existing
         tab indexes stay the same)."""
         self.tabs = tabs
+        leave_layout(self)
         self.show()
         tabs.addTab(self, self.ui("alpha.herotpl.tab"))
 

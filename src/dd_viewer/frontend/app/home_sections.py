@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (QApplication, QBoxLayout, QFrame, QGridLayout, QH
 from dd_viewer.frontend.app.shortcut_panel import shortcut_label
 from dd_viewer.frontend.components.bar_chart import BarChart, BarLegend, BarRow
 from dd_viewer.frontend.components.icons import set_icon, tint
-from dd_viewer.frontend.components.primitives import ActionButton, IntentToolButton, bind_label, titled_card
+from dd_viewer.frontend.components.primitives import ActionButton, IntentToolButton, bind_label, leave_layout, titled_card
 from dd_viewer.frontend.components.primitives import label as plain_label
 from dd_viewer.modules import load
 from dd_viewer.shared.models.home_overview import WORK_KINDS
@@ -313,7 +313,8 @@ class TileGrid(QWidget):
         for column in range(self.most):
             self.grid.setColumnStretch(column, 1 if column < columns else 0)
         for index, widget in enumerate(self.tiles):
-            self.grid.addWidget(widget, index // columns, index % columns)      # moves it when it is already there
+            leave_layout(widget)
+            self.grid.addWidget(widget, index // columns, index % columns)
         self.columns = columns
 
     def resizeEvent(self, event):

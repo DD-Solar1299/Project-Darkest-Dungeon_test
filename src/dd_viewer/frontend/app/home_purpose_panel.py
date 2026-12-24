@@ -9,7 +9,7 @@ from dataclasses import replace
 from PySide6.QtCore import QPoint,QRect
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QSizePolicy
 from dd_viewer.frontend.components.icons import set_icon,tint
-from dd_viewer.frontend.components.primitives import IntentToolButton,bind_label,titled_card,label as plain_label
+from dd_viewer.frontend.components.primitives import IntentToolButton,bind_label,leave_layout,titled_card,label as plain_label
 from dd_viewer.frontend.app.extension_panel import ExtensionHomeSection
 from dd_viewer.frontend.app.home_drop import HomeDrop
 from dd_viewer.frontend.app.home_sections import AddSection,ShortcutSection,StatusSection,TileGrid,muted
@@ -194,6 +194,7 @@ class HomePurposePanel(QWidget):
         first=next((self.heads[k] for k in layout.home_sections if k in shown and k in self.heads),None)
         bind_label(self.arrange_button,ui(P+"arrange"))
         tint(self.arrange_button,self.shell.colors)
+        leave_layout(self.arrange_button)
         if first is not None:
             first.layout().addWidget(self.arrange_button)
         else:
