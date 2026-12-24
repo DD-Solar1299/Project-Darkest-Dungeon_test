@@ -6,8 +6,10 @@ languages, status and search decide what is asked.
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QAbstractItemView,QGroupBox,QHBoxLayout,QHeaderView,QPlainTextEdit,QTableWidget,QTableWidgetItem,QVBoxLayout,QWidget
+from dd_viewer.shared.models.languages import translation_target
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton,ChoiceField,ReadOnlyText,SelectField,label as plain_label
+from dd_viewer.frontend.ui_language import UiWords
 
 COLUMNS=("text","source","answer","check")
 
@@ -18,7 +20,7 @@ class TextAiView(QWidget):
         super().__init__()
         self.setObjectName("textAi")
         self.shell,self.book,self.desk,self.rows=shell,book,desk,rows
-        self.languages=("english","koreana")
+        self.languages=("english",translation_target(shell.language))
         self.batches=()
         self.replies={}                         # batch → Reply
         self.answers={}                         # batch → what stands in the answer field
@@ -116,7 +118,7 @@ class TextAiView(QWidget):
         if self.shown>=0:
             self.answers[self.shown]=self.answer.toPlainText()
         asks=self.asks()
-        self.request.setPlainText(self.desk.request(asks,*self.languages,self.shell.language) if asks else "")
+        self.request.setPlainText(self.desk.request(asks,*self.languages,UiWords(self.shell.language)) if asks else "")
         if index!=self.shown:
             self.answer.setPlainText(self.answers.get(index,""))
         self.shown=index
@@ -153,7 +155,7 @@ class TextAiView(QWidget):
         self.table.setRowCount(len(candidates))
         for i,c in enumerate(candidates):
             ask=asks[c.number-1]
-            about=self.desk.about(ask.key,self.shell.language,[a.key for a in asks])
+            about=self.desk.about(ask.key,UiWords(self.shell.language),[a.key for a in asks])
             cells=(f"{c.number}. {about}",ask.source,c.text,"\n".join(map(self.warning,c.warnings)) or self.say("fine"))
             for column,text in enumerate(cells):
                 item=QTableWidgetItem(text);item.setToolTip(ask.key if column==0 else text)

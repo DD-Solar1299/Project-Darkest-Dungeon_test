@@ -1,6 +1,7 @@
 """App-only preference snapshots, separate from game/index/workspace state."""
 from dataclasses import dataclass
 from enum import Enum
+from dd_viewer.shared.models.languages import GAME_LANGUAGE_VALUES
 from dd_viewer.shared.models.identity import RecordRef,SourceType,require_text,require_revision
 
 SOURCE_TYPES=(SourceType.BASE_GAME,SourceType.LOCAL_MOD,SourceType.STEAM_MOD,SourceType.USER_CUSTOM)
@@ -104,7 +105,7 @@ class SettingsSnapshot:
 
     def __post_init__(self):
         require_revision(self.revision,"settings revision")
-        if self.theme not in ("dark","light","system") or self.ui_language not in UI_LANGUAGE_VALUES or self.game_language not in ("english","koreana"):
+        if self.theme not in ("dark","light","system") or self.ui_language not in UI_LANGUAGE_VALUES or self.game_language not in GAME_LANGUAGE_VALUES:
             raise ValueError("unsupported appearance or language")
         if self.search_mode not in ("auto","enter") or type(self.history_enabled) is not bool:
             raise ValueError("invalid search preference")

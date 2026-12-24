@@ -64,9 +64,31 @@ START_NOTE="""DD Viewer 실행 방법
 """
 
 
+START_NOTE_ENGLISH="""How to start DD Viewer
+
+1. Right-click the ZIP file you received and choose "Extract All".
+   (The program does not start from inside the ZIP file.)
+2. Open the extracted "DD Viewer" folder.
+3. Double-click "DD Viewer.exe". You do not need Python or anything else.
+
+- If "Windows protected your PC" appears, choose "More info" > "Run anyway".
+  It appears because the program is not signed yet.
+- The program starts in the language of your computer. You can change it at the top right.
+- The "_internal" folder holds parts of the program. Do not move the .exe on its own.
+- "dd1-mcp.exe" is started by AI programs. You do not start it yourself. (Settings > CFG-09)
+- To start from the desktop, make a shortcut to "DD Viewer.exe".
+- Your game, mods and saves are only read, never changed.
+- If something fails, send this file: %LOCALAPPDATA%\\DDViewer\\logs\\dd-viewer.log
+- To remove the program, delete the folder. Settings and working copies stay in %LOCALAPPDATA%\\DDViewer.
+
+Version {version} / code {commit}
+"""
+
+
 def add_start_note(folder,app_version,commit):
-    """Write the how-to-start note beside the program folder (BOM so old Notepad reads it)."""
+    """Write the how-to-start notes beside the program folder (BOM so old Notepad reads it)."""
     (Path(folder)/"실행방법.txt").write_text(START_NOTE.format(version=app_version,commit=commit),encoding="utf-8-sig")
+    (Path(folder)/"How to start.txt").write_text(START_NOTE_ENGLISH.format(version=app_version,commit=commit),encoding="utf-8-sig")
 
 
 def main():

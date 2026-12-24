@@ -34,11 +34,13 @@ class BuildLibraryPanel(QWidget):
         group.addWidget(self.recommendation)
         self.roles={}
         row=QHBoxLayout()
+        self.role_labels=[]
         for role in ROLES:
             combo=QComboBox()
             for label,value in (("—",""),("Primary","PRIMARY"),("Secondary","SECONDARY")):combo.addItem(label,value)
             col=QVBoxLayout()
-            col.addWidget(QLabel(role))
+            self.role_labels.append(QLabel())
+            col.addWidget(self.role_labels[-1])
             col.addWidget(combo)
             row.addLayout(col)
             self.roles[role]=combo
@@ -101,6 +103,8 @@ class BuildLibraryPanel(QWidget):
         self.name.setPlaceholderText(ui("hint.build_name"))
         for widget,key in ((self.save_meta,"action.save_user_roles_tags_session"),(self.save_new,"action.save_new"),(self.update_saved,"action.update_selected"),(self.load_saved,"action.load_recheck"),(self.copy_saved,"action.duplicate"),(self.delete_saved,"action.delete"),(self.save_partial,"action.save_checked_partial_copy")):
             widget.setText(ui(key))
+        for number,label in enumerate(self.role_labels,1):
+            label.setText(ui(f"alpha.words.role.{number}"))
         for combo in self.roles.values():
             combo.setItemText(1,ui("field.primary"))
             combo.setItemText(2,ui("field.secondary"))
@@ -168,8 +172,9 @@ class BuildLibraryPanel(QWidget):
         if snapshot is None:
             self.recommendation.setText(self.panel.shell.ui("label.no_current_exact_hero"))
             return
-        rec=snapshot.initial_recommendation
-        label=self.panel.shell.ui("label.user_provided_initial_recommendation_not_official")+(" | ".join(rec) if rec else "NO BOUND ROW")
+        ui=self.panel.shell.ui
+        rec=[ui(f"alpha.words.recommended.{snapshot.hero_ref.data_id}.{n}") for n in (1,2,3)] if snapshot.initial_recommendation else None
+        label=self.panel.shell.ui("label.user_provided_initial_recommendation_not_official")+(" | ".join(rec) if rec else ui("alpha.words.recommended.none"))
         self.recommendation.setText(label+self.panel.shell.ui("status.original_game_tags")+snapshot.original_tags_status+self.panel.shell.ui("status.analysis")+snapshot.analysis_tags_status)
 
     def load_meta_fields(self,value):
@@ -178,7 +183,8 @@ class BuildLibraryPanel(QWidget):
             combo.setCurrentIndex(combo.findData(mode))
         for n,w in enumerate(self.ranks,1):w.setChecked(value is not None and n in value.recommended_ranks)
         self.tags.setPlainText("\n".join(value.tags) if value is not None else "")
-        labels=(*value.primary,*value.secondary,*value.tags) if value is not None else ()
+        names={role:self.panel.shell.ui(f"alpha.words.role.{n}") for n,role in enumerate(ROLES,1)}
+        labels=(*(names[r] for r in (*value.primary,*value.secondary)),*value.tags) if value is not None else ()
         self.hashtags.setText(self.panel.shell.ui("label.saved_user_tags")+" ".join("#"+x for x in labels))
 
     def record_changed(self,*_):

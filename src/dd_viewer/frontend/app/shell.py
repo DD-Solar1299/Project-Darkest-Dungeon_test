@@ -5,7 +5,8 @@ from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout
     QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy)
 from dd_viewer.frontend.components.primitives import IntentToolButton,SelectField,ScrollContainer,SummaryCard,label as plain_label,CommittedSearchInput
 from dd_viewer.frontend.components.state import count_text
-from dd_viewer.frontend.ui_language import ui_text
+from dd_viewer.frontend.ui_language import from_text,ui_text,ALIASES
+from dd_viewer.frontend.components.qt_words import use_qt_words
 from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
 from dd_viewer.frontend.app.navigation_state import NavigationState
 from dd_viewer.shared.models.navigation import RouteSupport,RouteResolution
@@ -502,7 +503,7 @@ class AppShell(QMainWindow):
         return ui_text(self.language,key)
 
     def tr_pair(self,ko,en):
-        return ko if self.language in ("ko","koreana","ko-x-project") else en
+        return ko if self.language in ("ko","koreana","ko-x-project") else from_text(self.language,en)
 
     def reason(self,support):
         return self.ui("label.v2_unsupported_in_v1") if support is RouteSupport.DEFERRED else self.ui("label.implementation_pending")
@@ -549,7 +550,8 @@ class AppShell(QMainWindow):
         if hasattr(self,"_system_dark"):
             self.colors=tokens(theme,system_dark=self._system_dark)
             self.setPalette(palette(theme,system_dark=self._system_dark))
-            self.setStyleSheet(stylesheet(theme,system_dark=self._system_dark))
+            self._painted_language=ALIASES.get(self.language,self.language)
+            self.setStyleSheet(stylesheet(theme,system_dark=self._system_dark,language=self._painted_language))
             for button in self.findChildren(QToolButton):
                 tint(button,self.colors)
             if hasattr(self,"search_dropdown"):
@@ -627,7 +629,15 @@ class AppShell(QMainWindow):
         if self.read_panel is not None:
             self.read_panel.enter_search()
 
+    def follow_language(self):
+        """Fonts and Qt's own words (Yes, No, Cancel, the color dialog) for the program language."""
+        language=ALIASES.get(self.language,self.language)
+        use_qt_words(language)
+        if getattr(self,"_painted_language",language)!=language:
+            self.preview_theme(self._theme)
+
     def retranslate(self):
+        self.follow_language()
         t=self.tr_pair
         route=self.state.service.route(self.state.active_route)
         group=self.state.service.route(route.group_id) if route and route.group_id else None

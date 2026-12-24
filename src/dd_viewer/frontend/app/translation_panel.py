@@ -13,11 +13,12 @@ from dd_viewer.frontend.components.primitives import ActionButton,SelectField,Te
 from dd_viewer.shared.contracts.query import Query,PageRequest
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.models.languages import GAME_LANGUAGE_VALUES,translation_target
 from dd_viewer.shared.models.translation import STATUSES,MAX_TEXT,TranslationPage
 
 ROUTE="tools.translation"
 PAGE=200
-LANGUAGES=("english","koreana","schinese","japanese","french","german","spanish","brazilian","russian","polish","italian","czech")
+LANGUAGES=GAME_LANGUAGE_VALUES
 FILTERS=("ALL","UNTRANSLATED",*STATUSES)
 
 
@@ -44,7 +45,7 @@ class TranslationPanel(QWidget):
             for lang in LANGUAGES:
                 box.addItem(lang,lang)
         self.reference.setCurrentIndex(LANGUAGES.index("english"))
-        self.target.setCurrentIndex(LANGUAGES.index("koreana"))
+        self.target.setCurrentIndex(LANGUAGES.index(translation_target(shell.language)))
         self.status_filter=SelectField()
         self.status_filter.setObjectName("translationStatusFilter")
         self.source_label=plain_label();self.reference_label=plain_label();self.target_label=plain_label()

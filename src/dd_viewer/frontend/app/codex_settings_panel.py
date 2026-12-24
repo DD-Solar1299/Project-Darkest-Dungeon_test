@@ -219,7 +219,7 @@ class CodexSettingsPanel(QWidget):
         for setter, key in self.texts:
             setter(self.say(key))
         for i, kind in enumerate(DRAFT_TYPES):
-            self.type_box.setItemText(i, kind.label(self.shell.language))
+            self.type_box.setItemText(i, self.shell.tr_pair(kind.ko, kind.en))
         self.table.setHorizontalHeaderLabels([self.say("set.field"), self.say("set.old"), self.say("set.new")])
         self._show_basket()
         self._show_saves()
@@ -537,7 +537,7 @@ class CodexSettingsPanel(QWidget):
     def _show_basket(self):
         self.basket_list.clear()
         for draft in self.basket:
-            self.basket_list.addItem(f"{DRAFT_BY_ID[draft.type_id].label(self.shell.language)} · {self._draft_id(draft)}")
+            self.basket_list.addItem(f"{self.shell.tr_pair(DRAFT_BY_ID[draft.type_id].ko, DRAFT_BY_ID[draft.type_id].en)} · {self._draft_id(draft)}")
 
     def edit_again(self):
         row = self.basket_list.currentRow()

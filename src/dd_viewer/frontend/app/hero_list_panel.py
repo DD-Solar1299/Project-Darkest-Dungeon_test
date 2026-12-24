@@ -7,6 +7,7 @@ from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.identity import SourceType
+from dd_viewer.shared.models.languages import GAME_LANGUAGES
 from dd_viewer.shared.models.preferences import Pin,FavoriteTarget,FavoriteKind
 from dd_viewer.frontend.app.hero_image_preview import standing_label
 from dd_viewer.frontend.app.source_text import source_text
@@ -59,7 +60,6 @@ class HeroListPanel(QWidget):
         self.page_size=QComboBox()
         for count in (12,24,48,96):self.page_size.addItem(str(count),count)
         self.page_size.setCurrentIndex(1)
-        self.page_size.setAccessibleName('페이지당 카드 수 / Cards per page')
         self.filter_button=QPushButton()
         self.filter_button.clicked.connect(lambda:self.filter_box.setVisible(not self.filter_box.isVisible()))
         for w in (self.search,self.refresh,self.filter_button):row.addWidget(w)
@@ -126,7 +126,7 @@ class HeroListPanel(QWidget):
                                   ("dialogues","대사 (미확인)","Dialogues (unknown)"),("skins","스킨 (미확인)","Skins (unknown)"))
                                   for arrow,prefix in ((" ↑",""),(" ↓","-"))]),
                               (self.mode,[(self.shell.ui("label.grid"),"grid"),(self.shell.ui("label.horizontal"),"horizontal")]),
-                              (self.reference,[(self.shell.ui("label.no_reference_language"),None),("English","english"),("한국어","koreana")])):
+                              (self.reference,[(self.shell.ui("label.no_reference_language"),None),*((name,value) for value,name in GAME_LANGUAGES)])):
             old=combo.currentData()
             combo.blockSignals(True)
             combo.clear()
@@ -134,6 +134,7 @@ class HeroListPanel(QWidget):
             combo.setCurrentIndex(max(0,combo.findData(old)))
             combo.blockSignals(False)
         self.search.setPlaceholderText(self.shell.ui("hint.search_hero_name_or_id"))
+        self.page_size.setAccessibleName(self.shell.ui("alpha.words.cards_per_page"))
         self.refresh.setText(self.shell.ui("action.load_list"))
         self.next.setText(self.shell.ui("action.next_page"))
         self.previous.setText(self.shell.ui("alpha.fa08.hero_list_panel.1"))

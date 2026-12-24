@@ -32,7 +32,7 @@ def configure_logging(root):
 def show_error(message):
     if sys.platform == 'win32':
         import ctypes
-        ctypes.windll.user32.MessageBoxW(None, message, 'DD Viewer — 실행 오류', 0x10)
+        ctypes.windll.user32.MessageBoxW(None, message, 'DD Viewer — 실행 오류 / Error', 0x10)
     elif sys.stderr is not None:
         print(message, file=sys.stderr)
 
@@ -48,6 +48,7 @@ def main():
         def report(kind, value, traceback):
             logger.error('Unhandled application exception', exc_info=(kind, value, traceback))
             show_error('작업 중 오류가 발생했습니다. 로그를 확인한 뒤 다시 실행해 주세요.\n'
+                       'Something went wrong. Check the log, then start the program again.\n'
                        + str(root / 'logs' / 'dd-viewer.log'))
         sys.excepthook = report
         try:
@@ -57,9 +58,10 @@ def main():
     except Exception as exc:
         if logger:
             logger.exception('Application initialization failed')
-        show_error('DD Viewer를 시작하지 못했습니다.\n' + str(exc) +
-                   '\n설치 파일로 복구하거나 로그를 확인해 주세요.\n' +
-                   (str(root / 'logs' / 'dd-viewer.log') if logger else '로그 폴더를 만들 수 없습니다.'))
+        show_error('DD Viewer를 시작하지 못했습니다. / DD Viewer could not start.\n' + str(exc) +
+                   '\n설치 파일로 복구하거나 로그를 확인해 주세요.\n'
+                   'Repair it with the installer, or check the log.\n' +
+                   (str(root / 'logs' / 'dd-viewer.log') if logger else '로그 폴더를 만들 수 없습니다. / The log folder could not be made.'))
         return 1
     finally:
         if logger:

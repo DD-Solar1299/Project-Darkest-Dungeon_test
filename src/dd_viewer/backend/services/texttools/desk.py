@@ -22,6 +22,9 @@ class TextDesk:
 
     @staticmethod
     def words(ui_language):
+        """The words to write with: a program language, or its table when the caller has more languages than these two."""
+        if not isinstance(ui_language, str):
+            return ui_language
         return strings("ko" if ui_language == "koreana" else "en")
 
     def about(self, key, ui_language, others=()):

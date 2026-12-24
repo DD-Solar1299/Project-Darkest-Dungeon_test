@@ -39,6 +39,17 @@ SPACING=MappingProxyType({"xs":4,"s":8,"m":12,"l":16,"xl":24})
 TYPE_SIZE=MappingProxyType({"caption":12,"body":13,"panel":15,"title":22})
 RADIUS=MappingProxyType({"control":5,"card":8})
 FONT_FAMILIES=("Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI","Noto Sans CJK KR")
+# Chinese, Japanese and Korean draw the same character differently, so each starts with its own fonts.
+# The rest of the list stays for the other languages' names. Fonts that are not installed are skipped.
+_LATIN_FONTS=("Segoe UI","Noto Sans")
+_FONTS_FIRST=MappingProxyType({"ko":(),"ko-x-project":(),"ja":("Yu Gothic UI","Meiryo","Noto Sans CJK JP"),
+    "zh-CN":("Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC"),
+    "zh-TW":("Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans CJK TC")})
+
+
+def font_families(language):
+    """The fonts for this program language, best first."""
+    return tuple(dict.fromkeys((*_FONTS_FIRST.get(language,_LATIN_FONTS),*FONT_FAMILIES)))
 
 
 def _is_dark(theme,system_dark):
@@ -149,13 +160,13 @@ def palette(theme,*,system_dark=True):
     return result
 
 
-def stylesheet(theme,*,system_dark=True):
+def stylesheet(theme,*,system_dark=True,language="ko"):
     c=tokens(theme,system_dark=system_dark)
     image=":/dd_viewer/theme/"+("dark" if QColor(c["surface_input"]).lightness()<128 else "light")+"_"
     r,card=RADIUS["control"],RADIUS["card"]
     if _look is not None and _look.corner is not None:
         r,card=_look.corner,_look.corner and _look.corner+3
-    fonts=",".join(f'"{name}"' for name in FONT_FAMILIES)
+    fonts=",".join(f'"{name}"' for name in font_families(language))
     sheet=f"""
         QWidget {{ color:{c['text_primary']}; font-family:{fonts}; font-size:{TYPE_SIZE['body']}px; }}
         QMainWindow {{ background:{c['bg_app']}; }}

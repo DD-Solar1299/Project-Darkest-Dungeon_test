@@ -16,6 +16,7 @@ from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SO
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.frontend.app.document_link import document_button
 from dd_viewer.frontend.app.source_text import source_text
+from dd_viewer.frontend.ui_language import from_text
 from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE,CatalogList,CatalogDetail,MAX_TEXT
 from dd_viewer.frontend.app.hero_image_preview import preview
 
@@ -256,12 +257,12 @@ class CatalogPanel(QWidget):
     def _row_name(self,name):
         """File field names with a known meaning are shown in words; others stay as written."""
         if self.category is None or self.category.category_id!="monster":
-            return name
+            return from_text(self.shell.language,name)
         for key in ("alpha.monster.stat."+name,"alpha.monster."+name):
             text=self.ui(key)
             if text!=key:
                 return text
-        return name
+        return from_text(self.shell.language,name)
 
     def _place_links(self,grid,links):
         """Three to a row: one long row would push the whole page sideways."""
@@ -270,7 +271,7 @@ class CatalogPanel(QWidget):
         grid.setColumnStretch(3,1)
 
     def _link_button(self,link):
-        button=ActionButton(source_text(self.shell,link.label))
+        button=ActionButton(source_text(self.shell,from_text(self.shell.language,link.label)))
         button.setObjectName("catalogLink")
         # The address is internal; the user only sees the label.
         button.setProperty("catalogAddress",link.address)
@@ -310,7 +311,7 @@ class CatalogPanel(QWidget):
             grid=QGridLayout(box)
             for r,(name,value) in enumerate(section.rows):
                 key=QLabel(self._row_name(name));key.setTextFormat(Qt.TextFormat.PlainText)
-                val=QLabel(value);val.setTextFormat(Qt.TextFormat.PlainText);val.setWordWrap(True)
+                val=QLabel(from_text(self.shell.language,value) if value in ("Yes","No","예","아니요") else value);val.setTextFormat(Qt.TextFormat.PlainText);val.setWordWrap(True)
                 val.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
                 grid.addWidget(key,r,0,Qt.AlignmentFlag.AlignTop)
                 grid.addWidget(val,r,1)

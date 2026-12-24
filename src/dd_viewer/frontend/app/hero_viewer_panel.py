@@ -117,7 +117,6 @@ class HeroViewerPanel(QWidget):
         self.skin=QComboBox()
         self.skin.setIconSize(QSize(40,40))
         self.roster=QLabel()
-        self.roster.setToolTip(self.shell.ui("hint.roster_portrait_only"))
         self.preview_row.addWidget(self.roster)
         self.preview_row.addWidget(self.skin)
         self.extended=QPushButton()
@@ -227,6 +226,7 @@ class HeroViewerPanel(QWidget):
         return self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
     def translate(self):
         ui=self.shell.ui
+        self.roster.setToolTip(ui("hint.roster_portrait_only"))
         for widget,key in ((self.static_preview_label,"label.static_preview_blocked_a03"),(self.hover,"label.hover_description"),(self.description,"label.description"),(self.pin_description,"label.pin_description"),(self.effect_detail,"alpha.ui.open_effect_buff")):
             widget.setText(ui(key))
         relabel_choice(self.files,None,self.shell.ui("field.select_exact_context_file"))

@@ -12,6 +12,7 @@ from dd_viewer.frontend.app.translation_panel import PAGE,TranslationPanel
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton
 from dd_viewer.shared.models.text_colours import resolve
+from dd_viewer.frontend.ui_language import UiWords
 
 MAX_MENU=40
 BOOK="book"
@@ -163,8 +164,8 @@ class TextTranslationView(TranslationPanel):
         if self.current is not None:
             self.detail_target.setPlainText(self.text_of(rows[index]))
             key=rows[index].key
-            rules=self.desk.rules(key,self.page.target_language,self.shell.language)
-            self.detail_meta.setText("\n".join([self.desk.about(key,self.shell.language,[r.key for r in rows]),self.detail_meta.text(),
+            rules=self.desk.rules(key,self.page.target_language,UiWords(self.shell.language))
+            self.detail_meta.setText("\n".join([self.desk.about(key,UiWords(self.shell.language),[r.key for r in rows]),self.detail_meta.text(),
                 *([self.ui("alpha.texttools.rules").format(text=" ".join(rule for _,rule in rules))] if rules else [])]))
         self.filling=False
         self.update_preview()
