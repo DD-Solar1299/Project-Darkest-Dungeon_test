@@ -19,7 +19,8 @@ Registered folders are remembered. After a restart, select the sources and refre
 - **Left menu**: click a group to open its pages.
 - **(+)**: shortcut window. Pin a shortcut to keep it in the top bar.
 - **Ctrl+Shift+F**: quick lookup, a small window that can stay on top of the game.
-- **Search box**: find by name or ID. Click the empty box for recent searches.
+- **Search box**: type a name or ID. Recent searches, pages and matching items appear below; click one to open it, or press Enter for all results.
+- **Hero card**: click a hero in the hero list. Click the name on the card to highlight it and show the guild background.
 - **Arrows, bottom right**: back and forward.
 - **Arrange page** on Home: hide or reorder its sections.
 
@@ -55,7 +56,7 @@ A DLC added to an estate cannot be removed. Ask the author before you share a re
 
 ## 5. Resource Manager and translation
 
-Collect files in one **book**, edit them there and export the book as a mod. A book holds copies, so originals stay unchanged. Pick a book, then use the tabs: pictures and skins (crop, recolour, combine), texts (translation, text colours, fonts, word list, tone), sound and video or animation (replace with finished files), and game UI (position, size, colour). For AI translation, copy the request into any AI and paste the answer back; only the lines you pick go into the book.
+Collect files in one **book**, edit them there and export the book as a mod. A book holds copies, so originals stay unchanged. Pick a book, narrow the files by source, resource type and group (hero, monster and so on), then use the tabs: pictures and skins (crop, recolour, combine), texts (translation, text colours, fonts, word list, tone), sound and video or animation (replace with finished files), and game UI (position, size, colour). For AI translation, copy the request into any AI and paste the answer back; only the lines you pick go into the book.
 
 ## 6. Program language and look
 
@@ -67,7 +68,7 @@ Turn on the local API in Settings > CFG-09. It is off by default and starts with
 
 ## 8. Files and problems
 
-Settings, saved copies, exports and logs are in `%LOCALAPPDATA%\DDViewer`. Files made with Document Export go to your Downloads folder. Copy that folder to back it up. To update, replace only the program folder.
+Settings, saved copies, exports and logs are in `%LOCALAPPDATA%\DDViewer`. Copy that folder to back it up. To update, replace only the program folder. Files made with Document Export go to your Downloads folder.
 
 | Problem | Try |
 |---|---|
