@@ -15,7 +15,7 @@ from PySide6.QtWidgets import QHBoxLayout, QTextBrowser, QVBoxLayout, QWidget
 from dd_viewer.frontend.components.primitives import ActionButton
 from dd_viewer.frontend.components.primitives import label as plain_label
 
-REPOSITORY = "DD-Solar1299/Project-Darkest-Dungeon_test"  # change here when releases move
+REPOSITORY = "DD-Solar1299/DD-Viewer"  # change here when releases move
 LATEST_URL = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 DOWNLOAD_URL = f"https://github.com/{REPOSITORY}/releases"
 REPORT_URL = f"https://github.com/{REPOSITORY}/issues/new?template=bug_report.yml"

@@ -4,7 +4,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from dd_viewer.shared.models import DataRecord, HeroData, FileRef, Relation, SpineResourceSet
+import pytest
+
+from dd_viewer.shared.models import DataRecord, HeroData, FileRef, Relation, SourceType, SpineResourceSet
 
 def test_canonical_model_identity():
     from backend.discovery import source_discovery
@@ -45,3 +47,9 @@ def test_shared_models_import_in_isolated_process(tmp_path):
         "{'backend','PySide6','PyQt6','sqlite3'} for n in sys.modules)"
     )
     subprocess.run([sys.executable, "-I", "-c", code], cwd=tmp_path, check=True)
+
+
+def test_legacy_discovery_does_not_register_save_scope(tmp_path):
+    from backend.discovery.source_discovery import SourceDiscovery
+    with pytest.raises(ValueError):
+        SourceDiscovery().register_root(SourceType.SAVE, tmp_path)

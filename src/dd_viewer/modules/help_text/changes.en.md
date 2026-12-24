@@ -1,8 +1,8 @@
 # Version history
 
-## 0.2.0 Alpha (in development)
+## 0.2.0 Beta
 
-The program is unfinished and still being tested. No version has been released yet. Included now:
+The first public test version. Features not yet checked in the game are listed in the guide under "Not tested in the game yet". Included now:
 
 - **Browse**: heroes, monsters, curios, dungeons, hamlet and codex, with original and mod comparison
 - **Translate**: find missing and blue text, edit in place, text colours, fonts, word list, tone, AI translation requests, build and read `.loc2`

@@ -27,10 +27,10 @@
 
 ## 새 버전 내기
 
-버전은 `큰 변화.기능 추가.오류 수정`입니다(예: 1.2.3). 저장한 자료를 예전 버전에서 못 쓰게 되면 첫 숫자를 올립니다. 완성 전에는 알파로 표시하고 첫 숫자를 0으로 둡니다.
+버전은 `큰 변화.기능 추가.오류 수정`입니다(예: 1.2.3). 저장한 자료를 예전 버전에서 못 쓰게 되면 첫 숫자를 올립니다. 완성 전에는 베타로 표시하고 첫 숫자를 0으로 둡니다.
 
 1. `pyproject.toml`의 `version`과 `src/dd_viewer/modules/help_text/changes.*.md`를 고친 PR을 병합합니다.
-2. GitHub Actions의 **DD Viewer Windows package**를 `main`에서 실행합니다.
+2. `python scripts/make_public_source.py <빈 폴더>`로 공개할 소스만 골라 공개 저장소 DD-Viewer에 올리고, 그곳에서 GitHub Actions의 **DD Viewer Windows package**와 **DD Viewer Linux and macOS packages**를 실행합니다.
 3. 받은 묶음으로 [출시 체크리스트](RELEASE-CHECKLIST.md)의 "버전마다"를 확인합니다.
 4. ZIP 이름을 `DD-Viewer-<버전>-windows-x64.zip`으로 바꾸고 SHA-256을 구합니다(`Get-FileHash`).
 5. **사용자(배포자)의 승인을 받은 뒤** GitHub Release를 `v<버전>` 태그로 만들고 ZIP, SHA-256, 바뀐 내용을 올립니다.
