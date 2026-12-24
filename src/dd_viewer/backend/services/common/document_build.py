@@ -5,7 +5,7 @@ same as the screens. Values stay as written; nothing is calculated.
 """
 from dataclasses import replace
 import re
-from dd_viewer.backend.parser.animations import MAX_ART, skill_icons
+from dd_viewer.backend.parser.animations import MAX_ART, equipment_icons, skill_icons
 from dd_viewer.backend.resources.catalog_images import attach_icon
 from dd_viewer.backend.resources.hero_images import exact_png
 from dd_viewer.backend.resources.media import read_media
@@ -23,7 +23,7 @@ from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode
 from dd_viewer.shared.models.catalog import CATEGORY_BY_ID, MAX_ITEMS, MAX_TEXT
 from dd_viewer.shared.models.document_export import (CHOICES, HERO, MAX_ENTRIES, MAX_IMAGE_TOTAL, SCOPE_BUILD, SCOPE_LIST, TOWN_KINDS,
-    BuiltEntry, DocSection, DocumentData, DocumentItem, DocumentList, DocumentType)
+    BuiltEntry, DocSection, DocumentData, DocumentItem, DocumentList, DocumentType, pictures)
 from dd_viewer.shared.models.hero_images import MAX_IMAGE_BYTES
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.snapshot import Verification
@@ -34,6 +34,7 @@ SCREEN_BUTTONS = ("alpha.dungeon.open_in", "alpha.monster.open_pages")     # but
 ART = "alpha.catalog.section.art"
 WRITTEN = "alpha.catalog.note.values_as_written"
 OWN = "alpha.document.section."
+TAG = re.compile(rb'^[ \t]*tag:[ \t]*\.id[ \t]+"?([\w-]+)"?', re.M)
 LISTS = ("effect", "buffs")          # fields that hold several names
 RESISTS = ("Stun", "Blight", "Bleed", "Disease", "Move", "Debuff", "Deathblow", "Trap")
 SKILL_FIELDS = ("type", "atk", "dmg", "crit", "heal", "launch", "target", "move", "per_battle_limit", "effect")
@@ -132,7 +133,7 @@ class DocumentService:
                 return failure(ErrorCode.NOT_FOUND, "alpha.catalog.record_missing")
             if (entry.source_label, source_id) not in sources:
                 sources.append((entry.source_label, source_id))
-            entry = self._shape(replace(entry, source_id=source_id), kind)
+            entry = self._shape(replace(entry, source_id=source_id, origin=entry.files[0] if entry.files else ""), kind)
             if entry is None:
                 skipped += 1
                 continue
@@ -142,9 +143,9 @@ class DocumentService:
                     entry = replace(entry, image=None, image_status="LIMIT")
                 else:
                     budget -= len(entry.image)
-            icons = sum(len(i) for s in entry.sections for i in s.icons if i)
+            icons = sum(len(p) for s in entry.sections for i in s.icons for p in pictures(i))
             if icons > budget:
-                left_out += sum(1 for s in entry.sections for i in s.icons if i)
+                left_out += sum(len(pictures(i)) for s in entry.sections for i in s.icons)
                 entry = replace(entry, sections=tuple(replace(s, icons=()) for s in entry.sections))
             else:
                 budget -= icons
@@ -209,39 +210,48 @@ class DocumentService:
         for title, part in (("hero_stats", [r for r in stats if r[0] not in RESISTS]), ("hero_resists", [r for r in stats if r[0] in RESISTS])):
             if part:
                 sections.append(DocSection(OWN + title, tuple(part), note=WRITTEN, page=1))
-        for part, fields in (("weapon", ("atk", "dmg", "crit", "spd")), ("armour", ("def", "prot", "hp", "spd"))):
-            rows = tuple((str(step + 1), _facts(values, fields)) for step, values in hero[part])
-            if rows:
-                sections.append(DocSection(OWN + part, rows, page=3))
+        tags, art = self._own_files(key, files, scopes)
+        if tags:
+            sections.insert(0, DocSection(OWN + "hero_basic", (("tag", ", ".join(tags)),), page=1))
+        equipment = self._equipment(key, hero, art, scopes)
+        if equipment:
+            sections.append(equipment)
         texts = self._catalog._one_text
-        rows, icons, pictures = [], [], self._skill_icons(key, files, scopes)
+        rows, icons, codes, found = [], [], [], self._skill_icons(key, art, scopes)
         for skill in hero["skills"].values():
             name = texts(key[0], language, f"combat_skill_name_{key[2]}_{skill.skill_id}", allowed) or skill.skill_id
             shown = skill.levels if kind is DocumentType.DETAIL else skill.levels[-1:]
             for fields in shown:
                 level = " ".join(fields.get("level", ()))
                 rows.append((readable(name) + (f" (Lv {int(level) + 1})" if level.isdigit() else ""), _facts(fields, SKILL_FIELDS)))
-                icons.append(pictures.get(skill.skill_id))
+                icons.append(found.get(skill.skill_id))
+                codes.append(skill.skill_id)
         if rows:
-            sections.append(DocSection(OWN + "combat_skills", tuple(rows), note=WRITTEN, page=2, icons=tuple(icons) if any(icons) else ()))
-        camp = []
+            sections.append(DocSection(OWN + "combat_skills", tuple(rows), note=WRITTEN, page=2, icons=tuple(icons) if any(icons) else (),
+                codes=tuple(codes)))
+        camp, codes = [], []
         for data_id, found in library(self._store).records(key[0], "skill").items():
             row = found[0].payload
             if data_id.startswith("camp:") and key[2] in (row.get("hero_classes") or ()):
                 skill = data_id[5:]
                 facts = {k: (str(row[k]),) for k in ("cost", "use_limit") if row.get(k) is not None}
+                codes.append(skill)
                 effects = self._camp_effects(data_id, key[0], language, allowed)
                 camp.append((readable(texts(key[0], language, "camping_skill_name_" + skill, allowed) or skill),
                     " · ".join(x for x in (_facts(facts, facts), "effect " + effects if effects else "") if x)))
         if camp:
-            sections.append(DocSection(OWN + "camping_skills", tuple(camp), page=2))
+            sections.append(DocSection(OWN + "camping_skills", tuple(camp), page=2, codes=tuple(codes)))
         if kind is DocumentType.DETAIL:
             effects = self._effects(key, hero, allowed)
             if effects:
                 sections.append(DocSection(OWN + "effects", effects, note=WRITTEN, page=2))
+        special = tuple((label, ", ".join(value for _, value, _ in tokens))
+            for label, _, tokens in hero["parsed"].get("declared_references") or () if tokens)
+        if special:
+            sections.append(DocSection(OWN + "hero_special", special, page=3))
         trinkets = self._trinkets(key, ref, language, allowed)
         if trinkets:
-            sections.append(DocSection(OWN + "own_trinkets", trinkets, page=3))
+            sections.append(DocSection(OWN + "own_trinkets", tuple(row for row, _ in trinkets), page=3, codes=tuple(code for _, code in trinkets)))
         base = next((k for k in heroes if k[2] == key[2] and k != key and ref.source is not SourceType.BASE_GAME
             and self._source_type(k[0]) is SourceType.BASE_GAME), None)
         if base:
@@ -270,24 +280,55 @@ class DocumentService:
                     for k, v in self._store.get(r).parsed_data.get("fields") or () if k != "name")
         return tuple((e, found[e]) for e in wanted if found.get(e))
 
-    def _skill_icons(self, key, files, scopes):
-        """{skill id: PNG}: the picture the hero's art file names for each skill."""
+    def _own_files(self, key, files, scopes):
+        """(tags the hero file gives, (hero folder, bytes of its art file))."""
         scope = next((s for s in scopes if s.ref.source_id == key[0]), None)
         info = next((f for f in files if f.endswith(".info.darkest")), None)
         if scope is None or info is None:
-            return {}
-        art = next((e for e in library(self._store).entries(key[0]) if e.ref.path == info[:-len(".info.darkest")] + ".art.darkest"), None)
+            return (), ("", b"")
+        wanted = (info, info[:-len(".info.darkest")] + ".art.darkest")
+        raw = dict.fromkeys(wanted, b"")
+        for e in library(self._store).entries(key[0]):
+            if e.ref.path in raw:
+                try:
+                    raw[e.ref.path] = read_media(scope, e.ref, max_bytes=MAX_ART)
+                except (OSError, ValueError):
+                    pass
+        tags = tuple(dict.fromkeys(t.decode("ascii") for t in TAG.findall(raw[info])))
+        return tags, (info.rpartition("/")[0], raw[wanted[1]])
+
+    def _icon(self, key, path, scopes):
+        scope, found = next(s for s in scopes if s.ref.source_id == key[0]), self._store.resource_entry(key[0], path)
+        image = exact_png(scope, found[0].ref, found[1], role="ICON", budget=[MAX_IMAGE_BYTES], size_bytes=found[0].size_bytes) if found else None
+        return image.png if image is not None and image.png else None
+
+    def _skill_icons(self, key, art, scopes):
+        """{skill id: PNG}: the picture the hero's art file names for each skill."""
+        folder, raw = art
         try:
-            names = skill_icons(read_media(scope, art.ref, max_bytes=MAX_ART)) if art else {}
-        except (OSError, ValueError):
+            found = {skill: self._icon(key, f"{folder}/{key[2]}.ability.{name}.png", scopes) for skill, name in skill_icons(raw).items()}
+        except ValueError:
             return {}
-        out = {}
-        for skill, name in names.items():
-            found = self._store.resource_entry(key[0], f"{info.rpartition('/')[0]}/{key[2]}.ability.{name}.png")
-            image = exact_png(scope, found[0].ref, found[1], role="ICON", budget=[MAX_IMAGE_BYTES], size_bytes=found[0].size_bytes) if found else None
-            if image is not None and image.png:
-                out[skill] = image.png
-        return out
+        return {skill: icon for skill, icon in found.items() if icon}
+
+    def _equipment(self, key, hero, art, scopes):
+        """Weapon and armour of one step on one line, with both pictures."""
+        folder, raw = art
+        try:
+            names = equipment_icons(raw)
+        except ValueError:
+            names = {}
+        steps, icons = {}, {}
+        for part, fields in (("weapon", ("atk", "dmg", "crit", "spd")), ("armour", ("def", "prot", "hp", "armour_spd"))):
+            for step, values in hero[part]:
+                if part == "armour" and any(v.strip("0") for v in values.get("spd") or ()):     # both have a speed; armour is almost always 0
+                    values = {**values, "armour_spd": values["spd"]}
+                steps.setdefault(step, []).append(_facts(values, fields))
+                name = names.get(part, {}).get(step)
+                icons.setdefault(step, []).append(self._icon(key, f"{folder}/icons_equip/{name}", scopes) if name else None)
+        rows = tuple((str(step + 1), " · ".join(x for x in steps[step] if x)) for step in sorted(steps))
+        icons = tuple(tuple(filter(None, icons[step])) or None for step in sorted(steps))
+        return DocSection(OWN + "equipment", rows, page=3, icons=icons if any(icons) else ()) if rows else None
 
     def _trinkets(self, key, ref, language, allowed):
         """Trinkets that name this hero, from the hero's own source and the original game."""
@@ -299,7 +340,7 @@ class DocumentService:
             if r.data_id not in found and key[2] in (parsed.get("hero_class_requirements") or ()):
                 name = self._catalog._one_text(key[0], language, CATEGORY_BY_ID["trinket"].name_for(r.data_id), allowed) or r.data_id
                 facts = {"rarity": (str(parsed.get("rarity") or ""),), "buffs": tuple(map(str, parsed.get("buffs") or ()))}
-                found[r.data_id] = (readable(name), _facts({k: v for k, v in facts.items() if any(v)}, facts))
+                found[r.data_id] = ((readable(name), _facts({k: v for k, v in facts.items() if any(v)}, facts)), r.data_id)
         return tuple(sorted(found.values()))
 
     def _source_type(self, source_id):

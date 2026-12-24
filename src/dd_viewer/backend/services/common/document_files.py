@@ -14,7 +14,7 @@ from dd_viewer.backend.services.common.document_slides import (COLUMN_LINES, FON
     render_pptx, width as _width)
 from dd_viewer.backend.settings.new_file import refused_folder, write_new
 from dd_viewer.backend.settings.workspace_export import FOLDER
-from dd_viewer.shared.models.document_export import Document, DocumentFormat
+from dd_viewer.shared.models.document_export import Document, DocumentFormat, pictures
 
 LIBRARY = {DocumentFormat.PPTX: "pptx", DocumentFormat.XLSX: "openpyxl", DocumentFormat.DOCX: "docx"}
 MAX_CELL = 32000                    # Excel allows 32,767 characters
@@ -86,6 +86,7 @@ def render_docx(document):
         plain = not columns and not any(row[0] for row in rows)         # a list of names has no labels
         lines = [row[1:] for row in lines] if plain else lines
         pad = 0.55 if any(s.icons) else 0
+        pad += 0.35 * (max((len(pictures(i)) for i in s.icons), default=1) - 1) if pad else 0
         widths = column_widths([[clean(v) for v in row] for row in lines], room - pad, 9) if columns else [room] if plain else [room * 0.28, room * 0.72]
         widths[0] += pad if columns else 0
         table = doc.add_table(rows=len(lines), cols=len(widths))
@@ -99,8 +100,8 @@ def render_docx(document):
                 cell.width = Inches(widths[c])
                 paragraph, head = cell.paragraphs[0], bool(columns) and n == 0
                 icon = s.icons[n - bool(columns)] if c == 0 and s.icons and not head else None
-                if icon:
-                    paragraph.add_run().add_picture(BytesIO(icon), Inches(0.3))
+                for picture in pictures(icon):
+                    paragraph.add_run().add_picture(BytesIO(picture), *map(Inches, _fit(picture, 0.3, 0.45)))
                     paragraph.add_run(" ")
                 run = paragraph.add_run(clean(value))
                 run.font.size, run.bold = Pt(9), head or (c == 0 and len(row) > 1)
@@ -207,7 +208,7 @@ def render(document, fmt, words):
         return render_txt(document)
     if fmt is DocumentFormat.DOCX:
         return render_docx(document)
-    return render_xlsx(document, words) if fmt is DocumentFormat.XLSX else render_pptx(document, words["continued"], words["overview"])
+    return render_xlsx(document, words) if fmt is DocumentFormat.XLSX else render_pptx(document, words["continued"], words["overview"], words["name"])
 
 
 class DocumentFileService:
