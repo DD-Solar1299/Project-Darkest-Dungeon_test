@@ -35,7 +35,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: v${{ steps.files.outputs.version }}
-          TITLE: DD Viewer ${{ steps.files.outputs.version }} 베타 (Beta)
+          TITLE: DD Viewer ${{ steps.files.outputs.version }} 알파 (Alpha)
         run: |
           cd "$RUNNER_TEMP/release"
           gh release create "$TAG" files/* --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" --title "$TITLE" --notes-file notes.md

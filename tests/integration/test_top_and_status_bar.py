@@ -216,10 +216,10 @@ def test_the_part_not_typed_yet_is_bold():
 
 
 def test_program_information_says_beta_and_keeps_the_number(window):
-    window.version="0.2.0";window.retranslate()
-    assert window.version_label.text()=="베타" and "0.2.0" in window.version_label.toolTip()
+    window.version="0.3.0";window.retranslate()
+    assert window.version_label.text()=="알파" and "0.3.0" in window.version_label.toolTip()
     root=Path(__file__).resolve().parents[2]
-    assert tomllib.loads((root/"pyproject.toml").read_text("utf-8"))["project"]["version"]=="0.2.0"
+    assert tomllib.loads((root/"pyproject.toml").read_text("utf-8"))["project"]["version"]=="0.3.0"
 
 
 def test_status_bar_shows_real_activity(window):
