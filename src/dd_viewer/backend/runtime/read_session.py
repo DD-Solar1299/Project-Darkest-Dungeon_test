@@ -258,6 +258,10 @@ class LocalReadSession:
                     return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")
                 scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)
                 ids=tuple(s.ref.source_id for s in scopes if s.ref.source_id not in self._blocked)
+                # A mod that changes a game hero leaves out what it does not change: names and pictures
+                # missing there are the base game's, also when the list shows mods only.
+                base=tuple(s for s in self._source.list_scopes() if s.ref.source_type is SourceType.BASE_GAME
+                    and s.ref.source_id not in self._blocked and self._states.get(s.ref.source_id)=='READY')
                 if op is ReadOperation.HERO_CODEX:
                     result=self._viewer.get_hero_codex(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision,
                         language=command.hero_language,reference=command.hero_reference_language,cancelled=cancelled)
@@ -274,15 +278,16 @@ class LocalReadSession:
                 elif op is ReadOperation.HERO_DETAIL:
                     result=self._viewer.get_static_hero(command.record_ref,allowed_sources=ids,
                         expected_index_revision=command.expected_index_revision,language=command.hero_language,
-                        reference=command.hero_reference_language,scopes=tuple(s for s in scopes if s.ref.source_id in ids and self._states.get(s.ref.source_id)=="READY"),cancelled=cancelled)
+                        reference=command.hero_reference_language,scopes=tuple(s for s in scopes if s.ref.source_id in ids and self._states.get(s.ref.source_id)=="READY"),base_scopes=base,cancelled=cancelled)
                     if command.build_handoff is not None and result.status in (ResultStatus.OK,ResultStatus.PARTIAL):
                         result=self._viewer.attach_build_handoff(result,command.build_handoff,allowed_sources=ids,language=command.hero_language,reference=command.hero_reference_language,cancelled=cancelled)
                 elif op is ReadOperation.DETAIL:
                     result=self._viewer.get_data(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision)
                 else:
-                    result=self._viewer.get_data_list(command.query,allowed_sources=ids,cancelled=cancelled)
+                    result=self._viewer.get_data_list(command.query,allowed_sources=ids,base_sources=tuple(s.ref.source_id for s in base),cancelled=cancelled)
                     if command.query.scope=='hero_list' and result.data is not None:
-                        result=self._viewer.attach_hero_images(result,scopes=tuple(s for s in scopes if s.ref.source_id in ids and self._states.get(s.ref.source_id)=='READY'),cancelled=cancelled,roster_mode='default' if command.roster_preview else 'metadata')
+                        result=self._viewer.attach_hero_images(result,scopes=tuple(s for s in scopes if s.ref.source_id in ids and self._states.get(s.ref.source_id)=='READY'),cancelled=cancelled,roster_mode='default' if command.roster_preview else 'metadata',
+                            base_scopes=base,standing=command.standing_preview)
                     if len(ids)!=len(scopes) and result.data is not None:
                         warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,"search.source_unavailable")
                         page=Page(result.data.items,result.data.index_revision,None,result.data.next_cursor)

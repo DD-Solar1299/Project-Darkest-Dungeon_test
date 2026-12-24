@@ -132,6 +132,12 @@ class IndexService:
     def hero_skin_inventory(self,source,hero_id,limit):
         return (*self._store.hero_skin_inventory(source,hero_id,limit),self._store.revision)
 
+    def hero_info_file(self,source_id,hero_id):
+        return self._store.hero_info_file(source_id,hero_id)
+
+    def localization_texts(self,source_id,language,keys):
+        return self._store.localization_texts(source_id,language,keys)
+
     def hero_image_inventory(self,info_ref):
         return (*self._store.hero_image_inventory(info_ref),self._store.revision)
 

@@ -134,19 +134,31 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
             resolution=nav.resolve_record(ref,key)
             assert resolution.supported==(key in ("hero.viewer","hero.build","hero.codex","hero.skin")) and resolution.target_ref==ref and resolution.route_id==key
             assert button.isEnabled()==(key in ("hero.viewer","hero.build","hero.codex","hero.skin"))
-        card.background_toggle.setChecked(False)
-        assert card.background.isHidden() and card.name.font().bold()
-        card.name_toggle.setChecked(False)
-        assert not card.name.font().bold() and card.background.isHidden()
-        card.name_toggle.setChecked(True)
-        assert card.name.font().bold() and card.background_toggle.isChecked() and not card.background.isHidden()
-        card.image_toggle.setChecked(False)
+        # A click on the name turns on both the larger name and the guild background.
+        assert not card.name.isChecked() and not card.stage.background_shown
+        width=card.name.sizeHint().width()
+        card.name.click()
+        assert card.stage.background_shown and card.name.sizeHint().width()>width
+        card.name.click()
+        assert not card.stage.background_shown and card.name.sizeHint().width()==width
+        # Pin and favorite keep the card open and usable; the list behind it is read again.
+        for button in (card.pin,card.favorite):
+            for _ in range(2):
+                before=button.text()
+                button.click()
+                drain()
+                assert panel._card_dialog is card and card.isVisible() and not card.invalid
+                assert button.isEnabled() and button.text()!=before
+        assert not panel.page.items[0].pinned and card.favorite.text()=="★" and card.item in panel.page.items
+        page=panel.page
+        layout=card.path.parentWidget().layout()
+        assert layout.indexOf(card.path)>layout.indexOf(card.path_toggle)>layout.indexOf(card.resistances["Trap"].parentWidget())
         card.path_toggle.setChecked(False)
-        assert card.image.isHidden() and card.path.isHidden() and not card.background.isHidden()
+        assert card.path.isHidden()
         card.inspect.click()
         assert card.stack.currentWidget() is card.inspector and card.inspector.result.data.record.ref==ref
         card.inspector.close_button.click()
-        assert card.stack.currentWidget() is card.card_page and card.image.isHidden()
+        assert card.stack.currentWidget() is card.card_page and card.path.isHidden()
         card.destinations["hero.viewer"].click()
         drain()
         viewer=shell.hero_viewer_panel
@@ -202,7 +214,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         action("hero_card_open").click()
         drain()
         fresh=panel._card_dialog
-        assert fresh is not None and fresh.image_toggle.isChecked() and fresh.path_toggle.isChecked()
+        assert fresh is not None and not fresh.name.isChecked() and fresh.path_toggle.isChecked()
         fresh.destinations["hero.build"].click()
         drain()
         build=shell.hero_build_panel

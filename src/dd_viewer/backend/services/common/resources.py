@@ -1,10 +1,16 @@
 """A12 static read-only metadata; never launches a renderer."""
 from dd_viewer.backend.resources.metadata import inspect_scope
-from dd_viewer.backend.resources.hero_images import resolve,preview_skin_asset,inspect_skin_spine,exact_png
+from dd_viewer.backend.resources.hero_images import resolve,compose_standing,preview_skin_asset,inspect_skin_spine,exact_png
 from dd_viewer.shared.models.hero_images import MAX_IMAGE_BYTES
 
 
 class ResourceService:
+    def __init__(self):
+        self._standing={}       # finished standing pictures, see compose_standing
+
+    def standing_picture(self,layers):
+        return compose_standing(layers,cache=self._standing)
+
     def resolve_hero_images(self,scope,record,inventory,*,complete,budget,roster_mode='metadata'):
         return resolve(scope,record,inventory,complete=complete,budget=budget,roster_mode=roster_mode)
 
