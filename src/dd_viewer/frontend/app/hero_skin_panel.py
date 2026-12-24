@@ -110,6 +110,7 @@ class HeroSkinPanel(QWidget):
         filters=WrapRow()
         self.candidate_search=QLineEdit()
         self.candidate_search.setMaxLength(256)
+        self.candidate_search.setMinimumWidth(300)
         self.sort=QComboBox()
         for label_key,key in (("label.name","name"),("alpha.skin.sort_hero","hero"),("label.source","source"),("alpha.skin.sort_original_slot","slot"),("alpha.skin.sort_compatibility","compatibility")):
             self.sort.addItem(self.shell.ui(label_key),key)

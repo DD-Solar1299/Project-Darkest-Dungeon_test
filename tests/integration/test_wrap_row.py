@@ -53,6 +53,15 @@ def test_hidden_controls_take_no_room_and_stretch_keeps_natural_widths():
     assert buttons[2].x()<before
 
 
+def test_a_control_can_be_put_between_others():
+    holder,buttons=page(["One","Three"],700)
+    second=QPushButton("Two")
+    holder.layout().itemAt(0).insertWidget(1,second)
+    second.show()
+    app.processEvents()
+    assert buttons[0].x()<second.x()<buttons[1].x()
+
+
 def test_label_and_control_pairs_survive_garbage_collection():
     holder=QWidget()
     outer=QVBoxLayout(holder)

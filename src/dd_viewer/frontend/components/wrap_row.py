@@ -17,6 +17,12 @@ class WrapRow(QLayout):
         self._stretch.append(stretch)
         self.invalidate()
 
+    def insertWidget(self,index,widget,stretch=0):
+        self.addWidget(widget,stretch)
+        if 0<=index<len(self._items)-1:
+            self._items.insert(index,self._items.pop())
+            self._stretch.insert(index,self._stretch.pop())
+
     def addLayout(self,layout,stretch=0):
         self.addChildLayout(layout)
         self.addItem(layout)
