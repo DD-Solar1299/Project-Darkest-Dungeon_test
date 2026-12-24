@@ -38,7 +38,7 @@ LIGHT=MappingProxyType({
 SPACING=MappingProxyType({"xs":4,"s":8,"m":12,"l":16,"xl":24})
 TYPE_SIZE=MappingProxyType({"caption":12,"body":13,"panel":15,"title":22})
 RADIUS=MappingProxyType({"control":5,"card":8})
-FONT_FAMILIES=("Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI","Noto Sans CJK KR")
+FONT_FAMILIES=("Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI","Apple SD Gothic Neo","Noto Sans CJK KR")
 
 
 def _is_dark(theme,system_dark):

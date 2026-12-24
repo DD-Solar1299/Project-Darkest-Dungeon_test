@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from dd_viewer.backend.io_readonly import UnsafePath, checked_path, read_checked, under
+from dd_viewer.backend.io_readonly import UnsafePath, checked_path, picked_path, read_checked, under
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,7 +22,7 @@ class SaveFileRead:
 def read_profile(folder, names, *, max_bytes):
     """Read the named files of one Save profile folder. Raises ValueError if the folder is unsafe."""
     try:
-        root = checked_path(Path(folder), directory=True)
+        root = checked_path(picked_path(folder), directory=True)
     except (OSError, UnsafePath, TypeError) as error:
         raise ValueError("unsafe_folder") from error
     out = []

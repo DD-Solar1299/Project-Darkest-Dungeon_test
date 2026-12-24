@@ -26,6 +26,7 @@ from pathlib import Path, PurePosixPath
 import shutil
 from uuid import uuid4
 
+from dd_viewer.backend.discovery.sources import LINUX_PROGRAMS
 from dd_viewer.backend.localization.loc2 import Loc2Error, compile_string_table
 from dd_viewer.backend.settings.ui_layout_storage import _check_root
 from dd_viewer.backend.workspace.serializer import is_string_table
@@ -105,6 +106,14 @@ def _target(base, path):
 SAVE_MARKERS = ("persist.game.json", "persist.roster.json", "persist.estate.json")
 
 
+def _holds_game(folder, names):
+    """An installed game of any system: its Windows or Linux program, or a macOS program (nothing is written into one)."""
+    return ("darkest.exe" in names or "darkest.bin.x86_64" in names or "darkest.bin.x86" in names
+            or ("_windows" in names and (folder / "_windows" / "darkest.exe").exists())
+            or any((folder / p).is_file() for p in LINUX_PROGRAMS) or "_osx" in names
+            or folder.suffix.lower() == ".app" and "contents" in names)
+
+
 def refuse_reason(folder, forbidden=(), below=True):
     """Why a user-picked export folder is not allowed, or None. Checks the folder and every parent;
     ``below`` also refuses a folder that holds a protected one."""
@@ -126,7 +135,7 @@ def refuse_reason(folder, forbidden=(), below=True):
             names = {p.name.lower() for p in level.iterdir()} if level.is_dir() else set()
         except OSError:
             continue
-        if "darkest.exe" in names or ("_windows" in names and (level / "_windows" / "darkest.exe").exists()):
+        if _holds_game(level, names):
             return "game_folder"
         if any(m in names for m in SAVE_MARKERS):
             return "save_folder"
@@ -136,7 +145,7 @@ def refuse_reason(folder, forbidden=(), below=True):
     try:
         for child in (c for c in here.iterdir() if c.is_dir()) if here.is_dir() else ():
             names = {p.name.lower() for p in child.iterdir()}
-            if "darkest.exe" in names or ("_windows" in names and (child / "_windows" / "darkest.exe").exists()):
+            if _holds_game(child, names):
                 return "game_folder"
             if any(m in names for m in SAVE_MARKERS):
                 return "save_folder"

@@ -79,18 +79,20 @@ Turn on the local API in Settings > CFG-09. It is off by default and starts with
 
 ## 8. Files and problems
 
-Settings, saved copies, exports and logs are in `%LOCALAPPDATA%\DDViewer`. Copy that folder to back it up. To update, replace only the program folder. Files made with Document Export go to your Downloads folder.
+Settings, saved copies, exports and logs are in `%LOCALAPPDATA%\DDViewer` (Linux: `~/.local/share/DDViewer`, macOS: `~/Library/Application Support/DDViewer`). Copy that folder to back it up. To update, replace only the program folder. Files made with Document Export go to your Downloads folder.
 
 | Problem | Try |
 |---|---|
 | The exe does not start | Extract the ZIP; keep `_internal` next to the exe |
 | "Windows protected your PC" | Check where you downloaded it, then More info > Run anyway |
+| macOS says it cannot verify the program | Close it, then System Settings > Privacy & Security > Open Anyway |
+| It does not start on Linux | Run `./dd-viewer` in a terminal and read the message; the start note in the package lists the packages it needs |
 | Lists are empty | Register the base game in Settings > CFG-02 and refresh |
 | Anything else | Help > Version & Updates > Report a problem |
 
 ## 9. Not available yet
 
-Assembled Spine animation, playing most game voices (FMOD `.bank`), cutting sound or video, making new fonts, installing into the game folder, and Darkest Dungeon 2 data.
+Assembled Spine animation, playing most game voices (FMOD `.bank`), cutting sound or video, making new fonts, installing into the game folder, and Darkest Dungeon 2 data. On Linux and macOS only starting the program was checked, by automatic tests, not a real game installed there; DLL mods work only in the Windows game (on Linux, through Proton).
 
 **Not tested in the game yet**: Make DLC, applying an overwrite package, copies converted for Black Reliquary, the supplement mod, a changed DLL, replaced fonts, game UI layouts, sounds, videos and animations, the hero transformation, disease and town event templates in System & Overhaul Creation (a transformation may freeze the game), and Combat Simulation results, which use candidate formulas. Merged mods, edited skins, maps and quests, and new heroes are waiting for a game test. Try results in a new save slot and back up your saves.
 

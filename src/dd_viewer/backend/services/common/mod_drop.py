@@ -11,7 +11,8 @@ import shutil
 from uuid import uuid4
 import zipfile
 
-from dd_viewer.backend.discovery.sources import GAME_FOLDER, OVERWRITE, SourceCandidate, _game_binaries, inspect_root
+from dd_viewer.backend.discovery.sources import GAME_FOLDER, OVERWRITE, SourceCandidate, _game_binaries, game_data_folder, inspect_root
+from dd_viewer.backend.io_readonly import picked_path
 from dd_viewer.backend.services.common.source import WORKSHOP_FOLDER, workshop_folder
 from dd_viewer.shared.models.identity import SourceStatus, SourceType
 from dd_viewer.shared.models.mod_manager import ModDropView
@@ -112,11 +113,11 @@ def look(service, path, chosen, *, cancelled=lambda: False):
     The person may pick the thing itself, the folder around it or the folder all mods are in; for mods also the
     game folder. Folders are only read. Without a usable candidate the single one returned says why.
     """
-    path = Path(path)
+    path = game_data_folder(path)
     own = inspect_root(path, chosen)
     if chosen is SourceType.BASE_GAME:
         if own.status is SourceStatus.INVALID and own.reasons == ("missing game structure",):
-            games = [c for c in (inspect_root(p, chosen) for p in _children(path))
+            games = [c for c in (inspect_root(p, chosen) for p in map(game_data_folder, _children(path)))
                      if c.status is SourceStatus.CANDIDATE and _game_binaries(c.path)]
             if len(games) == 1:
                 return games
@@ -215,7 +216,7 @@ def _unpack(source, inbox, cancelled):
 
 def add_mods(service, path, *, cancelled=lambda: False):
     """approved_write (registration, and the app's own ``user_mods``): register what one dropped path holds."""
-    path = Path(path)
+    path = picked_path(path)
     name, archive, unpacked = path.name, None, None
     try:
         if not path.is_absolute() or ".." in path.parts or path == path.parent:

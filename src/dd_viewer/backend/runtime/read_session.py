@@ -17,6 +17,7 @@ from dd_viewer.shared.models.mod_manager import ModFolderView
 from dd_viewer.shared.models.refresh_plan import RefreshNeed
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.contracts.query import Page
+from dd_viewer.backend.io_readonly import picked_path
 from dd_viewer.backend.services.common.mod_drop import WORKSHOP_FOLDER,add_mods,look
 from dd_viewer.backend.services.common.source import RegistrationRefused
 from dd_viewer.backend.discovery.sources import OVERWRITE,source_note
@@ -215,7 +216,7 @@ class LocalReadSession:
                 return self._update("source.list")
             if op is ReadOperation.PREVIEW:
                 self._candidate=None
-                path=Path(command.path)
+                path=picked_path(command.path)
                 if not path.is_absolute() or ".." in path.parts or path==path.parent or any(
                     path==p or path.is_relative_to(p) for p in self._protected_roots):
                     return problem(ErrorCode.INVALID_PATH,"source.protected_or_invalid_path")
@@ -411,7 +412,7 @@ class LocalReadSession:
                 result=self._translation.table(command.query,sources=sources,cancelled=cancelled)
                 return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op is ReadOperation.MOD_FOLDER:
-                return self._mod_folder(Path(command.path),command.confirmed,cancelled)
+                return self._mod_folder(picked_path(command.path),command.confirmed,cancelled)
             if op is ReadOperation.ADD_MODS:
                 try:
                     view=add_mods(self._source,Path(command.path),cancelled=cancelled)
