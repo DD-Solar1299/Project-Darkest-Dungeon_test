@@ -34,7 +34,7 @@ Claude가 할 일
 
 - [ ] 다국어와 리눅스·macOS 작업이 병합되면 설명서, 버전 기록을 맞추고 새 실행 파일 만들기. 희망일까지 끝나지 않으면 그 부분은 다음 버전에 넣음
 - [ ] `scripts/make_public_source.py`로 정리한 소스를 DD-Viewer에 올리기. 첫 버전의 실행 파일은 test가 공개인 동안 같은 소스로 test에서 만듦(비공개 저장소의 Actions 한도를 쓰지 않으려고)
-- [ ] 아래 "버전마다" 확인과 Release 글 준비
+- [ ] 아래 "버전마다" 확인. Release 글 초안은 [RELEASE-NOTES-0.2.0](RELEASE-NOTES-0.2.0.md)
 
 ### 공개 전에 하면 좋은 것
 

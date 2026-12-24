@@ -236,12 +236,6 @@ def test_diagnostic_and_preview_defensive_values_and_no_authority():
     assert nav.origin_route == "hero"
 
 
-def test_legacy_discovery_does_not_register_save_scope(tmp_path):
-    from backend.discovery.source_discovery import SourceDiscovery
-    with pytest.raises(ValueError):
-        SourceDiscovery().register_root(SourceType.SAVE, tmp_path)
-
-
 def test_result_accepts_only_recursively_immutable_frozen_sets():
     from dd_viewer.shared.models.snapshot import freeze
     selected=frozenset((uuid4(),uuid4()))

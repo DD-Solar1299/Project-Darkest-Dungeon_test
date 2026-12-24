@@ -22,7 +22,9 @@ KEEP_FILES = {
         "check_test_parts.py", "dd_viewer_posix.spec", "verify_installed_wheel.py", "windows_gui_entry.py",
         "windows_mcp_entry.py")),
 }
-LEFT_OUT = {"tests/test_phase1_not_implemented.py", "tests/unit/test_public_source.py"}  # test the old backend/ and this script
+# These test the old backend/ folder and this script, which stay here.
+LEFT_OUT = {"tests/test_phase1_not_implemented.py", "tests/unit/test_shared_package_boundary.py",
+            "tests/unit/test_public_source.py"}
 RENAMED = {"docs/release/PUBLIC-README.md": "README.md"}
 INTERNAL = re.compile(r"Project-Darkest-Dungeon|DD1-Mod-Tool-Research|notion\.(?:com|so)|claude\.ai/|@gmail\.com", re.I)
 
