@@ -494,14 +494,14 @@ class HeroViewerPanel(QWidget):
         record=v.detail.record
         ref=record.ref
         loc=v.detail.localization
-        name=loc.entries[0].text if loc.status.value=="OK" and len(loc.entries)==1 else ref.data_id
+        name=loc.entries[0].text if loc.status.value=="OK" and len(loc.entries)==1 else loc.display_id or ref.data_id
         stats=record.parsed_data.get("stat_fields",())
         self.panes["Basic"].setPlainText(name+"\n"+ref.data_id+"\n"+v.art_status+"\n"+"\n".join(
             f"{label}: {' / '.join(values) or '—'} [{field}; {unit}; {status}]" for label,field,values,unit,status in stats))
         self.render_context_reports(v)
         self.files.addItem(self.shell.ui("field.select_exact_context_file"),None)
         for file in v.context_files:self.files.addItem(file.path,file)
-        self.image=standing_label(v.images.standing if v.images else None,"BLOCKED_A03")
+        self.image=standing_label(v.images.standing if v.images else None,self.shell.ui("alpha.hero_card.no_picture"))
         self.preview_row.insertWidget(0,self.image)
         self.skin.blockSignals(True)
         self.skin.addItem(self.shell.ui("field.skin_unknown"),None)

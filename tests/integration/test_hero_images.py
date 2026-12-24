@@ -61,14 +61,18 @@ def test_exact_hero_roles_and_stale_read(tmp_path):
 
 def test_qt_preview_and_placeholder(monkeypatch):
     monkeypatch.setenv("QT_QPA_PLATFORM","offscreen")
-    from PySide6.QtWidgets import QApplication,QPushButton
-    from dd_viewer.frontend.app.hero_image_preview import set_standing,header_label
+    from PySide6.QtWidgets import QApplication
+    from dd_viewer.frontend.app.hero_image_preview import HeroStage,standing_label
     from dd_viewer.shared.models.hero_images import HeroImage
     app=QApplication.instance() or QApplication([])
     asset=HeroImage("STANDING","PNG_READY",dimensions=(1,1),png=png(b"\x01\x02\x03"))
-    b=QPushButton()
-    assert set_standing(b,asset) and not b.icon().isNull()
-    assert not set_standing(b,asset,stale=True)
-    assert not set_standing(b,HeroImage("STANDING","PNG_READY",dimensions=(1,1),png=b"invalid"))
-    label=header_label(None,"Default")
-    assert label.text()=="Default"
+    broken=HeroImage("STANDING","PNG_READY",dimensions=(1,1),png=b"invalid")
+    assert standing_label(asset,"None").property("pictureReady")
+    for label in (standing_label(asset,"None",stale=True),standing_label(broken,"None"),standing_label(None,"None")):
+        assert not label.property("pictureReady") and not label.pixmap().isNull() and label.toolTip()=="None"
+    header=HeroImage("GUILD_HEADER","PNG_READY",dimensions=(1,1),png=png(b"\xff\x00\x00"))
+    for stage in (HeroStage(asset,header,"None"),HeroStage(None,None,"None")):
+        stage.resize(400,stage.HEIGHT)
+        plain=stage.grab().toImage()
+        stage.set_background(True)
+        assert stage.grab().toImage()!=plain

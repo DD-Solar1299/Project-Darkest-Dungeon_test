@@ -9,6 +9,7 @@ from dd_viewer.shared.models.viewer import ViewerDetail,RawPreview,DeclarationFi
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.localization import LocalizedValue,LocalizationStatus
 from dd_viewer.shared.models.snapshot import Verification
+from dd_viewer.shared.models.hero_images import MAX_IMAGE_BYTES
 from dd_viewer.shared.errors import ErrorCode,ErrorCategory,Severity,ErrorInfo
 
 
@@ -23,7 +24,7 @@ class ViewerService:
         self._localization=localization
         self._resources=resources
 
-    def get_data_list(self,query,*,allowed_sources,cancelled=lambda:False):
+    def get_data_list(self,query,*,allowed_sources,base_sources=(),cancelled=lambda:False):
         if not isinstance(query,Query):
             return failure(ErrorCode.INVALID_INPUT,"viewer.list_query")
         allowed=tuple(allowed_sources)
@@ -31,12 +32,12 @@ class ViewerService:
             return failure(ErrorCode.ACCESS_DENIED,"viewer.scope_denied")
         scoped=replace(query,source_filter=allowed if query.source_filter is None else query.source_filter)
         if scoped.scope=="hero_list":
-            return self.get_hero_list(scoped,cancelled=cancelled)
+            return self.get_hero_list(scoped,base_sources=base_sources,cancelled=cancelled)
         if scoped.scope=="hero_candidates":
-            return self.get_hero_candidates(scoped)
+            return self.get_hero_candidates(scoped,base_sources=base_sources)
         return self._index.query(scoped)
 
-    def get_hero_list(self,query,*,cancelled=lambda:False):
+    def get_hero_list(self,query,*,base_sources=(),cancelled=lambda:False):
         """Complete bounded candidate set, then A04 final match/order/page.
         A10 preference snapshot supplied by P02; no A06→A10/A05 calls.
         """
@@ -55,7 +56,7 @@ class ViewerService:
             candidate_query=Query("hero_candidates",query.language,source_filter=query.source_filter,
                 filters={"reference_language":query.filters["reference_language"]} if query.filters.get("reference_language") else {},
                 page_request=PageRequest(100,cursor))
-            result=self.get_hero_candidates(candidate_query,snapshot_cache=cache,include_search_names=True,cancelled=cancelled)
+            result=self.get_hero_candidates(candidate_query,snapshot_cache=cache,include_search_names=True,base_sources=base_sources,cancelled=cancelled)
             if result.status in (ResultStatus.ERROR,ResultStatus.CANCELLED):
                 return result
             if revision is not None and revision!=result.revision:
@@ -78,7 +79,21 @@ class ViewerService:
         return Result(ResultStatus.PARTIAL,result.data,warnings=warnings,revision=result.revision,
             verification=Verification.UNVERIFIED)
 
-    def get_hero_candidates(self,query,*,snapshot_cache=None,include_search_names=False,cancelled=lambda:False):
+    def _hero_name(self,ref,languages,base_sources):
+        """Name to show when the strict lookup has none, e.g. because one text table could not be read.
+
+        Own texts (XML, then .loc2) in language order, then the base game's for a mod that changes a game
+        hero. Several different texts for one key are not guessed between.
+        """
+        key="hero_class_name_"+ref.data_id
+        for source_id in dict.fromkeys((ref.source_id,*base_sources)):
+            for language in dict.fromkeys(x.casefold() for x in languages if x):
+                texts=self._index.localization_texts(source_id,language,(key,)).get(key,())
+                if len(texts)>1:return None
+                if texts and texts[0].strip():return texts[0]
+        return None
+
+    def get_hero_candidates(self,query,*,snapshot_cache=None,include_search_names=False,base_sources=(),cancelled=lambda:False):
         """A06 consumes A04's exact inventory and existing parsed projection.
         Missing class identity and localization binding are not silently inferred.
         """
@@ -106,7 +121,10 @@ class ViewerService:
                         reference=query.filters.get("reference_language"),snapshot_cache=snapshot_cache)
                     if loc_revision!=result.data.index_revision:
                         return failure(ErrorCode.STALE_REVISION,"hero.localization_revision_changed",result.revision)
-                display=localized.entries[0].text if localized.status is LocalizationStatus.OK and len(localized.entries)==1 else record.ref.data_id
+                display=localized.entries[0].text if localized.status is LocalizationStatus.OK and len(localized.entries)==1 else None
+                if display is None and localized.status is not LocalizationStatus.AMBIGUOUS:
+                    display=self._hero_name(record.ref,(query.language,query.filters.get("reference_language"),"english"),base_sources)
+                display=display or record.ref.data_id
                 names=[]
                 search_complete=include_search_names and self._localization is not None
                 if include_search_names and self._localization is not None:
@@ -119,6 +137,7 @@ class ViewerService:
                             search_complete=False
                         if name.status is LocalizationStatus.OK and len(name.entries)==1 and name.language==language.casefold():
                             names.append(name.entries[0].text)
+                if display!=record.ref.data_id:names.append(display)
                 item=replace(item,search_complete=search_complete,search_names=tuple(dict.fromkeys(names)),identity_status="DOCUMENTED_PATH_WITH_INDEX",record_ref=record.ref,
                     id_index=record.parsed_data["id_index"],stat_fields=record.parsed_data["stat_fields"],
                     localized=localized,localization_status=localized.status.value,display_name=display,evidence=record.evidence)
@@ -128,14 +147,33 @@ class ViewerService:
         return Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
             revision=result.revision,verification=Verification.UNVERIFIED)
 
-    def attach_hero_images(self,result,*,scopes,cancelled=lambda:False,roster_mode='metadata'):
+    def _with_standing(self,images,record,scope,inventory,base_scopes):
+        """Fill in the standing picture and guild background from the hero's own files, then the base game's."""
+        info=record.related_files[0]
+        layers=[(scope,info.path.rsplit("/",1)[0],inventory)]
+        header=images.guild_header
+        for base in base_scopes:
+            if base.ref.source_id==scope.ref.source_id:continue
+            other=self._index.hero_info_file(base.ref.source_id,record.ref.data_id)
+            bound=self._index.hero_class_for_file(other).data if other is not None else None
+            if bound is None:continue
+            files,complete,_=self._index.hero_image_inventory(other)
+            layers.append((base,other.path.rsplit("/",1)[0],files))
+            if header.status=="MISSING":
+                header=self._resources.resolve_hero_images(base,bound,files,complete=complete,budget=[MAX_IMAGE_BYTES],roster_mode="metadata").guild_header
+        standing=images.standing
+        if standing.status!="PNG_READY":
+            standing=self._resources.standing_picture(layers) or standing
+        return replace(images,standing=standing,guild_header=header)
+
+    def attach_hero_images(self,result,*,scopes,base_scopes=(),cancelled=lambda:False,roster_mode='metadata',standing=False):
         """Only final requested page receives bounded static preview bytes."""
         if self._resources is None or result.data is None or result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
             return result
-        from dd_viewer.shared.models.hero_images import HeroImages,HeroImage,MAX_PAGE_BYTES
+        from dd_viewer.shared.models.hero_images import HeroImages,HeroImage,MAX_LIST_BYTES,MAX_PAGE_BYTES
         by_id={scope.ref.source_id:scope for scope in scopes}
         rows=[]
-        budget=[MAX_PAGE_BYTES]
+        budget=[MAX_LIST_BYTES if standing else MAX_PAGE_BYTES]
         for row in result.data.items:
             if cancelled():
                 return Result(ResultStatus.CANCELLED)
@@ -154,11 +192,13 @@ class ViewerService:
                         HeroImage("GUILD_HEADER","UNKNOWN",reason="record unavailable"))
                 else:
                     images=self._resources.resolve_hero_images(scope,record.data,inventory,complete=complete,budget=budget,roster_mode=roster_mode)
+                    if standing:
+                        images=self._with_standing(images,record.data,scope,inventory,base_scopes)
             rows.append(replace(row,images=images,image_status=images.standing.status))
         page=Page(tuple(rows),result.data.index_revision,result.data.total,result.data.next_cursor)
         return replace(result,data=page)
 
-    def get_static_hero(self,ref,*,allowed_sources,expected_index_revision,language,reference,scopes,cancelled=lambda:False):
+    def get_static_hero(self,ref,*,allowed_sources,expected_index_revision,language,reference,scopes,base_scopes=(),cancelled=lambda:False):
         from dd_viewer.shared.models.hero_viewer import StaticHeroViewer
         from dd_viewer.shared.models.inventory import FileKind
         from dd_viewer.shared.models.parsed import ParseStatus
@@ -216,6 +256,9 @@ class ViewerService:
             localized,loc_rev=self._localization.resolve_hero_name(record,selected=language,reference=reference)
             if loc_rev!=index_rev:
                 return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+            if localized.status not in (LocalizationStatus.OK,LocalizationStatus.AMBIGUOUS):
+                localized=replace(localized,display_id=self._hero_name(ref,(language,reference,"english"),
+                    tuple(s.ref.source_id for s in base_scopes)) or ref.data_id)
             detail=replace(detail,localization=localized)
         images=None
         scope=next((s for s in scopes if s.ref.source_id==ref.source_id),None)
@@ -224,6 +267,7 @@ class ViewerService:
             if img_rev!=index_rev:
                 return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
             images=self._resources.resolve_hero_images(scope,record,inventory,complete=coverage,budget=[MAX_PAGE_BYTES],roster_mode='all')
+            images=self._with_standing(images,record,scope,inventory,base_scopes)
         if cancelled():
             return Result(ResultStatus.CANCELLED)
         from dd_viewer.shared.models.related import RelationDirection

@@ -862,7 +862,7 @@ class HeroBuildPanel(QWidget):
             self.snapshot=v
             self.stale=False
             loc=v.localization
-            name=loc.entries[0].text if loc.status.value=='OK' and len(loc.entries)==1 else ref.data_id
+            name=loc.entries[0].text if loc.status.value=='OK' and len(loc.entries)==1 else loc.display_id or ref.data_id
             self.message=("field.value_value_value_value_index_value",{"v_mode":v.mode,"name":name,"ref_data_id":ref.data_id,"ref_source_id":ref.source_id,"revision":revision})
             self.present()
         else:self.invalidate("label.unexpected_response")

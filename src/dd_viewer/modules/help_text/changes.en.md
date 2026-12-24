@@ -1,23 +1,25 @@
 # Version history
 
-## 0.1.0 (preparing for release)
+## 0.2.0 Alpha (in development)
 
-No version has been released yet. Included now:
+The program is unfinished and still being tested. No version has been released yet. Included now:
 
 - **Browse**: heroes, monsters, curios, dungeons, hamlet and codex, with original and mod comparison
-- **Translate**: find missing text, edit in a workspace copy, build `.loc2`
+- **Translate**: find missing and blue text, edit in place, text colours, fonts, word list, tone, AI translation requests, build and read `.loc2`
 - **Manage mods**: list, order, conflict checks, game log comparison, order export
 - **Make mods**: per-group settings, merging, system and overhaul creation, DLC folders, overwrite packages, conversion for Black Reliquary, DLL edit, export
-- **Resource Manager**: image editing, skins, video and sound playback
+- **Resource Manager**: books that collect files to edit, image editing and combining, skins, sound and video, game UI layout, animation replacement
 - **Analysis**: relations, systems, combat, balance, performance, reports
 - **Document export**: PowerPoint, Excel, Word, text
 - **Connections**: local API and MCP
-- **Convenience**: (+) shortcuts, quick lookup, home links and add-ons, help
+- **Convenience**: search by name, drag and drop to add mods, (+) shortcuts, quick lookup, links and add-ons, help
+- **Language and look**: 13 program languages (partly English outside Korean and English), language files, look add-ons
 
 ## How it was made
 
 | Date | What happened |
 |---|---|
+| 2026-12-24 | Shown as Alpha until it is finished, version raised to 0.2.0. New Home page, simpler top and bottom bars and search, mod-making pages combined, Resource Manager by area, 11 more languages filled in, DLL edit, names and cut-off pages fixed in five groups |
 | 2026-12-23 | System and overhaul creation, DLC folders, overwrite packages, conversion for Black Reliquary, document export, media playback, play reports, ready-to-run Windows build |
 | 2026-12-22 | Monster, dungeon, curio, hamlet and codex pages, Mod Manager, Mod Builder, Resource Manager, six analysis pages, new design |
 | 2026-12-21 | Full production began: local API and MCP, hero template, purpose-based home |

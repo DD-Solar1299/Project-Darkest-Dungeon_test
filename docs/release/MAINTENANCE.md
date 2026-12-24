@@ -26,7 +26,7 @@
 
 ## 새 버전 내기
 
-버전은 `큰 변화.기능 추가.오류 수정`입니다(예: 1.2.3). 저장한 자료를 예전 버전에서 못 쓰게 되면 첫 숫자를 올립니다.
+버전은 `큰 변화.기능 추가.오류 수정`입니다(예: 1.2.3). 저장한 자료를 예전 버전에서 못 쓰게 되면 첫 숫자를 올립니다. 완성 전에는 알파로 표시하고 첫 숫자를 0으로 둡니다.
 
 1. `pyproject.toml`의 `version`과 `src/dd_viewer/modules/help_text/changes.*.md`를 고친 PR을 병합합니다.
 2. GitHub Actions의 **DD Viewer Windows package**를 `main`에서 실행합니다.

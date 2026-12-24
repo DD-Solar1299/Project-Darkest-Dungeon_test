@@ -8,11 +8,14 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.preferences import Pin,FavoriteTarget,FavoriteKind
-from dd_viewer.frontend.app.hero_image_preview import set_standing
+from dd_viewer.frontend.app.hero_image_preview import standing_label
+from dd_viewer.frontend.app.source_text import source_text
 from dd_viewer.frontend.components.primitives import present_toggle
 from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.frontend.app.hero_card import HeroCardDialog,HeroListReturnContext
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent,CopyOperation,CopyProjectsView
+
+TILE_WIDTH,TILE_HEIGHT=164,230
 
 class HeroListPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -193,7 +196,7 @@ class HeroListPanel(QWidget):
             filters.update(pins=tuple(p for p in snapshot.pins if p.view=="hero.list" and p.record_ref.entity_type=="hero_class"),
                 preference_revision=snapshot.revision)
         cmd=ReadCommand(ReadOperation.VIEW_LIST,query=Query("hero_list",lang,text=self.search.text(),filters=filters,
-            sort=(self.order.currentData(),),page_request=PageRequest(self.page_size.currentData(),cursor)),source_types=types)
+            sort=(self.order.currentData(),),page_request=PageRequest(self.page_size.currentData(),cursor)),source_types=types,standing_preview=True)
         try:
             self.task_id=self.bridge.submit(cmd).operation_id
         except (ValueError,TypeError):
@@ -260,7 +263,19 @@ class HeroListPanel(QWidget):
         else:
             self.stale=True
             self.error_key=result.errors[0].message_key if result.errors else result.status.value
+        if self._card_dialog is not None:
+            self._refresh_card()
         self.render()
+
+    def _refresh_card(self):
+        """Pin and favorite keep the card open while the list behind it is read again."""
+        dialog=self._card_dialog
+        if self.stale or self.page.index_revision!=dialog.context.index_revision:
+            dialog.invalidate_snapshot('hero.list_snapshot_changed')
+            return
+        item=next((row for row in self._items if row.record_ref==dialog.item.record_ref),None)
+        self._selected=item.record_ref if item is not None else None
+        dialog.list_reloaded(item,self.capture_return_context())
 
     def preference_snapshot(self):
         return self.shell.favorites.snapshot().data if self.shell.favorites is not None else None
@@ -277,8 +292,18 @@ class HeroListPanel(QWidget):
             if self.active and self.bridge.accepting and self.task_id is None:
                 self.request(None)
 
+    def is_pinned(self,item):
+        snapshot=self.preference_snapshot()
+        return (snapshot is not None and item.record_ref is not None
+            and any(p.key==Pin("hero.list",item.record_ref).key for p in snapshot.pins))
+
+    def can_mark(self,item):
+        """Pin and favorite: a hero in the list, or the open card's hero after a pin moved it to another page."""
+        return (self.active and not self.stale and self.task_id is None and self.bridge.accepting and item.record_ref is not None
+            and (item in self._items or (self._card_dialog is not None and self._card_dialog.item is item)))
+
     def toggle_pin(self,item):
-        if not self.active or self.stale or not self.bridge.accepting or item not in self._items or item.record_ref is None:
+        if not self.can_mark(item):
             return
         snapshot=self.preference_snapshot()
         if snapshot is None:
@@ -293,7 +318,7 @@ class HeroListPanel(QWidget):
         self.shell.update_favorites()
 
     def toggle_record_favorite(self,item):
-        if self.active and not self.stale and self.bridge.accepting and item in self._items:
+        if self.can_mark(item):
             self.shell.toggle_favorite(self.target(item))
 
     def render(self):
@@ -321,19 +346,12 @@ class HeroListPanel(QWidget):
             item=self.grid.takeAt(0)
             if item.widget() is not None: item.widget().deleteLater()
         horizontal=self.mode.currentData()=="horizontal"
-        columns=max(1,len(self._items)) if horizontal else max(1,min(6,self.scroll.viewport().width()//155))
+        columns=max(1,len(self._items)) if horizontal else max(1,min(12,self.scroll.viewport().width()//(TILE_WIDTH+8)))
         self._columns=columns
-        self.body.setMinimumWidth(columns*150 if horizontal else 0)
+        self.body.setMinimumWidth(columns*(TILE_WIDTH+8) if horizontal else 0)
         for i,item in enumerate(self._items):
             c=item.candidate
-            button=QPushButton((item.display_name or c.candidate_name).replace('&','&&')+"\n"+c.info_ref.source.value+"\n"+str(c.info_ref.source_id)[:8])
-            button.setObjectName('hero_card_open')
-            button.setProperty('selected_record',item.record_ref is not None and item.record_ref==self._selected)
-            button.setMinimumSize(145,110)
-            asset=item.images.standing if item.images else None
-            available=set_standing(button,asset,stale=self.stale)
-            status=asset.status if asset else 'UNKNOWN'
-            button.setToolTip(c.info_ref.path+self.shell.ui("hint.standing")+status+('' if available else self.shell.ui("hint.placeholder_spine_blocked")))
+            button=self.hero_tile(item)
             button.clicked.connect(lambda checked=False,row=item:self.open_card(row))
             card=QWidget()
             layout=QVBoxLayout(card)
@@ -358,9 +376,39 @@ class HeroListPanel(QWidget):
             self.grid.addWidget(card,i//columns,i%columns)
         self.update_buttons()
 
+    def hero_tile(self,item):
+        """Card button: standing picture, name, where the hero comes from."""
+        c=item.candidate
+        name=item.display_name or c.candidate_name
+        source=source_text(self.shell,c.info_ref.source.value,c.info_ref.source_id)
+        button=QPushButton()
+        button.setObjectName('hero_card_open')
+        button.setProperty('selected_record',item.record_ref is not None and item.record_ref==self._selected)
+        button.setFixedSize(TILE_WIDTH,TILE_HEIGHT)
+        button.setAccessibleName(f"{name} · {source}")
+        button.setToolTip(f"{name}\n{source}\n{c.info_ref.path}")
+        inside=QVBoxLayout(button)
+        inside.setContentsMargins(8,8,8,8)
+        inside.setSpacing(2)
+        picture=standing_label(item.images.standing if item.images else None,self.shell.ui("alpha.hero_card.no_picture"),
+            width=TILE_WIDTH-20,height=TILE_HEIGHT-66,stale=self.stale and self.task_id is None and self.error_key is not None)
+        picture.setObjectName("hero_tile_picture")
+        inside.addWidget(picture,1)
+        for text,tone in ((name,None),(source,"muted")):
+            line=QLabel()
+            line.setTextFormat(Qt.TextFormat.PlainText)
+            line.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            line.setText(line.fontMetrics().elidedText(text,Qt.TextElideMode.ElideRight,TILE_WIDTH-24))
+            if tone:line.setProperty("tone",tone)
+            else:line.setObjectName("hero_tile_name")
+            inside.addWidget(line)
+        for part in button.findChildren(QLabel):
+            part.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        return button
+
     def resizeEvent(self,event):
         super().resizeEvent(event)
-        if self.mode.currentData()=="grid" and max(1,min(6,self.scroll.viewport().width()//155))!=self._columns:
+        if self.mode.currentData()=="grid" and max(1,min(12,self.scroll.viewport().width()//(TILE_WIDTH+8)))!=self._columns:
             self.render_items()
 
     def capture_return_context(self):
