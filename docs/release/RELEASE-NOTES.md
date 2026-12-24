@@ -1,6 +1,6 @@
-# Release 글 초안: DD Viewer 0.3.0 알파
+# Release 글 초안: DD Viewer {version} 알파
 
-DD-Viewer의 Release에 올릴 글입니다. 태그는 `v0.3.0`, 제목은 `DD Viewer 0.3.0 알파 (Alpha)`. DD-Viewer의 GitHub Actions "DD Viewer release draft"를 실행하면 실행 파일 4개와 SHA-256을 채운 초안 Release가 만들어집니다. 공개는 사람이 초안을 읽고 "Publish release"를 누를 때 됩니다.
+DD-Viewer의 Release에 올릴 글입니다. 태그는 `v{version}`, 제목은 `DD Viewer {version} 알파 (Alpha)`. DD-Viewer의 GitHub Actions "DD Viewer release draft"를 실행하면 `{version}` 자리에 `pyproject.toml`의 번호가 들어가고, 실행 파일 4개와 SHA-256을 채운 초안 Release가 만들어집니다. 공개는 사람이 초안을 읽고 "Publish release"를 누를 때 됩니다.
 
 ---
 
@@ -20,7 +20,7 @@ DD Viewer의 첫 공개 알파입니다. 아직 완성 전의 시험판입니다
 
 | 파일 | 상태 |
 |---|---|
-| `DD-Viewer-0.3.0-windows-x64.zip` | Windows 64비트 |
+| `DD-Viewer-{version}-windows-x64.zip` | Windows 64비트 |
 | `DD-Viewer-Linux-x86_64.tar.gz` | 시험 중. 실제 게임으로 확인하지 못함 |
 | `DD-Viewer-macOS-arm64.zip`, `DD-Viewer-macOS-x86_64.zip` | 미검증. 처음 켤 때 시스템 설정에서 "그래도 열기"가 필요함 |
 

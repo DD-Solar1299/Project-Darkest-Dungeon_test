@@ -16,7 +16,7 @@ PLACE = "(올릴 때 채움)"
 
 def main(packages, output):
     version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
-    text = (ROOT / f"docs/release/RELEASE-NOTES-{version}.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs/release/RELEASE-NOTES.md").read_text(encoding="utf-8").replace("{version}", version)
     notes = text.split("\n---\n", 1)[1].strip() + "\n"   # above the first line: how to use the draft
     if PLACE not in notes:
         sys.exit("No place for the checksums in the release text")

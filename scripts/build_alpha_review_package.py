@@ -65,7 +65,7 @@ def installed_check():
       "import sys,platform; from pathlib import Path; from importlib.metadata import version; "
       "import dd_viewer,PySide6; "
       "assert sys.version_info[:3]==(3,14,10); "
-      "assert version('dd-viewer')=='0.3.0'; assert PySide6.__version__=='6.11.3'; "
+      "assert version('dd-viewer')=='0.1.0'; assert PySide6.__version__=='6.11.3'; "
       "assert Path(dd_viewer.__file__).is_relative_to(Path(sys.prefix)); "
       "assert Path(PySide6.__file__).is_relative_to(Path(sys.prefix)); "
       "print('Installed package/version/Qt verified:',sys.version,platform.machine())")
