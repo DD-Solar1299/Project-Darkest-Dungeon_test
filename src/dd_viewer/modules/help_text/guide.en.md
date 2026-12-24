@@ -71,7 +71,7 @@ Collect files in one **book**, edit them there and export the book as a mod. A b
 
 ## 6. Program language and look
 
-In Settings > CFG-03 you can change the language, save the language file, translate it and open it again. Long descriptions are still in English outside Korean and English. Colours, text size and the Home layout can be changed with a look add-on in Settings > CFG-08.
+In Settings > CFG-03 you can change the language, save the language file, translate it and open it again. The program starts in your computer's language. The 11 languages other than Korean and English were translated by Claude and not checked by native speakers, so some texts may read oddly. This guide is in Korean and English only. Colours, text size and the Home layout can be changed with a look add-on in Settings > CFG-08.
 
 ## 7. External AI and programs
 

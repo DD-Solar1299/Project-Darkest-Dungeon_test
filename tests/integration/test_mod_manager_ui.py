@@ -108,6 +108,17 @@ def test_panel_order_check_fix_and_log(session,tmp_path,monkeypatch):
         panel=shell.module_panels["mods"]
         settle()
         assert not panel.isHidden() and panel.table.rowCount()==0
+        before_language=shell.lang.currentIndex()
+        for language in ("ru","de"):   # longer headings than Korean, and no words of the last language left
+            shell.lang.setCurrentIndex(shell.lang.findData(language))
+            settle()
+            header=panel.table.horizontalHeader()
+            assert all(panel.table.columnWidth(c)>=header.sectionSizeHint(c) for c in (0,3))
+            state=shell.read_panel
+            if state.last_state:
+                assert shell.ui("state.taskstate."+state.last_state.lower()) in state.task_status.text()
+        shell.lang.setCurrentIndex(before_language)
+        settle()
         before=snapshot(tmp_path)
         panel.send(ReadCommand(R.MOD_FOLDER,path=str(tmp_path/"262060")))
         for _ in range(4):

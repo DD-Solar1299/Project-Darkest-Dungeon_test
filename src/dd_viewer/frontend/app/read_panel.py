@@ -140,6 +140,7 @@ class ReadPanel(QWidget):
         self.loc_report=None
         self.loc_message_key=None
         self._listed=None
+        self._state_shown=None
         self.loc_reload_required=False
         self.loc_epoch=0
         self.loc_request_epoch=-1
@@ -339,10 +340,17 @@ class ReadPanel(QWidget):
         self._listed=" · ".join(self.shell.ui(key) for key in self._status_keys)
         return self._listed
 
+    def _state_text(self):
+        """The state of the last task, in the program language of this moment."""
+        self._state_shown=self.shell.ui("state.taskstate."+self.last_state.lower())
+        return self._state_shown
+
     def translate(self):
         self.render_candidate()
         if self._listed is not None and self.task_status.text()==self._listed:
             self.task_status.setText(self._listed_text())
+        elif self._state_shown is not None and self.task_status.text()==self._state_shown:
+            self.task_status.setText(self._state_text())
         t=self.t
         self.session_note.setText(self.shell.ui("alpha.fa08.read_panel.8")
             if self.shell.app_data_root is not None else self.shell.ui("label.session_only_registration_cleared_on_exit_read_only_originals"))
@@ -778,7 +786,7 @@ class ReadPanel(QWidget):
     def task_event(self,event):
         self.last_state=event.task.state.value
         from dd_viewer.frontend.app.diagnostics_panel import STATE_LABELS
-        self.task_status.setText(self.shell.ui("state.taskstate."+self.last_state.lower()))
+        self.task_status.setText(self._state_text())
 
     def composition_changed(self,active):
         self.search_changed()
