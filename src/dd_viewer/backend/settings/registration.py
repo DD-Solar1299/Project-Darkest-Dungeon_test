@@ -1,7 +1,7 @@
 """I11 registration codec and injected compare-and-swap byte storage.
 No filesystem operations, no implicit initialization after missing/corrupt data.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace as dc_replace
 import hashlib
 import json
 from pathlib import Path
@@ -112,7 +112,8 @@ class RegistrationRepository:
     def list_scopes(self):
         return self.snapshot().scopes
 
-    def replace(self, expected, updated):
+    def replace(self, expected, updated, *, moved=()):
+        """``moved``: sources whose folder the user pointed to again. They keep their identity, one revision up."""
         prior_bytes = self._storage.load()
         prior = decode_registration(prior_bytes)
         if tuple(expected) != prior.scopes:
@@ -126,6 +127,9 @@ class RegistrationRepository:
         new = {s.ref.source_id: s for s in updated}
         for sid, scope in new.items():
             if sid in old and scope != old[sid]:
+                if sid in moved and scope.ref == dc_replace(old[sid].ref, source_revision=old[sid].ref.source_revision + 1,
+                                                            status=scope.ref.status):
+                    continue
                 # A01 same-identity relocation is not implemented; no arbitrary scope rewrite.
                 raise ValueError("same-identity scope change requires verified reconciliation")
             if sid not in old and scope.ref.source_revision != 0:

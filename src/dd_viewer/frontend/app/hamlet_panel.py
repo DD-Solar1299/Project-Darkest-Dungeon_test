@@ -201,6 +201,9 @@ class HamletPanel(QWidget):
         self.kind.blockSignals(False)
 
     # -- routing ------------------------------------------------------
+    def sources_changed(self):
+        self.loaded = None
+
     def show_route(self, route):
         self.setVisible(route in ROUTES)
         if route not in ROUTES:

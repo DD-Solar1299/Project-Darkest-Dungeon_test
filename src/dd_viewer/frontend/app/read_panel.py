@@ -1,5 +1,6 @@
 """P01 source/settings and search presentation. No direct filesystem or DB access."""
 from dataclasses import dataclass
+from pathlib import PureWindowsPath
 from PySide6.QtCore import Qt,QTimer,Signal
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,QPushButton,
     QListWidget,QListWidgetItem,QMessageBox,QDialog,QDialogButtonBox,QCheckBox,QFileDialog,QPlainTextEdit)
@@ -26,6 +27,9 @@ TYPES={
 }
 ROUTES=dict(zip(("data.base","data.local","data.steam","data.custom"),SOURCE_TYPES))
 
+SP="alpha.sourcepaths."
+CHANGES=(ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.USE_GAME,ReadOperation.RELOCATE)
+
 
 @dataclass(frozen=True,slots=True)
 class SearchReturnContext:
@@ -42,8 +46,14 @@ class ReadPanel(QWidget):
     def __init__(self,shell,bridge):
         super().__init__()
         self.shell,self.bridge=shell,bridge
-        self.rows=()
+        self.rows=()                 # sources the screens read
+        self.all_rows=()             # also games that are registered but not in use, with their mods
         self.rows_observed=False
+        self.suggested={}            # source type -> usual folder of its mods
+        self.filled=""               # path this screen put into the field itself
+        self.relocating=None         # row waiting for the folder it was moved to
+        self.outcome_ids=set()
+        self.outcome=None            # (added, refused, extra text) of the last registration
         self._restore=None
         self.selected_types=SOURCE_TYPES
         self.candidate=None
@@ -79,6 +89,9 @@ class ReadPanel(QWidget):
         path_row=QHBoxLayout()
         path_row.addWidget(self.path,1)
         path_row.addWidget(self.browse)
+        self.kind_hint=plain_label()
+        self.kind_hint.setWordWrap(True)
+        self.kind_hint.setProperty("tone","muted")
         self.preview=ActionButton(role="secondary")
         self.preview.clicked.connect(self.preview_source)
         self.register=ActionButton(role="primary")
@@ -88,11 +101,12 @@ class ReadPanel(QWidget):
         self.preview_note.setTextFormat(Qt.TextFormat.PlainText)
         for w in (self.kind,):
             reg.addWidget(w)
+        reg.addWidget(self.kind_hint)
         reg.addLayout(path_row)
         for w in (self.preview,self.preview_note,self.register):
             reg.addWidget(w)
         self.path.textChanged.connect(self.invalidate_candidate)
-        self.kind.currentIndexChanged.connect(self.invalidate_candidate)
+        self.kind.currentIndexChanged.connect(self.kind_changed)
         source_layout.addWidget(self.registration)
         self.source_list=ProjectionList()
         self.source_list.setMinimumHeight(120)
@@ -107,7 +121,13 @@ class ReadPanel(QWidget):
         self.settings_link.clicked.connect(lambda:self.shell.open_route("settings"))
         self.cancel=ActionButton()
         self.cancel.clicked.connect(self.cancel_task)
-        for w in (self.refresh,self.remove,self.settings_link,self.cancel):
+        self.use_game=ActionButton()
+        self.use_game.clicked.connect(self.use_selected_game)
+        self.relocate=ActionButton()
+        self.relocate.clicked.connect(self.relocate_source)
+        self.open_overwrite=ActionButton()
+        self.open_overwrite.clicked.connect(lambda:self.shell.open_address("dd1://tools.mod_builder?make=overwrite"))
+        for w in (self.refresh,self.use_game,self.relocate,self.open_overwrite,self.remove,self.settings_link,self.cancel):
             controls.addWidget(w)
         source_layout.addLayout(controls)
         self.loc_box=QWidget()
@@ -237,7 +257,9 @@ class ReadPanel(QWidget):
 
     def render_candidate(self):
         data=self.candidate
-        if data is None:return
+        if data is None:
+            self.render_outcome()
+            return
         ui=self.shell.ui
         status=data.status.value
         status_keys={"EMPTY":"status.empty","MISSING":"language.missing",
@@ -250,13 +272,62 @@ class ReadPanel(QWidget):
         for reason in data.reasons:
             if reason in reason_keys:
                 reasons.append(ui(reason_keys[reason]))
+            elif reason in ("no mods in folder","too many folders","overwrite pack"):
+                reasons.append(ui(SP+{"no mods in folder":"no_mods","too many folders":"too_many_folders","overwrite pack":"note.overwrite"}[reason]))
             elif reason.startswith(("structure:","binary_candidate:")):
                 kind,raw=reason.split(":",1)
                 reasons.append(ui("alpha.source."+kind).format(value=raw or "—"))
             elif reason in ("Title missing or ambiguous","PublishedFileId missing or ambiguous"):
                 reasons.append(ui("alpha.source.metadata_missing_ambiguous").format(field=reason.split(" ",1)[0]))
             else:reasons.append(reason)  # Raw marker names and unknown evidence are never rewritten.
-        self.preview_note.setText(status+" · "+ui(status_keys.get(status,status))+" · "+", ".join(reasons))
+        details=status+" · "+ui(status_keys.get(status,status))+" · "+", ".join(reasons)
+        lines=self.candidate_lines(data)
+        self.preview_note.setText("\n".join(lines) if data.found or data.known else "\n".join((details,*lines)))
+        self.preview_note.setToolTip(details if data.found or data.known else "")
+
+    def names(self,items):
+        shown=", ".join(items[:5])
+        return shown+(self.shell.ui(SP+"more").format(count=len(items)-5) if len(items)>5 else "")
+
+    def candidate_lines(self,data):
+        """What registering this folder does, in plain words."""
+        word=lambda key,**values:self.shell.ui(SP+key).format(**values)
+        usable=data.status in (SourceStatus.CANDIDATE,SourceStatus.EMPTY)
+        if not usable:
+            return [word("advice.base_game" if data.source_type is SourceType.BASE_GAME else "advice.mod")]
+        lines=[]
+        if len(data.found)==1:
+            lines.append(word("found_one",name=data.found[0][1],kind=self.label_type(data.found[0][0])))
+        elif data.found:
+            lines.append(word("found_many",count=len(data.found),names=self.names([name for _,name in data.found])))
+        if data.found and data.known:
+            lines.append(word("known",count=data.known))
+        elif data.known:
+            lines.append(word("all_known"))
+        if data.moved is not None and data.moved[1]!=data.path:
+            lines.append(word("was_at",path=data.moved[1]))
+        kinds={kind for kind,_ in data.found}
+        if kinds and kinds!={data.source_type}:
+            lines.append(word("by_place",kind=", ".join(self.label_type(k) for k in SOURCE_TYPES if k in kinds)))
+        if data.found and "overwrite pack" in data.reasons:
+            lines.append(word("overwrite"))
+        return lines
+
+    def render_outcome(self):
+        """The last registration stays readable while its files are read."""
+        if self.outcome is None:
+            return
+        added,refused,extra=self.outcome
+        word=lambda key,**values:self.shell.ui(SP+key).format(**values)
+        left=len(self.read_queue)+(self.command is not None and self.command.operation is ReadOperation.REFRESH)
+        unread=any(r.ref.source_id in self.outcome_ids and r.scan_state!="READY" for r in self.all_rows)
+        lines=[word("reading",count=added,left=left) if left else word("stopped" if unread else "done",count=added)] if added else []
+        if refused:
+            lines.append(word("refused_some",count=len(refused),names=self.names([f"{name} ({self.shell.ui(key)})" for name,key in refused])))
+        if extra is not None:
+            lines.append(extra())
+        self.preview_note.setToolTip("")
+        self.preview_note.setText("\n".join(lines))
 
     def translate(self):
         self.render_candidate()
@@ -278,10 +349,12 @@ class ReadPanel(QWidget):
             self.match.setItemText(i,self.shell.ui(key))
         for widget,key in ((self.browse,"action.browse"),(self.preview,"action.preview"),
             (self.register,"action.register_and_refresh"),(self.refresh,"action.verify_refresh"),
+            (self.use_game,SP+"use_game"),(self.relocate,SP+"relocate"),(self.open_overwrite,SP+"open_overwrite"),
             (self.remove,"action.remove_registration"),(self.settings_link,"label.path_settings"),
             (self.cancel,"action.request_cancel"),(self.search_cancel,"action.cancel_search"),(self.next,"action.next_page"),(self.open_record,"action.inspect_record"),(self.open_hit,"alpha.topbar.open_hit")):
             widget.setText(self.shell.ui(key))
             widget.setAccessibleName(self.shell.ui(key))
+        self.render_kind_hint()
         self.loc_load.setText(self.shell.ui("alpha.loc.diagnostics_files"))
         self.loc_run.setText(self.shell.ui("alpha.loc.read_only_check"))
         self.loc_files.setAccessibleName(self.shell.ui("alpha.loc.file"))
@@ -305,10 +378,12 @@ class ReadPanel(QWidget):
         self.loc_box.setVisible(route=="data" or route in ROUTES)
         self.registration.setVisible(source_page)
         if route in ROUTES:
-            self.kind.setCurrentIndex(self.kind.findData(ROUTES[route].value))
-        self.kind.setEnabled(route not in ROUTES)
-        self.remove.setVisible(route=="settings")
-        self.refresh.setVisible(route!="settings")
+            index=self.kind.findData(ROUTES[route].value)
+            if index!=self.kind.currentIndex():
+                self.filled=self.path.text()   # a path typed for another kind does not follow to this one
+                self.kind.setCurrentIndex(index)
+        if source_page:
+            self.fill_path()
         self.settings_link.setVisible(route!="settings")
         self.render_sources()
         self.update_buttons()
@@ -331,7 +406,33 @@ class ReadPanel(QWidget):
             self._restore=(self.query_epoch,context)
         self.enter_search()
 
+    def current_kind(self):
+        return SourceType(self.kind.currentData())
+
+    def render_kind_hint(self):
+        self.kind_hint.setText(self.shell.ui(SP+"hint."+self.kind.currentData()))
+
+    def fill_path(self):
+        """Offer the usual folder of the chosen kind; a path the person typed stays."""
+        if self.path.text() not in ("",self.filled):
+            return
+        text=self.suggested.get(self.current_kind(),"")
+        if any(row.path==text for row in self.all_rows):
+            text=""
+        self.filled=text
+        if self.path.text()!=text:
+            self.path.setText(text)
+
+    def kind_changed(self,*_):
+        self.outcome=None
+        self.relocating=None
+        self.invalidate_candidate()
+        self.render_kind_hint()
+        self.fill_path()
+
     def route_changed(self):
+        self.outcome=None
+        self.relocating=None
         self.invalidate_loc()
         self.invalidate_detail()
         self._restore=None
@@ -341,6 +442,7 @@ class ReadPanel(QWidget):
     def invalidate_candidate(self,*_):
         self.candidate=None
         self.preview_note.clear()
+        self.preview_note.setToolTip("")
         self.update_buttons()
 
     def browse_folder(self):
@@ -355,10 +457,14 @@ class ReadPanel(QWidget):
             self.preview_note.setText(self.shell.ui("error.code.invalid_input"))
             return
         self.path.setText(path)
+        if self.bridge.accepting:
+            self.preview_source()     # reading only; saves a step
 
     def preview_source(self):
         if self.bridge.busy or not self.path.text().strip():
             return
+        self.outcome=None
+        self.relocating=None
         self.invalidate_candidate()
         self.submit(ReadCommand(ReadOperation.PREVIEW,path=self.path.text(),source_type=SourceType(self.kind.currentData())))
 
@@ -366,7 +472,7 @@ class ReadPanel(QWidget):
         candidate=self.candidate
         if candidate is None or self.bridge.busy:
             return
-        message=self.shell.ui("alpha.fa08.read_panel.7") if self.shell.app_data_root is not None else self.shell.ui("status.register_for_this_session_and_run_a_read_only_verification_refresh")
+        message=self.shell.ui(SP+"ask_many").format(count=len(candidate.found)) if len(candidate.found)>1 else self.shell.ui("alpha.fa08.read_panel.7") if self.shell.app_data_root is not None else self.shell.ui("status.register_for_this_session_and_run_a_read_only_verification_refresh")
         if not self.confirm(message):
             return
         self.candidate=None
@@ -396,6 +502,48 @@ class ReadPanel(QWidget):
         row=self.selected_row()
         if row is not None and not self.bridge.busy and self.confirm(self.shell.ui("label.remove_registration_only_original_files_are_not_deleted")):
             self.submit(ReadCommand(ReadOperation.REMOVE,source_id=row.ref.source_id,source_revision=row.ref.source_revision,confirmed=True))
+
+    def use_selected_game(self):
+        row=self.selected_row()
+        if row is not None and self.bridge.accepting:
+            self.submit(ReadCommand(ReadOperation.USE_GAME,source_id=row.ref.source_id,source_revision=row.ref.source_revision,confirmed=True))
+
+    def relocate_source(self):
+        """Pick where a moved source is now; the preview decides whether it can be connected."""
+        row=self.selected_row()
+        if row is None or not self.bridge.accepting:
+            return
+        folder=QFileDialog.getExistingDirectory(self,self.shell.ui(SP+"relocate_pick").format(name=self.row_name(row)))
+        if not folder or not self.bridge.accepting:
+            return
+        self.outcome=None
+        self.invalidate_candidate()
+        self.relocating=(row,folder)
+        if not self.submit(ReadCommand(ReadOperation.PREVIEW,path=folder,source_type=row.ref.source_type)):
+            self.relocating=None
+
+    def finish_relocation(self,row,candidate):
+        text=self.shell.ui(SP+"relocate_ask").format(name=self.row_name(row),old=row.path,new=candidate.path)
+        if self.bridge.accepting and self.confirm(text):
+            self.submit(ReadCommand(ReadOperation.RELOCATE,token=candidate.token,source_id=row.ref.source_id,
+                source_revision=row.ref.source_revision,confirmed=True))
+
+    @staticmethod
+    def row_name(row):
+        return PureWindowsPath(row.path).name       # splits both "\\" and "/"
+
+    def row_text(self,row):
+        ui=self.shell.ui
+        head=self.label_type(row.ref.source_type)+" · "+self.row_name(row)
+        if row.note:
+            head+=" ("+ui(SP+"note."+row.note)+")"
+        games=sum(r.ref.source_type is SourceType.BASE_GAME for r in self.all_rows)
+        if games>1 and (row.ref.source_type is SourceType.BASE_GAME or not row.in_use):
+            head+=" · "+ui(SP+("in_use" if row.in_use else "resting"))
+        if row.ref.source_type not in self.selected_types:
+            head+=" · "+ui("label.excluded_from_common_scope")
+        state="missing" if row.observation is SourceStatus.MISSING else row.scan_state.lower()
+        return f"{head}\n{ui(SP+'state.'+state).format(count=count_text(row.committed_files))}\n{row.path}"
 
     def choose_scope(self):
         from PySide6.QtWidgets import QMenu,QWidgetAction
@@ -429,12 +577,10 @@ class ReadPanel(QWidget):
 
     def render_sources(self):
         rows=[]
-        for row in self.rows:
+        for row in self.all_rows:
             if self.route in ROUTES and row.ref.source_type!=ROUTES[self.route]:
                 continue
-            count=count_text(row.committed_files)
-            included="" if row.ref.source_type in self.selected_types else " | "+self.shell.ui("label.excluded_from_common_scope")
-            rows.append((f"{self.label_type(row.ref.source_type)} | {row.observation.value} | {row.scan_state} | {count}{included}\n{row.path}",row))
+            rows.append((self.row_text(row),row))
         self.source_list.replace_rows(rows,identity=lambda row:row.ref.source_id,select_first=True)
         self.update_source_note()
         if hasattr(self.shell,"scope_button"):
@@ -453,9 +599,17 @@ class ReadPanel(QWidget):
         self.path.setEnabled(not busy)
         self.kind.setEnabled(not busy)
         self.browse.setEnabled(not busy)
-        self.register.setEnabled(available and self.candidate is not None and self.candidate.status in (SourceStatus.CANDIDATE,SourceStatus.EMPTY))
+        self.register.setEnabled(available and self.candidate is not None and self.candidate.status in (SourceStatus.CANDIDATE,SourceStatus.EMPTY)
+            and bool(self.candidate.found or self.candidate.moved or not self.candidate.known))
         self.refresh.setEnabled(available and self.selected_row() is not None)
         self.remove.setEnabled(available and self.selected_row() is not None)
+        picked=self.selected_row()
+        self.relocate.setEnabled(available and picked is not None)
+        self.use_game.setVisible(ROUTES.get(self.route,SourceType.BASE_GAME) is SourceType.BASE_GAME and sum(r.ref.source_type is SourceType.BASE_GAME for r in self.all_rows)>1)
+        self.use_game.setEnabled(available and picked is not None and picked.ref.source_type is SourceType.BASE_GAME and not picked.in_use
+            and picked.observation is not SourceStatus.MISSING)
+        self.open_overwrite.setVisible(picked is not None and picked.note=="overwrite"
+            and self.shell.state.service.resolve_menu("tools.mod_builder").supported)
         cancellable=self.bridge.cancellable and self.command is not None
         self.cancel.setEnabled(cancellable)
         self.search_cancel.setEnabled(cancellable and self.command.operation is ReadOperation.SEARCH)
@@ -596,7 +750,7 @@ class ReadPanel(QWidget):
             self.task_status.setText(self.shell.ui("status.task_request_rejected"))
             self.update_buttons()
             return False
-        if command.operation in (ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE):
+        if command.operation in CHANGES:
             self.invalidate_loc()
             self.search_changed()
         self.update_buttons()
@@ -709,8 +863,11 @@ class ReadPanel(QWidget):
             return
         data=result.data
         if isinstance(data,SourceUpdate):
-            self.rows=data.rows
+            self.all_rows=data.rows
+            self.rows=tuple(row for row in data.rows if row.in_use)
             self.rows_observed=True
+            if command.operation is not ReadOperation.REFRESH or data.suggested:
+                self.suggested=dict(data.suggested)
             self.render_sources()
             self.task_status.setText(self.shell.ui(data.message_key)+" · "+self.shell.ui("state.taskstate."+event.task.state.value.lower()))
             blocked=[w.safe_context for w in result.warnings if w.message_key in ("source.file_blocked","source.file_partial")]
@@ -718,8 +875,14 @@ class ReadPanel(QWidget):
             if blocked:
                 # Name the files that kept this source from appearing (hover shows all with reasons).
                 self.task_status.setText(self.task_status.text()+" · "+self.shell.ui("alpha.source.blocked_files").format(count=len(blocked))+blocked[0].get("path",""))
-            if data.refresh_ref is not None and command.operation is ReadOperation.REGISTER:
+            if command.operation in CHANGES:
+                self.shell.sources_changed()
+            if command.operation in (ReadOperation.REGISTER,ReadOperation.RELOCATE):
+                self.registered(command,data)
+            if data.refresh_ref is not None and command.operation in (ReadOperation.REGISTER,ReadOperation.RELOCATE):
+                self.read_queue=list(data.pending)
                 self.submit_refresh(data.refresh_ref)
+                self.render_outcome()
                 return
         elif command.operation in (ReadOperation.LOC_FILES,ReadOperation.LOC_DIAGNOSE):
             self.complete_loc(command,result)
@@ -731,6 +894,16 @@ class ReadPanel(QWidget):
                     self.viewer_preview.fail(result.errors[0].message_key,result=result)
                 elif result.status is ResultStatus.CANCELLED:
                     self.viewer_preview.fail('viewer.cancelled',result=result)
+        elif isinstance(data,CandidateView) and self.relocating is not None:
+            row,folder=self.relocating
+            self.relocating=None
+            if folder==command.path:
+                if data.status in (SourceStatus.CANDIDATE,SourceStatus.EMPTY):
+                    QTimer.singleShot(0,lambda:self.finish_relocation(row,data))
+                else:
+                    self.candidate=data
+                    self.render_candidate()
+                    self.candidate=None
         elif isinstance(data,CandidateView):
             if self.registration.isVisible() and self.path.text()==command.path and SourceType(self.kind.currentData())==data.source_type:
                 self.candidate=data
@@ -786,10 +959,14 @@ class ReadPanel(QWidget):
                     detail=self.shell.ui("label.previous_page_may_remain_visible") if self.current_page is not None else "")
         elif result.status is ResultStatus.ERROR and result.errors:
             self.task_status.setText(self.shell.ui(result.errors[0].message_key))
-        if command.operation in (ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE):
+            if command.operation in (ReadOperation.PREVIEW,ReadOperation.REGISTER,ReadOperation.RELOCATE):
+                self.preview_note.setText(self.shell.ui(result.errors[0].message_key))   # beside the button that was pressed
+                self.relocating=None
+        if command.operation in CHANGES:
             # A committed or failed refresh changes the coverage; discard old cursors/results.
             self.search_changed()
             self.read_next_source()
+            self.render_candidate()
         self.update_buttons()
         if self.shell.preference_panel is not None:
             self.shell.preference_panel.render_favorites()
@@ -800,6 +977,27 @@ class ReadPanel(QWidget):
         if self.pending_search:
             self.pending_search=False
             self.run_search()
+
+    def registered(self,command,data):
+        """Say what the registration did; the path field is ready for the next folder."""
+        self.outcome_ids={ref.source_id for ref in (data.refresh_ref,*data.pending) if ref is not None}
+        new=next((r for r in data.rows if r.ref.source_id in self.outcome_ids and not r.in_use and r.ref.source_type is SourceType.BASE_GAME),None)
+        used=next((r for r in self.rows if r.ref.source_type is SourceType.BASE_GAME),None)
+        extra=None
+        if command.operation is ReadOperation.RELOCATE:
+            key,count=("relocated_many" if data.added>1 else "relocated"),data.added
+            extra=lambda:self.shell.ui(SP+key).format(count=count)
+        elif new is not None and used is not None:
+            name=self.row_name(used)
+            extra=lambda:self.shell.ui(SP+"other_game_used").format(name=name)
+        elif not data.added:
+            extra=lambda:self.shell.ui(SP+"all_known")
+        self.outcome=(data.added if command.operation is ReadOperation.REGISTER else 0,data.refused,extra)
+        if command.operation is ReadOperation.REGISTER:
+            self.path.clear()
+            self.filled=""
+            self.fill_path()
+        self.render_outcome()
 
     # -- search results ------------------------------------------------
     @staticmethod

@@ -42,7 +42,25 @@ class SourceScope:
         values = tuple(x.casefold() for x in self.exclusions)
         if self.ref.source_type is SourceType.BASE_GAME:
             values += tuple(x for x in BASE_GAME_EXCLUSIONS if x not in values)
+        elif self.ref.source_type is SourceType.USER_CUSTOM and "mods" not in values:
+            values += ("mods",)     # a pack copied over the game: the mods inside it are sources of their own
         return values
+
+    def may_hold(self, inner):
+        """The one allowed nesting: a mod below the ``mods`` folder of a game or of a pack copied over the game."""
+        types = {SourceType.BASE_GAME: (SourceType.LOCAL_MOD,),
+                 SourceType.USER_CUSTOM: (SourceType.LOCAL_MOD, SourceType.USER_CUSTOM)}.get(self.ref.source_type, ())
+        mods = self.root / "mods"
+        return inner.ref.source_type in types and inner.root != mods and inner.root.is_relative_to(mods)
+
+
+def used_scopes(scopes):
+    """What the screens read. Several games may be registered (Black Reliquary runs on its own); only the first
+    one is in use, and mods inside another game's folder rest together with that game."""
+    scopes = tuple(scopes)
+    games = [s for s in scopes if s.ref.source_type is SourceType.BASE_GAME]
+    resting = tuple(s.root for s in games[1:])
+    return tuple(s for s in scopes if not any(s.root == r or s.root.is_relative_to(r) for r in resting))
 
 
 BASE_GAME_EXCLUSIONS = ("mods", "dlc/dlc")

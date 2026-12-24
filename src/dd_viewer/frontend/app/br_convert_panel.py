@@ -254,7 +254,8 @@ class BrConvertPanel(QWidget):
 
     def registered(self):
         panel = getattr(self.shell, "read_panel", None)
-        return tuple(panel.rows) if panel is not None else ()
+        # Every registered game counts here, not only the one the screens show.
+        return tuple(getattr(panel, "all_rows", panel.rows)) if panel is not None else ()
 
     def load_sources(self):
         """Registered mods and games; what the user picked stays."""

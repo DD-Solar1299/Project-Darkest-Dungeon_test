@@ -160,6 +160,9 @@ class CurioPanel(QWidget):
             self.render()
 
     # -- routing ----------------------------------------------------------
+    def sources_changed(self):
+        self.listed = False
+
     def show_route(self, route):
         self.setVisible(route in m.ROUTES)
         if route not in m.ROUTES:

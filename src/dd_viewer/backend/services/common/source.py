@@ -1,18 +1,25 @@
 """A01 preview/application boundary with injected registration store.
 No persistent settings or automatic refresh dispatch in this slice.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Protocol
 from uuid import UUID, uuid4
 from dd_viewer.backend.discovery.sources import inspect_root, SourceCandidate, discover_selected, read_steam_library_metadata
 from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus
-from dd_viewer.shared.models.source_scope import SourceScope
+from dd_viewer.shared.models.source_scope import SourceScope, used_scopes
 
 
 class RegistrationStore(Protocol):
     def list_scopes(self) -> tuple[SourceScope, ...]: ...
     def replace(self, expected: tuple[SourceScope, ...], updated: tuple[SourceScope, ...]) -> None: ...
+
+
+class RegistrationRefused(ValueError):
+    """``reason``: protected, same_folder, other_type, overlap, changed."""
+    def __init__(self, reason, text):
+        super().__init__(text)
+        self.reason = reason
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,6 +37,22 @@ class RelocationPreview:
     reconciliation_candidate: bool
     # A matching stat tuple is not verified physical identity across machines/volumes.
     same_identity_rebind_enabled: bool = False
+
+
+WORKSHOP_FOLDER = "262060"           # Steam app id: steamapps/workshop/content/262060
+
+
+def workshop_folder(game: Path):
+    """Workshop folder of the Steam library the game is installed in; None for a copy outside Steam."""
+    library = game.parent.parent
+    if game.parent.name.casefold() != "common" or library.name.casefold() != "steamapps":
+        return None
+    return library / "workshop" / "content" / WORKSHOP_FOLDER
+
+
+def _moved(scope, candidate):
+    ref = replace(scope.ref, source_revision=scope.ref.source_revision + 1, status=candidate.status)
+    return SourceScope(ref, candidate.path, candidate.exclusions, scope.context, root_identity=candidate.root_identity)
 
 
 class SourceService:
@@ -53,6 +76,9 @@ class SourceService:
 
     def list_scopes(self):
         return self._store.list_scopes()
+
+    def used_scopes(self):
+        return used_scopes(self._store.list_scopes())
 
     def discover(self, *, manual=(), steam_libraries=(), local_containers=()):
         """Only caller-selected roots; candidates do not change registration."""
@@ -81,30 +107,104 @@ class SourceService:
             raise ValueError("selection not confirmed")
         latest = inspect_root(candidate.path, candidate.source_type, provider=candidate.provider, build_id=candidate.build_id)
         if latest != candidate or latest.status not in (SourceStatus.CANDIDATE, SourceStatus.EMPTY):
-            raise ValueError("candidate stale or invalid")
+            raise RegistrationRefused("changed", "candidate stale or invalid")
         previous = self._store.list_scopes()
         new = candidate.path
         if self.is_protected(new):
-            raise ValueError("source overlaps protected app/workspace/export root")
+            raise RegistrationRefused("protected", "source overlaps protected app/workspace/export root")
         for scope in previous:
             old = scope.root
             if candidate.root_identity is not None and scope.root_identity == candidate.root_identity and new != old:
-                raise ValueError("same physical source needs explicit reconciliation")
+                raise RegistrationRefused("same_folder", "same physical source needs explicit reconciliation")
             if new == old and scope.ref.source_type == candidate.source_type:
-                if scope.root_identity != candidate.root_identity or scope.exclusions != candidate.exclusions:
-                    raise ValueError("changed scope needs explicit reconciliation")
+                if scope.root_identity != candidate.root_identity:
+                    raise RegistrationRefused("changed", "changed scope needs explicit reconciliation")
                 return scope, None
-            if candidate.source_type is SourceType.BASE_GAME and scope.ref.source_type is SourceType.BASE_GAME:
-                raise ValueError("one base source only")
-            if new == old or new.is_relative_to(old) or old.is_relative_to(new):
-                # Explicit Base/mods ownership exception only.
-                base, mod, mod_type, excluded = (old, new, candidate.source_type, scope.exclusions) if scope.ref.source_type is SourceType.BASE_GAME else (new, old, scope.ref.source_type, candidate.exclusions)
-                if not (SourceType.BASE_GAME in (scope.ref.source_type, candidate.source_type) and mod_type is SourceType.LOCAL_MOD and "mods" in excluded and mod.is_relative_to(base / "mods")):
-                    raise ValueError("overlapping roots")
         ref = SourceRef(uuid4(), candidate.source_type, uuid4(), 0, candidate.status)
-        scope = SourceScope(ref, new, candidate.exclusions, root_identity=candidate.root_identity)
-        self._store.replace(previous, (*previous, scope))
-        return scope, RefreshSource(ref.source_id, ref.source_revision)
+        added = SourceScope(ref, new, candidate.exclusions, root_identity=candidate.root_identity)
+        for scope in previous:
+            old = scope.root
+            if new == old:
+                raise RegistrationRefused("other_type", "folder registered as another type")
+            if (new.is_relative_to(old) or old.is_relative_to(new)) and not (scope.may_hold(added) or added.may_hold(scope)):
+                raise RegistrationRefused("overlap", "overlapping roots")
+        games = [s for s in previous if s.ref.source_type is SourceType.BASE_GAME]
+        if candidate.source_type is SourceType.BASE_GAME and games and not games[0].root.is_dir():
+            updated = (added, *previous)       # the game in use is gone, so the new one takes its place
+        else:
+            updated = (*previous, added)
+        self._store.replace(previous, updated)
+        return added, RefreshSource(ref.source_id, ref.source_revision)
+
+    def moved_from(self, candidate: SourceCandidate):
+        """The registration this folder belonged to before it was moved, renamed or put back; None when it is new."""
+        for scope in self._store.list_scopes():
+            if scope.ref.source_type is not candidate.source_type:
+                continue
+            if scope.root == candidate.path:
+                return scope if scope.root_identity != candidate.root_identity else None
+            if candidate.root_identity is not None and scope.root_identity == candidate.root_identity and not scope.root.is_dir():
+                return scope
+        return None
+
+    def relocate(self, source_id, candidate: SourceCandidate, *, expected_revision, confirmed: bool):
+        """Point a registration to the folder the user picked. It keeps its identity, so favourites and mod lists
+        stay; the content is read again. Other missing sources that sat beside or below the old folder are followed
+        when the same place next to the new folder holds a valid source. Returns the changed scopes, asked one first."""
+        if confirmed is not True:
+            raise ValueError("selection not confirmed")
+        latest = inspect_root(candidate.path, candidate.source_type, provider=candidate.provider, build_id=candidate.build_id)
+        if latest != candidate or latest.status not in (SourceStatus.CANDIDATE, SourceStatus.EMPTY):
+            raise RegistrationRefused("changed", "candidate stale or invalid")
+        if self.is_protected(candidate.path):
+            raise RegistrationRefused("protected", "source overlaps protected app/workspace/export root")
+        previous = self._store.list_scopes()
+        old = next((s for s in previous if s.ref.source_id == source_id), None)
+        if old is None or old.ref.source_revision != expected_revision or old.ref.source_type is not candidate.source_type:
+            raise ValueError("unknown or stale registration")
+        moved = {source_id: _moved(old, latest)}
+        before, after = old.root, candidate.path
+        while before.name == after.name and before != before.parent and after != after.parent:
+            before, after = before.parent, after.parent
+        taken = {s.root for s in previous} | {candidate.path}
+        for scope in previous:
+            if scope.ref.source_id == source_id or not scope.root.is_relative_to(before):
+                continue
+            target = after / scope.root.relative_to(before)
+            if scope.root.is_dir():
+                if target != scope.root or not target.is_relative_to(candidate.path):
+                    continue               # still where it was; only a folder put back in place is looked at again
+                found = inspect_root(target, scope.ref.source_type)
+                if found.status is SourceStatus.CANDIDATE and found.root_identity != scope.root_identity:
+                    moved[scope.ref.source_id] = _moved(scope, found)
+                continue
+            if target in taken or self.is_protected(target):
+                continue
+            found = inspect_root(target, scope.ref.source_type)
+            if found.status is SourceStatus.CANDIDATE:
+                moved[scope.ref.source_id] = _moved(scope, found)
+        try:
+            self._store.replace(previous, tuple(moved.get(s.ref.source_id, s) for s in previous), moved=frozenset(moved))
+        except ValueError as error:
+            raise RegistrationRefused("overlap", str(error)) from error
+        return tuple(moved.values())
+
+    def use_game(self, source_id, *, expected_revision):
+        """Make a registered game the one the screens read. Nothing is read or changed on disk."""
+        previous = self._store.list_scopes()
+        chosen = next((s for s in previous if s.ref.source_id == source_id), None)
+        if chosen is None or chosen.ref.source_revision != expected_revision or chosen.ref.source_type is not SourceType.BASE_GAME:
+            raise ValueError("unknown or stale registration")
+        self._store.replace(previous, (chosen, *(s for s in previous if s is not chosen)))
+        return chosen
+
+    def suggested_folders(self):
+        """((type, folder), ...): where the mods of the game in use normally are. Only folders that exist."""
+        game = next((s.root for s in self.used_scopes() if s.ref.source_type is SourceType.BASE_GAME), None)
+        if game is None:
+            return ()
+        rows = ((SourceType.LOCAL_MOD, game / "mods"), (SourceType.STEAM_MOD, workshop_folder(game)))
+        return tuple((kind, folder) for kind, folder in rows if folder is not None and folder.is_dir())
 
 
     def revalidate(self, source_id):
@@ -116,7 +216,9 @@ class SourceService:
         candidate = inspect_root(scope.root, scope.ref.source_type)
         if candidate.root_identity is not None and candidate.root_identity != scope.root_identity:
             return candidate, False
-        return candidate, candidate.status in (SourceStatus.CANDIDATE, SourceStatus.EMPTY) and candidate.exclusions == scope.exclusions
+        return candidate, candidate.status in (SourceStatus.CANDIDATE, SourceStatus.EMPTY) and (
+            # A mods folder may appear in or vanish from a game at any time; it is never read as part of the game.
+            candidate.exclusions == scope.exclusions or scope.ref.source_type is SourceType.BASE_GAME)
 
     def unregister(self, source_id, *, expected_revision, confirmed: bool, busy: bool):
         """Remove registration only; caller handles derived index and refresh independently."""

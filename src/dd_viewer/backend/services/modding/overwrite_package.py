@@ -23,6 +23,7 @@ import shutil
 import stat
 from uuid import UUID, uuid4
 
+from dd_viewer.backend.discovery.sources import WHOLE_GAME
 from dd_viewer.backend.services.modding import mod_builder as mb
 from dd_viewer.backend.services.modding import mod_merge as mm
 from dd_viewer.backend.settings.ui_layout_storage import _check_root
@@ -216,14 +217,20 @@ def package_root(picked):
     raise OverwriteRefused("not_a_package", str(picked))
 
 
+def _whole_game(folder):
+    """A pack may bring a game program or a changed crusader too; only the game itself has nearly every folder."""
+    held = {n for n, (_, is_folder) in Tree(folder).names(Path(folder)).items() if is_folder} & mb.CONTENT_FOLDERS
+    return mb.is_game_folder(folder) and len(held) >= WHOLE_GAME
+
+
 def open_package(picked):
     picked = Path(picked)
     if not picked.is_absolute() or not picked.is_dir():
         raise OverwriteRefused("folder_missing", str(picked))
-    if mb.is_game_folder(picked):
+    if _whole_game(picked):
         raise OverwriteRefused("game_folder", str(picked))
     root = package_root(picked)
-    if mb.is_game_folder(root):
+    if _whole_game(root):
         raise OverwriteRefused("game_folder", str(root))
     pack = Package(root.name, is_mod=(root / "project.xml").is_file(), mods=Tree(root).folders("mods"))
     count = 0
@@ -469,6 +476,8 @@ class OverwritePackageService:
         game = self._game(game)
         mods = options.pop("mods", ())
         own = Path(source["path"]).resolve() if source.get("kind") == "folder" and source.get("path") else None
+        if own is not None and own == game.resolve():
+            raise OverwriteRefused("game_folder", str(own))
         return build(self._open(source), game, mods=[m for m in mods if own is None or Path(m).resolve() != own], **options)
 
     def plan(self, source, *, game=None, **options):
