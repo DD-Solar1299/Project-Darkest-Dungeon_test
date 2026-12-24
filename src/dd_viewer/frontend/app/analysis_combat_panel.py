@@ -6,6 +6,7 @@ The party lives in this panel only; every change sends a new Query (MODULE_READ)
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QGridLayout,QListWidget,QSplitter,QComboBox,QSpinBox,QTreeWidget,
     QTreeWidgetItem,QHeaderView)
+from dd_viewer.frontend.components.wrap_row import WrapRow
 from dd_viewer.frontend.components.primitives import ActionButton,label as plain_label
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
@@ -66,6 +67,8 @@ class AnalysisCombatPanel(QWidget):
         box.setObjectName("combat"+name)
         box.setEditable(True)
         box.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+        box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        box.setMinimumContentsLength(14)
         box.completer().setFilterMode(Qt.MatchFlag.MatchContains)
         box.completer().setCompletionMode(box.completer().CompletionMode.PopupCompletion)
         return box
@@ -110,7 +113,7 @@ class AnalysisCombatPanel(QWidget):
             grid.addWidget(self.unit_labels[name],i//2,i%2*2)
             grid.addWidget(spin,i//2,i%2*2+1)
         side.addLayout(grid)
-        row=QHBoxLayout()
+        row=WrapRow()
         self.kind_box=QComboBox()
         self.kind_box.setObjectName("combatItemKind")
         for kind in MODIFIER_TYPES:
@@ -153,9 +156,9 @@ class AnalysisCombatPanel(QWidget):
                 ("torch",self.torch_spin),("place",self.place_box),("first_round",self.round_box))):
             widget.setObjectName("combat_"+name)
             self.field_labels[name]=plain_label(wrap=False)
-            grid.addWidget(self.field_labels[name],i//3,i%3*2)
-            grid.addWidget(widget,i//3,i%3*2+1)
-            grid.setColumnStretch(i%3*2+1,1)
+            grid.addWidget(self.field_labels[name],i//2,i%2*2)
+            grid.addWidget(widget,i//2,i%2*2+1)
+            grid.setColumnStretch(i%2*2+1,1)
         side.addLayout(grid)
         self.actor_box.currentIndexChanged.connect(lambda _:self._actor_changed())
         for box in (self.skill_box,self.target_box,self.place_box,self.round_box):

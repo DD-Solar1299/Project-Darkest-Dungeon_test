@@ -1,5 +1,6 @@
 """P02 static hero viewer; backend projections only, no parsing or file access."""
 from dd_viewer.frontend.ui_language import relabel_choice
+from dd_viewer.frontend.components.wrap_row import WrapRow
 from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.frontend.components.primitives import add_exact_picker_rows
 from dd_viewer.frontend.components.window_frame import dress
@@ -111,7 +112,7 @@ class HeroViewerPanel(QWidget):
         layout.addWidget(self.note)
         self.task_progress=TaskProgress()
         layout.addWidget(self.task_progress)
-        self.preview_row=QHBoxLayout()
+        self.preview_row=WrapRow()
         self.static_preview_label=QLabel()
         self.preview_row.addWidget(self.static_preview_label)
         self.skin=QComboBox()
@@ -181,7 +182,7 @@ class HeroViewerPanel(QWidget):
         self.range_note.setWordWrap(True)
         ranks.addWidget(self.range_note,1)
         layout.addLayout(ranks)
-        controls=QHBoxLayout()
+        controls=WrapRow()
         self.hover=QCheckBox("Hover description")
         self.hover.setChecked(True)
         self.description=QPushButton("Description")

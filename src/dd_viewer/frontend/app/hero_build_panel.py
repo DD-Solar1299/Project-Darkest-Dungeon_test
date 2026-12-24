@@ -1,5 +1,6 @@
 """P02 transient Build selection; all identity/rule decisions belong to A06."""
 from dd_viewer.frontend.ui_language import relabel_choice
+from dd_viewer.frontend.components.wrap_row import WrapRow
 from dd_viewer.frontend.components.primitives import SegmentChoice,add_exact_picker_rows
 from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from PySide6.QtCore import Qt
@@ -57,7 +58,7 @@ class HeroBuildPanel(QWidget):
         layout.addWidget(self.note)
         self.task_progress=TaskProgress()
         layout.addWidget(self.task_progress)
-        row=QHBoxLayout()
+        row=WrapRow()
         self.mode=SegmentChoice()
         self.mode.addItem(self.shell.ui("field.base"),"BASE")
         self.mode.addItem(self.shell.ui("field.user_preview"),"USER_PREVIEW")
@@ -118,7 +119,7 @@ class HeroBuildPanel(QWidget):
         self.tabs.insertTab(0,self.stat_table,"Stats / Resistances 8+8")
         modifiers=QWidget()
         mod_layout=QVBoxLayout(modifiers)
-        mod_row=QHBoxLayout()
+        mod_row=WrapRow()
         self.mod_kind=QComboBox()
         for kind in ("trinket","trinket_set","quirk","disease","effect","buff"):self.mod_kind.addItem(kind,kind)
         self.mod_search=QLineEdit()
@@ -153,7 +154,7 @@ class HeroBuildPanel(QWidget):
         self.upgrade_info=QPlainTextEdit()
         self.upgrade_info.setReadOnly(True)
         upgrade_layout.addWidget(self.upgrade_info,1)
-        row=QHBoxLayout()
+        row=WrapRow()
         self.upgrade_links=QComboBox()
         self.upgrade_open=QPushButton("Read exact tree / requirement")
         self.description_hover=QCheckBox("Hover description")
@@ -201,7 +202,7 @@ class HeroBuildPanel(QWidget):
         compare_layout.addWidget(self.compare_table,1)
         self.tabs.addTab(compare_page,self.shell.ui("tab.compare_builds"))
         layout.addWidget(self.tabs)
-        row=QHBoxLayout()
+        row=WrapRow()
         self.share_save=QPushButton()
         self.share_save.setObjectName("buildShareSave")
         self.share_open=QPushButton()

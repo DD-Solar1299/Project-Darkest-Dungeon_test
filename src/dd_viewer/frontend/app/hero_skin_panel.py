@@ -1,5 +1,6 @@
 """P02 read-only skin candidate list. Committed inventory only; no renderer or plan mutation."""
 from dd_viewer.frontend.ui_language import relabel_choice
+from dd_viewer.frontend.components.wrap_row import LongCheckBox,WrapRow
 from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.frontend.components.primitives import add_exact_picker_rows
 from PySide6.QtCore import Qt
@@ -106,9 +107,10 @@ class HeroSkinPanel(QWidget):
         self.source_status.setReadOnly(True)
         self.source_status.setMaximumHeight(120)
         layout.addWidget(self.source_status)
-        filters=QHBoxLayout()
+        filters=WrapRow()
         self.candidate_search=QLineEdit()
         self.candidate_search.setMaxLength(256)
+        self.candidate_search.setMinimumWidth(300)
         self.sort=QComboBox()
         for label_key,key in (("label.name","name"),("alpha.skin.sort_hero","hero"),("label.source","source"),("alpha.skin.sort_original_slot","slot"),("alpha.skin.sort_compatibility","compatibility")):
             self.sort.addItem(self.shell.ui(label_key),key)
@@ -122,7 +124,7 @@ class HeroSkinPanel(QWidget):
         for value in CLASSIFICATIONS:self.filter_compatibility.addItem(value,value)
         for w in (self.candidate_search,self.sort,self.direction,self.filter_source,self.filter_compatibility):filters.addWidget(w)
         layout.addLayout(filters)
-        row=QHBoxLayout()
+        row=WrapRow()
         self.filter_selected=QComboBox()
         for label_key,key in (("alpha.skin.all_selections",""),("alpha.skin.selected","selected"),("alpha.skin.unselected","unselected")):self.filter_selected.addItem(self.shell.ui(label_key),key)
         self.filter_issue=QComboBox()
@@ -174,13 +176,13 @@ class HeroSkinPanel(QWidget):
         self.merge_review_info=QPlainTextEdit()
         self.merge_review_info.setReadOnly(True)
         review_layout.addWidget(self.merge_review_info,1)
-        actions=QHBoxLayout()
+        actions=WrapRow()
         self.exclude_candidate=QPushButton(self.shell.ui("alpha.skin.exclude_candidate"))
         self.restore_candidate=QPushButton(self.shell.ui("alpha.skin.restore_auto_review"))
         self.force_candidate=QPushButton(self.shell.ui("alpha.skin.request_slot_files"))
         for w in (self.exclude_candidate,self.restore_candidate,self.force_candidate):actions.addWidget(w)
         review_layout.addLayout(actions)
-        self.force_ack=QCheckBox(self.shell.ui("alpha.skin.slot_only_ack"))
+        self.force_ack=LongCheckBox(self.shell.ui("alpha.skin.slot_only_ack"))
         review_layout.addWidget(self.force_ack)
         self.preview_tabs.addTab(review_page,self.shell.ui("alpha.skin.tab_merge_review"))
         self.fx=SkinFxPanel(self.shell.ui)
@@ -204,8 +206,9 @@ class HeroSkinPanel(QWidget):
         self.config_save=QPushButton(self.shell.ui("alpha.skin.preview_config_save"))
         self.config_apply=QPushButton(self.shell.ui("alpha.skin.apply_memory_draft"))
         self.config_load=QPushButton(self.shell.ui("alpha.skin.load_recheck_config"))
-        self.config_confirm=QCheckBox(self.shell.ui("alpha.skin.confirm_draft_update"))
+        self.config_confirm=LongCheckBox(self.shell.ui("alpha.skin.confirm_draft_update"))
         self.config_dirty_label=QLabel(self.shell.ui("alpha.skin.durable_save_not_run"))
+        self.config_dirty_label.setWordWrap(True)
         config_layout.addWidget(self.config_dirty_label)
         for w in (self.config_list,self.config_save,self.config_apply,self.config_load,self.config_confirm):config_layout.addWidget(w)
         self.config_info=QPlainTextEdit()
@@ -230,7 +233,7 @@ class HeroSkinPanel(QWidget):
         pack_layout.addWidget(self.pack_heroes_label)
         self.pack_heroes=QComboBox()
         pack_layout.addWidget(self.pack_heroes)
-        hero_actions=QHBoxLayout()
+        hero_actions=WrapRow()
         self.pack_add_hero=QPushButton(self.shell.ui("alpha.skin.add_update_hero"))
         self.pack_remove_hero=QPushButton(self.shell.ui("alpha.skin.remove_hero"))
         self.pack_clear_heroes=QPushButton(self.shell.ui("alpha.skin.clear_heroes"))
@@ -252,7 +255,7 @@ class HeroSkinPanel(QWidget):
         self.pack_reason.setPlaceholderText(self.shell.ui("alpha.skin.request_reason"))
         self.pack_reason.setMaxLength(512)
         pack_layout.addWidget(self.pack_reason)
-        actions=QHBoxLayout()
+        actions=WrapRow()
         self.pack_copy=QPushButton(self.shell.ui("alpha.skin.request_unchanged_copy"))
         self.pack_omit=QPushButton(self.shell.ui("alpha.skin.request_omission"))
         self.pack_reset=QPushButton(self.shell.ui("alpha.skin.clear_selected_request"))

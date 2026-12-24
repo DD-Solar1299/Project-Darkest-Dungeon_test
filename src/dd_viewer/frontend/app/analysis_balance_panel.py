@@ -7,6 +7,7 @@ goes to the app's own data folder and never replaces an earlier one.
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QGridLayout,QListWidget,QListWidgetItem,QSplitter,QComboBox,QSpinBox,
     QTreeWidget,QTreeWidgetItem,QHeaderView,QLineEdit,QCheckBox)
+from dd_viewer.frontend.components.wrap_row import WrapRow
 from dd_viewer.frontend.components.primitives import ActionButton,label as plain_label
 from dd_viewer.modules import app_context,load
 from dd_viewer.shared.contracts.query import Query
@@ -171,7 +172,7 @@ class AnalysisBalancePanel(QWidget):
         right=QWidget()
         side=QVBoxLayout(right)
         side.setContentsMargins(0,0,0,0)
-        row=QHBoxLayout()
+        row=WrapRow()
         self.profile_box=QComboBox()
         self.profile_box.setObjectName("balanceProfiles")
         self.name_edit=QLineEdit()

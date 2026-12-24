@@ -1,7 +1,8 @@
 """P02 original-slot observation and pending palette configuration. No policy guessing."""
 from PySide6.QtCore import Qt,Signal
+from dd_viewer.frontend.components.wrap_row import WrapRow
 from dd_viewer.frontend.ui_language import ui_text
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QTableWidget,QTableWidgetItem,QPushButton,QAbstractItemView
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QTableWidget,QTableWidgetItem,QPushButton,QAbstractItemView
 from dd_viewer.shared.models.skin_palette import project_palette
 from dd_viewer.shared.models.skin_slot_allocation import allocate_slots
 from dd_viewer.shared.models.skin_slot_edit import start_manual
@@ -31,14 +32,14 @@ class SkinPalettePanel(QWidget):
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.table.horizontalHeader().setStretchLastSection(True)
         layout.addWidget(self.table,1)
-        buttons=QHBoxLayout()
+        buttons=WrapRow()
         self.portrait=QPushButton("Open original portrait")
         self.assign=QPushButton("Assign slot — policy required")
         self.swap=QPushButton("Exchange slots — policy required")
         self.auto=QPushButton("Auto assign — policy required")
         for w in (self.portrait,self.assign,self.swap,self.auto):buttons.addWidget(w)
         layout.addLayout(buttons)
-        manual_buttons=QHBoxLayout()
+        manual_buttons=WrapRow()
         self.lock=QPushButton("Lock slot — policy required")
         self.unlock=QPushButton("Unlock slot — policy required")
         self.reset_one=QPushButton("Reset selected — policy required")

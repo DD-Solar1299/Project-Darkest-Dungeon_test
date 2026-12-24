@@ -1,7 +1,8 @@
 """Project-local lexical editor on the existing Workspace route."""
 from PySide6.QtCore import Qt,QTimer
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QComboBox,QLineEdit,QPushButton
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QComboBox,QLineEdit,QPushButton
 from dd_viewer.frontend.app.workspace_panel import WorkspaceStatusPanel
+from dd_viewer.frontend.components.wrap_row import WrapRow
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton
 from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
@@ -31,7 +32,7 @@ class WorkspaceProjectPanel(QWidget):
         for w in (self.note,self.targets,self.tokens,self.input):
             layout.addWidget(w)
         self.buttons={}
-        row=QHBoxLayout()
+        row=WrapRow()
         for op in Op:
             b=ActionButton(role="primary" if op is Op.APPLY else "secondary" if op is Op.CANCEL else None)
             b.setObjectName("project_"+op.value.lower())
