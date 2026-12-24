@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from dd_viewer.frontend.app.br_compat_bar import report_content
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton, ChoiceField, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
@@ -519,6 +520,7 @@ class ModBuilderPanel(QWidget):
         self.saved_id = answer["workspace_id"]
         self.saved = self.service.copy_state(self.saved_id)
         self.say("saved", title=answer["title"], count=answer["files"])
+        report_content(self.shell, saved=self.saved_id)
         self.load_sources()
         self.render_edits()
 

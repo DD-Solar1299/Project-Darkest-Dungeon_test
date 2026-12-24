@@ -38,6 +38,7 @@ Registered folders are remembered. After a restart, select the sources and refre
 | Merge several mods | Tools > Mod Creator > Merge Mods |
 | Plan a large mod | Tools > Mod Creator > System & Overhaul Creation |
 | Turn a mod into a DLC, compare a pack that changes the game folder | Tools > Mod Creator |
+| Make a mod that also works in Black Reliquary | "Should also work in Black Reliquary" at the top of the screens that make mods |
 | Use a Darkest Dungeon 1 mod in Black Reliquary | Tools > Black Reliquary Conversion |
 | See whether a DLL mod fits this game, change its texts and values in a copy | Tools > DLL Edit |
 | Guides and tables as documents | Tools > Document Export |
@@ -51,6 +52,16 @@ Registered folders are remembered. After a restart, select the sources and refre
 4. Copy the exported folder into the game's `mods` folder yourself.
 
 **Black Reliquary Conversion** (Tools) makes a corrected copy of a Darkest Dungeon 1 mod for Black Reliquary. Copy it into that game's `mods` folder, turn the original off and the copy marked (BR) on. Convert again after an update of the mod or the game.
+
+**Making mods with Black Reliquary in mind**: some original monsters, curios and quirks are not in Black Reliquary, and a mod that names one causes an error or a crash.
+
+| Situation | Way |
+|---|---|
+| Making a new mod | Turn on **Should also work in Black Reliquary** at the top of the screens that make mods. When you check or save, it names what is missing and what to use instead. It only informs |
+| Using an existing mod, or one that edits original files | **Convert a mod** makes a corrected copy |
+| Needing something only the original has | **Supplement mod** (experimental): takes just the missing entries out of your own Darkest Dungeon 1. Keep it at the bottom of the mod list. Never confirmed in the game, and not to be shared |
+
+Register both games first. The same guide is in Tools > Black Reliquary Conversion.
 
 A DLC added to an estate cannot be removed. Ask the author before you share a result that contains someone else's mod.
 
@@ -81,6 +92,6 @@ Settings, saved copies, exports and logs are in `%LOCALAPPDATA%\DDViewer`. Copy 
 
 Assembled Spine animation, playing most game voices (FMOD `.bank`), cutting sound or video, making new fonts, installing into the game folder, and Darkest Dungeon 2 data.
 
-**Not tested in the game yet**: Make DLC, applying an overwrite package, copies converted for Black Reliquary, a changed DLL, replaced fonts, game UI layouts, sounds, videos and animations, the hero transformation, disease and town event templates in System & Overhaul Creation (a transformation may freeze the game), and Combat Simulation results, which use candidate formulas. Merged mods, edited skins, maps and quests, and new heroes are waiting for a game test. Try results in a new save slot and back up your saves.
+**Not tested in the game yet**: Make DLC, applying an overwrite package, copies converted for Black Reliquary, the supplement mod, a changed DLL, replaced fonts, game UI layouts, sounds, videos and animations, the hero transformation, disease and town event templates in System & Overhaul Creation (a transformation may freeze the game), and Combat Simulation results, which use candidate formulas. Merged mods, edited skins, maps and quests, and new heroes are waiting for a game test. Try results in a new save slot and back up your saves.
 
 Unofficial fan-made tool, not a Red Hook Studios product.

@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QButtonGroup, QFileDialog, QFr
     QHeaderView, QLabel, QListWidget, QListWidgetItem, QRadioButton, QScrollArea, QSplitter, QTableWidget,
     QTableWidgetItem, QVBoxLayout, QWidget)
 
+from dd_viewer.frontend.app.br_compat_bar import report_content
 from dd_viewer.frontend.app.document_link import document_button
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.app.source_text import source_text
@@ -758,6 +759,7 @@ class MonsterPanel(QWidget):
         lines += [self.say("alpha.monster.set.file", path=b[1]) for b in plan.borrowed]
         form["report"].setPlainText("\n".join(lines))
         form["make"].setEnabled(plan.ok)
+        report_content(self.shell, plan.files)
         form["result"].setText(self.say("alpha.monster.set.ready" if plan.ok else "alpha.monster.set.blocked"))
 
     def _choose_folder(self):

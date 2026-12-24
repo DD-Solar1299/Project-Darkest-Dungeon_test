@@ -7,7 +7,7 @@ The program is unfinished and still being tested. No version has been released y
 - **Browse**: heroes, monsters, curios, dungeons, hamlet and codex, with original and mod comparison
 - **Translate**: find missing and blue text, edit in place, text colours, fonts, word list, tone, AI translation requests, build and read `.loc2`
 - **Manage mods**: list, order, conflict checks, game log comparison, order export
-- **Make mods**: per-group settings, merging, system and overhaul creation, DLC folders, overwrite packages, conversion for Black Reliquary, DLL edit, export
+- **Make mods**: per-group settings, merging, system and overhaul creation, DLC folders, overwrite packages, Black Reliquary notice, conversion and supplement mod (experimental), DLL edit, export
 - **Resource Manager**: books that collect files to edit, image editing and combining, skins, sound and video, game UI layout, animation replacement
 - **Analysis**: relations, systems, combat, balance, performance, reports
 - **Document export**: PowerPoint, Excel, Word, text

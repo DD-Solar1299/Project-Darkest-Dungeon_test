@@ -8,6 +8,7 @@ from dataclasses import replace
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (QAbstractItemView, QFileDialog, QGridLayout, QGroupBox, QHBoxLayout, QHeaderView, QListWidget,
     QPlainTextEdit, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
+from dd_viewer.frontend.app.br_compat_bar import report_content
 from dd_viewer.frontend.components.primitives import ActionButton, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
 from dd_viewer.shared.contracts.query import Query
@@ -566,6 +567,7 @@ class CodexSettingsPanel(QWidget):
         lines += [self.say("set.file" if f.content is not None else "set.attached" if f.origin == "attached" else "set.supply", path=f.path) for f in plan.files]
         self.report.setPlainText("\n".join(lines))
         self.make_button.setEnabled(plan.ok)
+        report_content(self.shell, plan.files)
         self.result.setText(self.say("set.ready" if plan.ok else "set.blocked"))
 
     def choose_folder(self):

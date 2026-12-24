@@ -272,11 +272,15 @@ class BrConvertPanel(QWidget):
             self.source.addItem(text, data)
         self.source.setCurrentIndex(max(self.source.findData(current), 0) if current else 0)
         before = dict(self.games)
-        found = self.service.games([r.path for r in self.registered()])
-        self.games.update({k: v for k, v in found.items() if k not in self.picked})
+        self.games.update(self.find_games())
         if self.source.currentData() != current or self.games != before:
             self.invalidate()
         self.render()
+
+    def find_games(self):
+        """The two game folders: what the user picked, else what is registered or beside it in Steam."""
+        found = self.service.games([r.path for r in self.registered()])
+        return {k: self.games[k] if k in self.picked else v for k, v in found.items()}
 
     def _pick(self, key):
         return QFileDialog.getExistingDirectory(self, self.words("name_" + key))

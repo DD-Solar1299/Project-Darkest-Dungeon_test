@@ -10,6 +10,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QGridLayout,QGroupBox,QListWidget,QListWidgetItem,QLabel,
     QTableWidget,QTableWidgetItem,QAbstractItemView,QHeaderView,QFileDialog,QCompleter)
+from dd_viewer.frontend.app.br_compat_bar import report_content
 from dd_viewer.frontend.app.document_link import document_button
 from dd_viewer.frontend.app.source_text import source_text
 from dd_viewer.frontend.app.hero_image_preview import preview
@@ -900,6 +901,7 @@ class DungeonPanel(QWidget):
             self.edit_status.setText(" ".join(errors))
             return False
         self.add_edit(edit,text)
+        report_content(self.shell,self.plan([e for e,_ in self.edits]).files)
         return True
 
     def names(self,types):
@@ -1009,6 +1011,7 @@ class DungeonPanel(QWidget):
     def preview_mod(self):
         plan=self.service.plan(**self.values([e for e,_ in self.edits],self.mod_id.text().strip()))
         self.show_plan(plan)
+        report_content(self.shell,plan.files)
         self.make_status.setText(self.ui("alpha.dungeon.set.ready") if plan.ok else self.ui("alpha.dungeon.refused.plan_has_errors"))
         return plan
 

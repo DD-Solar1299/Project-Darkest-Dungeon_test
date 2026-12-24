@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox, QGridLayout, QGroupBox, QHeaderView, QScrollArea, QTableWidget, QVBoxLayout, QWidget
 
+from dd_viewer.frontend.app.br_compat_bar import report_content
 from dd_viewer.frontend.app.creation_map_view import MapView
 from dd_viewer.frontend.components.primitives import ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
@@ -269,6 +270,7 @@ class SystemView(QWidget):
     def preview(self):
         self.built, self.saved = self.service.build(*self._arguments()), None
         self.message = ("ready" if self.built["ok"] else "blocked", {})
+        report_content(self.panel.shell, self.built["files"])
         self.render()
 
     def save(self):
