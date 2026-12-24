@@ -33,6 +33,19 @@ def _statm():
         return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
 
 
+def _mach_memory():
+    """Resident size from the documented task_info call of macOS (MACH_TASK_BASIC_INFO)."""
+    import ctypes
+
+    class Info(ctypes.Structure):
+        _fields_ = [("virtual", ctypes.c_uint64), ("now", ctypes.c_uint64), ("peak", ctypes.c_uint64), ("rest", ctypes.c_int32 * 6)]
+    system, held = ctypes.CDLL(None), Info()
+    count = ctypes.c_uint32(ctypes.sizeof(held) // 4)
+    system.task_info.argtypes = (ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(Info), ctypes.POINTER(ctypes.c_uint32))
+    task = ctypes.c_uint32.in_dll(system, "mach_task_self_")
+    return held.now if system.task_info(task, 20, ctypes.byref(held), ctypes.byref(count)) == 0 else None
+
+
 def _quiet(function):
     try:
         return function()
@@ -44,6 +57,8 @@ def memory_bytes():
     """Memory this process holds right now."""
     if sys.platform == "win32":
         return _quiet(lambda: _memory_counters("now"))
+    if sys.platform == "darwin":
+        return _quiet(_mach_memory)
     return _quiet(_statm) if sys.platform.startswith("linux") else None
 
 

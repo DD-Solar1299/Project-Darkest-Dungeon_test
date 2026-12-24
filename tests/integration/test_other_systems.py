@@ -12,6 +12,7 @@ from dd_viewer.api import server
 from dd_viewer.backend.discovery.sources import game_data_folder, inspect_root, steam_game_folder
 from dd_viewer.backend.io_readonly import picked_path
 from dd_viewer.backend.save.reader import read_profile
+from dd_viewer.backend.services.analysis import process_usage
 from dd_viewer.backend.services.common.extensions import ExtensionService
 from dd_viewer.backend.services.common.mod_drop import add_mods, look
 from dd_viewer.backend.settings.registration import RegistrationRepository
@@ -185,3 +186,9 @@ def test_a_mac_program_can_be_a_home_shortcut(monkeypatch, tmp_path):
     assert service.check(EXTERNAL, str(app)) is None
     monkeypatch.setattr(sys, "platform", "linux")
     assert service.check(EXTERNAL, str(app)) is not None
+
+
+@pytest.mark.skipif(not sys.platform.startswith(("win32", "linux", "darwin")), reason="no such number elsewhere")
+def test_memory_in_use_can_be_read_on_every_system():
+    used = process_usage.memory_bytes()
+    assert 10 * 1024 ** 2 < used < process_usage.total_memory()
