@@ -41,7 +41,11 @@ def screen(tmp_path,monkeypatch):
     put(mod,"monsters/hand/hand_A/hand_A.info.darkest",b'skill: .id "groping_hands"\n')
     put(mod,"localization/bad.string_table.xml",'<?xml version="1.0" encoding="utf-8"?>\n<root><language id="koreana">\n<entry id="broken"><![CDATA[글</entry>\n'
         '</language></root>'.encode())
-    put(mod,"localization/new.string_table.xml",table(english=[("unbuilt","Text"),("no_korean","Only English")],koreana=[("unbuilt","글")]))
+    put(mod,"localization/new.string_table.xml",table(english=[("unbuilt","Text"),("no_korean","Only English")],koreana=[("unbuilt","글"),("[pc]key","글")]))
+    # Old copies in folders of their own, as real mods keep them, are not problems.
+    put(mod,"localization/백업/old.string_table.xml",b"<root><entry")
+    put(mod,"localization/백업/older.string_table.xml",table(english=[("old_en","Old")],koreana=[("old_ko","옛 글")]))
+    put(mod,"localization/백업/old_koreana.loc2",build_loc2([("old_only","옛 글")]))
     root=tmp_path/"app";root.mkdir()
     before=app_context()
     set_app_context(AppContext(app_root=root))
@@ -80,6 +84,8 @@ def test_problems_become_xml_in_the_book(screen,monkeypatch):
     found={(p.kind,p.path):i for i,p in enumerate(view.scan.problems)}
     assert set(found)>={("LOC2_ONLY","localization/only.string_table.xml"),("BROKEN_XML","localization/bad.string_table.xml"),
         ("NOT_BUILT","localization/new.string_table.xml"),("MISSING","localization/new.string_table.xml")} and any(k=="NO_TEXT" for k,_ in found)
+    assert not any("백업" in path for _,path in found)
+    assert next(p.count for p in view.scan.problems if p.kind=="NOT_BUILT")==1                 # "[pc]" texts have tables of their own
     assert "기본 게임" in view.status.text()                                                      # only the mod is registered
     asked,answer=[],[False]
     monkeypatch.setattr(text_problems_view,"confirm",lambda _p,_t,text:asked.append(text) or answer[0])

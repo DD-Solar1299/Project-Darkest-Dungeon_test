@@ -28,6 +28,8 @@ COMMANDS = {
 }
 MAX_FILE, MAX_DATA = 32 * 1024 * 1024, 128 * 1024 * 1024
 MAX_PREVIEW = 60_000
+# The game keeps texts for one platform (``[pc]str_help_town_0``) in tables of their own: localization/pc/koreana.loc2.
+_PLATFORM = re.compile(r"\[[^\]]*\]")
 _COLOUR = re.compile(r"\{colour_start\|([^{}|]+)\}")
 _DATA = (".darkest", ".json", ".csv")
 # Data whose name the game shows, with the id pattern of that name.
@@ -37,6 +39,12 @@ _NAMED = (("monster", "str_monstername_{id}"), ("trinket", "str_inventory_title_
 
 def failure(code, key):
     return Result(ResultStatus.ERROR, errors=(ErrorInfo(code, ErrorCategory.LOC, Severity.ERROR, key),))
+
+
+def in_use(path):
+    """Whether a table lies directly in a ``localization`` folder. Mods keep old copies in folders beside or below it."""
+    folder = path.casefold().split("/")[-2:-1]
+    return folder == ["localization"]
 
 
 def readable(ident):
@@ -136,17 +144,21 @@ class TextToolsReader:
                 raise _Cancelled
             for path, count, found in self._loc2_only(source):
                 add("LOC2_ONLY", source, path, count, languages=found)
-            for path in self.store.localization_error_paths(source.id):
+            for path in filter(in_use, self.store.localization_error_paths(source.id)):
                 add("BROKEN_XML", source, path, 0)
             for path, rows in source.xml[target].items():
-                left = [k for k in dict.fromkeys(k for k, _ in rows) if key_hash(k) not in source.compiled[target]]
+                if not in_use(path):
+                    continue
+                left = [k for k in dict.fromkeys(k for k, _ in rows) if key_hash(k) not in source.compiled[target] and not _PLATFORM.match(k)]
                 if left:
                     add("NOT_BUILT", source, path, len(left), left, (target,))
             if target != reference:
                 for path, rows in source.xml[reference].items():
+                    if not in_use(path):
+                        continue
                     texts = defaultdict(list)
                     for key, text in rows:
-                        if key_hash(key) not in have[target]:
+                        if key_hash(key) not in have[target] and not _PLATFORM.match(key):
                             texts[key].append(text)
                     if texts:
                         add("MISSING", source, path, len(texts), texts, (target,), (TextLine(k, tuple(t)) for k, t in texts.items()))
@@ -166,6 +178,8 @@ class TextToolsReader:
             groups[stem].append((language, hashes))
         named = {language: {key_hash(k) for k in source.all_keys(language)} for language in {x[2] for x in source.loc2}}
         for stem, parts in sorted(groups.items()):
+            if not in_use(stem):
+                continue
             count = max(len(hashes - named[language]) for language, hashes in parts)
             if count:
                 yield stem + ".string_table.xml", count, tuple(sorted(language for language, _ in parts))
@@ -207,7 +221,7 @@ class TextToolsReader:
         return text if len(text) <= MAX_PREVIEW else text[:MAX_PREVIEW] + "\n…"
 
     def _import(self, source, path, sources, cancelled):
-        known = known_ids(source.all_keys(), (k for s in sources for k in s.all_keys()), self._tokens(source, cancelled), source.heroes())
+        known = known_ids(source.all_keys(), (k for s in sources for k in s.all_keys()), *self._tokens(source, cancelled))
         colours = colour_names(self._colour_names(sources))
         tables, unknown, inexact = {}, set(), 0
         for file, stem, language, _ in source.loc2:
@@ -223,8 +237,8 @@ class TextToolsReader:
         return content, [n for n in notes if n[1]]
 
     def _tokens(self, source, cancelled):
-        """Words of the mod's data files and folders: the ids its texts are named after."""
-        words, left = set(), MAX_DATA
+        """What the mod's texts are named after: the words of its data files and folders, its heroes, their states of mind."""
+        words, moods, left = set(), set(), MAX_DATA
         for entry in source.entries:
             words |= tokens_of(entry.ref.path.replace("/", " ").encode())
             if not entry.ref.path.casefold().endswith(_DATA) or entry.size_bytes > left:
@@ -232,11 +246,14 @@ class TextToolsReader:
             if cancelled():
                 raise _Cancelled
             try:
-                words |= tokens_of(source.read(entry))
+                found = tokens_of(source.read(entry))
             except (OSError, ValueError):
                 continue
+            words |= found
+            if entry.ref.path.casefold().endswith("trait_library.json"):
+                moods |= found
             left -= entry.size_bytes
-        return words
+        return words, source.heroes(), moods
 
     def _colour_names(self, sources):
         names = set(_SHARED)

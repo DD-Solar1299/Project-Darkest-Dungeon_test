@@ -44,6 +44,14 @@ def test_loc2_becomes_xml_that_builds_the_same_file():
     assert name_parts("localization/my_mod_koreana.loc2") == ("localization", "my_mod", "koreana")
 
 
+def test_ids_of_hero_lines_and_numbered_texts_are_found():
+    other = ("str_prisoner_damage_full", "trigger_curio_quirk_tapeworm")
+    known = known_ids((), other, {"nun_love_1", "nun_love_2"}, {"nun"}, {"sleepy"})
+    for key in ("nun+str_bark_hobby_sleepy", "nun+str_comment_move_disease_vampire_crave", "nun+str_prisoner_damage_full",
+            "nun+trigger_curio_quirk_tapeworm", "quirk_transition_nun_love_1_to_nun_love_2", "journal_page_text_119"):
+        assert known.get(key_hash(key)) == key
+
+
 def test_broken_table_is_written_again():
     broken = ('<?xml version="1.0" encoding="utf-8"?>\n<root>\n<language id="koreana">\n<entry id="a"><![CDATA[하나]]></entry>\n'
         '<entry id="b"><![CDATA[둘</entry>\n<entry id="c">셋 & 넷</entry>\n<entry id="d"><![CDATA[다섯]]>\n<entry id="e"><![CDATA[여섯]]></entry>\n').encode()

@@ -8,7 +8,7 @@ import re
 from dd_viewer.backend.localization.key_info import AFFLICTIONS, VIRTUES
 from dd_viewer.backend.localization.loc2 import key_hash
 
-MAX_WORDS = 200_000
+MAX_WORDS, MAX_NUMBER, MAX_STEPS = 200_000, 3000, 300
 _WORD = re.compile(rb"[A-Za-z0-9_+.\-]{2,80}")
 _FORMS = tuple(p.split("{}") for p in (
     "{}", "str_monstername_{}", "str_monster_skill_{}", "str_monster_attack_{}", "hero_class_name_{}", "camping_skill_name_{}",
@@ -31,7 +31,8 @@ _FORMS = tuple(p.split("{}") for p in (
     "buff_rule_tooltip_{}", "buff_rule_tooltip_{}_false", "buff_rule_data_tooltip_{}", "effect_tooltip_{}", "enemy_type_name_{}",
     "resistance_name_{}", "str_skill_mode_info_{}", "str_bark_{}", "town_event_title_first_{}",
     "town_event_description_first_{}", "action_verbose_body_guild_{}", "action_verbose_body_blacksmith_{}",
-    "action_verbose_body_camping_trainer_{}"))
+    "action_verbose_body_camping_trainer_{}", "actor_mode_name_{}", "str_incompatible_party_member_{}",
+    "camping_skill_effect_loot_{}"))
 _HERO = "hero_class_name_"
 # Hero lines whose ids are fixed by the game's data, not by the mod: str_<line>, with and without a state of mind.
 _LINES = tuple("""afflicted attack_friendly attack_self back_stress bark_accelerated_stall bark_backingup bark_bigwound bark_bigwound_ally
@@ -53,32 +54,39 @@ _LINES = tuple("""afflicted attack_friendly attack_self back_stress bark_acceler
 _ACTIVITIES = ("bar", "brothel", "gambling", "prayer", "meditation", "flagellation", "treatment", "disease_treatment")
 _REFUSERS = ("alcoholism", "deviant_tastes", "enlightened", "faithless", "flagellant", "gambler", "god_fearing", "known_cheat",
     "love_interest", "resolution", "unquiet_mind", "witness")
-_MOODS = AFFLICTIONS + VIRTUES + ("masochist", "color_madness")
+_DISEASES = tuple("disease_vampire_" + s for s in ("passive", "crave", "wasting", "blood_lust"))
+# Common lines a hero can answer with its own words: ``crusader+str_prisoner_damage_cauldron_full``.
+_SHARED_LINE = re.compile(r"str_(?:bark|boss|control|death|monster|night|prisoner|stagecoach)_|trigger_curio_")
+_NUMBERED = ("journal_page_title_", "journal_page_text_", "party_name_", "str_glossary_term_", "str_glossary_term_definition_")
+_MOODS = AFFLICTIONS + VIRTUES + _DISEASES + ("masochist", "color_madness")
 
 
 def tokens_of(raw):
     return {w.decode("ascii").strip(".") for w in _WORD.findall(raw)}
 
 
-def _hero_forms(ids):
+def _hero_forms(ids, moods):
     """The id forms the known heroes use, without the hero: ``+str_bark_hobby``, ``_weapon_0`` ..."""
+    moods = dict.fromkeys((*_MOODS, *moods))
     heroes = {k[len(_HERO):] for k in ids if k.startswith(_HERO)}
-    forms = {f"+str_{line}{mood}" for line in _LINES for mood in ("", *("_" + m for m in _MOODS))}
-    forms |= {f"+str_roster_list_{m}_bark" for m in _MOODS + _ACTIVITIES}
+    forms = {f"+str_{line}{mood}" for line in _LINES for mood in ("", *("_" + m for m in moods))}
+    forms |= {f"+str_roster_list_{m}_bark" for m in (*moods, *_ACTIVITIES)}
     forms |= {f"+str_{a}_committed" for a in _ACTIVITIES} | {f"+str_{r}_{a}_rejection" for r in _REFUSERS for a in _ACTIVITIES}
     for key in ids:
         head, plus, rest = key.partition("+")
         if plus and rest.startswith("str_"):
             forms.add("+" + rest)
+        elif _SHARED_LINE.match(key):
+            forms.add("+" + key)
         else:
             for hero in (h for h in heroes if key.startswith((h + "_weapon_", h + "_armour_"))):
                 forms.add(key[len(hero):])
     return forms
 
 
-def known_ids(own, other, words, heroes):
+def known_ids(own, other, words, heroes, moods=()):
     """{hash: id}. ``own``: ids of the mod's tables, ``other``: ids of other sources, ``words``: ``tokens_of`` its
-    data files, ``heroes``: hero classes it brings or changes. A real id wins over a built one."""
+    data files, ``heroes``: hero classes it brings or changes, ``moods``: ``tokens_of`` its trait files. A real id wins over a built one."""
     own, other = set(own), set(other)
     words = sorted({w for w in words if w} | set(heroes) | {"move", "armour", "weapon"})[:MAX_WORDS]
     out = {}
@@ -93,12 +101,20 @@ def known_ids(own, other, words, heroes):
     all_words, all_heroes = hashed(words), hashed(heroes)
     for before, after in _FORMS:
         add(before, all_words, after)
-    for after in _hero_forms(own | other):
+    for after in _hero_forms(own | other, moods):
         add("", all_heroes, after)
     for hero in heroes:
         add(f"combat_skill_name_{hero}_", all_words)
         add(f"upgrade_tree_name_{hero}.", all_words)
-        add(f"{hero}+str_bark_", all_words)
+        for line in ("str_bark_", "str_monster_attack_", "trigger_curio_quirk_", "trigger_curio_affliction_"):
+            add(f"{hero}+{line}", all_words)
+        steps = [w for w in words if w.startswith(hero + "_")][:MAX_STEPS]      # quirks that turn into one another
+        pairs = hashed(f"{a}_to_{b}" for a in steps for b in steps)
+        add("quirk_transition_", pairs)
+        add(f"{hero}+quirk_transition_", pairs)
+    numbers = hashed(map(str, range(MAX_NUMBER)))
+    for before in _NUMBERED:
+        add(before, numbers)
     out.update((key_hash(k), k) for k in other)
     out.update((key_hash(k), k) for k in own)
     return out
