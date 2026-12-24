@@ -11,12 +11,12 @@ import shutil
 from uuid import uuid4
 import zipfile
 
-from dd_viewer.backend.discovery.sources import _game_binaries, inspect_root
+from dd_viewer.backend.discovery.sources import GAME_FOLDER, OVERWRITE, SourceCandidate, _game_binaries, inspect_root
+from dd_viewer.backend.services.common.source import WORKSHOP_FOLDER, workshop_folder
 from dd_viewer.shared.models.identity import SourceStatus, SourceType
 from dd_viewer.shared.models.mod_manager import ModDropView
 
 FOLDER = "user_mods"
-WORKSHOP_FOLDER = "262060"           # Steam app id: steamapps/workshop/content/262060
 MOD_FILES = ("project.xml", "modfiles.txt")
 OTHER_ARCHIVES = (".7z", ".rar", ".tar", ".gz")
 MAX_CHILDREN = 1000                  # folders looked at inside one dropped folder
@@ -62,14 +62,30 @@ def _children(path):
     return children
 
 
-def _mods(path, bases, cancelled):
-    """The mods at or below a dropped folder as inspected candidates; raises DropRefused when there is none."""
+def _with_own_mods(pack, cancelled):
+    """A pack copied over the game may bring mods of its own in ``mods``; they are listed after it."""
+    rows = [pack]
+    if OVERWRITE in pack.reasons and (pack.path / "mods").is_dir():
+        for child in _children(pack.path / "mods"):
+            _check(cancelled)
+            candidate = inspect_root(child, SourceType.USER_CUSTOM)
+            if candidate.status is SourceStatus.CANDIDATE:
+                rows.append(candidate)
+    return rows
+
+
+def _mods(path, bases, cancelled, chosen=SourceType.USER_CUSTOM):
+    """The mods at or below a folder as inspected candidates; raises DropRefused when there is none.
+    ``chosen`` is the type for a mod whose place does not already say what it is."""
+    def kind(p):
+        found = _kind(p, bases)
+        return chosen if found is SourceType.USER_CUSTOM else found
     reason = "not_mod"
     for _ in range(MAX_DEPTH):
         _check(cancelled)
-        own = inspect_root(path, _kind(path, bases))
+        own = inspect_root(path, kind(path))
         if own.status is SourceStatus.CANDIDATE:
-            return [own]
+            return _with_own_mods(own, cancelled)
         if own.status is not SourceStatus.INVALID or own.reasons != ("unrecognized structure",):
             first = own.reasons[0] if own.reasons else ""
             raise DropRefused("game_folder" if first.startswith("game folder") else first
@@ -77,9 +93,9 @@ def _mods(path, bases, cancelled):
         children, found = _children(path), []
         for child in children:
             _check(cancelled)
-            candidate = inspect_root(child, _kind(child, bases))
+            candidate = inspect_root(child, kind(child))
             if candidate.status is SourceStatus.CANDIDATE:
-                found.append(candidate)
+                found += _with_own_mods(candidate, cancelled)
             elif any(r.startswith("game folder") for r in candidate.reasons):
                 reason = "game_folder"
         if found:
@@ -88,6 +104,41 @@ def _mods(path, bases, cancelled):
             break
         path = children[0]
     raise DropRefused(reason)
+
+
+def look(service, path, chosen, *, cancelled=lambda: False):
+    """What the picked folder holds for the type chosen on the source screen, as inspected candidates.
+
+    The person may pick the thing itself, the folder around it or the folder all mods are in; for mods also the
+    game folder. Folders are only read. Without a usable candidate the single one returned says why.
+    """
+    path = Path(path)
+    own = inspect_root(path, chosen)
+    if chosen is SourceType.BASE_GAME:
+        if own.status is SourceStatus.INVALID and own.reasons == ("missing game structure",):
+            games = [c for c in (inspect_root(p, chosen) for p in _children(path))
+                     if c.status is SourceStatus.CANDIDATE and _game_binaries(c.path)]
+            if len(games) == 1:
+                return games
+        return [own]
+    scopes = service.list_scopes()
+    bases = tuple(s.root for s in scopes if s.ref.source_type is SourceType.BASE_GAME)
+    container = path.name == WORKSHOP_FOLDER or path.name.casefold() == "mods"
+    if own.reasons == (GAME_FOLDER,):
+        folder = {SourceType.LOCAL_MOD: path / "mods", SourceType.STEAM_MOD: workshop_folder(path)}.get(chosen)
+        if folder is None or not folder.is_dir():
+            return [own]
+        path, container = folder, True
+    elif own.status is SourceStatus.EMPTY and not container:
+        return [own]
+    try:
+        return _mods(path, bases, cancelled, chosen)
+    except DropRefused as refused:
+        if container:
+            return [SourceCandidate(path, chosen, SourceStatus.INVALID, reasons=("no mods in folder",), folder_name=path.name)]
+        if refused.reason == "too_many":
+            return [SourceCandidate(path, chosen, SourceStatus.INVALID, reasons=("too many folders",), folder_name=path.name)]
+        return [own]
 
 
 def _entry_name(info):

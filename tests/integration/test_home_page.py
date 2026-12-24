@@ -12,6 +12,7 @@ from PySide6.QtGui import QDragEnterEvent, QDragLeaveEvent, QDropEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
+from dd_viewer.backend.discovery.sources import GAME_FOLDERS
 from dd_viewer.backend.services.common.home_overview import HomeOverviewService
 from dd_viewer.backend.services.common.navigation import RouteRegistry
 from dd_viewer.backend.settings.work_history import note_export, note_kind
@@ -203,12 +204,23 @@ def test_an_unsafe_or_foreign_zip_leaves_nothing_behind(add, tmp_path, names, re
     assert not (tmp_path / "out").exists() and not (add.root / "out").exists()
 
 
+def test_a_pack_copied_over_the_game_brings_its_own_mods(add, tmp_path):
+    pack = tmp_path / "download" / "pack"
+    for name in ("heroes", "effects", "shared", "scripts"):
+        (pack / name).mkdir(parents=True)
+    (pack / "Darkest.exe").write_bytes(b"MZ")
+    mod(pack / "mods" / "inside", "inside")
+    view = add(tmp_path / "download")
+    assert [(ref.source_type, name) for ref, name in view.added] == [(SourceType.USER_CUSTOM, "pack"), (SourceType.USER_CUSTOM, "inside")]
+    assert not view.rejected
+
+
 def test_drop_rules_for_folders(add, tmp_path):
     broken = tmp_path / "broken.zip"
     broken.write_bytes(b"not a zip")
     assert add(broken).rejected[0][1] == "unreadable"
     game = tmp_path / "game"
-    for name in ("heroes", "effects", "shared"):
+    for name in GAME_FOLDERS:          # with only a few of them it would be a pack copied over the game
         (game / name).mkdir(parents=True)
     (game / "Darkest.exe").write_bytes(b"MZ")
     assert add(game).rejected == (("game", "game_folder"),)

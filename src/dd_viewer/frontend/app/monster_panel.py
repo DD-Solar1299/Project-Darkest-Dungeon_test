@@ -139,6 +139,9 @@ class MonsterPanel(QWidget):
                 self.filters["boss"].addItem("", value)
 
     # -- routes ----------------------------------------------------------
+    def sources_changed(self):
+        self.list_loaded = False
+
     def show_route(self, route):
         self.setVisible(route in ROUTES)
         if route not in ROUTES:

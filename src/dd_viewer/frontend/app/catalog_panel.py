@@ -128,6 +128,9 @@ class CatalogPanel(QWidget):
             return self.request_record(params["id"],params.get("source"))
         return self.request_list()
 
+    def sources_changed(self):
+        self.loaded_category=None
+
     # -- requests -------------------------------------------------------
     def source_types(self):
         panel=self.shell.read_panel

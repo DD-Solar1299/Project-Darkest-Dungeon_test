@@ -43,6 +43,8 @@ class ReadOperation(str,Enum):
     TRANSLATION_TABLE="TRANSLATION_TABLE"
     MODULE_READ="MODULE_READ"   # screen-module service, chosen by Query.scope (dd_viewer.modules)
     MOD_FOLDER="MOD_FOLDER"     # look at / register every mod directly under one folder
+    USE_GAME="USE_GAME"         # of several registered games, the one the screens read
+    RELOCATE="RELOCATE"         # the previewed folder is where a registered source is now
     ADD_MODS="ADD_MODS"         # register what was dropped on the main page: a mod folder, a folder of mods or a .zip
 
 
@@ -53,6 +55,8 @@ class SourceRow:
     observation: SourceStatus
     scan_state: str
     committed_files: int | None = None
+    in_use: bool = True         # False: another registered game is the one in use
+    note: str = ""              # "reliquary" (Black Reliquary) or "overwrite" (a pack copied over the game)
 
 
 @dataclass(frozen=True,slots=True)
@@ -62,6 +66,9 @@ class CandidateView:
     path: str = field(repr=False)
     status: SourceStatus
     reasons: tuple[str,...] = ()
+    found: tuple[tuple[SourceType,str],...] = ()    # what registering would add, in order
+    known: int = 0                                  # already registered
+    moved: tuple[str,str] | None = field(default=None,repr=False)   # (name, old path): this folder was registered there
 
 
 @dataclass(frozen=True,slots=True)
@@ -69,6 +76,10 @@ class SourceUpdate:
     rows: tuple[SourceRow,...]
     refresh_ref: SourceRef | None = None
     message_key: str = "source.list"
+    pending: tuple[SourceRef,...] = ()               # further sources to read after refresh_ref
+    added: int = 0
+    refused: tuple[tuple[str,str],...] = ()          # (name, reason key)
+    suggested: tuple[tuple[SourceType,str],...] = field(default=(),repr=False)   # usual mod folders of the game in use
 
 
 @dataclass(frozen=True,slots=True)
@@ -228,7 +239,9 @@ class ReadCommand:
             require_uuid(self.token,"candidate token")
             if not self.confirmed:
                 raise ValueError("explicit registration confirmation required")
-        elif self.operation in (ReadOperation.REFRESH,ReadOperation.REMOVE):
+        elif self.operation in (ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.USE_GAME,ReadOperation.RELOCATE):
+            if self.operation is ReadOperation.RELOCATE:
+                require_uuid(self.token,"candidate token")
             require_uuid(self.source_id,"source_id")
             require_revision(self.source_revision,"source_revision")
             if not self.confirmed:

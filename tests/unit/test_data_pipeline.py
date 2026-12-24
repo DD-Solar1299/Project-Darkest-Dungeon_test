@@ -98,14 +98,14 @@ def test_source_missing_invalid_empty_and_save(tmp_path):
         inspect_root(empty, SourceType.SAVE)
 
 
-def test_source_second_base_and_overlapping_custom_refused(tmp_path):
+def test_source_second_base_rests_and_overlapping_custom_refused(tmp_path):
     one, two = tmp_path / "one", tmp_path / "two"
     base_structure(one)
     base_structure(two)
     service = SourceService(MemorySettings())
     service.apply_selected(service.preview(one, SourceType.BASE_GAME), confirmed=True)
-    with pytest.raises(ValueError):
-        service.apply_selected(service.preview(two, SourceType.BASE_GAME), confirmed=True)
+    service.apply_selected(service.preview(two, SourceType.BASE_GAME), confirmed=True)
+    assert [s.root for s in service.list_scopes()] == [one, two] and [s.root for s in service.used_scopes()] == [one]
     nested = one / "custom"
     put(nested, "project.xml", b"<project/>")
     with pytest.raises(ValueError):

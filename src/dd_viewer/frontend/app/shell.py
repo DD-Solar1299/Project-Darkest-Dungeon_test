@@ -33,7 +33,7 @@ from dd_viewer.shared.models.home_purpose import QUICK_ROUTE
 
 
 ACTIVITY={ReadOperation.SEARCH:"search",ReadOperation.WORKSPACE:"workspace",**dict.fromkeys(
-    (ReadOperation.PREVIEW,ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.MOD_FOLDER,ReadOperation.ADD_MODS),"source")}
+    (ReadOperation.PREVIEW,ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.USE_GAME,ReadOperation.RELOCATE,ReadOperation.MOD_FOLDER,ReadOperation.ADD_MODS),"source")}
 
 
 class NoticeLabel(QLabel):
@@ -906,6 +906,15 @@ class AppShell(QMainWindow):
                 self.ui("label.unknown_menu"))
         self.update_history_buttons()
         return result
+
+    def sources_changed(self):
+        """Sources were added, read, moved or removed: lists already shown are asked for again when they are opened."""
+        if self.hero_list_panel is not None:
+            self.hero_list_panel.invalidate()
+        for panel in (self.catalog_panel,*self.module_panels.values()):
+            forget=getattr(panel,"sources_changed",None)
+            if forget is not None:
+                forget()
 
     def current_address(self):
         return Address(self.page_route())

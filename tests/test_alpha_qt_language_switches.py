@@ -534,6 +534,14 @@ def test_alpha_exact_progress_and_specialist_picker_rows():
         assert bridge.shutdown()
 
 
+def _wait(app,done,timeout=8):
+    import time
+    end=time.monotonic()+timeout
+    while not done() and time.monotonic()<end:
+        app.processEvents();time.sleep(.005)
+    assert done()
+
+
 def test_alpha_source_picker_exact_path_and_noncolor_static_range(monkeypatch):
     from types import SimpleNamespace
     from PySide6.QtWidgets import QFileDialog
@@ -557,7 +565,9 @@ def test_alpha_source_picker_exact_path_and_noncolor_static_range(monkeypatch):
         monkeypatch.setattr(QFileDialog,"getExistingDirectory",lambda *a:"selected-path")
         panel.browse_folder()
         assert panel.path.text()=="selected-path" and panel.candidate is None
-        assert not panel.preview_note.text() and not bridge.busy
+        # The picked folder is previewed at once (read only); a path that is not absolute is refused beside the button.
+        _wait(app,lambda:not bridge.busy)
+        assert panel.preview_note.text()==window.ui("source.protected_or_invalid_path") and not panel.register.isEnabled()
         viewer=window.hero_viewer_panel
         viewer.paint_ranges(None)
         assert [cell.text() for cell in viewer.rank_labels["Launch"]]==["1 ?","2 ?","3 ?","4 ?"]

@@ -12,6 +12,14 @@ from dd_viewer.shared.models.identity import SourceType, SourceStatus
 
 CONTENT = ("heroes", "effects", "shared", "localization", "dlc", "features", "modes", "upgrades", "trinkets", "campaign", "dungeons", "curios", "monsters")
 
+# Every data folder of an installed game. A pack that is copied over the game has only some of them.
+GAME_FOLDERS = frozenset(("activity_log", "audio", "campaign", "colours", "curios", "cursors", "dlc", "dungeons",
+    "effects", "fe_flow", "fonts", "fx", "game_over", "heroes", "inventory", "loading_screen", "localization", "loot",
+    "maps", "modes", "monsters", "overlays", "panels", "props", "raid", "raid_results", "scripts", "scrolls",
+    "shaders", "shared", "trinkets", "upgrades", "video"))
+WHOLE_GAME = 25                      # this many of them = the game itself, not a pack
+GAME_FOLDER, OVERWRITE = "game folder; register as base game", "overwrite pack"
+
 
 @dataclass(frozen=True, slots=True)
 class SourceCandidate:
@@ -71,9 +79,20 @@ def inspect_root(path: Path, source_type: SourceType, *, provider="manual", buil
             return SourceCandidate(p, source_type, SourceStatus.CANDIDATE, provider,
                 ("structure:" + ",".join(markers), "binary_candidate:" + ",".join(binaries)),
                 ("mods",) if "mods" in names else (), p.name, build_id, identity)
+        pack = (source_type is SourceType.USER_CUSTOM and "project.xml" not in names and "modfiles.txt" not in names
+                and len(names & GAME_FOLDERS) < WHOLE_GAME)
+        if pack:
+            # Files meant to be copied over the game folder: no project.xml, the game's own folder layout.
+            for name in sorted((names & GAME_FOLDERS) - set(CONTENT)):
+                if (root / name).is_dir():
+                    checked_path(root / name, directory=True)
+                    markers.append(name)
+            if markers:
+                return SourceCandidate(p, source_type, SourceStatus.CANDIDATE, provider, (*markers, OVERWRITE),
+                    folder_name=p.name, build_id=build_id, root_identity=identity)
         if game_structure and _game_binaries(root):
             # The game folder itself: as a mod it would mix the base game, its mods/ and DLC into one source.
-            return SourceCandidate(p, source_type, SourceStatus.INVALID, provider, ("game folder; register as base game",),
+            return SourceCandidate(p, source_type, SourceStatus.INVALID, provider, (GAME_FOLDER,),
                 folder_name=p.name, build_id=build_id, root_identity=identity)
         title, published, fingerprint = None, None, None
         metadata_notes = []
@@ -100,6 +119,17 @@ def inspect_root(path: Path, source_type: SourceType, *, provider="manual", buil
     except (OSError, ValueError):
         status, reason = SourceStatus.INVALID, "unsafe or unreadable structure"
     return SourceCandidate(p, source_type, status, provider, (reason,), build_id=build_id)
+
+
+def source_note(root: Path, source_type: SourceType):
+    """What the source list says about a folder beside its type: "reliquary", "overwrite" or ""."""
+    root = Path(root)
+    if source_type is SourceType.BASE_GAME:
+        own = all((root / "heroes" / h / f"{h}.info.darkest").is_file() for h in ("dredge", "judicator"))
+        return "reliquary" if own and not (root / "shared" / "quirk" / "quirk_library.json").is_file() else ""
+    if source_type is SourceType.USER_CUSTOM and not any((root / n).is_file() for n in ("project.xml", "modfiles.txt")):
+        return "overwrite" if any((root / n).is_dir() for n in GAME_FOLDERS) else ""
+    return ""
 
 
 def parse_vdf(text: str):
