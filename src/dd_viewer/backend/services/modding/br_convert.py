@@ -185,7 +185,7 @@ class Known:
     def has(self, kind, name):
         low = name.casefold()
         # A curio table does not say which list an ID is from; a quirk row may give a disease.
-        return low in self.all[kind] or kind in ("quirk", "disease") and (
+        return low in self.all[kind] or kind == "curio_type" and low in mc.BUILT_IN_CURIO_TYPES or kind in ("quirk", "disease") and (
             low in WORDS[kind] or low in self.all["quirk"] or low in self.all["disease"])
 
     def like(self, kind, name):

@@ -47,6 +47,8 @@ def write_values(raw, changes):
         if not (0 <= i < len(fields) and 0 <= j < len(fields[i].values)) or not fields[i].allows(j, text):
             raise ValueError("value not allowed")
         value = fields[i].values[j]
+        if value.number is not None and "." in value.text and "." not in text:
+            text += ".0"                    # else the value would count as a whole number from now on
         spots.append((value.start, len(value.text), text))
     for start, length, text in sorted(spots, reverse=True):
         raw = raw[:start] + text.encode("ascii") + raw[start + length:]

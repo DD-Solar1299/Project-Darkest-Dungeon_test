@@ -10,7 +10,7 @@
 
 ## 목록 거르기
 - 출처, 분류, 자원 종류, 폴더, 확인할 파일만. 주소 `&category=hero|monster|curio|dungeon|hamlet|codex`.
-- 분류는 사이드바의 6개 대분류다. 파일이 든 폴더로만 정한다(`shared/models/resource_browser.category_of`). 가정: `props`, `maps`, `campaign/quest`는 던전, `effects`, `shared/buffs`, `inventory`, `audio`, `video`는 도감. 공용 패널, 폰트, 번역은 어느 분류에도 들지 않아 폴더로 찾는다.
+- 분류는 사이드바의 6개 대분류다. 파일이 든 폴더로만 정한다(`shared/models/resource_browser.category_of`). 가정: `props`, `maps`, `campaign/quest`, `panels/icons_map`은 던전, `raid/ai`는 몬스터, `panels/icons_curio_tracker`는 골동품, `fx/town_*`, `fx/estate_*`는 마을, `campaign/provision`, `effects`, `shared/buffs`, `inventory`, `audio`, `video`는 도감. 공용 패널, 폰트, 번역은 어느 분류에도 들지 않아 폴더로 찾는다.
 
 ## 텍스트
 - 번역: 원문을 보며 바로 고쳐 북에 저장한다. 저장하지 않은 글은 다른 줄로 옮겨도 남는다. 강조 색을 넣고, 색이 적용된 모습을 미리 본다.

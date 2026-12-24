@@ -9,7 +9,7 @@
 - 저장 전 알림: Spine 버전 차이, 원래 뼈대에 있던 동작 이름이 새 뼈대에 없음, 그림 크기 차이, 여러 스킨에 적용, 이용 조건.
 
 ## 기술의 효과
-- `*.art.darkest`의 `combat_skill` 줄에서 `.fx .targfx .targheadfx .targchestfx`를 보여 주고 바꾸거나 뺀다. 그 값만 고친다.
+- `*.art.darkest`의 기술 줄(영웅 `combat_skill`, `riposte_skill`, 몬스터 `skill`)에서 `.fx .targfx .targheadfx .targchestfx`를 보여 주고 바꾸거나 뺀다. 그 값만 고친다.
 - 다른 캐릭터의 효과를 고르면 파일을 `<캐릭터>/fx/<캐릭터>.sprite.<이름>`으로 함께 가져온다. 이름이 겹치면 `_2`를 붙이고 알린다.
 - 가슴 효과는 공용이라 이미 쓰는 이름에서만 고른다.
 

@@ -19,6 +19,9 @@ def test_skill_effects():
     assert write_effect(ART, "heal", "targfx", "") == ART.replace(b" .targfx  glow", b"")
     assert write_effect(ART, "heal", "targheadfx", "new") == ART.replace(b".id heal", b".id heal .targheadfx new")
     assert write_effect(ART, "smite", "targfx", "new") == ART.replace(b'.id "smite"', b'.id "smite" .targfx "new"')
+    monster = b'commonfx: .deathfx death_medium\nskill: .id "stab" .anim "attack" .fx "stabby"\nriposte_skill: .id "back" .anim "a"\n'
+    assert skill_effects(monster) == (("stab", "attack", (("fx", "stabby"),)), ("back", "a", ()))
+    assert write_effect(monster, "stab", "fx", "new") == monster.replace(b"stabby", b"new")
     for skill, field, name in (("none", "fx", "a"), ("smite", "anim", "a"), ("smite", "fx", 'a" b'), ("heal", "fx", "")):
         with pytest.raises(ValueError):
             write_effect(ART, skill, field, name)

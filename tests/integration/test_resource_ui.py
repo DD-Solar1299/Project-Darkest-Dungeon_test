@@ -865,6 +865,8 @@ def test_animations(tmp_path,monkeypatch):
         view.buttons["put"].click();ready()
         assert "heroes/crusader/fx/crusader.sprite.smite.png" in {f.path for f in panel.work.view.files}
         view.mode.setCurrentIndex(1);view.query.clear();ready()
+        assert view.table.rowCount()==2                     # the hero's skill and the monster's
+        view.query.setText("smite");ready()
         assert view.table.rowCount()==1 and view.table.item(0,4).text()=="smite"
         view.table.setCurrentCell(0,5)
         choose("glow");view.buttons["effect"].click();ready()

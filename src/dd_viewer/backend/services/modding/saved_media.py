@@ -21,6 +21,7 @@ COMMANDS = {
     "resource.sound.apply": {"access": "approved_write", "summary": "Store a checked sound or video change in the saved copy"},
 }
 SCREEN = (1920, 1080)                       # size of the game's own videos that were looked at
+MOD_BANK = 64                               # FMOD Studio 1.06; every mod bank looked at has it, the game's own have 103
 _NAME = re.compile(r"[a-z][a-z0-9_]{1,40}")
 
 
@@ -178,7 +179,9 @@ class SavedMediaService:
         if path.casefold().endswith(".ogv") and theora_size(content) != SCREEN:
             out.append(("VIDEO_SIZE", "{}×{}".format(*theora_size(content))))
         mine = bank_version(content) if kind_of(path) == "BANK" else None
-        if version is not None and mine is not None and mine != version:
+        if mine == MOD_BANK:
+            pass
+        elif version is not None and mine is not None and mine != version:
             out.append(("BANK_VERSION", f"{version} → {mine}"))
         elif version is None and kind_of(path) == "BANK":
             out.append(("BANK_NOT_COMPARED", str(mine or "?")))
