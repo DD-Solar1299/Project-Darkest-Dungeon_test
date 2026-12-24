@@ -31,14 +31,21 @@ def _delta(language):
     except (OSError,ValueError,KeyError,TypeError,AttributeError):
         return {}
 
+_module_tables={}     # "ko"/"en" -> (the modules it was made from, table): every word on screen is looked up here
+
 def _module(language):
     """Screen-module strings and menu names (dd_viewer.modules): Korean for ko*, English otherwise."""
-    from dd_viewer.modules import menu_names,strings
+    from dd_viewer import modules as registry
     language="ko" if language in ("ko","ko-x-project") else "en"
-    try:
-        return {**menu_names(language),**strings(language)}
-    except (OSError,ValueError,KeyError,TypeError):
-        return {}
+    found=registry.modules()
+    made_from,table=_module_tables.get(language,(None,None))
+    if made_from is not found:
+        try:
+            table={**registry.menu_names(language),**registry.strings(language)}
+        except (OSError,ValueError,KeyError,TypeError):
+            table={}
+        _module_tables[language]=(found,table)
+    return table
 
 @lru_cache(maxsize=14)
 def _more(language):

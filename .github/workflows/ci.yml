@@ -20,9 +20,16 @@ concurrency:
   group: dd-viewer-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
-  windows-test-build:
+  # The suite runs in equal parts on separate machines. When a part gets slow, add a number to the list below
+  # and raise the count in the last step of windows-test-build.
+  windows-tests:
+    name: Windows tests ${{ matrix.part }}/${{ strategy.job-total }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
@@ -53,14 +60,28 @@ jobs:
       - name: Compile sources
         run: python -m compileall -q src backend tests
       - name: Run tests
-        run: python -m pytest -q
+        env:
+          DD_TEST_PART: ${{ matrix.part }}/${{ strategy.job-total }}
+          DD_TEST_LIST: test-part-${{ matrix.part }}.json
+        run: python -m pytest -q --durations=15 -o faulthandler_timeout=300
+      - name: Keep the list of tests in this part
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-part-${{ matrix.part }}
+          path: test-part-${{ matrix.part }}.json
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+      # The checks below do not depend on the part, so only the first machine does them.
       - name: Qt smoke
+        if: matrix.part == 1
         run: python -m dd_viewer --smoke
       - name: Verify installed Python wheel
+        if: matrix.part == 1
         run: python scripts/verify_installed_wheel.py dist
 
       - name: Build and smoke Windows GUI review executable
-        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.ref == 'fix/fa08-release-feedback-20261214' || github.event.pull_request.head.ref == 'integration/v1-alpha-ci-20261214'
+        if: matrix.part == 1 && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.ref == 'fix/fa08-release-feedback-20261214' || github.event.pull_request.head.ref == 'integration/v1-alpha-ci-20261214')
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -116,7 +137,7 @@ jobs:
           Write-Host 'Review build only; no release artifact upload, signing or product acceptance.'
  
       - name: Prepare isolated FA-08 reviewer package
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'integration/v1-alpha-verify-20261211'
+        if: matrix.part == 1 && github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'integration/v1-alpha-verify-20261211'
         env:
           CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
         shell: pwsh
@@ -183,10 +204,29 @@ jobs:
           }
           Remove-Item (Join-Path $folder '.venv') -Recurse -Force
       - name: Upload FA-08 reviewer package
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'integration/v1-alpha-verify-20261211'
+        if: matrix.part == 1 && github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'integration/v1-alpha-verify-20261211'
         uses: actions/upload-artifact@v4
         with:
           name: dd1-alpha-fa08-windows-review
           path: fa08-package/
           if-no-files-found: error
           retention-days: 14
+
+  # One result for the whole run: every part passed and together they ran every test.
+  windows-test-build:
+    needs: windows-tests
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed
+        env:
+          RESULT: ${{ needs.windows-tests.result }}
+        run: test "$RESULT" = success
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: test-part-*
+          path: test-parts
+      - name: No test was left out
+        run: python3 scripts/check_test_parts.py test-parts 4
