@@ -4,6 +4,7 @@ Screen only: every action calls a mod.dll command. The DLL is only read, never l
 written to a new folder when the user presses a make button and confirms.
 """
 from pathlib import Path
+import sys
 
 from PySide6.QtCore import Qt, QThreadPool, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
@@ -52,6 +53,8 @@ class DllEditPanel(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         for key in ("intro", "limits", "rights_note", "step1"):
             root.addWidget(self._label(key))
+            if key == "limits" and sys.platform != "win32":
+                root.addWidget(self._label("other_system"))
         self.source = self._select("dllEditSource")
         self.source.activated.connect(self.source_picked)
         self._row(root, self.source, "pick_dll", "find_dlls")

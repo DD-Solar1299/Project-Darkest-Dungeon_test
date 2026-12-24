@@ -25,6 +25,7 @@ from uuid import UUID, uuid4
 from xml.sax.saxutils import escape
 
 from dd_viewer.backend.discovery.scanner import classify
+from dd_viewer.backend.discovery.sources import LINUX_PROGRAMS
 from dd_viewer.backend.parser.formats import parse_bytes
 from dd_viewer.backend.services.modding import mod_merge as mm
 from dd_viewer.backend.settings.workspace_export import file_problem
@@ -138,7 +139,7 @@ def _is_link(path):
 def is_game_folder(folder):
     folder = Path(folder)
     return any((folder / x).is_file() for x in ("Darkest.exe", "_windows/Darkest.exe", "_windows/win64/Darkest.exe",
-                                                "_windows/win32/Darkest.exe")) or \
+                                                "_windows/win32/Darkest.exe", *LINUX_PROGRAMS)) or \
         (folder / "heroes" / "crusader" / "crusader.info.darkest").is_file() and (folder / "shared").is_dir() and \
         not (folder / "project.xml").is_file()
 

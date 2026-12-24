@@ -3,9 +3,11 @@ No persistent settings or automatic refresh dispatch in this slice.
 """
 from dataclasses import dataclass, replace
 from pathlib import Path
+import sys
 from typing import Protocol
 from uuid import UUID, uuid4
-from dd_viewer.backend.discovery.sources import inspect_root, SourceCandidate, discover_selected, read_steam_library_metadata
+from dd_viewer.backend.discovery.sources import (MAC_DATA, in_mac_app, inspect_root, SourceCandidate,
+    discover_selected, read_steam_library_metadata, steam_game_folder)
 from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus
 from dd_viewer.shared.models.source_scope import SourceScope, used_scopes
 
@@ -44,6 +46,8 @@ WORKSHOP_FOLDER = "262060"           # Steam app id: steamapps/workshop/content/
 
 def workshop_folder(game: Path):
     """Workshop folder of the Steam library the game is installed in; None for a copy outside Steam."""
+    if in_mac_app(game):                 # <game>/_osx/Darkest.app/Contents/Resources/data
+        game = game.parents[len(MAC_DATA) + 1]
     library = game.parent.parent
     if game.parent.name.casefold() != "common" or library.name.casefold() != "steamapps":
         return None
@@ -199,10 +203,12 @@ class SourceService:
         return chosen
 
     def suggested_folders(self):
-        """((type, folder), ...): where the mods of the game in use normally are. Only folders that exist."""
+        """((type, folder), ...): where the mods of the game in use normally are. Only folders that exist.
+        Before a game is registered: the game itself, when Steam on Linux or macOS has it."""
         game = next((s.root for s in self.used_scopes() if s.ref.source_type is SourceType.BASE_GAME), None)
         if game is None:
-            return ()
+            found = steam_game_folder(sys.platform, Path.home())
+            return ((SourceType.BASE_GAME, found),) if found is not None else ()
         rows = ((SourceType.LOCAL_MOD, game / "mods"), (SourceType.STEAM_MOD, workshop_folder(game)))
         return tuple((kind, folder) for kind, folder in rows if folder is not None and folder.is_dir())
 

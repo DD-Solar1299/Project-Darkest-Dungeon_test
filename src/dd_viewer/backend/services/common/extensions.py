@@ -62,6 +62,8 @@ class ExtensionService:
             return "bad_program"
         if kind == INTERNAL and suffix != ".json":
             return "addon_format"
+        if kind == EXTERNAL and sys.platform == "darwin" and suffix == ".app" and path.is_dir():
+            return None              # a macOS program is a folder; the system opens it
         try:
             if not stat.S_ISREG(path.stat().st_mode):
                 return "missing"

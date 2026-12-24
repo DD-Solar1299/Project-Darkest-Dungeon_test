@@ -1,0 +1,123 @@
+name: DD Viewer Linux and macOS packages
+# Builds the downloadable Linux and macOS programs and starts them. Started by hand; it also runs when the build itself
+# changes. Not on every push: in a private repository macOS time counts many times over against the free minutes.
+on:
+  workflow_dispatch:
+    inputs:
+      full_tests:
+        description: Also run the whole test suite on both systems
+        type: boolean
+        default: false
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/posix-package.yml'
+      - 'scripts/build_posix_gui.py'
+      - 'scripts/dd_viewer_posix.spec'
+      - 'packaging-posix.lock'
+permissions:
+  contents: read
+concurrency:
+  group: dd-viewer-posix-package-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux x86_64, runner: ubuntu-22.04, arch: x64, slug: Linux-x86_64 }
+          - { name: macOS arm64, runner: macos-15, arch: arm64, slug: macOS-arm64 }
+          - { name: macOS x86_64, runner: macos-15-intel, arch: x64, slug: macOS-x86_64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: ${{ matrix.arch }}
+      - name: Libraries Qt needs on Linux, a screen and a Korean font
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libxcb-render-util0 libxcb-image0 libdbus-1-3 libpulse0 \
+            libfontconfig1 xvfb x11-apps x11-utils imagemagick fonts-noto-cjk
+      - name: Install pinned dependencies and the program
+        run: |
+          python -m pip install -q -r requirements-windows.lock -r packaging-posix.lock
+          python -m pip wheel -q --no-deps . --wheel-dir dist
+          python -m pip install -q --no-deps --force-reinstall dist/dd_viewer-*.whl
+          python -m pip check
+      - name: Tests of what differs between systems
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python -m pytest -q -o faulthandler_timeout=300 tests/integration/test_other_systems.py tests/integration/test_source_paths.py \
+            tests/integration/test_home_extensions.py tests/integration/test_local_api.py
+      - name: The whole test suite
+        if: inputs.full_tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest -q -o faulthandler_timeout=300
+      - name: Build the package
+        run: python scripts/build_posix_gui.py --output "$RUNNER_TEMP/build" --commit "$(git rev-parse HEAD)"
+      - name: Unpack it as a person would and start it
+        run: |
+          mkdir "$RUNNER_TEMP/unpacked" "$RUNNER_TEMP/home"
+          cd "$RUNNER_TEMP/unpacked"
+          export HOME="$RUNNER_TEMP/home"
+          if [ "$RUNNER_OS" = Linux ]; then
+            tar xzf ../build/DD-Viewer-*.tar.gz
+            folder="$PWD/DD Viewer"; app="$folder/dd-viewer"; data="$HOME/.local/share/DDViewer"
+            Xvfb :77 -screen 0 1600x1000x24 & export DISPLAY=:77
+            sleep 2
+          else
+            ditto -x -k ../build/DD-Viewer-*.zip .
+            codesign --verify --deep --strict "DD Viewer.app"
+            folder="$PWD/DD Viewer.app/Contents/MacOS"; app="$folder/DD Viewer"; data="$HOME/Library/Application Support/DDViewer"
+          fi
+          log="$data/logs/dd-viewer.log"
+          # 1) automatic start and exit
+          "$app" --smoke || { cat "$log"; exit 1; }
+          # 2) a real window that stays open, with the local API on
+          "$app" --api & pid=$!
+          sleep 25
+          kill -0 $pid || { cat "$log"; echo 'Program closed by itself'; exit 1; }
+          if [ "$RUNNER_OS" = Linux ]; then
+            import -window root "$RUNNER_TEMP/window.png"
+            xwininfo -root -tree | grep -i 'DD Viewer\|Darkest' || { echo 'No program window'; exit 1; }
+          else
+            screencapture -x "$RUNNER_TEMP/window.png" || echo 'No screenshot on this machine'
+          fi
+          # 3) dd1-mcp with the few settings AI programs pass on
+          env -i HOME="$HOME" PATH=/usr/bin:/bin USER="$USER" "$(python -c 'import sys; print(sys.executable)')" \
+            "$GITHUB_WORKSPACE/scripts/check_mcp_program.py" "$folder/dd1-mcp"
+          kill $pid
+          cat "$log"
+          if grep -q ' ERROR ' "$log"; then echo 'Errors in the program log'; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DD-Viewer-${{ matrix.slug }}
+          path: |
+            ${{ runner.temp }}/build/DD-Viewer-*.tar.gz
+            ${{ runner.temp }}/build/DD-Viewer-*.zip
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: window-${{ matrix.slug }}
+          path: ${{ runner.temp }}/window.png
+          if-no-files-found: ignore
+          retention-days: 14

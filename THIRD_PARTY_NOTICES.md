@@ -25,6 +25,8 @@ lxml도 수정하지 않았습니다. `_internal/lxml` 폴더에 별도 파일�
 
 Qt 부품 가운데 GPL로만 쓸 수 있는 것(예: Qt Virtual Keyboard)은 `scripts/build_windows_gui.py`가 묶음에서 뺍니다.
 
+리눅스와 macOS 묶음은 `scripts/build_posix_gui.py`가 만들고, 같은 부품을 빼며 남아 있으면 실패합니다. 부품은 리눅스에서 `_internal` 폴더의 `.so` 파일, macOS에서 `DD Viewer.app/Contents/Frameworks`에 따로 들어 있습니다. 리눅스 묶음에 함께 든 Ubuntu 시스템 라이브러리의 목록과 저작권 글은 `licenses/system-libraries`에 있습니다.
+
 ## 소스 코드에 들어 있는 것
 
 | 구성 요소 | 라이선스 | 원문 | 쓰인 곳 |
