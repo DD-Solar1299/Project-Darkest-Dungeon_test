@@ -71,7 +71,8 @@ def _filters(p: Mapping[str, Any]) -> Mapping[str, Any]:
 
 
 def _search(p, cursor):
-    query = Query("GLOBAL", _text(p, "language"), text=p.get("text"), filters=_filters(p), page_request=_page(p, cursor))
+    # Like the app's own search box: ids and the names shown in the game, unless the caller picks one field.
+    query = Query("GLOBAL", _text(p, "language"), text=p.get("text"), filters={"field": "all", **_filters(p)}, page_request=_page(p, cursor))
     return ReadCommand(ReadOperation.SEARCH, query=query, source_types=_types(p))
 
 
