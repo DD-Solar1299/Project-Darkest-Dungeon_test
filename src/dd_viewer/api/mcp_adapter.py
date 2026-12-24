@@ -16,6 +16,7 @@ from collections.abc import Callable, Mapping
 from typing import Any, TextIO
 
 from dd_viewer.api import API_VERSION
+from dd_viewer.api.brief import brief
 from dd_viewer.api.methods import METHODS
 from dd_viewer.shared.models.catalog import CATEGORY_BY_ID
 from dd_viewer.shared.models.creation import RECIPES
@@ -49,9 +50,12 @@ def _schema(props: dict, required: tuple[str, ...] = ()) -> dict:
     return {"type": "object", "properties": props, "required": list(required), "additionalProperties": False}
 
 
-def _hero(desc: str) -> dict:
+_FULL = {"type": "boolean", "description": "Everything, with file references and evidence. Very long (hundreds of thousands of characters)."}
+
+
+def _hero(desc: str, **more: dict) -> dict:
     return {"description": desc, "inputSchema": _schema({"record_ref": _REF, "index_revision": _REV, "language": _LANG,
-            "reference_language": _LANG, "source_types": _TYPES}, ("record_ref", "index_revision", "language"))}
+            "reference_language": _LANG, "source_types": _TYPES, **more}, ("record_ref", "index_revision", "language"))}
 
 
 _CATEGORIES = [c.category_id for c in CATEGORY_BY_ID.values()]
@@ -96,16 +100,18 @@ TOOLS: dict[str, tuple[str, dict]] = {
                                             "inputSchema": _schema({})}),
     "dd1_source_list": ("source.list", {"description": "Registered data sources (game, mods) and scan state. Paths are hidden.",
                                         "inputSchema": _schema({})}),
-    "dd1_data_search": ("data.search", {"description": "Search all loaded records by text.", "inputSchema": _schema(
-        {"language": _LANG, "text": {"type": "string"}, "filters": {"type": "object"}, "source_types": _TYPES, "page": _PAGE},
+    "dd1_data_search": ("data.search", {"description": "Search all loaded records by id or by the name shown in the game, in the chosen language or English.",
+                                        "inputSchema": _schema(
+        {"language": _LANG, "text": {"type": "string"},
+         "filters": {"type": "object", "description": "E.g. {\"entity_type\": \"hero_class\"}, {\"field\": \"data_id\"} for ids only."}, "source_types": _TYPES, "page": _PAGE},
         ("language",))}),
     "dd1_data_list": ("data.list", {"description": "List records of one view scope, e.g. hero_list.", "inputSchema": _schema(
         {"scope": {"type": "string"}, "language": _LANG, "text": {"type": "string"}, "filters": {"type": "object"},
          "sort": {"type": "array", "items": {"type": "string"}}, "source_types": _TYPES, "page": _PAGE}, ("scope", "language"))}),
     "dd1_data_get": ("data.get", {"description": "Parsed detail of one record (no raw file contents).", "inputSchema": _schema(
         {"record_ref": _REF, "index_revision": _REV, "source_types": _TYPES}, ("record_ref",))}),
-    "dd1_hero_get": ("hero.get", _hero("Hero class detail: stats, skills, localized text.")),
-    "dd1_hero_build": ("hero.build", _hero("Computed hero build values; unverified numbers are flagged.")),
+    "dd1_hero_get": ("hero.get", _hero("Hero class detail: stats, skills, localized text.", full=_FULL)),
+    "dd1_hero_build": ("hero.build", _hero("Computed hero build values; unverified numbers are flagged.", full=_FULL)),
     "dd1_hero_codex": ("hero.codex", _hero("Hero codex/lore entries.")),
     "dd1_hero_skins": ("hero.skins", {"description": "Skins available for a hero class (metadata only, no images).",
                                       "inputSchema": _schema({"record_ref": _REF, "index_revision": _REV, "source_types": _TYPES},
@@ -247,6 +253,7 @@ TIER1 = tuple(n for n, (api, _) in TOOLS.items() if METHODS[api].tier == 1)
 # ``--basic``: the few tools a small local model can hold in its context.
 BASIC = tuple(map(tool_name, ("system.status", "source.list", "data.search", "catalog.list", "catalog.get", "hero.get", "loc.resolve",
                               "creation.ids", "creation.samples", "mod.creation.build", "ui.open")))
+BRIEF = frozenset({"hero.get", "hero.build"})  # answers too long for an AI program
 SLOW = frozenset({n for n, m in METHODS.items() if m.slow} | {"analysis_performance.run"})
 
 
@@ -384,6 +391,9 @@ class McpServer:
         if not isinstance(arguments, Mapping):
             return _error(rid, -32602, "arguments must be an object")
         method = TOOLS[name][0]
+        shorten = method in BRIEF and arguments.get("full") is not True
+        if method in BRIEF:
+            arguments = {k: v for k, v in arguments.items() if k != "full"}
         try:
             reply = self.call(method, arguments)
         except ApiUnavailable as exc:
@@ -391,6 +401,8 @@ class McpServer:
         if "error" in reply:
             return _ok(rid, {"content": [{"type": "text", "text": reply["error"].get("message", "error")}], "isError": True})
         result = reply.get("result", {})
+        if shorten:
+            result = brief(result)
         return _ok(rid, {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}],
                          "structuredContent": result, "isError": result.get("status") == "ERROR"})
 

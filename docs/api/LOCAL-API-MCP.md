@@ -35,10 +35,10 @@ MCP 연결 프로그램은 별도 프로그램(`dd1-mcp`)이다. 게임 데이�
 |---|---|
 | dd1_system_status | system.status |
 | dd1_source_list | source.list |
-| dd1_data_search | data.search |
+| dd1_data_search | data.search — ID와 게임 속 이름(고른 언어, 영어)으로 찾는다. 이때는 전체 개수(`total`)를 세지 않아 `PARTIAL`로 올 수 있다. `filters`의 `field`를 `data_id`로 주면 ID만 |
 | dd1_data_list | data.list |
 | dd1_data_get | data.get |
-| dd1_hero_get / build / codex / skins | hero.get / hero.build / hero.codex / hero.skins |
+| dd1_hero_get / build / codex / skins | hero.get / hero.build / hero.codex / hero.skins. hero_get과 hero_build는 파일 위치·근거·그림 자료를 뺀 짧은 답을 준다(실제 게임 성전사: 약 59만 자 → 약 4만 자). 모두 필요하면 `full: true`. API 메서드의 답은 그대로다 |
 | dd1_catalog_list / dd1_catalog_get | catalog.list / catalog.get — 장신구·몬스터·던전·마을 건물·기벽·골동품·질병·효과·버프·스킬·미덕/고뇌·아이템·내레이션·일지·미디어 도감 15종 (목록 항목의 `ref`를 `record_ref`로) |
 | dd1_translation_table | translation.table — 파일별 번역 키와 상태(누락, 원문과 같음, 기호 불일치 등) |
 | dd1_loc_resolve | loc.resolve — 번역 키(최대 200개)로 글 찾기. 상태는 FOUND, SEVERAL(글이 여러 개, 게임이 무엇을 쓰는지는 정하지 않음), FALLBACK(대체 언어에만 있음), MISSING |

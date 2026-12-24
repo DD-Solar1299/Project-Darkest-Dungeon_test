@@ -15,7 +15,7 @@ from uuid import uuid4
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from dd_viewer.api.dispatcher import ApiDispatcher, SessionExecutor
+from dd_viewer.api.dispatcher import ApiDispatcher, Connection, SessionExecutor
 from dd_viewer.api.mcp_adapter import LATEST, TIER1, TOOLS, ApiUnavailable, McpServer
 from dd_viewer.api.methods import METHODS
 from dd_viewer.api.server import ApiServer
@@ -187,3 +187,52 @@ def test_connection_settings_start_this_installation(tmp_path, monkeypatch):
         manifest = json.loads(bundle.read("manifest.json"))
         assert manifest["server"]["entry_point"] in bundle.namelist()
     assert manifest["version"] == "1.2.0" and manifest["server"]["mcp_config"] == connect.command()
+
+
+HEROES = """<?xml version="1.0" encoding="UTF-8"?><root><language id="koreana">
+<entry id="hero_class_name_crusader"><![CDATA[성전사]]></entry>
+<entry id="combat_skill_name_crusader_smite"><![CDATA[강타]]></entry></language></root>"""
+
+
+def test_a_hero_is_found_by_its_korean_name_and_the_answer_is_short(tmp_path):
+    for path, text in (("heroes/crusader/crusader.info.darkest",
+                        'id_index: .index 1\nresistances: .stun 40%\nweapon: .name "crusader_weapon_0" .atk 0% .dmg 6 12 .crit 3% .spd 1\n'
+                        'combat_skill: .id "smite" .level 0 .type "melee" .atk 85% .dmg 0% .crit 0% .launch 21 .target 12 .effect "Mark" "Lost"\n'),
+                       ("effects/base.effects.darkest", 'effect: .name "Mark" .target "target"\n'),
+                       ("localization/heroes.string_table.xml", HEROES)):
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_text(text, encoding="utf-8")
+    session = create_read_session()
+    try:
+        preview = session.execute(ReadCommand(ReadOperation.PREVIEW, path=str(tmp_path), source_type=SourceType.USER_CUSTOM), lambda: False).data
+        ref = session.execute(ReadCommand(ReadOperation.REGISTER, token=preview.token, confirmed=True), lambda: False).data.refresh_ref
+        session.execute(ReadCommand(ReadOperation.REFRESH, source_id=ref.source_id, source_revision=ref.source_revision, confirmed=True), lambda: False)
+        api = ApiDispatcher(SessionExecutor(session))
+        conn = Connection()
+        replies = []
+
+        def call(method, params):
+            api.handle({"jsonrpc": "2.0", "id": 1, "method": method, "params": json.loads(json.dumps(params))}, conn, replies.append)
+            return replies.pop()
+        call("session.hello", {"client": "t", "api_version": "1.0"})
+        mcp = McpServer(call)
+
+        def tool(name, **arguments):
+            return rpc(mcp, "tools/call", {"name": name, "arguments": {"language": "koreana", **arguments}})["result"]["structuredContent"]
+        page = tool("dd1_data_search", text="성전사")["data"]
+        hero = next(i["record_ref"] for i in page["items"] if i["record_ref"]["entity_type"] == "hero_class")
+        assert not tool("dd1_data_search", text="성전사", filters={"field": "data_id"})["data"]["items"]
+        for name in ("dd1_hero_get", "dd1_hero_build"):
+            ask = {"record_ref": hero, "index_revision": page["index_revision"]}
+            short, full = tool(name, **ask), tool(name, **ask, full=True)
+            smite = short["data"]["skills"][0]
+            assert smite["data_id"] == "smite" and smite["localized_name"]["entries"][0]["text"] == "강타"
+            line = smite["levels"][0]["node"]["combat_skill"]
+            assert line["atk"] == ["85%"] and line["effect"] == ["Mark", "Lost"]
+            effects = smite["levels"][0]["effects"]
+            assert "Mark" in effects and {"id": "Lost", "resolution": "MISSING"} in effects and len(effects) == 2
+            assert short["warnings"] == full["warnings"] and "full" in short["data"]["note"]
+            assert "fingerprint" not in json.dumps(short["data"]) and "fingerprint" in json.dumps(full["data"])
+            assert len(json.dumps(short["data"])) * 2 < len(json.dumps(full["data"]))
+    finally:
+        session.close()
