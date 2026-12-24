@@ -65,7 +65,7 @@ Turn on the local API in Settings > CFG-09. It is off by default and starts with
 
 ## 8. Files and problems
 
-Settings, saved copies, exports and logs are in `%LOCALAPPDATA%\DDViewer`. Copy that folder to back it up. To update, replace only the program folder.
+Settings, saved copies, exports and logs are in `%LOCALAPPDATA%\DDViewer`. Files made with Document Export go to your Downloads folder. Copy that folder to back it up. To update, replace only the program folder.
 
 | Problem | Try |
 |---|---|
