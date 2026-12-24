@@ -50,6 +50,10 @@ _DATA = frozenset(("campaign", "curios", "dungeons", "effects", "heroes", "inven
 _BRAINS = r"\.monster_brains\.json$"
 _TEXTS = {"monster": ("str_monstername_",), "quirk": ("str_quirk_",), "disease": ("str_quirk_",),
           "curio": ("str_curio_",), "curio_type": ("str_curio_",)}
+# Fields of a monster's info file that name another monster by its ID, or by its folder (observed in both games).
+_MONSTER_IDS = (".monster_class_id", ".monster_class_ids", ".random_monster_class_ids", ".captor_full_monster_class", ".captor_empty_monster_class")
+_MONSTER_FOLDERS = (".base_class", ".always_guard_actor_base_class_ids", ".performing_monster_captor_base_class",
+                    ".damage_heal_base_class_ids", ".target_base_class_id", ".monster_class")
 _OUTCOMES = {"Quirk": "quirk", "Disease": "disease", "Effect": "effect", "Loot": "loot_table"}
 
 GUIDE = """{title}
@@ -140,7 +144,7 @@ class Index:
     def __init__(self, view, only=None):
         self.view = view
         self.all = {k: {} for k in (*LISTED, *NAMED, "brain")}
-        self.prologue = self.props_header = None
+        self.prologue = self.props_header = self._folders = None
         for low in sorted(view.files, key=lambda p: (p.startswith("dlc/"), p)):
             if only is None or only(low):
                 self._read(low)
@@ -190,6 +194,16 @@ class Index:
     def _list(self, low, name):
         return [r for r in mc._rows(bc._json(self.view.raw(low) or b""), name) if isinstance(r.get("id"), str) and r["id"]]
 
+    def folder(self, name):
+        """The monsters kept in one monsters/<folder>."""
+        if self._folders is None:
+            self._folders = {}
+            for monster, low, _ in self.all["monster"].values():
+                parts = _DLC.sub("", low).split("/")
+                if parts[0] == "monsters" and len(parts) > 3:
+                    self._folders.setdefault(parts[1], []).append(monster)
+        return self._folders.get(name.casefold(), [])
+
     def get(self, kind, name):
         low = name.casefold()
         if kind in ("quirk", "disease"):                       # a table may call one by the other's name
@@ -207,7 +221,7 @@ class Index:
         if kind in ("quirk", "disease"):
             yield from (("buff", b) for b in data.get("buffs") or () if isinstance(b, str))
         elif kind == "curio":
-            if data[2].strip():
+            if data[2].strip() and data[2].strip().casefold() not in mc.BUILT_IN_CURIO_TYPES:
                 yield "curio_type", data[2].strip()
         elif kind == "curio_type":
             yield from block_references(data)
@@ -218,6 +232,10 @@ class Index:
             yield from loot_references(data)
         elif kind == "monster":
             yield from info_references(mc._text(self.view.raw(low)))
+            for folder in info_folders(mc._text(self.view.raw(low))):
+                # The one of the same difficulty (miller_B -> its B companion), or all of them.
+                have = self.folder(folder)
+                yield "folder", (folder, tuple(m for m in have if m[-2:].casefold() == name[-2:].casefold()) or tuple(have))
 
 
 def info_references(text):
@@ -225,12 +243,16 @@ def info_references(text):
         for key, values in fields.items():
             if key.endswith(("effect", "effects")):
                 yield from (("effect", t) for t in values)
-            elif key in (".monster_class_id", ".monster_class_ids"):
+            elif key in _MONSTER_IDS:
                 yield from (("monster", t) for t in values)
         if head == "loot":
             yield from (("loot_table", t) for t in fields.get(".code", ()))
         elif head == "monster_brain":
             yield from (("brain", t) for t in fields.get(".id", ()))
+
+
+def info_folders(text):
+    return {value for _, fields, _ in _lines(text) for key in _MONSTER_FOLDERS for value in fields.get(key, ())}
 
 
 def loot_references(rows):
@@ -367,6 +389,9 @@ def _closure(br_index, dd1_index, picks):
     queue, done, broken = list(picks), {}, set()
     while queue:
         kind, name = queue.pop(0)
+        if kind == "folder":                       # a link to a family; without any of it the game has nothing to link to
+            queue.extend(("monster", m) for m in name[1] if not br_index.folder(name[0]))
+            continue
         if br_index.get(kind, name) is not None:
             continue
         found = dd1_index.get(kind, name)
@@ -485,7 +510,10 @@ def supplement(br, original, br_index, dd1_index, picks, *, test=False):
     if "monster" in rows:
         art = bc.BrPlan("", "", copy)
         bc._monster_art(art, br, original, True)
-        plan.findings += [f for f in art.findings if f["code"] == "art_missing"]
+        for found in art.findings:                 # corpses have no pictures of their own in the original either
+            lost = [v for v in found["paths"] if any(low.endswith(f"/{v}/{v}.art.darkest") for low in dd1.files)]
+            if found["code"] == "art_missing" and lost:
+                plan.add("warning", "art_missing", lost)
     tables = _texts(dd1, made)
     if tables:
         raw, path = _xml(tables), f"localization/{PREFIX}{SUFFIX}"
@@ -506,9 +534,11 @@ def supplement(br, original, br_index, dd1_index, picks, *, test=False):
     put("project.xml", mb._project_xml(title, "whole", [], "Entries of your own Darkest Dungeon 1 that Black Reliquary lacks. "
                                        "Experimental. Keep at the BOTTOM of the mod list. Do not share. Made with DD Viewer."))
     if test:
-        plan.probe = _probe(br_index, dd1_index, asked)
+        plan.probe, silent = _probe(br_index, dd1_index, asked)
         if not plan.probe:
             plan.add("warning", "no_probe")
+        elif silent:
+            plan.add("info", "not_called", silent)
     views = [copy, *([Draft(plan.probe, "probe")] if plan.probe else [])]
     run = mc._Run(views, br, lambda: False, {})
     run.wrong_game()
@@ -532,29 +562,44 @@ def _curio_art(plan, br, dd1, rows):
 
 
 def _probe(br_index, dd1_index, picks):
-    """A second, tiny mod that only names the missing IDs, so the test shows whether the supplement answers."""
-    files, props, blocks = {}, [], []
-    # A Black Reliquary curio with a quirk result, copied: only the ID and the quirk are new.
-    model = next((b for _, _, b in br_index.all["curio_type"].values()
-                  if len(_block_ids(b)) == 1 and any(_cell(r, 4) == "Quirk" and _cell(r, 7) for r in b)), None)
+    """(files of a second, tiny mod that only names the missing IDs, picks it cannot name).
+
+    It shows whether the supplement answers. A monster is not called: the game starts with encounters
+    that name monsters it lacks, so an error would prove nothing."""
+    files, props, blocks, silent = {}, [], [], []
+    # Curios of Black Reliquary, copied: only the names and the called ID are new.
+    prop = next((row for _, _, row in br_index.all["curio"].values()), None)
     for at, (kind, name) in enumerate(picks):
+        block = _calling(br_index, f"ddprobe_{at}", kind, name) if kind in ("quirk", "disease") else None
         if kind == "curio_type":
-            props.append((f"ddprobe_{at}", f"ddprobe_{at}", name))
-        elif kind in ("quirk", "disease") and model is not None:
-            block = [list(r) for r in model]
-            for above, row in zip(model, block[1:]):
-                if _cell(above, 2) == "ID STRING":
-                    row[2] = f"ddprobe_{at}"
-            next(r for r in block if _cell(r, 4) == "Quirk" and _cell(r, 7))[7] = name
+            props.append([f"ddprobe_{at}", prop[1] if prop else f"ddprobe_{at}", name, *(prop[3:] if prop else ())])
+        elif block:
             blocks += block
+        else:
+            silent.append(f"{kind} {name}")
     header = br_index.props_header or dd1_index.props_header
     if props and header:
-        files["curios/ddprobe_curio_props.csv"] = _table([*header, *(list(p) + [""] * (len(header[0]) - 3) for p in props)])
+        files["curios/ddprobe_curio_props.csv"] = _table([*header, *props])
     if blocks:
         files["curios/ddprobe_curio_type_library.csv"] = _table([*(br_index.prologue or ()), *blocks])
     if files:
         files["project.xml"] = mb._project_xml(PROBE_TITLE, "whole", [], "Names entries Black Reliquary lacks, to test the supplement. Made with DD Viewer.")
-    return files
+    return files, silent
+
+
+def _calling(br_index, curio, kind, name):
+    """A curio block that gives one quirk or disease. Black Reliquary's own leave the quirk line empty, so it is filled in."""
+    line = "Disease" if kind == "disease" else "Quirk"
+    for _, _, model in br_index.all["curio_type"].values():
+        row = next((n for n, r in enumerate(model) if _cell(r, 4) == line), None)
+        if row is None or len(_block_ids(model)) != 1:
+            continue
+        block = [list(r) for r in model]
+        next(r for above, r in zip(model, block[1:]) if _cell(above, 2) == "ID STRING")[2] = curio
+        wide = max(len(r) for r in model)
+        block[row] = (block[row][:5] + ["1", "100%", name, "1", "100%"] + [""] * wide)[:max(wide, 10)]
+        return block
+    return None
 
 
 # ------------------------------------------------------------------ service

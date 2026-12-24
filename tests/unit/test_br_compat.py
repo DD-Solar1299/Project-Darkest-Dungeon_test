@@ -45,7 +45,7 @@ ORIGINAL = {
 BR = {**RELIQUARY_GAME,
       "shared/buffs/BR.buffs.json": j({"buffs": [{"id": "shared_buff", "amount": 9}]}),
       "effects/BR.effects.darkest": 'effect: .name "Known" .target "target"\n', "loot/BR.loot.json": j({"loot_tables": [{"id": "A", "entries": []}]}),
-      "curios/BR2_curio_type_library.csv": ",3,Urn\n,,ID STRING,,RESULT TYPES,WEIGHT,%,RESULT 1,W\n,,urn,,Nothing,1\n,,,,Quirk,1,5%,brave,1\n",
+      "curios/BR2_curio_type_library.csv": ",3,Urn\n,,ID STRING,,RESULT TYPES,WEIGHT,%,RESULT 1,W\n,,urn,,Nothing,1\n,,,,Quirk,,,,,\n",
       "curios/BR_curio_props.csv": "Curio Prop Name,Sprite Reference,Curio Type\nurn1,urn,urn\n"}
 CLOCK = lambda: datetime(2026, 12, 24, 1, 2, 3, tzinfo=timezone.utc)  # noqa: E731
 
@@ -166,9 +166,12 @@ def test_the_trial_has_a_second_mod_that_calls_the_missing_ids(world):
     picks = world.service.missing(**world.games)["test"] + ["monster fly_A"]
     plan, names, files = make(world, picks, test=True)
     assert names == ["DD1_Supplement_Test", "DD1_Supplement_Caller"]
-    assert files["DD1_Supplement_Caller/curios/ddprobe_curio_props.csv"].decode().splitlines()[1] == "ddprobe_0,ddprobe_0,skull_altar"
+    assert files["DD1_Supplement_Caller/curios/ddprobe_curio_props.csv"].decode().splitlines()[1] == "ddprobe_0,urn,skull_altar"
     library = files["DD1_Supplement_Caller/curios/ddprobe_curio_type_library.csv"].decode()
     assert "kleptomaniac" in library and "urn" not in library and "ddprobe_1" in library
+    # Black Reliquary's own quirk lines are empty, as in the real game: the caller fills one in.
+    assert ",,,,Quirk,1,100%,kleptomaniac,1,100%" in library
+    assert [f["paths"] for f in plan["findings"] if f["code"] == "not_called"] == [["monster hag_B", "monster fly_A"]]
     guide = files["README_검은성물.txt"].decode("utf-8-sig")
     assert "맨 아래" in guide and "시험 순서" in guide and "공유하거나" in guide
     assert "still_missing" not in {f["code"] for f in plan["findings"]}
@@ -201,3 +204,19 @@ def test_an_install_with_mode_monsters_and_add_ons(world):
     names = {r["id"] for r in answer["rows"]}
     assert answer["refused"] is None and answer["test"][-1] == "monster hag_B"
     assert {"hag_A", "fly_A", "kleptomaniac"} <= names and not names & {"sapper_D", "fan_quirk", "tool_quirk"}
+
+
+def test_monsters_linked_by_folder_come_along(world):
+    """life_link and companion name a monsters/ folder, not an ID (seen in the real files)."""
+    links = {f"monsters/reed/reed_{t}/reed_{t}.info.darkest": 'life_link: .base_class "croc"\ncompanion: .monster_class rat\n' for t in "AB"}
+    dd1 = put(world.tmp / "installed" / "DarkestDungeon", {
+        **ORIGINAL, **links, "monsters/croc/croc_A/croc_A.info.darkest": "display: .size 1\n", "monsters/croc/croc_B/croc_B.info.darkest": "display: .size 1\n",
+        "monsters/rat/rat_D/rat_D.info.darkest": "captor_empty: .captor_full_monster_class rat_full_D\n",
+        "monsters/rat_full/rat_full_D/rat_full_D.info.darkest": "display: .size 1\n"})
+    plan = world.service.supplement_plan(["monster reed_B"], br=str(world.br), dd1=str(dd1))["plan"]
+    assert {r["id"] for r in plan["made"]} == {"reed_B", "croc_B", "rat_D", "rat_full_D"}
+
+
+def test_the_games_built_in_curio_types_are_not_missing(world):
+    rows = "Curio Prop Name,Sprite Reference,Curio Type\ncrates,crates,quest_gather\nward,ward,quest_activate_with\n"
+    assert look(world, {"curios/x_curio_props.csv": rows})["fits"]
