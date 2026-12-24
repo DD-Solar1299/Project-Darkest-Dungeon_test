@@ -170,6 +170,10 @@ def _curio_rows(raw):
         return []
 
 
+# The original's own curio_props.csv names these for quest curios; no curio_type_library defines them.
+BUILT_IN_CURIO_TYPES = frozenset(("quest_gather", "quest_activate_with"))
+
+
 def _curio_types(rows):
     """IDs of a curio_type_library: the row under each "ID STRING" heading."""
     return {row[2].casefold() for above, row in zip(rows, rows[1:]) if above[2] == "ID STRING" and row[2]}
@@ -398,7 +402,8 @@ class _Run:
         for mod, path in self._used_files(r"curio_props\.csv$"):
             rows = _curio_rows(self.raw(mod, path))[1:]
             known["curio"].update(row[0].casefold() for row in rows)
-            named.extend((mod, path, "curio_type", row[2]) for row in rows if row[2])
+            named.extend((mod, path, "curio_type", row[2]) for row in rows
+                         if row[2] and row[2].casefold() not in BUILT_IN_CURIO_TYPES)
         for mod, path in self._used_files(r"curio_type_library\.csv$"):
             rows = _curio_rows(self.raw(mod, path))
             known["curio_type"].update(_curio_types(rows))
