@@ -21,8 +21,10 @@ from dd_viewer.backend.localization.loc2 import Loc2Error, compile_string_table
 from dd_viewer.backend.parser.formats import parse_darkest, parse_json
 from dd_viewer.backend.services.modding import hero_template as ht
 from dd_viewer.backend.services.modding.hero_template import Finding, PlannedFile
+from dd_viewer.backend.services.modding.say import say
 from dd_viewer.backend.settings.workspace_export import refuse_reason
 from dd_viewer.shared.models.codex_draft import DRAFT_BY_ID
+from dd_viewer.shared.models.messages import Message
 from dd_viewer.shared.models.game_media import EVENT, GUID, LOAD_WHEN     # LOAD_WHEN: names seen in the game's files
 
 MOD_ID = re.compile(r"[a-z][a-z0-9_]{1,31}")
@@ -30,16 +32,20 @@ NEW_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,63}")
 NEW_EFFECT_ID = re.compile(r"[A-Za-z][A-Za-z0-9_ ]{0,62}[A-Za-z0-9_]")
 # IDs that are not plain names: (what a new one must look like, how to say it).
 ID_RULES = {
-    "effect": (NEW_EFFECT_ID, "영문으로 시작하고 영문·숫자·밑줄·띄어쓰기만 쓴다"),
-    "subtitle": (re.compile(r"vo_[A-Za-z0-9_]{1,80}"), "vo_로 시작하고 영문·숫자·밑줄만 쓴다. 음성 이벤트 /vo/my/line_01의 자막 ID는 vo_my_line_01이다"),
-    "journal": (re.compile(r"0|[1-9][0-9]{0,4}"), "쪽 번호를 숫자로 적는다"),
-    "video": (re.compile(r"(?:dlc/(?:[A-Za-z0-9_]+/)+)?video/[A-Za-z0-9_]{1,64}\.ogv"), "video/이름.ogv처럼 적고 이름은 영문·숫자·밑줄만 쓴다"),
+    "effect": (NEW_EFFECT_ID, say("codex.rule_effect")),
+    "subtitle": (re.compile(r"vo_[A-Za-z0-9_]{1,80}"), say("codex.rule_subtitle")),
+    "journal": (re.compile(r"0|[1-9][0-9]{0,4}"), say("codex.rule_journal")),
+    "video": (re.compile(r"(?:dlc/(?:[A-Za-z0-9_]+/)+)?video/[A-Za-z0-9_]{1,64}\.ogv"), say("codex.rule_video")),
 }
-DEFAULT_ID_RULE = (NEW_ID, "영문으로 시작하고 영문·숫자·밑줄만 쓴다")
+DEFAULT_ID_RULE = (NEW_ID, say("codex.rule_id"))
 MAX_TEXT = 200_000
 MAX_ATTACHMENT = 512 * 1024 * 1024
 OBJECT_LISTS = frozenset(("combat_start_turn_act_outs", "reaction_act_outs", "effects", "upgrade_requirements", "audio_events",
     "event_guid_overrides"))
+
+
+def _named(kind):
+    return Message(kind.ko, "draft." + kind.type_id)
 
 
 class DraftError(ValueError):
@@ -49,26 +55,26 @@ class DraftError(ValueError):
 # -- one record as text ---------------------------------------------------
 def _load(kind, text):
     if len(text) > MAX_TEXT:
-        raise DraftError("원문이 너무 길다.")
+        raise DraftError(say("codex.too_long"))
     if kind.is_json:
         try:
             parse_json(text)                     # same limits and rules as the reader
             value = json.loads(text, object_pairs_hook=_unique)
         except (ValueError, RecursionError) as error:
-            raise DraftError(f"JSON 문법 오류: {error}") from None
+            raise DraftError(say("codex.json_error", error=error)) from None
         if not isinstance(value, dict):
-            raise DraftError("항목 하나를 { } 안에 적어야 한다.")
+            raise DraftError(say("codex.one_object"))
         return value
     nodes, errors = parse_darkest(text)
     if errors or len(nodes) != 1 or nodes[0].name != kind.container:
-        raise DraftError(errors[0] if errors else f"'{kind.container}:'로 시작하는 줄 하나만 적어야 한다.")
+        raise DraftError(errors[0] if errors else say("codex.one_line", container=kind.container))
     return nodes[0]
 
 
 def _unique(pairs):
     out = dict(pairs)
     if len(out) != len(pairs):
-        raise ValueError("같은 이름의 칸이 두 번 있다")
+        raise ValueError(say("codex.twice"))
     return out
 
 
@@ -122,7 +128,7 @@ def _typed(old, text):
     text = text.strip()
     if isinstance(old, bool):
         if text.casefold() not in ("true", "false"):
-            raise DraftError("true 또는 false로 적는다.")
+            raise DraftError(say("codex.true_false"))
         return text.casefold() == "true"
     if isinstance(old, (int, float)):
         try:
@@ -130,7 +136,7 @@ def _typed(old, text):
         except ValueError:
             number = None
         if type(number) not in (int, float):
-            raise DraftError("숫자로 적는다.")
+            raise DraftError(say("codex.number"))
         return number
     if old is None and text == "null":
         return None
@@ -148,7 +154,7 @@ def set_value(kind, text, path, new):
         old = holder[last]
         if isinstance(old, list):
             if not old and last in OBJECT_LISTS and new.strip():
-                raise DraftError("이 칸에는 { } 묶음이 들어간다. 아래 원문에서 고친다.")
+                raise DraftError(say("codex.group_here"))
             holder[last] = [_typed(old[0] if old else "", w) for w in new.split(",") if w.strip()]
         else:
             holder[last] = _typed(old, new)
@@ -158,9 +164,9 @@ def set_value(kind, text, path, new):
     quoted = any(v.quoted for v in found.values)
     words = ([w.strip() for w in new.split(",")] if new.strip() else [""]) if quoted else new.split()
     if any('"' in w or "\n" in w or "//" in w for w in words):
-        raise DraftError("따옴표, 줄바꿈, //는 쓸 수 없다.")
+        raise DraftError(say("codex.bad_characters"))
     if not quoted and any(w.startswith(".") for w in words):
-        raise DraftError("값은 점(.)으로 시작할 수 없다. 소수는 0.5처럼 적는다.")
+        raise DraftError(say("codex.leading_dot"))
     fields = []
     for f in value.fields:
         parts = ([f'"{w}"' for w in words] if quoted else words) if f is found else [v.raw for v in f.values]
@@ -181,7 +187,7 @@ def _group(kind, text, path):
                     holder = holder[part]
                 if isinstance(holder[path[size]], dict):
                     return value, holder, path[size]
-    raise DraftError("묶음 안의 칸을 먼저 고른다. 예: audio_events[1].chance")
+    raise DraftError(say("codex.pick_in_group"))
 
 
 def copy_group(kind, text, path):
@@ -194,7 +200,7 @@ def copy_group(kind, text, path):
 def remove_group(kind, text, path):
     value, holder, index = _group(kind, text, path)
     if len(holder) == 1:
-        raise DraftError("마지막 묶음은 뺄 수 없다. 필요 없으면 원문에서 지운다.")
+        raise DraftError(say("codex.last_group"))
     del holder[index]
     return _dump(value)
 
@@ -257,8 +263,8 @@ def _event(name):
     return name.strip().removeprefix("event:")
 
 
-_KIND_WORDS = {"event": "음성 이벤트", "buff": "버프", "effect": "효과", "hero": "영웅", "quirk": "기벽·질병", "rarity": "장신구 등급", "curio_tag": "골동품 종류",
-    "stat_type": "능력치 종류", "rule_type": "조건 종류"}
+_KIND_WORDS = {"event": say("codex.kind_event"), "buff": say("codex.kind_buff"), "effect": say("codex.kind_effect"), "hero": say("codex.kind_hero"), "quirk": say("codex.kind_quirk"), "rarity": say("codex.kind_rarity"), "curio_tag": say("codex.kind_curio_tag"),
+    "stat_type": say("codex.kind_stat_type"), "rule_type": say("codex.kind_rule_type")}
 
 
 # -- plan ----------------------------------------------------------------------
@@ -316,7 +322,7 @@ def subtitle_entries(kind, draft, language, text, add):
     if found == draft.original_id:
         old = next((t for lang, _, t in draft.original_names if lang == language), "").splitlines()
         if len(parts) < len(old):
-            add("error", "subtitle_parts", f"{kind.ko} '{found}': 원래 {len(old)}줄이다. 줄을 줄이면 게임에 옛 문구가 남으므로 {len(old)}줄 이상으로 적는다.")
+            add("error", "subtitle_parts", say("codex.fewer_lines", ko=_named(kind), found=found, old=len(old)))
     return tuple((f"str_{found}_{i}", part) for i, part in enumerate(parts))
 
 
@@ -327,88 +333,87 @@ def attachment_error(path):
     file = Path(path)
     try:
         if not file.is_absolute() or not file.is_file():
-            return "파일을 찾지 못했다"
+            return say("codex.file_missing")
         size = file.stat().st_size
         with open(file, "rb") as handle:
             head = handle.read(16)
     except OSError:
-        return "파일을 읽지 못했다"
+        return say("codex.file_unreadable")
     if size > MAX_ATTACHMENT:
-        return "파일이 512MB보다 크다"
+        return say("codex.file_large")
     known = starts.get(file.suffix.casefold())
-    return None if known and known(head) else "내용이 이 종류의 파일이 아니다"
+    return None if known and known(head) else say("codex.file_wrong")
 
 
 def _check(draft, kind, known, made, unchecked, add):
     """Adds the findings of one draft; returns its changes."""
     found = full_id(kind, draft.text)
-    where = f"{kind.ko} '{found}'"
+    where = say("codex.where", ko=_named(kind), found=found)
     plain_id = _item_parts(kind, draft.text)[1]
     same = found == draft.original_id
     if same:
         changes = diff(kind, draft.original_text, draft.text)
         if not changes and not draft.attachment and not any(name.strip() or text.strip() for _, name, text in draft.names):
-            add("error", "no_change", f"{where}: 바뀐 값이 없다.")
+            add("error", "no_change", say("codex.no_change", where=where))
         if kind.type_id == "narration":
-            add("info", "adds_lines", f"{where}: 적은 대사를 이 상황에 더한다. 게임의 원래 대사는 그대로 남고, 빼거나 고칠 수 없다.")
+            add("info", "adds_lines", say("codex.adds_lines", where=where))
         elif kind.type_id == "video":
-            add("info", "replaces_file", f"{where}: 같은 경로의 게임 영상 대신 쓰인다. 자막이 나오는 시각은 원래 .sub 파일을 따른다.")
+            add("info", "replaces_file", say("codex.replaces_video", where=where))
         else:
-            add("info", "redefines", f"{where}: 같은 ID를 다시 정의한다. 같은 항목을 고친 다른 모드와 함께 켜면 게임 모드 목록에서 위에 있는 모드의 값이 쓰인다.")
+            add("info", "redefines", say("codex.redefines", where=where))
     else:
         changes = ()
         rule, how = ID_RULES.get(kind.type_id, DEFAULT_ID_RULE)
         if not rule.fullmatch(plain_id):
-            add("error", "invalid_id", f"{where}: 새 ID는 {how}.")
+            add("error", "invalid_id", say("codex.new_id", where=where, how=how))
         elif kind.type_id == "narration":
             if not known.get("narration"):
-                unchecked.add("내레이션 상황")
+                unchecked.add(say("codex.narration_situation"))
             elif found not in known["narration"]:
-                add("warning", "unknown_situation", f"{where}: 등록된 자료에 없는 상황 이름이다. 게임이 부르지 않으면 대사가 나오지 않는다.")
+                add("warning", "unknown_situation", say("codex.unknown_situation", where=where))
         elif found.casefold() in {k.casefold() for k in known.get(_same_kind(kind), ())}:
-            add("error", "used_id", f"{where}: 이미 있는 ID다. 고치려면 그 항목을 불러와 고친다.")
+            add("error", "used_id", say("codex.used_id", where=where))
     _check_media(draft, kind, where, same, known, unchecked, add)
     for target, name, key in references(kind, draft.text):
         ids = known.get(target)
         if not ids and (target, name) not in made:
             unchecked.add(_KIND_WORDS[target])
         elif name not in ids and (target, name) not in made:
-            add("warning", "unknown_reference", f"{where}: {key}에 적은 {_KIND_WORDS[target]} '{name}'를 등록된 자료와 이 모드에서 찾지 못했다.")
+            add("warning", "unknown_reference", say("codex.unknown_reference", where=where, key=key, kind_words=_KIND_WORDS[target], name=name))
     return tuple((f"{found} · {label}", a, b) for label, a, b in changes)
 
 
 def _check_media(draft, kind, where, same, known, unchecked, add):
     value = _load(kind, draft.text) if kind.is_json else {}
     if kind.type_id == "narration" and not any(isinstance(e, dict) for e in value.get("audio_events") or ()):
-        add("error", "no_lines", f"{where}: audio_events에 대사가 하나도 없다.")
+        add("error", "no_lines", say("codex.no_lines", where=where))
     if kind.text_only and not same and not any(text.strip() for _, _, text in draft.names):
-        add("error", "no_text", f"{where}: 보여 줄 글이 없다.")
+        add("error", "no_text", say("codex.no_text", where=where))
     if kind.type_id == "journal" and not same and not known.get("journal_drop"):
-        unchecked.add("일지를 주는 전리품 표")
+        unchecked.add(say("codex.journal_loot"))
     elif kind.type_id == "journal" and not same and record_id(kind, draft.text) not in known["journal_drop"]:
-        add("warning", "not_dropped", f"{where}: 이 쪽을 주는 전리품 표가 없어 게임에서 얻을 수 없다. 전리품 표는 이 화면에서 고치지 못한다.")
+        add("warning", "not_dropped", say("codex.not_dropped", where=where))
     if kind.type_id == "sound":
         if value.get("load_when") not in LOAD_WHEN:
-            add("error", "load_when", f"{where}: load_when은 {', '.join(LOAD_WHEN)} 가운데 하나다.")
+            add("error", "load_when", say("codex.load_when", where=where, load_when=LOAD_WHEN))
         rows = value.get("event_guid_overrides")
         rows = rows if isinstance(rows, list) else [rows]
         for row in rows:
             row = row if isinstance(row, dict) else {}
             if not EVENT.fullmatch(str(row.get("event_id"))) or not GUID.fullmatch(str(row.get("guid_override"))):
-                add("error", "event_guid", f"{where}: event_id는 event:/vo/my/line_01, guid_override는 FMOD Studio에서 복사한 "
-                    "{8-4-4-4-12자리} 값으로 적는다.")
+                add("error", "event_guid", say("codex.event_guid", where=where))
                 break
         if not rows:
-            add("error", "event_guid", f"{where}: 이벤트를 하나 이상 적는다.")
+            add("error", "event_guid", say("codex.no_event", where=where))
     if draft.attachment:
         reason = attachment_error(draft.attachment)
         wanted = kind.attached.format(id="x", type="x", when="x").rsplit(".", 1)[-1] if kind.attached and kind.type_id != "video" else "ogv"
         if kind.attached is None:
-            add("error", "attachment", f"{where}: 이 종류에는 파일을 넣지 않는다.")
+            add("error", "attachment", say("codex.no_attachment", where=where))
         elif not reason and Path(draft.attachment).suffix.casefold() != "." + wanted:
-            reason = f".{wanted} 파일이어야 한다"
+            reason = say("codex.wrong_extension", wanted=wanted)
         if reason:
-            add("error", "attachment", f"{where}: 고른 파일을 쓸 수 없다. {reason}.", draft.attachment)
+            add("error", "attachment", say("codex.bad_attachment", where=where, reason=reason), draft.attachment)
 
 
 def _own_files(kind, draft):
@@ -450,10 +455,10 @@ def plan(drafts, *, mod_id, title="", known=()):
     known, findings, changes = {kind: frozenset(found) for kind, found in known}, [], []
     add = lambda level, code, message, path="": findings.append(Finding(level, code, message, path))
     if not MOD_ID.fullmatch(mod_id):
-        add("error", "invalid_mod_id", "모드 ID는 영문 소문자로 시작하고 소문자·숫자·밑줄만 2~32자로 쓴다.")
+        add("error", "invalid_mod_id", say("codex.mod_id"))
         return CodexPlan(mod_id, (), tuple(findings))
     if not drafts:
-        add("error", "empty", "담은 항목이 없다.")
+        add("error", "empty", say("codex.empty"))
         return CodexPlan(mod_id, (), tuple(findings))
     readable = []
     for draft in drafts:
@@ -469,7 +474,7 @@ def plan(drafts, *, mod_id, title="", known=()):
         made[key] = made.get(key, 0) + 1
     for (_, found), count in made.items():
         if count > 1:
-            add("error", "repeated", f"'{found}'를 {count}번 담았다. 하나만 남긴다.")
+            add("error", "repeated", say("codex.added_twice", found=found, count=count))
     for draft, kind in readable:
         if kind.type_id == "sound":     # its events count as known for the narration lines of this mod
             listed = _load(kind, draft.text).get("event_guid_overrides")
@@ -487,20 +492,20 @@ def plan(drafts, *, mod_id, title="", known=()):
             for pattern, text in ((kind.name_key, name), (kind.description_key, description)):
                 if pattern and text.strip():
                     if "]]>" in text:
-                        add("error", "bad_text", "이름과 설명에는 ]]>를 쓸 수 없다.")
+                        add("error", "bad_text", say("codex.bad_name_text"))
                     if kind.type_id == "subtitle":
                         entries += [(language, *row) for row in subtitle_entries(kind, draft, language, text, add)]
                     else:
                         entries.append((language, format_key(kind, pattern, draft.text), text.strip()))
         if full_id(kind, draft.text) != draft.original_id:
             if kind.name_key and not any(name.strip() for _, name, _ in draft.names):
-                add("warning", "no_name", f"{kind.ko} '{full_id(kind, draft.text)}': 이름을 적지 않아 게임에 ID나 빈 이름이 보일 수 있다.")
+                add("warning", "no_name", say("codex.no_name", ko=_named(kind), full_id=full_id(kind, draft.text)))
         if kind.attached and draft.attachment:
             attachments.append((draft.attachment, format_key(kind, kind.attached, draft.text)))
         elif kind.file or kind.icon and full_id(kind, draft.text) != draft.original_id:
             resources.append(format_key(kind, kind.attached, draft.text))
     if unchecked:
-        add("info", "unchecked", "등록된 자료가 없어 확인하지 못한 연결: " + ", ".join(sorted(unchecked)))
+        add("info", "unchecked", say("codex.unchecked", unchecked=sorted(unchecked)))
     files.insert(0, PlannedFile("project.xml", "project", "new", _project(title.strip() or mod_id)))
     for (path, container, is_json), texts in contents.items():
         body = _body(container, texts) if is_json else "\n".join(t.strip() for t in texts)
@@ -512,19 +517,18 @@ def plan(drafts, *, mod_id, title="", known=()):
         try:                            # checked here so that write never stops halfway
             built = [p.rsplit("/", 1)[-1] for p, _ in compile_string_table(path, table.encode("utf-8"))]
         except Loc2Error as error:
-            add("error", "bad_text", f"이름과 설명을 게임용 번역 파일로 만들 수 없다: {error}", path)
+            add("error", "bad_text", say("codex.loc_failed", error=error), path)
         else:
-            add("info", "loc_build", "만들 때 게임이 읽는 번역 파일도 함께 만든다: " + ", ".join(built)
-                + ". 문구를 고치면 다시 만든다.", path)
+            add("info", "loc_build", say("codex.loc_build", built=built), path)
     for path in dict.fromkeys(resources):
         files.append(PlannedFile(path, "icon", "resource"))
-        add("warning", "needs_icon", "그림·소리·영상은 만들지 않는다. 파일을 고르거나 이 경로에 직접 넣어야 한다.", path)
+        add("warning", "needs_icon", say("codex.needs_files"), path)
     files += [PlannedFile(path, "attachment", "attached") for _, path in attachments]
     if any(d.type_id == "trinket" and full_id(k, d.text) != d.original_id for d, k in readable):
-        add("info", "obtain", "새 장신구는 등급과 origin_dungeon에 따라 얻는다. 특정 보상으로 주려면 전리품 표를 따로 고쳐야 한다.")
+        add("info", "obtain", say("codex.trinket_source"))
     if any(d.type_id == "video" for d, _ in readable):
-        add("info", "video_format", "게임 영상은 Theora 영상과 Vorbis 소리로 된 1920x1080 .ogv이다. 파일 안의 형식은 검사하지 않는다.")
-    add("info", "not_game_tested", "만든 파일은 형식 검사만 했다. 게임에서 확인해야 한다.")
+        add("info", "video_format", say("codex.video_format"))
+    add("info", "not_game_tested", say("codex.format_only"))
     return CodexPlan(mod_id, tuple(files), tuple(findings), tuple(changes), tuple(attachments))
 
 

@@ -375,7 +375,7 @@ class CodexSettingsPanel(QWidget):
         try:
             self.text = change(DRAFT_BY_ID[self.base.type_id], self.text, self.rows[row][0] if row >= 0 else ())
         except self.template.DraftError as error:
-            self.edit_status.setText(str(error))
+            self.edit_status.setText(self.shell.said(str(error)))
             return
         self.edit_status.clear()
         self._show_draft()
@@ -405,7 +405,7 @@ class CodexSettingsPanel(QWidget):
         try:
             self.template.rows(kind, text)
         except self.template.DraftError as error:
-            self.edit_status.setText(str(error))
+            self.edit_status.setText(self.shell.said(str(error)))
             return False
         self.text = text
         self.edit_status.clear()
@@ -561,7 +561,7 @@ class CodexSettingsPanel(QWidget):
         known = self.choices.known if self.choices is not None else ()
         self.plan = plan = self.template.plan(tuple(self.basket), mod_id=self.mod_id.text().strip(),
             title=self.mod_title.text(), known=known)
-        lines = [f"[{self.say('level.' + f.level)}] {f.message}" + (f" ({f.path})" if f.path else "")
+        lines = [f"[{self.say('level.' + f.level)}] {self.shell.said(f.message)}" + (f" ({f.path})" if f.path else "")
             for level in ("error", "warning", "info") for f in plan.findings if f.level == level]
         lines += [self.say("set.changed", where=w, old=a, new=b) for w, a, b in plan.changes]
         lines += [self.say("set.file" if f.content is not None else "set.attached" if f.origin == "attached" else "set.supply", path=f.path) for f in plan.files]

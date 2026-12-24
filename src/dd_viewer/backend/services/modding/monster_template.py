@@ -19,6 +19,7 @@ from xml.sax.saxutils import escape
 from dd_viewer.backend.parser.formats import parse_darkest
 from dd_viewer.backend.services.modding import hero_template as ht
 from dd_viewer.backend.services.modding.hero_template import Finding, PlannedFile
+from dd_viewer.backend.services.modding.say import say
 from dd_viewer.backend.settings.workspace_export import refuse_reason
 from dd_viewer.shared.models.monster import CORE_STATS, RESISTS, MashEntry, MonsterEdit as Edit, read_ranks
 
@@ -30,13 +31,13 @@ MAX_GROUP = 4
 _NUMBER = r"-?\d+(?:\.\d+)?"
 _PERCENT = re.compile(_NUMBER + "%?")
 _FORMATS = {
-    "hp": (re.compile(r"[1-9]\d*(?:\.\d+)?"), "0보다 큰 숫자"),
-    "spd": (re.compile(_NUMBER), "숫자"),
-    "dmg": (re.compile(r"\d+(?:\.\d+)? \d+(?:\.\d+)?|" + _NUMBER + "%"), "최소 최대(예: 3 6) 또는 퍼센트"),
-    "move": (re.compile(r"\d \d"), "뒤로 앞으로 칸 수(예: 0 1)"),
-    "number_of_turns_per_round": (re.compile(r"[0-9]"), "한 자리 숫자"),
+    "hp": (re.compile(r"[1-9]\d*(?:\.\d+)?"), say("monster.above_zero")),
+    "spd": (re.compile(_NUMBER), say("monster.number")),
+    "dmg": (re.compile(r"\d+(?:\.\d+)? \d+(?:\.\d+)?|" + _NUMBER + "%"), say("monster.min_max")),
+    "move": (re.compile(r"\d \d"), say("monster.move")),
+    "number_of_turns_per_round": (re.compile(r"[0-9]"), say("monster.one_digit")),
     "size": (re.compile(r"[1-4]"), "1~4"),
-    **{key: (_PERCENT, "숫자 또는 퍼센트") for key in ("def", "prot", "atk", "crit", *RESISTS)},
+    **{key: (_PERCENT, say("monster.number_percent")) for key in ("def", "prot", "atk", "crit", *RESISTS)},
 }
 EDITABLE = {
     "stats": (*CORE_STATS, *RESISTS),
@@ -97,14 +98,14 @@ def _check_value(edit):
     value = edit.value.strip()
     where = " ".join(x for x in (edit.line, edit.skill, edit.field) if x)
     if edit.field not in EDITABLE.get(edit.line, ()):
-        return _error("not_editable", f"{where}: 이 화면에서 바꾸는 값이 아니다.")
+        return _error("not_editable", say("monster.not_editable", where=where))
     if edit.field == "effect":
         bad = [n for n in value.splitlines() if '"' in n or not n.strip() or "//" in n]
-        return _error("bad_effect", f"{where}: 효과 이름에 쓸 수 없는 글자가 있다.") if bad else None
+        return _error("bad_effect", say("monster.bad_effect", where=where)) if bad else None
     if edit.field in ("launch", "target"):
-        return None if read_ranks(value).readable else _error("bad_value", f"{where}: 1~4 자리 번호와 앞의 ~, @ 표시만 쓴다.")
+        return None if read_ranks(value).readable else _error("bad_value", say("monster.bad_ranks", where=where))
     pattern, hint = _FORMATS[edit.field]
-    return None if pattern.fullmatch(value) else _error("bad_value", f"{where}: '{value}'는 쓸 수 없다. {hint}로 적는다.")
+    return None if pattern.fullmatch(value) else _error("bad_value", say("monster.bad_value", where=where, value=value, hint=hint))
 
 
 def apply_edits(info_text, edits):
@@ -122,7 +123,7 @@ def apply_edits(info_text, edits):
         holding = [(n, f) for n in targets for f in _values(n, edit.field)]
         if not targets or len(holding) > 1 or (not holding and len(targets) > 1):
             findings.append(_error("ambiguous_line" if targets else "missing_line",
-                f"{where}: 같은 줄이 여러 개라 어느 것을 바꿀지 정할 수 없다." if targets else f"{where}: 원본에 이 줄이 없다."))
+                say("monster.many_lines", where=where) if targets else say("monster.no_line", where=where)))
             continue
         value = edit.value.strip()
         words = [n.strip() for n in value.splitlines()] if edit.field == "effect" else value.split()
@@ -136,7 +137,7 @@ def apply_edits(info_text, edits):
             end = max((v.column - 1 + len(v.raw) for v in found.values), default=start)
             splices.append((node.line, start, end, " " + text if text else ""))
             if words and before and before[0].endswith("%") != words[0].endswith("%"):
-                findings.append(Finding("warning", "unit_changed", f"{where}: 원본은 '{' '.join(before)}'인데 % 표시가 달라졌다."))
+                findings.append(Finding("warning", "unit_changed", say("monster.unit_changed", where=where, before=' '.join(before))))
         else:
             if not text:
                 continue
@@ -144,7 +145,7 @@ def apply_edits(info_text, edits):
             last = max((v.column - 1 + len(v.raw) for f in node.fields for v in f.values), default=0)
             last = max(last, max((f.column + len(f.name) for f in node.fields), default=len(node.name) + 1))
             splices.append((node.line, last, last, f" .{edit.field} {text}"))
-        changes.append((where, " ".join(before) or "(없음)", " ".join(words) or "(없음)"))
+        changes.append((where, " ".join(before) or say("monster.none"), " ".join(words) or say("monster.none")))
     for line, start, end, text in sorted(splices, reverse=True):
         lines[line - 1] = lines[line - 1][:start] + text + lines[line - 1][end:]
     return "".join(lines), tuple(changes), tuple(findings)
@@ -182,32 +183,31 @@ def _names_xml(monster_id, name):
 
 def _check_syntax(before, after, path):
     old, new = parse_darkest(before)[1], parse_darkest(after)[1]
-    return (_error("syntax", "바꾼 뒤 문법 검사에 통과하지 못했다: " + new[0], path),) if len(new) > len(old) else ()
+    return (_error("syntax", say("monster.syntax", new=new[0]), path),) if len(new) > len(old) else ()
 
 
 def _mash_file(entry, new_id, variant_id, source):
     findings = []
     names = tuple(variant_id if not m else m for m in entry.monsters)
     if entry.dungeon not in source.dungeons:
-        findings.append(_error("unknown_dungeon", f"등장 던전 '{entry.dungeon}'를 등록된 자료에서 찾지 못했다."))
+        findings.append(_error("unknown_dungeon", say("monster.unknown_dungeon", dungeon=entry.dungeon)))
     if not re.fullmatch(r"\d{1,2}", entry.level):
-        findings.append(_error("bad_level", "등장 난이도는 원본 mash 파일 이름의 번호(예: 1, 3, 5)로 적는다."))
+        findings.append(_error("bad_level", say("monster.level")))
     if entry.slot not in MASH_SLOTS:
-        findings.append(_error("bad_slot", "등장 위치는 " + ", ".join(MASH_SLOTS) + " 중에서 고른다."))
+        findings.append(_error("bad_slot", say("monster.slot", mash_slots=MASH_SLOTS)))
     if not re.fullmatch(r"\d+(?:\.\d+)?", entry.chance):
-        findings.append(_error("bad_chance", "등장 비중은 0 이상의 숫자로 적는다."))
+        findings.append(_error("bad_chance", say("monster.chance")))
     if not 1 <= len(names) <= MAX_GROUP:
-        findings.append(_error("bad_group", "한 묶음에는 몬스터를 1~4마리 넣는다."))
+        findings.append(_error("bad_group", say("monster.group_size")))
     if variant_id not in names:
-        findings.append(_error("bad_group", "등장 묶음에 새 몬스터가 들어 있지 않다."))
+        findings.append(_error("bad_group", say("monster.group_without")))
     unknown = [n for n in names if n != variant_id and n not in source.known_ids]
     if unknown:
-        findings.append(_error("unknown_monster", "등록된 자료에 없는 몬스터: " + ", ".join(unknown)))
+        findings.append(_error("unknown_monster", say("monster.unknown_monster", unknown=unknown)))
     if findings:
         return None, findings
     path = f"dungeons/{entry.dungeon}/{new_id}.{entry.dungeon}.{entry.level}.mash.darkest"
-    findings.append(Finding("warning", "mash_unverified", "이름 앞에 새 id를 붙인 추가형 mash 파일이다. "
-        "공식 DLC 조건 파일에서 본 이름 형식을 따랐고, 게임에서 실제로 나오는지는 확인하지 않았다.", path))
+    findings.append(Finding("warning", "mash_unverified", say("monster.mash_file"), path))
     return PlannedFile(path, "mash", "new", f"{entry.slot}: .chance {entry.chance} .types {' '.join(names)}\n"), findings
 
 
@@ -218,26 +218,25 @@ def plan(source, *, kind, edits=(), new_id="", name="", mash=None, borrow=True):
     old_id = source.row.data_id
     if kind == "edit":
         if not changes and not findings:
-            findings.append(_error("no_change", "바뀐 값이 없다. 원본과 같은 사본은 만들지 않는다."))
+            findings.append(_error("no_change", say("monster.no_change")))
         findings += _check_syntax(source.info_text, text, source.info_path)
-        findings.append(Finding("info", "redefines", f"'{old_id}'를 같은 id로 다시 정의한다. 같은 몬스터를 고친 다른 모드와 "
-            "함께 켜면 게임의 모드 목록에서 위에 있는 모드의 값이 쓰인다.", source.info_path))
+        findings.append(Finding("info", "redefines", say("monster.redefines", old_id=old_id), source.info_path))
         files = (PlannedFile("project.xml", "project", "new", _project(f"Monster edit - {old_id}", f"Changes monster {old_id}")),
                  PlannedFile(source.info_path, "info", "source", text))
         return MonsterPlan(old_id, kind, files, tuple(findings), changes)
     if kind != "new":
         raise ValueError("kind is edit or new")
     if not NEW_ID.fullmatch(new_id):
-        findings.append(_error("invalid_id", "새 몬스터 id는 영문 소문자로 시작하고 소문자·숫자·밑줄만 2~32자로 쓴다."))
+        findings.append(_error("invalid_id", say("monster.new_id")))
         return MonsterPlan(new_id, kind, (), tuple(findings), changes)
     species = source.row.species or old_id
     suffix = old_id[len(species):] if old_id.startswith(species + "_") else "_A"
     variant = new_id + suffix
     known = {k.casefold() for k in source.known_ids}
     if new_id in known or variant.casefold() in known:
-        findings.append(_error("used_id", f"'{new_id}'는 등록된 자료에 이미 있는 몬스터 id다."))
+        findings.append(_error("used_id", say("monster.used_id", new_id=new_id)))
     if not name.strip().isprintable():        # would break the name files half way through writing
-        findings.append(_error("bad_name", "보이는 이름에 줄바꿈이나 보이지 않는 글자가 있다. 지우고 다시 적는다."))
+        findings.append(_error("bad_name", say("monster.bad_name")))
     mapping = {old_id: variant, species: new_id}
     text = _rename_ids(text, mapping)
     folder = f"monsters/{new_id}/{variant}"
@@ -251,16 +250,16 @@ def plan(source, *, kind, edits=(), new_id="", name="", mash=None, borrow=True):
         findings += _check_syntax(source.art_text, art, art_path)
         files.append(PlannedFile(art_path, "art", "source", art))
     else:
-        findings.append(Finding("warning", "no_art", "원본에서 art.darkest를 찾지 못했다. 직접 준비해야 한다."))
+        findings.append(Finding("warning", "no_art", say("monster.no_art")))
     files.append(PlannedFile(f"localization/{new_id}.string_table.xml", "loc", "new", _names_xml(variant, name.strip() or variant)))
-    findings.append(Finding("info", "loc_build", "이름은 string_table.xml과 게임이 읽는 .loc2 파일로 함께 만든다. 따로 빌드하지 않아도 된다."))
+    findings.append(Finding("info", "loc_build", say("monster.names_made")))
     if mash is not None:
         planned, more = _mash_file(mash, new_id, variant, source)
         findings += more
         if planned:
             files.append(planned)
     else:
-        findings.append(Finding("info", "no_mash", "등장 던전을 정하지 않아 던전에 나오지 않는다."))
+        findings.append(Finding("info", "no_mash", say("monster.no_dungeon")))
     borrowed = []
     base = source.info_path.rsplit("/", 2)[0] + "/"
     for resource in source.resources if borrow else ():
@@ -268,13 +267,13 @@ def plan(source, *, kind, edits=(), new_id="", name="", mash=None, borrow=True):
         renamed = ht._rename(inner, species, new_id)
         borrowed.append((resource.path, f"monsters/{new_id}/{renamed}", resource.path.casefold().endswith(".atlas")))
     if borrowed:
-        findings.append(Finding("warning", "borrowed_art", "원본 그림을 이름만 바꿔 복사한다. 내 컴퓨터에서 시험할 때만 쓰고 배포하지 않는다."))
+        findings.append(Finding("warning", "borrowed_art", say("monster.art_copied")))
     else:
         if borrow and source.resource_note:
-            findings.append(Finding("warning", "art_" + source.resource_note, "원본 그림이 너무 크거나 읽을 수 없어 복사하지 못한다."))
+            findings.append(Finding("warning", "art_" + source.resource_note, say("monster.art_unreadable")))
         files.append(PlannedFile(f"{folder}/", "resource", "resource"))
-        findings.append(Finding("warning", "needs_art", "그림(Spine skel·atlas·png)은 만들지 않는다. 직접 넣어야 게임에 보인다."))
-    findings.append(Finding("info", "not_game_tested", "만든 파일은 형식 검사만 했다. 게임에서 확인해야 한다."))
+        findings.append(Finding("warning", "needs_art", say("monster.art_needed")))
+    findings.append(Finding("info", "not_game_tested", say("monster.format_only")))
     return MonsterPlan(new_id, kind, tuple(files), tuple(findings), changes, tuple(borrowed))
 
 

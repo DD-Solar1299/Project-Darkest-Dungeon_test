@@ -211,7 +211,7 @@ class HeroTemplatePanel(QWidget):
             item = self.components.item(i)
             comp = COMPONENTS[item.data(Qt.ItemDataRole.UserRole)]
             mark = "★ " if comp.required else ""
-            item.setText(f"{mark}{comp.name} · {int(comp.coverage * 100)}%")
+            item.setText(f"{mark}{self.ui("alpha.messages.part."+comp.key+".name")} · {int(comp.coverage * 100)}%")
         self.preview_button.setText(u("alpha.herotpl.preview"))
         self.files.setHorizontalHeaderLabels([u("alpha.herotpl.col_file"), u("alpha.herotpl.col_origin"), u("alpha.herotpl.col_component")])
         self.step5.setText(u("alpha.herotpl.step5"))
@@ -273,7 +273,7 @@ class HeroTemplatePanel(QWidget):
     def id_changed(self, *_):
         hero = self.hero_id.text().strip()
         findings = self.service.check_id(hero) if hero else ()
-        self.id_status.setText(" · ".join(f["message"] for f in findings) if findings else
+        self.id_status.setText(" · ".join(self.shell.said(f["message"]) for f in findings) if findings else
                                (self.ui("alpha.herotpl.id_ok") if hero else self.ui("alpha.herotpl.id_rule")))
         self.invalidate()
 
@@ -295,7 +295,7 @@ class HeroTemplatePanel(QWidget):
                 "display_name": self.display_name.text().strip() or None}
 
     def show_findings(self, findings):
-        lines = [f"[{self.level_text(f['level'])}] {f['message']}" for f in findings]
+        lines = [f"[{self.level_text(f['level'])}] {self.shell.said(f['message'])}" for f in findings]
         self.findings.setPlainText("\n".join(lines) if lines else self.ui("alpha.herotpl.no_findings"))
 
     def level_text(self, level):

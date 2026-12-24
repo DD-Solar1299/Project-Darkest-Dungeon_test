@@ -7,6 +7,7 @@ from dd_viewer.frontend.components.primitives import IntentToolButton,SelectFiel
 from dd_viewer.frontend.components.state import count_text
 from dd_viewer.frontend.ui_language import from_text,ui_text,ALIASES
 from dd_viewer.frontend.components.qt_words import use_qt_words
+from dd_viewer.shared.models.messages import spoken
 from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
 from dd_viewer.frontend.app.navigation_state import NavigationState
 from dd_viewer.shared.models.navigation import RouteSupport,RouteResolution
@@ -501,6 +502,10 @@ class AppShell(QMainWindow):
 
     def ui(self,key):
         return ui_text(self.language,key)
+
+    def said(self,message):
+        """A message of a service in the program language."""
+        return spoken(message,self.ui)
 
     def tr_pair(self,ko,en):
         return ko if self.language in ("ko","koreana","ko-x-project") else from_text(self.language,en)

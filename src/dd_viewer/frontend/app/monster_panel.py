@@ -752,9 +752,9 @@ class MonsterPanel(QWidget):
         source = self.data
         self.plan = plan = self.template.plan(source, kind="new" if new else "edit", edits=self.edits(),
             new_id=form["id"].text().strip(), name=form["name"].text(), mash=mash, borrow=form["borrow"].isChecked())
-        lines = [f"[{self.say('alpha.monster.level.' + f.level)}] {f.message}"
+        lines = [f"[{self.say('alpha.monster.level.' + f.level)}] {self.shell.said(f.message)}"
                  for level in ("error", "warning", "info") for f in plan.findings if f.level == level]
-        lines += [self.say("alpha.monster.set.changed", where=w, old=a, new=b) for w, a, b in plan.changes]
+        lines += [self.say("alpha.monster.set.changed", where=w, old=self.shell.said(a), new=self.shell.said(b)) for w, a, b in plan.changes]
         lines += [self.say("alpha.monster.set.file" if f.content is not None else "alpha.monster.set.supply", path=f.path) for f in plan.files]
         lines += [self.say("alpha.monster.set.file", path=b[1]) for b in plan.borrowed]
         form["report"].setPlainText("\n".join(lines))
