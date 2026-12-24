@@ -191,6 +191,7 @@ class AppShell(QMainWindow):
         self.hero_template_panel=None
         self.catalog_panel=None
         self.translation_panel=None
+        self.br_compat=None     # "should also work in Black Reliquary" on the screens that make mods
         self.module_panels={}   # module_id -> panel (dd_viewer.modules)
         self.export_panel=None
         self.quick_window=None
@@ -375,6 +376,11 @@ class AppShell(QMainWindow):
                 self.export_panel=ExportPanel(self,bridge)
                 self.page_layout.addWidget(self.export_panel)
             self._build_module_panels(bridge,navigation)
+            if "brconvert" in self.module_panels:
+                # One notice for every screen that makes a mod, above its content.
+                from dd_viewer.frontend.app.br_compat_bar import BrCompatBar
+                self.br_compat=BrCompatBar(self,self.module_panels["brconvert"])
+                self.page_layout.insertWidget(self.page_layout.indexOf(self.notice)+1,self.br_compat)
         if navigation.resolve_menu('resume').supported:
             from dd_viewer.frontend.app.resume_panel import ResumePanel
             self.resume_panel=ResumePanel(self,self.resume_service)
@@ -577,6 +583,8 @@ class AppShell(QMainWindow):
         """A screen switched its own page: the star and the pinned shortcuts follow."""
         self.update_favorites()
         self.pinned_bar.render()
+        if self.br_compat is not None:
+            self.br_compat.show_page()
 
     def page_target(self):
         key=self.page_route()
@@ -690,6 +698,9 @@ class AppShell(QMainWindow):
         if self.export_panel is not None:
             self.export_panel.translate()
             self.export_panel.show_route(self.state.active_route)
+        if self.br_compat is not None:
+            self.br_compat.translate()
+            self.br_compat.show_page()
         if self.resume_panel is not None:
             self.resume_panel.translate()
             self.resume_panel.show_route(self.state.active_route)

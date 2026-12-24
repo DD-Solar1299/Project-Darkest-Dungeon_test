@@ -110,7 +110,7 @@ def test_route_and_the_mod_manager_button():
     from dd_viewer.frontend.app import mod_manager_panel as manager
     assert "tools.br_convert" in module_routes() and manager.CONVERT_ROUTE == "tools.br_convert"
     [module] = [m for m in modules() if m.module_id == "brconvert"]
-    assert module.address_params == {"mod"}
+    assert module.address_params == {"mod", "view"}
     panel = load(module.panel)(ConvertShell(), None)
     panel.show_route("tools.br_convert")
     assert not panel.isHidden()
@@ -152,9 +152,11 @@ def test_the_l09_problem_opens_the_conversion(tmp_path, monkeypatch):
         assert not button.isHidden() and "변환" in button.text()
         button.click()
         settle()
-        panel = shell.module_panels["brconvert"]
+        screen = shell.module_panels["brconvert"]
+        panel = screen.convert
+        assert screen.tabs.currentIndex() == 1
         wait(panel)
-        assert not panel.isHidden() and panel.source.currentData() == str(tmp_path / "mods" / "123")
+        assert not screen.isHidden() and panel.source.currentData() == str(tmp_path / "mods" / "123")
         assert panel.plan["ok"] and "necromancer_A" in cells(panel, 1)
     finally:
         shell.close()

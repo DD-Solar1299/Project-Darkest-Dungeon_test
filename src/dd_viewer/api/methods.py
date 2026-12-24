@@ -240,6 +240,11 @@ def _br_convert():
     return create_service()
 
 
+def _br_compat():
+    from dd_viewer.modules._br_convert_setup import create_compat_service
+    return create_compat_service()
+
+
 def _dll_edit():
     from dd_viewer.modules._dll_edit_setup import create_service
     return create_service()
@@ -418,6 +423,9 @@ METHODS: dict[str, Method] = {m.name: m for m in (
         ("mod.overwrite.plan", "modding.overwrite_package", _overwrite, ("source", "game", "kind", "title", "mods")),
         ("mod.overwrite.status", "modding.overwrite_package", _overwrite, ("folder", "game")),
         ("mod.br.plan", "modding.br_convert", _br_convert, ("source", "br", "dd1", "title", "choices", "borrow_art")),
+        ("mod.br.check", "modding.br_compat", _br_compat, ("content", "br", "dd1")),
+        ("mod.br.missing", "modding.br_compat", _br_compat, ("br", "dd1")),
+        ("mod.br.supplement_plan", "modding.br_compat", _br_compat, ("picks", "br", "dd1", "test")),
         *((f"mod.dll.{command}", "modding.dll_edit", _dll_edit, allowed) for command, allowed in (
             ("find_dlls", ("folders", "game")), ("inspect", ("source", "game")), ("texts", ("source", "text", "sentences")),
             ("find_value", ("source", "kind", "value")), ("edit", ("source", "change")), ("compare", ("source", "changed")),

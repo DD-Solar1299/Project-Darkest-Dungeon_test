@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from dd_viewer.frontend.app.br_compat_bar import report_content
 from dd_viewer.frontend.components.primitives import (
     ActionButton,
     ChoiceField,
@@ -301,7 +302,7 @@ class HeroTemplatePanel(QWidget):
         return self.ui("alpha.herotpl.level_" + level) if level in ("error", "warning", "info") else level
 
     def preview(self):
-        plan = self.service.plan(**self.params())
+        plan = self.service.plan(**self.params(), with_content=True)
         self.last_plan = plan
         self.show_findings(plan["findings"])
         self.files.setRowCount(len(plan["files"]))
@@ -311,6 +312,7 @@ class HeroTemplatePanel(QWidget):
             for col, value in enumerate((f["path"], origin, f["component"])):
                 self.files.setItem(row, col, QTableWidgetItem(value))
         self.update_buttons()
+        report_content(self.shell, plan["files"])
         return plan
 
     def make(self):

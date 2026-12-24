@@ -98,10 +98,11 @@ class HeroTemplateService:
     def check_id(self, hero_id):
         return [f.as_dict() for f in ht.check_hero_id(hero_id)]
 
-    def plan(self, hero_id, game=None, base=None, components=None, mod_title=None, display_name=None):
+    def plan(self, hero_id, game=None, base=None, components=None, mod_title=None, display_name=None,
+             with_content=False):
         texts = read_base_texts(game, base) if game and base else None
         return ht.plan(hero_id, mod_title=mod_title, display_name=display_name, components=components,
-                       base_id=base, base_texts=texts).as_dict()
+                       base_id=base, base_texts=texts).as_dict(with_content)
 
     def check(self, hero_id, folder, game=None):
         files, hashes = read_mod_folder(folder, game)

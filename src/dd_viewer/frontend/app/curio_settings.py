@@ -7,6 +7,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QAbstractItemView, QCompleter, QFileDialog, QGridLayout, QHBoxLayout, QHeaderView, QLineEdit,
     QStyledItemDelegate, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
 
+from dd_viewer.frontend.app.br_compat_bar import report_content
 from dd_viewer.frontend.components.primitives import ActionButton, ReadOnlyText, SegmentChoice, SelectField, TextField, label as plain_label
 from dd_viewer.modules import app_context, load
 from dd_viewer.shared.models import curio as m
@@ -282,6 +283,7 @@ class CurioSettings(QWidget):
             return None
         plan = self.service.plan(self.source, self.edit())
         self.show_plan(plan)
+        report_content(self.panel.shell, plan.files)
         self.status.setText(self.ui("alpha.curio.set.ok" if plan.ok else "alpha.curio.set.has_errors"))
         return plan
 

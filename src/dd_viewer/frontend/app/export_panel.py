@@ -9,6 +9,7 @@ from pathlib import Path
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QPlainTextEdit,QFileDialog
+from dd_viewer.frontend.app.br_compat_bar import report_content
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton,SelectField,label as plain_label
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
@@ -68,6 +69,7 @@ class ExportPanel(QWidget):
         self.pick_button.clicked.connect(self.pick_folder)
         self.default_button.clicked.connect(self.default_folder)
         self.saved.currentIndexChanged.connect(self.update_buttons)
+        self.saved.currentIndexChanged.connect(self.report)
         if bridge is not None:
             bridge.completed.connect(self.completed)
             bridge.event.connect(self.update_buttons)
@@ -93,6 +95,11 @@ class ExportPanel(QWidget):
         if visible and self.view is None and self.task_id is None:
             self.refresh()
         self.update_buttons()
+
+    def report(self,*_):
+        """The chosen copy is what the Black Reliquary notice above this screen talks about."""
+        chosen=self.saved.currentData()
+        report_content(self.shell,saved=str(chosen) if chosen is not None else None,page=ROUTE)
 
     def submit(self,intent):
         if self.bridge is None or not self.bridge.accepting or self.task_id is not None:
@@ -140,6 +147,7 @@ class ExportPanel(QWidget):
             self.saved.addItem(self.ui("alpha.workspace.no_saved"),None)
         self.saved.setCurrentIndex(max(0,self.saved.findData(current)))
         self.saved.blockSignals(False)
+        self.report()
         self.destination_label.setText(self.ui("alpha.export.destination").format(
             folder=self.destination or self.ui("alpha.export.app_data_folder")))
         receipt=self.view.export if self.view else None

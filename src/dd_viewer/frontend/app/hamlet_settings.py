@@ -8,6 +8,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QAbstractItemView, QFileDialog, QGridLayout, QGroupBox, QHBoxLayout, QHeaderView,
     QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
 
+from dd_viewer.frontend.app.br_compat_bar import report_content
 from dd_viewer.frontend.components.primitives import ActionButton, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
 
@@ -315,6 +316,7 @@ class HamletSettingsEditor(QWidget):
             lines += ["", self.say("changes")] + self.made["changes"]
         self.findings.setPlainText("\n".join(lines))
         self.status.setText(self.say("ready" if self.made["ok"] else "blocked"))
+        report_content(self.shell, self.made["files"])
         self.update_buttons()
         return self.made
 
