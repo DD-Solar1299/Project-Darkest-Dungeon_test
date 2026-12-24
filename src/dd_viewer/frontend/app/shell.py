@@ -795,11 +795,15 @@ class AppShell(QMainWindow):
         return "op."+ACTIVITY.get(activity[0],"read")
 
     def fit_location(self):
-        """Show "group : page" when it fits in the top bar, only the page name when it does not."""
+        """Show "group : page" when it fits in the top bar, only the page name when it does not.
+
+        A page name that is still too long ends with an ellipsis; the tooltip has it all."""
         full,label=getattr(self,"_location",("",""))
-        room=max(190,min(340,self.width()//4))
+        room=max(190,min(340,190+(self.width()-800)//3))     # 190 in the narrowest window
         need=lambda text:self.current.fontMetrics().horizontalAdvance(text)+LOCATION_ROOM
         text=full if need(full)<=room else label
+        if need(text)>room:
+            text=self.current.fontMetrics().elidedText(label,Qt.TextElideMode.ElideRight,room-LOCATION_ROOM)
         self.current.setText(text)
         self.current.setAccessibleName(full)
         self.current.setFixedWidth(min(room,max(190,need(text))))

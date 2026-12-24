@@ -106,6 +106,13 @@ def test_location_button_shows_whole_words(language):
         shell.open_route(route)
         app.processEvents()
         text=shell.current.text()
-        assert shell.current.toolTip().endswith(text)
+        full,label=shell._location
+        assert shell.current.toolTip()==full and shell.current.accessibleName()==full
+        # Fonts differ between systems: whole words where they fit, otherwise cut only at the end.
+        assert text in (full,label) or (text.endswith("…") and label.startswith(text[:-1].rstrip()) and len(text)>4)
         assert shell.current.fontMetrics().horizontalAdvance(text)<shell.current.width()
+    shell._location=("Group : "+"Very long page name "*9,"Very long page name "*9)
+    shell.fit_location()
+    assert shell.current.text().startswith("Very long") and shell.current.text().endswith("…")
+    assert shell.current.fontMetrics().horizontalAdvance(shell.current.text())<shell.current.width()
     shell.close()
