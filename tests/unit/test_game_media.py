@@ -62,6 +62,8 @@ def test_saved_media(tmp_path):
     change = service.check_bank(view.copy_id, view.token, "My_Bank", "town", new, (("event:/vo/x", GUID_A[1:-1]),), version=66)
     assert change.paths == ("audio/secondary_banks/my_bank.bank", "audio/my_bank.town.load_order.json", "audio/my_bank.town.guid_overrides.json")
     assert ("BANK_VERSION", "66 → 70") in change.warnings
+    usual = pick("usual.bank", bank(("a", 10, False, None), version=64))       # what mods use, next to the game's 103
+    assert not any(k.startswith("BANK_") for v in (103, None) for k, _ in service.check_bank(view.copy_id, view.token, "usual", "town", usual, version=v).warnings)
     view = service.apply(change)
     assert service.events(view.copy_id) == {"event:/vo/x": (GUID_A, "audio/my_bank.town.guid_overrides.json")}
     assert service.bank(view.copy_id, "audio/secondary_banks/my_bank.bank").total == 1

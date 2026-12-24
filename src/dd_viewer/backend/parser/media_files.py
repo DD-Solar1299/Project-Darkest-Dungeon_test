@@ -8,7 +8,7 @@ import struct
 from dd_viewer.shared.models.game_media import GUID, MAX_SOUNDS, BankContents, BankSound
 
 _RATES = {1: 8000, 2: 11000, 3: 11025, 4: 16000, 5: 22050, 6: 24000, 7: 32000, 8: 44100, 9: 48000}
-_CODECS = {1: "PCM8", 2: "PCM16", 3: "PCM24", 4: "PCM32", 5: "PCM float", 7: "IMA ADPCM", 11: "MPEG", 12: "CELT", 15: "Vorbis"}
+_CODECS = {1: "PCM8", 2: "PCM16", 3: "PCM24", 4: "PCM32", 5: "PCM float", 7: "IMA ADPCM", 11: "MPEG", 12: "CELT", 15: "Vorbis", 16: "FADPCM"}
 
 
 def is_bank(raw):

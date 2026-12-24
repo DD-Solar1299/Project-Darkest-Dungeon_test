@@ -58,12 +58,12 @@ def in_area(path, group, area):
 CATEGORIES = ("hero", "monster", "curio", "dungeon", "hamlet", "codex")
 _CATEGORY_FOLDERS = {
     "heroes": "hero", "raid/camping": "hero", "shared/party_name": "hero", "campaign/roster": "hero",
-    "monsters": "monster", "curios": "curio",
-    "dungeons": "dungeon", "maps": "dungeon", "props": "dungeon", "campaign/quest": "dungeon",
+    "monsters": "monster", "raid/ai": "monster", "curios": "curio", "panels/icons_curio_tracker": "curio",
+    "dungeons": "dungeon", "maps": "dungeon", "props": "dungeon", "campaign/quest": "dungeon", "panels/icons_map": "dungeon",
     "campaign/town": "hamlet", "campaign/town_events": "hamlet", "campaign/estate": "hamlet", "campaign/heirloom_exchange": "hamlet",
     "upgrades/building": "hamlet",
     "trinkets": "codex", "shared/trinket": "codex", "shared/quirk": "codex", "shared/trait": "codex", "shared/buffs": "codex",
-    "effects": "codex", "inventory": "codex", "panels/icons_equip": "codex", "audio": "codex", "video": "codex",
+    "effects": "codex", "inventory": "codex", "campaign/provision": "codex", "panels/icons_equip": "codex", "audio": "codex", "video": "codex",
 }
 
 
@@ -73,6 +73,8 @@ def category_of(path):
         found = _CATEGORY_FOLDERS.get("/".join(folders[i:i + 2])) or _CATEGORY_FOLDERS.get(name)
         if found:
             return found
+        if name == "fx" and folders[i + 1:] and folders[i + 1].startswith(("town_", "estate_")):
+            return "hamlet"
     return ""
 
 

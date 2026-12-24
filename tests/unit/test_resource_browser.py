@@ -157,10 +157,11 @@ def test_detail_records_duplicates_and_missing(tmp_path):
 def test_categories():
     from dd_viewer.shared.models.resource_browser import category_of
     for path, menu in (("heroes/a/a.info.darkest", "hero"), ("dlc/5_x/heroes/a/a.png", "hero"), ("upgrades/heroes/a.upgrades.json", "hero"),
-            ("raid/camping/a.json", "hero"), ("raid/ai/a.json", ""), ("monsters/m/m_A/fx/a.skel", "monster"), ("curios/a.csv", "curio"),
+            ("raid/camping/a.json", "hero"), ("raid/ai/a.json", "monster"), ("raid/skill_attributes/a.png", ""), ("monsters/m/m_A/fx/a.skel", "monster"), ("curios/a.csv", "curio"),
             ("modes/x/dungeons/c/c.dungeon.json", "dungeon"), ("campaign/quest/a.json", "dungeon"), ("campaign/town/buildings/a/a.png", "hamlet"),
             ("campaign/town_events/a.json", "hamlet"), ("upgrades/building/a.json", "hamlet"), ("shared/buffs/a.json", "codex"),
-            ("panels/icons_equip/trinket/a.png", "codex"), ("panels/a.png", ""), ("heroes.png", ""), ("fonts/a.fnt", "")):
+            ("panels/icons_equip/trinket/a.png", "codex"), ("panels/icons_curio_tracker/a.png", "curio"), ("panels/icons_map/a.png", "dungeon"), ("campaign/provision/a.json", "codex"),
+            ("fx/town_abbey_level01/a.png", "hamlet"), ("dlc/x/fx/estate_districts/a.skel", "hamlet"), ("fx/torch/a.png", ""), ("panels/a.png", ""), ("heroes.png", ""), ("fonts/a.fnt", "")):
         assert category_of(path) == menu, path
 
 
