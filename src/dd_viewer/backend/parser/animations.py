@@ -8,10 +8,11 @@ _TOKEN = re.compile(r'//[^\r\n]*|"[^"\r\n]*"|(?:(?!//)[^\s"])+')
 _FIELD = re.compile(r"\.[A-Za-z_]\w*")
 _EQUIPMENT = re.compile(r'^[ \t]*(weapon|armour):[ \t]*\.name[ \t]+"?\w+?_(\d{1,3})"?[ \t]+\.icon[ \t]+"?([\w.-]+)"?', re.M)
 _HEAD = re.compile(r"[A-Za-z_]\w*:")
+_SKILL = ("combat_skill:", "riposte_skill:", "skill:")       # heroes, heroes that strike back, monsters
 
 
 def _skills(raw):
-    """[{field: (start of the field, start of its values, end, text)}] of every combat_skill, in bytes."""
+    """[{field: (start of the field, start of its values, end, text)}] of every skill line, in bytes."""
     if len(raw) > MAX_ART or b"\0" in raw:
         raise ValueError("not an art file")
     text, out, current, name = raw.decode("latin-1"), [], None, None
@@ -20,7 +21,7 @@ def _skills(raw):
         if token.startswith("//"):
             continue
         if _HEAD.fullmatch(token):
-            current, name = ({} if token == "combat_skill:" else None), None
+            current, name = ({} if token in _SKILL else None), None
             if current is not None:
                 out.append(current)
         elif current is None:

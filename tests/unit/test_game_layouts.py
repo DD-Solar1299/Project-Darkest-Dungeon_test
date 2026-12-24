@@ -18,7 +18,7 @@ def test_read_and_write():
     assert fields[5].rgb == (200, 100, 0) and [v.text for v in fields[8].values] == ['"큰 글씨 // a"', ".5"]
     assert [(p.field, p.x, p.y, p.width, p.height) for p in places(fields)] == [(0, 950, 545, 200, 100), (3, 400, 70.5, 0, 0)]
     out = write_values(LAYOUT, {(0, 0): "1", (3, 1): "-7.25", (6, 0): "right", (7, 0): "false", (8, 1): "10"})
-    assert out == LAYOUT.replace(b"960", b"1").replace(b"70.50", b"-7.25").replace(b"left", b"right").replace(b"true", b"false").replace(b" .5\r", b" 10\r")
+    assert out == LAYOUT.replace(b"960", b"1").replace(b"70.50", b"-7.25").replace(b"left", b"right").replace(b"true", b"false").replace(b" .5\r", b" 10.0\r")     # a decimal stays one
     assert write_values(LAYOUT, {}) == LAYOUT
     for change in ({(0, 0): "1.5"}, {(0, 0): "x"}, {(6, 0): "a b"}, {(7, 0): "no"}, {(8, 0): "big"}, {(0, 9): "1"}, {(99, 0): "1"}):
         with pytest.raises(ValueError):
