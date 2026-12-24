@@ -227,6 +227,8 @@ class ModManagerPanel(QWidget):
         self.table.setHorizontalHeaderLabels([ui("alpha.mods.col."+c) for c in MOD_COLUMNS])
         self.findings.setHorizontalHeaderLabels([ui("alpha.mods.col."+c) for c in FINDING_COLUMNS])
         self.log_table.setHorizontalHeaderLabels([ui("alpha.mods.col."+c) for c in LOG_COLUMNS])
+        for table in (self.table,self.findings,self.log_table):
+            self.fit_headers(table)
         self.log_hint.setText(ui("alpha.mods.log_hint"))
         current=self.filter.currentData()
         with QSignalBlocker(self.filter):
@@ -237,6 +239,15 @@ class ModManagerPanel(QWidget):
         self.filter.setAccessibleName(ui("alpha.mods.filter.label"))
         self.say(self.message[0],**self.message[1])
         self.render()
+
+    def fit_headers(self,table):
+        """A heading can be longer in the new language: widen its column, never narrow one the user set."""
+        header=table.horizontalHeader()
+        for column in range(table.columnCount()):
+            if header.sectionResizeMode(column) is QHeaderView.ResizeMode.Interactive:
+                needed=header.sectionSizeHint(column)
+                if table.columnWidth(column)<needed:
+                    table.setColumnWidth(column,needed)
 
     def severity(self,value):
         return self.ui(f"alpha.mods.severity.{value}")
@@ -653,6 +664,7 @@ class ModManagerPanel(QWidget):
                 if self.findings.property("sized") is None:
                     self.findings.setColumnWidth(column,width)
             self.findings.setProperty("sized",True)
+            self.fit_headers(self.findings)
             again=next((i for i,f in enumerate(self.found) if (f.rule_id,f.mod_id,f.others)==key),0 if self.found else -1)
             if again>=0:
                 self.findings.selectRow(again)
@@ -715,3 +727,4 @@ class ModManagerPanel(QWidget):
             for column,width in ((0,230),(1,60),(2,170)):
                 self.log_table.setColumnWidth(column,width)
             self.log_table.setProperty("sized",True)
+            self.fit_headers(self.log_table)

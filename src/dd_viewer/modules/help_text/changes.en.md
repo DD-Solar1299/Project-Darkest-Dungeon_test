@@ -13,7 +13,7 @@ The first public test version. Features not yet checked in the game are listed i
 - **Document export**: PowerPoint, Excel, Word, text
 - **Connections**: local API and MCP
 - **Convenience**: search by name, drag and drop to add mods, (+) shortcuts, quick lookup, links and add-ons, help
-- **Language and look**: 13 program languages (partly English outside Korean and English), language files, look add-ons
+- **Language and look**: 13 program languages (not checked by native speakers outside Korean and English), language files, look add-ons
 
 ## How it was made
 

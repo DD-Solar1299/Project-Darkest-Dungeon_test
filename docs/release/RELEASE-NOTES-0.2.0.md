@@ -12,6 +12,9 @@ DD Viewer의 첫 공개 베타입니다. 다키스트 던전 1의 게임과 모�
 - 모드의 순서, 충돌, 빠진 파일을 게임을 켜기 전에 확인하기
 - 번역, 그림, 소리, 수치를 사본에서 고쳐 모드로 내보내고 여러 모드를 하나로 합치기
 - 다키스트 던전 1용 모드를 검은 성물용으로 고친 사본 만들기
+- 영웅과 도감 자료를 PowerPoint, Excel, Word 문서로 만들기
+
+화면은 13개 언어로 볼 수 있습니다. 한국어와 영어가 아닌 언어는 원어민이 확인하지 않았습니다.
 
 **받는 파일**
 
@@ -35,7 +38,7 @@ Windows에서는 압축을 풀고 `DD Viewer.exe`를 실행하세요. 코드 서
 
 **English**
 
-First public beta of DD Viewer, a free desktop tool for Darkest Dungeon 1. Browse game and mod data in one place, check mod order and conflicts before starting the game, edit text, images, sounds and values in copies, export the result as a mod, and merge several mods into one. Original game, mod and save files are only read.
+First public beta of DD Viewer, a free desktop tool for Darkest Dungeon 1. Browse game and mod data in one place, check mod order and conflicts before starting the game, edit text, images, sounds and values in copies, export the result as a mod, and merge several mods into one. Original game, mod and save files are only read. The screens are available in 13 languages; those other than Korean and English have not been checked by native speakers.
 
 On Windows, extract the ZIP and run `DD Viewer.exe`. The program is not signed yet, so Windows may show a warning (More info > Run anyway). The Linux build is experimental and the macOS builds are unverified; neither has been tried with the real game.
 
