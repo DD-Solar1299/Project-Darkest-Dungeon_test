@@ -386,13 +386,17 @@ def trial_picks(br_index, dd1_index):
 
 def _closure(br_index, dd1_index, picks):
     """(entries to add in order, references that neither game defines)."""
-    queue, done, broken = list(picks), {}, set()
+    queue, done, broken, theirs = list(picks), {}, set(), set()
     while queue:
         kind, name = queue.pop(0)
         if kind == "folder":                       # a link to a family; without any of it the game has nothing to link to
             queue.extend(("monster", m) for m in name[1] if not br_index.folder(name[0]))
             continue
         if br_index.get(kind, name) is not None:
+            if kind == "effect" and name.casefold() not in theirs:
+                # Black Reliquary kept some effects whose disease it removed ("Rabies"); its own data never uses them.
+                theirs.add(name.casefold())
+                queue.extend((k, n) for k, n in br_index.references(kind, name) if br_index.get(k, n) or dd1_index.get(k, n))
             continue
         found = dd1_index.get(kind, name)
         if found is None:
@@ -403,6 +407,10 @@ def _closure(br_index, dd1_index, picks):
             done[kind, found[0]] = None
             queue.extend(dd1_index.references(kind, found[0]))
     return list(done), sorted(broken)
+
+
+def _family(index, monster):
+    return _DLC.sub("", index.get("monster", monster)[1]).split("/")[1]
 
 
 def _xml(tables):
@@ -511,7 +519,7 @@ def supplement(br, original, br_index, dd1_index, picks, *, test=False):
         art = bc.BrPlan("", "", copy)
         bc._monster_art(art, br, original, True)
         for found in art.findings:                 # corpses have no pictures of their own in the original either
-            lost = [v for v in found["paths"] if any(low.endswith(f"/{v}/{v}.art.darkest") for low in dd1.files)]
+            lost = [v for v in found["paths"] if any(low.endswith(".skel") and f"monsters/{_family(dd1_index, v)}/" in low for low in dd1.files)]
             if found["code"] == "art_missing" and lost:
                 plan.add("warning", "art_missing", lost)
     tables = _texts(dd1, made)

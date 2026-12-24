@@ -220,3 +220,15 @@ def test_monsters_linked_by_folder_come_along(world):
 def test_the_games_built_in_curio_types_are_not_missing(world):
     rows = "Curio Prop Name,Sprite Reference,Curio Type\ncrates,crates,quest_gather\nward,ward,quest_activate_with\n"
     assert look(world, {"curios/x_curio_props.csv": rows})["fits"]
+
+
+def test_what_a_kept_effect_needs_comes_along_and_corpses_need_no_pictures(world):
+    """Black Reliquary still has the effect "Rabies" without its disease; the original's corpses have no .skel (seen in the real files)."""
+    br = put(world.tmp / "other" / "Black Reliquary", {**BR, "effects/kept.effects.darkest": 'effect: .name "Bite" .disease tetanus .riposte_effect "Bite"\n'})
+    dd1 = put(world.tmp / "installed" / "DarkestDungeon", {
+        **ORIGINAL, "monsters/dog/dog_A/dog_A.info.darkest": 'skill: .effect "Bite"\ndeath_class: .monster_class_id body_A\n',
+        "monsters/dog/dog_A/dog_A.art.darkest": "art", "monsters/dog/dog.skel": b"s",
+        "monsters/body/body_A/body_A.info.darkest": "display: .size 1\n", "monsters/body/body_A/body_A.art.darkest": "art"})
+    plan = world.service.supplement_plan(["monster dog_A"], br=str(br), dd1=str(dd1))["plan"]
+    assert {r["id"] for r in plan["made"]} == {"dog_A", "body_A", "tetanus"}
+    assert {f["code"] for f in plan["findings"]} == {"not_random"}
