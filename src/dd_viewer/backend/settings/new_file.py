@@ -8,8 +8,9 @@ from dd_viewer.backend.settings.workspace_export import refuse_reason
 
 
 def refused_folder(folder, *, guard=(), sources=()):
-    """Reason text or None. A folder beside or above a registered ``sources`` folder is allowed."""
-    reason = refuse_reason(Path(folder).absolute(), guard)
+    """Reason text or None. One new file changes nothing in the folders below, so a folder above a source, game, Save or
+    program folder is allowed (Downloads often holds them); a folder inside one is not."""
+    reason = refuse_reason(Path(folder).absolute(), guard, below=False)
     real = Path(folder).resolve()
     if any(real.is_relative_to(Path(root).resolve()) for root in sources):
         return "source_or_program_folder"

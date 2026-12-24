@@ -37,6 +37,8 @@ class DocSection:
     columns: tuple = ()
     note: str = ""
     page: int = 0                   # template page this belongs to; 0 = no page template
+    grid: tuple = ()                # (columns, rows): the same rows as a real table, where the format can draw one
+    icons: tuple = field(default=(), repr=False)    # PNG or None beside each row
 
 
 @dataclass(frozen=True, slots=True)
@@ -82,6 +84,7 @@ class BuiltEntry:
     files: tuple = ()
     image: bytes | None = field(default=None, repr=False)
     image_status: str = ""          # "" = this category has no picture path
+    source_id: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -89,7 +92,7 @@ class DocumentData:
     category_id: str
     document_type: DocumentType
     entries: tuple
-    sources: tuple
+    sources: tuple                  # (label, source id) of every source read
     index_revision: int
     skipped: int = 0                # chosen records with nothing to show in this document type
     images_left_out: int = 0        # pictures over MAX_IMAGE_TOTAL

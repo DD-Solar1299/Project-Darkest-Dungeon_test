@@ -58,8 +58,18 @@ class CommittedSearchInput(TextField):
     def __init__(self,parent=None):
         super().__init__(parent)
         self.composing=False
+        self.preedit=""
+
+    def typed_text(self):
+        """What is on the screen, for suggestions only: a syllable still being written counts, a lone letter (ㅅ) does not."""
+        text=self.text()
+        if not self.preedit or all("\u3131"<=c<="\u318e" for c in self.preedit):
+            return text
+        at=self.cursorPosition()
+        return text[:at]+self.preedit+text[at:]
 
     def inputMethodEvent(self,event):
+        self.preedit=event.preeditString()
         self.composing=bool(event.preeditString()) or bool(event.commitString())
         self.compositionChanged.emit(self.composing)
         super().inputMethodEvent(event)

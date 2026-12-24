@@ -43,6 +43,11 @@ def skill_effects(raw):
         for s in _skills(raw) if "id" in s and s["id"][3])
 
 
+def skill_icons(raw):
+    """{skill id: icon name}; the picture is ``<hero>.ability.<icon name>.png``."""
+    return {s["id"][3]: s["icon"][3] for s in reversed(_skills(raw)) if "id" in s and "icon" in s and s["id"][3] and s["icon"][3]}
+
+
 def write_effect(raw, skill, field, name):
     """The skill shows effect ``name`` in this field; an empty name takes the field out. Every line of the skill changes."""
     if field not in FX_FIELDS or (name and not FX_NAME.fullmatch(name)):
