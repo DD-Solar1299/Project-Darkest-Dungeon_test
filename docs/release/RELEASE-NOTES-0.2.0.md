@@ -1,6 +1,6 @@
 # Release 글 초안: DD Viewer 0.2.0 베타
 
-DD-Viewer의 Release에 올릴 글입니다. 태그는 `v0.2.0`, 제목은 `DD Viewer 0.2.0 베타 (Beta)`. 올리기 전에 SHA-256을 채웁니다.
+DD-Viewer의 Release에 올릴 글입니다. 태그는 `v0.2.0`, 제목은 `DD Viewer 0.2.0 베타 (Beta)`. DD-Viewer의 GitHub Actions "DD Viewer release draft"를 실행하면 실행 파일 4개와 SHA-256을 채운 초안 Release가 만들어집니다. 공개는 사람이 초안을 읽고 "Publish release"를 누를 때 됩니다.
 
 ---
 

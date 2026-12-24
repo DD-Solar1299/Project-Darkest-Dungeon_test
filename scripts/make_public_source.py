@@ -17,9 +17,10 @@ KEEP_FILES = {
     ".gitignore", ".python-version", "LICENSE", "THIRD_PARTY_NOTICES.md", "pyproject.toml", "requirements.txt",
     "requirements-windows.lock", "packaging-windows.lock", "packaging-posix.lock",
     ".github/workflows/ci.yml", ".github/workflows/windows-package.yml", ".github/workflows/posix-package.yml",
+    ".github/workflows/release.yml", "docs/release/RELEASE-NOTES-0.2.0.md",
     *(f"scripts/{name}" for name in (
         "build_posix_gui.py", "build_theme_images.py", "build_windows_gui.py", "check_mcp_program.py",
-        "check_test_parts.py", "dd_viewer_posix.spec", "verify_installed_wheel.py", "windows_gui_entry.py",
+        "check_test_parts.py", "dd_viewer_posix.spec", "make_release_files.py", "verify_installed_wheel.py", "windows_gui_entry.py",
         "windows_mcp_entry.py")),
 }
 # These test the old backend/ folder and this script, which stay here.

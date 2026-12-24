@@ -1,0 +1,41 @@
+name: DD Viewer release draft
+# Builds all packages from this commit and puts them, with their SHA-256, on a DRAFT release.
+# A draft is seen only by people who can edit this repository. A person reads it and presses "Publish release".
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dd-viewer-release
+jobs:
+  windows:
+    if: github.repository == 'DD-Solar1299/DD-Viewer'
+    uses: ./.github/workflows/windows-package.yml
+  posix:
+    if: github.repository == 'DD-Solar1299/DD-Viewer'
+    uses: ./.github/workflows/posix-package.yml
+  draft:
+    needs: [windows, posix]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: DD-Viewer-*
+          path: ${{ runner.temp }}/packages
+      - name: Release files, checksums and text
+        id: files
+        run: python3 scripts/make_release_files.py "$RUNNER_TEMP/packages" "$RUNNER_TEMP/release" >> "$GITHUB_OUTPUT"
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.files.outputs.version }}
+          TITLE: DD Viewer ${{ steps.files.outputs.version }} 베타 (Beta)
+        run: |
+          cd "$RUNNER_TEMP/release"
+          gh release create "$TAG" files/* --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" --title "$TITLE" --notes-file notes.md

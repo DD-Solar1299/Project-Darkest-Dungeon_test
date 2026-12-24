@@ -35,7 +35,7 @@ Claude가 할 일
 
 - [x] 다국어(PR 95~103), 리눅스·macOS(PR 94, 99), PPT 새 배치(PR 97)에 설명서와 버전 기록 맞추기
 - [ ] 최종 실행 파일 만들기(Windows, 리눅스, macOS)
-- [ ] `scripts/make_public_source.py`로 정리한 소스를 DD-Viewer에 올리기. 첫 버전의 실행 파일은 test가 공개인 동안 같은 소스로 test에서 만듦(비공개 저장소의 Actions 한도를 쓰지 않으려고)
+- [ ] `scripts/make_public_source.py`로 정리한 소스를 DD-Viewer에 올리기. 확인용 실행 파일은 test에서 만들고, 공개할 파일은 DD-Viewer에서 "DD Viewer release draft"를 한 번 실행해 만듦(비공개일 때 무료 시간 약 120분 예상)
 - [ ] 아래 "버전마다" 확인. Release 글 초안은 [RELEASE-NOTES-0.2.0](RELEASE-NOTES-0.2.0.md)
 
 ### 공개 전에 하면 좋은 것
