@@ -8,6 +8,7 @@ from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QFileDialog,QHBoxLayout,QLabel,QTableWidgetItem,QVBoxLayout,QWidget
 from dd_viewer.frontend.app.text_colours_view import TextColoursView
 from dd_viewer.frontend.app.translation_panel import LANGUAGES
+from dd_viewer.shared.models.languages import translation_target
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton,SelectField,TextField,label as plain_label
 from dd_viewer.shared.models.game_fonts import FONTS_SCOPE,MAX_SAMPLE,SAMPLE_SCOPE
@@ -32,7 +33,7 @@ class TextFontsView(QWidget):
         self.language=SelectField();self.language.setObjectName("fontLanguage")
         for language in LANGUAGES:
             self.language.addItem(language,language)
-        self.language.setCurrentIndex(LANGUAGES.index("koreana"))
+        self.language.setCurrentIndex(LANGUAGES.index(translation_target(shell.language)))
         self.sample_text=TextField();self.sample_text.setObjectName("fontSampleText");self.sample_text.setMaxLength(MAX_SAMPLE)
         self.sample_text.returnPressed.connect(self.show_sample)
         top.addWidget(self.language_label);top.addWidget(self.language);top.addWidget(self.sample_text,1)

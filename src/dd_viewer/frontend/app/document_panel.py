@@ -20,6 +20,7 @@ from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import SOURCE_TYPES, ReadCommand, ReadOperation, SourceUpdate
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.catalog import CATEGORIES, MAX_TEXT
+from dd_viewer.shared.models.languages import GAME_LANGUAGES, GAME_TO_UI
 from dd_viewer.shared.models.monster import read_ranks
 from dd_viewer.shared.models.document_export import (CHOICES, HERO, MAX_ENTRIES, ROUTE, SCOPE_BUILD, SCOPE_LIST, DocEntry, DocSection, Document,
     DocumentData, DocumentFormat, DocumentList, DocumentType)
@@ -88,7 +89,7 @@ class DocumentPanel(QWidget):
         grid = QGridLayout()
         self.kind = self._select("type", tuple(t.value for t in DocumentType), self.type_picked)
         self.format = self._select("format", tuple(f.value for f in DocumentFormat), self.update_buttons)
-        self.language = self._select("language", ("koreana", "english"), self.language_picked)
+        self.language = self._select("language", tuple(GAME_TO_UI), self.language_picked)
         for i, (name, widget) in enumerate((("type", self.kind), ("format", self.format), ("language", self.language))):
             grid.addWidget(self._label(name, False), 0, i)
             grid.addWidget(widget, 1, i)
@@ -186,7 +187,7 @@ class DocumentPanel(QWidget):
             self.category.setItemText(i, self.category_name(self.category.itemData(i), self.shell.language))
         for box, name in ((self.kind, "type"), (self.format, "format"), (self.language, "language")):
             for i in range(box.count()):
-                box.setItemText(i, self.text(f"{name}.{box.itemData(i)}"))
+                box.setItemText(i, dict(GAME_LANGUAGES)[box.itemData(i)] if box is self.language else self.text(f"{name}.{box.itemData(i)}"))
             box.setAccessibleName(self.text(name))
         self.category.setAccessibleName(self.text("step1"))
         self.list.setAccessibleName(self.text("step1"))
@@ -204,7 +205,7 @@ class DocumentPanel(QWidget):
         category = next((c for c in CATEGORIES if c.category_id == category_id), None)
         if category is None:
             return ui_text(language, PREFIX + category_id)
-        return category.ko if language in ("koreana", "ko", "ko-x-project") else category.en
+        return ui_text(language, "category." + category_id)
 
     def suggest_title(self):
         if not self.title_edited:

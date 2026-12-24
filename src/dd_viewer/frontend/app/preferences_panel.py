@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QComboBox,
 from dd_viewer.frontend.components.primitives import ActionButton,TextField,SelectField,ChoiceField,SegmentBar,label as plain_label
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.dialogs import confirm as confirm_dialog,question
+from dd_viewer.shared.models.languages import GAME_LANGUAGES
 from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
 from dd_viewer.shared.models.preferences import FavoriteKind,SettingsPatch,SETTINGS_SECTIONS,SETTINGS_FIELDS
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -83,7 +84,7 @@ class PreferencesPanel(QWidget):
                     options={
                         "theme":(("dark","어두움","Dark"),("light","밝음","Light"),("system","시스템","System")),
                         "ui_language":tuple((value,name,name) for value,name in UI_LANGUAGE_OPTIONS),
-                        "game_language":(("koreana","한국어","Korean"),("english","English","English")),
+                        "game_language":tuple((value,name,name) for value,name in GAME_LANGUAGES),
                         "search_mode":(("auto","자동 검색","Automatic"),("enter","Enter 검색","Enter only")),
                     }[field]
                     self.field_options[field]=options
@@ -193,11 +194,10 @@ class PreferencesPanel(QWidget):
             for button,key,_ in self.api_buttons:
                 button.setText(ui(key));button.setAccessibleName(ui(key))
         option_keys={"theme":{"dark":"label.dark","light":"label.light","system":"label.system"},
-            "game_language":{"koreana":"label.korean","english":"label.english"},
             "search_mode":{"auto":"label.automatic","enter":"label.enter_only"}}
         for field,options in self.field_options.items():
             for i,(value,name,_) in enumerate(options):
-                self.controls[field].setItemText(i,name if field=="ui_language" else ui(option_keys[field][value]))
+                self.controls[field].setItemText(i,name if field in ("ui_language","game_language") else ui(option_keys[field][value]))
         for w,key in ((self.open_button,"common.open"),(self.remove_button,"action.remove_registration"),
             (self.apply_button,"common.apply"),(self.cancel_button,"common.cancel"),
             (self.reset_button,"label.reset_section"),(self.reset_all_button,"label.reset_supported_settings"),

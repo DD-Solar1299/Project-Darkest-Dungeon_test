@@ -2,8 +2,10 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFileDialog,QHBoxLayout,QInputDialog,QListWidget,QListWidgetItem,QPlainTextEdit,QVBoxLayout,QWidget
 from dd_viewer.frontend.app.translation_panel import LANGUAGES
+from dd_viewer.shared.models.languages import translation_target
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton,SelectField,label as plain_label
+from dd_viewer.frontend.ui_language import UiWords
 
 BUTTONS=("save","speaker","read","reset")
 
@@ -25,7 +27,7 @@ class TextGuideView(QWidget):
         self.target=SelectField();self.target.setObjectName("guideTarget")
         for language in LANGUAGES:
             self.target.addItem(language,language)
-        self.target.setCurrentIndex(LANGUAGES.index("koreana"))
+        self.target.setCurrentIndex(LANGUAGES.index(translation_target(shell.language)))
         top.addWidget(self.target_label);top.addWidget(self.target)
         self.buttons={}
         for key,slot in zip(BUTTONS,(self.save,self.add_speaker,self.read_file,self.reset)):
@@ -86,7 +88,7 @@ class TextGuideView(QWidget):
         self.filling=True
         self.list.clear()
         for part,name in self.rows():
-            title=self.say("common") if part=="common" else self.say("part."+part,name=self.desk.rule_name(part,name,self.shell.language))
+            title=self.say("common") if part=="common" else self.say("part."+part,name=self.desk.rule_name(part,name,UiWords(self.shell.language)))
             item=QListWidgetItem(("● " if self.rule(part,name).strip() else "○ ")+title)
             item.setData(Qt.ItemDataRole.UserRole,(part,name))
             self.list.addItem(item)

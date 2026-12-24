@@ -9,6 +9,7 @@ from pathlib import Path
 from PySide6.QtWidgets import QCheckBox,QFileDialog,QHBoxLayout,QTableWidgetItem,QVBoxLayout,QWidget
 from dd_viewer.frontend.app.text_colours_view import TextColoursView
 from dd_viewer.frontend.app.translation_panel import LANGUAGES
+from dd_viewer.shared.models.languages import translation_target
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton,SelectField,TextField,label as plain_label
 from dd_viewer.shared.models.glossary import CHECK_SCOPE,MAX_NOTE,MAX_WORD,NAMES_SCOPE,Term,TermFinder
@@ -35,7 +36,7 @@ class TextGlossaryView(QWidget):
         self.reference_label,self.language_label=plain_label(),plain_label()
         self.reference=SelectField();self.reference.setObjectName("glossaryReference")
         self.language=SelectField();self.language.setObjectName("glossaryLanguage")
-        for box,start in ((self.reference,"english"),(self.language,"koreana")):
+        for box,start in ((self.reference,"english"),(self.language,translation_target(shell.language))):
             for language in LANGUAGES:
                 box.addItem(language,language)
             box.setCurrentIndex(LANGUAGES.index(start))

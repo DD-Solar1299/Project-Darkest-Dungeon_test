@@ -241,7 +241,7 @@ class ModManagerPanel(QWidget):
         return self.ui(f"alpha.mods.severity.{value}")
 
     def rule_text(self,rule_id):
-        return RULE_BY_ID[rule_id].text(self.shell.language)
+        return tuple(self.ui(f"rule.{rule_id}.{part}") for part in ("name","meaning","fix"))
 
     # -- requests --------------------------------------------------------
     def show_route(self,route):

@@ -20,6 +20,7 @@ from xml.sax.saxutils import escape
 from dd_viewer.backend.localization.loc2 import compile_string_table
 from dd_viewer.backend.parser.formats import parse_darkest, parse_json
 from dd_viewer.backend.services.modding.hero_template import Finding, PlannedFile, WriteRefused, write as write_files
+from dd_viewer.backend.services.modding.say import in_english, say
 from dd_viewer.backend.settings.workspace_export import refuse_reason
 from dd_viewer.shared.models.dungeon import ENCOUNTER_KINDS, PROP_POOLS, MAX_SLOTS
 from dd_viewer.shared.models.parsed import JsonObject
@@ -157,7 +158,7 @@ class _Builder:
         if path not in self.texts:
             document = self.originals.get(path)
             if document is None:
-                self.add("error", "unknown_file", f"원본 파일을 찾을 수 없습니다: {path}", path)
+                self.add("error", "unknown_file", say("dungeon.no_file", path=path), path)
                 return None
             self.texts[path] = document.raw.decode("utf-8")      # keeps a byte order mark
         return self.texts[path]
@@ -165,24 +166,24 @@ class _Builder:
     # -- checks shared by several edits
     def check_types(self, kind, types, path):
         if not types or any(not TOKEN.fullmatch(t) for t in types):
-            self.add("error", "bad_types", "ID는 영문, 숫자, _, +, -만 쓸 수 있고 하나 이상 있어야 합니다.", path)
+            self.add("error", "bad_types", say("dungeon.bad_ids"), path)
             return False
         if kind in ENCOUNTER_KINDS:
             if len(types) > MAX_SLOTS:
-                self.add("error", "too_many", f"한 조합에는 몬스터를 {MAX_SLOTS}마리까지 넣을 수 있습니다.", path)
-            known, what = self.monsters, "몬스터"
+                self.add("error", "too_many", say("dungeon.too_many", max_slots=MAX_SLOTS), path)
+            known, what = self.monsters, say("dungeon.monster")
         elif kind in PROP_POOLS:
-            known, what = self.props, "소품·골동품"
+            known, what = self.props, say("dungeon.prop")
         else:
             return True
         for t in dict.fromkeys(types):
             if t not in known:
-                self.add("error", "missing_reference", f"{what} '{t}'을(를) 등록된 자료에서 찾을 수 없습니다.", path)
+                self.add("error", "missing_reference", say("dungeon.unknown", what=what, t=t), path)
         return True
 
     def check_weight(self, weight, path):
         if weight and not NUMBER.fullmatch(weight):
-            self.add("error", "bad_weight", f"가중치는 0 이상의 숫자여야 합니다: {weight}", path)
+            self.add("error", "bad_weight", say("dungeon.bad_weight", weight=weight), path)
             return False
         return True
 
@@ -192,11 +193,11 @@ class _Builder:
         types = list(e.get("types") or ())
         path = f"dungeons/{self.dungeon_id}/{self.mod_id}.{self.dungeon_id}.{difficulty}.mash.darkest"
         if kind not in ENCOUNTER_KINDS or kind == "named":
-            return self.add("error", "bad_kind", "복도, 방, 보스, 지체 가운데 하나를 고르세요.", path)
+            return self.add("error", "bad_kind", say("dungeon.pick_place"), path)
         if not difficulty.isdigit():
-            return self.add("error", "bad_difficulty", "난이도(숫자)를 고르세요.", path)
+            return self.add("error", "bad_difficulty", say("dungeon.pick_level"), path)
         if not weight:
-            return self.add("error", "bad_weight", "가중치를 적으세요.", path)
+            return self.add("error", "bad_weight", say("dungeon.no_weight"), path)
         if self.check_weight(weight, path) and self.check_types(kind, types, path):
             self.new.setdefault(path, []).append(encounter_line(kind, weight, types))
 
@@ -205,9 +206,9 @@ class _Builder:
         pool, weight, types = e.get("kind", ""), str(e.get("weight", "")), list(e.get("types") or ())
         path = next((p for p, d in self.originals.items() if p.endswith(".props.darkest") and not d.shared), None)
         if path is None:
-            return self.add("error", "no_props_file", "이 출처에는 이 던전의 소품 파일이 없습니다. 원본 게임의 던전을 고르세요.")
+            return self.add("error", "no_props_file", say("dungeon.no_props"))
         if pool not in PROP_POOLS or not weight or not self.check_weight(weight, path):
-            return self.add("error", "bad_prop", "소품 자리와 가중치를 적으세요.", path)
+            return self.add("error", "bad_prop", say("dungeon.no_prop_weight"), path)
         if self.check_types(pool, types, path):
             self.appended.setdefault(path, []).append(f"{pool}: .chance {weight} .types " + " ".join(types))
 
@@ -218,7 +219,7 @@ class _Builder:
             return None
         lines = text.splitlines(keepends=True)
         if type(number) is not int or not 1 <= number <= len(lines) or not lines[number - 1].strip():
-            self.add("error", "unknown_row", f"{path}의 {number}번째 줄을 찾을 수 없습니다.", path)
+            self.add("error", "unknown_row", say("dungeon.no_line", path=path, number=number), path)
             return None
         return path, number, lines
 
@@ -250,35 +251,35 @@ class _Builder:
         body = text.lstrip("\ufeff")
         old = dict(json_values(parse_json(body)))
         if pointer not in old:
-            return self.add("error", "unknown_value", f"{path}에서 값 {pointer}을(를) 찾을 수 없습니다.", path)
+            return self.add("error", "unknown_value", say("dungeon.no_value", path=path, pointer=pointer), path)
         try:
             literal = _json_literal(old[pointer], str(value))
         except ValueError:
-            return self.add("error", "bad_value", f"{pointer}: 원래 값({old[pointer]})과 같은 종류의 값만 넣을 수 있습니다.", path)
+            return self.add("error", "bad_value", say("dungeon.other_type", pointer=pointer, old=str(old[pointer])), path)
         start, end = json_spans(body)[pointer]
         self.texts[path] = text[:len(text) - len(body)] + body[:start] + literal + body[end:]
         if pointer.startswith("/plot_quests/") and pointer.endswith("/dungeon"):
-            self.add("warning", "quest_moved", "퀘스트의 던전을 바꾸면 지도(map_name)와 목표도 맞는지 확인해야 합니다.", path)
+            self.add("warning", "quest_moved", say("dungeon.quest_dungeon"), path)
 
     def image(self, e):
         path, raw, size = e.get("path", ""), e.get("png"), tuple(e.get("size") or ())
         if not re.fullmatch(r"(?:[^\\:*?\"<>|/]+/)*dungeons/(?:[^\\:*?\"<>|/]+/)+[^\\:*?\"<>|/]+\.png", path) or ".." in path.split("/"):
-            return self.add("error", "unsafe_path", f"그림 경로가 올바르지 않습니다: {path}", path)
+            return self.add("error", "unsafe_path", say("dungeon.bad_image_path", path=path), path)
         if not isinstance(raw, bytes) or not raw.startswith(PNG) or len(raw) < 24:
-            return self.add("error", "not_png", "PNG 그림이 아닙니다.", path)
+            return self.add("error", "not_png", say("dungeon.not_png"), path)
         new = (int.from_bytes(raw[16:20], "big"), int.from_bytes(raw[20:24], "big"))
         if size and new != size:
-            return self.add("error", "image_size", f"원본과 크기가 다릅니다. 원본 {size[0]}×{size[1]}, 새 그림 {new[0]}×{new[1]}", path)
+            return self.add("error", "image_size", say("dungeon.image_size", size=size[0], size2=size[1], new=new[0], new2=new[1]), path)
         self.images[path] = raw
 
     def new_dungeon(self, e):
         new, index = e.get("id", ""), str(e.get("id_index", ""))
         if not ID.fullmatch(new) or new in set(e.get("existing") or ()) or new == self.dungeon_id:
-            return self.add("error", "bad_dungeon_id", "새 던전 ID는 소문자로 시작하는 영문·숫자·_ 32자 이내이고, 이미 있는 던전과 달라야 합니다.")
+            return self.add("error", "bad_dungeon_id", say("dungeon.bad_dungeon_id"))
         if not index.isdigit():
-            return self.add("error", "bad_index", "던전 번호(id_index)는 0 이상의 숫자여야 합니다.")
+            return self.add("error", "bad_index", say("dungeon.bad_index"))
         if index in {str(x) for x in e.get("used_indexes") or ()}:
-            return self.add("error", "used_index", f"던전 번호 {index}은(는) 이미 쓰고 있습니다.")
+            return self.add("error", "used_index", say("dungeon.used_index", index=index))
         old = self.dungeon_id
         copied = 0
         for path, document in self.originals.items():
@@ -291,19 +292,18 @@ class _Builder:
                 body = text.lstrip("\ufeff")
                 spans = json_spans(body)
                 if "/id_index" not in spans:
-                    return self.add("error", "no_index", "바탕 던전 파일에 id_index가 없습니다.", path)
+                    return self.add("error", "no_index", say("dungeon.no_index"), path)
                 a, b = spans["/id_index"]
                 text = body[:a] + index + body[b:]
             self.new[f"dungeons/{new}/{name}"] = text
             copied += 1
         if not copied:
-            return self.add("error", "nothing_to_copy", "바탕 던전에 복사할 파일이 없습니다. 원본 게임의 던전을 고르세요.")
+            return self.add("error", "nothing_to_copy", say("dungeon.no_base_files"))
         names = {"english": e.get("name_en") or new, "koreana": e.get("name_ko") or e.get("name_en") or new}
         self.new[f"localization/{new}_dungeon.string_table.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<root>\n' + "".join(
             f'  <language id="{lang}">\n    <entry id="dungeon_name_{new}"><![CDATA[{text.replace("]]>", "")}]]></entry>\n  </language>\n'
             for lang, text in names.items()) + "</root>\n"
-        self.add("warning", "new_dungeon_incomplete", "새 던전은 시작 파일만 만듭니다. 배경 그림, 퀘스트, 지역 지도 표시는 "
-            f"{CHECKLIST}을(를) 보고 채워야 합니다. 게임에서 새 던전이 열리는지는 아직 확인하지 않았습니다.")
+        self.add("warning", "new_dungeon_incomplete", say("dungeon.new_incomplete", checklist=CHECKLIST))
 
     # -- result
     def finish(self, title):
@@ -322,18 +322,18 @@ class _Builder:
             files.append(PlannedFile(path, "changed", "overwrite", text))
             shared = self.originals[path].shared
             self.add("warning" if shared else "info", "shared_file" if shared else "overwrites", (
-                f"{path}은(는) 여러 던전이 같이 쓰는 파일입니다. 이 모드가 파일 전체를 바꾸므로 같은 파일을 바꾸는 다른 모드와 겹칩니다." if shared else
-                f"{path} 전체가 원본을 바꿉니다. 같은 파일을 바꾸는 다른 모드와 겹칩니다."), path)
+                say("dungeon.shared_file", path=path) if shared else
+                say("dungeon.whole_file", path=path)), path)
         for path, content in self.new.items():
             text = content if isinstance(content, str) else "\n".join(content) + "\n"
             if path in self.originals:
-                self.add("error", "file_exists", f"같은 이름의 파일이 이미 있습니다. 모드 ID를 바꾸세요: {path}", path)
+                self.add("error", "file_exists", say("dungeon.same_name", path=path), path)
             self.check_text(path, text)
             files.append(PlannedFile(path, "added", "new", text))
             if path.endswith(".string_table.xml"):
                 files += self.compiled(path, text)
         if not files and not self.images and not any(f.level == "error" for f in self.findings):
-            self.add("error", "no_changes", "바뀐 내용이 없습니다.")
+            self.add("error", "no_changes", say("dungeon.no_changes"))
         if files or self.images:
             files.append(PlannedFile("project.xml", "metadata", "skeleton", _project_xml(title)))
         plan = DungeonModPlan(self.mod_id, self.dungeon_id, tuple(files), tuple(self.images.items()), tuple(self.findings))
@@ -348,7 +348,7 @@ class _Builder:
         try:
             made = compile_string_table(path, text.encode("utf-8"))
         except ValueError as error:
-            self.add("error", "loc2_failed", f"이름을 게임 번역 파일(.loc2)로 만들 수 없습니다. 이름을 바꿔 보세요. ({error})", path)
+            self.add("error", "loc2_failed", say("dungeon.bad_name", error=error), path)
             return []
         return [PlannedFile(p, "added", "compiled", None) for p, _ in made]
 
@@ -379,18 +379,19 @@ def _project_xml(title):
 
 
 def _checklist(plan, title):
-    out = [f"# 던전 모드 확인 목록: {title}", "", "이 파일은 게임이 읽지 않는 안내문입니다. 배포 전에 지워도 됩니다.", "", "## 만든 파일", ""]
-    out += [f"- {'원본을 바꾸는 파일' if f.origin == 'overwrite' else '새 파일'}: {f.path}" for f in plan.files]
-    out += [f"- 바꾼 그림: {p}" for p, _ in plan.images]
-    if plan.findings:
-        out += ["", "## 알림", ""] + [f"- {f.message}" for f in plan.findings]
-    out += ["", "## 게임에 넣기", "", "1. 이 폴더를 게임의 mods 폴더 바로 아래에 직접 복사합니다. 프로그램은 게임 폴더에 쓰지 않습니다.",
-        "2. 이름은 localization 폴더의 .loc2 파일로 들어 있어 따로 변환하지 않아도 됩니다. string_table.xml을 고치면 .loc2도 다시 만들어야 합니다.",
-        "3. 새 저장으로 시험합니다."]
-    if any(f.code == "new_dungeon_incomplete" for f in plan.findings):
-        out += ["", "## 새 던전에 더 필요한 것", "", "- 던전 배경 그림(dungeons/<새 ID>/ 아래, 바탕 던전과 같은 이름 규칙)",
-            "- 이 던전을 쓰는 퀘스트(campaign/quest)와 퀘스트 생성 표의 항목", "- 마을 지역 지도에 보일 그림과 위치", "- 배경 소리"]
-    return "\n".join(out) + "\n"
+    """In Korean, then the same in English."""
+    def written(tell):
+        line = lambda key, **fields: tell(say("dungeon.guide_" + key, **fields))
+        out = ["# " + line("title", title=title), "", line("not_read"), "", "## " + line("files"), ""]
+        out += [f"- {line('replaces' if f.origin == 'overwrite' else 'new_file')}: {f.path}" for f in plan.files]
+        out += [f"- {line('image')}: {p}" for p, _ in plan.images]
+        if plan.findings:
+            out += ["", "## " + line("notes"), ""] + [f"- {tell(f.message)}" for f in plan.findings]
+        out += ["", "## " + line("install"), ""] + [f"{n}. {line(f'install_{n}')}" for n in (1, 2, 3)]
+        if any(f.code == "new_dungeon_incomplete" for f in plan.findings):
+            out += ["", "## " + line("missing"), ""] + [f"- {line(f'missing_{n}')}" for n in (1, 2, 3, 4)]
+        return "\n".join(out) + "\n"
+    return written(str) + "\n---\n\n" + written(in_english)
 
 
 # ---------------------------------------------------------------- service
@@ -404,14 +405,14 @@ class DungeonModService:
     def plan(self, *, mod_id, dungeon_id, documents, edits, title="", known_monsters=(), known_props=()):
         builder = _Builder(mod_id, dungeon_id, documents, known_monsters, known_props)
         if not ID.fullmatch(mod_id or ""):
-            builder.add("error", "bad_mod_id", "모드 ID는 소문자로 시작하는 영문·숫자·_ 32자 이내여야 합니다.")
+            builder.add("error", "bad_mod_id", say("dungeon.mod_id"))
             return DungeonModPlan(mod_id or "", dungeon_id, (), (), tuple(builder.findings))
         if len(edits) > MAX_EDITS:
-            builder.add("error", "too_many_edits", f"한 번에 {MAX_EDITS}개까지 바꿀 수 있습니다.")
+            builder.add("error", "too_many_edits", say("dungeon.max_edits", max_edits=MAX_EDITS))
             return DungeonModPlan(mod_id, dungeon_id, (), (), tuple(builder.findings))
         for edit in edits:
             if edit.get("op") not in OPS:
-                builder.add("error", "unknown_edit", f"알 수 없는 작업: {edit.get('op')}")
+                builder.add("error", "unknown_edit", say("dungeon.unknown_edit", get=edit.get('op')))
                 continue
             getattr(builder, edit["op"])(edit)
         return builder.finish(title.strip() or mod_id)

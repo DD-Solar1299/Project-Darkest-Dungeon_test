@@ -7,12 +7,14 @@ from PySide6.QtCore import QTimer,Qt
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QAbstractItemView,QHBoxLayout,QHeaderView,QSplitter,QTableWidget,QTableWidgetItem,QVBoxLayout,QWidget
 from dd_viewer.frontend.app.translation_panel import LANGUAGES
+from dd_viewer.shared.models.languages import translation_target
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton,ReadOnlyText,SelectField,label as plain_label
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.text_tools import MAKE_SCOPE,SCAN_SCOPE,MadeTexts,TextScan
+from dd_viewer.frontend.ui_language import UiWords
 
 COLUMNS=("problem","source","file","count")
 MAX_FIXES=30
@@ -34,7 +36,7 @@ class TextProblemsView(QWidget):
         self.reference=SelectField();self.reference.setObjectName("problemReference")
         self.target=SelectField();self.target.setObjectName("problemTarget")
         self.reference_label,self.target_label=plain_label(wrap=False),plain_label(wrap=False)
-        for label,box,start in ((self.reference_label,self.reference,"english"),(self.target_label,self.target,"koreana")):
+        for label,box,start in ((self.reference_label,self.reference,"english"),(self.target_label,self.target,translation_target(shell.language))):
             for language in LANGUAGES:
                 box.addItem(language,language)
             box.setCurrentIndex(LANGUAGES.index(start))
@@ -197,7 +199,7 @@ class TextProblemsView(QWidget):
         problem=self.problem()
         lines=[]
         if problem is not None:
-            lines.append(self.say("problem."+problem.kind.lower()+".help",language=self.desk.language(self.scan.target,self.shell.language)))
+            lines.append(self.say("problem."+problem.kind.lower()+".help",language=self.desk.language(self.scan.target,UiWords(self.shell.language))))
         if self.made is not None:
             notes=dict(self.made.notes)
             lines+=[self.say("note."+code.lower(),count=f"{count:,}") for code,count in self.made.notes]

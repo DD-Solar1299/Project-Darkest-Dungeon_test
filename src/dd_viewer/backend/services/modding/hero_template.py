@@ -26,6 +26,7 @@ from xml.sax.saxutils import escape
 
 from dd_viewer.backend.localization.loc2 import compile_string_table
 from dd_viewer.backend.parser.formats import parse_darkest, parse_json, parse_xml
+from dd_viewer.backend.services.modding.say import in_english, say
 from dd_viewer.shared.models.hero_template import (
     ANIMS, BASE_HERO_IDS, CATALOG, COMPONENTS, DEATHS_DOOR, DEFAULT_KEYS, GAME_MODES, HERO_ID,
     KNOWN_MOD_HERO_IDS, REQUIRED_KEYS, SHARED_OVERWRITE_PATHS, SKILL_LEVELS,
@@ -33,6 +34,7 @@ from dd_viewer.shared.models.hero_template import (
 )
 
 CHECKLIST_NAME = "HERO_TEMPLATE_CHECKLIST.md"
+RULE_KEYS = {"새 ID 폴더": "own_folder", "접미사 추가형": "suffix", "접미사 추가형(새 이름)": "suffix_name", "접미사 추가형(모드별 경로)": "suffix_mode"}
 CHECK_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,63}")
 
 
@@ -86,13 +88,13 @@ class HeroPlan:
 def check_hero_id(hero_id, *, extra_known=()):
     if not isinstance(hero_id, str) or not HERO_ID.fullmatch(hero_id):
         return (Finding("error", "invalid_id",
-                        "영웅 id는 영문 소문자로 시작하고 소문자·숫자·밑줄만 2~32자로 쓴다."),)
+                        say("hero.bad_id")),)
     if hero_id in BASE_HERO_IDS:
         return (Finding("error", "base_id",
-                        f"'{hero_id}'는 원본 게임·공식 DLC 영웅 id다. 새 영웅은 다른 id를 써야 한다."),)
+                        say("hero.base_id_used", hero_id=hero_id)),)
     if hero_id in KNOWN_MOD_HERO_IDS or hero_id in set(extra_known):
         return (Finding("warning", "known_mod_id",
-                        f"'{hero_id}'는 이미 다른 영웅 모드가 쓰는 id다. 함께 켜면 나중에 읽힌 쪽이 이긴다."),)
+                        say("hero.mod_id_used", hero_id=hero_id)),)
     return ()
 
 
@@ -389,12 +391,12 @@ def plan(hero_id, *, mod_title=None, display_name=None, components=None, base_id
     keys = tuple(DEFAULT_KEYS if components is None else components)
     unknown = [k for k in keys if k not in COMPONENTS]
     if unknown:
-        findings.append(Finding("error", "unknown_component", "알 수 없는 구성 요소: " + ", ".join(unknown)))
+        findings.append(Finding("error", "unknown_component", say("hero.unknown_part", unknown=unknown)))
     keys = tuple(c.key for c in CATALOG if c.key in keys)  # catalog order
     for k in REQUIRED_KEYS:
         if k not in keys:
             findings.append(Finding("warning", "required_skipped",
-                                    f"필수 후보 '{COMPONENTS[k].name}'을 뺐다. 영웅 모드 {int(COMPONENTS[k].coverage * 100)}%가 넣는 항목이다."))
+                                    say("hero.part_removed", name=say(f"part.{k}.name"), coverage=int(COMPONENTS[k].coverage * 100))))
     if any(f.level == "error" for f in findings):
         return HeroPlan(hero_id if isinstance(hero_id, str) else "", mod_title or "", keys, (), tuple(findings))
     h = hero_id
@@ -403,12 +405,12 @@ def plan(hero_id, *, mod_title=None, display_name=None, components=None, base_id
     base_texts = dict(base_texts or {})
     if base_id is not None:
         if base_id not in BASE_HERO_IDS:
-            findings.append(Finding("error", "unknown_base", f"기준 영웅 '{base_id}'는 원본·DLC 영웅 id가 아니다."))
+            findings.append(Finding("error", "unknown_base", say("hero.not_base", base_id=base_id)))
             return HeroPlan(h, title, keys, (), tuple(findings))
         missing = [p for p in base_hero_paths(base_id)[:3] if p not in base_texts]
         if missing:
             findings.append(Finding("warning", "base_incomplete",
-                                    "기준 영웅 파일을 못 받아 기본 틀로 대신 만든다: " + ", ".join(missing)))
+                                    say("hero.base_missing", missing=missing)))
     files = [PlannedFile("project.xml", "project", "skeleton", _project_xml(title, h))]
 
     def from_base(key, path_tpl):
@@ -485,42 +487,43 @@ def plan(hero_id, *, mod_title=None, display_name=None, components=None, base_id
             files[i:i + 1] = [PlannedFile(CAMP_ICON.format(x), f.component, "resource") for x in ids]
     if any(f.origin == "skeleton" and f.component in ("info", "art", "upgrades", "mode_upgrades") for f in files):
         findings.append(Finding("info", "skeleton_unverified",
-                                "기본 틀(info·art·업그레이드)은 실제 영웅 모드 구조를 따라 만든 형식 후보이며 게임 실행으로 확인하지 않았다. id_index는 4000 이상 임시 번호다. "
-                                "기준 영웅을 고르면 원본 구조를 복사해 id만 바꾼다."))
+                                say("hero.basic")))
     draft = HeroPlan(h, title, keys, tuple(files), tuple(findings))
     files.append(PlannedFile(CHECKLIST_NAME, "checklist", "skeleton", render_checklist(draft)))
     return HeroPlan(h, title, keys, tuple(files), tuple(findings))
 
 
 def render_checklist(hero_plan):
-    h = hero_plan.hero_id
-    out = [f"# 영웅 제작 체크리스트: {h}", "",
-           "이 파일은 게임이 읽지 않는 안내문이다. 배포 전에 지워도 된다.", "",
-           "| 구성 요소 | 필수 후보 | 영웅 모드 비율 | 이 묶음 | 파일 |", "|---|---|---|---|---|"]
+    """In Korean, then the same in English."""
+    return _checklist(hero_plan, str) + "\n---\n\n" + _checklist(hero_plan, in_english)
+
+
+def _checklist(hero_plan, tell):
+    line = lambda key, **fields: tell(say("hero.guide_" + key, **fields))
+    part = lambda comp, name: tell(say(f"part.{comp.key}.{name}"))
+    out = ["# " + line("title", hero_id=hero_plan.hero_id), "", line("not_read"), "", line("columns"), "|---|---|---|---|---|"]
     by_comp = {}
     for f in hero_plan.files:
         by_comp.setdefault(f.component, []).append(f)
     for comp in CATALOG:
         rows = by_comp.get(comp.key, [])
         if not rows:
-            state = "뺌"
+            state = line("left_out")
         elif comp.kind is ComponentKind.TEXT:
-            state = "시작 파일 생성(" + ", ".join(sorted({r.origin for r in rows})) + ")"
+            state = line("made", origins=sorted({r.origin for r in rows}))
         elif comp.kind is ComponentKind.RESOURCE:
-            state = "직접 준비(경로만)"
+            state = line("prepare")
         else:
-            state = "필요할 때 작성(안내만)"
+            state = line("write_later")
         paths = "<br>".join(r.path for r in rows) or "-"
-        out.append(f"| {comp.name} | {'예' if comp.required else ''} | {int(comp.coverage * 100)}% | {state} | {paths} |")
-    out += ["", "## 항목 설명", ""]
+        out.append(f"| {part(comp, 'name')} | {line('yes') if comp.required else ''} | {int(comp.coverage * 100)}% | {state} | {paths} |")
+    out += ["", "## " + line("parts"), ""]
     for comp in CATALOG:
-        out.append(f"- **{comp.name}** ({comp.rule}): {comp.purpose}" + (f" 주의: {comp.caution}" if comp.caution else ""))
-    out += ["", "## 출력 규칙", "",
-            "- 새 항목은 새 ID 폴더(heroes/<id>/)나 접미사 추가형 파일(<id>.<접미사>)로만 만든다.",
-            "- 원본 공용 목록 파일(" + ", ".join(SHARED_OVERWRITE_PATHS) + ")은 만들지 않는다. 꼭 바꿔야 하면 병합 패치를 쓴다.",
-            "- 원본과 바이트가 같은 사본은 출력에서 뺀다."]
+        out.append(f"- **{part(comp, 'name')}** ({line(RULE_KEYS[comp.rule])}): {part(comp, 'purpose')}"
+                   + (f" {line('caution')}: {part(comp, 'caution')}" if comp.caution else ""))
+    out += ["", "## " + line("rules"), "", "- " + line("rule_1"), "- " + line("rule_2", paths=SHARED_OVERWRITE_PATHS), "- " + line("rule_3")]
     if hero_plan.findings:
-        out += ["", "## 알림", ""] + [f"- [{f.level}] {f.message}" for f in hero_plan.findings]
+        out += ["", "## " + line("notes"), ""] + [f"- [{f.level}] {tell(f.message)}" for f in hero_plan.findings]
     return "\n".join(out) + "\n"
 
 
@@ -549,8 +552,8 @@ def _syntax_findings(errors, path):
     found = []
     for e in errors[:5]:
         code = "attached_field" if ("ambiguous attached" in e or "unsupported field/token" in e) else "syntax_warning"
-        msg = ("띄어쓰기가 빠져 값과 필드가 붙어 있다(예: \"...\".field). 게임은 읽을 수도 있지만 오타 후보다: " + e
-               if code == "attached_field" else "엄격한 문법 검사에서 읽지 못한 줄: " + e)
+        msg = (say("hero.attached", e=e)
+               if code == "attached_field" else say("hero.syntax", e=e))
         found.append(Finding("warning", code, msg, path))
     return found
 
@@ -581,9 +584,9 @@ def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, ex
         for f in check_hero_id(hero_id.lower(), extra_known=extra_known_ids):
             findings.append(Finding("info", f.code, f.message) if f.code in ("known_mod_id", "invalid_id") else f)
         if hero_id != hero_id.lower():
-            findings.append(Finding("info", "mixed_case_id", f"영웅 id '{hero_id}'에 대문자가 있다. 새로 만들 때는 소문자 id를 권장한다."))
+            findings.append(Finding("info", "mixed_case_id", say("hero.capital", hero_id=hero_id)))
     else:
-        findings.append(Finding("error", "invalid_id", "영웅 id 형식이 아니다."))
+        findings.append(Finding("error", "invalid_id", say("hero.not_id")))
     if any(f.level == "error" and f.code == "invalid_id" for f in findings):
         return {"hero_id": hero_id, "components": [], "findings": [f.as_dict() for f in findings], "exclude": []}
     norm = {p.replace("\\", "/").lstrip("/"): v for p, v in files.items()}
@@ -597,25 +600,24 @@ def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, ex
                      "coverage": comp.coverage, "present": bool(hits), "files": hits})
         if comp.required and not hits:
             findings.append(Finding("warning", "missing_required",
-                                    f"필수 후보 '{comp.name}'이 없다(영웅 모드 {int(comp.coverage * 100)}%가 넣음).",
+                                    say("hero.part_missing", name=say(f"part.{comp.key}.name"), coverage=int(comp.coverage * 100)),
                                     comp.output_paths(hero_id)[0]))
     present = {r["key"] for r in rows if r["present"]}
     if "info" in present and not present & {"art", "anim", "icons"}:
         findings.append(Finding("info", "info_only_patch",
-                                "info만 있고 art·애니메이션·아이콘이 없다. 새 영웅이 아니라 다른 영웅 모드를 고치는 패치일 수 있다(그 모드가 먼저 있어야 함)."))
+                                say("hero.info_only")))
     for path in norm:
         low = path.lower()
         if hid in low.rsplit("/", 1)[-1] and low.startswith("shared/trait/") and not low.endswith("trait_library.json"):
             findings.append(Finding("warning", "unread_name",
-                                    "게임 파일 탐색 규칙(.*trait_library.json)에 맞지 않는 이름이라 읽히지 않을 수 있다.", path))
+                                    say("hero.trait_name"), path))
     if "upgrades" in present and "mode_upgrades" not in present:
         findings.append(Finding("info", "mode_upgrades_missing",
-                                "게임 모드별 업그레이드(광휘·피의 달·NG+)가 없다. 공식 DLC 영웅은 모두 갖췄다."))
+                                say("hero.no_modes")))
     for shared in SHARED_OVERWRITE_PATHS:
         if shared in lower:
             findings.append(Finding("warning", "shared_overwrite",
-                                    "원본 공용 목록을 통째로 덮어쓴다. 같은 파일을 가진 모든 모드와 충돌하고 원본 새 항목이 빠질 수 있다. "
-                                    "접미사 추가형 파일로 옮기거나 병합 패치를 쓴다.", lower[shared]))
+                                    say("hero.overwrites_shared"), lower[shared]))
     info_p = f"heroes/{hid}/{hid}.info.darkest"
     art_p = f"heroes/{hid}/{hid}.art.darkest"
     info_ids = art_ids = None
@@ -628,9 +630,9 @@ def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, ex
         findings += _syntax_findings(errs, art_real)
     if info_ids is not None and art_ids is not None:
         for sid in sorted(info_ids - art_ids):
-            findings.append(Finding("warning", "skill_without_art", f"info의 스킬 '{sid}'이 art.darkest에 없다.", art_p))
+            findings.append(Finding("warning", "skill_without_art", say("hero.skill_not_in_art", sid=sid), art_p))
         for sid in sorted(art_ids - info_ids):
-            findings.append(Finding("info", "art_without_skill", f"art.darkest의 스킬 '{sid}'이 info에 없다.", art_p))
+            findings.append(Finding("info", "art_without_skill", say("hero.skill_not_in_info", sid=sid), art_p))
     for path, text in sorted(norm.items()):
         if not isinstance(text, str):
             continue
@@ -645,16 +647,16 @@ def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, ex
                     for pair in _tree_ids(data):
                         if not pair.lower().startswith(hid + "."):
                             findings.append(Finding("warning", "foreign_tree_id",
-                                                    f"업그레이드 트리 '{pair}'가 '{hero_id}.'로 시작하지 않는다.", path))
+                                                    say("hero.tree_id", pair=pair, hero_id=hero_id), path))
             elif low.endswith(".xml"):
                 parse_xml(text)
             elif low.endswith(".darkest") and path not in (info_real, art_real):
                 _, errs = parse_darkest(_join_continuations(text), effect_name_boundary=low.endswith(".effects.darkest"))
                 findings += _syntax_findings(errs, path)
         except SyntaxError as exc:  # XML ParseError
-            findings.append(Finding("warning", "xml_syntax", f"XML 문법 오류(번역 빌드가 실패할 수 있음): {exc}", path))
+            findings.append(Finding("warning", "xml_syntax", say("hero.xml_error", exc=exc), path))
         except ValueError as exc:  # JSON
-            findings.append(Finding("error", "parse_error", f"JSON을 읽지 못함(게임이 이 파일을 못 읽을 수 있음): {exc}", path))
+            findings.append(Finding("error", "parse_error", say("hero.json_error", exc=exc), path))
     for path, text in sorted(norm.items()):
         if isinstance(text, str) and path.lower().startswith("raid/camping/") and path.lower().endswith(".camping_skills.json") \
                 and not path.lower().endswith("default.camping_skills.json"):
@@ -669,10 +671,10 @@ def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, ex
                     continue
                 if sid in known:
                     findings.append(Finding("info", "camping_shared_skill",
-                                            f"공용 캠핑 스킬 '{sid}'를 이 영웅에게도 준다(공식 Fire's Edge duelist와 같은 방식).", path))
+                                            say("hero.shared_camping", sid=sid), path))
                 elif not known and not sid.lower().startswith(hid):
                     findings.append(Finding("info", "camping_id_unprefixed",
-                                            f"캠핑 스킬 '{sid}'가 영웅 id로 시작하지 않는다. 공용 스킬을 주는 것인지, 다른 모드와 겹칠 새 id인지 확인한다.", path))
+                                            say("hero.camping_id", sid=sid), path))
     exclude = []
     for path, text in sorted(norm.items()):
         want = (original_hashes or {}).get(path) or (original_hashes or {}).get(path.lower())
@@ -681,7 +683,7 @@ def check(hero_id, files, *, original_hashes=None, original_camping_ids=None, ex
             if hashlib.sha256(raw).hexdigest() == want:
                 exclude.append(path)
                 findings.append(Finding("warning", "identical_copy",
-                                        "원본과 같은 사본이다. 다른 모드의 변경을 되돌릴 수 있어 출력에서 뺀다.", path))
+                                        say("hero.same_copy"), path))
     return {"hero_id": hero_id, "components": rows, "findings": [f.as_dict() for f in findings], "exclude": exclude}
 
 

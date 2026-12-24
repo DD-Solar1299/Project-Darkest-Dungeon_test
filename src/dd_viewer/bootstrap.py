@@ -22,6 +22,7 @@ from dd_viewer.frontend.app.task_bridge import TaskBridge
 from dd_viewer.backend.settings.preferences import SessionPreferencesStorage
 from dd_viewer.backend.services.common.favorites import FavoriteService
 from dd_viewer.backend.services.common.settings import SettingsService
+from dd_viewer.shared.models.languages import game_language_for,system_ui_language
 from dd_viewer.shared.models.preferences import SettingsSnapshot
 from dd_viewer.backend.runtime.diagnostic_storage import SessionDiagnosticStorage
 from dd_viewer.backend.services.common.diagnostics import DiagnosticService
@@ -121,7 +122,7 @@ def create_isolated_workspace_service(draft, *, workspace_store, index_store, se
 
 def create_preferences(navigation,*,ui_language="english",storage=None):
     if storage is None:
-        storage=SessionPreferencesStorage(SettingsSnapshot(ui_language=ui_language,game_language=ui_language))
+        storage=SessionPreferencesStorage(SettingsSnapshot(ui_language=ui_language,game_language=game_language_for(ui_language)))
     routes=["home","settings"]
     for group in navigation.groups():
         routes.append(group.group_id)
@@ -190,10 +191,11 @@ def main(argv=None,*,app_root=None):
     from dd_viewer.modules import modules,set_app_context,AppContext
     set_app_context(AppContext(app_root=app_root,protected_roots=tuple(protected)))
     navigation=RouteRegistry(enabled_routes=(*APP_ROUTES,*module_routes()),extensions=modules())
-    ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
+    ui_language=system_ui_language(QLocale.system().uiLanguages())
+    game_language=game_language_for(ui_language)
     if app_root is not None:
         from dd_viewer.backend.settings.app_preferences import AppPreferencesStorage
-        storage=AppPreferencesStorage(app_root,SettingsSnapshot(ui_language=ui_language,game_language=ui_language))
+        storage=AppPreferencesStorage(app_root,SettingsSnapshot(ui_language=ui_language,game_language=game_language))
         # The worker owns its registration connection; the store opens one connection per operation.
     else:
         storage=None

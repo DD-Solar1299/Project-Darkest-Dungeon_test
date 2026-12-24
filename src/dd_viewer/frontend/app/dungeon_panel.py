@@ -640,7 +640,7 @@ class DungeonPanel(QWidget):
         size=entry.image.dimensions if entry.image is not None else None
         edit={"op":"image","path":entry.path,"png":raw,"size":size or ()}
         plan=self.service.plan(mod_id="check",dungeon_id=self.page.dungeon_id,documents=(),edits=[edit])
-        errors=[f.message for f in plan.findings if f.level=="error"]
+        errors=[self.shell.said(f.message) for f in plan.findings if f.level=="error"]
         if errors:
             self.skin_status.setText(" ".join(errors))
             return False
@@ -896,7 +896,7 @@ class DungeonPanel(QWidget):
     def check_and_add(self,edit,text):
         """Reject a bad edit right away with the reason instead of at the end."""
         plan=self.plan([edit])
-        errors=[f.message for f in plan.findings if f.level=="error" and f.code!="no_changes"]
+        errors=[self.shell.said(f.message) for f in plan.findings if f.level=="error" and f.code!="no_changes"]
         if errors:
             self.edit_status.setText(" ".join(errors))
             return False
@@ -999,7 +999,7 @@ class DungeonPanel(QWidget):
             self.output.setText(path)
 
     def show_plan(self,plan):
-        self.findings.setPlainText("\n".join(f"[{self.ui('set.level_'+f.level)}] {f.message}" for f in plan.findings))
+        self.findings.setPlainText("\n".join(f"[{self.ui('set.level_'+f.level)}] {self.shell.said(f.message)}" for f in plan.findings))
         self.findings.setVisible(bool(plan.findings))
         rows=[(f.path,f.origin) for f in plan.files]+[(p,"image") for p,_ in plan.images]
         self.files.setRowCount(len(rows))

@@ -139,6 +139,7 @@ class ReadPanel(QWidget):
         self.loc_list=None
         self.loc_report=None
         self.loc_message_key=None
+        self._listed=None
         self.loc_reload_required=False
         self.loc_epoch=0
         self.loc_request_epoch=-1
@@ -333,8 +334,15 @@ class ReadPanel(QWidget):
         self.preview_note.setToolTip("")
         self.preview_note.setText("\n".join(lines))
 
+    def _listed_text(self):
+        """The last status of the source list, in the program language of this moment."""
+        self._listed=" · ".join(self.shell.ui(key) for key in self._status_keys)
+        return self._listed
+
     def translate(self):
         self.render_candidate()
+        if self._listed is not None and self.task_status.text()==self._listed:
+            self.task_status.setText(self._listed_text())
         t=self.t
         self.session_note.setText(self.shell.ui("alpha.fa08.read_panel.8")
             if self.shell.app_data_root is not None else self.shell.ui("label.session_only_registration_cleared_on_exit_read_only_originals"))
@@ -897,7 +905,8 @@ class ReadPanel(QWidget):
             if command.operation is not ReadOperation.REFRESH or data.suggested:
                 self.suggested=dict(data.suggested)
             self.render_sources()
-            self.task_status.setText(self.shell.ui(data.message_key)+" · "+self.shell.ui("state.taskstate."+event.task.state.value.lower()))
+            self._status_keys=(data.message_key,"state.taskstate."+event.task.state.value.lower())
+            self.task_status.setText(self._listed_text())
             blocked=[w.safe_context for w in result.warnings if w.message_key in ("source.file_blocked","source.file_partial")]
             self.task_status.setToolTip("\n".join(f"{b.get('path')}: {b.get('reason')}" for b in blocked))
             if blocked:

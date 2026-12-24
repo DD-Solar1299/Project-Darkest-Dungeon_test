@@ -15,6 +15,7 @@ from dd_viewer.frontend.app.monster_panel import MonsterPanel
 from dd_viewer.frontend.ui_language import ui_text
 from dd_viewer.shared.models.address import parse_address
 from dd_viewer.shared.models.monster import ROUTES
+from dd_viewer.shared.models.messages import spoken
 from tests.integration.test_catalog_ui import SyncBridge, app
 from tests.unit.test_monster import world  # noqa: F401  (fixture)
 
@@ -28,6 +29,9 @@ class Shell:
 
     def ui(self, key):
         return ui_text(self.language, key)
+
+    def said(self, message):
+        return spoken(message, self.ui)
 
     def open_route(self, route):
         self.open_address("dd1://" + route)

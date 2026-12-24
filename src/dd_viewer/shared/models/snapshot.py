@@ -6,6 +6,8 @@ from math import isfinite
 from types import MappingProxyType
 from uuid import UUID
 
+from dd_viewer.shared.models.messages import Message
+
 
 def _scalar(value):
     if type(value) is float:
@@ -18,6 +20,8 @@ def _scalar(value):
 def _check_immutable(value):
     if _scalar(value):
         return
+    if type(value) is Message:
+        return _check_immutable(value.fields)
     # Exact immutable sets are used by shared DTOs such as FxSelection.
     # Check every member; hashability alone is not proof of immutability.
     if type(value) in (tuple, frozenset):

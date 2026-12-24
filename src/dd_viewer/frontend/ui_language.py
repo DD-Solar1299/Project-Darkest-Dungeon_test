@@ -2,8 +2,9 @@
 from functools import lru_cache
 from importlib.resources import files
 import json
+from dd_viewer.shared.models.languages import GAME_TO_UI
 LANGUAGE_IDS=("en","ko","ja","zh-CN","zh-TW","fr","de","es-ES","it","ru","pl","cs","pt-BR","ko-x-project")
-ALIASES={"english":"en","koreana":"ko"}
+ALIASES=dict(GAME_TO_UI)          # the game's own language names, e.g. "koreana"
 @lru_cache(maxsize=14)
 def _catalog(language):
     if language not in LANGUAGE_IDS:
@@ -33,6 +34,18 @@ def _delta(language):
 
 _module_tables={}     # "ko"/"en" -> (the modules it was made from, table): every word on screen is looked up here
 
+def _shared_names(language):
+    """Names that shared models carry in Korean and English, as keys so that language files can translate them."""
+    from dd_viewer.shared.models.catalog import CATEGORIES
+    from dd_viewer.shared.models.codex_draft import DRAFT_TYPES
+    from dd_viewer.shared.models.codex_library import LABELS
+    from dd_viewer.shared.models.mod_rules import RULES
+    out={f"rule.{r.rule_id}.{part}":text for r in RULES for part,text in zip(("name","meaning","fix"),getattr(r,language))}
+    out.update({f"category.{c.category_id}":getattr(c,language) for c in CATEGORIES if getattr(c,language)})
+    out.update({f"draft.{d.type_id}":getattr(d,language) for d in DRAFT_TYPES})
+    out.update({"codex."+key:pair[language!="ko"] for key,pair in LABELS.items()})
+    return out
+
 def _module(language):
     """Screen-module strings and menu names (dd_viewer.modules): Korean for ko*, English otherwise."""
     from dd_viewer import modules as registry
@@ -41,7 +54,7 @@ def _module(language):
     made_from,table=_module_tables.get(language,(None,None))
     if made_from is not found:
         try:
-            table={**registry.menu_names(language),**registry.strings(language)}
+            table={**_shared_names(language),**registry.menu_names(language),**registry.strings(language)}
         except (OSError,ValueError,KeyError,TypeError):
             table={}
         _module_tables[language]=(found,table)
@@ -90,6 +103,33 @@ def ui_text(language,key):
         return value
     value=_catalog("en").get(key) or _delta("en").get(key) or _module("en").get(key)
     return value if isinstance(value,str) and value else key
+
+
+@lru_cache(maxsize=14)
+def _by_text(language):
+    """Korean and English texts of the program -> their wording in this language (English when it is not translated)."""
+    english=english_words()
+    own=shipped_words(language)
+    shared={key:own.get(key,text) for key,text in _shared_names("en").items()}
+    return {**{english[key]:text for key,text in own.items() if key in english},
+        **{names[key]:shared[key] for names in (_shared_names("ko"),_shared_names("en")) for key in shared}}
+
+def from_text(language,text):
+    """The program's wording for one of its own texts that comes without a key; any other text as it is."""
+    language=ALIASES.get(language,language)
+    return _by_text(language).get(text,text) if language in LANGUAGE_IDS else text
+
+class UiWords:
+    """The words of one program language as a read-only table, for services that write whole texts with them."""
+    def __init__(self,language):
+        self.language=language
+
+    def __getitem__(self,key):
+        return ui_text(self.language,key)
+
+    def get(self,key,default=None):
+        text=ui_text(self.language,key)
+        return default if text==key else text
 
 
 def relabel_choice(combo,data,text):
