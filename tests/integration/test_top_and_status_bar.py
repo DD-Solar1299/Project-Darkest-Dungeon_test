@@ -215,11 +215,17 @@ def test_the_part_not_typed_yet_is_bold():
     assert emphasis("성전사 (crusader)","zz")==(("성전사 (crusader)",False),)
 
 
-def test_program_information_says_beta_and_keeps_the_number(window):
+def test_program_information_says_alpha_and_keeps_the_number(window):
     window.version="0.3.0";window.retranslate()
     assert window.version_label.text()=="알파" and "0.3.0" in window.version_label.toolTip()
+
+
+def test_the_version_history_starts_with_the_number_of_this_program():
     root=Path(__file__).resolve().parents[2]
-    assert tomllib.loads((root/"pyproject.toml").read_text("utf-8"))["project"]["version"]=="0.3.0"
+    number=tomllib.loads((root/"pyproject.toml").read_text("utf-8"))["project"]["version"]
+    for language,stage in (("ko","알파"),("en","Alpha")):
+        text=(root/f"src/dd_viewer/modules/help_text/changes.{language}.md").read_text("utf-8")
+        assert next(line for line in text.splitlines() if line.startswith("## "))==f"## {number} {stage}"
 
 
 def test_status_bar_shows_real_activity(window):

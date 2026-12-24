@@ -29,8 +29,10 @@
 
 버전은 `큰 변화.기능 추가.오류 수정`입니다(예: 1.2.3). 저장한 자료를 예전 버전에서 못 쓰게 되면 첫 숫자를 올립니다. 완성 전에는 알파로 표시하고 첫 숫자를 0으로 둡니다.
 
+**실행 파일을 새로 건넬 때마다 번호를 올립니다**(사용자 결정, 2026-12-25). 작은 수정이면 마지막 숫자를 1 올립니다(0.3.1 → 0.3.2). 기능이 크게 늘면 가운데 숫자를 올립니다. 내용이 다른 실행 파일 두 개가 같은 번호를 쓰지 않습니다. 고칠 곳은 `pyproject.toml`과 버전 기록 두 개(맨 위 제목과 달라진 점)이고, 자동 시험이 둘이 같은 번호인지 봅니다.
+
 1. `pyproject.toml`의 `version`과 `src/dd_viewer/modules/help_text/changes.*.md`를 고친 PR을 병합합니다.
-2. `python scripts/make_public_source.py <빈 폴더>`로 공개할 소스만 골라 공개 저장소 DD-Viewer에 올리고, 그곳에서 GitHub Actions의 **DD Viewer release draft**를 실행합니다. 실행 파일 4개, SHA-256, `docs/release/RELEASE-NOTES-<버전>.md`의 글이 들어간 초안 Release가 만들어집니다. 초안은 저장소를 고칠 수 있는 사람만 봅니다.
+2. `python scripts/make_public_source.py <빈 폴더>`로 공개할 소스만 골라 공개 저장소 DD-Viewer에 올리고, 그곳에서 GitHub Actions의 **DD Viewer release draft**를 실행합니다. 실행 파일 4개, SHA-256, `docs/release/RELEASE-NOTES.md`의 글이 들어간 초안 Release가 만들어집니다. 초안은 저장소를 고칠 수 있는 사람만 봅니다.
 3. 받은 묶음으로 [출시 체크리스트](RELEASE-CHECKLIST.md)의 "버전마다"를 확인합니다.
 4. 초안의 파일 이름, SHA-256, 글을 확인합니다. 초안을 다시 만들 때는 앞의 초안을 먼저 지웁니다.
 5. **사용자(배포자)의 승인을 받은 뒤** 초안에서 **Publish release**를 누릅니다(태그 `v<버전>`).
