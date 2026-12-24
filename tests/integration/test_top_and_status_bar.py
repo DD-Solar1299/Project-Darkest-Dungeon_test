@@ -2,14 +2,17 @@
 import os
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
 import time
+import tomllib
+from pathlib import Path
 import pytest
 from PySide6.QtCore import QEvent,QPoint,QPointF,Qt
-from PySide6.QtGui import QWheelEvent
+from PySide6.QtGui import QInputMethodEvent,QWheelEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 from dd_viewer.bootstrap import APP_ROUTES,create_diagnostics,create_preferences,create_read_session,module_routes
 from dd_viewer.backend.services.common.navigation import RouteRegistry
 from dd_viewer.frontend.app.shell import AppShell
+from dd_viewer.frontend.app.top_search import ENTRY,emphasis
 from dd_viewer.frontend.app.task_bridge import TaskBridge
 from dd_viewer.frontend.ui_language import ui_text
 from dd_viewer.modules import modules
@@ -122,17 +125,101 @@ def test_search_says_what_it_cannot_see_and_reads_it(window):
     assert not panel.unread_rows() and not panel.source_action.isVisible()
 
 
+def focus(window):
+    window.activateWindow();window.search.setFocus();app.processEvents()
+    return window.search_dropdown
+
+
+def rows(dropdown,kind=None):
+    entries=[dropdown.list.item(i).data(ENTRY) for i in range(dropdown.list.count())]
+    return [e.text for e in entries if kind in (None,e.kind)]
+
+
+def click(dropdown,text,right=False):
+    item=next(dropdown.list.item(i) for i in range(dropdown.list.count()) if dropdown.list.item(i).text()==text)
+    area=dropdown.list.visualItemRect(item)
+    spot=QPoint(area.right()-15,area.center().y()) if right else area.center()
+    QTest.mouseClick(dropdown.list.viewport(),Qt.MouseButton.LeftButton,pos=spot)
+
+
 def test_recent_searches_open_from_the_empty_box(window):
-    window.settings_service.remember_search("성전사")
-    window.settings_service.remember_search("해골")
-    recent=window.recent_searches
-    window.activateWindow();window.search.setFocus()
+    for text in ("없앨 것","성전사","해골"):
+        window.settings_service.remember_search(text)
+    dropdown=focus(window)
     QTest.mouseClick(window.search,Qt.MouseButton.LeftButton)
-    assert recent.list.isVisible() and [recent.list.item(i).text() for i in range(2)]==["해골","성전사"]
+    assert dropdown.list.isVisible() and rows(dropdown)==["최근 검색","해골","성전사","없앨 것"]
+    field=window.search.mapTo(window,QPoint(0,window.search.height()))
+    shown=dropdown.list.mapTo(window,QPoint(0,0))
+    assert (shown.x(),shown.y())==(field.x(),field.y()-1) and dropdown.list.width()==window.search.width()
+    click(dropdown,"없앨 것",right=True)
+    assert rows(dropdown,"recent")==["해골","성전사"] and window.settings_service.history().data==("해골","성전사")
     QTest.keyClick(window.search,Qt.Key.Key_Down);QTest.keyClick(window.search,Qt.Key.Key_Down)
     QTest.keyClick(window.search,Qt.Key.Key_Return)
-    assert window.search.text()=="성전사" and not recent.list.isVisible()
+    assert window.search.text()=="성전사" and not dropdown.list.isVisible() and not window.search.property("joined")
     wait(window)
+
+
+def test_typing_lists_menus_and_results_under_the_box(window):
+    register(window)
+    window.settings_service.remember_search("성전사")
+    panel,dropdown=window.read_panel,focus(window)
+    QTest.keyClicks(window.search,"crus")
+    assert dropdown.list.isVisible() and window.search.property("joined")
+    wait(window,lambda:panel.current_page is not None)
+    assert rows(dropdown)[0]=="‘crus’ 검색" and "성전사 (crusader)" in rows(dropdown,"hit")
+    assert not panel.search_box.isVisible()                               # the page does not move while typing
+    assert window.settings_service.history().data==("성전사",)            # half-typed words are not kept
+    click(dropdown,"성전사 (crusader)");wait(window)
+    assert window.state.active_route=="hero.viewer" and window.settings_service.history().data==("crus","성전사")
+    window.search.setText("영웅");focus(window).show()
+    assert "영웅 목록" in rows(dropdown,"menu") and not [t for t in rows(dropdown,"menu") if "구현 대기" in t]
+    window.search.setText("설정");dropdown.show()
+    assert "설정" in rows(dropdown,"menu")
+    click(dropdown,"설정");wait(window)
+    assert window.state.active_route=="settings"
+    window.search.setText("성전");dropdown.show()
+    assert rows(dropdown,"recent")==["성전사"]
+    QTest.keyClick(window.search,Qt.Key.Key_Escape)
+    assert not dropdown.list.isVisible() and window.search.text()=="성전"
+    QTest.keyClick(window.search,Qt.Key.Key_Return)
+    wait(window,lambda:panel.current_page is not None)
+    assert panel.search_box.isVisible() and panel.results.count()==1 and not dropdown.list.isVisible()
+
+
+def test_a_syllable_still_being_written_already_gives_suggestions(window):
+    register(window)
+    dropdown=focus(window)
+    window.search.setText("성전");window.search.setCursorPosition(2)
+    app.sendEvent(window.search,QInputMethodEvent("사",[]))
+    wait(window,lambda:"성전사 (crusader)" in rows(dropdown,"hit"))
+    assert window.search.text()=="성전" and rows(dropdown)[0]=="‘성전사’ 검색"
+    assert window.settings_service.history().data==()
+    app.sendEvent(window.search,QInputMethodEvent("",[]))
+
+
+def test_the_list_offers_to_read_sources_the_search_cannot_see(window):
+    dropdown=focus(window)
+    QTest.keyClicks(window.search,"zz")
+    assert rows(dropdown,"action")==["게임 폴더 등록하기"]
+    window.search.clear()
+    register(window,read=False)
+    focus(window);QTest.keyClicks(window.search,"crus")
+    click(dropdown,"지금 읽기")
+    wait(window,lambda:"성전사 (crusader)" in rows(dropdown,"hit"))
+    assert dropdown.list.isVisible() and not rows(dropdown,"action")
+
+
+def test_the_part_not_typed_yet_is_bold():
+    assert emphasis("드롭다운 메뉴","드롭다운")==(("드롭다운",False),(" 메뉴",True))
+    assert emphasis("Crusader","sad")==(("Cru",True),("sad",False),("er",True))
+    assert emphasis("성전사 (crusader)","zz")==(("성전사 (crusader)",False),)
+
+
+def test_program_information_says_alpha_and_keeps_the_number(window):
+    window.version="0.2.0";window.retranslate()
+    assert window.version_label.text()=="알파" and "0.2.0" in window.version_label.toolTip()
+    root=Path(__file__).resolve().parents[2]
+    assert tomllib.loads((root/"pyproject.toml").read_text("utf-8"))["project"]["version"]=="0.2.0"
 
 
 def test_status_bar_shows_real_activity(window):
