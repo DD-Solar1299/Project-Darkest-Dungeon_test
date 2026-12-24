@@ -12,7 +12,7 @@ from dd_viewer.backend.services.common.parser import ParserService
 from dd_viewer.backend.services.common.scanner import ScannerService
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.result import ResultStatus
-from dd_viewer.shared.models.document_export import SCOPE_BUILD, SCOPE_LIST, DocEntry, DocSection, Document, DocumentFormat
+from dd_viewer.shared.models.document_export import SCOPE_BUILD, SCOPE_LIST, DocEntry, DocSection, Document, DocumentFormat, RankText
 from dd_viewer.shared.models.identity import SourceType
 from tests.unit.test_catalog import base_fixture, put, scope
 from tests.unit.test_combat_simulation import HERO
@@ -60,7 +60,7 @@ def test_heroes_are_listed_and_compared_with_the_original(heroes):
     guide = read(category="hero", type="guide", records=((mod, "vestal"), (mod, "crusader"))).data
     vestal, crusader = guide.entries
     rows = {s.title.rsplit(".", 1)[1]: dict(s.rows) for s in vestal.sections}
-    assert rows["weapon"]["2"] == "atk 0% · dmg 7 14 · crit 4% · spd 1"
+    assert rows["equipment"]["2"] == "atk 0% · dmg 7 14 · crit 4% · spd 1" and "hp " in rows["equipment"]["1"]
     assert rows["combat_skills"]["smite (Lv 2)"] == "type melee · atk 90% · dmg 0% · crit 1% · launch 12 · target 12"
     assert vestal.image == png(85, 85) and crusader.image is None and crusader.image_status == "MISSING" and not vestal.files
     chosen = ((mod, "vestal"), (mod, "crusader"), (base, "vestal"))
@@ -206,20 +206,28 @@ def test_skill_tables_carry_icons_and_long_tables_continue_inside_the_slide():
 
 def test_small_cards_share_a_slide():
     from pptx import Presentation
-    entries = tuple(DocEntry(f"장신구 {n}", sections=(DocSection("기본", (("희귀도", "흔함"),)),)) for n in range(12))
+    entries = tuple(DocEntry(f"장신구 {n}", sections=(DocSection("기본", (("희귀도", "흔함"),)),)) for n in range(8))
     deck = Presentation(BytesIO(render(Document("제목", (), entries), "pptx", WORDS)))
     assert len(deck.slides) == 3                    # cover, contents, one slide of cards
 
 
 def test_hero_skill_icons_come_from_the_art_file(tmp_path):
     one = scope(tmp_path / "game", SourceType.BASE_GAME)
-    put(one.root, "heroes/crusader/crusader.info.darkest", HERO)
-    put(one.root, "heroes/crusader/crusader.art.darkest", b'combat_skill: .id "smite" .icon "two" .anim "a"\ncombat_skill: .id "holy_lance" .icon "nine"\n')
+    put(one.root, "heroes/crusader/crusader.info.darkest", HERO + b'tag: .id "heavy"\ncrit: .effects "on_crit"\n')
+    put(one.root, "heroes/crusader/crusader.art.darkest", b'combat_skill: .id "smite" .icon "two" .anim "a"\ncombat_skill: .id "holy_lance" .icon "nine"\n'
+        b'weapon: .name "crusader_weapon_1" .icon "eqp_weapon_1.png"\narmour: .name "crusader_armour_0" .icon "eqp_armour_0.png"\n')
     put(one.root, "heroes/crusader/crusader.ability.two.png", png(8, 8))
+    put(one.root, "heroes/crusader/icons_equip/eqp_weapon_1.png", png(6, 12))
+    put(one.root, "heroes/crusader/icons_equip/eqp_armour_0.png", png(5, 10))
     store = IndexStore()
     assert IndexService(ScannerService(), ParserService(), store).refresh(one, expected_revision=0, generation=0)[1]
     read, source = reader(store, (one,)), str(one.ref.source_id)
-    skills = next(s for s in read(category="hero", type="guide", records=((source, "crusader"),)).data.entries[0].sections if s.title.endswith("combat_skills"))
+    entry = read(category="hero", type="guide", records=((source, "crusader"),)).data.entries[0]
+    found = {s.title.rpartition(".")[2]: s for s in entry.sections}
+    skills = found["combat_skills"]
+    assert skills.codes[0] == "smite" and entry.origin == "heroes/crusader/crusader.info.darkest"
+    assert found["hero_basic"].rows == (("tag", "heavy"),) and found["hero_special"].rows == (("crit.effects", "on_crit"),)
+    assert dict(zip((a for a, _ in found["equipment"].rows), found["equipment"].icons))["2"] == (png(6, 12),) and found["equipment"].icons[0] == (png(5, 10),)
     assert dict(zip((a for a, _ in skills.rows), skills.icons)) == {"smite (Lv 2)": png(8, 8), "stunning_blow (Lv 1)": None, "holy_lance (Lv 1)": None,
         "battle_heal (Lv 1)": None, "bulwark (Lv 1)": None}
     assert "effect Stun 1, Self Buff" in str(skills.rows)
@@ -237,3 +245,44 @@ def test_a_file_may_go_beside_protected_folders_but_not_inside(tmp_path):
     for inside in (program, downloads / "game"):
         assert service.save(DOCUMENT, "txt", WORDS, folder=str(inside))["refused"]
         assert DocumentFileService(tmp_path / "app", (program,), inside).default_folder() == tmp_path / "app" / "exports"
+
+
+def slide_words(page):
+    return "\n".join([s.text_frame.text for s in page.shapes if s.has_text_frame] + [c.text_frame.text for s in page.shapes if s.has_table
+        for row in s.table.rows for c in row.cells])
+
+
+def test_slide_looks_hold_every_word_and_stay_inside_the_slide():
+    from pptx import Presentation
+    columns, squares = ("스킬", "대상 위치"), RankText.of("적 1·2열 전체", (1, 2), False, "전체")
+    groups = tuple((str(n), ("해골 병사", "a_very_long_monster_name_" * 3, f"몬스터 {n}", "뼈 궁수")) for n in range(40))
+    sections = (
+        DocSection("능력치", tuple((f"값 {n}", f"{n}%") for n in range(9)), page=1, look="tiles"),
+        DocSection("기본", (("종", "해골"),), page=1, look="side"),
+        DocSection("긴 기본", tuple((f"줄 {n}", "긴 값 " * 20) for n in range(9)), page=1, look="side"),        # too much for the side: a table
+        DocSection("긴 능력치", (("이름", "너무 긴 값 " * 30),), page=1, look="tiles"),
+        DocSection("스킬", (("베기", str(squares)),), page=1, grid=(columns, (("베기", squares),)), codes=("slash_id",)),
+        DocSection("조합", (("복도", "글"),), note="메모", page=2, look="chips", parts=(("복도", groups),)),
+        DocSection("퀘스트", (("퀘스트 1", "글"),), page=3, look="panels", parts=(("퀘스트 1", (("길이", "2"), ("", "덧붙임"))),)),
+        DocSection("건물", (("여관", "글"),), page=3, look="boxes", parts=tuple((f"여관 {n}", (("조건", str(n)), ("", "쉬는 곳"))) for n in range(9))))
+    entry = DocEntry("해골", "ID: bone", "설명", sections, png(), "bone", "원본 · monsters/bone.info.darkest", ((1, "능력치와 스킬"), (2, "출현"), (3, "그 밖")))
+    curio = DocEntry("상자", "", "", (DocSection("결과", (("전리품 75.00%", "A ×2"), ("25.00%", "없음"))),), png())
+    deck = Presentation(BytesIO(render(Document("몬스터", (), (entry, curio), "monster", "몬스터 / 공략"), "pptx", WORDS)))
+    words = "\n".join(map(slide_words, deck.slides))
+    for part in ("값 8", "해골", "줄 8", "너무 긴 값", "slash_id", "전체", "몬스터 39", "a_very_long_monster_name_" * 3, "메모", "퀘스트 1", "덧붙임", "여관 8",
+            "원본 · monsters/bone.info.darkest", "해골  /  출현", "DARKEST DUNGEON / 몬스터 / 공략", "75.00%", "전리품: A ×2"):
+        assert part in words, part
+    assert all(s.left >= 0 and s.top >= 0 and s.top + s.height <= deck.slide_height and s.left + s.width <= deck.slide_width for page in deck.slides for s in page.shapes)
+    text = render(Document("몬스터", (), (entry,)), "txt", WORDS).decode("utf-8")
+    assert "베기: 적 1·2열 전체" in text
+
+
+def test_a_list_of_records_with_short_values_is_a_table():
+    from pptx import Presentation
+    entries = tuple(DocEntry(f"물건 {n}", "", "", (DocSection("기본", (("종류", "보급품"), ("가격", str(n * 10)))[:2 if n else 1], look="tiles"),), None, f"item_{n}")
+        for n in range(20))
+    deck = Presentation(BytesIO(render(Document("아이템", (), entries, "item"), "pptx", WORDS)))
+    rows = [[c.text_frame.text for c in row.cells] for page in deck.slides for s in page.shapes if s.has_table for row in s.table.rows]
+    assert rows[0] == ["", "name", "ID", "종류", "가격"] and [r[1] for r in rows if r[0]] == [e.name for e in entries]
+    for number, name, code, *_ in (r for r in rows if r[0]):
+        assert name in slide_words(deck.slides[int(number) - 1]) and code.startswith("item_")

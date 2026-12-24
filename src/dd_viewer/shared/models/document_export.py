@@ -30,6 +30,22 @@ class DocumentFormat(str, Enum):
     TXT = "txt"
 
 
+class RankText(str):
+    """A place in words that a slide can also draw as four squares."""
+    ranks, ally, mark = (), True, ""    # ranks named, own side or enemies, word such as "all"
+
+    @classmethod
+    def of(cls, text, ranks, ally, mark=""):
+        out = cls(text)
+        out.ranks, out.ally, out.mark = tuple(ranks), ally, mark
+        return out
+
+
+def pictures(icon):
+    """The PNGs beside one row: none, one, or several."""
+    return () if not icon else (icon,) if isinstance(icon, bytes) else tuple(i for i in icon if i)
+
+
 @dataclass(frozen=True, slots=True)
 class DocSection:
     title: str
@@ -38,7 +54,10 @@ class DocSection:
     note: str = ""
     page: int = 0                   # template page this belongs to; 0 = no page template
     grid: tuple = ()                # (columns, rows): the same rows as a real table, where the format can draw one
-    icons: tuple = field(default=(), repr=False)    # PNG or None beside each row
+    icons: tuple = field(default=(), repr=False)    # PNG, several PNGs or None beside each row
+    codes: tuple = ()               # the ID of each row, small under its name on a slide
+    look: str = ""                  # how a slide shows it: tiles, side, chips, panels, boxes; "" = table
+    parts: tuple = ()               # chips: (label, ((weight, names), ...)); panels and boxes: (name, ((label, value), ...))
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,6 +67,9 @@ class DocEntry:
     description: str = ""
     sections: tuple = ()
     image: bytes | None = field(default=None, repr=False)      # PNG
+    code: str = ""                  # ID
+    origin: str = ""                # where it was read: source and file
+    pages: tuple = ()               # (template page, its title)
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,6 +77,8 @@ class Document:
     title: str
     notes: tuple = ()
     entries: tuple = ()
+    category_id: str = ""           # gives slides their colour
+    trail: str = ""                 # small line above a slide's title: category / document type
 
 
 @dataclass(frozen=True, slots=True)
@@ -85,6 +109,7 @@ class BuiltEntry:
     image: bytes | None = field(default=None, repr=False)
     image_status: str = ""          # "" = this category has no picture path
     source_id: str = ""
+    origin: str = ""                # first file it was read from
 
 
 @dataclass(frozen=True, slots=True)

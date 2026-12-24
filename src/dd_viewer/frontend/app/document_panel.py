@@ -4,6 +4,7 @@ Reads go through the TaskBridge (MODULE_READ, document.list / document.build). T
 keys into the document's language; the file itself is made by the injected service. A report made on
 the Reports screen arrives through ``take``.
 """
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 import re
@@ -23,15 +24,20 @@ from dd_viewer.shared.models.catalog import CATEGORIES, MAX_TEXT
 from dd_viewer.shared.models.languages import GAME_LANGUAGES, GAME_TO_UI
 from dd_viewer.shared.models.monster import read_ranks
 from dd_viewer.shared.models.document_export import (CHOICES, HERO, MAX_ENTRIES, ROUTE, SCOPE_BUILD, SCOPE_LIST, DocEntry, DocSection, Document,
-    DocumentData, DocumentFormat, DocumentList, DocumentType)
+    DocumentData, DocumentFormat, DocumentList, DocumentType, RankText)
 
 PREFIX = "alpha.document."
 PARTS = ("image", "description", "values", "ids", "files")
-DEFAULT_PARTS = {DocumentType.GUIDE: ("image", "description", "values"), DocumentType.DETAIL: PARTS,
+DEFAULT_PARTS = {DocumentType.GUIDE: ("image", "description", "values", "ids"), DocumentType.DETAIL: PARTS,
     DocumentType.COMPARE: ("image", "values", "ids"), DocumentType.CHECK: ("ids",)}
 WORDS = ("overview", "details", "about", "number", "name", "info", "description", "section", "item", "value", "continued")
 NUMBER_PAIRS = ("dmg", "DMG", "heal")        # written "6 12": lowest and highest
-FIRST_COLUMN = {"weapon": "step", "armour": "step", "combat_skills": "skill", "camping_skills": "skill", "skills": "skill",
+LOOKS = {"section.hero_stats": "tiles", "section.hero_resists": "tiles", "monster.stats": "tiles", "monster.resists": "tiles",      # how a slide shows a section
+    "catalog.section.basic": "tiles", "codex.section.basic": "tiles", "section.chance": "tiles", "section.hero_basic": "side", "monster.basic": "side", "table.basic": "side",
+    "section.encounters": "chips", "table.encounters": "chips", "table.plot_quests": "panels", "section.buildings": "boxes",
+    "section.districts": "boxes", "kind.event": "boxes"}
+WEIGHTED = re.compile(r"(.+) \(([^()]*)\)")      # "a + b (4)"
+FIRST_COLUMN = {"equipment": "step", "combat_skills": "skill", "camping_skills": "skill", "skills": "skill",
     "own_trinkets": "trinket", "plot_quests": "quest"}
 SKILL_ORDER = ("type", "atk", "dmg", "crit", "heal", "launch", "target", "move", "per_battle_limit", "cost", "use_limit", "effect")
 AS_WRITTEN = "alpha.catalog.note.values_as_written"     # said once for the whole document
@@ -342,7 +348,7 @@ class DocumentPanel(QWidget):
         self.preview.hide()
         self.made_path = None
         if self.report is not None:
-            self.finish(purpose, Document(self.title.text().strip() or self.report.title, self.report.notes, self.report.entries))
+            self.finish(purpose, replace(self.report, title=self.title.text().strip() or self.report.title))
             return
         self.submit(purpose, Query(SCOPE_BUILD, self.language.currentData(), filters={"category": self.category.currentData(),
             "type": self.kind.currentData(), "records": self.chosen()}))
@@ -437,10 +443,10 @@ class DocumentPanel(QWidget):
                 return text
             place = say("rank", ranks="·".join(map(str, found.ranks)))
             if not aimed:
-                return place
+                return RankText.of(place, found.ranks, True)
             how = "all" if found.all_ranks else "random" if not found.readable else "one" if len(found.ranks) > 1 else ""
             place = say("aim.ally" if found.own_side else "aim.enemy", place=place)
-            return say("aim." + how, place=place) if how else place
+            return RankText.of(say("aim." + how, place=place) if how else place, found.ranks, found.own_side, say("mark." + how) if how else "")
 
         def plain(name, text):
             """The value of one known field in words; numbers stay as they are written."""
@@ -480,13 +486,27 @@ class DocumentPanel(QWidget):
             part, _, number = text.partition(" ")
             return f"{named(PREFIX + 'section.' + part)} {number}" if part in ("weapon", "armour") and number.isdigit() else keys(word("field", text))
 
+        def drawn(s, look):
+            """The same rows cut into the pieces a slide draws: groups of names, or small panels."""
+            if look == "chips":
+                out = []
+                for a, b in s.rows:
+                    groups = [WEIGHTED.fullmatch(g) for g in b.split(" / ")]
+                    if not all(groups):
+                        return ()
+                    out.append((keys(word("field", a)), tuple((g[2], tuple(map(keys, g[1].split(" + ")))) for g in groups)))
+                return tuple(out)
+            return tuple((keys(a), tuple(facts(b))) for a, b in s.rows) if look in ("panels", "boxes") else ()
+
         def section(s):
             """Rows in words; rows that are all named facts, and comparisons, also become a table."""
-            title, grid = named(s.title), ()
+            title, grid, look = named(s.title), (), next((v for k, v in LOOKS.items() if s.title.endswith("." + k)), "")
             if s.title.endswith("section.compare_base"):
                 rows = [(step(a), *changed(b)) for a, b in s.rows]
                 grid = (tuple(say("column." + c) for c in ("item", "original", "this")), tuple(rows))
                 rows = [(a, f"{b} → {c}") for a, b, c in rows]
+            elif s.title.rpartition(".")[2] in ("curio_results", "curio_items"):      # names of effects and items, not fields
+                rows = [(keys(a), keys(b)) for a, b in s.rows]
             else:
                 rows = [(keys(word("field", a)), " ".join(x for x in ("", plain(a, b)) if x) if a in NUMBER_PAIRS else value(b)) for a, b in s.rows]
                 split = [facts(b) for _, b in s.rows]
@@ -498,7 +518,7 @@ class DocumentPanel(QWidget):
                     first = say("column." + FIRST_COLUMN.get(s.title.rpartition(".")[2], "item"))
                     grid = ((first, *columns), tuple((a, *(dict(p).get(c, "") for c in columns)) for (a, _), p in zip(rows, split)))
             return DocSection(title, tuple(rows), page=s.page, note="" if s.note == AS_WRITTEN else named(s.note), grid=grid,
-                icons=s.icons if "image" in on else ())
+                icons=s.icons if "image" in on else (), codes=s.codes if "ids" in on else (), look=look, parts=drawn(s, look))
 
         entries = []
         for e in data.entries:
@@ -512,15 +532,20 @@ class DocumentPanel(QWidget):
             if "files" in on and e.files:
                 sections.append(DocSection(named("alpha.catalog.files"), tuple(("", f) for f in e.files), page=max((s.page for s in sections), default=0)))
             name = self.source_name(e.name, e.source_id, language) if e.name == e.source_label else e.name      # the town is named after its source
+            origin = " · ".join(x for x in (self.source_name(e.source_label, e.source_id, language), e.origin) if x) if "ids" in on else ""
+            numbers = sorted({s.page for s in sections if s.page}) if data.category_id in ("hero", "monster", "dungeon", "town") else ()
             entries.append(DocEntry(name, " · ".join(meta), e.description if "description" in on else "", tuple(sections),
-                e.image if "image" in on else None))
+                e.image if "image" in on else None, e.data_id if "ids" in on else "", origin,
+                tuple((n, say(f"page.{data.category_id}.{n}")) for n in numbers)))
         notes = [say("note.made", time=datetime.now().strftime("%Y-%m-%d %H:%M"), count=len(entries)),
             say("note.sources", sources=", ".join(dict.fromkeys(self.source_name(*s, language) for s in data.sources))), say("note." + data.document_type.value)]
         if data.skipped:
             notes.append(say("note.skipped", count=data.skipped))
         if data.images_left_out:
             notes.append(say("note.images_left_out", count=data.images_left_out))
-        return Document(self.title.text().strip() or say("hero"), tuple(notes), tuple(entries))
+        kind = re.split("[:：]", say("type." + data.document_type.value))[0].strip()
+        return Document(self.title.text().strip() or say("hero"), tuple(notes), tuple(entries), data.category_id,
+            f"{self.category_name(data.category_id, language)} / {kind}")
 
     def finish(self, purpose, document):
         if purpose == "preview":

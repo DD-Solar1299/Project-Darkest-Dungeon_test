@@ -55,7 +55,7 @@ def test_hero_document_from_list_to_file(window, tmp_path):
     panel.preview_button.click()
     settle()
     text = panel.preview.toPlainText()
-    assert "smite (Lv 2): 종류 근접 · 명중 90% · 피해 0% · 치명타 1% · 사용 위치 1·2열 · 대상 위치 적 1·2열 중 하나" in text and "[무기 단계]" in text
+    assert "smite (Lv 2): 종류 근접 · 명중 90% · 피해 0% · 치명타 1% · 사용 위치 1·2열 · 대상 위치 적 1·2열 중 하나" in text and "[장비 단계별 수치]" in text
     assert not re.search(r"alpha\.", text) and not list(tmp_path.glob("*.*"))
     for fmt in DocumentFormat:
         pick(panel.format, fmt)
