@@ -12,7 +12,6 @@ from uuid import uuid4
 import zipfile
 
 from dd_viewer.backend.discovery.sources import GAME_FOLDER, OVERWRITE, SourceCandidate, _game_binaries, game_data_folder, inspect_root
-from dd_viewer.backend.io_readonly import picked_path
 from dd_viewer.backend.services.common.source import WORKSHOP_FOLDER, workshop_folder
 from dd_viewer.shared.models.identity import SourceStatus, SourceType
 from dd_viewer.shared.models.mod_manager import ModDropView
@@ -216,7 +215,7 @@ def _unpack(source, inbox, cancelled):
 
 def add_mods(service, path, *, cancelled=lambda: False):
     """approved_write (registration, and the app's own ``user_mods``): register what one dropped path holds."""
-    path = picked_path(path)
+    path = Path(path)
     name, archive, unpacked = path.name, None, None
     try:
         if not path.is_absolute() or ".." in path.parts or path == path.parent:

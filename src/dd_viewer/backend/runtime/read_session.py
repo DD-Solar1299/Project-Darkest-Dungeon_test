@@ -415,7 +415,7 @@ class LocalReadSession:
                 return self._mod_folder(picked_path(command.path),command.confirmed,cancelled)
             if op is ReadOperation.ADD_MODS:
                 try:
-                    view=add_mods(self._source,Path(command.path),cancelled=cancelled)
+                    view=add_mods(self._source,picked_path(command.path),cancelled=cancelled)
                 except InterruptedError:
                     return Result(ResultStatus.CANCELLED)
                 return Result(ResultStatus.OK,view,verification=Verification.UNVERIFIED)

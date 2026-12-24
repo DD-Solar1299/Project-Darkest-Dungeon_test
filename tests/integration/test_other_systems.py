@@ -128,7 +128,7 @@ def test_a_folder_behind_a_link_is_read_at_its_real_place(home, service):
     linked = home / ".steam" / "steam" / "steamapps" / "common" / "DarkestDungeon"
     assert inspect_root(linked, BASE).status is SourceStatus.INVALID              # the read boundary itself stays strict
     assert picked_path(linked) == game
-    assert add_mods(service, linked / "mods").added[0][1] == "one"
+    assert add_mods(service, picked_path(linked / "mods")).added[0][1] == "one"
     assert service.list_scopes()[0].root == game / "mods" / "one"
     (game / "persist.game.json").write_bytes(b"x")
     assert read_profile(linked, ("persist.game.json",), max_bytes=10)[0].state == "read"
