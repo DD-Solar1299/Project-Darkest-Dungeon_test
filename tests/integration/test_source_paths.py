@@ -318,3 +318,153 @@ def test_choosing_the_game_that_is_shown(steam, screen):
     assert panel.use_game.isVisibleTo(panel) and panel.use_game.isEnabled()
     panel.use_game.click(); panel.wait()
     assert [os.path.basename(r.path) for r in panel.rows] == ["Black Reliquary"] and not panel.use_game.isEnabled()
+
+
+def test_folders_can_be_registered_while_the_game_is_being_read(steam, screen, monkeypatch):
+    """Reading a whole game takes a minute or more; the other types must not wait for it."""
+    from threading import Event
+    from dd_viewer.backend.services.common import scanner
+    gate, started, plain = Event(), Event(), scanner.scan
+
+    def slow(scope, *, cancelled, **options):
+        started.set()
+        while not gate.is_set():
+            if cancelled():
+                break
+            time.sleep(.002)
+        return plain(scope, cancelled=cancelled, **options)
+    monkeypatch.setattr(scanner, "scan", slow)
+    window, panel = screen()
+    bridge = window.bridge
+
+    def until(done):
+        end = time.monotonic() + 10
+        while not done():
+            assert time.monotonic() < end
+            QApplication.processEvents()
+            time.sleep(.002)
+    try:
+        window.open_route("data.base")
+        panel.path.setText(str(steam / "common" / "DarkestDungeon")); panel.preview.click(); panel.wait()
+        panel.register.click()
+        until(lambda: started.is_set() and bridge.accepting_aside)
+        for route, total in (("data.local", 3), ("data.steam", 5)):
+            window.open_route(route)
+            assert panel.path.isEnabled() and panel.browse.isEnabled() and panel.browse_many.isEnabled() and panel.kind.isEnabled()
+            panel.preview.click()
+            until(lambda: panel.candidate is not None)
+            assert panel.register.isEnabled() and not panel.refresh.isEnabled()
+            panel.register.click()
+            until(lambda: len(panel.all_rows) == total)
+            assert bridge.busy and "개 남았습니다" in panel.preview_note.text()
+        panel.path.setText(str(steam / "workshop")); panel.preview.click()              # an error is shown beside the button
+        until(lambda: not bridge._aside and panel.preview_note.text())
+        assert bridge.busy
+    finally:
+        gate.set()
+    panel.wait()
+    assert {r.scan_state for r in panel.all_rows} == {"READY"} and not panel.read_queue
+
+
+def test_what_was_read_is_there_after_a_restart(steam, screen, monkeypatch):
+    from dd_viewer.backend.services.common import scanner
+    scans, plain = [], scanner.scan
+    monkeypatch.setattr(scanner, "scan", lambda scope, **o: scans.append(scope.root.name) or plain(scope, **o))
+    window, panel = screen()
+    game = steam / "common" / "DarkestDungeon"
+    for route, path in (("data.base", game), ("data.local", game / "mods")):
+        window.open_route(route)
+        panel.path.setText(str(path)); panel.preview.click(); panel.wait(); panel.register.click(); panel.wait()
+    files = [r.committed_files for r in panel.rows]
+    screen.stop()
+    (game / "mods" / "two" / "effects" / "a.effects.darkest").write_text('effect: .name "find_changed"', encoding="utf-8")
+    scans.clear()
+    window, panel = screen()
+    assert scans == [] and [r.scan_state for r in panel.rows] == ["READY", "READY", "CHANGED"]
+    assert [r.committed_files for r in panel.rows] == files
+    window.open_route("data.local")
+    assert "바뀜" in panel.source_list.item(1).text() and "1개" in panel.source_note.text()
+    panel.run_source_action(); panel.wait()                          # reads the changed one only
+    assert scans == ["two"] and {r.scan_state for r in panel.rows} == {"READY"}
+
+
+def test_the_saved_index_is_used_only_when_it_can_be_trusted(steam, tmp_path):
+    from dd_viewer.bootstrap import INDEX_FOLDER
+    app = tmp_path / "app"
+    first = Session(app)
+    first.register(steam / "common" / "DarkestDungeon", BASE)
+    first.register(steam / "workshop" / "content" / "262060", STEAM)
+    seen = first.found()
+    second = Session(app)                                            # a second window: its own index, nothing is lost
+    assert {r.scan_state for r in second.rows()} == {"NOT_SCANNED"}
+    second.session.close(); first.session.close()
+
+    again = Session(app)
+    assert again.found() == seen
+    again.on(R.REMOVE, again.rows()[1].ref)
+    assert again.on(R.REFRESH, again.rows()[0].ref).status is ResultStatus.OK       # generations go on after a restart
+    left = again.found()
+    assert len(left) == len(seen) - 1
+    again.session.close()
+    again = Session(app)
+    assert again.found() == left
+    again.session.close()
+
+    file = app / INDEX_FOLDER / "index.sqlite"
+    for damage in (b"not a database" * 100, b""):
+        file.write_bytes(damage)
+        made = Session(app)
+        assert {r.scan_state for r in made.rows()} == {"NOT_SCANNED"}
+        assert made.on(R.REFRESH, made.rows()[0].ref).status is ResultStatus.OK
+        made.session.close()
+        made = Session(app)
+        assert made.rows()[0].scan_state == "READY"
+        made.session.close()
+
+
+def test_another_version_reads_the_originals_again(tmp_path):
+    from dd_viewer.backend.index.store import saved_store
+    store = saved_store(tmp_path, "one")
+    with store._write_transaction():
+        store._db.execute("UPDATE index_meta SET revision=7")
+    store.close()
+    store = saved_store(tmp_path, "one")
+    assert store.revision == 7
+    store.close()
+    store = saved_store(tmp_path, "two")
+    assert store.revision == 0
+    store.distrust(); store.close()
+    assert not list(tmp_path.glob("index.sqlite*"))
+
+
+def test_a_replaced_folder_does_not_show_the_old_content(steam, session, tmp_path):
+    made = session()
+    made.register(steam / "common" / "DarkestDungeon", BASE)
+    made.session.close()
+    game = steam / "common" / "DarkestDungeon"
+    game.rename(tmp_path / "away")
+    folder(game, "find_other", game=True)
+    made = session()
+    assert made.rows()[0].scan_state == "NOT_SCANNED" and made.found() == []
+
+
+def test_several_games_are_registered_at_once_under_their_folder_names(steam, session, screen):
+    common = steam / "common"
+    folder(common / "Tool", "find_tool")                             # has files of a game, is not one
+    window, panel = screen()
+    window.open_route("data.base")
+    # Picked one by one, the way the dialog returns them (it adds the folder it is in).
+    (common / "Notes").mkdir()
+    panel.pick_folders([str(common), str(common / "Black Reliquary"), str(common / "DarkestDungeon"), str(common / "Notes" )]); panel.wait()
+    note = panel.preview_note.text()
+    assert "2개를 찾았습니다: DarkestDungeon, Black Reliquary" in note and "Notes" in note
+    panel.register.click(); panel.wait()
+    assert [r.path for r in panel.all_rows if r.scan_state == "READY"] == [str(common / "DarkestDungeon"), str(common / "Black Reliquary")] and len(panel.all_rows) == 2
+    assert "기본 게임 · DarkestDungeon" in panel.source_list.item(0).text()
+    assert [r.in_use for r in panel.all_rows] == [True, False]
+    screen.stop()
+
+
+def test_the_folder_around_the_games_finds_all_of_them(steam, session):
+    view = session().preview(steam / "common", BASE)
+    assert [name for _, name in view.found] == ["DarkestDungeon", "Black Reliquary"]

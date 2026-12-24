@@ -18,6 +18,7 @@ from dd_viewer.shared.contracts.workspace_store import StoreIntent
 from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent
 
 SOURCE_TYPES=(SourceType.BASE_GAME,SourceType.LOCAL_MOD,SourceType.STEAM_MOD,SourceType.USER_CUSTOM)
+MAX_PICKED=64        # folders picked at once
 
 
 class ReadOperation(str,Enum):
@@ -69,6 +70,7 @@ class CandidateView:
     found: tuple[tuple[SourceType,str],...] = ()    # what registering would add, in order
     known: int = 0                                  # already registered
     moved: tuple[str,str] | None = field(default=None,repr=False)   # (name, old path): this folder was registered there
+    unusable: tuple[str,...] = ()                   # names of picked folders that hold nothing of this type
 
 
 @dataclass(frozen=True,slots=True)
@@ -86,6 +88,7 @@ class SourceUpdate:
 class ReadCommand:
     operation: ReadOperation
     path: str | None = field(default=None,repr=False)
+    paths: tuple[str,...] = field(default=(),repr=False)     # PREVIEW only: several folders looked at together
     source_type: SourceType | None = None
     token: UUID | None = None
     source_id: UUID | None = None
@@ -139,6 +142,8 @@ class ReadCommand:
                     raise ValueError("distinct languages required")
         elif any(v is not None for v in (self.loc_file,self.loc_source_language,self.loc_target_language)):
             raise ValueError("unexpected localization selection")
+        if self.paths and self.operation is not ReadOperation.PREVIEW:
+            raise ValueError("unexpected source paths")
         if type(self.standing_preview) is not bool or (self.standing_preview and (self.operation is not ReadOperation.VIEW_LIST or not isinstance(self.query,Query) or self.query.scope!='hero_list')):
             raise ValueError("standing preview is a hero list option")
         if type(self.roster_preview) is not bool or (self.roster_preview and (self.operation is not ReadOperation.VIEW_LIST or not isinstance(self.query,Query) or self.query.scope!='hero_list')):
@@ -235,6 +240,8 @@ class ReadCommand:
         if self.operation is ReadOperation.PREVIEW:
             if not isinstance(self.path,str) or not self.path.strip() or not isinstance(self.source_type,SourceType) or self.source_type not in SOURCE_TYPES:
                 raise ValueError("explicit source path/type required")
+            if not isinstance(self.paths,tuple) or len(self.paths)>MAX_PICKED or any(not isinstance(p,str) or not p.strip() for p in self.paths):
+                raise ValueError("explicit source paths required")
         elif self.operation is ReadOperation.REGISTER:
             require_uuid(self.token,"candidate token")
             if not self.confirmed:

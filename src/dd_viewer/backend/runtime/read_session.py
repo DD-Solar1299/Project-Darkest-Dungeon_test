@@ -3,6 +3,7 @@ One owning thread, no Qt. A01 and A05 remain independent; no service-to-service
 registration/index call. The fixed refresh handler consumes A04. No disk storage.
 """
 from dataclasses import replace
+import sqlite3
 from pathlib import Path
 from uuid import uuid4
 from dd_viewer.shared.contracts.read_session import ReadOperation,ReadCommand,SourceRow,CandidateView,SourceUpdate,SOURCE_TYPES
@@ -50,6 +51,38 @@ class LocalReadSession:
         self._generation={}
         self._blocked=set()
         self._notes={}
+        self._restored=False
+
+    def _restore(self,cancelled):
+        """Once per run: sources read in an earlier run are usable at once. A folder whose files look different
+        keeps its old content on the screens and is named as changed; nothing is read again here."""
+        saved=getattr(self._index,"saved_sources",dict)()
+        if not saved:
+            return
+        scopes={s.ref.source_id:s for s in self._source.list_scopes()}
+        self._index.reconcile_retired_sources(self._registry.snapshot().retired_source_ids,
+            expected_index_revision=self._index.plan_refresh(()).index_revision)
+        usable=[]
+        for sid,(revision,generation,stale,files) in saved.items():
+            self._generation[sid]=generation
+            scope=scopes.get(sid)
+            if scope is None:
+                continue
+            self._blocked.add(sid)              # until the folder proves to be the one that was read
+            if (scope.ref.source_revision!=revision or not scope.root.is_dir()
+                    or self._index.plan_refresh((scope,)).items[0].need not in (RefreshNeed.READY,RefreshNeed.NEEDS_REFRESH)):
+                continue
+            observation,valid=self._source.revalidate(sid)
+            if valid:
+                self._observations[sid]=observation.status
+                usable.append((scope,stale,files))
+        # The listings are read a few folders at a time; the index itself is asked by this thread only.
+        fresh=self._index.unchanged([scope for scope,stale,_ in usable if not stale],cancelled)
+        for scope,stale,files in usable:
+            sid=scope.ref.source_id
+            self._blocked.discard(sid)
+            self._counts[sid]=files
+            self._states[sid]="STALE" if stale else "READY" if sid in fresh else "CHANGED"
 
     def _note(self,scope):
         key=(scope.ref.source_id,scope.ref.source_revision)
@@ -80,8 +113,24 @@ class LocalReadSession:
     def _suggested(self):
         return tuple((kind,str(folder)) for kind,folder in self._source.suggested_folders())
 
-    def _preview(self,path,kind,cancelled):
-        found=look(self._source,path,kind,cancelled=cancelled)
+    def _look(self,paths,kind,cancelled):
+        """(candidates of all picked folders, names of the folders without a usable one)"""
+        found,unusable=[],[]
+        for path in paths:
+            rows=look(self._source,path,kind,cancelled=cancelled)
+            if len(paths)>1 and not any(c.status is SourceStatus.CANDIDATE for c in rows):
+                unusable.append(path.name)       # also an empty folder: it was most likely picked by mistake
+                if found or path!=paths[-1]:
+                    continue
+            found+=[c for c in rows if all(c.path!=other.path for other in found)]
+        if len(found)>1:
+            # Usable ones first. The first game registered is the one shown: the original comes before Black Reliquary.
+            found.sort(key=lambda c:(c.status not in (SourceStatus.CANDIDATE,SourceStatus.EMPTY),
+                kind is SourceType.BASE_GAME and c.status is SourceStatus.CANDIDATE and bool(source_note(c.path,kind))))
+        return found,tuple(unusable)
+
+    def _preview(self,paths,shown,kind,cancelled):
+        found,unusable=self._look(paths,kind,cancelled)
         token=uuid4()
         self._candidate=(token,tuple(found),self._registry.snapshot().revision)
         first=found[0]
@@ -91,9 +140,9 @@ class LocalReadSession:
         paths={(s.root,s.root_identity) for s in scopes} if len(usable)>1 else ()     # in a folder of mods the type does not matter
         new=tuple(c for c in usable if (c.path,c.source_type,c.root_identity) not in known and (c.path,c.root_identity) not in paths)
         before=self._source.moved_from(first) if usable else None
-        return Result(ResultStatus.OK,CandidateView(token,kind,str(path),first.status,first.reasons,
+        return Result(ResultStatus.OK,CandidateView(token,kind,shown,first.status,first.reasons,
             tuple((c.source_type,c.project_title or c.path.name) for c in new),len(usable)-len(new),
-            (before.root.name,str(before.root)) if before is not None else None),verification=Verification.UNVERIFIED)
+            (before.root.name,str(before.root)) if before is not None else None,unusable),verification=Verification.UNVERIFIED)
 
     def _moved(self,scopes):
         """The old content of these sources is not shown any more; the new folder is read next."""
@@ -184,6 +233,17 @@ class LocalReadSession:
             return problem(ErrorCode.INVALID_INPUT,"session.invalid_command")
         if cancelled():
             return Result(ResultStatus.CANCELLED)
+        try:
+            if not self._restored:
+                self._restored=True
+                self._restore(cancelled)
+            return self._execute(command,cancelled)
+        except sqlite3.DatabaseError as error:
+            if not isinstance(error,sqlite3.OperationalError):
+                self._index.distrust()          # a damaged file is made again at the next start
+            raise
+
+    def _execute(self,command,cancelled):
         op=command.operation
         try:
             if op is ReadOperation.WORKSPACE:
@@ -216,12 +276,12 @@ class LocalReadSession:
                 return self._update("source.list")
             if op is ReadOperation.PREVIEW:
                 self._candidate=None
-                path=picked_path(command.path)
-                if not path.is_absolute() or ".." in path.parts or path==path.parent or any(
-                    path==p or path.is_relative_to(p) for p in self._protected_roots):
+                paths=tuple(dict.fromkeys(picked_path(p) for p in command.paths or (command.path,)))
+                if any(not path.is_absolute() or ".." in path.parts or path==path.parent or any(
+                    path==p or path.is_relative_to(p) for p in self._protected_roots) for path in paths):
                     return problem(ErrorCode.INVALID_PATH,"source.protected_or_invalid_path")
                 try:
-                    return self._preview(path,command.source_type,cancelled)
+                    return self._preview(paths,command.path if command.paths else str(paths[0]),command.source_type,cancelled)
                 except InterruptedError:
                     return Result(ResultStatus.CANCELLED)
             if op is ReadOperation.USE_GAME:
@@ -280,12 +340,18 @@ class LocalReadSession:
                 try:
                     report,published=self._index.refresh(scope,expected_revision=scope.ref.source_revision,
                         generation=generation,cancelled=check_cancel)
-                except Exception:
+                except Exception as error:
+                    if isinstance(error,sqlite3.DatabaseError) and not isinstance(error,sqlite3.OperationalError):
+                        self._index.distrust()
                     # A thrown exception may be after publication; don't claim rollback.
                     self._states[sid]="UNKNOWN"
                     self._counts.pop(sid,None)
                     self._blocked.add(sid)
                     return self._update("source.refresh_outcome_unknown",partial=True)
+                if all(s.ref!=scope.ref for s in self._source.list_scopes()):
+                    # The registration was changed while this was read (another folder now): that one is read next.
+                    self._blocked.add(sid)
+                    return self._update("source.refresh_not_published",partial=True)
                 if published:
                     self._counts[sid]=len(report.entries)
                     self._states[sid]="READY"

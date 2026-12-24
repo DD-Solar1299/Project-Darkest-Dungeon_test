@@ -27,6 +27,8 @@ class SyncBridge(QObject):
     completed=Signal(object,object)
     event=Signal(object)
     external_completed=Signal(object,object)
+    aside_completed=Signal(object,object)
+    accepting_aside=False
     diagnostics_changed=Signal()
 
     def __init__(self,session):

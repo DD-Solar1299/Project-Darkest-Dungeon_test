@@ -1,14 +1,14 @@
 """P01 source/settings and search presentation. No direct filesystem or DB access."""
 from dataclasses import dataclass
-from pathlib import PureWindowsPath
+from pathlib import Path,PureWindowsPath
 from PySide6.QtCore import Qt,QTimer,Signal
-from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,QPushButton,
+from PySide6.QtWidgets import (QAbstractItemView,QListView,QTreeView,QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,QPushButton,
     QListWidget,QListWidgetItem,QMessageBox,QDialog,QDialogButtonBox,QCheckBox,QFileDialog,QPlainTextEdit)
 from dd_viewer.frontend.components.primitives import ActionButton,TextField,SelectField,label as plain_label,CommittedSearchInput
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.dialogs import confirm as confirm_dialog,MultiSelectDialog
 from dd_viewer.frontend.components.state import ViewStateLabel,Presentation,DataState,PermissionDisplay,from_result,count_text
-from dd_viewer.shared.contracts.read_session import (ReadCommand,ReadOperation,SOURCE_TYPES,SourceUpdate,CandidateView)
+from dd_viewer.shared.contracts.read_session import (ReadCommand,ReadOperation,MAX_PICKED,SOURCE_TYPES,SourceUpdate,CandidateView)
 from dd_viewer.shared.contracts.query import Query,PageRequest
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.identity import SourceType,SourceStatus,RecordRef
@@ -28,6 +28,7 @@ TYPES={
 ROUTES=dict(zip(("data.base","data.local","data.steam","data.custom"),SOURCE_TYPES))
 
 SP="alpha.sourcepaths."
+ASIDE=(ReadOperation.PREVIEW,ReadOperation.REGISTER)     # possible while a source is being read
 CHANGES=(ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.USE_GAME,ReadOperation.RELOCATE)
 
 
@@ -53,6 +54,7 @@ class ReadPanel(QWidget):
         self.all_rows=()             # also games that are registered but not in use, with their mods
         self.rows_observed=False
         self.suggested={}            # source type -> usual folder of its mods
+        self.picked=("",())          # (text shown in the path field, folders) of the last pick of several
         self.filled=""               # path this screen put into the field itself
         self.relocating=None         # row waiting for the folder it was moved to
         self.outcome_ids=set()
@@ -90,9 +92,12 @@ class ReadPanel(QWidget):
         self.path.setMaxLength(32768)
         self.browse=ActionButton()
         self.browse.clicked.connect(self.browse_folder)
+        self.browse_many=ActionButton()
+        self.browse_many.clicked.connect(self.browse_folders)
         path_row=QHBoxLayout()
         path_row.addWidget(self.path,1)
         path_row.addWidget(self.browse)
+        path_row.addWidget(self.browse_many)
         self.kind_hint=plain_label()
         self.kind_hint.setWordWrap(True)
         self.kind_hint.setProperty("tone","muted")
@@ -251,6 +256,7 @@ class ReadPanel(QWidget):
         shell.search.compositionChanged.connect(self.composition_changed)
         shell.search.returnPressed.connect(self.enter_search)
         bridge.completed.connect(self.completed)
+        bridge.aside_completed.connect(self.completed_aside)
         bridge.event.connect(self.task_event)
         self.translate()
         self.show_route("home")
@@ -288,6 +294,8 @@ class ReadPanel(QWidget):
             else:reasons.append(reason)  # Raw marker names and unknown evidence are never rewritten.
         details=status+" · "+ui(status_keys.get(status,status))+" · "+", ".join(reasons)
         lines=self.candidate_lines(data)
+        if data.unusable:
+            lines.append(ui(SP+"unusable").format(count=len(data.unusable),names=self.names(data.unusable)))
         self.preview_note.setText("\n".join(lines) if data.found or data.known else "\n".join((details,*lines)))
         self.preview_note.setToolTip(details if data.found or data.known else "")
 
@@ -352,7 +360,7 @@ class ReadPanel(QWidget):
         elif self._state_shown is not None and self.task_status.text()==self._state_shown:
             self.task_status.setText(self._state_text())
         t=self.t
-        self.session_note.setText(self.shell.ui("alpha.fa08.read_panel.8")
+        self.session_note.setText(self.shell.ui(SP+"saved_note")
             if self.shell.app_data_root is not None else self.shell.ui("label.session_only_registration_cleared_on_exit_read_only_originals"))
         self.path.setPlaceholderText(self.shell.ui("hint.absolute_path_of_selected_source_folder"))
         self.path.setAccessibleName(self.shell.ui("hint.source_path"))
@@ -367,7 +375,7 @@ class ReadPanel(QWidget):
             self.field.setItemText(i,self.shell.ui(key) if key else "ID")
         for i,key in enumerate(("label.contains","label.prefix","label.exact")):
             self.match.setItemText(i,self.shell.ui(key))
-        for widget,key in ((self.browse,"action.browse"),(self.preview,"action.preview"),
+        for widget,key in ((self.browse,"action.browse"),(self.browse_many,SP+"browse_many"),(self.preview,"action.preview"),
             (self.register,"action.register_and_refresh"),(self.refresh,"action.verify_refresh"),
             (self.use_game,SP+"use_game"),(self.relocate,SP+"relocate"),(self.open_overwrite,SP+"open_overwrite"),
             (self.remove,"action.remove_registration"),(self.settings_link,"label.path_settings"),
@@ -466,10 +474,10 @@ class ReadPanel(QWidget):
         self.update_buttons()
 
     def browse_folder(self):
-        if not self.bridge.accepting or not self.browse.isEnabled():
+        if not self.can_register() or not self.browse.isEnabled():
             return
         path=QFileDialog.getExistingDirectory(self,self.shell.ui("label.select_source_folder"))
-        if not path or not self.bridge.accepting:
+        if not path:
             return
         # QLineEdit truncates long strings; never submit a truncated source path.
         if len(path.encode("utf-16-le",errors="surrogatepass"))//2>self.path.maxLength():
@@ -477,20 +485,66 @@ class ReadPanel(QWidget):
             self.preview_note.setText(self.shell.ui("error.code.invalid_input"))
             return
         self.path.setText(path)
-        if self.bridge.accepting:
+        if self.can_register():
             self.preview_source()     # reading only; saves a step
 
+    def browse_folders(self):
+        """Several folders at once. The folder dialog of the system picks one only, so this is Qt's own."""
+        if not self.can_register():
+            return
+        dialog=QFileDialog(self,self.shell.ui(SP+"browse_many_title"),self.start_folder())
+        dialog.setFileMode(QFileDialog.FileMode.Directory)
+        dialog.setOption(QFileDialog.Option.ShowDirsOnly,True)
+        dialog.setOption(QFileDialog.Option.DontUseNativeDialog,True)
+        dialog.setLabelText(QFileDialog.DialogLabel.LookIn,self.shell.ui("hint.source_path"))
+        for name in ("fileTypeLabel","fileTypeCombo"):      # folders only; there is nothing to choose
+            extra=dialog.findChild(QWidget,name)
+            if extra is not None:
+                extra.hide()
+        for view in (*dialog.findChildren(QListView,"listView"),*dialog.findChildren(QTreeView)):
+            view.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        if dialog.exec():
+            self.pick_folders(dialog.selectedFiles())
+
+    def start_folder(self):
+        """Where picking several starts: the folder around the last registered source of this type."""
+        kind=self.current_kind()
+        row=next((r for r in reversed(self.all_rows) if r.ref.source_type is kind),None)
+        return str(Path(row.path).parent) if row is not None else self.suggested.get(kind,"")
+
+    def pick_folders(self,paths):
+        paths=tuple(dict.fromkeys(paths))
+        # The dialog also returns the folder it is in when a folder inside it was picked.
+        paths=tuple(p for p in paths if not any(other!=p and Path(other).is_relative_to(p) for other in paths))
+        if not paths:
+            return
+        text=paths[0] if len(paths)==1 else " | ".join(paths)     # "|" cannot be in a Windows folder name
+        if len(paths)>MAX_PICKED or len(text.encode("utf-16-le",errors="surrogatepass"))//2>self.path.maxLength():
+            self.invalidate_candidate()
+            self.preview_note.setText(self.shell.ui(SP+"too_many_picked").format(count=MAX_PICKED))
+            return
+        self.picked=(text,paths if len(paths)>1 else ())
+        self.path.setText(text)
+        if self.can_register():
+            self.preview_source()
+
+    def can_register(self):
+        """Folders can be looked at and registered when nothing runs, and also while a source is being read."""
+        return self.bridge.accepting or self.bridge.accepting_aside
+
     def preview_source(self):
-        if self.bridge.busy or not self.path.text().strip():
+        if not self.can_register() or not self.path.text().strip():
             return
         self.outcome=None
         self.relocating=None
         self.invalidate_candidate()
-        self.submit(ReadCommand(ReadOperation.PREVIEW,path=self.path.text(),source_type=SourceType(self.kind.currentData())))
+        text,paths=self.picked
+        self.submit(ReadCommand(ReadOperation.PREVIEW,path=self.path.text(),paths=paths if text==self.path.text() else (),
+            source_type=SourceType(self.kind.currentData())))
 
     def register_source(self):
         candidate=self.candidate
-        if candidate is None or self.bridge.busy:
+        if candidate is None or not self.can_register():
             return
         message=self.shell.ui(SP+"ask_many").format(count=len(candidate.found)) if len(candidate.found)>1 else self.shell.ui("alpha.fa08.read_panel.7") if self.shell.app_data_root is not None else self.shell.ui("status.register_for_this_session_and_run_a_read_only_verification_refresh")
         if not self.confirm(message):
@@ -615,11 +669,11 @@ class ReadPanel(QWidget):
     def update_buttons(self):
         busy=self.bridge.busy
         available=self.bridge.accepting
-        self.preview.setEnabled(available and bool(self.path.text().strip()))
-        self.path.setEnabled(not busy)
-        self.kind.setEnabled(not busy)
-        self.browse.setEnabled(not busy)
-        self.register.setEnabled(available and self.candidate is not None and self.candidate.status in (SourceStatus.CANDIDATE,SourceStatus.EMPTY)
+        registering=self.can_register()
+        self.preview.setEnabled(registering and bool(self.path.text().strip()))
+        for w in (self.path,self.kind,self.browse,self.browse_many):
+            w.setEnabled(registering or not busy)
+        self.register.setEnabled(registering and self.candidate is not None and self.candidate.status in (SourceStatus.CANDIDATE,SourceStatus.EMPTY)
             and bool(self.candidate.found or self.candidate.moved or not self.candidate.known))
         self.refresh.setEnabled(available and self.selected_row() is not None)
         self.remove.setEnabled(available and self.selected_row() is not None)
@@ -759,6 +813,10 @@ class ReadPanel(QWidget):
             self.render_loc_result()
 
     def submit(self,command):
+        if command.operation in ASIDE and self.bridge.accepting_aside:
+            self.bridge.submit_aside(command)          # answered by completed_aside; the reading goes on
+            self.update_buttons()
+            return True
         if not self.bridge.accepting:
             self.task_status.setText(self.shell.ui("status.worker_unavailable_or_busy"))
             return False
@@ -950,11 +1008,7 @@ class ReadPanel(QWidget):
                     self.render_candidate()
                     self.candidate=None
         elif isinstance(data,CandidateView):
-            if self.registration.isVisible() and self.path.text()==command.path and SourceType(self.kind.currentData())==data.source_type:
-                self.candidate=data
-                self.render_candidate()
-            else:
-                self.invalidate_candidate()
+            self.show_candidate(command,data)
         if command.operation is ReadOperation.SEARCH and self.submitted_epoch==self.query_epoch:
             if result.status in (ResultStatus.OK,ResultStatus.PARTIAL):
                 self.current_page=data
@@ -1003,6 +1057,7 @@ class ReadPanel(QWidget):
         elif result.status is ResultStatus.ERROR and result.errors:
             self.task_status.setText(self.shell.ui(result.errors[0].message_key))
             if command.operation in (ReadOperation.PREVIEW,ReadOperation.REGISTER,ReadOperation.RELOCATE):
+                self.outcome=None
                 self.preview_note.setText(self.shell.ui(result.errors[0].message_key))   # beside the button that was pressed
                 self.relocating=None
         if command.operation in CHANGES:
@@ -1021,6 +1076,32 @@ class ReadPanel(QWidget):
             self.pending_search=False
             self.run_search()
         self.suggestionsChanged.emit()
+
+    def show_candidate(self,command,data):
+        if self.registration.isVisible() and self.path.text()==command.path and SourceType(self.kind.currentData())==data.source_type:
+            self.candidate=data
+            self.render_candidate()
+        else:
+            self.invalidate_candidate()
+
+    def completed_aside(self,command,result):
+        """A folder was looked at or registered while another source is being read; new sources wait their turn."""
+        data=result.data
+        if isinstance(data,SourceUpdate):
+            self.all_rows=data.rows
+            self.rows=tuple(row for row in data.rows if row.in_use)
+            self.suggested=dict(data.suggested)
+            self.read_queue+=[ref for ref in (data.refresh_ref,*data.pending) if ref is not None]
+            self.render_sources()
+            self.shell.sources_changed()
+            self.registered(command,data)
+            self.read_next_source()          # when the reading ended in the meantime
+        elif isinstance(data,CandidateView):
+            self.show_candidate(command,data)
+        elif result.status is ResultStatus.ERROR and result.errors:
+            self.outcome=None
+            self.preview_note.setText(self.shell.ui(result.errors[0].message_key))
+        self.update_buttons()
 
     def registered(self,command,data):
         """Say what the registration did; the path field is ready for the next folder."""
@@ -1091,7 +1172,7 @@ class ReadPanel(QWidget):
 
     # -- sources the search cannot see yet ----------------------------
     def unread_rows(self):
-        return [row for row in self.rows if row.ref.source_type in self.selected_types and row.scan_state=="NOT_SCANNED"]
+        return [row for row in self.rows if row.ref.source_type in self.selected_types and row.scan_state in ("NOT_SCANNED","CHANGED")]
 
     def source_message(self):
         """(what the search cannot see, name of the button that helps)"""
@@ -1104,7 +1185,10 @@ class ReadPanel(QWidget):
         elif not any(row.ref.source_type in self.selected_types for row in self.rows):
             text=ui("alpha.topbar.none_selected")
         elif unread:
-            text,action=ui("alpha.topbar.not_read").format(count=len(unread)),ui("alpha.topbar.read_now")
+            missing=sum(row.scan_state=="NOT_SCANNED" for row in unread)
+            text=" ".join((*((ui("alpha.topbar.not_read").format(count=missing),) if missing else ()),
+                *((ui(SP+"changed_sources").format(count=len(unread)-missing),) if len(unread)>missing else ())))
+            action=ui("alpha.topbar.read_now")
         return text,action
 
     def update_source_note(self):

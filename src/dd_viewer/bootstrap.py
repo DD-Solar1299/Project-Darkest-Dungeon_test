@@ -1,4 +1,5 @@
 """Composition root: UI and fixed local read-session adapters."""
+import hashlib
 import sys
 import os
 from pathlib import Path
@@ -15,7 +16,7 @@ from dd_viewer.backend.services.common.viewer import ViewerService
 from dd_viewer.backend.services.common.relations import RelationService
 from dd_viewer.backend.settings.registration import RegistrationRepository
 from dd_viewer.backend.settings.session_storage import SessionRegistrationStorage
-from dd_viewer.backend.index.store import IndexStore
+from dd_viewer.backend.index.store import IndexStore,saved_store
 from dd_viewer.backend.runtime.read_session import LocalReadSession
 from dd_viewer.frontend.app.shell import AppShell
 from dd_viewer.frontend.app.task_bridge import TaskBridge
@@ -32,13 +33,32 @@ APP_ROUTES=(*READ_ROUTES,'favorites','resume','hero.list','hero.viewer','hero.bu
     'monster.list','dungeon.list','hamlet.list','codex.trinket','codex.quirk','codex.disease','codex.effect','codex.buff','curio.list','tools.translation')
 
 
+INDEX_FOLDER="index"
+
+
+def index_key():
+    """Names the program that made a saved index. Reading rules may change with any build, so another build reads
+    the originals again. A packaged program is told apart by its executable, a source folder by its files."""
+    try:
+        release=version("dd-viewer")
+    except PackageNotFoundError:
+        release="unknown"
+    if getattr(sys,"frozen",False):
+        files=[Path(sys.executable)]
+    else:
+        package=Path(__file__).parent
+        files=sorted(p for part in ("backend","shared") for p in (package/part).rglob("*.py"))
+    marks=[(p.name,p.stat().st_size,p.stat().st_mtime_ns) for p in files]
+    return release+" "+hashlib.sha256(repr(marks).encode("utf-8")).hexdigest()
+
+
 def create_read_session(*, protected_roots=(), registration_storage=None, app_root=None):
-    """Called on the owning worker thread; all settings/index state is volatile."""
+    """Called on the owning worker thread. With an app data folder and saved registrations the index is kept there."""
     registry=RegistrationRepository(registration_storage if registration_storage is not None else SessionRegistrationStorage())
     from dd_viewer.backend.services.common.mod_drop import FOLDER as USER_MODS
     source=SourceService(registry,protected_roots=protected_roots,
         managed_root=Path(app_root)/USER_MODS if app_root is not None else None)
-    store=IndexStore()
+    store=IndexStore() if app_root is None or registration_storage is None else saved_store(Path(app_root)/INDEX_FOLDER,index_key())
     index=IndexService(ScannerService(),ParserService(),store)
     from dd_viewer.backend.runtime.workspace_session import LocalWorkspaceSession
     from dd_viewer.backend.services.common.localization import LocalizationService

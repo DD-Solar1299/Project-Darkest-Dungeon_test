@@ -1,8 +1,11 @@
-"""I05 SQLite in-memory implementation. Persistent app DB and recovery gated.
+"""I05 SQLite implementation: in memory, or in the app data folder (``saved_store``) so that what was read
+is still there after a restart. The file is a cache: it is thrown away whenever it cannot be trusted.
 One owning thread, SQL bindings, atomic publication and stable identity during cache rebuild.
 """
 import json
 import hashlib
+import logging
+from pathlib import Path
 import sqlite3
 from contextlib import contextmanager
 from collections.abc import Mapping
@@ -105,17 +108,61 @@ def _parse_json(parsed):
             for node in parsed.nodes], "structured": _pack(parsed.structured)}, ensure_ascii=False, allow_nan=False)
 
 
+class SavedIndexOutdated(ValueError):
+    """The saved index was made by another version of the program and is read again from the originals."""
+
+
+def _remove(path):
+    for name in (path, Path(str(path) + "-wal"), Path(str(path) + "-shm")):
+        Path(name).unlink(missing_ok=True)
+
+
+def saved_store(folder, cache_key):
+    """The index kept in ``folder``. A file of another version or a damaged one is replaced by an empty index;
+    when the folder cannot be used (read-only, or in use by a second window) the index lives in memory."""
+    path = Path(folder) / "index.sqlite"
+    log = logging.getLogger("dd_viewer")
+    for _ in range(2):
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            return IndexStore(path=path, cache_key=cache_key)
+        except (sqlite3.OperationalError, OSError):
+            log.warning("The saved index cannot be used; this run keeps it in memory", exc_info=True)
+            break
+        except (sqlite3.DatabaseError, SavedIndexOutdated) as error:
+            log.info("The saved index is made again: %s", error)
+            try:
+                _remove(path)
+            except OSError:
+                break
+    return IndexStore()
+
+
 class IndexStore:
-    def __init__(self, *, checkpoint: IdentityCheckpoint | None = None):
+    def __init__(self, *, checkpoint: IdentityCheckpoint | None = None, path=None, cache_key=""):
+        """``path``: file kept between runs (see ``saved_store``); its content is used only under the same key."""
+        if checkpoint is not None and path is not None:
+            raise ValueError("a saved store has its own identities")
         if checkpoint is not None and not isinstance(checkpoint, IdentityCheckpoint):
             raise TypeError("trusted internal identity checkpoint required")
         self._instance_id = uuid4()
         self._compiled = (None, {})     # (change stamp, {(source id, language): .loc2 tables})
-        self._db = sqlite3.connect(":memory:")
+        self._path = path
+        self._discard = False
+        self._db = sqlite3.connect(":memory:" if path is None else str(path), timeout=0)
+        try:
+            self._open(checkpoint, cache_key)
+        except BaseException:
+            self._db.close()
+            raise
+
+    def _open(self, checkpoint, cache_key):
         self._db.row_factory = sqlite3.Row
         self._db.create_function("dd_casefold", 1, str.casefold, deterministic=True)
         self._db.create_function("dd_hero_candidate",1,lambda path:path.rsplit("/",1)[-1][:-len(".info.darkest")],deterministic=True)
         self._db.execute("PRAGMA foreign_keys=ON")
+        if self._path is not None and self._saved(cache_key):
+            return
         self._db.executescript("""
         CREATE TABLE source_state(source_id TEXT PRIMARY KEY, source_revision INTEGER NOT NULL, generation INTEGER NOT NULL, stale INTEGER NOT NULL, pending INTEGER NOT NULL, scope_key TEXT NOT NULL, retired INTEGER NOT NULL DEFAULT 0);
         CREATE TABLE retired_sources(source_id TEXT PRIMARY KEY);
@@ -154,6 +201,10 @@ class IndexStore:
         CREATE TABLE index_meta(revision INTEGER NOT NULL);
         INSERT INTO index_meta VALUES(0);
         """)
+        if self._path is not None:
+            with self._db:
+                self._db.execute("CREATE TABLE saved_key(value TEXT NOT NULL)")
+                self._db.execute("INSERT INTO saved_key VALUES(?)", (cache_key,))
         if checkpoint is not None:
             with self._db:
                 self._db.executemany("INSERT INTO identity_map VALUES(?,?,?,?,?,?,?,?)", (
@@ -182,8 +233,38 @@ class IndexStore:
         """Changes whenever this store is written (revision alone can repeat after a checkpoint restore)."""
         return (self.revision, self._db.total_changes)
 
+    def _saved(self, cache_key):
+        """Take over the file. True: it holds an index made by the same program; False: it is new."""
+        self._db.execute("PRAGMA locking_mode=EXCLUSIVE")     # a second window of the program keeps its own in memory
+        self._db.execute("PRAGMA journal_mode=WAL")
+        self._db.execute("PRAGMA synchronous=NORMAL")
+        self._db.execute("PRAGMA cache_size=-262144")
+        self._db.execute("PRAGMA temp_store=MEMORY")
+        self._db.execute("BEGIN IMMEDIATE")
+        self._db.execute("COMMIT")
+        tables = {r[0] for r in self._db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if not tables:
+            return False
+        if "saved_key" not in tables or [r[0] for r in self._db.execute("SELECT value FROM saved_key")] != [cache_key]:
+            raise SavedIndexOutdated("made by another version")
+        with self._db:                       # the program ended while a source was being read: the last good rows stay
+            self._db.execute("UPDATE source_state SET pending=0 WHERE pending<>0")
+        return True
+
+    def saved_sources(self):
+        """{source id: (source revision, generation, stale, files)} of the sources with content in the store."""
+        return {UUID(r[0]): (r[1], r[2], bool(r[3]), r[4]) for r in self._db.execute(
+            "SELECT source_id,source_revision,generation,stale,(SELECT count(*) FROM files f WHERE f.source_id=s.source_id) AS n "
+            "FROM source_state s WHERE retired=0") if r[4] or not r[3]}
+
+    def distrust(self):
+        """The database reported damage: do not keep the file for the next start."""
+        self._discard = self._path is not None
+
     def close(self):
         self._db.close()
+        if self._discard:
+            _remove(self._path)
 
     @contextmanager
     def _write_transaction(self):

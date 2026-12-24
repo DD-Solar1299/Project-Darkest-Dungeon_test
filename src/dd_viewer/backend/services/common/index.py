@@ -1,6 +1,8 @@
 """A04 coordinates approved adapters via explicit injection.
 No direct source discovery, no implicit refresh or write/export.
 """
+from concurrent.futures import ThreadPoolExecutor
+
 from dd_viewer.backend.normalization.normalize import normalize
 import hashlib
 from dd_viewer.backend.localization.xml_entries import read_entry as read_localization_entry
@@ -291,6 +293,21 @@ class IndexService:
             return Result(ResultStatus.PARTIAL, page, warnings=(warning,), verification=Verification.UNVERIFIED, revision=revision)
         return Result(ResultStatus.OK, page, verification=Verification.UNVERIFIED, revision=revision)
 
+
+    def saved_sources(self):
+        """Sources whose content is already in the index, also from an earlier run: {source id: (revision, generation, stale, files)}."""
+        return self._store.saved_sources()
+
+    def unchanged(self, scopes, cancelled=lambda: False):
+        """Ids of the sources whose folder still has the files that were read, by name, size and date.
+        Nothing is opened. Only the listings run in other threads; the store belongs to this one."""
+        with ThreadPoolExecutor(4, thread_name_prefix="look") as readers:
+            jobs = {s.ref.source_id: readers.submit(self._scanner.unchanged, s, self._store.list_inventory(s.ref.source_id),
+                cancelled=cancelled) for s in scopes}
+            return {sid for sid, job in jobs.items() if job.result()}
+
+    def distrust(self):
+        self._store.distrust()
 
     def plan_refresh(self, scopes):
         """Explicit caller-supplied registration snapshot; I12 submission is separate."""
