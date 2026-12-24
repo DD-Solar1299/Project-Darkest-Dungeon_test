@@ -185,6 +185,8 @@ def main(argv=None,*,app_root=None):
     local=os.environ.get("LOCALAPPDATA")
     if local and Path(local).is_absolute():
         protected.append(Path(local)/"DDViewer")
+    if app_root is not None and Path(app_root).absolute() not in protected:
+        protected.append(Path(app_root).absolute())     # Linux and macOS have no LOCALAPPDATA
     diagnostics=create_diagnostics()
     from dd_viewer.modules import modules,set_app_context,AppContext
     set_app_context(AppContext(app_root=app_root,protected_roots=tuple(protected)))

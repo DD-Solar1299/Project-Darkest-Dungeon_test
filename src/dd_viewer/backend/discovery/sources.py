@@ -2,6 +2,7 @@
 Does not persist settings, infer engine precedence or inspect saves.
 """
 from dataclasses import dataclass, field
+import os
 from pathlib import Path
 import re
 import hashlib
@@ -37,9 +38,35 @@ class SourceCandidate:
     metadata_fingerprint: str | None = None
 
 
+LINUX_PROGRAMS = ("_linux/darkest.bin.x86_64", "_linux/darkest.bin.x86")
+# The macOS game keeps its data inside the program: Steam in _osx/Darkest.app, GOG in Darkest Dungeon.app.
+MAC_DATA = ("Contents", "Resources", "data")
+
+
+def in_mac_app(root):
+    """Is this the data folder inside a macOS game program?"""
+    root = Path(root)
+    return root.parts[-3:] == MAC_DATA and root.parents[2].suffix.casefold() == ".app"
+
+
+def game_data_folder(path):
+    """The folder that holds heroes, effects and so on: ``path`` itself, or for the macOS game the data folder
+    inside the program when the game folder or the program was picked. Only looked at, never searched deeper."""
+    path = Path(path)
+    if (path / "heroes").is_dir():
+        return path
+    try:
+        apps = [path] if path.suffix.casefold() == ".app" else [
+            c for folder in (path / "_osx", path) if folder.is_dir() for c in sorted(folder.iterdir()) if c.suffix.casefold() == ".app"]
+    except OSError:
+        return path
+    found = [d for d in (app.joinpath(*MAC_DATA) for app in apps) if (d / "heroes").is_dir() and (d / "shared").is_dir()]
+    return found[0] if len(found) == 1 else path
+
+
 def _game_binaries(root):
-    found = []
-    for rel in ("Darkest.exe", "_windows/Darkest.exe"):
+    found = [".app"] if in_mac_app(root) else []
+    for rel in ("Darkest.exe", "_windows/Darkest.exe", *LINUX_PROGRAMS):
         try:
             read_checked(root, rel, max_bytes=0)
         except FileNotFoundError:
@@ -260,6 +287,36 @@ def read_steam_library_metadata(steam_root):
     """Return metadata path strings for user selection; no automatic cross-root reads."""
     raw = read_checked(Path(steam_root), "steamapps/libraryfolders.vdf", max_bytes=2_000_000)
     return steam_library_paths(raw.decode("utf-8-sig"))
+
+
+# Where Steam keeps itself on Linux (package, .deb, Flatpak, Snap) and macOS, below the home folder.
+STEAM_FOLDERS = {"linux": (".local/share/Steam", ".steam/steam", ".steam/debian-installation",
+                           ".var/app/com.valvesoftware.Steam/.local/share/Steam", "snap/steam/common/.local/share/Steam"),
+                 "darwin": ("Library/Application Support/Steam",)}
+
+
+def steam_game_folder(system, home):
+    """The installed game in one of Steam's own libraries, or None. Only fixed places are looked at, nothing is
+    registered: the path is offered because these folders are hidden in the usual folder windows."""
+    for place in STEAM_FOLDERS.get(system, ()):
+        steam = Path(os.path.realpath(Path(home) / place))
+        try:
+            libraries = (steam, *map(Path, read_steam_library_metadata(steam)))
+        except (OSError, ValueError):
+            libraries = (steam,)
+        for library in libraries:
+            game = Path(os.path.realpath(library / "steamapps" / "common" / "DarkestDungeon"))
+            data = game_data_folder(game)
+            if library.is_absolute() and (data / "heroes").is_dir() and _game_binaries_or_none(data):
+                return game
+    return None
+
+
+def _game_binaries_or_none(root):
+    try:
+        return _game_binaries(root)
+    except (OSError, ValueError):
+        return []
 
 
 def discover_selected(*, manual=(), steam_libraries=(), local_containers=()):

@@ -19,7 +19,7 @@ The program is unfinished and still being tested. No version has been released y
 
 | Date | What happened |
 |---|---|
-| 2026-12-24 | Shown as Alpha until it is finished, version raised to 0.2.0. New Home page, simpler top and bottom bars and search, mod-making pages combined, Resource Manager by area, 11 more languages filled in, DLL edit, names and cut-off pages fixed in five groups, Document Export with tables, icons and a contents page, saved to Downloads, search suggestions below the box, standing hero pictures and a tidier hero card, finding every mod in a folder, connecting moved folders, more than one game, group filter in the Resource Manager |
+| 2026-12-24 | Shown as Alpha until it is finished, version raised to 0.2.0. New Home page, simpler top and bottom bars and search, mod-making pages combined, Resource Manager by area, 11 more languages filled in, DLL edit, names and cut-off pages fixed in five groups, Document Export with tables, icons and a contents page, saved to Downloads, search suggestions below the box, standing hero pictures and a tidier hero card, finding every mod in a folder, connecting moved folders, more than one game, group filter in the Resource Manager, packages for Linux and macOS (experimental) |
 | 2026-12-23 | System and overhaul creation, DLC folders, overwrite packages, conversion for Black Reliquary, document export, media playback, play reports, ready-to-run Windows build |
 | 2026-12-22 | Monster, dungeon, curio, hamlet and codex pages, Mod Manager, Mod Builder, Resource Manager, six analysis pages, new design |
 | 2026-12-21 | Full production began: local API and MCP, hero template, purpose-based home |

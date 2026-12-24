@@ -38,13 +38,13 @@ LIGHT=MappingProxyType({
 SPACING=MappingProxyType({"xs":4,"s":8,"m":12,"l":16,"xl":24})
 TYPE_SIZE=MappingProxyType({"caption":12,"body":13,"panel":15,"title":22})
 RADIUS=MappingProxyType({"control":5,"card":8})
-FONT_FAMILIES=("Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI","Noto Sans CJK KR")
+FONT_FAMILIES=("Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI","Apple SD Gothic Neo","Noto Sans CJK KR")
 # Chinese, Japanese and Korean draw the same character differently, so each starts with its own fonts.
 # The rest of the list stays for the other languages' names. Fonts that are not installed are skipped.
-_LATIN_FONTS=("Segoe UI","Noto Sans")
-_FONTS_FIRST=MappingProxyType({"ko":(),"ko-x-project":(),"ja":("Yu Gothic UI","Meiryo","Noto Sans CJK JP"),
-    "zh-CN":("Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC"),
-    "zh-TW":("Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans CJK TC")})
+_LATIN_FONTS=("Segoe UI","Helvetica Neue","Noto Sans")
+_FONTS_FIRST=MappingProxyType({"ko":(),"ko-x-project":(),"ja":("Yu Gothic UI","Meiryo","Hiragino Sans","Noto Sans CJK JP"),
+    "zh-CN":("Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC"),
+    "zh-TW":("Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC")})
 
 
 def font_families(language):

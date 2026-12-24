@@ -38,3 +38,17 @@ SignPath 조건과 우리 상태(2026-12-23 확인):
 ## 묶음 안에 있는 것
 
 `DD Viewer.exe`, AI 연결용 `dd1-mcp.exe`, 부품 폴더 `_internal`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`, 바깥에 `실행방법.txt`와 `How to start.txt`. 게임이나 모드 파일은 들어 있지 않습니다. 빌드는 GPL 전용 Qt 부품을 빼고, 남아 있으면 실패합니다.
+
+## 리눅스와 macOS (2026-12-24)
+
+GitHub Actions "DD Viewer Linux and macOS packages"(`posix-package.yml`)를 손으로 실행하면 세 묶음이 나옵니다. 비공개 저장소에서는 macOS 시간이 무료 한도를 많이 쓰므로 push마다 돌지 않고, 묶음 만드는 파일이 바뀐 PR에서만 저절로 돕니다. 모든 시험까지 돌리려면 `full_tests`를 켭니다.
+
+| 묶음 | 만드는 곳 | 필요한 것 | 상태 |
+|---|---|---|---|
+| `DD-Viewer-Linux-x86_64.tar.gz` | Ubuntu 22.04 | glibc 2.35 이상 | 창이 켜지고 dd1-mcp가 연결되는 것까지 자동 확인. 실제 게임 미검증 |
+| `DD-Viewer-macOS-arm64.zip`, `-x86_64.zip` | macOS 15 | macOS 13 이상 | 위와 같음. Mac이 없어 사람이 써 보지 못함(미검증) |
+
+- macOS 묶음은 Apple 개발자 서명과 공증이 없어(연 99달러) 처음 켤 때 시스템 설정 > 개인정보 보호 및 보안 > 그래도 열기가 필요합니다.
+- 게임 위치: 리눅스는 게임 폴더의 `_linux/darkest.bin.x86_64`, macOS는 `_osx/Darkest.app/Contents/Resources/data`를 알아봅니다. 근거는 [SteamDB의 실행 설정](https://steamdb.info/app/262060/config/)과 [Mac 사용자의 글](https://morrowindnostalgia.bearblog.dev/darkest-dungeon-custom-party-names-mac-osx/)이고, 실제 설치본으로는 확인하지 못했습니다.
+- 처음 쓸 때 Steam의 기본 위치에 게임이 있으면 경로 칸에 미리 채워 줍니다. 등록은 사람이 누릅니다.
+- DLL 모드는 Windows용 게임(리눅스에서는 Proton)에서만 동작하고, 화면에도 그렇게 나옵니다.

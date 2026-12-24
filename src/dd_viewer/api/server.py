@@ -5,12 +5,16 @@ import getpass
 import hashlib
 import json
 import logging
+import os
+from pathlib import Path
+import sys
 
 from PySide6.QtCore import QObject
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 
 from dd_viewer.api.dispatcher import INVALID_REQUEST, ApiDispatcher, Connection
 
+SOCKET_PATH_LIMIT = 90       # macOS allows 103 bytes; Qt first binds a longer temporary name beside it
 MAX_MESSAGE = 16 * 1024 * 1024
 log = logging.getLogger("dd_viewer")
 
@@ -20,7 +24,14 @@ def default_server_name() -> str:
         user = getpass.getuser()
     except Exception:
         user = "user"
-    return "dd1-api-" + hashlib.sha256(user.encode("utf-8")).hexdigest()[:12]
+    name = "dd1-api-" + hashlib.sha256(user.encode("utf-8")).hexdigest()[:12]
+    if sys.platform == "win32":
+        return name
+    # Qt would put the socket in the temporary folder, but AI programs start dd1-mcp without TMPDIR or the XDG
+    # variables, so both sides use a folder that depends on the home folder alone.
+    folder = Path.home() / ("Library/Application Support" if sys.platform == "darwin" else ".local/share") / "DDViewer"
+    path = str(folder / "api.sock")
+    return path if len(os.fsencode(path)) <= SOCKET_PATH_LIMIT else name
 
 
 class ApiServer(QObject):
@@ -36,6 +47,12 @@ class ApiServer(QObject):
         self.sockets: set[QLocalSocket] = set()
 
     def start(self) -> bool:
+        if os.path.isabs(self.name):
+            try:
+                os.makedirs(os.path.dirname(self.name), mode=0o700, exist_ok=True)
+            except OSError as error:
+                log.warning("Local API unavailable: %s", error)
+                return False
         if self.server.listen(self.name):
             log.info("Local API listening")
             return True

@@ -15,6 +15,18 @@ class UnsafePath(ValueError):
     pass
 
 
+def picked_path(path) -> Path:
+    """The real folder behind a path the person chose. Linux and macOS reach many folders through links
+    (~/.steam/steam, /home on some systems); the checks below then run on the real path, which is also the one
+    shown and registered. Windows paths stay as they are."""
+    p = Path(path)
+    if os.name == "nt":
+        return p
+    if p.parts[:1] == ("~",):
+        p = Path.home().joinpath(*p.parts[1:])
+    return Path(os.path.realpath(p)) if p.is_absolute() and ".." not in p.parts else p
+
+
 def checked_path(path: Path, *, directory: bool) -> Path:
     p = Path(path)
     if not p.is_absolute() or ".." in p.parts:

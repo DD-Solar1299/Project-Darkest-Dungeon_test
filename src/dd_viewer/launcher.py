@@ -4,6 +4,7 @@ from logging.handlers import RotatingFileHandler
 import os
 from pathlib import Path
 import sys
+import threading
 
 
 def app_data_root():
@@ -13,8 +14,12 @@ def app_data_root():
             raise OSError('LOCALAPPDATA is unavailable')
         return Path(base) / 'DDViewer'
     if sys.platform == 'darwin':
-        return Path.home() / 'Library' / 'Application Support' / 'DDViewer'
-    return Path(os.environ.get('XDG_DATA_HOME', str(Path.home() / '.local/share'))) / 'DDViewer'
+        base = Path.home() / 'Library' / 'Application Support'
+    else:
+        base = Path(os.environ.get('XDG_DATA_HOME') or '')
+        if not base.is_absolute():       # the XDG rules say to ignore a relative path
+            base = Path.home() / '.local/share'
+    return Path(os.path.realpath(base / 'DDViewer'))     # a home folder may be reached through a link
 
 
 def configure_logging(root):
@@ -33,12 +38,34 @@ def show_error(message):
     if sys.platform == 'win32':
         import ctypes
         ctypes.windll.user32.MessageBoxW(None, message, 'DD Viewer — 실행 오류 / Error', 0x10)
-    elif sys.stderr is not None:
+        return
+    if sys.stderr is not None:
         print(message, file=sys.stderr)
+    # Started from a menu or the Finder there is no terminal to read; tests and --smoke must not wait for a click.
+    if (getattr(sys, 'frozen', False) and '--smoke' not in sys.argv
+            and threading.current_thread() is threading.main_thread()):
+        try:
+            from PySide6.QtWidgets import QApplication, QMessageBox
+            app = QApplication.instance() or QApplication(sys.argv[:1])  # noqa: F841  keeps it alive for the box
+            QMessageBox.critical(None, 'DD Viewer — 실행 오류 / Error', message)
+        except Exception:
+            pass
+
+
+def restore_library_path():
+    """The Linux package points LD_LIBRARY_PATH at its own libraries. The browser, the file manager and other
+    programs opened from here need the value from before."""
+    if getattr(sys, 'frozen', False) and sys.platform.startswith('linux'):
+        before = os.environ.pop('LD_LIBRARY_PATH_ORIG', None)
+        if before is None:
+            os.environ.pop('LD_LIBRARY_PATH', None)
+        else:
+            os.environ['LD_LIBRARY_PATH'] = before
 
 
 def main():
     logger = handler = None
+    restore_library_path()
     try:
         root = app_data_root()
         logger, handler = configure_logging(root)

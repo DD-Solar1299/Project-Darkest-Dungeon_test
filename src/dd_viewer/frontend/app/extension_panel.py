@@ -45,7 +45,7 @@ def open_target(shell, kind, target):
     reason = extension_service(shell).check(kind, target)
     if reason is not None:
         return reason
-    if kind == EXTERNAL:
+    if kind == EXTERNAL and not target.endswith(".app"):
         started = QProcess.startDetached(target, [], str(Path(target).parent))
         return None if (started[0] if isinstance(started, tuple) else started) else "failed"
     url = QUrl(target) if "://" in target else QUrl.fromLocalFile(target)
