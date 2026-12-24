@@ -8,6 +8,10 @@
 - 주소: `dd1://tools.resource_manager?area=image|text|media|ui|animation[&q=]`, `?copy=<저장본>`.
 - 번역 도구 메뉴는 사이드바에서 빠졌다. `tools.translation` 주소, 즐겨찾기, 바로가기는 텍스트 분야로 이어진다(`ScreenModule.moved`).
 
+## 목록 거르기
+- 출처, 분류, 자원 종류, 폴더, 확인할 파일만. 주소 `&category=hero|monster|curio|dungeon|hamlet|codex`.
+- 분류는 사이드바의 6개 대분류다. 파일이 든 폴더로만 정한다(`shared/models/resource_browser.category_of`). 가정: `props`, `maps`, `campaign/quest`는 던전, `effects`, `shared/buffs`, `inventory`, `audio`, `video`는 도감. 공용 패널, 폰트, 번역은 어느 분류에도 들지 않아 폴더로 찾는다.
+
 ## 텍스트
 - 번역: 원문을 보며 바로 고쳐 북에 저장한다. 저장하지 않은 글은 다른 줄로 옮겨도 남는다. 강조 색을 넣고, 색이 적용된 모습을 미리 본다.
 - 북에 이미 있는 글은 그 자리에서 고친다. 없는 글은 `localization/<이름>_text.string_table.xml`에 그 글만 넣는다. 내보낼 때 `.loc2`가 만들어진다.

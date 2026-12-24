@@ -73,6 +73,11 @@ def test_resource_panel(tmp_path):
         panel.group.setCurrentIndex(panel.group.findData("MEDIA"));settle()
         assert paths(panel)==["audio/general.bank"]
         panel.group.setCurrentIndex(0);settle()
+        panel.category.setCurrentIndex(panel.category.findData("hero"));settle()
+        assert panel.table.rowCount() and all(p.startswith("heroes/") for p in paths(panel))
+        panel.category.setCurrentIndex(0);settle()
+        assert [panel.category.itemData(i) for i in range(7)]==[None,"hero","monster","curio","dungeon","hamlet","codex"]
+        assert panel.source.minimumWidth()>=300 and panel.source.view().minimumWidth()>=panel.source.view().sizeHintForColumn(0)
         panel.issues.setChecked(True);settle()
         assert panel.table.rowCount()==4 and all(panel.table.item(i,4).text() for i in range(4))
         panel.issues.setChecked(False);settle()

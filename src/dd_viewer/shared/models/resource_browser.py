@@ -53,6 +53,29 @@ def in_area(path, group, area):
     return not area or group in _AREA_GROUPS[area] or path.casefold().startswith(_AREA_FOLDERS.get(area, "\0"))
 
 
+# The six menus a file belongs to, by the folders it is in. The first folder from the left that says so counts, so
+# files under dlc/<name>/ or modes/<name>/ are found too. Shared panels, fonts, texts and the like belong to none.
+CATEGORIES = ("hero", "monster", "curio", "dungeon", "hamlet", "codex")
+_CATEGORY_FOLDERS = {
+    "heroes": "hero", "raid/camping": "hero", "shared/party_name": "hero", "campaign/roster": "hero",
+    "monsters": "monster", "curios": "curio",
+    "dungeons": "dungeon", "maps": "dungeon", "props": "dungeon", "campaign/quest": "dungeon",
+    "campaign/town": "hamlet", "campaign/town_events": "hamlet", "campaign/estate": "hamlet", "campaign/heirloom_exchange": "hamlet",
+    "upgrades/building": "hamlet",
+    "trinkets": "codex", "shared/trinket": "codex", "shared/quirk": "codex", "shared/trait": "codex", "shared/buffs": "codex",
+    "effects": "codex", "inventory": "codex", "panels/icons_equip": "codex", "audio": "codex", "video": "codex",
+}
+
+
+def category_of(path):
+    folders = path.casefold().split("/")[:-1]
+    for i, name in enumerate(folders):
+        found = _CATEGORY_FOLDERS.get("/".join(folders[i:i + 2])) or _CATEGORY_FOLDERS.get(name)
+        if found:
+            return found
+    return ""
+
+
 def support_of(path, has_records=False):
     name = path.casefold()
     if name.endswith(".png"):
@@ -95,6 +118,7 @@ class ResourcePage:
     total: int                                 # rows matching every filter
     counts: tuple[tuple[str, int], ...]        # group -> files in scope (before group/folder/text filters)
     folders: tuple[str, ...]
+    categories: tuple[tuple[str, int], ...]    # menu -> files in scope, like counts
     files_total: int
     issues_total: int
     offset: int
