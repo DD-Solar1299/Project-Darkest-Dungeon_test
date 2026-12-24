@@ -3,7 +3,7 @@ from PySide6.QtCore import QPointF,QRect,Qt,QTimer
 from PySide6.QtGui import QColor,QIcon,QPainter,QPen,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabel,QToolButton,
     QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy)
-from dd_viewer.frontend.components.primitives import IntentToolButton,SelectField,ScrollContainer,SummaryCard,label as plain_label,CommittedSearchInput
+from dd_viewer.frontend.components.primitives import IntentToolButton,SelectField,ScrollContainer,SummaryCard,label as plain_label,CommittedSearchInput,leave_layout
 from dd_viewer.frontend.components.state import count_text
 from dd_viewer.frontend.ui_language import from_text,ui_text,ALIASES
 from dd_viewer.frontend.components.qt_words import use_qt_words
@@ -329,8 +329,9 @@ class AppShell(QMainWindow):
         if self.read_panel is not None:
             self.page_layout.addWidget(self.read_panel)
             # Search results and an inspected record come first on every screen, not below its content.
-            self.page_layout.insertWidget(0,self.read_panel.search_box)
-            self.page_layout.insertWidget(1,self.read_panel.viewer_preview)
+            for index,widget in enumerate((self.read_panel.search_box,self.read_panel.viewer_preview)):
+                leave_layout(widget)
+                self.page_layout.insertWidget(index,widget)
             self.search_options_popup=OptionsPopup(self,self.read_panel.search_options)
         if bridge is not None and navigation.resolve_menu('data.workspace').supported:
             self.workspace_page=WorkspacePage(self,bridge)
