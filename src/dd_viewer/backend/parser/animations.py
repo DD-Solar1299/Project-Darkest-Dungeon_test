@@ -6,6 +6,7 @@ from dd_viewer.shared.models.game_animations import FX_FIELDS, FX_NAME
 MAX_ART = 1024 * 1024
 _TOKEN = re.compile(r'//[^\r\n]*|"[^"\r\n]*"|(?:(?!//)[^\s"])+')
 _FIELD = re.compile(r"\.[A-Za-z_]\w*")
+_EQUIPMENT = re.compile(r'^[ \t]*(weapon|armour):[ \t]*\.name[ \t]+"?\w+?_(\d{1,3})"?[ \t]+\.icon[ \t]+"?([\w.-]+)"?', re.M)
 _HEAD = re.compile(r"[A-Za-z_]\w*:")
 
 
@@ -46,6 +47,16 @@ def skill_effects(raw):
 def skill_icons(raw):
     """{skill id: icon name}; the picture is ``<hero>.ability.<icon name>.png``."""
     return {s["id"][3]: s["icon"][3] for s in reversed(_skills(raw)) if "id" in s and "icon" in s and s["id"][3] and s["icon"][3]}
+
+
+def equipment_icons(raw):
+    """{"weapon" or "armour": {step: picture file}} from the lines ``weapon: .name "x_weapon_0" .icon "eqp_weapon_0.png"``."""
+    if len(raw) > MAX_ART or b"\0" in raw:
+        raise ValueError("not an art file")
+    out = {"weapon": {}, "armour": {}}
+    for part, step, icon in _EQUIPMENT.findall(raw.decode("latin-1")):
+        out[part].setdefault(int(step), icon)
+    return out
 
 
 def write_effect(raw, skill, field, name):
