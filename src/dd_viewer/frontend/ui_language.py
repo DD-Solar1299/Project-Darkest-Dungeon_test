@@ -110,9 +110,9 @@ def _by_text(language):
     """Korean and English texts of the program -> their wording in this language (English when it is not translated)."""
     english=english_words()
     own=shipped_words(language)
-    found={text:own.get(key,english[key]) for key,text in _shared_names("ko").items()}
-    found.update((english[key],text) for key,text in own.items() if key in english)
-    return found
+    shared={key:own.get(key,text) for key,text in _shared_names("en").items()}
+    return {**{english[key]:text for key,text in own.items() if key in english},
+        **{names[key]:shared[key] for names in (_shared_names("ko"),_shared_names("en")) for key in shared}}
 
 def from_text(language,text):
     """The program's wording for one of its own texts that comes without a key; any other text as it is."""

@@ -15,7 +15,7 @@ from PySide6.QtWidgets import QFileDialog, QGridLayout, QHBoxLayout, QListWidget
 from dd_viewer.frontend.app.source_text import SOURCE_KEYS, source_text
 from dd_viewer.frontend.components.primitives import ActionButton, ChoiceField, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
-from dd_viewer.frontend.ui_language import from_text, ui_text
+from dd_viewer.frontend.ui_language import ui_text
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import SOURCE_TYPES, ReadCommand, ReadOperation, SourceUpdate
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -205,7 +205,7 @@ class DocumentPanel(QWidget):
         category = next((c for c in CATEGORIES if c.category_id == category_id), None)
         if category is None:
             return ui_text(language, PREFIX + category_id)
-        return category.ko if language in ("koreana", "ko", "ko-x-project") else from_text(language, category.en)
+        return ui_text(language, "category." + category_id)
 
     def suggest_title(self):
         if not self.title_edited:

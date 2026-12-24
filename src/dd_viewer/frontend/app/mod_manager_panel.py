@@ -13,7 +13,6 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTab
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton,SelectField,TextField,label as plain_label
 from dd_viewer.modules import load
-from dd_viewer.frontend.ui_language import from_text
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -242,7 +241,7 @@ class ModManagerPanel(QWidget):
         return self.ui(f"alpha.mods.severity.{value}")
 
     def rule_text(self,rule_id):
-        return tuple(from_text(self.shell.language,part) for part in RULE_BY_ID[rule_id].text(self.shell.language))
+        return tuple(self.ui(f"rule.{rule_id}.{part}") for part in ("name","meaning","fix"))
 
     # -- requests --------------------------------------------------------
     def show_route(self,route):
