@@ -1,11 +1,12 @@
 # Version history
 
-## 0.3.1 Alpha
+## 0.3.2 Alpha
 
-Changed since 0.3.0:
+Changed since 0.3.1:
 
-- AI programs can also find data by its name in the game, not only by ID.
-- AI programs get a short answer about a hero. The full data comes only on request.
+- Other folders can be picked and registered while one is being read.
+- What was read is kept, so it is there at the next start. Folders that changed meanwhile are marked in the list. The first start of a new version reads everything once.
+- Several game and mod folders can be picked at once.
 
 A test version that is not finished yet. Features not yet checked in the game are listed in the guide under "Not tested in the game yet". Included now:
 
@@ -24,6 +25,7 @@ A test version that is not finished yet. Features not yet checked in the game ar
 
 | Date | What happened |
 |---|---|
+| 2026-12-25 | 0.3.2 Alpha. Registering folders while another is read, keeping what was read, picking several folders at once |
 | 2026-12-25 | 0.3.1 Alpha. AI programs search by names in the game and get shorter hero answers. The number now goes up with every new build handed out |
 | 2026-12-24 | 0.3.0 Alpha. Long texts filled in for all 13 languages, start in the language of the computer, leftover words and cut-off table headings after a language change fixed, new PowerPoint layout, errors found with real game and mod files fixed in the supplement mod, the Resource Manager and the text checks |
 | 2026-12-24 | Shown as Alpha until it is finished, version raised to 0.2.0. New Home page, simpler top and bottom bars and search, mod-making pages combined, Resource Manager by area, 11 more languages filled in, DLL edit, names and cut-off pages fixed in five groups, Document Export with a slide layout per category, tables, icons and a contents page, saved to Downloads, search suggestions below the box, standing hero pictures and a tidier hero card, finding every mod in a folder, connecting moved folders, more than one game, group filter in the Resource Manager, packages for Linux and macOS (experimental) |
