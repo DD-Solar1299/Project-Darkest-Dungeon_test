@@ -3,10 +3,11 @@
 No native import, external path, rendering, persistent storage, or full editor.
 """
 from dd_viewer.frontend.ui_language import relabel_choice
+from dd_viewer.frontend.components.wrap_row import WrapRow
 from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.frontend.components.primitives import add_exact_picker_rows
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,
+from PySide6.QtWidgets import (QWidget,QVBoxLayout,QLabel,QLineEdit,QComboBox,
     QPushButton,QPlainTextEdit,QListWidget,QMessageBox,QTabWidget)
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
@@ -67,7 +68,7 @@ class HeroComicSettingsPanel(QWidget):
         comic_layout.addWidget(self.records)
         self.pages=QListWidget()
         comic_layout.addWidget(self.pages,1)
-        row=QHBoxLayout()
+        row=WrapRow()
         self.add=QPushButton("Import / register")
         self.replace=QPushButton("Replace")
         self.up=QPushButton("Move page up")

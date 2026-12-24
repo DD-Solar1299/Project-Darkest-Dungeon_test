@@ -6,6 +6,7 @@ The panel only builds a Query (sent as MODULE_READ) and shows the result. Read o
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QListWidget,QListWidgetItem,QSplitter,QComboBox,QSpinBox,
     QTreeWidget,QTreeWidgetItem,QHeaderView)
+from dd_viewer.frontend.components.wrap_row import WrapRow
 from dd_viewer.frontend.components.primitives import ActionButton,TextField,label as plain_label,present_toggle
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
@@ -77,7 +78,7 @@ class AnalysisRelationsPanel(QWidget):
         self.heading=plain_label()
         self.heading.setObjectName("relationHeading")
         side.addWidget(self.heading)
-        controls=QHBoxLayout()
+        controls=WrapRow()
         self.labels={}
         self.direction_box,self.kind_box,self.status_box=QComboBox(),QComboBox(),QComboBox()
         self.depth_box=QSpinBox()
@@ -86,8 +87,10 @@ class AnalysisRelationsPanel(QWidget):
         for name,widget in (("direction",self.direction_box),("depth",self.depth_box),("kind",self.kind_box),("status",self.status_box)):
             widget.setObjectName("relation"+name.title())
             self.labels[name]=plain_label(wrap=False)
-            controls.addWidget(self.labels[name])
-            controls.addWidget(widget)
+            pair=QHBoxLayout()
+            pair.addWidget(self.labels[name])
+            pair.addWidget(widget,1)
+            controls.addLayout(pair)
         for value in ("both","out","in"):
             self.direction_box.addItem("",value)
         for box,values in ((self.kind_box,KINDS_IN_USE),(self.status_box,tuple(LinkStatus))):

@@ -1,6 +1,6 @@
 """P01 AppShell functional first slice, using shared navigation contract only."""
 from PySide6.QtCore import QPointF,QRect,Qt,QTimer
-from PySide6.QtGui import QColor,QIcon,QPainter,QPen,QShortcut,QKeySequence
+from PySide6.QtGui import QColor,QFontMetrics,QIcon,QPainter,QPen,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabel,QToolButton,
     QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy)
 from dd_viewer.frontend.components.primitives import IntentToolButton,SelectField,ScrollContainer,SummaryCard,label as plain_label,CommittedSearchInput
@@ -96,6 +96,10 @@ class RouteTree(QWidget):
         painter.end()
 
 
+GROUP_NAME_ROOM=152     # width between the icon and the arrow of an open menu group
+LOCATION_ROOM=52     # icon and padding beside the words of the location button
+
+
 class GroupWidget(QFrame):
     def __init__(self,shell,group):
         super().__init__()
@@ -149,6 +153,10 @@ class GroupWidget(QFrame):
         set_icon(self.button,self.group.icon_key,tone="on_brand" if inside else "brand_text",size=26,
             only=state.collapsed,disc="brand" if inside else "brand_soft")
         self.button.setProperty("insideGroup",inside)
+        font=self.button.font()
+        font.setPixelSize(14)
+        font.setWeight(font.Weight.DemiBold)
+        self.button.setProperty("longName",QFontMetrics(font).horizontalAdvance(name)>GROUP_NAME_ROOM)
         self.button.setProperty("activeRoute",state.active_route==self.group.group_id or (inside and state.collapsed))
         self.button.style().unpolish(self.button)
         self.button.style().polish(self.button)
@@ -647,8 +655,9 @@ class AppShell(QMainWindow):
         route=self.state.service.route(self.state.active_route)
         group=self.state.service.route(route.group_id) if route and route.group_id else None
         label=self.route_label(route) if route else self.ui("menu.home")
-        self.current.setText(self.route_label(group)+" : "+label if group else label)
-        self.current.setToolTip(self.current.text())
+        self._location=(self.route_label(group)+" : "+label if group else label,label)
+        self.current.setToolTip(self._location[0])
+        self.fit_location()
         self.search.setPlaceholderText(self.ui("hint.global_search") if self.bridge is not None else self.ui("hint.global_search_pending"))
         self.search.setAccessibleName(self.ui("hint.global_search"))
         self.search_icon.setToolTip(self.ui("alpha.fa08.shell.9"))
@@ -785,6 +794,16 @@ class AppShell(QMainWindow):
             return "cancelling"
         return "op."+ACTIVITY.get(activity[0],"read")
 
+    def fit_location(self):
+        """Show "group : page" when it fits in the top bar, only the page name when it does not."""
+        full,label=getattr(self,"_location",("",""))
+        room=max(190,min(340,self.width()//4))
+        need=lambda text:self.current.fontMetrics().horizontalAdvance(text)+LOCATION_ROOM
+        text=full if need(full)<=room else label
+        self.current.setText(text)
+        self.current.setAccessibleName(full)
+        self.current.setFixedWidth(min(room,max(190,need(text))))
+
     def update_sidebar(self):
         width=56 if self.state.collapsed else 240
         self.sidebar.setFixedWidth(width)
@@ -797,6 +816,7 @@ class AppShell(QMainWindow):
         super().resizeEvent(event)
         if hasattr(self,"sidebar"):
             self.state.set_width(event.size().width())
+            self.fit_location()
             self.update_sidebar()
 
     def toggle_sidebar(self):

@@ -223,6 +223,7 @@ def stylesheet(theme,*,system_dark=True,language="ko"):
         QFrame#sidebar QToolButton:focus {{ border-color:{c['border_focus']}; }}
         QFrame#sidebar QToolButton:disabled {{ border-color:transparent; }}
         QFrame#sidebar QToolButton[navLevel="group"] {{ color:{c['brand_text']}; font-size:14px; font-weight:600; }}
+        QFrame#sidebar QToolButton[navLevel="group"][longName="true"] {{ font-size:12px; }}
         QFrame#sidebar QToolButton[navLevel="route"] {{ color:{c['text_muted']}; padding:3px 6px; }}
         QFrame#sidebar QToolButton[navLevel="route"]:disabled {{ color:{c['text_disabled']}; }}
         QFrame#sidebar QToolButton[navLevel="route"][activeRoute="true"] {{ background:{c['brand_soft']}; color:{c['brand_text']}; font-weight:700; }}

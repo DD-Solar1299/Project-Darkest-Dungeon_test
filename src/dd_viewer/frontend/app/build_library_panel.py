@@ -3,6 +3,7 @@ from dataclasses import replace
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QPlainTextEdit,
     QCheckBox,QPushButton,QComboBox,QMessageBox,QGroupBox)
 from PySide6.QtCore import Qt
+from dd_viewer.frontend.components.wrap_row import WrapRow
 from dd_viewer.shared.models.build_library import UserHeroMetadata,BuildDraft,ROLES,hero_key
 from dd_viewer.shared.contracts.result import ResultStatus
 
@@ -71,7 +72,7 @@ class BuildLibraryPanel(QWidget):
         row.addWidget(self.records,1)
         row.addWidget(self.name,1)
         layout.addLayout(row)
-        row=QHBoxLayout()
+        row=WrapRow()
         self.save_new=QPushButton("Save new")
         self.update_saved=QPushButton("Update selected")
         self.load_saved=QPushButton("Load / recheck")

@@ -10,6 +10,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt,QTimer,QSignalBlocker
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTableWidgetItem,QHeaderView,QAbstractItemView,
     QTabWidget,QFileDialog,QInputDialog,QPlainTextEdit,QSplitter)
+from dd_viewer.frontend.components.wrap_row import WrapRow
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.components.primitives import ActionButton,SelectField,TextField,label as plain_label
 from dd_viewer.modules import load
@@ -139,7 +140,7 @@ class ModManagerPanel(QWidget):
         self.mod_detail=plain_label()
         self.mod_detail.setObjectName("modDetail")
         layout.addWidget(self.mod_detail)
-        row=QHBoxLayout()
+        row=WrapRow()
         for name,slot in (("top",lambda:self.shift("top")),("up",lambda:self.shift("up")),("down",lambda:self.shift("down")),
                 ("bottom",lambda:self.shift("bottom")),("all_on",lambda:self.switch_all(True)),("all_off",lambda:self.switch_all(False)),
                 ("merge_enabled",lambda:self.merge(self.enabled())),("drop_missing",self.drop_missing)):
@@ -173,7 +174,7 @@ class ModManagerPanel(QWidget):
         self.places.setObjectName("modPlaces")
         self.places.setReadOnly(True)
         inner.addWidget(self.explain)
-        actions=QHBoxLayout()
+        actions=WrapRow()
         for name,slot in (("raise_other",self.raise_other),("to_top",lambda:self.act_move("top")),("to_bottom",lambda:self.act_move("bottom")),
                 ("turn_off_other",self.turn_off_other),("open_builder",self.merge_finding),("open_convert",self.convert_finding),("open_dll",self.dll_finding),
                 ("open_translation",lambda:self.shell.open_route(TRANSLATION_ROUTE))):
