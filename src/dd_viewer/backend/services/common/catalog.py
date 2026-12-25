@@ -257,7 +257,7 @@ class CatalogService:
 
     def _with_facts(self, category_id, items, parsed, language, allowed):
         """Notes and columns of a list. Words come from the game's own texts; without one the value stays as written."""
-        if category_id not in ("monster", "trinket", "quirk", "dungeon"):
+        if category_id not in ("monster", "trinket", "quirk", "dungeon"):   # a dungeon has nothing short to add
             return items
         words = lambda kind, ids: game_words(self._store, allowed, language, kind, {str(i) for i in ids})
         if category_id == "monster":
@@ -274,7 +274,7 @@ class CatalogService:
         elif category_id == "quirk":
             facts = lambda p: ("", () if p.get("is_positive") is None else (("quirk", "positive" if p["is_positive"] else "negative"),))
         else:
-            facts = lambda p: ("", (("groups", str(len(p["groups"]))),) if isinstance(p.get("groups"), tuple) else ())
+            facts = lambda p: ("", ())
         out = []
         for item in items:
             note, columns = facts(parsed[item.ref])

@@ -23,8 +23,7 @@ from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE,CatalogList,Catalo
 from dd_viewer.frontend.app.hero_image_preview import preview
 
 MAX_LINKS=40
-COLUMNS={"monster":(("hp",60,True),("spd",60,True)),"trinket":(("rarity",110,False),),"quirk":(("quirk",80,False),),
-    "dungeon":(("groups",100,True),)}
+COLUMNS={"monster":(("hp",60,True),("spd",60,True)),"trinket":(("rarity",110,False),),"quirk":(("quirk",80,False),)}
 PICTURED=("monster","trinket","dungeon","item","building","curio")     # the other categories have no picture of their own
 
 
