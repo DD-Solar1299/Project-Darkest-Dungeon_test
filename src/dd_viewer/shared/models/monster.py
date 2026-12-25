@@ -98,6 +98,7 @@ class MonsterSkill:
     target: Ranks
     effects: tuple[MonsterEffect, ...]
     art: tuple[tuple[str, str], ...] = ()     # .anim/.fx names from the art file
+    name: str = ""                            # text the game shows, "" when none is registered
 
 
 @dataclass(frozen=True, slots=True)
