@@ -13,9 +13,11 @@ DD Viewer에 없는 새 기능은 따로 만든 프로그램으로 더한다. �
 ## 연결
 
 1. 사용자가 설정 > CFG-09에서 로컬 API를 켜고 DD Viewer를 다시 실행한다.
-2. 파이프에 접속한다. 이름은 `dd1-api-` + (운영체제 사용자 이름의 UTF-8 SHA-256 앞 12자).
-   - Windows: `\\.\pipe\<이름>`
-   - Linux·macOS: 임시 폴더의 `<이름>` Unix 소켓
+2. 접속한다.
+   - Windows: 명명된 파이프 `\\.\pipe\dd1-api-<12자>`. 12자는 운영체제 사용자 이름의 UTF-8 SHA-256 앞부분이다.
+   - Linux: Unix 소켓 `~/.local/share/DDViewer/api.sock`
+   - macOS: Unix 소켓 `~/Library/Application Support/DDViewer/api.sock`
+   - Linux·macOS에서 홈 폴더 경로가 너무 길면 다른 위치를 쓴다(`default_server_name`, src/dd_viewer/api/server.py). 예제는 이 경우를 다루지 않는다.
 3. JSON-RPC 2.0 메시지를 한 줄에 하나씩 UTF-8로 주고받는다. 첫 메시지는 `session.hello`(`client`에 프로그램 이름, `api_version`에 `"1.0"`).
 4. `system.capabilities`로 지금 쓸 수 있는 명령을 확인한다. 명령 설명은 LOCAL-API-MCP.md에 있다.
 

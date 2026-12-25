@@ -9,6 +9,7 @@ import time
 from uuid import uuid4
 
 import pytest
+from PySide6.QtCore import QEvent
 from PySide6.QtWidgets import QApplication
 
 import dd_viewer.frontend.app.extension_panel as ep
@@ -89,6 +90,13 @@ def test_dialog_says_when_extended_access_is_needed():
     assert not ExtensionService.needs_extended(AddonRequest("a", "b", ("mods.check",)))
 
 
+def test_outside_program_example_knows_the_address_of_the_app(monkeypatch):
+    from dd_viewer.api.server import default_server_name
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "examples"))
+    import read_api
+    assert read_api.default_address().endswith(default_server_name())
+
+
 def test_outside_program_example_reads_the_running_api(tmp_path):
     from dd_viewer.api.dispatcher import ApiDispatcher, SessionExecutor
     from dd_viewer.api.server import ApiServer
@@ -102,7 +110,7 @@ def test_outside_program_example_reads_the_running_api(tmp_path):
     server = ApiServer(ApiDispatcher(SessionExecutor(session), app_version="9.9"), name=name)
     assert server.start()
     example = Path(__file__).resolve().parents[2] / "examples"
-    code = f"import sys; sys.path.insert(0, {str(example)!r}); import read_api; sys.exit(read_api.main('crusader_test', {name!r}))"
+    code = f"import sys; sys.path.insert(0, {str(example)!r}); import read_api; sys.exit(read_api.main('crusader_test', {server.full_name()!r}))"
     run = subprocess.Popen([sys.executable, "-I", "-c", code], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
     try:
         deadline = time.monotonic() + 30
@@ -116,4 +124,7 @@ def test_outside_program_example_reads_the_running_api(tmp_path):
         run.kill()
         run.stdout.close()
         server.close()
+        app.processEvents()         # the closed connection still reports to the server object
+        server.deleteLater()
+        app.sendPostedEvents(server, QEvent.Type.DeferredDelete)
         session.close()

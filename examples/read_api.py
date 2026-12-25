@@ -10,19 +10,26 @@ import json
 from pathlib import Path
 import socket
 import sys
-import tempfile
+
+
+def default_address():
+    """Where DD Viewer of this user listens."""
+    if sys.platform == "win32":
+        return "\\\\.\\pipe\\dd1-api-" + hashlib.sha256(getpass.getuser().encode("utf-8")).hexdigest()[:12]
+    folder = "Library/Application Support" if sys.platform == "darwin" else ".local/share"
+    return str(Path.home() / folder / "DDViewer" / "api.sock")
 
 
 class DDViewer:
     """One connection: a JSON-RPC 2.0 message per line, answered in order."""
 
-    def __init__(self, name=None):
-        name = name or "dd1-api-" + hashlib.sha256(getpass.getuser().encode("utf-8")).hexdigest()[:12]
+    def __init__(self, address=None):
+        address = address or default_address()
         if sys.platform == "win32":
-            self.stream = open("\\\\.\\pipe\\" + name, "r+b", buffering=0)
+            self.stream = open(address, "r+b", buffering=0)
         else:
             connection = socket.socket(socket.AF_UNIX)
-            connection.connect(str(Path(tempfile.gettempdir()) / name))
+            connection.connect(address)
             self.stream = connection.makefile("rwb", buffering=0)
             connection.close()          # the stream keeps the connection open
         self.number, self.rest = 0, b""
@@ -50,9 +57,9 @@ class DDViewer:
         self.stream.close()
 
 
-def main(words, name=None):
+def main(words, address=None):
     try:
-        app = DDViewer(name)
+        app = DDViewer(address)
     except OSError:
         print("DD Viewer is not running with the local API on (Settings > CFG-09).")
         return 1
