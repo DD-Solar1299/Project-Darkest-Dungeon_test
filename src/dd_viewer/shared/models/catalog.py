@@ -87,6 +87,8 @@ class CatalogItem:
     name_status: str               # "OK" | "FALLBACK_SOURCE" | "FILE_TITLE" | "MISSING"
     summary: str                   # one short line of key facts
     source_label: str
+    note: str | None = None        # what a list writes under the name; None = the summary
+    facts: tuple[tuple[str, str], ...] = ()   # (column id, value): facts a list shows in columns of their own
 
 
 @dataclass(frozen=True, slots=True)

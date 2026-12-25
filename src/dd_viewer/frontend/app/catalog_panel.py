@@ -8,19 +8,24 @@ Read only: requests go through the TaskBridge (CATALOG_LIST / CATALOG_DETAIL); n
 storage or filesystem access.
 """
 from PySide6.QtCore import Qt,QTimer
-from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QListWidget,QListWidgetItem,QSplitter,QGroupBox,
+from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QSplitter,QGroupBox,
     QGridLayout,QLabel,QScrollArea,QFrame)
 from dd_viewer.frontend.components.primitives import ActionButton,TextField,label as plain_label
+from dd_viewer.frontend.components.record_list import Column,Record,RecordList
+from dd_viewer.frontend.app.list_pictures import ListPictures,picture_key
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.frontend.app.document_link import document_button
-from dd_viewer.frontend.app.source_text import source_text
+from dd_viewer.frontend.app.source_text import source_name,source_text
 from dd_viewer.frontend.ui_language import from_text
 from dd_viewer.shared.models.catalog import CATEGORY_BY_ROUTE,CatalogList,CatalogDetail,MAX_TEXT
 from dd_viewer.frontend.app.hero_image_preview import preview
 
 MAX_LINKS=40
+COLUMNS={"monster":(("hp",60,True),("spd",60,True)),"trinket":(("rarity",110,False),),"quirk":(("quirk",80,False),),
+    "dungeon":(("groups",100,True),)}
+PICTURED=("monster","trinket","dungeon","item","building","curio")     # the other categories have no picture of their own
 
 
 class CatalogPanel(QWidget):
@@ -58,7 +63,8 @@ class CatalogPanel(QWidget):
         self.status.setWordWrap(True)
         root.addWidget(self.status)
         split=QSplitter(Qt.Orientation.Horizontal)
-        self.list=QListWidget()
+        self.list=RecordList(lambda:shell.colors)
+        self.pictures=ListPictures(self.list,bridge)
         self.list.setObjectName("catalogList")
         self.list.setMinimumWidth(260)
         self.list.currentRowChanged.connect(self.selection_changed)
@@ -71,7 +77,7 @@ class CatalogPanel(QWidget):
         self.detail_scroll.setWidget(self.detail_host)
         split.addWidget(self.detail_scroll)
         split.setStretchFactor(1,2)
-        split.setSizes([420,840])
+        split.setSizes([540,720])
         split.setMinimumHeight(420)
         root.addWidget(split,1)
         if bridge is not None:
@@ -88,6 +94,9 @@ class CatalogPanel(QWidget):
         self.query.setAccessibleName(self.ui("alpha.catalog.search_placeholder"))
         for button,key in ((self.search_button,"alpha.catalog.search"),(self.reload_button,"alpha.catalog.reload")):
             button.setText(self.ui(key));button.setAccessibleName(self.ui(key))
+        self.set_titles()
+        if self.items:
+            self.fill_list()
         if self.detail is not None:
             self.render_detail(self.detail)
         elif not self.status.text():
@@ -105,7 +114,8 @@ class CatalogPanel(QWidget):
         if self.category is None or category.category_id!=self.category.category_id:
             self.category=category
             self.items,self.detail=(),None
-            self.list.clear()
+            self.list.set_records(())
+            self.set_titles()
             self.clear_detail()
             self.query.clear()
         if self.loaded_category!=category.category_id and self.pending_select is None:
@@ -215,19 +225,26 @@ class CatalogPanel(QWidget):
             return
         self.loaded_category=data.category_id
         self.items=data.items
-        self.list.blockSignals(True)
-        self.list.clear()
-        for item in data.items:
-            text=item.name if item.name==item.data_id else f"{item.name}  ({item.data_id})"
-            if item.summary:
-                text+="  · "+item.summary
-            row=QListWidgetItem(text+"  · "+source_text(self.shell,item.source_label,item.ref.source_id))
-            row.setToolTip(row.text())
-            self.list.addItem(row)
-        self.list.blockSignals(False)
+        self.set_titles()
+        self.fill_list()
         count=self.ui("alpha.catalog.count").format(count=len(data.items),total=data.total)
         self.list_status=count if data.items else self.ui("alpha.catalog.empty")
         self.status.setText(self.list_status)
+
+    def set_titles(self):
+        columns=COLUMNS.get(self.category.category_id,()) if self.category is not None else ()
+        self.list.set_titles(self.ui("alpha.pictures.name"),
+            tuple(Column(self.ui("alpha.pictures."+key),width,number) for key,width,number in columns),self.ui("alpha.pictures.source"))
+
+    def fill_list(self):
+        category=self.category.category_id
+        keys=[key for key,_,_ in COLUMNS.get(category,())]
+        def value(facts,key):
+            text=facts.get(key,"")
+            return self.ui("alpha.pictures.quirk."+text) if key=="quirk" and text else text
+        self.list.set_records((Record(item.name,item.summary if item.note is None else item.note,
+            tuple(value(dict(item.facts),key) for key in keys),source_name(self.shell,item.source_label,item.ref.source_id),
+            item.data_id,picture_key(category,item.ref.source_id,item.data_id)) for item in self.items),pictures=category in PICTURED)
         if self.detail is not None:
             self.select_ref(self.detail.ref)
 

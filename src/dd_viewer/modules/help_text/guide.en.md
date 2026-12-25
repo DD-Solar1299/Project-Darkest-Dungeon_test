@@ -20,6 +20,7 @@ Registered folders and what was read from them are kept, so everything is there 
 - **(+)**: shortcut window. Pin a shortcut to keep it in the top bar.
 - **Ctrl+Shift+F**: quick lookup, a small window that can stay on top of the game.
 - **Search box**: type a name or ID. Recent searches, pages and matching items appear below; click one to open it, or press Enter for all results.
+- **Lists**: picture, name, main values, source. Point at a row or open it to see its ID; the ID is written under the name only when two rows of one source would look the same. The picture box stays empty when the game files have no picture.
 - **Hero card**: click a hero in the hero list. Click the name on the card to highlight it and show the guild background.
 - **Arrows, bottom right**: back and forward.
 - **Arrange page** on Home: hide or reorder its sections.

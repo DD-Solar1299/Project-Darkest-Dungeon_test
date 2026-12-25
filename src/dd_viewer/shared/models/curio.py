@@ -168,6 +168,7 @@ class CurioCard:
     items: tuple[str, ...]
     dungeons: tuple[str, ...]
     source_label: str
+    places: tuple[str, ...] = ()                           # dungeons, else regions, by the names the game shows
 
 
 @dataclass(frozen=True, slots=True)

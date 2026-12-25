@@ -15,10 +15,11 @@ against the committed fingerprint. Definitions of the same ID in several sources
 kept; no winner is chosen. A relation is listed only when one file names the other.
 """
 from collections.abc import Mapping
+from dataclasses import replace
 import re
 
 from dd_viewer.backend.resources.curio_images import declared_pages, sheet
-from dd_viewer.backend.services.common.catalog import CatalogService, _pairs, _text
+from dd_viewer.backend.services.common.catalog import CatalogService, _pairs, _text, game_words
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
 from dd_viewer.shared.models import curio as m
@@ -289,6 +290,8 @@ class CurioService:
                 continue
             cards.append(m.CurioCard(ref, ref.data_id, name, status, block.alignment, block.regions, block.tags,
                 facts["kind"], facts["item"], facts["dungeon"], CatalogService._source_label(ref)))
+        named = game_words(self._store, allowed, query.language, "dungeon", {p for c in cards for p in (*c.dungeons, *c.regions)})
+        cards = [replace(c, places=tuple(named.get(p, p) for p in c.dungeons or c.regions)) for c in cards]
         cards.sort(key=lambda c: (c.name.casefold(), c.data_id.casefold(), *_base_first(c.ref)))
         return m.CurioList(tuple(cards), self._store.revision, len(seen),
             tuple((k, tuple(sorted(v))) for k, v in facets.items()))
