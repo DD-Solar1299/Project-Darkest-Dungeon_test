@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (QComboBox, QFileDialog, QGridLayout, QGroupBox, Q
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.frontend.app.look_maker import LookMaker
+from dd_viewer.frontend.app.request_addon import RequestDialog, RequestMaker
 from dd_viewer.frontend.components.primitives import (ActionButton, ChoiceField, IntentToolButton, SegmentChoice, titled_card,
                                                       TextField, label as plain_label)
 from dd_viewer.frontend.components.theme import look_problem
@@ -136,7 +137,15 @@ class ExtensionHomeSection(QWidget):
             button = self._button(text, address, lambda checked=False, a=address: self.shell.open_address(a))
             self.buttons[(item.item_id, index)] = button
             entries.append((button, ""))
+        for index, request in enumerate(addon.requests, len(addon.buttons)):
+            button = self._button(request.label, self.shell.ui(P + "request.press"), lambda checked=False, r=request: self.ask(r))
+            self.buttons[(item.item_id, index)] = button
+            entries.append((button, ""))
         box.addLayout(self._grid(entries))
+
+    def ask(self, request):
+        """Show an AI request; the user reads it and copies it."""
+        RequestDialog(self.shell, extension_service(self.shell), request).exec()
 
     @staticmethod
     def _button(text, target, slot):
@@ -211,9 +220,12 @@ class ExtensionSettings(QWidget):
         self.make_look = ActionButton()
         self.make_look.setObjectName("makeLook")
         self.make_look.clicked.connect(self.open_look_maker)
+        self.make_request = ActionButton()
+        self.make_request.setObjectName("makeRequest")
+        self.make_request.clicked.connect(self.open_request_maker)
         self.new_button = ActionButton()
         self.new_button.clicked.connect(self.start_new)
-        for widget in (self.new_button, self.up, self.down, self.remove_button, self.test, self.restore_button, self.make_look):
+        for widget in (self.new_button, self.up, self.down, self.remove_button, self.test, self.restore_button, self.make_look, self.make_request):
             order.addWidget(widget)
         order.addStretch(1)
         root.addLayout(order)
@@ -286,7 +298,7 @@ class ExtensionSettings(QWidget):
         self.list.setAccessibleName(ui(P + "list"))
         for widget, key in ((self.enable, "enable"), (self.shown, "shown"), (self.browse, "browse"), (self.up, "up"),
                             (self.down, "down"), (self.remove_button, "remove"), (self.test, "test"),
-                            (self.restore_button, "restore"), (self.make_look, "make_look"), (self.add_button, "add"), (self.update_button, "update")):
+                            (self.restore_button, "restore"), (self.make_look, "make_look"), (self.make_request, "make_request"), (self.add_button, "add"), (self.update_button, "update")):
             widget.setText(ui(P + key))
             widget.setAccessibleName(ui(P + key))
         self.new_button.setText(ui("alpha.homepage.set.new"))
@@ -336,6 +348,7 @@ class ExtensionSettings(QWidget):
         self.test.setVisible(kind in (LINK, GUIDE))
         self.restore_button.setVisible(kind == LINK)
         self.make_look.setVisible(kind == INTERNAL)
+        self.make_request.setVisible(kind == INTERNAL)
         looks = dict(self.service.looks(self.draft)) if kind == INTERNAL else {}
         used = next((key for key, look in looks.items() if look_problem(look) is None), None)
         self.enable.blockSignals(True)
@@ -464,10 +477,20 @@ class ExtensionSettings(QWidget):
             return
         self.use_look(dialog.name.text().strip(), dialog.saved_path)
 
+    def open_request_maker(self):
+        dialog = RequestMaker(self.shell, self.service)
+        if dialog.exec():
+            self.use_made(dialog.name.text().strip(), dialog.saved_path, "request.saved")
+
     def use_look(self, name, path):
         """Register a look made here at the top, so it is the one in use."""
         if len(self.draft.items) >= MAX_ITEMS:
             self.shell.refresh_look()
+        return self.use_made(name, path, "look_saved")
+
+    def use_made(self, name, path, saved):
+        """Register an add-on file made here and, when nothing else is waiting for Apply, use it at once."""
+        if len(self.draft.items) >= MAX_ITEMS:
             return self._fail("too_many")
         clean = not self.dirty()
         item = ExtensionItem(uuid4().hex, INTERNAL, name, path)
@@ -475,7 +498,7 @@ class ExtensionSettings(QWidget):
         if clean:
             self.apply()
             self.render(item.item_id)
-        self.status.setText(self.shell.ui(P + ("look_saved" if clean else "listed")) + "\n" + path)
+        self.status.setText(self.shell.ui(P + (saved if clean else "listed")) + "\n" + path)
         return True
 
     def restore(self):

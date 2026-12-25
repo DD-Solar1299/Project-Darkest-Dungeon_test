@@ -28,9 +28,14 @@ _ID = re.compile(r"[a-z0-9_]{1,40}")
 
 ADDON_FORMAT = "dd1-addon"
 ADDON_VERSION = 1
-ADDON_PERMISSIONS = frozenset({"navigate", "look"})
+ADDON_PERMISSIONS = frozenset({"navigate", "look", "ask"})
 MAX_ADDON_BUTTONS = 12
-_ADDON_KEYS = {"format", "format_version", "id", "name", "version", "author", "description", "permissions", "buttons", "look"}
+MAX_REQUEST = 4000
+MAX_REQUEST_COMMANDS = 20
+MAX_REQUEST_INPUTS = 6
+_COMMAND = re.compile(r"[a-z][a-z0-9_]*(\.[a-z0-9_]+)+")
+_INPUT = re.compile(r"\{([^{}\n]{1,40})\}")
+_ADDON_KEYS = {"format", "format_version", "id", "name", "version", "author", "description", "permissions", "buttons", "look", "requests"}
 # Colors a look may change: the names in frontend/components/theme.py.
 LOOK_COLORS = frozenset({
     "bg_app", "surface_panel", "surface_sidebar", "surface_raised", "surface_hover", "surface_input", "text_primary",
@@ -143,8 +148,26 @@ class AddonLook:
 
 
 @dataclass(frozen=True, slots=True)
+class AddonRequest:
+    """A request the user gives to a connected AI. ``{words}`` in the text are filled in before copying.
+
+    ``commands`` are read commands of the local API that the AI should use; the add-on itself runs nothing."""
+    label: str
+    text: str
+    commands: tuple[str, ...] = ()
+
+    @property
+    def inputs(self):
+        return tuple(dict.fromkeys(_INPUT.findall(self.text)))
+
+    def filled(self, answers):
+        """The text with each ``{words}`` replaced once; an answer is never read as another input."""
+        return _INPUT.sub(lambda m: answers.get(m[1], "").strip() or m[0], self.text)
+
+
+@dataclass(frozen=True, slots=True)
 class AddonManifest:
-    """An internal add-on is data only: text, buttons that open internal addresses and a look. No code."""
+    """An internal add-on is data only: text, buttons that open internal addresses, a look and AI requests. No code."""
     addon_id: str
     name: str
     version: str
@@ -152,6 +175,7 @@ class AddonManifest:
     description: str
     buttons: tuple[tuple[str, str], ...]
     look: AddonLook | None = None
+    requests: tuple[AddonRequest, ...] = ()
 
 
 class AddonError(ValueError):
@@ -185,6 +209,27 @@ def _parse_look(data):
             raise AddonError("addon_look")
         homes.append(tuple(keys))
     return AddonLook(*colors, *numbers, homes[0], frozenset(homes[1]))
+
+
+def _parse_request(row):
+    if not isinstance(row, dict) or not {"label", "text"} <= set(row) <= {"label", "text", "commands"} or not _plain(row["label"], MAX_NAME):
+        raise AddonError("addon_request")
+    text, commands = row["text"], row.get("commands", [])
+    if (not isinstance(text, str) or not text.strip() or len(text) > MAX_REQUEST
+            or not all(line.isprintable() for line in text.split("\n"))
+            or not isinstance(commands, list) or len(commands) > MAX_REQUEST_COMMANDS
+            or not all(isinstance(c, str) and _COMMAND.fullmatch(c) for c in commands)):
+        raise AddonError("addon_request")
+    request = AddonRequest(row["label"], text.strip(), tuple(dict.fromkeys(commands)))
+    if len(request.inputs) > MAX_REQUEST_INPUTS:
+        raise AddonError("addon_request")
+    return request
+
+
+def request_addon(addon_id, name, request):
+    """The add-on file for an AI request made inside the program."""
+    return {"format": ADDON_FORMAT, "format_version": ADDON_VERSION, "id": addon_id, "name": name, "version": "1.0",
+            "permissions": ["ask"], "requests": [{"label": request.label, "text": request.text, "commands": list(request.commands)}]}
 
 
 def look_addon(addon_id, name, look):
@@ -226,4 +271,10 @@ def parse_addon(data):
     look = _parse_look(data["look"]) if "look" in data else None
     if look is not None and "look" not in wanted:
         raise AddonError("addon_permission")
-    return AddonManifest(data["id"], *texts, tuple(buttons), look)
+    asks = data.get("requests", [])
+    if not isinstance(asks, list) or len(asks) > MAX_ADDON_BUTTONS:
+        raise AddonError("addon_request")
+    requests = tuple(map(_parse_request, asks))
+    if requests and "ask" not in wanted:
+        raise AddonError("addon_permission")
+    return AddonManifest(data["id"], *texts, tuple(buttons), look, requests)
