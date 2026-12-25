@@ -18,6 +18,7 @@ from decimal import Decimal, InvalidOperation
 from dd_viewer.backend.parser.formats import parse_json
 from dd_viewer.backend.resources.exact_file import exact_bytes
 from dd_viewer.backend.resources.hero_images import exact_png
+from dd_viewer.backend.services.common.catalog import game_words
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
 from dd_viewer.shared.models.address import Address
@@ -151,6 +152,8 @@ class _Data:
                 if group["slot"] == "boss":
                     self.in_boss_group.add(name)
         self.names = self._names()
+        self.type_names = game_words(store, self.allowed, language, "enemy_type",
+            {t for _, parsed, _ in self.monsters for t in parsed.get("enemy_types") or ()})
 
     @staticmethod
     def _check(cancelled):
@@ -202,7 +205,7 @@ class _Data:
             ("mash", ref.data_id in self.in_boss_group or species in self.in_boss_group)) if yes)
         return MonsterRow(ref, ref.data_id, name, status, species, parsed.get("size") or "",
             tuple(parsed.get("enemy_types") or ()), boss, tuple((k, stats[k]) for k in stats),
-            dungeons, self.label(ref), _mode(file.path))
+            dungeons, self.label(ref), _mode(file.path), tuple(self.type_names.get(t, t) for t in parsed.get("enemy_types") or ()))
 
     def find(self, data_id, source=None):
         if not isinstance(data_id, str) or not data_id:
