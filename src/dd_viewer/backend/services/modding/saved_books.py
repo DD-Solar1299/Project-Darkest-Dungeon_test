@@ -40,12 +40,20 @@ class SavedBookService:
 
     def open(self, copy_id):
         project = self._resources.load(copy_id)
-        pages = []
+        return BookView(project.workspace_id, self._resources.token_of(project), title_of(project),
+            tuple(page for page, _ in self._pages(project)))
+
+    def contents(self, copy_id):
+        """((BookPage, bytes), ...) of a book."""
+        return self._pages(self._resources.load(copy_id))
+
+    def _pages(self, project):
+        out = []
         for f in project.files:
             if not _is_project(f.path):
                 row = self._resources.row_of(f)
-                pages.append(BookPage(row, self._resources.image_of_row(row, f.content)))
-        return BookView(project.workspace_id, self._resources.token_of(project), title_of(project), tuple(pages))
+                out.append((BookPage(row, self._resources.image_of_row(row, f.content)), f.content))
+        return tuple(out)
 
     # -- check --------------------------------------------------------
     def check_new(self, title):
@@ -85,6 +93,44 @@ class SavedBookService:
         warnings = [("OWN_PATH", tuple(added))] if own_path else []
         warnings += [(key, tuple(names)) for key, names in (("EXISTS", exists), ("NOT_ADDED", left_out)) if names]
         return self._change("ADD", project, title, len(added), warnings, files)
+
+    def check_use(self, copy_id, token, items, title="", failed=(), sizes=None, shared=False):
+        """Pictures picked for a place of the game: ``items`` (path in the mod, bytes) replace what the book has there.
+
+        ``sizes`` {path: (width, height)} is what the game's own picture has. ``shared``: a skeleton is among the items,
+        which every skin of the owner uses.
+        """
+        if failed or not items:
+            raise Refused("unreadable", ", ".join(failed))
+        if copy_id is None:
+            new = self.check_new(title)
+            project, files, title = None, list(new.files), new.title
+        else:
+            project = self._project(copy_id, token)
+            files, title = list(project.files), title_of(project)
+        replaced, other_size, count = [], [], 0
+        for path, content in items:
+            if len(content) > MAX_FILE_BYTES:
+                raise Refused("too_large", path)
+            self._resources.check_format(path, content, path)
+            at = next((i for i, f in enumerate(files) if f.path.casefold() == path.casefold()), None)
+            size = self._resources.row_of(WorkspaceFile(uuid4(), path, content)).dimensions
+            if sizes and path in sizes and size != tuple(sizes[path]):
+                other_size.append(path)
+            if at is None:
+                files.append(WorkspaceFile(uuid4(), path, content))
+            elif files[at].content == content:
+                continue
+            else:
+                old = files[at]
+                files[at] = WorkspaceFile(old.file_id, old.path, content, old.origin)
+                replaced.append(old.path)
+            count += 1
+        if not count:
+            raise Refused("same_content", items[0][0])
+        warnings = [(key, tuple(names)) for key, names in (("REPLACED", replaced), ("OTHER_SIZE", other_size)) if names]
+        warnings += [("SHARED_POSE", (items[0][0],))] if shared else []
+        return self._change("ADD", project, title, count, warnings, files)
 
     def check_pick(self, copy_id, token, sources, folder=""):
         """Files from the user's PC, put under ``folder`` of the book with their own names."""

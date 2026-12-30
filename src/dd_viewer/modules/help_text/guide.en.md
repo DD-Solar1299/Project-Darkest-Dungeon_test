@@ -67,7 +67,7 @@ A DLC added to an estate cannot be removed. Ask the author before you share a re
 
 ## 5. Resource Manager and translation
 
-Collect files in one **book**, edit them there and export the book as a mod. A book holds copies, so originals stay unchanged. Pick a book, narrow the files by source, resource type and group (hero, monster and so on), then use the tabs: pictures and skins (crop, recolour, combine), texts (translation, text colours, fonts, word list, tone), sound and video or animation (replace with finished files), and game UI (position, size, colour). For AI translation, copy the request into any AI and paste the answer back; only the lines you pick go into the book.
+Collect files in one **book**, edit them there and export the book as a mod. A book holds copies, so originals stay unchanged. The first tab, **Pictures**, shows the pictures of the game and your mods: click something in the contents to see its pictures on a board, double-click one to see it large like in a picture book, use **Add to comparison** to put several side by side, and **Use this picture** to put one into what you are making on the right. **Edit** crops, recolours and combines. **All files** finds files by name, source, resource type and group. The other tabs: texts (translation, text colours, fonts, word list, tone), sound and video or animation (replace with finished files), and game UI (position, size, colour). For AI translation, copy the request into any AI and paste the answer back; only the lines you pick go into the book.
 
 ## 6. Program language and look
 

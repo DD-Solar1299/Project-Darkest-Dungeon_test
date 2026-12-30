@@ -14,11 +14,12 @@ class WorkBook(QWidget):
     busy_changed=Signal()
 
     def __init__(self,shell,edits,contents,open_book,export):
-        """``contents(copy_id)`` → (SavedCopyView, colours, texts, fonts, sound events, layouts, skill art), called on the worker."""
+        """``contents(copy_id)`` → (SavedCopyView, colours, texts, fonts, sound events, layouts, skill art, pages), called on
+        the worker. ``pages``: {path in small letters: (path, group, SHA-256, small QImage or None)}."""
         super().__init__()
         self.setObjectName("workBook")
         self.shell,self.edits,self.contents=shell,edits,contents
-        self.view,self.colours,self.texts,self.fonts,self.events,self.layouts,self.arts=None,{},{},{},{},{},{}
+        self.view,self.colours,self.texts,self.fonts,self.events,self.layouts,self.arts,self.pages=None,{},{},{},{},{},{},{}
         row=QHBoxLayout(self)
         row.setContentsMargins(0,0,0,0)
         self.label=plain_label()
@@ -88,11 +89,11 @@ class WorkBook(QWidget):
     def load(self,message=None):
         copy_id=self.copy_id
         if copy_id is None:
-            self.view,self.colours,self.texts,self.fonts,self.events,self.layouts,self.arts=None,{},{},{},{},{},{}
+            self.view,self.colours,self.texts,self.fonts,self.events,self.layouts,self.arts,self.pages=None,{},{},{},{},{},{},{}
             self.changed.emit();self.update_buttons()
             return
         def show(found):
-            self.view,colours,texts,self.fonts,self.events,self.layouts,self.arts=found
+            self.view,colours,texts,self.fonts,self.events,self.layouts,self.arts,self.pages=found
             self.colours={d.name:d for d in colours}
             self.texts={(t.language,t.key):t.texts for t in texts}
             self.changed.emit()

@@ -3,7 +3,7 @@
 근거: CR-V2-RES-001 R003(6개 기능 영역, 번역 독립 메뉴 삭제), R004(보조 편집 범위).
 
 ## 구성
-- 탭: 전체 / 이미지·스킨 / 텍스트 / 소리·영상 / 게임 UI / 애니메이션·효과 / 북. 분야는 `shared/models/resource_browser.in_area`가 확장자와 폴더로 나눈다.
+- 탭: 그림 / 텍스트 / 소리·영상 / 게임 UI / 애니메이션·효과 / 북 / 모든 파일(2026-12-30부터, 그림 화면은 RESOURCE-GALLERY-20261230). 분야는 `shared/models/resource_browser.in_area`가 확장자와 폴더로 나눈다.
 - 북 하나를 모든 분야가 같이 쓴다(`frontend/app/work_book.py`). 북은 작업공간 저장본이고, 어느 분야에서 고쳐도 같은 저장본에 들어가 한 번에 모드로 내보낸다. 원본은 바뀌지 않는다.
 - 주소: `dd1://tools.resource_manager?area=image|text|media|ui|animation[&q=]`, `?copy=<저장본>`.
 - 번역 도구 메뉴는 사이드바에서 빠졌다. `tools.translation` 주소, 즐겨찾기, 바로가기는 텍스트 분야로 이어진다(`ScreenModule.moved`).

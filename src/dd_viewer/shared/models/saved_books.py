@@ -11,7 +11,7 @@ from dd_viewer.shared.models.saved_resources import SavedFileRow
 MAX_TITLE = 80
 BOOK_ACTIONS = ("NEW", "ADD", "RECOLOUR", "REMOVE", "RENAME")
 # Shown to the user before the change; none of them blocks it.
-BOOK_WARNINGS = ("EXISTS", "NOT_ADDED", "OWN_PATH", "NOT_RECOLOURED", "ATLAS_USES")
+BOOK_WARNINGS = ("EXISTS", "NOT_ADDED", "OWN_PATH", "NOT_RECOLOURED", "ATLAS_USES", "REPLACED", "OTHER_SIZE", "SHARED_POSE")
 
 
 @dataclass(frozen=True, slots=True)

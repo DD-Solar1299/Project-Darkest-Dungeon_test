@@ -70,6 +70,8 @@ _CATEGORY_FOLDERS = {
 def category_of(path):
     folders = path.casefold().split("/")[:-1]
     for i, name in enumerate(folders):
+        if name == "props" and "curios" in folders[i + 1:]:
+            return "curio"                  # props/<dungeon>/curios/<sprite> holds the pictures of a curio
         found = _CATEGORY_FOLDERS.get("/".join(folders[i:i + 2])) or _CATEGORY_FOLDERS.get(name)
         if found:
             return found
