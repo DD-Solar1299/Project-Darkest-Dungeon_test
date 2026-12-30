@@ -7,6 +7,7 @@ Changed since 0.3.1:
 - Other folders can be picked and registered while one is being read.
 - What was read is kept, so it is there at the next start. Folders that changed meanwhile are marked in the list. The first start of a new version reads everything once.
 - Several game and mod folders can be picked at once.
+- The installed original game, Black Reliquary, local mods and Workshop mods are found as default folders, registered and read on the first start. The program also starts when none is found.
 
 A test version that is not finished yet. Features not yet checked in the game are listed in the guide under "Not tested in the game yet". Included now:
 
