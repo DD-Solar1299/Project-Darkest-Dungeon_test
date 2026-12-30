@@ -62,7 +62,9 @@ def test_resource_panel(tmp_path):
         assert isinstance(panel,ResourcePanel) and panel.isHidden()
         assert w.open_route("tools.resource_manager").supported
         settle()
-        assert not panel.isHidden() and ICON in paths(panel) and panel.page.issues_total==4
+        assert not panel.isHidden() and not panel.gallery.isHidden() and panel.browser.isHidden()      # pictures first
+        panel.tabs.setCurrentIndex(panel.tabs.findData(""));settle()
+        assert panel.gallery.isHidden() and ICON in paths(panel) and panel.page.issues_total==4
         # Leaving and returning keeps the loaded list.
         lists=lambda:sum(c.operation is R.MODULE_READ for c in bridge.commands)
         sent=lists()
@@ -379,7 +381,9 @@ def test_book_from_browser_to_edit(tmp_path,monkeypatch):
         book.buttons["new"].click();ready()
         assert book.view.title=="내 북" and book.list.count()==0 and "내 북" in owner.copy.currentText()
         book.buttons["from_game"].click();ready()
-        assert owner.isHidden() and panel.tabs.currentData()==panel.area=="image" and panel.work.copy_id is not None
+        assert owner.isHidden() and panel.tabs.currentData()=="image" and panel.work.copy_id is not None
+        panel.tabs.setCurrentIndex(panel.tabs.findData(""));ready()
+        panel.group.setCurrentIndex(panel.group.findData("IMAGE"));ready()
         assert not panel.book_button.isEnabled()
         panel.table.selectAll();settle()
         count=len(panel.page.rows)
@@ -428,7 +432,7 @@ def test_book_from_browser_to_edit(tmp_path,monkeypatch):
         assert book.list.count()==count-1
         # A file changed since the scan is named, not copied.
         put(game,ICON,png(4,4,200))
-        panel.tabs.setCurrentIndex(panel.tabs.findData("browse"));ready()
+        panel.tabs.setCurrentIndex(panel.tabs.findData(""));ready()
         panel.query.setText("sun_ring");panel.run_search();ready()
         panel.table.selectAll();settle()
         def new(dialog):

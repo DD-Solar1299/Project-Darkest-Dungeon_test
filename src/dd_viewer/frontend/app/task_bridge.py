@@ -27,6 +27,7 @@ def failed(key="worker.failed"):
 class _Thread(QThread):
     delivered=Signal(object,object)
     aside_delivered=Signal(object,object)
+    quiet_delivered=Signal(object,object)
     close_failed=Signal()
 
     def __init__(self,factory,parent):
@@ -34,6 +35,18 @@ class _Thread(QThread):
         self.factory=factory
         self.queue=Queue()
         self.aside=deque()
+        self.quiet=deque()
+
+    def _run_quiet(self,session):
+        """Pictures and the like: given up as soon as anything else waits for this thread."""
+        while self.quiet:
+            command=self.quiet.popleft()
+            try:
+                result=session.execute(command,lambda:not self.queue.empty()) if session is not None else failed("worker.start_failed")
+            except Exception:
+                logging.getLogger('dd_viewer').exception('Quiet read failed')
+                result=failed()
+            self.quiet_delivered.emit(command,result)
 
     def _run_aside(self,session):
         while self.aside:
@@ -69,6 +82,7 @@ class _Thread(QThread):
                     break
                 if job is WAKE:
                     self._run_aside(session)
+                    self._run_quiet(session)
                     continue
                 task,command,cancel=job
                 logging.getLogger('dd_viewer').info('Task %s %s started',task.operation_id,command.operation.value)
@@ -99,6 +113,7 @@ class TaskBridge(QObject):
     # treat an external read as a foreign change to their own projection.
     external_completed=Signal(object,object)
     aside_completed=Signal(object,object)      # (command, result) of ``submit_aside``
+    quiet_completed=Signal(object,object)      # (command, result) of ``submit_quiet``
     diagnostics_changed=Signal()
 
     def __init__(self,factory,parent=None,*,diagnostics=None):
@@ -108,6 +123,7 @@ class TaskBridge(QObject):
         self._thread=_Thread(factory,self)
         self._thread.delivered.connect(self._receive,Qt.ConnectionType.QueuedConnection)
         self._thread.aside_delivered.connect(self._receive_aside,Qt.ConnectionType.QueuedConnection)
+        self._thread.quiet_delivered.connect(self.quiet_completed,Qt.ConnectionType.QueuedConnection)
         self._thread.close_failed.connect(self._close_failed,Qt.ConnectionType.QueuedConnection)
         self._thread.finished.connect(self._finished,Qt.ConnectionType.QueuedConnection)
         self._active=None
@@ -155,6 +171,17 @@ class TaskBridge(QObject):
         self._aside=command
         self._thread.aside.append(command)
         self._thread.queue.put_nowait(WAKE)      # in case the reading ends before it is seen
+
+    def submit_quiet(self,command):
+        """A MODULE_READ that nobody waits for. The program does not count as busy, and it ends as CANCELLED
+        when another command arrives; ask again later. False when something else is running now."""
+        if not isinstance(command,ReadCommand) or command.operation is not ReadOperation.MODULE_READ:
+            raise ValueError("only module reads can be quiet")
+        if not self.accepting:
+            return False
+        self._thread.quiet.append(command)
+        self._thread.queue.put_nowait(WAKE)
+        return True
 
     @Slot(object,object)
     def _receive_aside(self,command,result):
