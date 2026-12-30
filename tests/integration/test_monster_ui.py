@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QPushButton, QTableWidget
 from dd_viewer.backend.services.modding.monster_template import MonsterTemplateService
 from dd_viewer.frontend.app import monster_panel
 from dd_viewer.frontend.app.monster_panel import MonsterPanel
+from dd_viewer.frontend.components.theme import DARK
 from dd_viewer.frontend.ui_language import ui_text
 from dd_viewer.shared.models.address import parse_address
 from dd_viewer.shared.models.monster import ROUTES
@@ -22,7 +23,7 @@ from tests.unit.test_monster import world  # noqa: F401  (fixture)
 
 class Shell:
     """The part of AppShell that a screen panel uses."""
-    language, applied_settings, read_panel = "english", None, None
+    language, applied_settings, read_panel, colors = "english", None, None, DARK
 
     def __init__(self):
         self.visited = []

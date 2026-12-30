@@ -65,6 +65,7 @@ class MonsterRow:
     dungeons: tuple[str, ...]
     source_label: str
     mode: str = ""                    # modes/<mode>/ folder the definition sits in
+    type_names: tuple[str, ...] = ()  # enemy_types in the game's own words, where it has one
 
 
 @dataclass(frozen=True, slots=True)

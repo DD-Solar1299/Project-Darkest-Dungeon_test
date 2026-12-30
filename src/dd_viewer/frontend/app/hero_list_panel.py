@@ -323,23 +323,23 @@ class HeroListPanel(QWidget):
             self.shell.toggle_favorite(self.target(item))
 
     def render(self):
-        msg=self.shell.ui("status.read_only_class_definitions_unbound_candidates_raw_stats_game_calculat")
-        if self.task_id is not None: msg+=" | "+self.shell.ui("status.loading")
-        elif self.stale: msg+=" | "+self.shell.ui("label.refresh_required_historical_results")
+        parts=[]
+        if self.task_id is not None: parts.append(self.shell.ui("status.loading"))
+        elif self.stale: parts.append(self.shell.ui("label.refresh_required_historical_results"))
         elif self.page is not None:
-            msg+=f" | {len(self.page.items)} / "+(str(self.page.total) if self.page.total is not None else "?")
-            msg+=self.shell.ui("label.rev_value").format(page_index_revision=self.page.index_revision)
+            parts.append(self.shell.ui("alpha.hero_card.count").format(shown=len(self.page.items),
+                total=self.page.total if self.page.total is not None else "?"))
         if self.error_key:
-            msg+=' | '+self.shell.ui(self.error_key)
+            parts.append(self.shell.ui(self.error_key))
         if self.page is not None and not self.stale and self.task_id is None and not self.error_key:
             if self._page_status is ResultStatus.PARTIAL:
-                msg+=' | '+self.shell.ui("display.state.partial")
+                parts.append(self.shell.ui("display.state.partial"))
             elif self._page_status is ResultStatus.OK and self.page.total==0:
-                msg+=' | '+self.shell.ui("label.no_matching_file_candidates")
+                parts.append(self.shell.ui("label.no_matching_file_candidates"))
         state=(DataState.LOADING if self.task_id is not None else DataState.STALE if self.stale and self.page is not None else
             DataState.PARTIAL if not self.error_key and self._page_status is ResultStatus.PARTIAL else
             DataState.EMPTY if not self.error_key and self._page_status is ResultStatus.OK and self.page is not None and self.page.total==0 else None)
-        present_status_badge(self.note,msg,state=state)
+        present_status_badge(self.note," · ".join(parts),state=state)
         self.render_items()
 
     def render_items(self,*_):
@@ -398,7 +398,6 @@ class HeroListPanel(QWidget):
         for text,tone in ((name,None),(source,"muted")):
             line=QLabel()
             line.setTextFormat(Qt.TextFormat.PlainText)
-            line.setAlignment(Qt.AlignmentFlag.AlignCenter)
             line.setText(line.fontMetrics().elidedText(text,Qt.TextElideMode.ElideRight,TILE_WIDTH-24))
             if tone:line.setProperty("tone",tone)
             else:line.setObjectName("hero_tile_name")

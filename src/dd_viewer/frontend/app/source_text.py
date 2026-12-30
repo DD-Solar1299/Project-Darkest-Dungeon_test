@@ -18,3 +18,9 @@ def source_text(shell, label, source_id=None):
             if str(row.ref.source_id) == str(source_id):
                 rest = PureWindowsPath(row.path).name       # splits both "\\" and "/"
     return " · ".join(x for x in (shell.ui(SOURCE_KEYS[code]), rest) if x)
+
+
+def source_name(shell, label, source_id=None):
+    """The short form for a list column: the mod's own name alone, else what kind of source it is."""
+    text = source_text(shell, label, source_id)
+    return text.partition(" · ")[2] or text

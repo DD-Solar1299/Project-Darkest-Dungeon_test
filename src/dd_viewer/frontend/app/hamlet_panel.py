@@ -8,15 +8,17 @@ import re
 
 from PySide6.QtCore import QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
-from PySide6.QtWidgets import (QFrame, QGridLayout, QGroupBox, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
+from PySide6.QtWidgets import (QFrame, QGridLayout, QGroupBox, QHBoxLayout, QLabel,
     QScrollArea, QSizePolicy, QSplitter, QVBoxLayout, QWidget)
 
 from dd_viewer.frontend.app.document_link import document_button
-from dd_viewer.frontend.app.source_text import source_text
+from dd_viewer.frontend.app.list_pictures import ListPictures, picture_key
+from dd_viewer.frontend.app.source_text import source_name, source_text
 from dd_viewer.frontend.app.hamlet_settings import HamletSettingsEditor
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.components.primitives import ActionButton, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
+from dd_viewer.frontend.components.record_list import Column, Record, RecordList
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import SOURCE_TYPES, ReadCommand, ReadOperation
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -24,6 +26,7 @@ from dd_viewer.shared.models.hamlet import (KINDS_BY_SCREEN, MAX_TEXT, ROUTES, H
 
 LINKS_PER_ROW = 3
 IMAGES_PER_PAGE = 12
+IDS_ONLY = ("activities", "data", "tone")      # facts that are only names from the files: shown on the page, not in the list
 _INDEX = re.compile(r"(\[\d+\])+$")
 
 
@@ -129,12 +132,10 @@ class HamletPanel(QWidget):
         self.status.setObjectName("hamletStatus")
         root.addWidget(self.status)
         split = QSplitter(Qt.Orientation.Horizontal)
-        self.list = QListWidget()
+        self.list = RecordList(lambda: shell.colors)
+        self.pictures = ListPictures(self.list, bridge)
         self.list.setObjectName("hamletList")
         self.list.setMinimumWidth(240)
-        self.list.setWordWrap(True)
-        self.list.setSpacing(3)
-        self.list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.list.currentRowChanged.connect(self.row_changed)
         split.addWidget(self.list)
         side = QWidget()
@@ -149,6 +150,7 @@ class HamletPanel(QWidget):
         self.side.addWidget(self.scroll)
         split.addWidget(side)
         split.setStretchFactor(1, 3)
+        split.setSizes([540, 720])
         split.setMinimumHeight(640)
         root.addWidget(split, 1)
         if maker is None:
@@ -185,6 +187,8 @@ class HamletPanel(QWidget):
             hint = self.ui("alpha.hamlet.search_codex" if self.screen == "codex" else "alpha.hamlet.search_hint")
             self.query.setPlaceholderText(hint)
             self.query.setAccessibleName(hint)
+        self.list.set_titles(self.ui("alpha.pictures.name"), (Column(self.ui("alpha.hamlet.kind"), 80),), self.ui("alpha.pictures.source"))
+        self.fill_list()
         self.editor.translate()
 
     def fill_kinds(self):
@@ -212,7 +216,6 @@ class HamletPanel(QWidget):
         if screen != self.screen:
             previous, self.screen = self.detail, screen
             self.items, self.detail, self.loaded, self.page, self.wanted = (), None, None, 0, None
-            self.list.clear()
             self.clear()
             self.query.clear()
             self.kind.blockSignals(True)
@@ -314,18 +317,19 @@ class HamletPanel(QWidget):
             self.wanted["path"] = item.path
         self.page = 0
 
+    def fill_list(self):
+        records = []
+        for item in self.items:
+            town = item.kind == "town"
+            facts = (item.context, *(f"{self.field_name(k)} {v}" for k, v in item.summary if k not in IDS_ONLY))
+            records.append(Record(source_text(self.shell, item.name) if town else item.name, " · ".join(f for f in facts if f),
+                (self.ui("alpha.hamlet.kind." + item.kind),), "" if town else source_name(self.shell, item.source_label, item.source_id),
+                item.data_id, None if town else picture_key(item.kind, item.source_id, item.data_id)))
+        self.list.set_records(records, pictures=True)
+
     def show_items(self, data):
         self.loaded, self.items = data.index_revision, data.items
-        self.list.blockSignals(True)
-        self.list.clear()
-        for item in data.items:
-            name = source_text(self.shell, item.name) if item.name == item.data_id or item.kind == "town" else f"{item.name} ({item.data_id})"
-            facts = " · ".join(f"{self.field_name(k)} {v}" for k, v in item.summary[:3])
-            place = "" if item.kind == "town" else "\n" + source_text(self.shell, item.source_label) + (f" / {item.context}" if item.context else "")
-            row = QListWidgetItem(f"[{self.ui('alpha.hamlet.kind.' + item.kind)}] {name}{place}" + (f"\n{facts}" if facts else ""))
-            row.setToolTip(item.path)
-            self.list.addItem(row)
-        self.list.blockSignals(False)
+        self.fill_list()
         self.status.setText(self.ui("alpha.hamlet.count", count=len(data.items), total=data.total) if data.items
                             else self.ui("alpha.hamlet.empty"))
         if self.detail is not None:

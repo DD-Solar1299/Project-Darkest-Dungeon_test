@@ -6,13 +6,15 @@ shell, so back/forward and shortcuts work like everywhere else.
 """
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QGridLayout, QGroupBox, QHBoxLayout, QHeaderView, QLabel,
-    QListWidget, QListWidgetItem, QStackedWidget, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
+    QStackedWidget, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
 
 from dd_viewer.frontend.app.document_link import document_button
 from dd_viewer.frontend.app.curio_settings import CurioSettings
 from dd_viewer.frontend.app.hero_image_preview import preview
-from dd_viewer.frontend.app.source_text import source_text
+from dd_viewer.frontend.app.list_pictures import ListPictures, picture_key
+from dd_viewer.frontend.app.source_text import source_name, source_text
 from dd_viewer.frontend.components.primitives import ActionButton, SelectField, TextField, label as plain_label, present_toggle
+from dd_viewer.frontend.components.record_list import Column, Record, RecordList
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import ReadCommand, ReadOperation, SOURCE_TYPES
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -88,11 +90,8 @@ class CurioPanel(QWidget):
         self.reset_button = ActionButton()
         self.reset_button.setObjectName("curioReset")
         self.reset_button.clicked.connect(self.reset_filters)
-        self.view_button = ActionButton()
-        self.view_button.setObjectName("curioView")
-        self.view_button.clicked.connect(self.toggle_view)
         row.addWidget(self.query, 1)
-        for button in (self.search_button, self.reset_button, self.view_button):
+        for button in (self.search_button, self.reset_button):
             row.addWidget(button)
         box.addLayout(row)
         grid, self.facets, self.facet_labels = QGridLayout(), {}, {}
@@ -107,30 +106,13 @@ class CurioPanel(QWidget):
             grid.addWidget(combo, i // 3, 2 * (i % 3) + 1)
             grid.setColumnStretch(2 * (i % 3) + 1, 1)
         box.addLayout(grid)
-        self.views = QStackedWidget()
-        self.table = QTableWidget(0, 7)
-        self.table.setObjectName("curioTable")
-        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
-        self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
-        self.table.verticalHeader().setVisible(False)
-        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
-        self.table.horizontalHeader().setStretchLastSection(True)
-        self.table.currentCellChanged.connect(lambda row, *_: self.card_selected(row))
-        self.table.cellDoubleClicked.connect(lambda *_: self.go(m.VIEWER))
-        self.views.addWidget(self.table)
-        self.grid = QListWidget()
-        self.grid.setObjectName("curioCards")
-        self.grid.setViewMode(QListWidget.ViewMode.IconMode)
-        self.grid.setResizeMode(QListWidget.ResizeMode.Adjust)
-        self.grid.setMovement(QListWidget.Movement.Static)
-        self.grid.setWordWrap(True)
-        self.grid.setSpacing(8)
-        self.grid.currentRowChanged.connect(self.card_selected)
-        self.grid.itemDoubleClicked.connect(lambda *_: self.go(m.VIEWER))
-        self.views.addWidget(self.grid)
-        self.views.setMinimumHeight(420)
-        box.addWidget(self.views, 1)
+        self.list = RecordList(lambda shell=self.shell: shell.colors)
+        self.list.setObjectName("curioList")
+        self.list.currentRowChanged.connect(self.card_selected)
+        self.list.itemDoubleClicked.connect(lambda *_: self.go(m.VIEWER))
+        self.list.setMinimumHeight(420)
+        self.pictures = ListPictures(self.list, self.bridge)
+        box.addWidget(self.list, 1)
         return page
 
     # -- text -----------------------------------------------------------
@@ -148,16 +130,23 @@ class CurioPanel(QWidget):
         self.picker.setAccessibleName(self.ui("alpha.curio.pick"))
         self.search_button.setText(self.ui("alpha.curio.search"))
         self.reset_button.setText(self.ui("alpha.curio.reset"))
-        self.view_button.setText(self.ui("alpha.curio.show_cards" if self.views.currentIndex() == 0 else "alpha.curio.show_table"))
         for key in FACETS:
             self.facet_labels[key].setText(self.ui("alpha.curio.facet." + key))
             self.facets[key].setItemText(0, self.ui("alpha.curio.all"))
             self.facets[key].setAccessibleName(self.ui("alpha.curio.facet." + key))
-        self.table.setHorizontalHeaderLabels([self.ui("alpha.curio.col." + c)
-            for c in ("name", "id", "alignment", "kinds", "items", "places", "source")])
+            for i in range(1, self.facets[key].count()):
+                self.facets[key].setItemText(i, self.word(self.facets[key].itemData(i)))
+        self.list.set_titles(self.ui("alpha.pictures.name"), (Column(self.ui("alpha.curio.col.alignment"), 80),
+            Column(self.ui("alpha.curio.col.kinds"), 210), Column(self.ui("alpha.curio.col.places"), 190)), self.ui("alpha.pictures.source"))
+        self.fill_list()
         self.settings.translate()
         if self.data is not None and self.route != m.SETTINGS:
             self.render()
+
+    def word(self, value):
+        """The few fixed words of the curio file in the program's language; anything else as written."""
+        text = self.ui("alpha.curio.word." + value.casefold())
+        return value if text.startswith("alpha.curio.word.") else text
 
     # -- routing ----------------------------------------------------------
     def sources_changed(self):
@@ -302,10 +291,6 @@ class CurioPanel(QWidget):
             combo.setCurrentIndex(0)
         self.request_list()
 
-    def toggle_view(self):
-        self.views.setCurrentIndex(1 - self.views.currentIndex())
-        self.translate()
-
     def show_list(self, data):
         first, self.listed, self.cards = not self.listed, True, data.items
         for key, values in data.facets:
@@ -313,38 +298,24 @@ class CurioPanel(QWidget):
             combo.clear()
             combo.addItem(self.ui("alpha.curio.all"), None)
             for value in values:
-                combo.addItem(value, value)
+                combo.addItem(self.word(value), value)
             if current:
                 self.set_facet(combo, current)
-        self.table.blockSignals(True)
-        self.grid.blockSignals(True)
-        self.table.setRowCount(len(data.items))
-        self.grid.clear()
-        for row, card in enumerate(data.items):
-            values = (card.name, card.data_id, card.alignment, ", ".join(card.kinds), ", ".join(card.items),
-                ", ".join(card.dungeons) or ", ".join(card.regions),
-                source_text(self.shell, card.source_label, card.ref.source_id))
-            for column, value in enumerate(values):
-                item = QTableWidgetItem(value)
-                item.setToolTip(value)
-                self.table.setItem(row, column, item)
-            item = QListWidgetItem(f"{card.name}\n{card.data_id}\n{card.alignment} · {', '.join(card.kinds)}")
-            item.setToolTip(source_text(self.shell, card.source_label, card.ref.source_id))
-            self.grid.addItem(item)
-        if first:
-            for column, width in enumerate((170, 170, 80, 210, 190, 150)):
-                self.table.setColumnWidth(column, width)
-        self.table.blockSignals(False)
-        self.grid.blockSignals(False)
+        self.fill_list()
         self.status.setText(self.ui("alpha.curio.count", count=len(data.items), total=data.total) if data.total
             else self.ui("alpha.curio.empty"))
         if not self.query.text() and not any(c.currentData() for c in self.facets.values()):
             self.picker.clear()
             for card in data.items:
-                text = card.name if card.name == card.data_id else f"{card.name} ({card.data_id})"
-                self.picker.addItem(f"{text} · {source_text(self.shell, card.source_label, card.ref.source_id)}", (card.data_id, str(card.ref.source_id)))
+                self.picker.addItem(f"{card.name} · {source_text(self.shell, card.source_label, card.ref.source_id)}", (card.data_id, str(card.ref.source_id)))
         if self.route != m.LIST and first:
             self.request_page()
+
+    def fill_list(self):
+        words = lambda values: ", ".join(self.word(v) for v in values)
+        self.list.set_records((Record(card.name, "", (self.word(card.alignment), words(card.kinds), words(card.places)),
+            source_name(self.shell, card.source_label, card.ref.source_id), card.data_id,
+            picture_key("curio", card.ref.source_id, card.data_id)) for card in self.cards), pictures=True)
 
     def card_selected(self, row):
         if 0 <= row < len(self.cards):

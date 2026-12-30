@@ -357,8 +357,7 @@ class DungeonPanel(QWidget):
         self.pick.blockSignals(True)
         self.pick.clear()
         for c in page.choices:
-            name=c.name if c.name==c.dungeon_id else f"{c.name} ({c.dungeon_id})"
-            self.pick.addItem(f"{name} · {source_text(self.shell,c.source_label,c.source_id)}",(c.dungeon_id,str(c.source_id)))
+            self.pick.addItem(f"{c.name} · {source_text(self.shell,c.source_label,c.source_id)}",(c.dungeon_id,str(c.source_id)))
             if (c.dungeon_id,c.source_id)==(page.dungeon_id,page.source_id):
                 self.pick.setCurrentIndex(self.pick.count()-1)
         self.pick.blockSignals(False)

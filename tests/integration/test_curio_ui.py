@@ -35,9 +35,9 @@ def test_pages_keep_the_selected_curio_and_history(tmp_path):
         assert panel.status.text() == panel.ui("alpha.curio.pick_first")
         assert w.open_route("curio.list").supported
         settle()
-        assert panel.table.rowCount() == 2 and w.catalog_panel.isHidden()
-        row = next(r for r in range(2) if panel.table.item(r, 1).text() == "old_chest")
-        panel.table.setCurrentCell(row, 0)
+        assert panel.list.count() == 2 and w.catalog_panel.isHidden()
+        row = next(r for r in range(2) if panel.cards[r].data_id == "old_chest")
+        panel.list.setCurrentRow(row)
         for page, expected in (("viewer", "Ancient Chest"), ("codex", "hoarder"), ("skin", "chest_art")):
             panel.page_buttons["curio." + page].click()
             settle()
@@ -52,12 +52,10 @@ def test_pages_keep_the_selected_curio_and_history(tmp_path):
         assert w.state.active_route == "codex.quirk" and panel.isHidden() and w.catalog_panel.detail.data_id == "hoarder"
         assert w.open_address("dd1://curio.list?tag=Food").supported
         settle()
-        assert panel.table.rowCount() == 1 and panel.facets["tag"].currentData() == "Food"
+        assert panel.list.count() == 1 and panel.facets["tag"].currentData() == "Food"
         panel.reset_button.click()
         settle()
-        assert panel.table.rowCount() == 2
-        panel.view_button.click()
-        assert panel.grid.count() == 2 and panel.views.currentWidget() is panel.grid
+        assert panel.list.count() == 2
         assert w.open_address("dd1://curio.viewer?id=nope").supported
         settle()
         assert panel.data is None and panel.status.text()

@@ -14,6 +14,8 @@ Rules kept from the index contracts:
 - values are shown as written; spawn odds, effective stats and game rules are not computed.
 """
 from collections.abc import Mapping
+from dataclasses import replace
+import re
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode, ErrorCategory, Severity, ErrorInfo
 from dd_viewer.shared.models.address import Address
@@ -95,6 +97,26 @@ def compare_rows(base, other):
         if left != right:
             rows.append((key, f"{left if left not in (None, '') else '∅'} → {right if right not in (None, '') else '∅'}"))
     return rows
+
+
+_MARKUP = re.compile(r"\{[^{}]*\}")
+WORD_KEYS = {"enemy_type": "enemy_type_name_{}", "rarity": "trinket_rarity_{}", "hero": "hero_class_name_{}",
+             "dungeon": "dungeon_name_{}"}
+
+
+def game_words(store, sources, language, kind, ids):
+    """{id: word the game shows for it}, from the first source that names it; an id nobody names is left out."""
+    keys, out = {WORD_KEYS[kind].format(i): i for i in ids if i}, {}
+    for lang in dict.fromkeys(x.casefold() for x in (language, "english") if x):
+        for source in sources:
+            missing = [k for k, i in keys.items() if i not in out]
+            if not missing:
+                return out
+            for key, values in store.localization_texts(source, lang, missing).items():
+                word = _MARKUP.sub("", values[0]).strip() if values else ""
+                if word:
+                    out[keys[key]] = word
+    return out
 
 
 class CatalogService:
@@ -215,7 +237,7 @@ class CatalogService:
         refs = list(primary.values())
         names = self._names(category, refs, query.language, allowed)
         folded = text.casefold()
-        items = []
+        items, parsed = [], {}
         for ref in refs:
             name, status = names.get((ref.source_id, ref.data_id), (ref.data_id, "MISSING"))
             snapshot = self._store.get(ref)
@@ -223,13 +245,41 @@ class CatalogService:
             summary = self._summary(category.category_id, snapshot.parsed_data if snapshot else {})
             if folded and folded not in name.casefold() and folded not in ref.data_id.casefold() and folded not in summary.casefold():
                 continue
+            parsed[ref] = snapshot.parsed_data if snapshot is not None and isinstance(snapshot.parsed_data, Mapping) else {}
             items.append(CatalogItem(category.category_id, ref, ref.data_id, name, status, summary, self._source_label(ref)))
+        items = self._with_facts(category.category_id, items, parsed, query.language, allowed)
         items.sort(key=lambda i: (i.name.casefold(), i.data_id.casefold(), i.ref.source.value, str(i.ref.source_id)))
         total = len(items)
         data = CatalogList(category.category_id, tuple(items[:MAX_ITEMS]), revision, total, total > MAX_ITEMS)
         if self._store.revision != revision:
             return failure(ErrorCode.STALE_REVISION, "alpha.catalog.revision_changed")
         return Result(ResultStatus.OK, data, verification=Verification.UNVERIFIED)
+
+    def _with_facts(self, category_id, items, parsed, language, allowed):
+        """Notes and columns of a list. Words come from the game's own texts; without one the value stays as written."""
+        if category_id not in ("monster", "trinket", "quirk", "dungeon"):   # a dungeon has nothing short to add
+            return items
+        words = lambda kind, ids: game_words(self._store, allowed, language, kind, {str(i) for i in ids})
+        if category_id == "monster":
+            types = words("enemy_type", (t for p in parsed.values() for t in p.get("enemy_types") or ()))
+            def facts(p):
+                stats = p.get("stats") or {}
+                return ", ".join(types.get(t, t) for t in p.get("enemy_types") or ()), tuple((k, stats[k]) for k in ("hp", "spd") if k in stats)
+        elif category_id == "trinket":
+            rarity = lambda p: _text(_pairs(p.get("definition")).get("rarity"))
+            named, heroes = words("rarity", map(rarity, parsed.values())), words("hero", (h for p in parsed.values() for h in p.get("class_ids") or ()))
+            def facts(p):
+                value = rarity(p)
+                return ", ".join(heroes.get(h, h) for h in p.get("class_ids") or ()), (("rarity", named.get(value, value)),)
+        elif category_id == "quirk":
+            facts = lambda p: ("", () if p.get("is_positive") is None else (("quirk", "positive" if p["is_positive"] else "negative"),))
+        else:
+            facts = lambda p: ("", ())
+        out = []
+        for item in items:
+            note, columns = facts(parsed[item.ref])
+            out.append(replace(item, note=note, facts=columns))
+        return out
 
     def find(self, category_id, data_id, *, allowed_sources, source_id=None):
         """Exact DataID lookup used by addresses (?id=). Several sources → several refs."""

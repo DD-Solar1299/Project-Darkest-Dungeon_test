@@ -8,15 +8,17 @@ template service, after the user presses Make.
 """
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (QAbstractItemView, QButtonGroup, QFileDialog, QFrame, QGridLayout, QGroupBox, QHBoxLayout,
-    QHeaderView, QLabel, QListWidget, QListWidgetItem, QRadioButton, QScrollArea, QSplitter, QTableWidget,
+    QHeaderView, QLabel, QListWidget, QRadioButton, QScrollArea, QSplitter, QTableWidget,
     QTableWidgetItem, QVBoxLayout, QWidget)
 
 from dd_viewer.frontend.app.br_compat_bar import report_content
 from dd_viewer.frontend.app.document_link import document_button
 from dd_viewer.frontend.app.hero_image_preview import preview
-from dd_viewer.frontend.app.source_text import source_text
+from dd_viewer.frontend.app.list_pictures import ListPictures, picture_key
+from dd_viewer.frontend.app.source_text import source_name, source_text
 from dd_viewer.frontend.components.primitives import ActionButton, ChoiceField, ReadOnlyText, SelectField, TextField
 from dd_viewer.frontend.components.primitives import label as plain_label
+from dd_viewer.frontend.components.record_list import Column, Record, RecordList
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.read_session import SOURCE_TYPES, ReadCommand, ReadOperation
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -85,7 +87,8 @@ class MonsterPanel(QWidget):
         self.status.setObjectName("monsterStatus")
         root.addWidget(self.status)
         split = QSplitter(Qt.Orientation.Horizontal)
-        self.list = QListWidget()
+        self.list = RecordList(lambda: shell.colors)
+        self.pictures = ListPictures(self.list, bridge)
         self.list.setObjectName("monsterList")
         self.list.setMinimumWidth(240)
         self.list.currentRowChanged.connect(self._picked)
@@ -95,7 +98,7 @@ class MonsterPanel(QWidget):
         self.scroll.setFrameShape(QFrame.Shape.NoFrame)
         split.addWidget(self.scroll)
         split.setStretchFactor(1, 3)
-        split.setSizes([420, 840])
+        split.setSizes([540, 720])
         split.setMinimumHeight(520)
         root.addWidget(split, 1)
         if bridge is not None:
@@ -123,6 +126,9 @@ class MonsterPanel(QWidget):
             self.filters[key].setItemText(0, self.say("alpha.monster." + first))
         for i, key in enumerate(("any_boss", "only_boss", "no_boss")):
             self.filters["boss"].setItemText(i, self.say("alpha.monster." + key))
+        self.list.set_titles(self.say("alpha.pictures.name"), (Column(self.say("alpha.monster.stat.hp"), 60, True),
+            Column(self.say("alpha.monster.stat.spd"), 60, True)), self.say("alpha.pictures.source"))
+        self._fill_list()
         self._render()                  # the settings form keeps what the user typed
 
     def _facets(self, facets):
@@ -284,19 +290,15 @@ class MonsterPanel(QWidget):
     def _show_list(self, data):
         self.list_loaded, self.rows, self.total = True, data.rows, data.total
         self._facets(data.facets)
-        self.list.blockSignals(True)
-        self.list.clear()
-        for row in data.rows:
-            name = row.name if row.name == row.data_id else f"{row.name} ({row.data_id})"
-            stats = dict(row.stats)
-            parts = [name, self.say("alpha.monster.boss") if row.boss else "", "HP " + stats["hp"] if "hp" in stats else "",
-                     ", ".join(row.enemy_types), row.mode, source_text(self.shell, row.source_label, row.ref.source_id)]
-            item = QListWidgetItem(" · ".join(p for p in parts if p))
-            item.setToolTip(item.text())
-            self.list.addItem(item)
-        self.list.blockSignals(False)
-        self._mark()
+        self._fill_list()
         self.status.setText(self._count() or self.say("alpha.monster.empty"))
+
+    def _fill_list(self):
+        self.list.set_records((Record(row.name,
+            " · ".join(p for p in (self.say("alpha.monster.boss") if row.boss else "", ", ".join(row.type_names), row.mode) if p),
+            tuple(dict(row.stats).get(key, "") for key in ("hp", "spd")), source_name(self.shell, row.source_label, row.ref.source_id),
+            row.data_id, picture_key("monster", row.ref.source_id, row.data_id)) for row in self.rows), pictures=True)
+        self._mark()
 
     def _mark(self):
         for i, row in enumerate(self.rows):
