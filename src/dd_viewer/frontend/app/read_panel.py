@@ -29,7 +29,7 @@ ROUTES=dict(zip(("data.base","data.local","data.steam","data.custom"),SOURCE_TYP
 
 SP="alpha.sourcepaths."
 ASIDE=(ReadOperation.PREVIEW,ReadOperation.REGISTER)     # possible while a source is being read
-CHANGES=(ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.USE_GAME,ReadOperation.RELOCATE)
+CHANGES=(ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.USE_GAME,ReadOperation.RELOCATE,ReadOperation.DEFAULTS)
 
 
 @dataclass(frozen=True,slots=True)
@@ -55,6 +55,10 @@ class ReadPanel(QWidget):
         self.rows_observed=False
         self.suggested={}            # source type -> usual folder of its mods
         self.picked=("",())          # (text shown in the path field, folders) of the last pick of several
+        self.defaults=None           # ((type, folder), ...) the program found; None before it looked
+        self.starting=False          # the program itself is reading what is not read yet
+        self.look_defaults=False     # the default folders are looked for next
+        self.closing=False
         self.filled=""               # path this screen put into the field itself
         self.relocating=None         # row waiting for the folder it was moved to
         self.outcome_ids=set()
@@ -94,10 +98,13 @@ class ReadPanel(QWidget):
         self.browse.clicked.connect(self.browse_folder)
         self.browse_many=ActionButton()
         self.browse_many.clicked.connect(self.browse_folders)
+        self.find_defaults=ActionButton()
+        self.find_defaults.clicked.connect(self.add_defaults)
         path_row=QHBoxLayout()
         path_row.addWidget(self.path,1)
         path_row.addWidget(self.browse)
         path_row.addWidget(self.browse_many)
+        path_row.addWidget(self.find_defaults)
         self.kind_hint=plain_label()
         self.kind_hint.setWordWrap(True)
         self.kind_hint.setProperty("tone","muted")
@@ -375,7 +382,7 @@ class ReadPanel(QWidget):
             self.field.setItemText(i,self.shell.ui(key) if key else "ID")
         for i,key in enumerate(("label.contains","label.prefix","label.exact")):
             self.match.setItemText(i,self.shell.ui(key))
-        for widget,key in ((self.browse,"action.browse"),(self.browse_many,SP+"browse_many"),(self.preview,"action.preview"),
+        for widget,key in ((self.browse,"action.browse"),(self.browse_many,SP+"browse_many"),(self.find_defaults,SP+"find_defaults"),(self.preview,"action.preview"),
             (self.register,"action.register_and_refresh"),(self.refresh,"action.verify_refresh"),
             (self.use_game,SP+"use_game"),(self.relocate,SP+"relocate"),(self.open_overwrite,SP+"open_overwrite"),
             (self.remove,"action.remove_registration"),(self.settings_link,"label.path_settings"),
@@ -438,7 +445,12 @@ class ReadPanel(QWidget):
         return SourceType(self.kind.currentData())
 
     def render_kind_hint(self):
-        self.kind_hint.setText(self.shell.ui(SP+"hint."+self.kind.currentData()))
+        lines=[self.shell.ui(SP+"hint."+self.kind.currentData())]
+        kind=self.current_kind()
+        if self.defaults is not None and kind is not SourceType.USER_CUSTOM:
+            folders=[path for k,path in self.defaults if k is kind]
+            lines.append(self.shell.ui(SP+"default_path").format(path=" · ".join(folders)) if folders else self.shell.ui(SP+"no_default"))
+        self.kind_hint.setText("\n".join(lines))
 
     def fill_path(self):
         """Offer the usual folder of the chosen kind; a path the person typed stays."""
@@ -559,10 +571,61 @@ class ReadPanel(QWidget):
         item=self.source_list.currentItem()
         return item.data(Qt.ItemDataRole.UserRole) if item is not None else None
 
-    def load_sources(self):
-        """List the saved sources at start; their files are not read yet."""
+    def load_sources(self,*,defaults=False):
+        """List the saved sources at start. ``defaults``: then register the installed games and their mods, and
+        read what was never read, so that the program can be used without setting any path."""
+        self.starting=defaults
         if self.bridge.accepting:
             self.submit(ReadCommand(ReadOperation.LIST))
+
+    def add_defaults(self):
+        """The button: also defaults that were removed before."""
+        if self.bridge.accepting:
+            self.submit(ReadCommand(ReadOperation.DEFAULTS,confirmed=True))
+
+    def defaults_done(self,command,data):
+        self.read_queue=[row.ref for row in self.rows if row.scan_state=="NOT_SCANNED" and row.observation is not SourceStatus.MISSING]
+        if not command.confirmed:
+            return
+        self.starting=True               # screens take turns with this reading as well
+        self.outcome_ids={ref.source_id for ref in (data.refresh_ref,*data.pending) if ref is not None}
+        nothing=not data.added and not data.refused
+        key="defaults_none" if not data.defaults else "defaults_known"
+        self.outcome=(data.added,data.refused,(lambda:self.shell.ui(SP+key)) if nothing else None)
+        self.render_outcome()
+
+    def read_when_free(self):
+        """Go on with the reading the program started itself. A screen that waits for its data goes first."""
+        if self.starting:
+            QTimer.singleShot(0,lambda:QTimer.singleShot(0,self.go_on))
+        else:
+            self.read_next_source()
+
+    def go_on(self):
+        if self.closing or not self.bridge.accepting:
+            return                       # called again when the running task has ended
+        if self.look_defaults:
+            self.look_defaults=False
+            self.submit(ReadCommand(ReadOperation.DEFAULTS))
+        elif self.read_queue:
+            self.read_next_source()
+        else:
+            self.starting=False
+
+    def stop_starting(self,then):
+        """The window is closing while the program reads on its own: stop, and call ``then`` when it has stopped.
+        False when something the user started is running, or nothing is."""
+        mine=self.starting and self.bridge.busy and self.command is not None and self.command.operation in (ReadOperation.REFRESH,ReadOperation.LIST,ReadOperation.DEFAULTS)
+        if not mine:
+            return False
+        self.closing=True
+        self.read_queue=[]
+        def close(*_):
+            self.starting=self.closing=False
+            then()
+        self.bridge.completed.connect(lambda *_:QTimer.singleShot(0,close),Qt.ConnectionType.SingleShotConnection)
+        self.bridge.cancel()
+        return True
 
     def refresh_source(self):
         row=self.selected_row()
@@ -609,6 +672,8 @@ class ReadPanel(QWidget):
     def row_text(self,row):
         ui=self.shell.ui
         head=self.label_type(row.ref.source_type)+" · "+self.row_name(row)
+        if row.default:
+            head+=" · "+ui(SP+"is_default")
         if row.note:
             head+=" ("+ui(SP+"note."+row.note)+")"
         games=sum(r.ref.source_type is SourceType.BASE_GAME for r in self.all_rows)
@@ -673,6 +738,7 @@ class ReadPanel(QWidget):
         self.preview.setEnabled(registering and bool(self.path.text().strip()))
         for w in (self.path,self.kind,self.browse,self.browse_many):
             w.setEnabled(registering or not busy)
+        self.find_defaults.setEnabled(available)
         self.register.setEnabled(registering and self.candidate is not None and self.candidate.status in (SourceStatus.CANDIDATE,SourceStatus.EMPTY)
             and bool(self.candidate.found or self.candidate.moved or not self.candidate.known))
         self.refresh.setEnabled(available and self.selected_row() is not None)
@@ -962,6 +1028,8 @@ class ReadPanel(QWidget):
             if self.pending_search:
                 self.pending_search=False
                 QTimer.singleShot(0,self.run_search)
+            if self.starting:
+                self.read_when_free()
             return
         data=result.data
         if isinstance(data,SourceUpdate):
@@ -970,6 +1038,9 @@ class ReadPanel(QWidget):
             self.rows_observed=True
             if command.operation is not ReadOperation.REFRESH or data.suggested:
                 self.suggested=dict(data.suggested)
+            if data.defaults is not None:
+                self.defaults=data.defaults
+                self.render_kind_hint()
             self.render_sources()
             self._status_keys=(data.message_key,"state.taskstate."+event.task.state.value.lower())
             self.task_status.setText(self._listed_text())
@@ -982,6 +1053,14 @@ class ReadPanel(QWidget):
                 self.shell.sources_changed()
             if command.operation in (ReadOperation.REGISTER,ReadOperation.RELOCATE):
                 self.registered(command,data)
+            if command.operation is ReadOperation.DEFAULTS:
+                self.fill_path()
+                self.defaults_done(command,data)
+            if command.operation is ReadOperation.LIST and self.starting:
+                self.look_defaults=True
+                self.read_when_free()
+            if command.operation is ReadOperation.USE_GAME:      # a second game is read when it is shown first
+                self.read_queue=[row.ref for row in self.rows if row.ref.source_type is SourceType.BASE_GAME and row.scan_state=="NOT_SCANNED"]
             if data.refresh_ref is not None and command.operation in (ReadOperation.REGISTER,ReadOperation.RELOCATE):
                 self.read_queue=list(data.pending)
                 self.submit_refresh(data.refresh_ref)
@@ -1063,7 +1142,7 @@ class ReadPanel(QWidget):
         if command.operation in CHANGES:
             # A committed or failed refresh changes the coverage; discard old cursors/results.
             self.search_changed()
-            self.read_next_source()
+            self.read_when_free()
             self.render_candidate()
         self.update_buttons()
         if self.shell.preference_panel is not None:
@@ -1211,7 +1290,7 @@ class ReadPanel(QWidget):
 
     def read_next_source(self):
         """Read (never change) the queued sources one at a time."""
-        if self.read_queue and self.bridge.accepting:
+        if self.read_queue and self.bridge.accepting and not self.closing:
             self.submit_refresh(self.read_queue.pop(0))
             self.update_source_note()
 

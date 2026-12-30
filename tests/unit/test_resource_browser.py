@@ -80,7 +80,7 @@ def test_groups_and_support():
         "x.info.darkest", "LICENSE")] == ["IMAGE", "ANIMATION", "MEDIA", "TEXT", "FONT", "LAYOUT", "DATA", "OTHER"]
     assert (support_of("a.png"), support_of("a.atlas"), support_of("a.string_table.xml"), support_of("a.json", True),
         support_of("a.bank")) == ("PREVIEW", "METADATA", "TRANSLATION", "RECORDS", "LIST_ONLY")
-    assert set(COMMANDS) == {"resource.list", "resource.get"}
+    assert set(COMMANDS) == {"resource.list", "resource.get", "resource.gallery"}
     address = resource_address("panels/icons_equip/trinket/inv_trinket+sun ring&x.png", uuid4())
     assert parse_address(address).param("path") == "panels/icons_equip/trinket/inv_trinket+sun ring&x.png"
     assert resource_address("한" * 200) is None

@@ -41,11 +41,11 @@ def _check_root(root):
     return root
 
 
-def read_json(path):
+def read_json(path, *, max_bytes=None):
     """Small app-owned JSON file, or None when absent. Raises on anything unexpected."""
     if not path.exists():
         return None
-    if path.is_symlink() or path.stat().st_size > MAX_BYTES:
+    if path.is_symlink() or path.stat().st_size > (max_bytes or MAX_BYTES):
         raise ValueError("app json file")
     return json.loads(path.read_text(encoding="utf-8"))
 

@@ -6,18 +6,20 @@ the files it names or is named by, and buttons to the screens that use it. Butto
 internal dd1:// addresses opened through AppShell.open_address. Requests go through the
 TaskBridge (MODULE_READ, scopes resource.list / resource.detail / resource.media); no direct storage or filesystem access.
 
-Areas: everything, pictures, texts (text_view), sound and video, game UI, animation. They all put
-files and changes into one book (work_book), a saved copy that the last tab shows as a whole and
+Areas: pictures (resource_gallery_view, what the screen opens with), texts (text_view), sound and video,
+game UI, animation, and the list of all files. They all put files and changes into one book (work_book), a saved copy that the last tab shows as a whole and
 that Export Mod turns into a mod (saved_resources_view).
 """
+from hashlib import sha256
 from uuid import UUID
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QTableWidget,QTableWidgetItem,QHeaderView,
     QAbstractItemView,QSplitter,QScrollArea,QFrame,QLabel,QGroupBox,QGridLayout)
 from dd_viewer.frontend.app.animation_view import AnimationView
-from dd_viewer.frontend.app.hero_image_preview import preview
+from dd_viewer.frontend.app.hero_image_preview import preview,preview_image
 from dd_viewer.frontend.app.layout_view import LayoutView
 from dd_viewer.frontend.app.media_view import MediaView
+from dd_viewer.frontend.app.resource_gallery_view import GalleryView
 from dd_viewer.frontend.app.saved_book_view import BookChoiceDialog,ask_change
 from dd_viewer.frontend.app.saved_resources_view import SavedResourcesView,size_text
 from dd_viewer.frontend.app.text_view import TextView
@@ -29,6 +31,7 @@ from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SO
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.resource_browser import (ROUTE,CATEGORIES,GROUPS,LIST_SCOPE,DETAIL_SCOPE,FILES_SCOPE,MAX_TEXT,MEDIA_SCOPE,
     ResourceDetail,ResourceFiles,ResourceMedia,ResourcePage)
+from dd_viewer.shared.models.resource_gallery import GalleryPage
 from dd_viewer.shared.models.saved_resources import EXPORT_ADDRESS
 from dd_viewer.shared.models.game_animations import AnimationPage,SetFiles
 from dd_viewer.shared.models.game_layouts import LayoutPage
@@ -43,7 +46,8 @@ NARROW=860            # below this width the detail goes under the table
 SOURCE_MENU={"base_game":"menu.data.base","local_mod":"menu.data.local","steam_mod":"menu.data.steam","user_custom":"menu.data.custom"}
 PARAMS=frozenset(("path","source","q","group","category","copy","area"))
 PARTS=("own","files")
-TABS=("",*("image","text","media","ui","animation"),"saved")      # "" is every file; the rest are areas
+TABS=("image","text","media","ui","animation","saved","")      # "" is the list of every file
+THUMB,MAX_THUMBS=88,1000
 
 
 def short_text(text,limit=MAX_BUTTON_TEXT):
@@ -81,14 +85,30 @@ class ResourcePanel(QWidget):
         outer.addWidget(self.browser,1)
         self.saved_view=SavedResourcesView(shell,bridge,saved_service,skin_service,book_service,self.pick_for_book,self.named)
         self.saved_view.hide()
+        self.thumbs={}         # SHA-256 → small QImage or None, for the pictures of the open book
+        def pages(copy_id):
+            """Runs on the worker; QImage may be made there."""
+            out,kept={},{}
+            for page,content in book_service.contents(copy_id):
+                digest=sha256(content).hexdigest()
+                if page.image is not None and len(kept)<MAX_THUMBS:
+                    kept[digest]=self.thumbs[digest] if digest in self.thumbs else preview_image(page.image,THUMB,THUMB)
+                out[page.row.path.casefold()]=(page.row.path,page.row.group,digest,kept.get(digest))
+            self.thumbs=kept
+            return out
         def contents(copy_id):
             view,colours=colour_service.colours(copy_id)
             return (view,colours,text_service.texts(copy_id),font_service.fonts(copy_id),media_service.events(copy_id),
-                layout_service.layouts(copy_id),animation_service.arts(copy_id))
+                layout_service.layouts(copy_id),animation_service.arts(copy_id),pages(copy_id))
         self.work=WorkBook(shell,self.saved_view,contents,self.open_book,lambda:shell.open_address(EXPORT_ADDRESS))
         self.work.say_status=self.say_status
         outer.insertWidget(1,self.work)
         outer.addWidget(self.saved_view,1)
+        self.gallery=GalleryView(shell,bridge,self.work,book_service,self._submit,self.read_files,self.named)
+        self.gallery_scope=None
+        self.taker=None        # (take, refused) of the gallery while the files it picked are read
+        self.gallery.hide()
+        outer.addWidget(self.gallery,1)
         self.text_view=TextView(shell,bridge,self.work,text_service,colour_service,font_service,glossary,self.ask_text,desk)
         self.text_scope=self.media_scope=None
         self.text_view.hide()
@@ -152,7 +172,7 @@ class ResourcePanel(QWidget):
         self.skin_button.clicked.connect(lambda *_:self.open_book(mode="skins"))
         for button in (self.search_button,self.prev_button,self.next_button,self.book_button,self.skin_button):
             row.addWidget(button)
-        self.book_button.setEnabled(False);self.skin_button.hide()
+        self.book_button.setEnabled(False)
         root.addLayout(row)
         self.status=plain_label()
         self.status.setObjectName("resourceStatus")
@@ -216,7 +236,7 @@ class ResourcePanel(QWidget):
     def translate(self):
         for i,tab in enumerate(TABS):
             self.tabs.setItemText(i,self.ui("alpha.resource.tab."+(tab or "browse")))
-        self.work.translate();self.saved_view.translate();self.text_view.translate();self.media_view.translate();self.layout_view.translate();self.animation_view.translate()
+        self.work.translate();self.saved_view.translate();self.gallery.translate();self.text_view.translate();self.media_view.translate();self.layout_view.translate();self.animation_view.translate()
         self.name_parts()
         self.source_label.setText(self.ui("alpha.resource.source"))
         self.group_label.setText(self.ui("alpha.resource.group"))
@@ -324,11 +344,12 @@ class ResourcePanel(QWidget):
             view=self.saved_view.view if self.last_tab=="saved" else None
             self.work.refresh(str(view.copy_id) if view is not None else None)
         self.last_tab=tab
-        self.work.setVisible(not saved)
+        self.work.setVisible(not saved and tab!="image")      # the pictures have it in their own tray
+        self.gallery.setVisible(tab=="image")
         own=self.own_view()
         self.part.setVisible(tab in self.own_views)
         self.name_parts()
-        self.browser.setVisible(not saved and own is None and tab not in ("text","media"))
+        self.browser.setVisible(not saved and own is None and tab not in ("image","text","media"))
         for view in self.own_views.values():
             view.setVisible(view is own)
         self.saved_view.setVisible(saved)
@@ -341,6 +362,12 @@ class ResourcePanel(QWidget):
             self.media_scope=self.scope_key()
             self.media_view.present(changed)
         if tab=="media":
+            return
+        if tab=="image":
+            if entered:
+                changed=self.gallery_scope!=self.scope_key()
+                self.gallery_scope=self.scope_key()
+                self.gallery.present(changed)
             return
         if own is not None:
             if entered:
@@ -376,7 +403,7 @@ class ResourcePanel(QWidget):
     def set_area(self,area):
         """Show the files of another area with fresh filters."""
         self.area,self.loaded_scope,self.page=area,None,None
-        self.skin_button.setVisible(area=="image")
+        self.skin_button.setVisible(area=="")
         for box in (self.group,self.category,self.folder):
             box.blockSignals(True)
             box.setCurrentIndex(0)
@@ -390,7 +417,7 @@ class ResourcePanel(QWidget):
         self.tabs.blockSignals(False)
 
     def open_params(self,route,params):
-        """Address entry: ?path=<file>[&source=<id>] opens one file; ?q=, ?group= and ?category= filter the list;
+        """Address entry: without a value the pictures are shown. ?path=<file>[&source=<id>] opens one file; ?q=, ?group= and ?category= filter the list;
         ?copy=<saved copy id> opens a saved copy for the last edits before export;
         ?area=image|text|media|ui|animation opens one area, with ?q= the search in it."""
         params=dict(params)
@@ -404,6 +431,16 @@ class ResourcePanel(QWidget):
         if area not in TABS or area=="saved":
             return False
         self.select_tab(area)
+        if area=="image" and not params.get("path"):
+            self.gallery.query.setText((params.get("q") or "")[:MAX_TEXT])
+            self.gallery.searched=self.gallery.query.text().strip()
+            self.gallery.category,self.gallery.owner=params.get("category") if params.get("category") in CATEGORIES else "",None
+            self.gallery.page=None
+            self.show_tab(True)
+            return True
+        if area=="image":
+            area=""
+            self.select_tab(area)
         if area=="text":
             self.show_tab(True)
             if params.get("q"):
@@ -431,7 +468,7 @@ class ResourcePanel(QWidget):
         self.set_area(area)
         self.last_tab=area
         self.work.refresh()
-        self.work.show();self.browser.show();self.saved_view.hide();self.text_view.hide();self.media_view.hide()
+        self.work.show();self.browser.show();self.saved_view.hide();self.gallery.hide();self.text_view.hide();self.media_view.hide()
         if params.get("path"):
             return self.request_detail(params["path"],params.get("source"))
         self.query.setText((params.get("q") or "")[:MAX_TEXT])
@@ -481,6 +518,9 @@ class ResourcePanel(QWidget):
     def say_status(self,text):
         """Status of a change to the book."""
         tab=self.tabs.currentData()
+        if tab=="image":
+            self.gallery.say_status(text)
+            return
         self.text_view.say(text) if tab=="text" else (self.media_view if tab=="media" else self.own_view() or self).status.setText(text)
 
     def note(self,text):
@@ -520,6 +560,8 @@ class ResourcePanel(QWidget):
             if result.status is ResultStatus.OK and isinstance(result.data,ResourcePage):
                 self.loaded_scope=self.scope_key()
                 self.show_page(result.data)
+            elif result.status is ResultStatus.OK and isinstance(result.data,GalleryPage):
+                self.gallery.show_page(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,ResourceDetail):
                 if not any(v.takes(result.data) for v in self.own_views.values()):
                     self.render_detail(result.data)
@@ -541,7 +583,8 @@ class ResourcePanel(QWidget):
             elif result.status is ResultStatus.OK and isinstance(result.data,BankAnswer):
                 self.media_view.show_bank(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,ResourceFiles):
-                self.check_book(result.data)
+                taker,self.taker=self.taker,None
+                taker[0](result.data) if taker is not None else self.check_book(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,ColourPage):
                 self.text_view.colours.show_page(result.data)
             elif result.status is ResultStatus.OK and isinstance(result.data,ColourUses):
@@ -559,7 +602,8 @@ class ResourcePanel(QWidget):
             else:
                 self.animation_view.read_failed()
                 key=result.errors[0].message_key if result.errors else "alpha.resource.failed"
-                self.note(self.ui(key))
+                taker,self.taker=self.taker,None
+                taker[1](self.ui(key)) if taker is not None else self.note(self.ui(key))
         elif self.task_id is not None:
             return
         if self.queued is not None:
@@ -628,7 +672,7 @@ class ResourcePanel(QWidget):
 
     # -- books ----------------------------------------------------------
     def pick_for_book(self):
-        """From the book: choose pictures here; the open book is offered as the place to put them."""
+        """From the book: choose pictures; the open book takes them."""
         self.select_tab("image")
         self.show_tab(True)
 
@@ -644,6 +688,12 @@ class ResourcePanel(QWidget):
     def put_in_book(self):
         """Choose a book, read the chosen files as registered, then check and ask before storing."""
         return self.put_files(tuple((str(r.source_id),r.path) for r in self.chosen_rows()))
+
+    def read_files(self,chosen,take,refused):
+        """The bytes of (source id, path) pairs for ``take``, or why not for ``refused``."""
+        self.taker=(take,refused)
+        self._submit(ReadCommand(ReadOperation.MODULE_READ,query=Query(FILES_SCOPE,self.shell.language,filters={"files":chosen}),
+            source_types=tuple(SOURCE_TYPES)))
 
     def put_files(self,chosen):
         """``chosen``: (source id, path) pairs."""

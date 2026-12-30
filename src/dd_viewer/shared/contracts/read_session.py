@@ -46,6 +46,7 @@ class ReadOperation(str,Enum):
     MOD_FOLDER="MOD_FOLDER"     # look at / register every mod directly under one folder
     USE_GAME="USE_GAME"         # of several registered games, the one the screens read
     RELOCATE="RELOCATE"         # the previewed folder is where a registered source is now
+    DEFAULTS="DEFAULTS"         # register the default folders; confirmed: also those the user removed before
     ADD_MODS="ADD_MODS"         # register what was dropped on the main page: a mod folder, a folder of mods or a .zip
 
 
@@ -57,6 +58,7 @@ class SourceRow:
     scan_state: str
     committed_files: int | None = None
     in_use: bool = True         # False: another registered game is the one in use
+    default: bool = False       # found by the program: the installed games and their mod folders
     note: str = ""              # "reliquary" (Black Reliquary) or "overwrite" (a pack copied over the game)
 
 
@@ -82,6 +84,7 @@ class SourceUpdate:
     added: int = 0
     refused: tuple[tuple[str,str],...] = ()          # (name, reason key)
     suggested: tuple[tuple[SourceType,str],...] = field(default=(),repr=False)   # usual mod folders of the game in use
+    defaults: tuple[tuple[SourceType,str],...] | None = field(default=None,repr=False)    # None: not looked for yet
 
 
 @dataclass(frozen=True,slots=True)
@@ -142,6 +145,9 @@ class ReadCommand:
                     raise ValueError("distinct languages required")
         elif any(v is not None for v in (self.loc_file,self.loc_source_language,self.loc_target_language)):
             raise ValueError("unexpected localization selection")
+        if self.operation is ReadOperation.DEFAULTS and any(v is not None for v in (self.path,self.source_type,self.token,
+                self.source_id,self.source_revision,self.query,self.workspace,self.record_ref)):
+            raise ValueError("no selection for the default folders")
         if self.paths and self.operation is not ReadOperation.PREVIEW:
             raise ValueError("unexpected source paths")
         if type(self.standing_preview) is not bool or (self.standing_preview and (self.operation is not ReadOperation.VIEW_LIST or not isinstance(self.query,Query) or self.query.scope!='hero_list')):

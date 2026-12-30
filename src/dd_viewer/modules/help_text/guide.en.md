@@ -5,12 +5,15 @@ Browse Darkest Dungeon 1 game and mod data, translate it, and build and manage m
 ## 1. First start
 
 1. Extract the ZIP and double-click `DD Viewer.exe` in the `DD Viewer` folder.
-2. Open Settings (gear, top right) and pick **CFG-02** (paths).
-3. Choose the base game and select your game folder, usually `C:\Program Files (x86)\Steam\steamapps\common\DarkestDungeon`.
-4. Preview it, then register and refresh. Large folders take a while, but you can pick and register other folders in the meantime. They are read in turn.
-5. Add mods by dropping a mod folder or .zip on the Home page, or register them the same way. Picking the folder the mods are in (the game's `mods`, the Workshop's `262060`) finds every mod inside.
-6. A game that runs on its own, such as Black Reliquary, is registered as a **base game** too. Select it in the list and press **Show this game** to switch. To register several games at once, use **Pick several** and hold Ctrl; they are listed by folder name. Picking the folder the games are in (`steamapps\common`) finds all of them too.
-7. A pack that is copied over the game folder is registered as a **custom mod**. Mods in its own `mods` folder are found as well.
+2. On the first start the program finds the installed original game, Black Reliquary, the original's `mods` and the Workshop mods as **default folders**, registers and reads them. It looks for the folder names in every Steam library, on any drive. Other screens can be used meanwhile, and the program also starts when nothing is found. The steps below are only needed for other folders.
+3. Open Settings (gear, top right) and pick **CFG-02** (paths).
+4. Choose the base game and select your game folder, usually `C:\Program Files (x86)\Steam\steamapps\common\DarkestDungeon`.
+5. Preview it, then register and refresh. Large folders take a while, but you can pick and register other folders in the meantime. They are read in turn.
+6. Add mods by dropping a mod folder or .zip on the Home page, or register them the same way. Picking the folder the mods are in (the game's `mods`, the Workshop's `262060`) finds every mod inside.
+7. A game that runs on its own, such as Black Reliquary, is registered as a **base game** too. Select it in the list and press **Show this game** to switch. To register several games at once, use **Pick several** and hold Ctrl; they are listed by folder name. Picking the folder the games are in (`steamapps\common`) finds all of them too.
+8. A pack that is copied over the game folder is registered as a **custom mod**. Mods in its own `mods` folder are found as well.
+
+A default folder can be removed from the list like any other and then stays removed. **Find default folders** brings it back. If you register another copy of the game, that one is used.
 
 Registered folders and what was read from them are kept, so everything is there after a restart. A folder that changed since is marked in the list; refresh it, or press **Read now** above the search results, to read only that one again. A new version has to read everything once more. If you moved a game or mod folder, select it and use **Connect moved folder**; favourites and mod lists are kept.
 
@@ -68,7 +71,7 @@ A DLC added to an estate cannot be removed. Ask the author before you share a re
 
 ## 5. Resource Manager and translation
 
-Collect files in one **book**, edit them there and export the book as a mod. A book holds copies, so originals stay unchanged. Pick a book, narrow the files by source, resource type and group (hero, monster and so on), then use the tabs: pictures and skins (crop, recolour, combine), texts (translation, text colours, fonts, word list, tone), sound and video or animation (replace with finished files), and game UI (position, size, colour). For AI translation, copy the request into any AI and paste the answer back; only the lines you pick go into the book.
+Collect files in one **book**, edit them there and export the book as a mod. A book holds copies, so originals stay unchanged. The first tab, **Pictures**, shows the pictures of the game and your mods: click something in the contents to see its pictures on a board, double-click one to see it large like in a picture book, use **Add to comparison** to put several side by side, and **Use this picture** to put one into what you are making on the right. **Edit** crops, recolours and combines. **All files** finds files by name, source, resource type and group. The other tabs: texts (translation, text colours, fonts, word list, tone), sound and video or animation (replace with finished files), and game UI (position, size, colour). For AI translation, copy the request into any AI and paste the answer back; only the lines you pick go into the book.
 
 ## 6. Program language and look
 
@@ -76,7 +79,7 @@ In Settings > CFG-03 you can change the language, save the language file, transl
 
 ## 7. External AI and programs
 
-Turn on the local API in Settings > CFG-09. It is off by default and starts with the next launch. The same page saves a connection file for Claude Desktop and copies the settings other AI programs need. Keep DD Viewer running while you use them. Saving and exporting always need you in the program.
+Turn on the local API in Settings > CFG-09. It is off by default and starts with the next launch. The same page saves a connection file for Claude Desktop and copies the settings other AI programs need. Keep DD Viewer running while you use them. For things you ask often, use **Make an AI request** under the internal add-ons in Settings > CFG-08: it puts a button on the main page that shows a request to copy into the AI program. Saving and exporting always need you in the program.
 
 ## 8. Files and problems
 

@@ -10,7 +10,7 @@ from dd_viewer.backend.settings.ui_layout_storage import read_json
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCategory, ErrorCode, ErrorInfo, Severity
 from dd_viewer.shared.models.extensions import (AddonError, EXTERNAL, GUIDE, INTERNAL, KINDS, LINK, ExtensionSet,
-                                                check_url, look_addon, parse_addon)
+                                                check_url, look_addon, parse_addon, request_addon)
 
 # Documents only: the system's default app opens these, so nothing executable is accepted.
 GUIDE_SUFFIXES = frozenset({".pdf", ".txt", ".md", ".html", ".htm", ".docx", ".xlsx", ".pptx", ".odt", ".rtf",
@@ -80,11 +80,36 @@ class ExtensionService:
 
     def addon(self, target):
         try:
-            return parse_addon(read_json(Path(target)))
+            addon = parse_addon(read_json(Path(target)))
+            self._check_commands(addon.requests)
+            return addon
         except AddonError:
             raise
         except (OSError, ValueError, RecursionError):
             raise AddonError("addon_format") from None
+
+    @staticmethod
+    def _check_commands(requests):
+        """Only commands that the local API offers, so a request never names something that does not exist."""
+        if any(r.commands for r in requests):
+            from dd_viewer.api.methods import METHODS
+            if not all(c in METHODS for r in requests for c in r.commands):
+                raise AddonError("addon_command")
+
+    @staticmethod
+    def request_text(request, answers, words):
+        """What the user copies to the AI: the filled request, the tools to use and who saves."""
+        from dd_viewer.api.mcp_adapter import tool_name
+        tools = ", ".join(map(tool_name, request.commands))
+        parts = [request.filled(answers), words("alpha.extensions.request.tools") + " " + tools if tools else "",
+                 words("alpha.extensions.request.rule")]
+        return "\n\n".join(p for p in parts if p)
+
+    @staticmethod
+    def needs_extended(request):
+        """Whether a command works only with extended access (Settings > CFG-09)."""
+        from dd_viewer.api.methods import METHODS
+        return any(METHODS[c].tier == 2 for c in request.commands if c in METHODS)
 
     def visible(self, text):
         """kind -> ((item, name, target, note), ...) for Home: kind on, item shown, target valid."""
@@ -105,7 +130,7 @@ class ExtensionService:
         if kind != INTERNAL:
             return False
         addon = self.addon(target)
-        return addon.look is not None and not addon.buttons
+        return addon.look is not None and not addon.buttons and not addon.requests
 
     def looks(self, value=None):
         """((item_id, AddonLook), ...) of the add-ons that are on, shown and valid, in list order."""
@@ -120,13 +145,20 @@ class ExtensionService:
 
     def save_look(self, folder, name, look):
         """{"path", "refused"}: a new add-on file with a look made in the program."""
+        return self._save_addon(folder, name, "look_", lambda addon_id: look_addon(addon_id, name, look))
+
+    def save_request(self, folder, name, request):
+        """{"path", "refused"}: a new add-on file with an AI request made in the program."""
+        return self._save_addon(folder, name, "ask_", lambda addon_id: request_addon(addon_id, name, request))
+
+    def _save_addon(self, folder, name, prefix, made):
         from uuid import uuid4
         from dd_viewer.backend.settings.new_file import refused_folder, write_new
         from dd_viewer.bootstrap import _export_guard
         from dd_viewer.modules import app_context
         context = app_context()
-        data = look_addon("look_" + uuid4().hex[:12], name, look)
-        parse_addon(data)
+        data = made(prefix + uuid4().hex[:12])
+        self._check_commands(parse_addon(data).requests)
         refused = refused_folder(folder, guard=_export_guard(context.protected_roots, context.app_root))
         if refused:
             return {"path": None, "refused": refused}

@@ -19,8 +19,9 @@ from dd_viewer.shared.models.refresh_plan import RefreshNeed
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.contracts.query import Page
 from dd_viewer.backend.io_readonly import picked_path
-from dd_viewer.backend.services.common.mod_drop import WORKSHOP_FOLDER,add_mods,look
+from dd_viewer.backend.services.common.mod_drop import WORKSHOP_FOLDER,add_mods,default_candidates,look
 from dd_viewer.backend.services.common.source import RegistrationRefused
+from dd_viewer.backend.settings.default_paths import DefaultPathStorage
 from dd_viewer.backend.discovery.sources import OVERWRITE,source_note
 from dd_viewer.shared.errors import ErrorCode,ErrorCategory,ErrorInfo,Severity
 
@@ -30,7 +31,7 @@ def problem(code,key):
 
 
 class LocalReadSession:
-    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None,localization=None,catalog=None,translation=None,module_services=None):
+    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None,localization=None,catalog=None,translation=None,module_services=None,default_paths=None):
         self._source=source
         self._registry=registry
         self._index=index
@@ -52,6 +53,8 @@ class LocalReadSession:
         self._blocked=set()
         self._notes={}
         self._restored=False
+        self._default_paths=default_paths if default_paths is not None else DefaultPathStorage()
+        self._looked=False           # for the default folders
 
     def _restore(self,cancelled):
         """Once per run: sources read in an earlier run are usable at once. A folder whose files look different
@@ -97,7 +100,7 @@ class LocalReadSession:
         used={s.ref.source_id for s in self._source.used_scopes()}
         return tuple(SourceRow(s.ref,str(s.root),self._observations.get(s.ref.source_id,s.ref.status),
             self._states.get(s.ref.source_id,"NOT_SCANNED"),self._counts.get(s.ref.source_id),
-            s.ref.source_id in used,self._note(s))
+            s.ref.source_id in used,default=self._source.is_default(s),note=self._note(s))
             for s in self._source.list_scopes())
 
     def _look_for_missing(self):
@@ -109,6 +112,27 @@ class LocalReadSession:
                 self._notes.pop((sid,scope.ref.source_revision),None)
             elif self._observations.get(sid) is SourceStatus.MISSING and sid not in self._blocked:
                 del self._observations[sid]
+
+    def _defaults(self):
+        return tuple((kind,str(folder)) for kind,folder in self._source.defaults) if self._looked else None
+
+    def _register_defaults(self,again,cancelled):
+        """Registrations only; what is new is read afterwards like any other source. A default the user removed
+        stays removed unless ``again``. Nothing found is no error: the program works without any source."""
+        wanted=default_candidates(self._source,cancelled=cancelled)
+        self._looked=True
+        removed=set() if again else self._default_paths.load()
+        registered={s.root for s in self._source.list_scopes()}
+        new=[c for c in wanted if c.path not in registered and c.path not in removed]
+        result=self._register(new,cancelled) if new else self._registered((),"source.list")
+        registered={s.root for s in self._source.list_scopes()}
+        try:
+            self._default_paths.add(c.path for c in wanted if c.path in registered)
+        except (OSError,ValueError):
+            pass                                     # a removed default may come back at the next start
+        if result.status is ResultStatus.ERROR:      # none could be registered, for example inside the program folder
+            return self._registered((),"source.list")
+        return result
 
     def _suggested(self):
         return tuple((kind,str(folder)) for kind,folder in self._source.suggested_folders())
@@ -154,7 +178,7 @@ class LocalReadSession:
         return tuple(s.ref for s in scopes)
 
     def _registered(self,refs,key,*,added=0,refused=()):
-        data=SourceUpdate(self._rows(),refs[0] if refs else None,key,refs[1:],added,tuple(refused),self._suggested())
+        data=SourceUpdate(self._rows(),refs[0] if refs else None,key,refs[1:],added,tuple(refused),self._suggested(),self._defaults())
         return Result(ResultStatus.OK,data,verification=Verification.UNVERIFIED)
 
     def _register(self,candidates,cancelled):
@@ -186,7 +210,7 @@ class LocalReadSession:
         return self._registered(refs,"source.registered" if refs else "source.already_registered",added=len(refs),refused=refused)
 
     def _update(self,key,ref=None,partial=False):
-        data=SourceUpdate(self._rows(),ref,key,suggested=self._suggested())
+        data=SourceUpdate(self._rows(),ref,key,suggested=self._suggested(),defaults=self._defaults())
         if partial:
             warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,key)
             return Result(ResultStatus.PARTIAL,data,warnings=(warning,),verification=Verification.UNVERIFIED)
@@ -282,6 +306,12 @@ class LocalReadSession:
                     return problem(ErrorCode.INVALID_PATH,"source.protected_or_invalid_path")
                 try:
                     return self._preview(paths,command.path if command.paths else str(paths[0]),command.source_type,cancelled)
+                except InterruptedError:
+                    return Result(ResultStatus.CANCELLED)
+            if op is ReadOperation.DEFAULTS:
+                self._look_for_missing()
+                try:
+                    return self._register_defaults(command.confirmed,cancelled)
                 except InterruptedError:
                     return Result(ResultStatus.CANCELLED)
             if op is ReadOperation.USE_GAME:

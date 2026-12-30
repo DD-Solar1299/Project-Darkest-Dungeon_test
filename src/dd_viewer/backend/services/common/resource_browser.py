@@ -18,6 +18,7 @@ from dd_viewer.backend.services.common.game_fonts import GameFontService
 from dd_viewer.backend.services.common.game_layouts import GameLayoutService
 from dd_viewer.backend.services.common.game_media import GameMediaService
 from dd_viewer.backend.services.common.glossary import GlossaryReads
+from dd_viewer.backend.services.common.resource_gallery import ResourceGalleryService
 from dd_viewer.backend.services.common.text_colours import TextColourService
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorCode, ErrorCategory, Severity, ErrorInfo
@@ -33,6 +34,7 @@ from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.resource_browser import (AREAS, CATEGORIES as MENUS, DETAIL_SCOPE, FILES_SCOPE, GROUPS, LIST_SCOPE, MAX_LINKS,
     MAX_MEDIA_BYTES, MAX_PICKED, MAX_PICKED_BYTES, MAX_ROWS, MAX_TEXT, MEDIA_SCOPE, PLAYABLE, ROUTE, ResourceDetail, ResourceFiles,
     ResourceMedia, ResourcePage, ResourceRow, category_of, group_of, in_area, resource_address, support_of, top_folder)
+from dd_viewer.shared.models.resource_gallery import GALLERY_SCOPE, PICTURES_SCOPE
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.models.text_colours import COLOURS_SCOPE, USES_SCOPE
@@ -40,6 +42,7 @@ from dd_viewer.shared.models.text_colours import COLOURS_SCOPE, USES_SCOPE
 COMMANDS = {
     "resource.list": {"access": "read", "summary": "List files of the registered sources with type and issues"},
     "resource.get": {"access": "read", "summary": "Origin, references and duplicates of one file"},
+    "resource.gallery": {"access": "read", "summary": "Pictures by menu and owner, with every version found"},
 }
 _ISSUE_STATUS = {MetadataStatus.INVALID: "UNREADABLE", MetadataStatus.UNKNOWN: "UNREADABLE",
     MetadataStatus.UNSUPPORTED: "UNSUPPORTED_VERSION"}
@@ -150,6 +153,7 @@ class ResourceBrowserService:
         self._words = GlossaryReads(store)
         self._media_files = GameMediaService(store)
         self._layouts = GameLayoutService(store)
+        self._gallery = ResourceGalleryService(store)
         self._cache = None                    # (revision, sources) -> _Inventory of the latest request
 
     def _inventory(self, sources, cancelled):
@@ -186,6 +190,13 @@ class ResourceBrowserService:
                 return Result(ResultStatus.CANCELLED)
             return set_files(inventory, scopes, query.filters) if query.scope == SET_FILES_SCOPE else \
                 list_animations(inventory, scopes, self._store.revision, cancelled)
+        if query.scope in (GALLERY_SCOPE, PICTURES_SCOPE):
+            try:
+                inventory = self._inventory(sources, cancelled)
+                return self._gallery.gallery(query, inventory, sources, cancelled) if query.scope == GALLERY_SCOPE else \
+                    self._gallery.pictures(query, inventory, scopes, cancelled)
+            except InterruptedError:
+                return Result(ResultStatus.CANCELLED)
         if query.scope == LAYOUTS_SCOPE:
             return self._layouts.list(sources, scopes, cancelled)
         if query.scope == BANK_SCOPE:

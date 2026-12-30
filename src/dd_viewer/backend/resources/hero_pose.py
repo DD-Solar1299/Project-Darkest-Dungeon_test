@@ -45,7 +45,7 @@ def _bone_places(skeleton, frame):
     return places
 
 
-def _parts(skeleton, frame):
+def _parts(skeleton, frame, lights=False):
     """Visible parts from back to front: (part name, color, corners, triangles).
 
     A corner is (x, y, u, v); u and v run 0..1 over the part, v downwards.
@@ -56,7 +56,7 @@ def _parts(skeleton, frame):
         slot = skeleton.slots[index]
         name = frame.attachments.get(index, slot.attachment)
         part = skeleton.skin.get((index, name)) if name else None
-        if part is None or part.kind == "box" or slot.additive:     # additive = light effects
+        if part is None or part.kind == "box" or slot.additive and not lights:     # additive = light effects
             continue
         tint = frame.colors.get(index, slot.color)
         color = tuple(((tint >> s) & 255) * ((part.color >> s) & 255) // 255 for s in (24, 16, 8, 0))
@@ -156,8 +156,9 @@ def _draw(canvas, part, corners, triangles):
     canvas.alpha_composite(layer, (left, top))
 
 
-def standing_png(skel, atlas, sheets, animation="idle"):
+def standing_png(skel, atlas, sheets, animation="idle", *, lights=False):
     """PNG bytes and size of the standing picture. ``sheets`` maps an atlas page name to PNG bytes.
+    ``lights`` also draws the parts the game adds as light, as if they were solid.
 
     Raises ValueError when the files are not complete or use something this reader does not know.
     """
@@ -172,7 +173,7 @@ def standing_png(skel, atlas, sheets, animation="idle"):
         for page in atlas_pages(atlas):
             for region in page.regions:
                 regions.setdefault(region[0], (page, region))
-        parts = [p for p in _parts(skeleton, frame) if p[0] in regions]
+        parts = [p for p in _parts(skeleton, frame, lights) if p[0] in regions]
         if not parts:
             raise ValueError("no visible part")
         if sum(len(p[4]) for p in parts) > MAX_TRIANGLES:
