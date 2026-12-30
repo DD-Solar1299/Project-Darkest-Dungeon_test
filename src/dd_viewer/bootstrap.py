@@ -77,10 +77,18 @@ def create_read_session(*, protected_roots=(), registration_storage=None, app_ro
     from dd_viewer.backend.services.common.translation import TranslationService
     return LocalReadSession(source,registry,index,SearchService(index),store.close,protected_roots=protected_roots,
         viewer=ViewerService(index,RelationService(store),localization,ResourceService()),workspace=workspace,localization=localization,catalog=CatalogService(store),translation=TranslationService(store),
-        module_services=_module_services(store),
+        module_services=_module_services(store),default_paths=_default_paths(app_root),
         workspace_copy=WorkspaceCopySession(store,memory,read_scope,editor_factory=factory,
             serializer=LexicalSerializer(classify=classify,parse=parse_bytes),saves=_workspace_saves(app_root),export_root=app_root,
             export_forbidden=lambda:(*_export_guard(protected_roots,app_root),*(s.root for s in source.list_scopes()))))
+
+
+def _default_paths(app_root):
+    from dd_viewer.backend.settings.default_paths import DefaultPathStorage
+    try:
+        return DefaultPathStorage(app_root)
+    except OSError:
+        return DefaultPathStorage()
 
 
 def _module_services(store):
@@ -233,5 +241,5 @@ def main(argv=None,*,app_root=None):
     if "--smoke" in args:
         QTimer.singleShot(0,window.close)
     else:
-        window.read_panel.load_sources()
+        window.read_panel.load_sources(defaults=True)
     return app.exec()

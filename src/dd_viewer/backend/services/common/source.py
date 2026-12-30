@@ -7,7 +7,8 @@ import sys
 from typing import Protocol
 from uuid import UUID, uuid4
 from dd_viewer.backend.discovery.sources import (MAC_DATA, in_mac_app, inspect_root, SourceCandidate,
-    discover_selected, read_steam_library_metadata, steam_game_folder)
+    default_games, discover_selected, fixed_drives, game_data_folder, read_steam_library_metadata, source_note, steam_game_folder,
+    steam_libraries)
 from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus
 from dd_viewer.shared.models.registration import MAX_GAMES
 from dd_viewer.shared.models.source_scope import SourceScope, used_scopes
@@ -63,6 +64,7 @@ def _moved(scope, candidate):
 class SourceService:
     def __init__(self, store: RegistrationStore, *, protected_roots=(), managed_root=None):
         self._store = store
+        self._defaults = None            # what ``find_defaults`` found last
         # The one folder inside the app data folder that may hold sources: mods unpacked from a dropped file.
         self.managed_root = Path(managed_root) if managed_root is not None else None
         self._protected_roots = tuple(Path(p) for p in protected_roots)
@@ -207,14 +209,45 @@ class SourceService:
 
     def suggested_folders(self):
         """((type, folder), ...): where the mods of the game in use normally are. Only folders that exist.
-        Before a game is registered: the game itself, when Steam on Linux or macOS has it."""
+        Before a game is registered: the game itself, when it was found."""
         game = next((s.root for s in self.used_scopes() if s.ref.source_type is SourceType.BASE_GAME), None)
         if game is None:
-            found = steam_game_folder(sys.platform, Path.home())
+            found = (steam_game_folder(sys.platform, Path.home()) if self._defaults is None
+                     else next((p for kind, p in self._defaults if kind is SourceType.BASE_GAME), None))
             return ((SourceType.BASE_GAME, found),) if found is not None else ()
         rows = ((SourceType.LOCAL_MOD, game / "mods"), (SourceType.STEAM_MOD, workshop_folder(game)))
         return tuple((kind, folder) for kind, folder in rows if folder is not None and folder.is_dir())
 
+    def find_defaults(self):
+        """Look for the default folders again: ((type, folder), ...) of the original game, Black Reliquary, the
+        original's ``mods`` and the Workshop folder. Folders are only listed.
+
+        A registered original game that is still there is the one whose mods count, wherever it is."""
+        libraries = steam_libraries(sys.platform, Path.home())
+        games = default_games(libraries, fixed_drives())
+        games = {name: game_data_folder(folder) for name, folder in games.items()}
+        rows = [(SourceType.BASE_GAME, games[name]) for name in ("original", "reliquary") if name in games]
+        mine = next((s.root for s in self._store.list_scopes() if s.ref.source_type is SourceType.BASE_GAME
+            and s.root.is_dir() and source_note(s.root, SourceType.BASE_GAME) != "reliquary"), games.get("original"))
+        if mine is not None and (mine / "mods").is_dir():
+            rows.append((SourceType.LOCAL_MOD, mine / "mods"))
+        shops = [workshop_folder(mine)] if mine is not None else []
+        shops += [library / "steamapps" / "workshop" / "content" / WORKSHOP_FOLDER for library in libraries]
+        shop = next((folder for folder in shops if folder is not None and folder.is_dir()), None)
+        if shop is not None:
+            rows.append((SourceType.STEAM_MOD, shop))
+        self._defaults = tuple(rows)
+        return self._defaults
+
+    @property
+    def defaults(self):
+        return self._defaults or ()
+
+    def is_default(self, scope):
+        """Is this registration one of the default games, or a mod in a default mod folder?"""
+        base = scope.ref.source_type is SourceType.BASE_GAME
+        return any(kind is scope.ref.source_type and (scope.root if base else scope.root.parent) == folder
+                   for kind, folder in self.defaults)
 
     def revalidate(self, source_id):
         """Return a fresh observation; never overwrite registered identity or status implicitly."""
