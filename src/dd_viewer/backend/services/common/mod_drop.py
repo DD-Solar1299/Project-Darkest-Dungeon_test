@@ -11,7 +11,7 @@ import shutil
 from uuid import uuid4
 import zipfile
 
-from dd_viewer.backend.discovery.sources import GAME_FOLDER, OVERWRITE, SourceCandidate, _game_binaries, game_data_folder, inspect_root
+from dd_viewer.backend.discovery.sources import GAME_FOLDER, OVERWRITE, SourceCandidate, _game_binaries, game_data_folder, inspect_root, source_note
 from dd_viewer.backend.services.common.source import WORKSHOP_FOLDER, workshop_folder
 from dd_viewer.shared.models.identity import SourceStatus, SourceType
 from dd_viewer.shared.models.mod_manager import ModDropView
@@ -139,6 +139,35 @@ def look(service, path, chosen, *, cancelled=lambda: False):
         if refused.reason == "too_many":
             return [SourceCandidate(path, chosen, SourceStatus.INVALID, reasons=("too many folders",), folder_name=path.name)]
         return [own]
+
+
+def default_candidates(service, *, cancelled=lambda: False):
+    """What the default folders hold, as inspected candidates: a game only when none of its kind is registered
+    and still there, and every mod directly in the two mod folders. A pack that is copied over the game is not a
+    default; it is registered as a user mod by hand."""
+    rows, games = [], []
+    for scope in service.list_scopes():
+        if scope.ref.source_type is SourceType.BASE_GAME and scope.root.is_dir():
+            games.append(source_note(scope.root, SourceType.BASE_GAME))
+    for kind, folder in service.find_defaults():
+        _check(cancelled)
+        if kind is SourceType.BASE_GAME:
+            candidate = inspect_root(folder, kind)
+            note = source_note(candidate.path, kind)
+            if candidate.status is SourceStatus.CANDIDATE and note not in games:
+                rows.append(candidate)
+                games.append(note)
+            continue
+        try:
+            children = _children(folder)
+        except (DropRefused, OSError):
+            continue
+        for child in children:
+            _check(cancelled)
+            candidate = inspect_root(child, kind)
+            if candidate.status is SourceStatus.CANDIDATE:
+                rows.append(candidate)
+    return rows
 
 
 def _entry_name(info):

@@ -35,7 +35,7 @@ from dd_viewer.shared.models.home_purpose import QUICK_ROUTE
 
 
 ACTIVITY={ReadOperation.SEARCH:"search",ReadOperation.WORKSPACE:"workspace",**dict.fromkeys(
-    (ReadOperation.PREVIEW,ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.USE_GAME,ReadOperation.RELOCATE,ReadOperation.MOD_FOLDER,ReadOperation.ADD_MODS),"source")}
+    (ReadOperation.PREVIEW,ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE,ReadOperation.USE_GAME,ReadOperation.RELOCATE,ReadOperation.DEFAULTS,ReadOperation.MOD_FOLDER,ReadOperation.ADD_MODS),"source")}
 
 
 class NoticeLabel(QLabel):
@@ -1095,6 +1095,10 @@ class AppShell(QMainWindow):
         if self.bridge is not None and not self.bridge.busy and self.read_panel is not None:
             self.read_panel.timer.stop()
             self.read_panel.pending_search=False
+        if self.read_panel is not None and self.read_panel.stop_starting(self.close):
+            self.notice.setText(self.ui("status.cancel_requested_waiting_for_safe_boundary"))
+            event.ignore()               # closes by itself as soon as the reading has stopped
+            return
         if self.bridge is not None and not self.bridge.shutdown():
             self.notice.setText(self.ui("label.task_running_finish_or_cancel_before_closing"))
             event.ignore()

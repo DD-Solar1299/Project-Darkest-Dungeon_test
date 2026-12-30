@@ -295,21 +295,100 @@ STEAM_FOLDERS = {"linux": (".local/share/Steam", ".steam/steam", ".steam/debian-
                  "darwin": ("Library/Application Support/Steam",)}
 
 
-def steam_game_folder(system, home):
-    """The installed game in one of Steam's own libraries, or None. Only fixed places are looked at, nothing is
-    registered: the path is offered because these folders are hidden in the usual folder windows."""
-    for place in STEAM_FOLDERS.get(system, ()):
-        steam = Path(os.path.realpath(Path(home) / place))
+def _steam_roots(system, home):
+    """Where Steam itself is. On Windows it says so in the registry, whatever drive it is on."""
+    if system != "win32":
+        return [Path(home) / place for place in STEAM_FOLDERS.get(system, ())]
+    roots = []
+    try:
+        import winreg
+    except ImportError:
+        return roots
+    for hive, key, name in ((winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam", "SteamPath"),
+            (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"),
+            (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Valve\Steam", "InstallPath")):
         try:
-            libraries = (steam, *map(Path, read_steam_library_metadata(steam)))
+            with winreg.OpenKey(hive, key) as handle:
+                value = winreg.QueryValueEx(handle, name)[0]
+        except OSError:
+            continue
+        if isinstance(value, str) and value.strip():
+            roots.append(Path(value))
+    for variable in ("ProgramFiles(x86)", "ProgramFiles"):
+        if os.environ.get(variable):
+            roots.append(Path(os.environ[variable]) / "Steam")
+    return roots
+
+
+def steam_libraries(system, home):
+    """Every library folder Steam lists, its own first. Nothing else on the disk is looked at."""
+    libraries = []
+    for place in _steam_roots(system, home):
+        steam = Path(os.path.realpath(place))
+        try:
+            listed = tuple(map(Path, read_steam_library_metadata(steam)))
         except (OSError, ValueError):
-            libraries = (steam,)
-        for library in libraries:
-            game = Path(os.path.realpath(library / "steamapps" / "common" / "DarkestDungeon"))
-            data = game_data_folder(game)
-            if library.is_absolute() and (data / "heroes").is_dir() and _game_binaries_or_none(data):
-                return game
-    return None
+            listed = ()
+        libraries += [Path(os.path.realpath(p)) for p in (steam, *listed) if p.is_absolute()]
+    return tuple(p for p in dict.fromkeys(libraries) if p.is_dir())
+
+
+# Folders a game is often in when Steam does not list it, below each fixed drive.
+OTHER_PLACES = ("", "SteamLibrary/steamapps/common", "Steam/steamapps/common", "Games", "Games/Steam/steamapps/common",
+    "Games/SteamLibrary/steamapps/common", "GOG Games", "Epic Games", "Program Files/Epic Games",
+    "Program Files (x86)/GOG Galaxy/Games", "Program Files (x86)/Steam/steamapps/common", "Program Files/Steam/steamapps/common")
+
+
+def fixed_drives():
+    """Built-in drives of a Windows PC. Network and removable drives may answer slowly or not at all."""
+    if os.name != "nt":
+        return ()
+    import ctypes
+    kernel = ctypes.windll.kernel32
+    mask = kernel.GetLogicalDrives()
+    drives = [f"{chr(65 + i)}:\\" for i in range(26) if mask >> i & 1]
+    return tuple(Path(d) for d in drives if kernel.GetDriveTypeW(d) == 3)
+
+
+# The name of the game's folder does not change; the drive and the folders before it do.
+GAME_NAMES = (("original", "darkestdungeon"), ("reliquary", "blackreliquary"))
+
+
+def named_games(places):
+    """{"original": folder, "reliquary": folder} of the games found by folder name directly in ``places``.
+
+    Upper and lower case and spaces do not matter. The exact name wins; otherwise a folder with something before
+    or after the name is taken (a copy). It must hold the game's data and program, so Darkest Dungeon II or an
+    empty folder with the name is not taken."""
+    found, similar = {}, {}
+    for place in places:
+        try:
+            children = sorted(Path(place).iterdir(), key=lambda c: (c.name.casefold(), c.name))
+        except OSError:
+            continue
+        for child in children:
+            name = "".join(child.name.casefold().split())
+            for game, wanted in GAME_NAMES:
+                if wanted not in name or game in found or (name != wanted and game in similar):
+                    continue
+                folder = Path(os.path.realpath(child))
+                data = game_data_folder(folder)
+                if (data / "heroes").is_dir() and _game_binaries_or_none(data):
+                    (found if name == wanted else similar)[game] = folder
+    return {**similar, **found}
+
+
+def default_games(libraries, drives=()):
+    """The installed games: in Steam's libraries, and for one that is not there in the usual places of the drives."""
+    games = named_games([library / "steamapps" / "common" for library in libraries])
+    if len(games) < len(GAME_NAMES) and drives:
+        games = {**named_games([drive / place if place else drive for drive in drives for place in OTHER_PLACES]), **games}
+    return games
+
+
+def steam_game_folder(system, home):
+    """The original game in one of Steam's own libraries, or None."""
+    return default_games(steam_libraries(system, home)).get("original")
 
 
 def _game_binaries_or_none(root):
