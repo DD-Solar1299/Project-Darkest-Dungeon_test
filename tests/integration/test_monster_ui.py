@@ -87,11 +87,24 @@ def test_viewer_shows_record_and_links_open_other_monsters(panel):
     assert [r[0] for r in skills] == ["wail", "call"]
     assert "Missing Effect (no definition)" in skills[0][4] and "own side" in skills[1][3]
     open_page(panel, "viewer", "skeleton_defender_A&source=" + panel.ask.mod)
-    assert panel.image_label.pixmap().width() == 480
+    assert panel.image_label.pixmap().width() == 240
     link = next(b for b in panel.findChildren(QPushButton, "monsterLink") if "skeleton_defender_B" in b.property("monsterAddress"))
     link.click()
     settle()
     assert panel.data.row.data_id == "skeleton_defender_B"
+
+
+def test_first_monster_opens_by_itself_and_sorting_keeps_it(panel):
+    panel.show_route("monster.viewer")
+    settle()
+    settle()
+    assert panel.data.row.data_id == panel.rows[0].data_id and panel.list.currentRow() == 0
+    first = panel.selected
+    panel.sort.setCurrentIndex(panel.sort.findData("hp"))
+    panel._sorted()
+    health = [monster_panel._number(dict(r.stats).get("hp")) for r in panel.rows]
+    assert health == sorted(health, reverse=True) and panel.selected == first
+    assert panel.rows[panel.list.currentRow()].data_id == first[0]
 
 
 def test_filters_and_codex(panel):

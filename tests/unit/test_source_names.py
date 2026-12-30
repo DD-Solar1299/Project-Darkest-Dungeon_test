@@ -62,3 +62,21 @@ def test_source_text():
     assert source_text(shell, "local_mod · nm_1", 7) == "로컬 모드 · nm_1"
     assert source_text(shell, "base_game", 7) == "기본 게임"
     assert source_text(shell, "My own label") == "My own label"
+
+
+def test_monster_skill_names_are_read_from_the_mod(tmp_path):
+    root = tmp_path / "mod"
+    mod(root, "<root></root>", koreana=[("str_monster_skill_bite", "물기")])
+    info = root / "monsters/wolf/wolf_A/wolf_A.info.darkest"
+    info.write_text(INFO + 'skill: .id "bite" .type "melee" .atk 80% .dmg 1 2 .crit 0% .launch 12 .target 12\n'
+        'skill: .id "howl" .type "ranged" .atk 0% .dmg 0 0 .crit 0% .launch 34 .target 12\n', encoding="utf-8")
+    session = create_read_session()
+    run = lambda command: session.execute(command, lambda: False)
+    try:
+        token = run(ReadCommand(R.PREVIEW, path=str(root), source_type=LOCAL[0])).data.token
+        ref = run(ReadCommand(R.REGISTER, token=token, confirmed=True)).data.refresh_ref
+        run(ReadCommand(R.REFRESH, source_id=ref.source_id, source_revision=ref.source_revision, confirmed=True))
+        page = run(ReadCommand(R.MODULE_READ, query=Query("monster.viewer", "koreana", filters={"id": "wolf_A"}), source_types=LOCAL)).data
+        assert [(s.data_id, s.name) for s in page.skills] == [("bite", "물기"), ("howl", "")]
+    finally:
+        session.close()
